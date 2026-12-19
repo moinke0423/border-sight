@@ -13,6 +13,7 @@
 
 import hashlib
 import json
+import os
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -162,9 +163,23 @@ def main():
     day_dir = RAW / day
     day_dir.mkdir(parents=True, exist_ok=True)
 
-    print("抓取开始 %s，共 %d 源" % (iso(d), len(sources)))
+    reuse = os.environ.get("BS_REUSE") == "1"
+    print("抓取开始 %s，共 %d 源%s" % (iso(d), len(sources), "（当日已抓则沿用）" if reuse else ""))
     items = []
     for i, src in enumerate(sources):
+        sid = src["id"]
+        ext = src.get("ext", "html")
+        body = day_dir / ("%s.%s" % (sid, ext))
+        meta_p = day_dir / ("%s.meta.json" % sid)
+        if reuse and body.exists() and meta_p.exists():
+            try:
+                old = json.loads(meta_p.read_text(encoding="utf-8"))
+            except Exception:
+                old = None
+            if old and old.get("ok"):
+                items.append(old)
+                print("  [沿用] %s %s 当日已抓，%d 字节" % (sid, src.get("name", ""), old.get("bytes", 0)))
+                continue
         if i:
             time.sleep(1.5)
         path, meta = fetch_one(src, day, day_dir)
