@@ -2,12 +2,15 @@
 """第五步 重算：全量重算一百九十关境，不走增量。
 
 聚合（执行书 2.6 与 scoring_config）
-  S_d = M + 0.30*(100-M)*(1-∏(1-s_i/100))   i 取该维命中项去掉 M 之后
+  S_d = M + 0.30*(100-M)*(1-∏(1-s_i/100))   i 取该维全部信号
   E_c = Σ w_d * clip(S_d, 0, 100)           六维齐全才算数
   E   = Σ Ex_c * E_c / Σ Ex_c               出口额加权，等额数据接入后启用
 
+信号有两路，同一维内一起聚合：
+  规则命中分（来自 compiled.json，按条目判规则）
+  指标折算分（来自 indicators.json，观测值按切点落五档锚点）
+指标折算用五档锚点 20/40/60/78/90，与五档风险带一致；切点取自 scoring_config 的 cut 字段。
 缺维不补零、不推估（执行书 9.6）：该维置空，关境综合置空，进待精算队列。
-另给一个 partial_score 仅供页面观察命中维加权结果，正式分仍以 score 为准。
 """
 
 import json
@@ -18,6 +21,18 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 CST = timezone(timedelta(hours=8))
 DIMS = ["D1", "D2", "D3", "D4", "D5", "D6"]
+
+# 指标切点与方向。higher 为真表示值越高越险，为假表示越低越险。
+IND_SPEC = {
+    "T-01": {"higher": True, "cuts": [3, 6, 10, 15]},
+    "G-04": {"higher": False, "cuts": [-1.5, -0.8, 0, 0.8]},
+    "C-02": {"higher": False, "cuts": [30, 45, 60, 75]},
+    "F-02": {"higher": False, "cuts": [30, 40, 55, 70]},
+    "L-01": {"higher": False, "cuts": [2, 2.6, 3.2, 3.8]},
+}
+# 直接取值型：观测值本身已是 0-100 风险分
+IND_RAW = {"E-02"}
+ANCH = [20, 40, 60, 78, 90]
 
 
 def load(p):
@@ -34,6 +49,25 @@ def agg(sev):
     for s in v[1:]:
         prod *= (1 - s / 100.0)
     return round(m + 0.30 * (100 - m) * (1 - prod), 1)
+
+
+def ind_score(iid, v):
+    if v is None:
+        return None
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return None
+    if iid in IND_RAW:
+        return round(v, 1)
+    s = IND_SPEC.get(iid)
+    if not s:
+        return None
+    idx = 0
+    for c in s["cuts"]:
+        if (v > c) if s["higher"] else (v < c):
+            idx += 1
+    return float(ANCH[min(idx, len(ANCH) - 1)])
 
 
 def band_of(score, bands):
@@ -53,8 +87,12 @@ def main():
     comp = load(RAW / day / "compiled.json")
     countries = load(ROOT / "data" / "countries.json")
     cfg = load(ROOT / "data" / "scoring_config.json")
+    ind = load(ROOT / "data" / "indicators.json")
     w = cfg["weights"]
     bands = cfg["bands"]
+
+    ind_meta = ind.get("indicators", {})
+    ind_vals = ind.get("values", {})
 
     hit_by_country = {}
     for h in comp["hits"]:
@@ -65,20 +103,35 @@ def main():
         for c in countries[tier]:
             name = c["country"]
             hs = hit_by_country.get(name, [])
+            cv = ind_vals.get(name, {})
             dims, hit_ids = {}, []
+            rules_used, inds_used = {}, {}
+
             for d in DIMS:
-                sev = [h["severity"] for h in hs if h["dim"] == d]
-                dims[d] = agg(sev)
-                for h in hs:
-                    if h["dim"] == d:
-                        hit_ids.append({"rule": h["rule"], "name": h["name"], "severity": h["severity"],
-                                        "action": h["action"],
-                                        "url": (h["evidence"][0]["url"] if h["evidence"] else "")})
+                signals = [h["severity"] for h in hs if h["dim"] == d]
+                rules_used[d] = [h["rule"] for h in hs if h["dim"] == d]
+                inds_used[d] = []
+                for iid, iv in cv.items():
+                    m = ind_meta.get(iid)
+                    if not m or m.get("dim") != d:
+                        continue
+                    s = ind_score(iid, iv)
+                    if s is None:
+                        continue
+                    signals.append(s)
+                    inds_used[d].append({"id": iid, "raw": iv, "score": s,
+                                         "proxy": bool(m.get("proxy"))})
+                dims[d] = agg(signals)
+
+            for h in hs:
+                hit_ids.append({"rule": h["rule"], "name": h["name"], "severity": h["severity"],
+                                "action": h["action"],
+                                "url": (h["evidence"][0]["url"] if h["evidence"] else "")})
+
             missing = [d for d in DIMS if dims[d] is None]
-            if hs and missing:
-                for d in missing:
-                    pending.append({"country": name, "tier": tier, "dim": d,
-                                    "reason": "该维无在效源命中，指标值待补"})
+            if missing:
+                pending.append({"country": name, "tier": tier, "dims": missing,
+                                "reason": "该维既无规则命中也无指标观测值"})
             total = None
             if not missing:
                 total = round(sum(w[d] * min(100.0, max(0.0, dims[d])) for d in DIMS), 1)
@@ -95,21 +148,24 @@ def main():
                 "partial_score": partial,
                 "band": band_of(total, bands),
                 "hits": hit_ids,
+                "rules_used": rules_used,
+                "indicators_used": inds_used,
                 "coverage": {"target": c.get("coverage_target"), "actual": len(got), "dims_filled": got},
             })
 
     scored = [r for r in rows if r["score"] is not None]
+    g = None if not scored else round(sum(r["score"] for r in scored) / len(scored), 1)
     out = {
         "day": day,
         "rule_version": comp["rule_version"],
         "generated_at": datetime.now(CST).strftime("%Y-%m-%dT%H:%M:%S%z"),
         "dim_weights": w,
         "global": {
-            "score": None if not scored else round(sum(r["score"] for r in scored) / len(scored), 1),
+            "score": g,
             "method": "等权，出口额权重待导入后替换",
             "n_scored": len(scored),
             "n_total": len(rows),
-            "note": "六维齐全的关境才计入；当前接入三源，只有美国在册",
+            "note": "六维齐全的关境才计入",
         },
         "countries": rows,
         "pending": pending[:400],
@@ -122,12 +178,14 @@ def main():
     }
     (RAW / day / "scores.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print("重算：%d 关境，命中关境 %d，六维齐全 %d，待精算 %d" % (
-        len(rows), len(hit_by_country), len(scored), out["pending_total"]))
-    for r in rows:
-        if r["hits"]:
-            print("  %s  D1=%s D2=%s D3=%s 部分分=%s" % (
-                r["country"], r["dims"]["D1"], r["dims"]["D2"], r["dims"]["D3"], r["partial_score"]))
+    print("重算：%d 关境，规则命中 %d 国，六维齐全 %d，待精算 %d，全球综合 %s" % (
+        len(rows), len(hit_by_country), len(scored), out["pending_total"], g))
+    for nm in ["美国", "中国", "印度", "越南", "德国", "墨西哥"]:
+        r = next((x for x in rows if x["country"] == nm), None)
+        if r:
+            print("  %s  D1=%s D2=%s D3=%s D4=%s D5=%s D6=%s 综合=%s" % (
+                nm, r["dims"]["D1"], r["dims"]["D2"], r["dims"]["D3"],
+                r["dims"]["D4"], r["dims"]["D5"], r["dims"]["D6"], r["score"]))
     return 0
 
 
