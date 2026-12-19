@@ -1,0 +1,51 @@
+{
+  "day": "2026-12-19",
+  "checked_at": "2026-12-19T21:04:13+0800",
+  "total": 3,
+  "ok": 2,
+  "fail": 1,
+  "items": [
+    {
+      "id": "ustr301",
+      "name": "USTR Section 301 调查",
+      "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations",
+      "ok": true,
+      "http": 200,
+      "bytes": 39662,
+      "sha256": "f137ed56154b5fcdde7fb6be3135c4e4b5bd92d31738e4a10d54e6a66da8418b",
+      "fetched_at": "2026-12-19T20:52:38+0800",
+      "stale_hours": 0,
+      "reused": false,
+      "note": "",
+      "error": ""
+    },
+    {
+      "id": "ofac_sdn",
+      "name": "OFAC 特别指定国民与被封锁人员名单",
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+      "ok": true,
+      "http": 200,
+      "bytes": 5873521,
+      "sha256": "067395a42033cca889fc746155a93f79a566d625c94673ae0e34c12714ceb0f8",
+      "fetched_at": "2026-12-19T21:02:05+0800",
+      "stale_hours": 0,
+      "reused": false,
+      "note": "",
+      "error": ""
+    },
+    {
+      "id": "fcc_covered",
+      "name": "FCC 涵盖清单",
+      "url": "https://www.fcc.gov/supplychain/coveredlist",
+      "ok": false,
+      "http": null,
+      "bytes": 0,
+      "sha256": null,
+      "fetched_at": "2026-12-19T21:02:16+0800",
+      "stale_hours": null,
+      "reused": false,
+      "note": "从未成功取到，进待核",
+      "error": "RuntimeError: HTTP 403"
+    }
+  ]
+}

@@ -1,1 +1,4464 @@
-{}
+{
+  "meta": {
+    "snapshot": "2026.12.19",
+    "generated_at": "2026-12-19T21:04:13+0800",
+    "rule_version": "1.1",
+    "days_of_pipeline": 1
+  },
+  "index": {
+    "global": null,
+    "n_scored": 0,
+    "n_total": 190,
+    "method": "等权，出口额权重待导入后替换",
+    "note": "六维齐全的关境才计入；当前接入三源，只有美国在册"
+  },
+  "countries": [
+    {
+      "country": "印度",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "缅甸",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "俄罗斯",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "越南",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "巴基斯坦",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "阿根廷",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "尼日利亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "孟加拉国",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "墨西哥",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "老挝",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "土耳其",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "柬埔寨",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "斯里兰卡",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "埃及",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "厄瓜多尔",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "哥伦比亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "印度尼西亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "肯尼亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "南非",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "美国",
+      "tier": "A",
+      "dims": {
+        "D1": 71.6,
+        "D2": 100.0,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": 84.0,
+      "band": null,
+      "hits": [
+        {
+          "rule": "US-301-L1",
+          "name": "301 清单 1（25%）",
+          "severity": 60,
+          "action": "tariff",
+          "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-chinas-implementation-commitments-under-phase-one-agreement"
+        },
+        {
+          "rule": "US-301-L2",
+          "name": "301 清单 2（25%）",
+          "severity": 60,
+          "action": "tariff",
+          "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-chinas-implementation-commitments-under-phase-one-agreement"
+        },
+        {
+          "rule": "US-301-L3",
+          "name": "301 清单 3（25%）",
+          "severity": 60,
+          "action": "tariff",
+          "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-chinas-implementation-commitments-under-phase-one-agreement"
+        },
+        {
+          "rule": "US-301-L4A",
+          "name": "301 清单 4A（7.5%）",
+          "severity": 44,
+          "action": "tariff",
+          "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-chinas-implementation-commitments-under-phase-one-agreement"
+        },
+        {
+          "rule": "US-301-REVIEW",
+          "name": "301 四年复审加征",
+          "severity": 60,
+          "action": "tariff",
+          "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-chinas-implementation-commitments-under-phase-one-agreement"
+        },
+        {
+          "rule": "US-OFAC-SDN",
+          "name": "SDN 制裁名单",
+          "severity": 100,
+          "action": "ban",
+          "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=8408"
+        }
+      ],
+      "coverage": {
+        "target": 22,
+        "actual": 2,
+        "dims_filled": [
+          "D1",
+          "D2"
+        ]
+      }
+    },
+    {
+      "country": "加纳",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "秘鲁",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "巴西",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "哈萨克斯坦",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "泰国",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "摩洛哥",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "以色列",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "沙特阿拉伯",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "阿联酋",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "卡塔尔",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "智利",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "匈牙利",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "马来西亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "韩国",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "罗马尼亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "意大利",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "乌拉圭",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "波兰",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "希腊",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "日本",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "捷克",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "西班牙",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "葡萄牙",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "比利时",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "德国",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "荷兰",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "英国",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "奥地利",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "加拿大",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "爱尔兰",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "法国",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "澳大利亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "瑞典",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "芬兰",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "瑞士",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "新加坡",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "丹麦",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "新西兰",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "挪威",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "中国香港",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "乌兹别克斯坦",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "蒙古",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "尼泊尔",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "文莱",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "约旦",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "阿曼",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "巴林",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "伊拉克",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "塞尔维亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "保加利亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "克罗地亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "立陶宛",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "爱沙尼亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "斯洛文尼亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "埃塞俄比亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "坦桑尼亚",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "安哥拉",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "科特迪瓦",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "危地马拉",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 24,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "多米尼加",
+      "tier": "A",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 22,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "阿富汗",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "阿尔巴尼亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "阿尔及利亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "安道尔",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "亚美尼亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "阿塞拜疆",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "巴哈马",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "巴巴多斯",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "白俄罗斯",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "伯利兹",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "贝宁",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "不丹",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "玻利维亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "波黑",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "博茨瓦纳",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "布基纳法索",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "布隆迪",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "佛得角",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "喀麦隆",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "中非",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "乍得",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "刚果(布)",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "刚果(金)",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "哥斯达黎加",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "古巴",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "吉布提",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "多米尼克",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "萨尔瓦多",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "赤道几内亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "厄立特里亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "斐济",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "加蓬",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "冈比亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "格鲁吉亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "格林纳达",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "几内亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "几内亚比绍",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "圭亚那",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "海地",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "洪都拉斯",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "冰岛",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "伊朗",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "牙买加",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "基里巴斯",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "科索沃",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "科威特",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "吉尔吉斯斯坦",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "拉脱维亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "黎巴嫩",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "莱索托",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "利比里亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "利比亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "列支敦士登",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "卢森堡",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "马达加斯加",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "马拉维",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "马尔代夫",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "马里",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "马耳他",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "毛里塔尼亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "毛里求斯",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "密克罗尼西亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "摩尔多瓦",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "摩纳哥",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "黑山",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "莫桑比克",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "纳米比亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "瑙鲁",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "尼加拉瓜",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "尼日尔",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "朝鲜",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "北马其顿",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "帕劳",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "巴勒斯坦",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "巴拿马",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "巴布亚新几内亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "巴拉圭",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "卢旺达",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "圣基茨和尼维斯",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "圣卢西亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "圣文森特",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "萨摩亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "圣马力诺",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "圣多美和普林西比",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "塞内加尔",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "塞舌尔",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "塞拉利昂",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "斯洛伐克",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "所罗门群岛",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "索马里",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "南苏丹",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "苏丹",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "苏里南",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "叙利亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "塔吉克斯坦",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "东帝汶",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "多哥",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "汤加",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "特立尼达和多巴哥",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "突尼斯",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "土库曼斯坦",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "图瓦卢",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "乌干达",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "乌克兰",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "瓦努阿图",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "梵蒂冈",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "委内瑞拉",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "也门",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "赞比亚",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 14,
+        "actual": 0,
+        "dims_filled": []
+      }
+    },
+    {
+      "country": "津巴布韦",
+      "tier": "B",
+      "dims": {
+        "D1": null,
+        "D2": null,
+        "D3": null,
+        "D4": null,
+        "D5": null,
+        "D6": null
+      },
+      "score": null,
+      "partial_score": null,
+      "band": null,
+      "hits": [],
+      "coverage": {
+        "target": 16,
+        "actual": 0,
+        "dims_filled": []
+      }
+    }
+  ],
+  "enterprise": {
+    "case": "安克创新 140W 氮化镓充电底座",
+    "snapshot_baseline": null,
+    "switch_p22_wifi": null,
+    "note": "企业档案与差异矩阵待确认后填，此处不预填数字"
+  },
+  "changes": {
+    "day": "2026-12-19",
+    "first_run": true,
+    "counts": {
+      "today": 427,
+      "prev": 0,
+      "added": 427,
+      "removed": 0,
+      "changed": 0
+    },
+    "added": [
+      {
+        "uid": "ofac_sdn:10128",
+        "title": "HIGHER INSTITUTE OF APPLIED SCIENCE AND TECHNOLOGY",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=10128"
+      },
+      {
+        "uid": "ofac_sdn:10129",
+        "title": "ELECTRONICS INSTITUTE",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=10129"
+      },
+      {
+        "uid": "ofac_sdn:11183",
+        "title": "SHIRAZ ELECTRONICS INDUSTRIES",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11183"
+      },
+      {
+        "uid": "ofac_sdn:11184",
+        "title": "IRAN ELECTRONICS INDUSTRIES",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11184"
+      },
+      {
+        "uid": "ofac_sdn:11533",
+        "title": "HONG KONG ELECTRONICS",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11533"
+      },
+      {
+        "uid": "ofac_sdn:11615",
+        "title": "ASCOTEC SCIENCE & TECHNOLOGY GMBH",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11615"
+      },
+      {
+        "uid": "ofac_sdn:11616",
+        "title": "BREYELLER STAHL TECHNOLOGY GMBH & CO. KG",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11616"
+      },
+      {
+        "uid": "ofac_sdn:12547",
+        "title": "GOLDI ELECTRONICS S.A.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12547"
+      },
+      {
+        "uid": "ofac_sdn:12584",
+        "title": "CONNECT TELECOM GENERAL TRADING LLC",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12584"
+      },
+      {
+        "uid": "ofac_sdn:12941",
+        "title": "IRAN CENTRIFUGE TECHNOLOGY COMPANY",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12941"
+      },
+      {
+        "uid": "ofac_sdn:12979",
+        "title": "GLOBAL TECHNOLOGY IMPORT & EXPORT, S.A. (GTI)",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12979"
+      },
+      {
+        "uid": "ofac_sdn:13062",
+        "title": "BOZTEPE, Omer",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13062"
+      },
+      {
+        "uid": "ofac_sdn:13116",
+        "title": "DEEP OFFSHORE TECHNOLOGY COMPANY, P.J.S.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13116"
+      },
+      {
+        "uid": "ofac_sdn:13119",
+        "title": "DATAK TELECOM",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13119"
+      },
+      {
+        "uid": "ofac_sdn:13152",
+        "title": "MALEK ASHTAR UNIVERSITY OF TECHNOLOGY",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13152"
+      },
+      {
+        "uid": "ofac_sdn:15098",
+        "title": "ADVANCED INFORMATION AND COMMUNICATION TECHNOLOGY CENTER",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15098"
+      },
+      {
+        "uid": "ofac_sdn:15148",
+        "title": "CENTER FOR INNOVATION AND TECHNOLOGY COOPERATION",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15148"
+      },
+      {
+        "uid": "ofac_sdn:15666",
+        "title": "KOREAN COMMITTEE FOR SPACE TECHNOLOGY",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15666"
+      },
+      {
+        "uid": "ofac_sdn:16520",
+        "title": "ADVANCE ELECTRICAL AND INDUSTRIAL TECHNOLOGIES SL",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=16520"
+      },
+      {
+        "uid": "ofac_sdn:16868",
+        "title": "JOINT STOCK COMPANY CONCERN RADIO ELECTRONIC TECHNOLOGIES",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=16868"
+      },
+      {
+        "uid": "ofac_sdn:17586",
+        "title": "DOURAN SOFTWARE TECHNOLOGIES",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=17586"
+      },
+      {
+        "uid": "ofac_sdn:18661",
+        "title": "KAIKAI TECHNOLOGY CO., LTD.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=18661"
+      },
+      {
+        "uid": "ofac_sdn:18770",
+        "title": "OPEN JOINT STOCK COMPANY RUSSIAN ELECTRONICS",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=18770"
+      },
+      {
+        "uid": "ofac_sdn:20202",
+        "title": "SUE RC 'FEODOSIA OPTICAL PLANT'",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=20202"
+      },
+      {
+        "uid": "ofac_sdn:21332",
+        "title": "SPECIAL TECHNOLOGY CENTER",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=21332"
+      },
+      {
+        "uid": "ofac_sdn:22255",
+        "title": "SYRIAN COMPANY FOR INFORMATION TECHNOLOGY",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22255"
+      },
+      {
+        "uid": "ofac_sdn:22905",
+        "title": "A+ ENGINEERING, ELECTRONICS & MEDIA PRINTING CO. LTD.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22905"
+      },
+      {
+        "uid": "ofac_sdn:23305",
+        "title": "BADJIE, Yankuba",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23305"
+      },
+      {
+        "uid": "ofac_sdn:23465",
+        "title": "GREEN WAVE TELECOMMUNICATION",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23465"
+      },
+      {
+        "uid": "ofac_sdn:23519",
+        "title": "HANA ELECTRONICS JVC",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23519"
+      },
+      {
+        "uid": "ofac_sdn:23763",
+        "title": "CHANG AN SHIPPING & TECHNOLOGY",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23763"
+      },
+      {
+        "uid": "ofac_sdn:24744",
+        "title": "ELECTRONICS KATRANGI TRADING",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24744"
+      },
+      {
+        "uid": "ofac_sdn:24750",
+        "title": "EKT SMART TECHNOLOGY",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24750"
+      },
+      {
+        "uid": "ofac_sdn:24755",
+        "title": "TOP TECHNOLOGIES SARL",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24755"
+      },
+      {
+        "uid": "ofac_sdn:24977",
+        "title": "YANBIAN SILVERSTAR NETWORK TECHNOLOGY CO., LTD.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24977"
+      },
+      {
+        "uid": "ofac_sdn:25477",
+        "title": "MARINE INFORMATION TECHNOLOGY DEVELOPMENT COMPANY",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=25477"
+      },
+      {
+        "uid": "ofac_sdn:25647",
+        "title": "ADVANCED TECHNOLOGIES COMPANY OF IRAN",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=25647"
+      },
+      {
+        "uid": "ofac_sdn:25662",
+        "title": "NUCLEAR SCIENCE AND TECHNOLOGY RESEARCH INSTITUTE",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=25662"
+      },
+      {
+        "uid": "ofac_sdn:26325",
+        "title": "QINSHENG PHARMACEUTICAL TECHNOLOGY CO., LTD.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26325"
+      },
+      {
+        "uid": "ofac_sdn:26465",
+        "title": "SMILE TECHNOLOGIES S.A.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26465"
+      },
+      {
+        "uid": "ofac_sdn:26468",
+        "title": "SMILE TECHNOLOGIES CANADA LTD",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26468"
+      },
+      {
+        "uid": "ofac_sdn:26529",
+        "title": "ANSAR INFORMATION TECHNOLOGY COMPANY",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26529"
+      },
+      {
+        "uid": "ofac_sdn:26557",
+        "title": "SHAHID SHOKRI SCIENCE AND TECHNOLOGY RESEARCH CENTER",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26557"
+      },
+      {
+        "uid": "ofac_sdn:26561",
+        "title": "SHEIKH BAHA'I SCIENCE AND TECHNOLOGY RESEARCH CENTER",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26561"
+      },
+      {
+        "uid": "ofac_sdn:26604",
+        "title": "SMILE TECHNOLOGIES S.A. LLC",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26604"
+      },
+      {
+        "uid": "ofac_sdn:27248",
+        "title": "DIMACO TECHNOLOGY, S.A.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=27248"
+      },
+      {
+        "uid": "ofac_sdn:27646",
+        "title": "GLOBAL UNITED BIOTECHNOLOGY INC.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=27646"
+      },
+      {
+        "uid": "ofac_sdn:27989",
+        "title": "ALLYRISE TECHNOLOGY GROUP CO., LIMITED",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=27989"
+      },
+      {
+        "uid": "ofac_sdn:29060",
+        "title": "ALEL TECHNOLOGIES LLC",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29060"
+      },
+      {
+        "uid": "ofac_sdn:29063",
+        "title": "LUZY TECHNOLOGIES LLC",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29063"
+      },
+      {
+        "uid": "ofac_sdn:29605",
+        "title": "JINGHO TECHNOLOGY CO. LIMITED",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29605"
+      },
+      {
+        "uid": "ofac_sdn:29794",
+        "title": "IRANIAN OIL PIPELINES AND TELECOMMUNICATION CO.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29794"
+      },
+      {
+        "uid": "ofac_sdn:30287",
+        "title": "NAZ TECHNOLOGY CO., LTD.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30287"
+      },
+      {
+        "uid": "ofac_sdn:30390",
+        "title": "INTERNATIONAL TRADE AND INDUSTRIAL TECHNOLOGY ITRITEC GMBH",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30390"
+      },
+      {
+        "uid": "ofac_sdn:30723",
+        "title": "STATE SCIENTIFIC RESEARCH INSTITUTE OF ORGANIC CHEMISTRY AND TECHNOLOGY",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30723"
+      },
+      {
+        "uid": "ofac_sdn:30754",
+        "title": "KAIFENG PINGMEI NEW CARBON MATERIALS TECHNOLOGY CO., LTD.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30754"
+      },
+      {
+        "uid": "ofac_sdn:30852",
+        "title": "RAZAVI INFORMATION AND COMMUNICATION TECHNOLOGY CO.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30852"
+      },
+      {
+        "uid": "ofac_sdn:32312",
+        "title": "HEBEI HUANHAO BIOTECHNOLOGY CO., LTD.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=32312"
+      },
+      {
+        "uid": "ofac_sdn:32391",
+        "title": "DJIBO, Ousmane Illiassou",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=32391"
+      },
+      {
+        "uid": "ofac_sdn:34179",
+        "title": "WUHAN YUANCHENG GONGCHUANG TECHNOLOGY CO., LTD.",
+        "src": "ofac_sdn",
+        "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34179"
+      }
+    ],
+    "removed": [],
+    "changed": []
+  },
+  "pending": {
+    "total": 4,
+    "sample": [
+      {
+        "country": "美国",
+        "tier": "A",
+        "dim": "D3",
+        "reason": "该维无在效源命中，指标值待补"
+      },
+      {
+        "country": "美国",
+        "tier": "A",
+        "dim": "D4",
+        "reason": "该维无在效源命中，指标值待补"
+      },
+      {
+        "country": "美国",
+        "tier": "A",
+        "dim": "D5",
+        "reason": "该维无在效源命中，指标值待补"
+      },
+      {
+        "country": "美国",
+        "tier": "A",
+        "dim": "D6",
+        "reason": "该维无在效源命中，指标值待补"
+      }
+    ],
+    "note": "缺维不补零、不推估，补齐后再进正式分"
+  }
+}

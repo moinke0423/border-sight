@@ -1,5 +1,30 @@
 # 二十二源登记表，逐源填：机构、类型、地址、抓取方式、频率、许可
 # 类型取值：法规原文 / 清单类 / 税率类 / 指数类 / 企业与判例
 # 另一份 19 项一次性源同表登记，frequency 写 once
+# 执行书 9.5 阶段 3：先接三个源（USTR 301、OFAC SDN、FCC 清单）
 
-sources: []
+sources:
+  - id: ustr301
+    name: USTR Section 301 调查
+    kind: 官方公告
+    ext: html
+    url: https://ustr.gov/issue-areas/enforcement/section-301-investigations
+    frequency: daily
+    license: 美国联邦政府作品，公有领域，转载须注明出处
+    family: 官方公告
+  - id: ofac_sdn
+    name: OFAC 特别指定国民与被封锁人员名单
+    kind: 清单类
+    ext: csv
+    url: https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
+    frequency: daily
+    license: 美国财政部公开发布，非商业研究与教学使用
+    family: 清单
+  - id: fcc_covered
+    name: FCC 涵盖清单
+    kind: 清单类
+    ext: html
+    url: https://www.fcc.gov/supplychain/coveredlist
+    frequency: daily
+    license: 美国联邦通信委员会公开信息，再发布条款待核
+    family: 清单

@@ -1,2 +1,157 @@
-# 发布：写快照、留六份历史、提交仓库
-pass
+# -*- coding: utf-8 -*-
+"""第六步 发布：写快照，留六份历史，写异动与采集健康。
+
+snapshot.json 六组字段（执行书 9.3，定稿不再增删）
+  meta      快照号、生成时刻、规则版本
+  index     综合指数与口径
+  countries 一百九十条关境记录，六维分、综合分、档位、命中规则清单
+  enterprise 企业算例
+  changes   今日异动
+  pending   待精算队列
+
+另写 data/health.json 供采集健康卡，不入六组字段，只说源的状态。
+"""
+
+import json
+import shutil
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+DATA = ROOT / "data"
+HIST = DATA / "snapshot"
+CST = timezone(timedelta(hours=8))
+KEEP = 6
+
+
+def load(p):
+    return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def dump(p, obj):
+    Path(p).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def main():
+    days = sorted([p.name for p in RAW.iterdir() if p.is_dir()])
+    if not days:
+        return 1
+    day = days[-1]
+    scores = load(RAW / day / "scores.json")
+    diff = load(RAW / day / "diff.json")
+    comp = load(RAW / day / "compiled.json")
+    fetch = load(RAW / day / "fetch_report.json")
+    parsed = load(RAW / day / "parsed.json")
+
+    snap_no = day.replace("-", ".")
+    now = datetime.now(CST).strftime("%Y-%m-%dT%H:%M:%S%z")
+
+    snapshot = {
+        "meta": {
+            "snapshot": snap_no,
+            "generated_at": now,
+            "rule_version": scores["rule_version"],
+            "days_of_pipeline": len(days),
+        },
+        "index": {
+            "global": scores["global"]["score"],
+            "n_scored": scores["global"]["n_scored"],
+            "n_total": scores["global"]["n_total"],
+            "method": scores["global"]["method"],
+            "note": scores["global"]["note"],
+        },
+        "countries": [
+            {
+                "country": r["country"],
+                "tier": r["tier"],
+                "dims": r["dims"],
+                "score": r["score"],
+                "partial_score": r["partial_score"],
+                "band": r["band"],
+                "hits": r["hits"],
+                "coverage": r["coverage"],
+            }
+            for r in scores["countries"]
+        ],
+        "enterprise": {
+            "case": "安克创新 140W 氮化镓充电底座",
+            "snapshot_baseline": None,
+            "switch_p22_wifi": None,
+            "note": "企业档案与差异矩阵待确认后填，此处不预填数字",
+        },
+        "changes": {
+            "day": day,
+            "first_run": diff["first_run"],
+            "counts": diff["counts"],
+            "added": diff["added"][:60],
+            "removed": diff["removed"][:60],
+            "changed": diff["changed"][:60],
+        },
+        "pending": {
+            "total": scores["pending_total"],
+            "sample": scores["pending"][:40],
+            "note": "缺维不补零、不推估，补齐后再进正式分",
+        },
+    }
+
+    # 旧快照留 .bak
+    cur = DATA / "snapshot.json"
+    if cur.exists():
+        shutil.copyfile(cur, DATA / "snapshot.json.bak")
+    dump(cur, snapshot)
+
+    # 历史快照留六份，按日排队
+    HIST.mkdir(parents=True, exist_ok=True)
+    dump(HIST / ("%s.json" % snap_no), snapshot)
+    olds = sorted(HIST.glob("*.json"))
+    for p in olds[:-KEEP]:
+        p.unlink()
+
+    # 今日异动单独一份，workflow 按此提交
+    dump(DATA / "changelog.json", {
+        "day": day,
+        "updated_at": now,
+        "first_run": diff["first_run"],
+        "counts": diff["counts"],
+        "added": diff["added"][:200],
+        "removed": diff["removed"][:200],
+        "changed": diff["changed"][:200],
+        "rule_version": comp["rule_version"],
+    })
+
+    # 采集健康
+    dump(DATA / "health.json", {
+        "day": day,
+        "checked_at": now,
+        "total": fetch["total"],
+        "ok": fetch["ok"],
+        "fail": fetch["fail"],
+        "items": [
+            {
+                "id": x["id"],
+                "name": x["name"],
+                "url": x["url"],
+                "ok": x["ok"],
+                "http": x.get("http"),
+                "bytes": x["bytes"],
+                "sha256": x["sha256"],
+                "fetched_at": x["fetched_at"],
+                "stale_hours": x.get("stale_hours"),
+                "reused": x.get("reused"),
+                "note": x.get("note", ""),
+                "error": x.get("error", ""),
+            }
+            for x in fetch["items"]
+        ],
+    })
+
+    print("发布：快照 %s，关境 %d，条目 %d，历史留 %d 份" % (
+        snap_no, len(snapshot["countries"]), len(parsed["items"]), len(list(HIST.glob('*.json')))))
+    print("  综合指数 %s（%d/%d 关境六维齐全）" % (
+        snapshot["index"]["global"], snapshot["index"]["n_scored"], snapshot["index"]["n_total"]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

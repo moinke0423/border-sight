@@ -1,3 +1,4 @@
 data/raw/
+data/snapshot.json.bak
 __pycache__/
 *.pyc

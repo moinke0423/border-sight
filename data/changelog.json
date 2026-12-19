@@ -1,1 +1,1217 @@
-{}
+{
+  "day": "2026-12-19",
+  "updated_at": "2026-12-19T21:04:13+0800",
+  "first_run": true,
+  "counts": {
+    "today": 427,
+    "prev": 0,
+    "added": 427,
+    "removed": 0,
+    "changed": 0
+  },
+  "added": [
+    {
+      "uid": "ofac_sdn:10128",
+      "title": "HIGHER INSTITUTE OF APPLIED SCIENCE AND TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=10128"
+    },
+    {
+      "uid": "ofac_sdn:10129",
+      "title": "ELECTRONICS INSTITUTE",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=10129"
+    },
+    {
+      "uid": "ofac_sdn:11183",
+      "title": "SHIRAZ ELECTRONICS INDUSTRIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11183"
+    },
+    {
+      "uid": "ofac_sdn:11184",
+      "title": "IRAN ELECTRONICS INDUSTRIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11184"
+    },
+    {
+      "uid": "ofac_sdn:11533",
+      "title": "HONG KONG ELECTRONICS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11533"
+    },
+    {
+      "uid": "ofac_sdn:11615",
+      "title": "ASCOTEC SCIENCE & TECHNOLOGY GMBH",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11615"
+    },
+    {
+      "uid": "ofac_sdn:11616",
+      "title": "BREYELLER STAHL TECHNOLOGY GMBH & CO. KG",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11616"
+    },
+    {
+      "uid": "ofac_sdn:12547",
+      "title": "GOLDI ELECTRONICS S.A.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12547"
+    },
+    {
+      "uid": "ofac_sdn:12584",
+      "title": "CONNECT TELECOM GENERAL TRADING LLC",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12584"
+    },
+    {
+      "uid": "ofac_sdn:12941",
+      "title": "IRAN CENTRIFUGE TECHNOLOGY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12941"
+    },
+    {
+      "uid": "ofac_sdn:12979",
+      "title": "GLOBAL TECHNOLOGY IMPORT & EXPORT, S.A. (GTI)",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12979"
+    },
+    {
+      "uid": "ofac_sdn:13062",
+      "title": "BOZTEPE, Omer",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13062"
+    },
+    {
+      "uid": "ofac_sdn:13116",
+      "title": "DEEP OFFSHORE TECHNOLOGY COMPANY, P.J.S.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13116"
+    },
+    {
+      "uid": "ofac_sdn:13119",
+      "title": "DATAK TELECOM",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13119"
+    },
+    {
+      "uid": "ofac_sdn:13152",
+      "title": "MALEK ASHTAR UNIVERSITY OF TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13152"
+    },
+    {
+      "uid": "ofac_sdn:15098",
+      "title": "ADVANCED INFORMATION AND COMMUNICATION TECHNOLOGY CENTER",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15098"
+    },
+    {
+      "uid": "ofac_sdn:15148",
+      "title": "CENTER FOR INNOVATION AND TECHNOLOGY COOPERATION",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15148"
+    },
+    {
+      "uid": "ofac_sdn:15666",
+      "title": "KOREAN COMMITTEE FOR SPACE TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15666"
+    },
+    {
+      "uid": "ofac_sdn:16520",
+      "title": "ADVANCE ELECTRICAL AND INDUSTRIAL TECHNOLOGIES SL",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=16520"
+    },
+    {
+      "uid": "ofac_sdn:16868",
+      "title": "JOINT STOCK COMPANY CONCERN RADIO ELECTRONIC TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=16868"
+    },
+    {
+      "uid": "ofac_sdn:17586",
+      "title": "DOURAN SOFTWARE TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=17586"
+    },
+    {
+      "uid": "ofac_sdn:18661",
+      "title": "KAIKAI TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=18661"
+    },
+    {
+      "uid": "ofac_sdn:18770",
+      "title": "OPEN JOINT STOCK COMPANY RUSSIAN ELECTRONICS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=18770"
+    },
+    {
+      "uid": "ofac_sdn:20202",
+      "title": "SUE RC 'FEODOSIA OPTICAL PLANT'",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=20202"
+    },
+    {
+      "uid": "ofac_sdn:21332",
+      "title": "SPECIAL TECHNOLOGY CENTER",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=21332"
+    },
+    {
+      "uid": "ofac_sdn:22255",
+      "title": "SYRIAN COMPANY FOR INFORMATION TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22255"
+    },
+    {
+      "uid": "ofac_sdn:22905",
+      "title": "A+ ENGINEERING, ELECTRONICS & MEDIA PRINTING CO. LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22905"
+    },
+    {
+      "uid": "ofac_sdn:23305",
+      "title": "BADJIE, Yankuba",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23305"
+    },
+    {
+      "uid": "ofac_sdn:23465",
+      "title": "GREEN WAVE TELECOMMUNICATION",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23465"
+    },
+    {
+      "uid": "ofac_sdn:23519",
+      "title": "HANA ELECTRONICS JVC",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23519"
+    },
+    {
+      "uid": "ofac_sdn:23763",
+      "title": "CHANG AN SHIPPING & TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23763"
+    },
+    {
+      "uid": "ofac_sdn:24744",
+      "title": "ELECTRONICS KATRANGI TRADING",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24744"
+    },
+    {
+      "uid": "ofac_sdn:24750",
+      "title": "EKT SMART TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24750"
+    },
+    {
+      "uid": "ofac_sdn:24755",
+      "title": "TOP TECHNOLOGIES SARL",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24755"
+    },
+    {
+      "uid": "ofac_sdn:24977",
+      "title": "YANBIAN SILVERSTAR NETWORK TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24977"
+    },
+    {
+      "uid": "ofac_sdn:25477",
+      "title": "MARINE INFORMATION TECHNOLOGY DEVELOPMENT COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=25477"
+    },
+    {
+      "uid": "ofac_sdn:25647",
+      "title": "ADVANCED TECHNOLOGIES COMPANY OF IRAN",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=25647"
+    },
+    {
+      "uid": "ofac_sdn:25662",
+      "title": "NUCLEAR SCIENCE AND TECHNOLOGY RESEARCH INSTITUTE",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=25662"
+    },
+    {
+      "uid": "ofac_sdn:26325",
+      "title": "QINSHENG PHARMACEUTICAL TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26325"
+    },
+    {
+      "uid": "ofac_sdn:26465",
+      "title": "SMILE TECHNOLOGIES S.A.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26465"
+    },
+    {
+      "uid": "ofac_sdn:26468",
+      "title": "SMILE TECHNOLOGIES CANADA LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26468"
+    },
+    {
+      "uid": "ofac_sdn:26529",
+      "title": "ANSAR INFORMATION TECHNOLOGY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26529"
+    },
+    {
+      "uid": "ofac_sdn:26557",
+      "title": "SHAHID SHOKRI SCIENCE AND TECHNOLOGY RESEARCH CENTER",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26557"
+    },
+    {
+      "uid": "ofac_sdn:26561",
+      "title": "SHEIKH BAHA'I SCIENCE AND TECHNOLOGY RESEARCH CENTER",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26561"
+    },
+    {
+      "uid": "ofac_sdn:26604",
+      "title": "SMILE TECHNOLOGIES S.A. LLC",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26604"
+    },
+    {
+      "uid": "ofac_sdn:27248",
+      "title": "DIMACO TECHNOLOGY, S.A.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=27248"
+    },
+    {
+      "uid": "ofac_sdn:27646",
+      "title": "GLOBAL UNITED BIOTECHNOLOGY INC.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=27646"
+    },
+    {
+      "uid": "ofac_sdn:27989",
+      "title": "ALLYRISE TECHNOLOGY GROUP CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=27989"
+    },
+    {
+      "uid": "ofac_sdn:29060",
+      "title": "ALEL TECHNOLOGIES LLC",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29060"
+    },
+    {
+      "uid": "ofac_sdn:29063",
+      "title": "LUZY TECHNOLOGIES LLC",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29063"
+    },
+    {
+      "uid": "ofac_sdn:29605",
+      "title": "JINGHO TECHNOLOGY CO. LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29605"
+    },
+    {
+      "uid": "ofac_sdn:29794",
+      "title": "IRANIAN OIL PIPELINES AND TELECOMMUNICATION CO.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29794"
+    },
+    {
+      "uid": "ofac_sdn:30287",
+      "title": "NAZ TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30287"
+    },
+    {
+      "uid": "ofac_sdn:30390",
+      "title": "INTERNATIONAL TRADE AND INDUSTRIAL TECHNOLOGY ITRITEC GMBH",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30390"
+    },
+    {
+      "uid": "ofac_sdn:30723",
+      "title": "STATE SCIENTIFIC RESEARCH INSTITUTE OF ORGANIC CHEMISTRY AND TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30723"
+    },
+    {
+      "uid": "ofac_sdn:30754",
+      "title": "KAIFENG PINGMEI NEW CARBON MATERIALS TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30754"
+    },
+    {
+      "uid": "ofac_sdn:30852",
+      "title": "RAZAVI INFORMATION AND COMMUNICATION TECHNOLOGY CO.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30852"
+    },
+    {
+      "uid": "ofac_sdn:32312",
+      "title": "HEBEI HUANHAO BIOTECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=32312"
+    },
+    {
+      "uid": "ofac_sdn:32391",
+      "title": "DJIBO, Ousmane Illiassou",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=32391"
+    },
+    {
+      "uid": "ofac_sdn:34179",
+      "title": "WUHAN YUANCHENG GONGCHUANG TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34179"
+    },
+    {
+      "uid": "ofac_sdn:34760",
+      "title": "SOVCOMBANK TECHNOLOGIES LIMITED LIABILITY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34760"
+    },
+    {
+      "uid": "ofac_sdn:35137",
+      "title": "0DAY TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35137"
+    },
+    {
+      "uid": "ofac_sdn:35259",
+      "title": "AO RUSSIAN HIGH TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35259"
+    },
+    {
+      "uid": "ofac_sdn:35937",
+      "title": "MOLECULAR ELECTRONICS RESEARCH INSTITUTE, JOINT STOCK COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35937"
+    },
+    {
+      "uid": "ofac_sdn:36369",
+      "title": "NECHIPORUK, Roman Viktorovich",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36369"
+    },
+    {
+      "uid": "ofac_sdn:36410",
+      "title": "JOINT STOCK COMPANY SBERBANK TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36410"
+    },
+    {
+      "uid": "ofac_sdn:36423",
+      "title": "LIMITED LIABILITY COMPANY DIGITAL TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36423"
+    },
+    {
+      "uid": "ofac_sdn:36428",
+      "title": "BANKRUPTCY TECHNOLOGY CENTER LIMITED LIABILITY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36428"
+    },
+    {
+      "uid": "ofac_sdn:37662",
+      "title": "JOINT STOCK COMPANY CORPORATION MOSCOW INSTITUTE OF HEAT TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37662"
+    },
+    {
+      "uid": "ofac_sdn:37685",
+      "title": "JOINT STOCK COMPANY CENTER OF RESEARCH AND TECHNOLOGY SERVICES DINAMIKA",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37685"
+    },
+    {
+      "uid": "ofac_sdn:37689",
+      "title": "JOINT STOCK COMPANY PRODUCTION ASSOCIATION URAL OPTICAL AND MECHANICAL PLANT NAMED AFTER E.S. YALAMOV",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37689"
+    },
+    {
+      "uid": "ofac_sdn:37791",
+      "title": "RT-PROJECT TECHNOLOGY OPEN JOINT STOCK COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37791"
+    },
+    {
+      "uid": "ofac_sdn:37877",
+      "title": "NAJEE TECHNOLOGY HOOSHMAND FATER LLC",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37877"
+    },
+    {
+      "uid": "ofac_sdn:38097",
+      "title": "JOINT STOCK COMPANY PROMISING INDUSTRIAL AND INFRASTRUCTURE TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38097"
+    },
+    {
+      "uid": "ofac_sdn:38136",
+      "title": "FEDERAL STATE BUDGETARY SCIENTIFIC INSTITUTION RESEARCH AND PRODUCTION COMPLEX TECHNOLOGY CENTER",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38136"
+    },
+    {
+      "uid": "ofac_sdn:38139",
+      "title": "JOINT STOCK COMPANY DESIGN TECHNOLOGY CENTER ELEKTRONIKA",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38139"
+    },
+    {
+      "uid": "ofac_sdn:38160",
+      "title": "JSC ZELENOGRAD NANOTECHNOLOGY CENTER",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38160"
+    },
+    {
+      "uid": "ofac_sdn:38222",
+      "title": "SKOLKOVO INSTITUTE OF SCIENCE AND TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38222"
+    },
+    {
+      "uid": "ofac_sdn:38316",
+      "title": "FEDERAL STATE INSTITUTION OF HIGHER VOCATIONAL EDUCATION MOSCOW INSTITUTE OF PHYSICS AND TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38316"
+    },
+    {
+      "uid": "ofac_sdn:38641",
+      "title": "SINNO ELECTRONICS CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38641"
+    },
+    {
+      "uid": "ofac_sdn:38796",
+      "title": "MILUR ELECTRONICS LLC",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38796"
+    },
+    {
+      "uid": "ofac_sdn:39139",
+      "title": "JOINT STOCK COMPANY ROSSIYSKIYE KOSMICHESKIYE SISTEMY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39139"
+    },
+    {
+      "uid": "ofac_sdn:39147",
+      "title": "FEDERAL STATE FINANCED INSTITUTION OF SCIENCE PHYSICS AND TECHNOLOGY INSTITUTE NAMED AFTER A. F. IOFFE OF THE RUSSIAN FEDERATION ACADEMY OF SCIENCES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39147"
+    },
+    {
+      "uid": "ofac_sdn:39148",
+      "title": "FEDERAL STATE FINANCED INSTITUTION OF SCIENCE PHYSICS AND TECHNOLOGY INSTITUTE NAMED AFTER K. A. VALIEVA OF THE RUSSIAN FEDERATION ACADEMY OF SCIENCES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39148"
+    },
+    {
+      "uid": "ofac_sdn:39178",
+      "title": "BAIKAL ELECTRONICS JSC",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39178"
+    },
+    {
+      "uid": "ofac_sdn:39180",
+      "title": "JSC MOSCOW CENTER OF SPARC TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39180"
+    },
+    {
+      "uid": "ofac_sdn:39182",
+      "title": "JSC ADDITIVE TECHNOLOGIES CENTER",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39182"
+    },
+    {
+      "uid": "ofac_sdn:39186",
+      "title": "RZHANOV INSTITUTE OF SEMICONDUCTOR PHYSICS SIBERIAN BRANCH OF RUSSIAN ACADEMY OF SCIENCES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39186"
+    },
+    {
+      "uid": "ofac_sdn:39187",
+      "title": "JOINT VENTURE QUANTUM TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39187"
+    },
+    {
+      "uid": "ofac_sdn:39188",
+      "title": "INTERNATIONAL CENTER FOR QUANTUM OPTICS AND QUANTUM TECHNOLOGIES LIMITED LIABILITY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39188"
+    },
+    {
+      "uid": "ofac_sdn:39702",
+      "title": "TECHNOLOGY BRIGHT INTERNATIONAL LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39702"
+    },
+    {
+      "uid": "ofac_sdn:39817",
+      "title": "ACCESS TECHNOLOGY TRADING L.L.C",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39817"
+    },
+    {
+      "uid": "ofac_sdn:40477",
+      "title": "CHANGSHA TIANYI SPACE SCIENCE AND TECHNOLOGY RESEARCH INSTITUTE CO. LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40477"
+    },
+    {
+      "uid": "ofac_sdn:40499",
+      "title": "TEXEL F.C.G. TECHNOLOGY 2100 LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40499"
+    },
+    {
+      "uid": "ofac_sdn:40914",
+      "title": "PSV TECHNOLOGIES LLC",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40914"
+    },
+    {
+      "uid": "ofac_sdn:41046",
+      "title": "FEDERAL STATE UNITARY ENTERPRISE FEDERAL CENTER OF DUAL TECHNOLOGIES SOYUZ",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41046"
+    },
+    {
+      "uid": "ofac_sdn:41068",
+      "title": "CLOSED JOINT STOCK COMPANY RSK TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41068"
+    },
+    {
+      "uid": "ofac_sdn:41121",
+      "title": "LIMITED LIABILITY COMPANY GARDA TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41121"
+    },
+    {
+      "uid": "ofac_sdn:41127",
+      "title": "GUILIN ALPHA RUBBER & PLASTICS TECHNOLOGY CO., LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41127"
+    },
+    {
+      "uid": "ofac_sdn:41134",
+      "title": "SHENZHEN CASPRO TECHNOLOGY CO., LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41134"
+    },
+    {
+      "uid": "ofac_sdn:41299",
+      "title": "WUHAN SHUOKANG BIOLOGICAL TECHNOLOGY CO., LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41299"
+    },
+    {
+      "uid": "ofac_sdn:41376",
+      "title": "YOULI TECHNOLOGY DEVELOPMENT CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41376"
+    },
+    {
+      "uid": "ofac_sdn:41380",
+      "title": "YASON ELECTRONICS TECHNOLOGY CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41380"
+    },
+    {
+      "uid": "ofac_sdn:41481",
+      "title": "DEFENSE TECHNOLOGY AND SCIENCE RESEARCH CENTER",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41481"
+    },
+    {
+      "uid": "ofac_sdn:41861",
+      "title": "KING-PAI TECHNOLOGY HK CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41861"
+    },
+    {
+      "uid": "ofac_sdn:41921",
+      "title": "STORM TECHNOLOGIES LIMITED LIABILITY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41921"
+    },
+    {
+      "uid": "ofac_sdn:41966",
+      "title": "PHOENIX ELECTRONICS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41966"
+    },
+    {
+      "uid": "ofac_sdn:42004",
+      "title": "TARGET ELECTRONICS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42004"
+    },
+    {
+      "uid": "ofac_sdn:42031",
+      "title": "LIMITED LIABILITY COMPANY USM TELECOM",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42031"
+    },
+    {
+      "uid": "ofac_sdn:42034",
+      "title": "INTERNATIONAL DIGITAL TECHNOLOGY CENTRE LIMITED LIABILITY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42034"
+    },
+    {
+      "uid": "ofac_sdn:42035",
+      "title": "AF TELECOM HOLDING LIMITED LIABILITY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42035"
+    },
+    {
+      "uid": "ofac_sdn:42068",
+      "title": "JSC NAUCHNO ISSLEDOVATELSKY I KONSTRUKTORSKY INSTITUT MONTAZHNOY TECHNOLOGY ATOMSTROY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42068"
+    },
+    {
+      "uid": "ofac_sdn:42075",
+      "title": "CHINA HEAD AEROSPACE TECHNOLOGY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42075"
+    },
+    {
+      "uid": "ofac_sdn:42084",
+      "title": "LIMITED LIABILITY COMPANY LAND TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42084"
+    },
+    {
+      "uid": "ofac_sdn:42326",
+      "title": "JOTRIN ELECTRONICS LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42326"
+    },
+    {
+      "uid": "ofac_sdn:42328",
+      "title": "VOHOM TECHNOLOGY HK CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42328"
+    },
+    {
+      "uid": "ofac_sdn:42356",
+      "title": "YINKE HK ELECTRONICS COMPANY LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42356"
+    },
+    {
+      "uid": "ofac_sdn:42723",
+      "title": "THE FEDERAL STATE UNITARY ENTERPRISE V.A. KARGIN SCIENTIFIC RESEARCH INSTITUTE OF CHEMISTRY AND TECHNOLOGY OF POLYMERS WITH A PILOT PRODUCTION PLANT",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42723"
+    },
+    {
+      "uid": "ofac_sdn:42942",
+      "title": "BEIJING SHINY NIGHTS TECHNOLOGY DEVELOPMENT CO., LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42942"
+    },
+    {
+      "uid": "ofac_sdn:43121",
+      "title": "LIMITED LIABILITY COMPANY SCIENTIFIC-PRODUCTION FIRM RADIO-ELECTRONIC TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43121"
+    },
+    {
+      "uid": "ofac_sdn:43144",
+      "title": "BEIJING LUCHENG WEIYE TECHNOLOGY DEVELOPMENT COMPANY LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43144"
+    },
+    {
+      "uid": "ofac_sdn:43195",
+      "title": "BEIJING XINGHUA HENGCHENG TECHNOLOGY DEVELOPMENT COMPANY LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43195"
+    },
+    {
+      "uid": "ofac_sdn:43196",
+      "title": "RUSATOM ADDITIVE TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43196"
+    },
+    {
+      "uid": "ofac_sdn:43286",
+      "title": "OCEAN ELECTRONICS LIMITED LIABILITY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43286"
+    },
+    {
+      "uid": "ofac_sdn:43287",
+      "title": "NEVA ELECTRONICS JOINT STOCK COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43287"
+    },
+    {
+      "uid": "ofac_sdn:43379",
+      "title": "CHINYONG INFORMATION TECHNOLOGY COOPERATION COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43379"
+    },
+    {
+      "uid": "ofac_sdn:43522",
+      "title": "ARVANCLOUD GLOBAL TECHNOLOGIES L.L.C.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43522"
+    },
+    {
+      "uid": "ofac_sdn:43537",
+      "title": "SUDAN MASTER TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43537"
+    },
+    {
+      "uid": "ofac_sdn:43999",
+      "title": "TECHNOLOGIES SYSTEMS AND COMPLEXES LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43999"
+    },
+    {
+      "uid": "ofac_sdn:44018",
+      "title": "SHENZHEN JIASIBO TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44018"
+    },
+    {
+      "uid": "ofac_sdn:44081",
+      "title": "INSTITUTE OF LASER PHYSICS OF THE SIBERIAN BRANCH OF THE RUSSIAN ACADEMY OF SCIENCES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44081"
+    },
+    {
+      "uid": "ofac_sdn:44083",
+      "title": "CLOSED JOINT STOCK COMPANY SUPERCONDUCTING NANOTECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44083"
+    },
+    {
+      "uid": "ofac_sdn:44298",
+      "title": "JOINT STOCK COMPANY AVIATION ELECTRONICS AND COMMUNICATION SYSTEMS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44298"
+    },
+    {
+      "uid": "ofac_sdn:44320",
+      "title": "JOINT STOCK COMPANY ASTROPHYSIKA NATIONAL CENTRE OF LASER SYSTEMS AND COMPLEXES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44320"
+    },
+    {
+      "uid": "ofac_sdn:44521",
+      "title": "BCI TECHNOLOGIES C.A.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44521"
+    },
+    {
+      "uid": "ofac_sdn:45348",
+      "title": "JIANGSU BANGDEYA NEW MATERIAL TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45348"
+    },
+    {
+      "uid": "ofac_sdn:45351",
+      "title": "XINGTAI DONG CHUANG NEW MATERIAL TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45351"
+    },
+    {
+      "uid": "ofac_sdn:45357",
+      "title": "DALI RF TECHNOLOGY CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45357"
+    },
+    {
+      "uid": "ofac_sdn:45358",
+      "title": "NANXIGU TECHNOLOGY CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45358"
+    },
+    {
+      "uid": "ofac_sdn:45379",
+      "title": "HANHONG PHARMACEUTICAL TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45379"
+    },
+    {
+      "uid": "ofac_sdn:45380",
+      "title": "HEBEI GUANLANG BIOTECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45380"
+    },
+    {
+      "uid": "ofac_sdn:45396",
+      "title": "HEBEI GUANLANG BIOTECHNOLOGY CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45396"
+    },
+    {
+      "uid": "ofac_sdn:45408",
+      "title": "QINGDAO CEMO TECHNOLOGY DEVELOP CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45408"
+    },
+    {
+      "uid": "ofac_sdn:45589",
+      "title": "GAZPROMNEFT SCIENCE AND TECHNOLOGY CENTRE LIMITED LIABILITY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45589"
+    },
+    {
+      "uid": "ofac_sdn:45591",
+      "title": "IRS LASER TECHNOLOGY LIMITED LIABILITY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45591"
+    },
+    {
+      "uid": "ofac_sdn:45701",
+      "title": "ICGOO ELECTRONICS LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45701"
+    },
+    {
+      "uid": "ofac_sdn:45706",
+      "title": "ENGINEERING CENTER OF INNOVATIVE TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45706"
+    },
+    {
+      "uid": "ofac_sdn:45716",
+      "title": "GENERAL TECHNOLOGY LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45716"
+    },
+    {
+      "uid": "ofac_sdn:45717",
+      "title": "BEIJING LUO LUO TECHNOLOGY DEVELOPMENT CO LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45717"
+    },
+    {
+      "uid": "ofac_sdn:45753",
+      "title": "LIMITED LIABILITY COMPANY I MACHINE TECHNOLOGY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45753"
+    },
+    {
+      "uid": "ofac_sdn:45761",
+      "title": "JSC IQB TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45761"
+    },
+    {
+      "uid": "ofac_sdn:45768",
+      "title": "LIMITED COMPANY LASER SYSTEMS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45768"
+    },
+    {
+      "uid": "ofac_sdn:45769",
+      "title": "LLC SPC LASERS AND APPARATUS TM",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45769"
+    },
+    {
+      "uid": "ofac_sdn:45771",
+      "title": "ADVANCED INDUSTRIAL TECHNOLOGIES GMBH",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45771"
+    },
+    {
+      "uid": "ofac_sdn:45784",
+      "title": "JACBAC TECHNOLOGY DIS TICARET LIMITED SIRKETI",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45784"
+    },
+    {
+      "uid": "ofac_sdn:45829",
+      "title": "CHINA TALY AVIATION TECHNOLOGIES CORP.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45829"
+    },
+    {
+      "uid": "ofac_sdn:45891",
+      "title": "BEIJING JIAHEHENGDE TECHNOLOGY COMPANY LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45891"
+    },
+    {
+      "uid": "ofac_sdn:45892",
+      "title": "BEIJING SHANGYIXIANDA TECHNOLOGY COMPANY LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45892"
+    },
+    {
+      "uid": "ofac_sdn:45920",
+      "title": "LIMITED LIABILITY COMPANY SPUTNIK ELECTRONICS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45920"
+    },
+    {
+      "uid": "ofac_sdn:45933",
+      "title": "LIMITED LIABILITY COMPANY NANOCHIP",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45933"
+    },
+    {
+      "uid": "ofac_sdn:45936",
+      "title": "LIMITED LIABILITY COMPANY N CHIP MSK",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45936"
+    },
+    {
+      "uid": "ofac_sdn:45943",
+      "title": "LLC LASER COMPONENTS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45943"
+    },
+    {
+      "uid": "ofac_sdn:45950",
+      "title": "LIMITED LIABILITY COMPANY SCIENTIFIC PRODUCTION COMPANY ELECTRONIC OPTICAL AND MECHANICAL SYSTEMS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45950"
+    },
+    {
+      "uid": "ofac_sdn:45975",
+      "title": "NEWAY TECHNOLOGIES LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45975"
+    },
+    {
+      "uid": "ofac_sdn:46022",
+      "title": "LIMITED LIABILITY COMPANY KISMET TELECOM INFRASTRUCTURE",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46022"
+    },
+    {
+      "uid": "ofac_sdn:46028",
+      "title": "LIMITED LIABILITY COMPANY KISMET TELECOM INFRASTRUCTURE 2",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46028"
+    },
+    {
+      "uid": "ofac_sdn:46054",
+      "title": "LIMITED LIABILITY COMPANY NEW TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46054"
+    },
+    {
+      "uid": "ofac_sdn:46592",
+      "title": "MICRO ELECTRONICS TECHNOLOGIES PTE LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46592"
+    },
+    {
+      "uid": "ofac_sdn:46627",
+      "title": "IMAXCHIP TECHNOLOGY CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46627"
+    },
+    {
+      "uid": "ofac_sdn:46633",
+      "title": "WUHAN GLOBAL SENSOR TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46633"
+    },
+    {
+      "uid": "ofac_sdn:46650",
+      "title": "JIANGXI LIANSHENG TECHNOLOGY CO., LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46650"
+    },
+    {
+      "uid": "ofac_sdn:46659",
+      "title": "OPEN JOINT STOCK COMPANY RIKOR ELECTRONICS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46659"
+    },
+    {
+      "uid": "ofac_sdn:46669",
+      "title": "CHANG GUANG SATELLITE TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46669"
+    },
+    {
+      "uid": "ofac_sdn:46677",
+      "title": "LIMITED LIABILITY COMPANY DM TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46677"
+    },
+    {
+      "uid": "ofac_sdn:46680",
+      "title": "BEIJING YUNZE TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46680"
+    },
+    {
+      "uid": "ofac_sdn:46692",
+      "title": "JOINT STOCK COMPANY KRASNOZNAMENSK SEMICONDUCTORS FACTORY ARSENAL",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46692"
+    },
+    {
+      "uid": "ofac_sdn:46695",
+      "title": "LIMITED LIABILITY COMPANY PRIUS ELECTRONICS",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46695"
+    },
+    {
+      "uid": "ofac_sdn:46697",
+      "title": "IZZITION E-TECHNOLOGY CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46697"
+    },
+    {
+      "uid": "ofac_sdn:46700",
+      "title": "LIMITED LIABILITY COMPANY NORTHERN TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46700"
+    },
+    {
+      "uid": "ofac_sdn:46712",
+      "title": "C&I SEMICONDUCTORS CO LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46712"
+    },
+    {
+      "uid": "ofac_sdn:46718",
+      "title": "LIMITED LIABILITY COMPANY CHIPDEVICE",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46718"
+    },
+    {
+      "uid": "ofac_sdn:46719",
+      "title": "UNITED ELECTRONICS GROUP COMPANY LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46719"
+    },
+    {
+      "uid": "ofac_sdn:46721",
+      "title": "LIMITED LIABILITY COMPANY MODERN CONVERSION TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46721"
+    },
+    {
+      "uid": "ofac_sdn:46724",
+      "title": "LASERCHIPS FZCO",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46724"
+    },
+    {
+      "uid": "ofac_sdn:46725",
+      "title": "UU INNOVATION TECHNOLOGY CO LTD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46725"
+    },
+    {
+      "uid": "ofac_sdn:46730",
+      "title": "SHENG CORE TECHNOLOGY CO LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46730"
+    },
+    {
+      "uid": "ofac_sdn:46733",
+      "title": "ROBOTRONIX SEMICONDUCTORS LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46733"
+    },
+    {
+      "uid": "ofac_sdn:46736",
+      "title": "TURKIK UNION DIGITAL TECHNOLOGY TRANSFORMATION OFFICE INCORPORATED COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46736"
+    },
+    {
+      "uid": "ofac_sdn:46779",
+      "title": "RESEARCH AND TECHNOLOGICAL INSTITUTE OF OPTICAL MATERIALS ALL RUSSIA SCIENTIFIC CENTER SI VAVILOV STATE OPTICAL INSTITUTE",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46779"
+    },
+    {
+      "uid": "ofac_sdn:46809",
+      "title": "EUROPEAN TRADING TECHNOLOGY B.V.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46809"
+    },
+    {
+      "uid": "ofac_sdn:46823",
+      "title": "TECHNOLOGY 5 CO., LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46823"
+    },
+    {
+      "uid": "ofac_sdn:46913",
+      "title": "KAVAN ELECTRONICS BEHRAD LIMITED LIABILITY COMPANY",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46913"
+    },
+    {
+      "uid": "ofac_sdn:46920",
+      "title": "DIRAC TECHNOLOGY HK LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46920"
+    },
+    {
+      "uid": "ofac_sdn:46921",
+      "title": "INTEGRATED SCIENTIFIC MICROWAVE TECHNOLOGY SDN BHD",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46921"
+    },
+    {
+      "uid": "ofac_sdn:47356",
+      "title": "DULING TECHNOLOGY HK LIMITED",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47356"
+    },
+    {
+      "uid": "ofac_sdn:47368",
+      "title": "WUHAN TONGSHENG TECHNOLOGY CO., LTD.",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47368"
+    },
+    {
+      "uid": "ofac_sdn:47392",
+      "title": "JOINT STOCK COMPANY RESEARCH AND PRODUCTION ASSOCIATION RUSSIAN BASIC INFORMATION TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47392"
+    },
+    {
+      "uid": "ofac_sdn:47393",
+      "title": "LIMITED LIABILITY COMPANY SMARTS QUANTTELECOM",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47393"
+    },
+    {
+      "uid": "ofac_sdn:47514",
+      "title": "CENTER OF DIGITAL TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47514"
+    },
+    {
+      "uid": "ofac_sdn:47544",
+      "title": "LIMITED LIABILITY COMPANY IT1 TECHNOLOGIES",
+      "src": "ofac_sdn",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47544"
+    }
+  ],
+  "removed": [],
+  "changed": [],
+  "rule_version": "1.1"
+}
