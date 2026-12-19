@@ -1,440 +1,461 @@
 {
- "version": "1.0",
- "meta_rule_count": 43,
- "instantiation": {
-  "method": "(法域 × 目的国 × HS8 × 措施类型) 展开",
-  "estimated_instances": 2400
- },
- "rules": [
-  {
-   "id": "US-301-L1",
-   "name": "301 清单 1（25%）",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 60,
-   "source_family": "USTR 301 List1",
-   "review_days": 30
+  "version": "1.1",
+  "meta_rule_count": 43,
+  "instantiation": {
+    "method": "(法域 × 目的国 × HS8 × 措施类型) 展开",
+    "estimated_instances": 2400
   },
-  {
-   "id": "US-301-L2",
-   "name": "301 清单 2（25%）",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 60,
-   "source_family": "USTR 301 List2",
-   "review_days": 30
-  },
-  {
-   "id": "US-301-L3",
-   "name": "301 清单 3（25%）",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 60,
-   "source_family": "USTR 301 List3",
-   "review_days": 30
-  },
-  {
-   "id": "US-301-L4A",
-   "name": "301 清单 4A（7.5%）",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 44,
-   "source_family": "USTR 301 List4A",
-   "review_days": 30
-  },
-  {
-   "id": "US-301-REVIEW",
-   "name": "301 四年复审加征",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 60,
-   "source_family": "USTR 2024 FRN",
-   "review_days": 30
-  },
-  {
-   "id": "US-301-FL",
-   "name": "301 强迫劳动关税（12.5%）",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 52,
-   "source_family": "9903.05.31",
-   "review_days": 15
-  },
-  {
-   "id": "US-301-EXCL",
-   "name": "301 产品排除",
-   "jur": "US",
-   "dim": "D1",
-   "action": "exempt",
-   "severity": 0,
-   "source_family": "USTR 排除公告",
-   "review_days": 15
-  },
-  {
-   "id": "US-301-OVER",
-   "name": "301 产能过剩调查（拟议）",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 35,
-   "source_family": "91 FR 77956",
-   "review_days": 30
-  },
-  {
-   "id": "US-122-SUR",
-   "name": "122 条款全球附加税",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 35,
-   "source_family": "Trade Act §122",
-   "review_days": 15
-  },
-  {
-   "id": "US-232-STEEL",
-   "name": "232 钢铝铜 50%",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 75,
-   "source_family": "Procl. 232",
-   "review_days": 30
-  },
-  {
-   "id": "US-232-AUTO",
-   "name": "232 汽车及零部件 25%",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 55,
-   "source_family": "Procl. 232 auto",
-   "review_days": 30
-  },
-  {
-   "id": "US-232-CHIP",
-   "name": "232 半导体及衍生",
-   "jur": "US",
-   "dim": "D3",
-   "action": "tariff",
-   "severity": 60,
-   "source_family": "BIS 232 chip",
-   "review_days": 30
-  },
-  {
-   "id": "US-TAR-MFN",
-   "name": "MFN 基准税率",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 20,
-   "source_family": "HTSUS Col.1",
-   "review_days": 90
-  },
-  {
-   "id": "US-AD-CVD",
-   "name": "反倾销/反补贴令",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 70,
-   "source_family": "ITC AD/CVD",
-   "review_days": 30
-  },
-  {
-   "id": "US-FCC-15",
-   "name": "FCC Part 15 设备授权",
-   "jur": "US",
-   "dim": "D1",
-   "action": "license",
-   "severity": 45,
-   "source_family": "47 CFR Part 15",
-   "review_days": 90
-  },
-  {
-   "id": "US-FCC-COMP",
-   "name": "含清单企业逻辑芯片不予授权",
-   "jur": "US",
-   "dim": "D3",
-   "action": "ban",
-   "severity": 95,
-   "source_family": "FCC 26-50",
-   "review_days": 30
-  },
-  {
-   "id": "US-FCC-ROUTER-BAN",
-   "name": "外国产路由器类别禁令",
-   "jur": "US",
-   "dim": "D2",
-   "action": "ban",
-   "severity": 98,
-   "source_family": "FCC Covered List 2026-03-23",
-   "review_days": 15
-  },
-  {
-   "id": "US-FCC-UAS",
-   "name": "外国产无人机列入清单",
-   "jur": "US",
-   "dim": "D2",
-   "action": "ban",
-   "severity": 92,
-   "source_family": "FCC Covered List 2025-12",
-   "review_days": 15
-  },
-  {
-   "id": "US-NDAA-889",
-   "name": "NDAA 889 视频监控禁令",
-   "jur": "US",
-   "dim": "D2",
-   "action": "ban",
-   "severity": 85,
-   "source_family": "FY19 NDAA §889",
-   "review_days": 90
-  },
-  {
-   "id": "US-ENTITY-LIST",
-   "name": "BIS 实体清单",
-   "jur": "US",
-   "dim": "D3",
-   "action": "ban",
-   "severity": 100,
-   "source_family": "EAR Supp.4 Part744",
-   "review_days": 7
-  },
-  {
-   "id": "US-EAR-5A002",
-   "name": "加密物项出口管制",
-   "jur": "US",
-   "dim": "D3",
-   "action": "license",
-   "severity": 70,
-   "source_family": "EAR 5A002",
-   "review_days": 90
-  },
-  {
-   "id": "US-EAR-DEMINIMIS",
-   "name": "美国成分 25% 规则",
-   "jur": "US",
-   "dim": "D3",
-   "action": "license",
-   "severity": 55,
-   "source_family": "EAR §734.4",
-   "review_days": 180
-  },
-  {
-   "id": "US-OFAC-SDN",
-   "name": "SDN 制裁名单",
-   "jur": "US",
-   "dim": "D2",
-   "action": "ban",
-   "severity": 100,
-   "source_family": "OFAC SDN",
-   "review_days": 7
-  },
-  {
-   "id": "US-UFLPA",
-   "name": "涉疆强迫劳动进口禁令",
-   "jur": "US",
-   "dim": "D2",
-   "action": "detention",
-   "severity": 80,
-   "source_family": "UFLPA",
-   "review_days": 30
-  },
-  {
-   "id": "US-DG-UN383",
-   "name": "锂电池危险品运输",
-   "jur": "US",
-   "dim": "D4",
-   "action": "obligation",
-   "severity": 55,
-   "source_family": "49 CFR / IATA DGR",
-   "review_days": 180
-  },
-  {
-   "id": "US-LOWVALUE",
-   "name": "低值豁免终止",
-   "jur": "US",
-   "dim": "D1",
-   "action": "obligation",
-   "severity": 30,
-   "source_family": "EO 14324 (2025-08)",
-   "review_days": 180
-  },
-  {
-   "id": "US-IP-337",
-   "name": "337 知识产权排除令",
-   "jur": "US",
-   "dim": "D5",
-   "action": "ban",
-   "severity": 75,
-   "source_family": "19 U.S.C. §1337",
-   "review_days": 30
-  },
-  {
-   "id": "US-IOR",
-   "name": "进口商记录人（IOR）资格",
-   "jur": "US",
-   "dim": "D6",
-   "action": "obligation",
-   "severity": 40,
-   "source_family": "19 CFR / 2027 新规",
-   "review_days": 90
-  },
-  {
-   "id": "EU-RED",
-   "name": "无线电设备指令 RED",
-   "jur": "EU",
-   "dim": "D1",
-   "action": "license",
-   "severity": 45,
-   "source_family": "2014/53/EU",
-   "review_days": 180
-  },
-  {
-   "id": "EU-GPSR",
-   "name": "通用产品安全法规",
-   "jur": "EU",
-   "dim": "D5",
-   "action": "obligation",
-   "severity": 40,
-   "source_family": "EU 2023/988",
-   "review_days": 180
-  },
-  {
-   "id": "EU-BATT-REG",
-   "name": "电池法规碳足迹与回收",
-   "jur": "EU",
-   "dim": "D4",
-   "action": "obligation",
-   "severity": 60,
-   "source_family": "EU 2023/1542",
-   "review_days": 180
-  },
-  {
-   "id": "EU-AI-ACT",
-   "name": "人工智能法案",
-   "jur": "EU",
-   "dim": "D2",
-   "action": "obligation",
-   "severity": 65,
-   "source_family": "EU 2024/1689",
-   "review_days": 90
-  },
-  {
-   "id": "EU-GDPR",
-   "name": "数据保护与跨境传输",
-   "jur": "EU",
-   "dim": "D2",
-   "action": "obligation",
-   "severity": 55,
-   "source_family": "GDPR",
-   "review_days": 180
-  },
-  {
-   "id": "EU-CBAM",
-   "name": "碳边境调节（间接影响）",
-   "jur": "EU",
-   "dim": "D4",
-   "action": "obligation",
-   "severity": 25,
-   "source_family": "EU 2023/956",
-   "review_days": 180
-  },
-  {
-   "id": "EU-TARIC",
-   "name": "TARIC 归类与反倾销",
-   "jur": "EU",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 55,
-   "source_family": "TARIC",
-   "review_days": 30
-  },
-  {
-   "id": "IN-BIS",
-   "name": "BIS 强制注册（CRS）",
-   "jur": "IN",
-   "dim": "D1",
-   "action": "license",
-   "severity": 65,
-   "source_family": "BIS CRS",
-   "review_days": 60
-  },
-  {
-   "id": "IN-DGFT",
-   "name": "DGFT 进出口政策与许可",
-   "jur": "IN",
-   "dim": "D1",
-   "action": "license",
-   "severity": 55,
-   "source_family": "DGFT FTP",
-   "review_days": 60
-  },
-  {
-   "id": "IN-SCOMET",
-   "name": "SCOMET 两用物项",
-   "jur": "IN",
-   "dim": "D3",
-   "action": "license",
-   "severity": 70,
-   "source_family": "SCOMET List",
-   "review_days": 90
-  },
-  {
-   "id": "IN-TARIFF",
-   "name": "印度关税与附加税",
-   "jur": "IN",
-   "dim": "D1",
-   "action": "tariff",
-   "severity": 50,
-   "source_family": "CBIC",
-   "review_days": 60
-  },
-  {
-   "id": "SEA-CUSTOMS",
-   "name": "东南亚海关与认证（分国）",
-   "jur": "SEA",
-   "dim": "D1",
-   "action": "license",
-   "severity": 45,
-   "source_family": "各国海关/认证机构",
-   "review_days": 60
-  },
-  {
-   "id": "CN-EXP-CTRL",
-   "name": "中国出口管制与两用物项",
-   "jur": "CN",
-   "dim": "D3",
-   "action": "license",
-   "severity": 60,
-   "source_family": "出口管制法/两用清单",
-   "review_days": 60
-  },
-  {
-   "id": "GLOBAL-INCOTERM",
-   "name": "贸易术语与责任划分",
-   "jur": "GLOBAL",
-   "dim": "D5",
-   "action": "obligation",
-   "severity": 30,
-   "source_family": "Incoterms 2020",
-   "review_days": 365
-  },
-  {
-   "id": "US-PORT-SUR",
-   "name": "旺季附加费与码头操作费（物流成本项）",
-   "jur": "US",
-   "dim": "D4",
-   "action": "cost",
-   "severity": 20,
-   "source_family": "船公司公告 / 港口费率表",
-   "review_days": 30
-  }
- ]
+  "rules": [
+    {
+      "id": "US-301-L1",
+      "name": "301 清单 1（25%）",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 60,
+      "source_family": "USTR 301 List1",
+      "review_days": 30
+    },
+    {
+      "id": "US-301-L2",
+      "name": "301 清单 2（25%）",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 60,
+      "source_family": "USTR 301 List2",
+      "review_days": 30
+    },
+    {
+      "id": "US-301-L3",
+      "name": "301 清单 3（25%）",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 60,
+      "source_family": "USTR 301 List3",
+      "review_days": 30
+    },
+    {
+      "id": "US-301-L4A",
+      "name": "301 清单 4A（7.5%）",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 44,
+      "source_family": "USTR 301 List4A",
+      "review_days": 30
+    },
+    {
+      "id": "US-301-REVIEW",
+      "name": "301 四年复审加征",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 60,
+      "source_family": "USTR 2024 FRN",
+      "review_days": 30
+    },
+    {
+      "id": "US-301-FL",
+      "name": "301 强迫劳动关税（12.5%）",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 52,
+      "source_family": "9903.05.31",
+      "review_days": 15
+    },
+    {
+      "id": "US-301-EXCL",
+      "name": "301 产品排除",
+      "jur": "US",
+      "dim": "D1",
+      "action": "exempt",
+      "severity": 0,
+      "source_family": "USTR 排除公告",
+      "review_days": 15
+    },
+    {
+      "id": "US-301-OVER",
+      "name": "301 产能过剩调查（拟议）",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 35,
+      "source_family": "91 FR 77956",
+      "review_days": 30
+    },
+    {
+      "id": "US-122-SUR",
+      "name": "122 条款全球附加税",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 35,
+      "source_family": "Trade Act §122",
+      "review_days": 15
+    },
+    {
+      "id": "US-232-STEEL",
+      "name": "232 钢铝铜 50%",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 75,
+      "source_family": "Procl. 232",
+      "review_days": 30
+    },
+    {
+      "id": "US-232-AUTO",
+      "name": "232 汽车及零部件 25%",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 55,
+      "source_family": "Procl. 232 auto",
+      "review_days": 30
+    },
+    {
+      "id": "US-232-CHIP",
+      "name": "232 半导体及衍生",
+      "jur": "US",
+      "dim": "D3",
+      "action": "tariff",
+      "severity": 60,
+      "source_family": "BIS 232 chip",
+      "review_days": 30
+    },
+    {
+      "id": "US-TAR-MFN",
+      "name": "MFN 基准税率",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 20,
+      "source_family": "HTSUS Col.1",
+      "review_days": 90
+    },
+    {
+      "id": "US-AD-CVD",
+      "name": "反倾销/反补贴令",
+      "jur": "US",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 70,
+      "source_family": "ITC AD/CVD",
+      "review_days": 30
+    },
+    {
+      "id": "US-FCC-15",
+      "name": "FCC Part 15 设备授权",
+      "jur": "US",
+      "dim": "D1",
+      "action": "license",
+      "severity": 45,
+      "source_family": "47 CFR Part 15",
+      "review_days": 90
+    },
+    {
+      "id": "US-FCC-COMP",
+      "name": "含清单实体逻辑组件不予授权",
+      "jur": "US",
+      "dim": "D3",
+      "action": "ban",
+      "severity": 95,
+      "source_family": "FCC 26-50（91 FR 57798）",
+      "review_days": 30,
+      "basis": "47 CFR 2.903(a)、2.939(e)；FCC 26-50 第三报告与命令，ET Docket 21-232，2026-07-22 通过，2026-10-13 生效",
+      "effective_from": "2026-10-13",
+      "predicate": "点名实体（华为含海思等子公司、中兴、海能达、海康、大华、卡巴斯基）生产的逻辑组件AND 该组件属 logic-bearing（数字技术每秒逾 9000 个时序脉冲，或以射频能量做计算、存储、传输；机壳、紧固件、电阻、普通导线、裸电芯等无源件除外，软件与固件不在范围内）AND 整机类比成立（若该实体自己生产这台整机也会被禁）AND 申请日不早于 2026-10-13AND 未取得 DoW 或 DHS 条件批准",
+      "scope_note": "只管新申请与组件变更，存量授权不追溯；按产地整类入列的路由器、无人机、逆变器、机器人不走本条",
+      "source": "https://www.federalregister.gov/documents/2026/09/11/2026-18535/"
+    },
+    {
+      "id": "US-FCC-ROUTER-BAN",
+      "name": "外国产消费级路由器类别禁令",
+      "jur": "US",
+      "dim": "D2",
+      "action": "ban",
+      "severity": 98,
+      "source_family": "FCC Covered List 2026-03-23（DA 26-278）",
+      "review_days": 15,
+      "basis": "Secure Networks Act §2(a)；2026-03-20 国家安全认定；47 CFR 1.50002(a)、1.50003",
+      "effective_from": "2026-03-23",
+      "predicate": "路由器产地为外国（含制造、组装、设计、开发在境外）AND 属消费级路由（NIST IR 8425A：主要供住宅使用、用户可自行安装）AND 未取得 DoW 或 DHS 条件批准",
+      "scope_note": "按产地整类入列，不触发针对点名实体的组件规则；条件批准可撤销并附持续披露义务",
+      "source": "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf"
+    },
+    {
+      "id": "US-FCC-UAS",
+      "name": "外国产无人机及关键部件类别禁令",
+      "jur": "US",
+      "dim": "D2",
+      "action": "ban",
+      "severity": 92,
+      "source_family": "FCC Covered List 2025-12-22（DA 25-1086）",
+      "review_days": 15,
+      "basis": "Secure Networks Act §2(a)；FY2025 NDAA §1709(a)(1)，Pub. L. 118-159",
+      "effective_from": "2025-12-22",
+      "predicate": "无人机整机或关键部件产地为外国AND 未列入 DCMA Blue UAS 清单或不符合 Buy American 国内最终产品（豁免期至 2028-01-01）AND 非玩具无人机及其含外国产部件的型号（2026-06-15 起豁免）AND 未取得 DoW 或 DHS 条件批准",
+      "scope_note": "§1709(a)(1) 点名大疆、道通，并延伸至其子公司、关联方、合资方与技术授权对象",
+      "source": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf"
+    },
+    {
+      "id": "US-NDAA-889",
+      "name": "视频监控与电信设备清单禁令（NDAA §889(f)(3) 定义）",
+      "jur": "US",
+      "dim": "D2",
+      "action": "ban",
+      "severity": 85,
+      "source_family": "Secure Networks Act §2(a)",
+      "review_days": 90,
+      "basis": "Secure and Trusted Communications Networks Act of 2019 §2(a)，47 U.S.C. §1601；定义源 NDAA FY2019 §889(f)(3)(B)；设备授权禁令依 Secure Equipment Act of 2021，实施于 47 CFR 2.939(e)。§889(a)(b) 的 Part A/B 是联邦采购禁令，不适用于私营企业",
+      "effective_from": "2021-03-12",
+      "predicate": "厂商属海能达、海康、大华及其子公司与关联方AND 设备属视频监控设备或电信设备AND 该设备需取得 FCC 设备授权（美国市场销售即需）AND 未取得 DoW 或 DHS 条件批准",
+      "scope_note": "清单原文对 §889(f)(3)(B) 类条目列明国家安全用途，2022 年 Secure Equipment Act 实施后扩展至全部设备授权申请",
+      "source": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+    },
+    {
+      "id": "US-ENTITY-LIST",
+      "name": "BIS 实体清单",
+      "jur": "US",
+      "dim": "D3",
+      "action": "ban",
+      "severity": 100,
+      "source_family": "EAR Supp.4 Part744",
+      "review_days": 7
+    },
+    {
+      "id": "US-EAR-5A002",
+      "name": "加密物项出口管制",
+      "jur": "US",
+      "dim": "D3",
+      "action": "license",
+      "severity": 70,
+      "source_family": "EAR 5A002",
+      "review_days": 90
+    },
+    {
+      "id": "US-EAR-DEMINIMIS",
+      "name": "美国成分 25% 规则",
+      "jur": "US",
+      "dim": "D3",
+      "action": "license",
+      "severity": 55,
+      "source_family": "EAR §734.4",
+      "review_days": 180
+    },
+    {
+      "id": "US-OFAC-SDN",
+      "name": "SDN 制裁名单",
+      "jur": "US",
+      "dim": "D2",
+      "action": "ban",
+      "severity": 100,
+      "source_family": "OFAC SDN",
+      "review_days": 7
+    },
+    {
+      "id": "US-UFLPA",
+      "name": "涉疆强迫劳动进口禁令",
+      "jur": "US",
+      "dim": "D2",
+      "action": "detention",
+      "severity": 80,
+      "source_family": "UFLPA",
+      "review_days": 30
+    },
+    {
+      "id": "US-DG-UN383",
+      "name": "锂电池危险品运输",
+      "jur": "US",
+      "dim": "D4",
+      "action": "obligation",
+      "severity": 55,
+      "source_family": "49 CFR / IATA DGR",
+      "review_days": 180
+    },
+    {
+      "id": "US-LOWVALUE",
+      "name": "低值豁免终止",
+      "jur": "US",
+      "dim": "D1",
+      "action": "obligation",
+      "severity": 30,
+      "source_family": "EO 14324 (2025-08)",
+      "review_days": 180
+    },
+    {
+      "id": "US-IP-337",
+      "name": "337 知识产权排除令",
+      "jur": "US",
+      "dim": "D5",
+      "action": "ban",
+      "severity": 75,
+      "source_family": "19 U.S.C. §1337",
+      "review_days": 30
+    },
+    {
+      "id": "US-IOR",
+      "name": "进口商记录人（IOR）资格",
+      "jur": "US",
+      "dim": "D6",
+      "action": "obligation",
+      "severity": 40,
+      "source_family": "19 CFR / 2027 新规",
+      "review_days": 90
+    },
+    {
+      "id": "EU-RED",
+      "name": "无线电设备指令 RED",
+      "jur": "EU",
+      "dim": "D1",
+      "action": "license",
+      "severity": 45,
+      "source_family": "2014/53/EU",
+      "review_days": 180
+    },
+    {
+      "id": "EU-GPSR",
+      "name": "通用产品安全法规",
+      "jur": "EU",
+      "dim": "D5",
+      "action": "obligation",
+      "severity": 40,
+      "source_family": "EU 2023/988",
+      "review_days": 180
+    },
+    {
+      "id": "EU-BATT-REG",
+      "name": "电池法规碳足迹与回收",
+      "jur": "EU",
+      "dim": "D4",
+      "action": "obligation",
+      "severity": 60,
+      "source_family": "EU 2023/1542",
+      "review_days": 180
+    },
+    {
+      "id": "EU-AI-ACT",
+      "name": "人工智能法案",
+      "jur": "EU",
+      "dim": "D2",
+      "action": "obligation",
+      "severity": 65,
+      "source_family": "EU 2024/1689",
+      "review_days": 90
+    },
+    {
+      "id": "EU-GDPR",
+      "name": "数据保护与跨境传输",
+      "jur": "EU",
+      "dim": "D2",
+      "action": "obligation",
+      "severity": 55,
+      "source_family": "GDPR",
+      "review_days": 180
+    },
+    {
+      "id": "EU-CBAM",
+      "name": "碳边境调节（间接影响）",
+      "jur": "EU",
+      "dim": "D4",
+      "action": "obligation",
+      "severity": 25,
+      "source_family": "EU 2023/956",
+      "review_days": 180
+    },
+    {
+      "id": "EU-TARIC",
+      "name": "TARIC 归类与反倾销",
+      "jur": "EU",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 55,
+      "source_family": "TARIC",
+      "review_days": 30
+    },
+    {
+      "id": "IN-BIS",
+      "name": "BIS 强制注册（CRS）",
+      "jur": "IN",
+      "dim": "D1",
+      "action": "license",
+      "severity": 65,
+      "source_family": "BIS CRS",
+      "review_days": 60
+    },
+    {
+      "id": "IN-DGFT",
+      "name": "DGFT 进出口政策与许可",
+      "jur": "IN",
+      "dim": "D1",
+      "action": "license",
+      "severity": 55,
+      "source_family": "DGFT FTP",
+      "review_days": 60
+    },
+    {
+      "id": "IN-SCOMET",
+      "name": "SCOMET 两用物项",
+      "jur": "IN",
+      "dim": "D3",
+      "action": "license",
+      "severity": 70,
+      "source_family": "SCOMET List",
+      "review_days": 90
+    },
+    {
+      "id": "IN-TARIFF",
+      "name": "印度关税与附加税",
+      "jur": "IN",
+      "dim": "D1",
+      "action": "tariff",
+      "severity": 50,
+      "source_family": "CBIC",
+      "review_days": 60
+    },
+    {
+      "id": "SEA-CUSTOMS",
+      "name": "东南亚海关与认证（分国）",
+      "jur": "SEA",
+      "dim": "D1",
+      "action": "license",
+      "severity": 45,
+      "source_family": "各国海关/认证机构",
+      "review_days": 60
+    },
+    {
+      "id": "CN-EXP-CTRL",
+      "name": "中国出口管制与两用物项",
+      "jur": "CN",
+      "dim": "D3",
+      "action": "license",
+      "severity": 60,
+      "source_family": "出口管制法/两用清单",
+      "review_days": 60
+    },
+    {
+      "id": "GLOBAL-INCOTERM",
+      "name": "贸易术语与责任划分",
+      "jur": "GLOBAL",
+      "dim": "D5",
+      "action": "obligation",
+      "severity": 30,
+      "source_family": "Incoterms 2020",
+      "review_days": 365
+    },
+    {
+      "id": "US-PORT-SUR",
+      "name": "旺季附加费与码头操作费（物流成本项）",
+      "jur": "US",
+      "dim": "D4",
+      "action": "cost",
+      "severity": 20,
+      "source_family": "船公司公告 / 港口费率表",
+      "review_days": 30
+    }
+  ],
+  "rule_note": "四条 FCC 相关规则已补依据与谓词；条数仍为四十三"
 }

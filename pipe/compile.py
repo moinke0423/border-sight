@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 """第四步 编译：把条目按源到规则的映射折成命中表，白名单字段自动改，规则版本加一。
 
-白名单四类：税率、生效日、失效日、清单条目。当前三个源落在清单条目一类，
-命中即改，其余三类等对应源接入后按同一套写法加进来。
+白名单四类：税率、生效日、失效日、清单条目。当前三个源落在清单条目一类。
+
+FCC 清单分两种绑定，不能混：
+  点名实体（华为、中兴、海能达、海康、大华、卡巴斯基）→ 组件规则与视频监控禁令
+  按产地整类（路由器、无人机及关键部件）→ 类别禁令，不走组件规则
 """
 
 import json
@@ -11,19 +14,36 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 
-# 源到元规则：一条源命中，意味着这几条规则在该法域生效
 RULE_OF_SOURCE = {
     "ustr301": ["US-301-L1", "US-301-L2", "US-301-L3", "US-301-L4A", "US-301-REVIEW"],
     "ofac_sdn": ["US-OFAC-SDN"],
-    "fcc_covered": ["US-FCC-COMP", "US-NDAA-889"],
 }
 
-# 法域代码到关境中文名，评分时按关境取规则
+# 点名实体：其生产的逻辑组件进组件规则
+FCC_NAMED = ["huawei", "华为", "hisilicon", "海思", "zte", "中兴", "hytera", "海能达",
+             "hikvision", "海康", "dahua", "大华", "kaspersky", "卡巴斯基"]
+# 视频监控三家：进 §889(f)(3)(B) 定义的清单禁令
+FCC_VIDEO = ["hytera", "海能达", "hikvision", "海康", "dahua", "大华"]
+
 JUR_TO_COUNTRY = {"US": "美国", "EU": "欧盟", "IN": "印度", "CN": "中国", "SEA": "东南亚", "GLOBAL": "全球"}
 
 
 def load(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def fcc_rules(it):
+    t = (it.get("title", "") + " " + it.get("equipment_class", "")).lower()
+    out = []
+    if "路由器" in t or "router" in t:
+        out.append("US-FCC-ROUTER-BAN")
+    if "无人机" in t or "无人航空" in t or "uas" in t:
+        out.append("US-FCC-UAS")
+    if any(k in t for k in FCC_NAMED):
+        out.append("US-FCC-COMP")
+    if any(k in t for k in FCC_VIDEO):
+        out.append("US-NDAA-889")
+    return out
 
 
 def main():
@@ -35,47 +55,55 @@ def main():
     meta = load(ROOT / "data" / "rules_meta.json")
     rules = {r["id"]: r for r in meta["rules"]}
 
-    # 按源归拢条目，并判断是否涉华
     by_src = {}
     for it in parsed["items"]:
         by_src.setdefault(it["src"], []).append(it)
 
     hits, changed = [], []
+
+    def add(rid, ev, cond, kind=""):
+        r = rules.get(rid)
+        if not r or not ev:
+            return
+        hits.append({
+            "rule": rid,
+            "name": r["name"],
+            "jur": r["jur"],
+            "country": JUR_TO_COUNTRY.get(r["jur"], r["jur"]),
+            "dim": r["dim"],
+            "action": r["action"],
+            "severity": r["severity"],
+            "condition": cond,
+            "field": "清单条目",
+            "kind": kind,
+            "evidence": [{"uid": x["uid"], "title": x["title"], "url": x.get("url", "")} for x in ev[:12]],
+            "n_evidence": len(ev),
+        })
+        changed.append({"rule": rid, "field": "清单条目", "n": len(ev), "day": day})
+
+    # 官方公告与制裁名单
     for src, rids in RULE_OF_SOURCE.items():
         items = by_src.get(src, [])
         if not items:
             continue
         if src == "ustr301":
-            ev = [x for x in items if "中国" in x.get("countries", [])]
-            cond = "涉华 301 调查在册"
-        elif src == "ofac_sdn":
-            ev = items
-            cond = "SDN 名单含涉华或科技实体"
+            ev, cond = [x for x in items if "中国" in x.get("countries", [])], "涉华 301 调查在册"
         else:
-            ev = items
-            cond = "涵盖清单有条目"
-        if not ev:
-            continue
+            ev, cond = items, "SDN 名单含涉华或科技实体"
         for rid in rids:
-            r = rules.get(rid)
-            if not r:
-                continue
-            hits.append({
-                "rule": rid,
-                "name": r["name"],
-                "jur": r["jur"],
-                "country": JUR_TO_COUNTRY.get(r["jur"], r["jur"]),
-                "dim": r["dim"],
-                "action": r["action"],
-                "severity": r["severity"],
-                "condition": cond,
-                "field": "清单条目",
-                "evidence": [{"uid": x["uid"], "title": x["title"], "url": x.get("url", "")} for x in ev[:12]],
-                "n_evidence": len(ev),
-            })
-            changed.append({"rule": rid, "field": "清单条目", "n": len(ev), "day": day})
+            add(rid, ev, cond)
 
-    # 规则版本加一：有命中变动才动
+    # FCC 涵盖清单：按条目判规则，同规则合并证据
+    fcc_items = by_src.get("fcc_covered", [])
+    if fcc_items:
+        bucket = {}
+        for it in fcc_items:
+            for rid in fcc_rules(it):
+                bucket.setdefault(rid, []).append(it)
+        for rid, ev in bucket.items():
+            kinds = sorted({x.get("kind", "") for x in ev})
+            add(rid, ev, "涵盖清单在册条目：" + "、".join(kinds), "、".join(kinds))
+
     base = meta.get("version", "1.0")
     try:
         major, minor = base.split(".")[:2]
@@ -94,6 +122,8 @@ def main():
     (RAW / day / "compiled.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("编译：命中规则 %d 条，规则版本 %s" % (len(hits), out["rule_version"]))
+    for h in hits:
+        print("  %-20s %s%s 分 %s  证据 %d 条" % (h["rule"], h["country"], h["dim"], h["severity"], h["n_evidence"]))
     return 0
 
 

@@ -152,31 +152,63 @@ def parse_ofac(path, keep_all_limit=0):
     return relevant, bad, total
 
 
-def parse_fcc(path):
-    """FCC 涵盖清单：原文常被拦，页面解析留待可访问时启用"""
-    if not path.exists():
-        return [], [{"why": "原文缺失（抓取被拒）"}]
-    raw = path.read_bytes()
-    doc = html.fromstring(raw)
+def parse_fcc(day_dir):
+    """FCC 涵盖清单：当日页面抓不到时，读 data/annual 下的清单 JSON 兜底，并记数据日期。
+
+    兜底文件由人工核对后落盘，字段含厂商、类别、入列日、法条依据、公告号与三 C 覆盖判定。
+    """
+    p = day_dir / "fcc_covered.html"
+    if p.exists():
+        doc = html.fromstring(p.read_bytes())
+        items = []
+        for tr in doc.xpath("//table//tr"):
+            cells = [clean(c.text_content()) for c in tr.xpath("./td|./th")]
+            if len(cells) < 2:
+                continue
+            name = cells[0]
+            if not name or len(name) < 3:
+                continue
+            items.append({
+                "uid": "fcc_covered:" + h(name),
+                "src": "fcc_covered",
+                "title": name,
+                "url": "https://www.fcc.gov/supplychain/coveredlist",
+                "countries": ["美国"],
+                "kind": "涵盖清单",
+                "date": None,
+                "hash": h("|".join(cells)),
+            })
+        return items, [], {"from": "当日页面", "row_count": len(items)}
+
+    j = ROOT / "data" / "annual" / "fcc_covered_list.json"
+    if not j.exists():
+        return [], [{"why": "原文与兜底清单都缺失"}], {}
+
+    d = json.loads(j.read_text(encoding="utf-8"))
     items = []
-    for tr in doc.xpath("//table//tr"):
-        cells = [clean(c.text_content()) for c in tr.xpath("./td|./th")]
-        if len(cells) < 2:
-            continue
-        name = cells[0]
-        if not name or len(name) < 3:
-            continue
+    for r in d.get("rows", []):
+        cls = r.get("equipment_class", "")
+        kind = "整类入列" if ("整类" in cls or "按产地" in cls) else "点名实体"
         items.append({
-            "uid": "fcc_covered:" + h(name),
+            "uid": "fcc_covered:" + r["id"],
             "src": "fcc_covered",
-            "title": name,
-            "url": "https://www.fcc.gov/supplychain/coveredlist",
+            "title": "%s（%s）" % (r.get("vendor_zh", ""), r.get("vendor_en", "")),
+            "url": r.get("source", ""),
             "countries": ["美国"],
-            "kind": "涵盖清单",
-            "date": None,
-            "hash": h("|".join(cells)),
+            "kind": kind,
+            "date": r.get("listed_date") or None,
+            "equipment_class": cls,
+            "covers_3c": r.get("covers_consumer_3c", ""),
+            "basis": r.get("legal_basis", ""),
+            "doc_no": r.get("fcc_doc_no", ""),
+            "hash": h("%s|%s|%s" % (r.get("id"), r.get("listed_date"), cls)),
         })
-    return items, []
+    note = {
+        "from": "兜底清单", "file": "data/annual/fcc_covered_list.json",
+        "page_last_updated": d.get("meta", {}).get("page_last_updated"),
+        "row_count": len(items),
+    }
+    return items, [], note
 
 
 def main():
@@ -213,12 +245,16 @@ def main():
         stats["ofac_sdn"] = 0
         print("  ofac_sdn 原文缺失")
 
-    p = day / "fcc_covered.html"
-    it, bad = parse_fcc(p)
+    it, bad, fcc_note = parse_fcc(day)
     items += it
     review += bad
     stats["fcc_covered"] = len(it)
-    print("  fcc      条目 %d" % len(it))
+    stats["fcc_note"] = fcc_note
+    if fcc_note.get("from") == "兜底清单":
+        print("  fcc      条目 %d（当日页面被拒，用兜底清单，页面末次更新 %s）" % (
+            len(it), fcc_note.get("page_last_updated")))
+    else:
+        print("  fcc      条目 %d（%s）" % (len(it), fcc_note.get("from", "无数据")))
 
     out = {"day": day.name, "items": items, "review": review, "stats": stats}
     (day / "parsed.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
