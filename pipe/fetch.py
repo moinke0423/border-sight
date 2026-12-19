@@ -158,15 +158,18 @@ def fetch_one(src, day, day_dir):
 
 def main():
     sources = load_sources()
+    daily = [s for s in sources if s.get("frequency") != "once"]
+    once = [s for s in sources if s.get("frequency") == "once"]
     d = now()
     day = d.strftime("%Y-%m-%d")
     day_dir = RAW / day
     day_dir.mkdir(parents=True, exist_ok=True)
 
     reuse = os.environ.get("BS_REUSE") == "1"
-    print("抓取开始 %s，共 %d 源%s" % (iso(d), len(sources), "（当日已抓则沿用）" if reuse else ""))
+    print("抓取开始 %s，每日 %d 源，一次性 %d 项不在此跑%s" % (
+        iso(d), len(daily), len(once), "（当日已抓则沿用）" if reuse else ""))
     items = []
-    for i, src in enumerate(sources):
+    for i, src in enumerate(daily):
         sid = src["id"]
         ext = src.get("ext", "html")
         body = day_dir / ("%s.%s" % (sid, ext))

@@ -28,3 +28,19 @@ sources:
     frequency: daily
     license: 美国联邦通信委员会公开信息，再发布条款待核
     family: 清单
+  - id: wgi
+    name: 世界银行全球治理指标
+    kind: 指数类
+    ext: xlsx
+    url: https://www.worldbank.org/content/dam/sites/govindicators/doc/wgidataset_with_sourcedata-2026.xlsx
+    frequency: once
+    license: 世界银行开放数据，CC BY 4.0，须署名
+    family: 指数
+  - id: lpi
+    name: 世界银行物流绩效指数
+    kind: 指数类
+    ext: zip
+    url: https://databankfiles.worldbank.org/public/ddpext_download/LPI_CSV.zip
+    frequency: once
+    license: 世界银行开放数据，CC BY 4.0，须署名
+    family: 指数
