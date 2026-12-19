@@ -29,9 +29,15 @@ IND_SPEC = {
     "C-02": {"higher": False, "cuts": [30, 45, 60, 75]},
     "F-02": {"higher": False, "cuts": [30, 40, 55, 70]},
     "L-01": {"higher": False, "cuts": [2, 2.6, 3.2, 3.8]},
+    "L-02": {"higher": False, "cuts": [10, 25, 45, 70]},
 }
 # 直接取值型：观测值本身已是 0-100 风险分
 IND_RAW = {"E-02"}
+# 命中即满分型：观测值为计数，大于零记一百，为零记零
+# G-02 暂不列入：实体清单条目数衡量的是该国被美国制裁的实体数量，属对美摩擦度，
+# 不等于进入该国市场的管制风险。德国 27 条、阿联酋 209 条同样记满分会失真。
+# 数据已入库备查，等 D2 有第三项指标后再定是否以摩擦度口径单列。
+IND_HIT = set()
 ANCH = [20, 40, 60, 78, 90]
 
 
@@ -60,6 +66,8 @@ def ind_score(iid, v):
         return None
     if iid in IND_RAW:
         return round(v, 1)
+    if iid in IND_HIT:
+        return 100.0 if v > 0 else 0.0
     s = IND_SPEC.get(iid)
     if not s:
         return None
