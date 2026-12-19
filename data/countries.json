@@ -1,0 +1,2260 @@
+{
+ "version": "1.0",
+ "A_count": 80,
+ "B_count": 110,
+ "total": 190,
+ "A": [
+  {
+   "country": "印度",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "缅甸",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "俄罗斯",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "越南",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "巴基斯坦",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "阿根廷",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "尼日利亚",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "孟加拉国",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "墨西哥",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "老挝",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "土耳其",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "柬埔寨",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "斯里兰卡",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "埃及",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "厄瓜多尔",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "哥伦比亚",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "印度尼西亚",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "肯尼亚",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "南非",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "美国",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "加纳",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "秘鲁",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "巴西",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "哈萨克斯坦",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "泰国",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "摩洛哥",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "以色列",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "沙特阿拉伯",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "阿联酋",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "卡塔尔",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "智利",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "匈牙利",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "马来西亚",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "韩国",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "罗马尼亚",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "意大利",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "乌拉圭",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "波兰",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "希腊",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "日本",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "捷克",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "西班牙",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "葡萄牙",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "比利时",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "德国",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "荷兰",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "英国",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "奥地利",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "加拿大",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "爱尔兰",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "法国",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "澳大利亚",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "瑞典",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "芬兰",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "瑞士",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "新加坡",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "丹麦",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "新西兰",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "挪威",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "中国香港",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "乌兹别克斯坦",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "蒙古",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "尼泊尔",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "文莱",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "约旦",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "阿曼",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "巴林",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "伊拉克",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "塞尔维亚",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "保加利亚",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "克罗地亚",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "立陶宛",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "爱沙尼亚",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "斯洛文尼亚",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "埃塞俄比亚",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "坦桑尼亚",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "安哥拉",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "科特迪瓦",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "危地马拉",
+   "tier": "A",
+   "coverage_target": 24,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  },
+  {
+   "country": "多米尼加",
+   "tier": "A",
+   "coverage_target": 22,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "HTS/TARIC",
+    "LPI",
+    "WGI",
+    "官方公报"
+   ]
+  }
+ ],
+ "B": [
+  {
+   "country": "阿富汗",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "阿尔巴尼亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "阿尔及利亚",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "安道尔",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "亚美尼亚",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "阿塞拜疆",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "巴哈马",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "巴巴多斯",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "白俄罗斯",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "伯利兹",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "贝宁",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "不丹",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "玻利维亚",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "波黑",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "博茨瓦纳",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "布基纳法索",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "布隆迪",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "佛得角",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "喀麦隆",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "中非",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "乍得",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "刚果(布)",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "刚果(金)",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "哥斯达黎加",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "古巴",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "吉布提",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "多米尼克",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "萨尔瓦多",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "赤道几内亚",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "厄立特里亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "斐济",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "加蓬",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "冈比亚",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "格鲁吉亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "格林纳达",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "几内亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "几内亚比绍",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "圭亚那",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "海地",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "洪都拉斯",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "冰岛",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "伊朗",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "牙买加",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "基里巴斯",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "科索沃",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "科威特",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "吉尔吉斯斯坦",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "拉脱维亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "黎巴嫩",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "莱索托",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "利比里亚",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "利比亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "列支敦士登",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "卢森堡",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "马达加斯加",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "马拉维",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "马尔代夫",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "马里",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "马耳他",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "毛里塔尼亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "毛里求斯",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "密克罗尼西亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "摩尔多瓦",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "摩纳哥",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "黑山",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "莫桑比克",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "纳米比亚",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "瑙鲁",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "尼加拉瓜",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "尼日尔",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "朝鲜",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "北马其顿",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "帕劳",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "巴勒斯坦",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "巴拿马",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "巴布亚新几内亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "巴拉圭",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "卢旺达",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "圣基茨和尼维斯",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "圣卢西亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "圣文森特",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "萨摩亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "圣马力诺",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "圣多美和普林西比",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "塞内加尔",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "塞舌尔",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "塞拉利昂",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "斯洛伐克",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "所罗门群岛",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "索马里",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "南苏丹",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "苏丹",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "苏里南",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "叙利亚",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "塔吉克斯坦",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "东帝汶",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "多哥",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "汤加",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "特立尼达和多巴哥",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "突尼斯",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "土库曼斯坦",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "图瓦卢",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "乌干达",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "乌克兰",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "瓦努阿图",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "梵蒂冈",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "委内瑞拉",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "也门",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "赞比亚",
+   "tier": "B",
+   "coverage_target": 14,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  },
+  {
+   "country": "津巴布韦",
+   "tier": "B",
+   "coverage_target": 16,
+   "coverage_actual": null,
+   "sources": [
+    "TRAINS",
+    "LPI",
+    "WGI"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1644 @@
+{
+ "version": "1.3",
+ "generated": "2026-12-19",
+ "counts": {
+  "L1": 6,
+  "L2": 22,
+  "L3": 71
+ },
+ "nodes": [
+  {
+   "id": "M",
+   "level": 1,
+   "name": "M 移动终端",
+   "parent": null,
+   "rules": []
+  },
+  {
+   "id": "M1",
+   "level": 2,
+   "name": "M1 智能手机",
+   "parent": "M",
+   "hts_us": "8517.13.00",
+   "rules": [
+    "US-301-L3",
+    "US-TAR-MFN",
+    "US-FCC-15",
+    "EU-RED"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE-RED",
+    "UN38.3"
+   ]
+  },
+  {
+   "id": "M1.1",
+   "level": 3,
+   "name": "M1.1 5G 旗舰",
+   "parent": "M1",
+   "hts_us": "8517.13.00",
+   "rules": [
+    "US-301-L3",
+    "US-TAR-MFN",
+    "US-FCC-15",
+    "EU-RED"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE-RED",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "M1.2",
+   "level": 3,
+   "name": "M1.2 中端 5G",
+   "parent": "M1",
+   "hts_us": "8517.13.00",
+   "rules": [
+    "US-301-L3",
+    "US-TAR-MFN",
+    "US-FCC-15",
+    "EU-RED"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE-RED",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "M1.3",
+   "level": 3,
+   "name": "M1.3 4G 入门",
+   "parent": "M1",
+   "hts_us": "8517.13.00",
+   "rules": [
+    "US-301-L3",
+    "US-TAR-MFN",
+    "US-FCC-15",
+    "EU-RED"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE-RED",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "M1.4",
+   "level": 3,
+   "name": "M1.4 三防/行业机",
+   "parent": "M1",
+   "hts_us": "8517.13.00",
+   "rules": [
+    "US-301-L3",
+    "US-TAR-MFN",
+    "US-FCC-15",
+    "EU-RED"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE-RED",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "M2",
+   "level": 2,
+   "name": "M2 卫星与对讲终端",
+   "parent": "M",
+   "hts_us": "8525.60 / 8517.14",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "CN-EXP-CTRL"
+   ],
+   "certs": [
+    "FCC ID",
+    "型号核准"
+   ]
+  },
+  {
+   "id": "M2.1",
+   "level": 3,
+   "name": "M2.1 卫星通信终端",
+   "parent": "M2",
+   "hts_us": "8525.60 / 8517.14",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "CN-EXP-CTRL"
+   ],
+   "certs": [
+    "FCC ID",
+    "型号核准"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "M2.2",
+   "level": 3,
+   "name": "M2.2 公网对讲机",
+   "parent": "M2",
+   "hts_us": "8525.60 / 8517.14",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "CN-EXP-CTRL"
+   ],
+   "certs": [
+    "FCC ID",
+    "型号核准"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "M2.3",
+   "level": 3,
+   "name": "M2.3 模拟对讲机",
+   "parent": "M2",
+   "hts_us": "8525.60 / 8517.14",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "CN-EXP-CTRL"
+   ],
+   "certs": [
+    "FCC ID",
+    "型号核准"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C",
+   "level": 1,
+   "name": "C 计算与显示",
+   "parent": null,
+   "rules": []
+  },
+  {
+   "id": "C1",
+   "level": 2,
+   "name": "C1 笔记本电脑",
+   "parent": "C",
+   "hts_us": "8471.30.01",
+   "rules": [
+    "US-301-L3",
+    "US-301-L4A",
+    "US-FCC-15",
+    "US-232-CHIP"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE-EMC",
+    "能效"
+   ]
+  },
+  {
+   "id": "C1.1",
+   "level": 3,
+   "name": "C1.1 轻薄本",
+   "parent": "C1",
+   "hts_us": "8471.30.01",
+   "rules": [
+    "US-301-L3",
+    "US-301-L4A",
+    "US-FCC-15",
+    "US-232-CHIP"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE-EMC",
+    "能效"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C1.2",
+   "level": 3,
+   "name": "C1.2 游戏本",
+   "parent": "C1",
+   "hts_us": "8471.30.01",
+   "rules": [
+    "US-301-L3",
+    "US-301-L4A",
+    "US-FCC-15",
+    "US-232-CHIP"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE-EMC",
+    "能效"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C1.3",
+   "level": 3,
+   "name": "C1.3 二合一",
+   "parent": "C1",
+   "hts_us": "8471.30.01",
+   "rules": [
+    "US-301-L3",
+    "US-301-L4A",
+    "US-FCC-15",
+    "US-232-CHIP"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE-EMC",
+    "能效"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C2",
+   "level": 2,
+   "name": "C2 平板电脑",
+   "parent": "C",
+   "hts_us": "8471.30.01",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE"
+   ]
+  },
+  {
+   "id": "C2.1",
+   "level": 3,
+   "name": "C2.1 11 寸以下",
+   "parent": "C2",
+   "hts_us": "8471.30.01",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C2.2",
+   "level": 3,
+   "name": "C2.2 11–13 寸",
+   "parent": "C2",
+   "hts_us": "8471.30.01",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C2.3",
+   "level": 3,
+   "name": "C2.3 13 寸以上",
+   "parent": "C2",
+   "hts_us": "8471.30.01",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C3",
+   "level": 2,
+   "name": "C3 显示设备",
+   "parent": "C",
+   "hts_us": "8528.52.00",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "能效标签",
+    "EPREL 注册"
+   ]
+  },
+  {
+   "id": "C3.1",
+   "level": 3,
+   "name": "C3.1 电竞显示器",
+   "parent": "C3",
+   "hts_us": "8528.52.00",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "能效标签",
+    "EPREL 注册"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C3.2",
+   "level": 3,
+   "name": "C3.2 商用显示器",
+   "parent": "C3",
+   "hts_us": "8528.52.00",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "能效标签",
+    "EPREL 注册"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C3.3",
+   "level": 3,
+   "name": "C3.3 便携屏",
+   "parent": "C3",
+   "hts_us": "8528.52.00",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "能效标签",
+    "EPREL 注册"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C4",
+   "level": 2,
+   "name": "C4 迷你主机与一体机",
+   "parent": "C",
+   "hts_us": "8471.50.01",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE"
+   ]
+  },
+  {
+   "id": "C4.1",
+   "level": 3,
+   "name": "C4.1 迷你主机",
+   "parent": "C4",
+   "hts_us": "8471.50.01",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C4.2",
+   "level": 3,
+   "name": "C4.2 一体机",
+   "parent": "C4",
+   "hts_us": "8471.50.01",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "C4.3",
+   "level": 3,
+   "name": "C4.3 工控机",
+   "parent": "C4",
+   "hts_us": "8471.50.01",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A",
+   "level": 1,
+   "name": "A 音频与穿戴",
+   "parent": null,
+   "rules": []
+  },
+  {
+   "id": "A1",
+   "level": 2,
+   "name": "A1 TWS 耳机",
+   "parent": "A",
+   "hts_us": "8518.30.20",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15",
+    "US-IP-337"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ]
+  },
+  {
+   "id": "A1.1",
+   "level": 3,
+   "name": "A1.1 入耳式",
+   "parent": "A1",
+   "hts_us": "8518.30.20",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15",
+    "US-IP-337"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A1.2",
+   "level": 3,
+   "name": "A1.2 半入耳",
+   "parent": "A1",
+   "hts_us": "8518.30.20",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15",
+    "US-IP-337"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A1.3",
+   "level": 3,
+   "name": "A1.3 开放式",
+   "parent": "A1",
+   "hts_us": "8518.30.20",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15",
+    "US-IP-337"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A1.4",
+   "level": 3,
+   "name": "A1.4 降噪旗舰",
+   "parent": "A1",
+   "hts_us": "8518.30.20",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15",
+    "US-IP-337"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A2",
+   "level": 2,
+   "name": "A2 头戴耳机",
+   "parent": "A",
+   "hts_us": "8518.30.20",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID"
+   ]
+  },
+  {
+   "id": "A2.1",
+   "level": 3,
+   "name": "A2.1 蓝牙头戴",
+   "parent": "A2",
+   "hts_us": "8518.30.20",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A2.2",
+   "level": 3,
+   "name": "A2.2 有线 HiFi",
+   "parent": "A2",
+   "hts_us": "8518.30.20",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A2.3",
+   "level": 3,
+   "name": "A2.3 电竞头戴",
+   "parent": "A2",
+   "hts_us": "8518.30.20",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A3",
+   "level": 2,
+   "name": "A3 蓝牙音箱",
+   "parent": "A",
+   "hts_us": "8518.22.00",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ]
+  },
+  {
+   "id": "A3.1",
+   "level": 3,
+   "name": "A3.1 便携",
+   "parent": "A3",
+   "hts_us": "8518.22.00",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A3.2",
+   "level": 3,
+   "name": "A3.2 桌面",
+   "parent": "A3",
+   "hts_us": "8518.22.00",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A3.3",
+   "level": 3,
+   "name": "A3.3 户外三防",
+   "parent": "A3",
+   "hts_us": "8518.22.00",
+   "rules": [
+    "US-301-L4A",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A4",
+   "level": 2,
+   "name": "A4 智能穿戴",
+   "parent": "A",
+   "hts_us": "8517.62 / 9102",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "EU-AI-ACT"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ]
+  },
+  {
+   "id": "A4.1",
+   "level": 3,
+   "name": "A4.1 智能手表",
+   "parent": "A4",
+   "hts_us": "8517.62 / 9102",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "EU-AI-ACT"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A4.2",
+   "level": 3,
+   "name": "A4.2 手环",
+   "parent": "A4",
+   "hts_us": "8517.62 / 9102",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "EU-AI-ACT"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "A4.3",
+   "level": 3,
+   "name": "A4.3 AR/VR 头显",
+   "parent": "A4",
+   "hts_us": "8517.62 / 9102",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "EU-AI-ACT"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P",
+   "level": 1,
+   "name": "P 电源与储能",
+   "parent": null,
+   "rules": []
+  },
+  {
+   "id": "P1",
+   "level": 2,
+   "name": "P1 充电宝",
+   "parent": "P",
+   "hts_us": "8507.60.0020",
+   "rules": [
+    "US-301-REVIEW",
+    "US-301-FL",
+    "US-DG-UN383",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "UN38.3",
+    "MSDS",
+    "FCC ID"
+   ]
+  },
+  {
+   "id": "P1.1",
+   "level": 3,
+   "name": "P1.1 ≤100Wh 无蓝牙",
+   "parent": "P1",
+   "hts_us": "8507.60.0020",
+   "rules": [
+    "US-301-REVIEW",
+    "US-301-FL",
+    "US-DG-UN383",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "UN38.3",
+    "MSDS",
+    "FCC ID"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P1.2",
+   "level": 3,
+   "name": "P1.2 ≤100Wh 含蓝牙",
+   "parent": "P1",
+   "hts_us": "8507.60.0020",
+   "rules": [
+    "US-301-REVIEW",
+    "US-301-FL",
+    "US-DG-UN383",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "UN38.3",
+    "MSDS",
+    "FCC ID"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P1.3",
+   "level": 3,
+   "name": "P1.3 100–160Wh",
+   "parent": "P1",
+   "hts_us": "8507.60.0020",
+   "rules": [
+    "US-301-REVIEW",
+    "US-301-FL",
+    "US-DG-UN383",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "UN38.3",
+    "MSDS",
+    "FCC ID"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P1.4",
+   "level": 3,
+   "name": "P1.4 带无线充",
+   "parent": "P1",
+   "hts_us": "8507.60.0020",
+   "rules": [
+    "US-301-REVIEW",
+    "US-301-FL",
+    "US-DG-UN383",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "UN38.3",
+    "MSDS",
+    "FCC ID"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P2",
+   "level": 2,
+   "name": "P2 充电器与无线充",
+   "parent": "P",
+   "hts_us": "8504.40.95",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "DOE VI",
+    "CE"
+   ]
+  },
+  {
+   "id": "P2.1",
+   "level": 3,
+   "name": "P2.1 氮化镓多口充电器",
+   "parent": "P2",
+   "hts_us": "8504.40.95",
+   "rules": [
+    "US-TAR-MFN",
+    "US-301-L3",
+    "US-301-EXCL",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "DOE VI"
+   ],
+   "category_pred": {
+    "all_of": [
+     "has_ac_inlet == true"
+    ],
+    "any_of": [
+     "ports >= 2"
+    ],
+    "false_effect": "无交流输入按线材或车充归类，不进本节点"
+   },
+   "anchor": {
+    "hts": "8504.40.95，静态式变流器，按主要功能归类",
+    "url": "https://hts.usitc.gov",
+    "note": "十位码随 HTSUS 年度修订，每年 1 月 1 日后重核"
+   },
+   "hs_cn": null
+  },
+  {
+   "id": "P2.2",
+   "level": 3,
+   "name": "P2.2 带 Wi-Fi 的充电底座",
+   "parent": "P2",
+   "hts_us": "8504.40.95",
+   "rules": [
+    "US-TAR-MFN",
+    "US-301-L3",
+    "US-FCC-15",
+    "US-FCC-ROUTER-BAN",
+    "US-LOWVALUE"
+   ],
+   "certs": [
+    "FCC ID",
+    "DOE VI"
+   ],
+   "category_pred": {
+    "rule": "US-FCC-ROUTER-BAN",
+    "all_of": [
+     "wifi_module == true",
+     "ip_forwarding == true"
+    ],
+    "any_of": [
+     "routing == true",
+     "nat == true",
+     "hotspot_relay == true"
+    ],
+    "false_effect": "该条不命中，D2 不因路由器禁令计分；其余绑定规则照常判",
+    "fields": {
+     "wifi_module": "企业页无线制式字段，选 Wi-Fi 即为真",
+     "ip_forwarding": "固件可对下行设备分配地址并转发流量",
+     "routing": "具备路由表与静态或动态选路",
+     "nat": "具备地址转换",
+     "hotspot_relay": "具备热点中继或桥接"
+    }
+   },
+   "anchor": {
+    "rule": "US-FCC-ROUTER-BAN",
+    "source": "FCC Covered List，依 2019 年 NDAA 第 889 条与 Secure Equipment Act 的设备类别限制",
+    "url": "https://www.fcc.gov/supplychain/coveredlist",
+    "scope": "整机类别判定，看设备能否转发 IP 流量，不看功率与售价",
+    "checked": "首爬当日核对，条款以当日原文为准"
+   },
+   "hs_cn": null
+  },
+  {
+   "id": "P2.3",
+   "level": 3,
+   "name": "P2.3 无线充电板",
+   "parent": "P2",
+   "hts_us": "8504.40.95",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "DOE VI",
+    "CE"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P2.4",
+   "level": 3,
+   "name": "P2.4 磁吸无线充",
+   "parent": "P2",
+   "hts_us": "8504.40.95",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "DOE VI",
+    "CE"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P3",
+   "level": 2,
+   "name": "P3 储能电源",
+   "parent": "P",
+   "hts_us": "8507.60 / 8504.40",
+   "rules": [
+    "US-301-REVIEW",
+    "US-301-FL",
+    "US-DG-UN383"
+   ],
+   "certs": [
+    "UN38.3",
+    "UL2743"
+   ]
+  },
+  {
+   "id": "P3.1",
+   "level": 3,
+   "name": "P3.1 户外电源 <500Wh",
+   "parent": "P3",
+   "hts_us": "8507.60 / 8504.40",
+   "rules": [
+    "US-301-REVIEW",
+    "US-301-FL",
+    "US-DG-UN383"
+   ],
+   "certs": [
+    "UN38.3",
+    "UL2743"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P3.2",
+   "level": 3,
+   "name": "P3.2 户外电源 ≥500Wh",
+   "parent": "P3",
+   "hts_us": "8507.60 / 8504.40",
+   "rules": [
+    "US-301-REVIEW",
+    "US-301-FL",
+    "US-DG-UN383"
+   ],
+   "certs": [
+    "UN38.3",
+    "UL2743"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P3.3",
+   "level": 3,
+   "name": "P3.3 家庭储能",
+   "parent": "P3",
+   "hts_us": "8507.60 / 8504.40",
+   "rules": [
+    "US-301-REVIEW",
+    "US-301-FL",
+    "US-DG-UN383"
+   ],
+   "certs": [
+    "UN38.3",
+    "UL2743"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P4",
+   "level": 2,
+   "name": "P4 电池模组",
+   "parent": "P",
+   "hts_us": "8507.60.00",
+   "rules": [
+    "US-301-REVIEW",
+    "US-DG-UN383",
+    "EU-BATT-REG"
+   ],
+   "certs": [
+    "UN38.3",
+    "IEC 62133"
+   ]
+  },
+  {
+   "id": "P4.1",
+   "level": 3,
+   "name": "P4.1 锂离子单体",
+   "parent": "P4",
+   "hts_us": "8507.60.00",
+   "rules": [
+    "US-301-REVIEW",
+    "US-DG-UN383",
+    "EU-BATT-REG"
+   ],
+   "certs": [
+    "UN38.3",
+    "IEC 62133"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P4.2",
+   "level": 3,
+   "name": "P4.2 电池包",
+   "parent": "P4",
+   "hts_us": "8507.60.00",
+   "rules": [
+    "US-301-REVIEW",
+    "US-DG-UN383",
+    "EU-BATT-REG"
+   ],
+   "certs": [
+    "UN38.3",
+    "IEC 62133"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P4.3",
+   "level": 3,
+   "name": "P4.3 镍氢/镍镉",
+   "parent": "P4",
+   "hts_us": "8507.60.00",
+   "rules": [
+    "US-301-REVIEW",
+    "US-DG-UN383",
+    "EU-BATT-REG"
+   ],
+   "certs": [
+    "UN38.3",
+    "IEC 62133"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P5",
+   "level": 2,
+   "name": "P5 车载充电",
+   "parent": "P",
+   "hts_us": "8504.40.95",
+   "rules": [
+    "US-301-L3",
+    "US-232-AUTO",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ]
+  },
+  {
+   "id": "P5.1",
+   "level": 3,
+   "name": "P5.1 车充",
+   "parent": "P5",
+   "hts_us": "8504.40.95",
+   "rules": [
+    "US-301-L3",
+    "US-232-AUTO",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P5.2",
+   "level": 3,
+   "name": "P5.2 车载逆变器",
+   "parent": "P5",
+   "hts_us": "8504.40.95",
+   "rules": [
+    "US-301-L3",
+    "US-232-AUTO",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "P5.3",
+   "level": 3,
+   "name": "P5.3 车载支架充电",
+   "parent": "P5",
+   "hts_us": "8504.40.95",
+   "rules": [
+    "US-301-L3",
+    "US-232-AUTO",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I",
+   "level": 1,
+   "name": "I 影像与智能家居",
+   "parent": null,
+   "rules": []
+  },
+  {
+   "id": "I1",
+   "level": 2,
+   "name": "I1 摄像与门铃",
+   "parent": "I",
+   "hts_us": "8525.89.30",
+   "rules": [
+    "US-301-L3",
+    "US-NDAA-889",
+    "US-FCC-15",
+    "EU-GDPR"
+   ],
+   "certs": [
+    "FCC ID",
+    "NDAA 声明"
+   ]
+  },
+  {
+   "id": "I1.1",
+   "level": 3,
+   "name": "I1.1 家用摄像头",
+   "parent": "I1",
+   "hts_us": "8525.89.30",
+   "rules": [
+    "US-301-L3",
+    "US-NDAA-889",
+    "US-FCC-15",
+    "EU-GDPR"
+   ],
+   "certs": [
+    "FCC ID",
+    "NDAA 声明"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I1.2",
+   "level": 3,
+   "name": "I1.2 商用监控",
+   "parent": "I1",
+   "hts_us": "8525.89.30",
+   "rules": [
+    "US-301-L3",
+    "US-NDAA-889",
+    "US-FCC-15",
+    "EU-GDPR"
+   ],
+   "certs": [
+    "FCC ID",
+    "NDAA 声明"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I1.3",
+   "level": 3,
+   "name": "I1.3 可视门铃",
+   "parent": "I1",
+   "hts_us": "8525.89.30",
+   "rules": [
+    "US-301-L3",
+    "US-NDAA-889",
+    "US-FCC-15",
+    "EU-GDPR"
+   ],
+   "certs": [
+    "FCC ID",
+    "NDAA 声明"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I2",
+   "level": 2,
+   "name": "I2 路由与网关",
+   "parent": "I",
+   "hts_us": "8517.62.00",
+   "rules": [
+    "US-FCC-ROUTER-BAN",
+    "US-301-L3"
+   ],
+   "certs": [
+    "新型号原则上不予授权"
+   ]
+  },
+  {
+   "id": "I2.1",
+   "level": 3,
+   "name": "I2.1 家用路由器",
+   "parent": "I2",
+   "hts_us": "8517.62.00",
+   "rules": [
+    "US-FCC-ROUTER-BAN",
+    "US-301-L3"
+   ],
+   "certs": [
+    "新型号原则上不予授权"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I2.2",
+   "level": 3,
+   "name": "I2.2 Mesh 套装",
+   "parent": "I2",
+   "hts_us": "8517.62.00",
+   "rules": [
+    "US-FCC-ROUTER-BAN",
+    "US-301-L3"
+   ],
+   "certs": [
+    "新型号原则上不予授权"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I2.3",
+   "level": 3,
+   "name": "I2.3 4G/5G CPE",
+   "parent": "I2",
+   "hts_us": "8517.62.00",
+   "rules": [
+    "US-FCC-ROUTER-BAN",
+    "US-301-L3"
+   ],
+   "certs": [
+    "新型号原则上不予授权"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I3",
+   "level": 2,
+   "name": "I3 无人机",
+   "parent": "I",
+   "hts_us": "8806.10.00",
+   "rules": [
+    "US-FCC-UAS",
+    "US-301-L3",
+    "CN-EXP-CTRL"
+   ],
+   "certs": [
+    "FCC",
+    "出口许可"
+   ]
+  },
+  {
+   "id": "I3.1",
+   "level": 3,
+   "name": "I3.1 消费级航拍",
+   "parent": "I3",
+   "hts_us": "8806.10.00",
+   "rules": [
+    "US-FCC-UAS",
+    "US-301-L3",
+    "CN-EXP-CTRL"
+   ],
+   "certs": [
+    "FCC",
+    "出口许可"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I3.2",
+   "level": 3,
+   "name": "I3.2 行业级",
+   "parent": "I3",
+   "hts_us": "8806.10.00",
+   "rules": [
+    "US-FCC-UAS",
+    "US-301-L3",
+    "CN-EXP-CTRL"
+   ],
+   "certs": [
+    "FCC",
+    "出口许可"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I3.3",
+   "level": 3,
+   "name": "I3.3 穿越机",
+   "parent": "I3",
+   "hts_us": "8806.10.00",
+   "rules": [
+    "US-FCC-UAS",
+    "US-301-L3",
+    "CN-EXP-CTRL"
+   ],
+   "certs": [
+    "FCC",
+    "出口许可"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I4",
+   "level": 2,
+   "name": "I4 智能家居设备",
+   "parent": "I",
+   "hts_us": "8509 / 9405 / 8536",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "EU-GPSR"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE",
+    "UN38.3"
+   ]
+  },
+  {
+   "id": "I4.1",
+   "level": 3,
+   "name": "I4.1 扫地机",
+   "parent": "I4",
+   "hts_us": "8509 / 9405 / 8536",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "EU-GPSR"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I4.2",
+   "level": 3,
+   "name": "I4.2 智能照明",
+   "parent": "I4",
+   "hts_us": "8509 / 9405 / 8536",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "EU-GPSR"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I4.3",
+   "level": 3,
+   "name": "I4.3 智能插座",
+   "parent": "I4",
+   "hts_us": "8536.69.40",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "EU-GPSR"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "I4.4",
+   "level": 3,
+   "name": "I4.4 智能门锁",
+   "parent": "I4",
+   "hts_us": "8509 / 9405 / 8536",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15",
+    "EU-GPSR"
+   ],
+   "certs": [
+    "FCC ID",
+    "CE",
+    "UN38.3"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "S",
+   "level": 1,
+   "name": "S 配件与耗材",
+   "parent": null,
+   "rules": []
+  },
+  {
+   "id": "S1",
+   "level": 2,
+   "name": "S1 线材与扩展",
+   "parent": "S",
+   "hts_us": "8544.42.90",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID（若有芯片）"
+   ]
+  },
+  {
+   "id": "S1.1",
+   "level": 3,
+   "name": "S1.1 数据线",
+   "parent": "S1",
+   "hts_us": "8544.42.90",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID（若有芯片）"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "S1.2",
+   "level": 3,
+   "name": "S1.2 扩展坞",
+   "parent": "S1",
+   "hts_us": "8544.42.90",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID（若有芯片）"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "S1.3",
+   "level": 3,
+   "name": "S1.3 转换器",
+   "parent": "S1",
+   "hts_us": "8544.42.90",
+   "rules": [
+    "US-301-L3",
+    "US-FCC-15"
+   ],
+   "certs": [
+    "FCC ID（若有芯片）"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "S2",
+   "level": 2,
+   "name": "S2 键鼠与周边",
+   "parent": "S",
+   "hts_us": "8471.60 / 3926.90",
+   "rules": [
+    "US-301-L3",
+    "US-301-L4A"
+   ],
+   "certs": [
+    "—"
+   ]
+  },
+  {
+   "id": "S2.1",
+   "level": 3,
+   "name": "S2.1 机械键盘",
+   "parent": "S2",
+   "hts_us": "8471.60 / 3926.90",
+   "rules": [
+    "US-301-L3",
+    "US-301-L4A"
+   ],
+   "certs": [
+    "—"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "S2.2",
+   "level": 3,
+   "name": "S2.2 鼠标",
+   "parent": "S2",
+   "hts_us": "8471.60 / 3926.90",
+   "rules": [
+    "US-301-L3",
+    "US-301-L4A"
+   ],
+   "certs": [
+    "—"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "S2.3",
+   "level": 3,
+   "name": "S2.3 保护壳与支架",
+   "parent": "S2",
+   "hts_us": "8471.60 / 3926.90",
+   "rules": [
+    "US-301-L3",
+    "US-301-L4A"
+   ],
+   "certs": [
+    "—"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "S3",
+   "level": 2,
+   "name": "S3 打印耗材",
+   "parent": "S",
+   "hts_us": "8443.99.50",
+   "rules": [
+    "US-301-L3",
+    "US-IP-337"
+   ],
+   "certs": [
+    "—"
+   ]
+  },
+  {
+   "id": "S3.1",
+   "level": 3,
+   "name": "S3.1 墨盒",
+   "parent": "S3",
+   "hts_us": "8443.99.50",
+   "rules": [
+    "US-301-L3",
+    "US-IP-337"
+   ],
+   "certs": [
+    "—"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "S3.2",
+   "level": 3,
+   "name": "S3.2 硒鼓",
+   "parent": "S3",
+   "hts_us": "8443.99.50",
+   "rules": [
+    "US-301-L3",
+    "US-IP-337"
+   ],
+   "certs": [
+    "—"
+   ],
+   "hs_cn": null
+  },
+  {
+   "id": "S3.3",
+   "level": 3,
+   "name": "S3.3 标签纸",
+   "parent": "S3",
+   "hts_us": "8443.99.50",
+   "rules": [
+    "US-301-L3",
+    "US-IP-337"
+   ],
+   "certs": [
+    "—"
+   ],
+   "hs_cn": null
+  }
+ ],
+ "todo": {
+  "hs_cn": "71 个末级节点的中国出口十位码待逐条核对后填，未核的留空，不允许猜"
+ }
+}
