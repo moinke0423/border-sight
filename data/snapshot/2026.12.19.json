@@ -1,13 +1,13 @@
 {
   "meta": {
     "snapshot": "2026.12.19",
-    "generated_at": "2026-12-19T22:02:15+0800",
+    "generated_at": "2026-12-19T22:08:36+0800",
     "rule_version": "1.2",
     "days_of_pipeline": 1
   },
   "index": {
-    "global": 57.9,
-    "n_scored": 176,
+    "global": 59.3,
+    "n_scored": 177,
     "n_total": 190,
     "method": "等权，出口额权重待导入后替换",
     "note": "六维齐全的关境才计入"
@@ -48,18 +48,18 @@
       "country": "缅甸",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 90.0,
         "D3": 88.0,
         "D4": 92.3,
         "D5": 90.0,
         "D6": 90.0
       },
-      "score": 77.2,
+      "score": 84.8,
       "partial_score": null,
       "band": {
-        "name": "较高",
-        "color": "#FFA23C"
+        "name": "极高",
+        "color": "#FF6B5E"
       },
       "hits": [],
       "coverage": {
@@ -110,18 +110,18 @@
       "country": "越南",
       "tier": "A",
       "dims": {
-        "D1": 40.0,
+        "D1": 64.8,
         "D2": 40.0,
         "D3": 80.0,
         "D4": 43.6,
         "D5": 60.0,
         "D6": 60.0
       },
-      "score": 56.8,
+      "score": 61.2,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [],
       "coverage": {
@@ -296,18 +296,18 @@
       "country": "老挝",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 78.0,
         "D5": 60.0,
         "D6": 90.0
       },
-      "score": 57.2,
+      "score": 64.8,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [],
       "coverage": {
@@ -327,14 +327,14 @@
       "country": "土耳其",
       "tier": "A",
       "dims": {
-        "D1": 60.0,
+        "D1": 67.2,
         "D2": 78.0,
         "D3": 60.0,
         "D4": 47.2,
         "D5": 60.0,
         "D6": 78.0
       },
-      "score": 64.5,
+      "score": 65.8,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -358,14 +358,14 @@
       "country": "柬埔寨",
       "tier": "A",
       "dims": {
-        "D1": 78.0,
+        "D1": 82.0,
         "D2": 40.0,
         "D3": 80.0,
         "D4": 92.3,
         "D5": 78.0,
         "D6": 90.0
       },
-      "score": 76.8,
+      "score": 77.5,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -513,14 +513,14 @@
       "country": "印度尼西亚",
       "tier": "A",
       "dims": {
-        "D1": 40.0,
+        "D1": 64.8,
         "D2": 60.0,
         "D3": 60.0,
         "D4": 67.2,
         "D5": 60.0,
         "D6": 78.0
       },
-      "score": 60.4,
+      "score": 64.8,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -832,14 +832,14 @@
       "country": "泰国",
       "tier": "A",
       "dims": {
-        "D1": 60.0,
+        "D1": 67.2,
         "D2": 60.0,
         "D3": 60.0,
         "D4": 47.2,
         "D5": 60.0,
         "D6": 78.0
       },
-      "score": 62.0,
+      "score": 63.3,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -1049,14 +1049,14 @@
       "country": "匈牙利",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 40.0,
         "D5": 40.0,
         "D6": 60.0
       },
-      "score": 44.8,
+      "score": 52.4,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -1080,14 +1080,14 @@
       "country": "马来西亚",
       "tier": "A",
       "dims": {
-        "D1": 40.0,
+        "D1": 64.8,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 43.6,
         "D5": 40.0,
         "D6": 40.0
       },
-      "score": 45.2,
+      "score": 49.6,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -1111,18 +1111,18 @@
       "country": "韩国",
       "tier": "A",
       "dims": {
-        "D1": 40.0,
+        "D1": 64.8,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 24.8,
         "D5": 20.0,
         "D6": 40.0
       },
-      "score": 37.3,
+      "score": 41.7,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1142,14 +1142,14 @@
       "country": "罗马尼亚",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 64.8,
         "D5": 40.0,
         "D6": 60.0
       },
-      "score": 47.3,
+      "score": 54.9,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -1173,14 +1173,14 @@
       "country": "意大利",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 43.6,
         "D5": 40.0,
         "D6": 40.0
       },
-      "score": 41.6,
+      "score": 49.2,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -1235,14 +1235,14 @@
       "country": "波兰",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 47.2,
         "D5": 40.0,
         "D6": 40.0
       },
-      "score": 41.9,
+      "score": 49.6,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -1266,14 +1266,14 @@
       "country": "希腊",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 47.2,
         "D5": 40.0,
         "D6": 60.0
       },
-      "score": 45.5,
+      "score": 53.2,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -1297,14 +1297,14 @@
       "country": "日本",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 43.6,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 32.0,
+      "score": 39.6,
       "partial_score": null,
       "band": {
         "name": "较低",
@@ -1328,18 +1328,18 @@
       "country": "捷克",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 40.0,
         "D5": 20.0,
         "D6": 40.0
       },
-      "score": 35.2,
+      "score": 42.8,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1359,18 +1359,18 @@
       "country": "西班牙",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 24.8,
         "D5": 40.0,
         "D6": 40.0
       },
-      "score": 39.7,
+      "score": 47.3,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1390,18 +1390,18 @@
       "country": "葡萄牙",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 47.2,
         "D5": 20.0,
         "D6": 40.0
       },
-      "score": 38.7,
+      "score": 46.4,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1421,18 +1421,18 @@
       "country": "比利时",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 24.8,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 32.9,
+      "score": 40.5,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1452,18 +1452,18 @@
       "country": "德国",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 24.8,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 32.9,
+      "score": 40.5,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1483,18 +1483,18 @@
       "country": "荷兰",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 24.8,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 32.9,
+      "score": 40.5,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1545,18 +1545,18 @@
       "country": "奥地利",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 20.0,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 32.4,
+      "score": 40.0,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1607,18 +1607,18 @@
       "country": "爱尔兰",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 80.6,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 38.5,
+      "score": 46.1,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1638,18 +1638,18 @@
       "country": "法国",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 60.0,
         "D3": 60.0,
         "D4": 24.8,
         "D5": 40.0,
         "D6": 20.0
       },
-      "score": 38.9,
+      "score": 46.5,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1669,18 +1669,18 @@
       "country": "澳大利亚",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 64.8,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 36.9,
+      "score": 44.5,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1700,14 +1700,14 @@
       "country": "瑞典",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 43.6,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 32.0,
+      "score": 39.6,
       "partial_score": null,
       "band": {
         "name": "较低",
@@ -1731,18 +1731,18 @@
       "country": "芬兰",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 79.3,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 35.5,
+      "score": 43.2,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1793,14 +1793,14 @@
       "country": "新加坡",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 24.8,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 30.1,
+      "score": 37.7,
       "partial_score": null,
       "band": {
         "name": "较低",
@@ -1824,18 +1824,18 @@
       "country": "丹麦",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 43.6,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 34.8,
+      "score": 42.4,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -1855,18 +1855,18 @@
       "country": "新西兰",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 64.8,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 34.1,
+      "score": 41.7,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -2041,14 +2041,14 @@
       "country": "文莱",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 91.8,
         "D5": 40.0,
         "D6": 40.0
       },
-      "score": 43.6,
+      "score": 51.2,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -2223,18 +2223,18 @@
       "country": "保加利亚",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 91.2,
         "D5": 60.0,
         "D6": 60.0
       },
-      "score": 53.1,
+      "score": 60.8,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [],
       "coverage": {
@@ -2254,14 +2254,14 @@
       "country": "克罗地亚",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 64.8,
         "D5": 40.0,
         "D6": 60.0
       },
-      "score": 47.3,
+      "score": 54.9,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -2285,18 +2285,18 @@
       "country": "立陶宛",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 80.6,
         "D5": 20.0,
         "D6": 40.0
       },
-      "score": 39.3,
+      "score": 46.9,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -2316,18 +2316,18 @@
       "country": "爱沙尼亚",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 80.6,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": 35.7,
+      "score": 43.3,
       "partial_score": null,
       "band": {
-        "name": "较低",
-        "color": "#46E0D8"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [],
       "coverage": {
@@ -2347,14 +2347,14 @@
       "country": "斯洛文尼亚",
       "tier": "A",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 64.8,
         "D5": 40.0,
         "D6": 40.0
       },
-      "score": 40.9,
+      "score": 48.5,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -4188,21 +4188,25 @@
       "country": "卢森堡",
       "tier": "B",
       "dims": {
-        "D1": null,
+        "D1": 60.0,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 40.0,
         "D5": 20.0,
         "D6": 20.0
       },
-      "score": null,
-      "partial_score": 34.1,
-      "band": null,
+      "score": 38.8,
+      "partial_score": null,
+      "band": {
+        "name": "较低",
+        "color": "#46E0D8"
+      },
       "hits": [],
       "coverage": {
         "target": 16,
-        "actual": 5,
+        "actual": 6,
         "dims_filled": [
+          "D1",
           "D2",
           "D3",
           "D4",
@@ -4339,14 +4343,14 @@
       "country": "马耳他",
       "tier": "B",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 47.2,
         "D5": 40.0,
         "D6": 60.0
       },
-      "score": 42.7,
+      "score": 50.4,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -5216,14 +5220,14 @@
       "country": "斯洛伐克",
       "tier": "B",
       "dims": {
-        "D1": 20.0,
+        "D1": 62.4,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 40.0,
         "D5": 40.0,
         "D6": 60.0
       },
-      "score": 44.8,
+      "score": 52.4,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -6289,7 +6293,7 @@
     "changed": []
   },
   "pending": {
-    "total": 14,
+    "total": 13,
     "sample": [
       {
         "country": "伊拉克",
@@ -6331,14 +6335,6 @@
         "dims": [
           "D1",
           "D4"
-        ],
-        "reason": "该维既无规则命中也无指标观测值"
-      },
-      {
-        "country": "卢森堡",
-        "tier": "B",
-        "dims": [
-          "D1"
         ],
         "reason": "该维既无规则命中也无指标观测值"
       },
