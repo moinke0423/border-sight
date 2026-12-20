@@ -25,7 +25,13 @@ FCC_NAMED = ["huawei", "华为", "hisilicon", "海思", "zte", "中兴", "hytera
 # 视频监控三家：进 §889(f)(3)(B) 定义的清单禁令
 FCC_VIDEO = ["hytera", "海能达", "hikvision", "海康", "dahua", "大华"]
 
-JUR_TO_COUNTRY = {"US": "美国", "EU": "欧盟", "IN": "印度", "CN": "中国", "SEA": "东南亚", "GLOBAL": "全球"}
+JUR_TO_COUNTRY = {"US": "美国", "EU": "欧盟", "IN": "印度", "CN": "中国", "SEA": "东南亚", "GLOBAL": "全球",
+                  "JP": "日本", "KR": "韩国", "GB": "英国", "CA": "加拿大", "AU": "澳大利亚",
+                  "BR": "巴西", "MX": "墨西哥", "VN": "越南", "ID": "印度尼西亚", "TH": "泰国",
+                  "SA": "沙特阿拉伯", "AE": "阿联酋", "TR": "土耳其", "RU": "俄罗斯"}
+
+# 包 A：单国法域，规则挂在各国本国强制准入上，恒对该国生效
+PACK_A_SINGLE = ["JP", "KR", "GB", "CA", "AU", "BR", "MX", "VN", "ID", "TH", "SA", "AE", "TR", "RU"]
 
 # 法规存在性规则：只要该法域有这部法规，对进入该法域的全部商品恒生效，不依赖条目源命中。
 # 清单型规则（301 各项、232、SDN、FCC 清单、Entity List、UFLPA、AD/CVD）仍走条目源。
@@ -163,6 +169,36 @@ def main():
                 "source": r.get("source", ""),
                 "scope_countries": targets,
                 "n_scope": len(targets),
+                "evidence": [],
+                "n_evidence": 0,
+            })
+            base_n += 1
+
+    # 包 A：各国本国强制准入，法规存在性展开到该国单一关境
+    allset = set(all_countries)
+    for jur in PACK_A_SINGLE:
+        cn = JUR_TO_COUNTRY[jur]
+        if cn not in allset:
+            continue
+        for rid, r in rules.items():
+            if r.get("jur") != jur or r.get("pack") != "A" or not r.get("severity"):
+                continue
+            hits.append({
+                "rule": rid,
+                "name": r["name"],
+                "jur": r["jur"],
+                "country": cn,
+                "dim": r["dim"],
+                "action": r["action"],
+                "severity": r["severity"],
+                "condition": "本国强制准入恒生效",
+                "field": "法规基线",
+                "kind": "法规存在性",
+                "basis": r.get("basis", ""),
+                "source": r.get("source", ""),
+                "scope_countries": [cn],
+                "n_scope": 1,
+                "family": r.get("family", ""),
                 "evidence": [],
                 "n_evidence": 0,
             })

@@ -132,7 +132,16 @@ def main():
             rules_used, inds_used = {}, {}
 
             for d in DIMS:
-                signals = [h["severity"] for h in hs if h["dim"] == d]
+                # 同族规则（同一部法规拆出的标志、检验、登记、罚则）只取族内最高一条计分，
+                # 其余仍进 hits 供逐条展示，避免同一项义务被重复抬高维度底分。无 family 的按单条计。
+                fam_best = {}
+                for h in hs:
+                    if h["dim"] != d:
+                        continue
+                    f = h.get("family") or h["rule"]
+                    if f not in fam_best or h["severity"] > fam_best[f]:
+                        fam_best[f] = h["severity"]
+                signals = list(fam_best.values())
                 rules_used[d] = [h["rule"] for h in hs if h["dim"] == d]
                 inds_used[d] = []
                 for iid, iv in cv.items():
