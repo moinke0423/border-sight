@@ -530,9 +530,9 @@ function legendHTML(metric) {
 function mapNote(metric) {
   const q = quantileBands(metric || "score");
   if (!q) return "";
-  /* 窄屏用短版，保证与图例同处一行 */
+  /* 窄屏用极短版，保证与图例同处一行不被折下去 */
   if (window.innerWidth <= 1520) {
-    return '<span class="map-note">按当期 ' + q.n + " 个有分关境切分位，各档 15/20/30/20/15。</span>";
+    return '<span class="map-note">按 ' + q.n + " 个有分关境切分位，无数据不参与。</span>";
   }
   return '<span class="map-note">按当期 ' + q.n +
     " 个有分关境的实测分值切分位，各档 15/20/30/20/15；无数据不参与切分。</span>";
@@ -556,7 +556,7 @@ function renderOverview() {
 
   const top = S.sorted.slice(0, 8);
   /* 矮屏折叠右列时间线条数，避免把维度分布挤出卡外 */
-  const TLN = window.innerHeight <= 840 ? 4 : 7;
+  const TLN = (window.innerWidth <= 1520 || window.innerHeight <= 840) ? 3 : 7;
   const maxH = Math.max(1, ...DKEYS.map((k) => ruleHits[k] || 0));
   const nA = S.snap.countries.filter((c) => c.tier === "A").length;
   const nB = S.snap.countries.filter((c) => c.tier === "B").length;
