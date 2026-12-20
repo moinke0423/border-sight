@@ -1,5 +1,5 @@
 {
-  "version": "1.7",
+  "version": "1.8",
   "meta_rule_count": 43,
   "instantiation": {
     "method": "(法域 × 目的国 × HS8 × 措施类型) 展开",
@@ -3231,6 +3231,44 @@
       "verified_at": "2026-12-20",
       "pack": "manual",
       "family": "EU-PPWR"
+    },
+    {
+      "id": "SE-PACK",
+      "name": "瑞典包装生产者责任登记（4 kap. 5 §）",
+      "jur": "SE",
+      "dim": "D1",
+      "action": "market-access",
+      "severity": 45,
+      "severity_raw": 45,
+      "source_family": "成员国EPR义务",
+      "review_days": 60,
+      "basis": "Förordning (2022:1274) 4 kap. 5 §：拟以生产者身份在瑞典市场提供包装者，须在提供前向 Naturvårdsverket 申报（anmäla）。逐字读到官方法条；同法4 kap.1§另要求先委托生产者责任组织。Utfärdad 2022-06-30，现行修订至SFS 2026:1462；分值口径：投放市场前须向本国主管机构登记/申报，属实质前置义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "source": "https://www.riksdagen.se/sv/dokument-lagar/dokument/svensk-forfattningssamling/forordning-20221274-om-producentansvar-for_sfs-2022-1274",
+      "effective_from": "2022-06-30",
+      "status": "in-force",
+      "scope_note": "M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "verified_at": "2026-12-20",
+      "pack": "H",
+      "family": "SE-PACK"
+    },
+    {
+      "id": "SE-WEEE",
+      "name": "瑞典电子电器生产者责任登记（28 §）",
+      "jur": "SE",
+      "dim": "D1",
+      "action": "market-access",
+      "severity": 40,
+      "severity_raw": 40,
+      "source_family": "成员国EPR义务",
+      "review_days": 60,
+      "basis": "Förordning (2022:1276) 28 §：拟以生产者身份在瑞典市场提供电子设备的，须在提供前向 Naturvårdsverket 申报。逐字读到官方法条，涵盖电子电气设备即WEEE生产者登记；分值口径：投放市场前须向本国主管机构登记/申报，属实质前置义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "source": "https://www.riksdagen.se/sv/dokument-lagar/dokument/svensk-forfattningssamling/forordning-20221276-om-producentansvar-for-elektrisk_sfs-2022-1276",
+      "effective_from": "2022-06-30",
+      "status": "in-force",
+      "scope_note": "M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "verified_at": "2026-12-20",
+      "pack": "H",
+      "family": "SE-WEEE"
     }
   ],
   "rule_note": "版本 1.5：按 2026 年官方原文更新八条规则的依据与生效状态，新增 232 多晶硅一条，规则数由四十三增至四十四",
@@ -3290,5 +3328,264 @@
       "why": "包 E 六国包装法的上位法，原规则库遗漏",
       "date": "2026-12-20"
     }
-  ]
+  ],
+  "pack_h": {
+    "source": "WorkBuddy 采集 2026-12-20，33 条，2 条入算分",
+    "jurisdictions": [
+      "SE"
+    ],
+    "count": 2,
+    "held": [
+      {
+        "id": "SE-BATT",
+        "jur": "SE",
+        "name": "瑞典电池生产者责任登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "Avfallsförordning (2020:614) 1 kap.9§/10§将废电池生产者责任指向 EU 2023/1542 及瑞典 förordning (2025:813)，本环境未逐字读到本国登记条款，按红线留空"
+      },
+      {
+        "id": "AT-PACK",
+        "jur": "AT",
+        "name": "包装 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 45,
+        "reason": "ris.bka.gv.at 检索命中 Verpackungsverordnung 2014 §5（回收配额）及ADR运输条款，未逐条读到包装/E-WEEE/电池登记义务本国法条"
+      },
+      {
+        "id": "AT-WEEE",
+        "jur": "AT",
+        "name": "WEEE 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 40,
+        "reason": "ris.bka.gv.at 检索命中 Verpackungsverordnung 2014 §5（回收配额）及ADR运输条款，未逐条读到包装/E-WEEE/电池登记义务本国法条"
+      },
+      {
+        "id": "AT-BATT",
+        "jur": "AT",
+        "name": "电池 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "ris.bka.gv.at 检索命中 Verpackungsverordnung 2014 §5（回收配额）及ADR运输条款，未逐条读到包装/E-WEEE/电池登记义务本国法条"
+      },
+      {
+        "id": "BE-PACK",
+        "jur": "BE",
+        "name": "包装 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 45,
+        "reason": "etaamb/ejustice 命中纸与纸板法令(1999)及包装定义王令(2005)，未逐条读到 Fost Plus/Recupyd/Bebat 生产者登记的强制法条；且比利时分大区立法，需按法兰德斯/瓦隆分别定位"
+      },
+      {
+        "id": "BE-WEEE",
+        "jur": "BE",
+        "name": "WEEE 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 40,
+        "reason": "etaamb/ejustice 命中纸与纸板法令(1999)及包装定义王令(2005)，未逐条读到 Fost Plus/Recupyd/Bebat 生产者登记的强制法条；且比利时分大区立法，需按法兰德斯/瓦隆分别定位"
+      },
+      {
+        "id": "BE-BATT",
+        "jur": "BE",
+        "name": "电池 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "etaamb/ejustice 命中纸与纸板法令(1999)及包装定义王令(2005)，未逐条读到 Fost Plus/Recupyd/Bebat 生产者登记的强制法条；且比利时分大区立法，需按法兰德斯/瓦隆分别定位"
+      },
+      {
+        "id": "DK-PACK",
+        "jur": "DK",
+        "name": "包装 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 45,
+        "reason": "retsinformation.dk 命中多项无关 bekendtgørelse，mst.dk 为说明页非逐条法条；未逐条读到 Emballagebekendtgørelsen 登记条款"
+      },
+      {
+        "id": "DK-WEEE",
+        "jur": "DK",
+        "name": "WEEE 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 40,
+        "reason": "retsinformation.dk 命中多项无关 bekendtgørelse，mst.dk 为说明页非逐条法条；未逐条读到 Emballagebekendtgørelsen 登记条款"
+      },
+      {
+        "id": "DK-BATT",
+        "jur": "DK",
+        "name": "电池 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "retsinformation.dk 命中多项无关 bekendtgørelse，mst.dk 为说明页非逐条法条；未逐条读到 Emballagebekendtgørelsen 登记条款"
+      },
+      {
+        "id": "FI-PACK",
+        "jur": "FI",
+        "name": "包装 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 45,
+        "reason": "finlex 命中 Waste Act 646/2011 英译及政府令852/2004，Section 15 提及 producer data register，但本环境未逐条读到现行法（Pykälä 50b等）的登记条款原文"
+      },
+      {
+        "id": "FI-WEEE",
+        "jur": "FI",
+        "name": "WEEE 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 40,
+        "reason": "finlex 命中 Waste Act 646/2011 英译及政府令852/2004，Section 15 提及 producer data register，但本环境未逐条读到现行法（Pykälä 50b等）的登记条款原文"
+      },
+      {
+        "id": "FI-BATT",
+        "jur": "FI",
+        "name": "电池 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "finlex 命中 Waste Act 646/2011 英译及政府令852/2004，Section 15 提及 producer data register，但本环境未逐条读到现行法（Pykälä 50b等）的登记条款原文"
+      },
+      {
+        "id": "PT-PACK",
+        "jur": "PT",
+        "name": "包装 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 45,
+        "reason": "apambiente.pt/node/861 说明页引 Decreto-Lei 152-D/2017 art.19 及 SILiAmb 登记，但该页 403 无法逐条打开核验；不采说明页转述"
+      },
+      {
+        "id": "PT-WEEE",
+        "jur": "PT",
+        "name": "WEEE 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 40,
+        "reason": "apambiente.pt/node/861 说明页引 Decreto-Lei 152-D/2017 art.19 及 SILiAmb 登记，但该页 403 无法逐条打开核验；不采说明页转述"
+      },
+      {
+        "id": "PT-BATT",
+        "jur": "PT",
+        "name": "电池 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "apambiente.pt/node/861 说明页引 Decreto-Lei 152-D/2017 art.19 及 SILiAmb 登记，但该页 403 无法逐条打开核验；不采说明页转述"
+      },
+      {
+        "id": "CZ-PACK",
+        "jur": "CZ",
+        "name": "包装 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 45,
+        "reason": "未命中 477/2001 Sb.(包装)/181/2017 Sb.(电废)/228/2018 Sb.(电池)逐条页；zakonyprolidi.cz 非政府域名，按红线不采"
+      },
+      {
+        "id": "CZ-WEEE",
+        "jur": "CZ",
+        "name": "WEEE 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 40,
+        "reason": "未命中 477/2001 Sb.(包装)/181/2017 Sb.(电废)/228/2018 Sb.(电池)逐条页；zakonyprolidi.cz 非政府域名，按红线不采"
+      },
+      {
+        "id": "CZ-BATT",
+        "jur": "CZ",
+        "name": "电池 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "未命中 477/2001 Sb.(包装)/181/2017 Sb.(电废)/228/2018 Sb.(电池)逐条页；zakonyprolidi.cz 非政府域名，按红线不采"
+      },
+      {
+        "id": "GR-PACK",
+        "jur": "GR",
+        "name": "包装 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 45,
+        "reason": "et.gr/hellenicparliament.gr 仅命中招标公告与无关内容，未逐条读到 4819/2021 生产者登记条款"
+      },
+      {
+        "id": "GR-WEEE",
+        "jur": "GR",
+        "name": "WEEE 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 40,
+        "reason": "et.gr/hellenicparliament.gr 仅命中招标公告与无关内容，未逐条读到 4819/2021 生产者登记条款"
+      },
+      {
+        "id": "GR-BATT",
+        "jur": "GR",
+        "name": "电池 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "et.gr/hellenicparliament.gr 仅命中招标公告与无关内容，未逐条读到 4819/2021 生产者登记条款"
+      },
+      {
+        "id": "HU-PACK",
+        "jur": "HU",
+        "name": "包装 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 45,
+        "reason": "net.jogtar.hu 命中 197/2014（电废）但仅读到定义条款，未逐字读到生产者登记(nyilvántartásba vétel)条款"
+      },
+      {
+        "id": "HU-WEEE",
+        "jur": "HU",
+        "name": "WEEE 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 40,
+        "reason": "net.jogtar.hu 命中 197/2014（电废）但仅读到定义条款，未逐字读到生产者登记(nyilvántartásba vétel)条款"
+      },
+      {
+        "id": "HU-BATT",
+        "jur": "HU",
+        "name": "电池 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "net.jogtar.hu 命中 197/2014（电废）但仅读到定义条款，未逐字读到生产者登记(nyilvántartásba vétel)条款"
+      },
+      {
+        "id": "IE-PACK",
+        "jur": "IE",
+        "name": "包装 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 45,
+        "reason": "irishstatutebook.ie 命中 S.I.326/2021(一次性塑料)、272/2014(教育)等无关法令，未逐条读到包装/WEEE/电池生产者登记 S.I."
+      },
+      {
+        "id": "IE-WEEE",
+        "jur": "IE",
+        "name": "WEEE 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 40,
+        "reason": "irishstatutebook.ie 命中 S.I.326/2021(一次性塑料)、272/2014(教育)等无关法令，未逐条读到包装/WEEE/电池生产者登记 S.I."
+      },
+      {
+        "id": "IE-BATT",
+        "jur": "IE",
+        "name": "电池 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "irishstatutebook.ie 命中 S.I.326/2021(一次性塑料)、272/2014(教育)等无关法令，未逐条读到包装/WEEE/电池生产者登记 S.I."
+      },
+      {
+        "id": "RO-PACK",
+        "jur": "RO",
+        "name": "包装 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 45,
+        "reason": "legislatie.just.ro 命中 HG1057/2001(电池,旧法,仅标记义务)、OUG92/2021(废弃物框架)，未逐条读到本国强制EPR登记条款"
+      },
+      {
+        "id": "RO-WEEE",
+        "jur": "RO",
+        "name": "WEEE 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 40,
+        "reason": "legislatie.just.ro 命中 HG1057/2001(电池,旧法,仅标记义务)、OUG92/2021(废弃物框架)，未逐条读到本国强制EPR登记条款"
+      },
+      {
+        "id": "RO-BATT",
+        "jur": "RO",
+        "name": "电池 EPR 生产者登记",
+        "dim": "D1",
+        "severity_if_verified": 30,
+        "reason": "legislatie.just.ro 命中 HG1057/2001(电池,旧法,仅标记义务)、OUG92/2021(废弃物框架)，未逐条读到本国强制EPR登记条款"
+      }
+    ],
+    "skipped": [],
+    "note": "全部 D1，均为包装与电子电器生产者登记义务；分值 45/40 与 EU-RED、EU-GPSR 同域。held 中 31 条为官方库 403 或只命中栏目页，source 为空故不入算分，待人工在各国官方公报逐条复核后再定档"
+  }
 }

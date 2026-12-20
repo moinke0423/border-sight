@@ -29,7 +29,8 @@ JUR_TO_COUNTRY = {"US": "美国", "EU": "欧盟", "IN": "印度", "CN": "中国"
                   "JP": "日本", "KR": "韩国", "GB": "英国", "CA": "加拿大", "AU": "澳大利亚",
                   "BR": "巴西", "MX": "墨西哥", "VN": "越南", "ID": "印度尼西亚", "TH": "泰国",
                   "SA": "沙特阿拉伯", "AE": "阿联酋", "TR": "土耳其", "RU": "俄罗斯",
-                  "DE": "德国", "FR": "法国", "NL": "荷兰", "PL": "波兰", "IT": "意大利", "ES": "西班牙"}
+                  "DE": "德国", "FR": "法国", "NL": "荷兰", "PL": "波兰", "IT": "意大利", "ES": "西班牙",
+                  "SE": "瑞典"}
 
 # 包 A：单国法域，规则挂在各国本国强制准入上，恒对该国生效
 PACK_A_SINGLE = ["JP", "KR", "GB", "CA", "AU", "BR", "MX", "VN", "ID", "TH", "SA", "AE", "TR", "RU"]
@@ -37,6 +38,9 @@ PACK_A_SINGLE = ["JP", "KR", "GB", "CA", "AU", "BR", "MX", "VN", "ID", "TH", "SA
 # 包 E：欧盟六成员国本地法，在欧盟层面规则之上叠加本国 EPR 义务，只对该国生效。
 # 六国不在 EU 基线之外另设关境，欧盟层面规则仍按 EU_MEMBERS 展开。
 PACK_E_SINGLE = ["DE", "FR", "NL", "PL", "IT", "ES"]
+
+# 包 H：欧盟其余 11 国本地法，口径同包 E，只对本国关境叠加。首批仅瑞典两条有官方逐条来源。
+PACK_H_SINGLE = ["SE"]
 
 # 法规存在性规则：只要该法域有这部法规，对进入该法域的全部商品恒生效，不依赖条目源命中。
 # 清单型规则（301 各项、232、SDN、FCC 清单、Entity List、UFLPA、AD/CVD）仍走条目源。
@@ -181,13 +185,13 @@ def main():
 
     # 包 A 与包 E：单国法域规则，法规存在性展开到该国单一关境
     allset = set(all_countries)
-    cond_of = {"A": "本国强制准入恒生效", "E": "成员国 EPR 义务恒生效"}
-    for jur in PACK_A_SINGLE + PACK_E_SINGLE:
+    cond_of = {"A": "本国强制准入恒生效", "E": "成员国 EPR 义务恒生效", "H": "成员国 EPR 义务恒生效"}
+    for jur in PACK_A_SINGLE + PACK_E_SINGLE + PACK_H_SINGLE:
         cn = JUR_TO_COUNTRY[jur]
         if cn not in allset:
             continue
         for rid, r in rules.items():
-            if r.get("jur") != jur or r.get("pack") not in ("A", "E") or not r.get("severity"):
+            if r.get("jur") != jur or r.get("pack") not in ("A", "E", "H") or not r.get("severity"):
                 continue
             hits.append({
                 "rule": rid,

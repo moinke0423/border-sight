@@ -37,9 +37,15 @@ def pick(rows, keep, extra=None):
 
 def main():
     ad = load("pack_b_adcvd_3c_tagged.json")
-    du = load("pack_f_dualuse_scored.json")
-    # 包G 有两版：初版 10 行有值，补数版新增韩国 5 行（8% MFN），优先用补数版
-    tf_name = "pack_g_tariffs_5hs_filled.json"
+    # 包F 有两版：初版 32 行，续做版新增欧盟 2021/821 附件一 5 行（3A001/3A002/5A002/5D002/5E002）
+    du_name = "pack_f_dualuse_scored_plus_eu.json"
+    if not (SRC / du_name).exists():
+        du_name = "pack_f_dualuse_scored.json"
+    du = load(du_name)
+    # 包G 有三版：初版 10 行有值，补数版新增韩国 5 行（8% MFN），换源重试版更新四国 basis 仍为 null
+    tf_name = "pack_g_tariffs_4mk_retry.json"
+    if not (SRC / tf_name).exists():
+        tf_name = "pack_g_tariffs_5hs_filled.json"
     if not (SRC / tf_name).exists():
         tf_name = "pack_g_tariffs_5hs.json"
     tf = load(tf_name)
