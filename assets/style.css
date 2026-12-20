@@ -505,6 +505,48 @@ b, strong { font-weight: 600; }
 .ent-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 10px; }
 .sel-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
 
+/* 企业档案表单 */
+.ent-form { display: grid; grid-template-columns: 240px 1fr auto; gap: 10px; align-items: end; }
+.ent-form label { display: flex; flex-direction: column; gap: 4px; font-size: 9.5px; color: var(--mute); }
+.ent-form .search { width: 100%; margin: 0; }
+.btn {
+  appearance: none; cursor: pointer; font: inherit; font-size: 10.5px; line-height: 1;
+  padding: 8px 14px; border-radius: 9px; color: #07211C;
+  background: linear-gradient(180deg, #6CF0CE, #35C8A8); border: 0;
+  box-shadow: 0 2px 10px rgba(53, 200, 168, .22); white-space: nowrap;
+}
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(1px); }
+
+/* 企业页三张表固定布局，长依据列折行不撑破卡片 */
+.fit-tb { table-layout: fixed; }
+.fit-tb td { word-break: break-word; }
+.rl-tb td:nth-child(1) { width: 34%; }
+.rl-tb td:nth-child(2) { width: 40px; }
+.rl-tb td:nth-child(3) { width: 48px; }
+.al-tb td:nth-child(1) { width: 78px; }
+.al-tb td:nth-child(3) { width: 44px; text-align: right; }
+.rep-tb td:nth-child(1) { width: 92px; }
+.rep-tb td:nth-child(2) { width: 68px; }
+.rep-tb td:nth-child(3) { width: 54px; }
+.rep-tb td:nth-child(4) { width: 86px; }
+.rep-tb td:nth-child(5) { width: 92px; }
+
+/* 风险系数滑块 */
+.wt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 34px; }
+.wt-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 32px; gap: 8px; align-items: center; }
+.wt-k { font-size: 9px; color: var(--mute); white-space: nowrap; }
+.wt-row u { font-family: var(--mono); font-size: 10px; text-decoration: none; color: var(--acc); text-align: right; }
+.wt-row input[type="range"] {
+  appearance: none; width: 100%; min-width: 0; height: 3px; border-radius: 2px;
+  background: rgba(127, 191, 208, .18); outline: 0;
+}
+.wt-row input[type="range"]::-webkit-slider-thumb {
+  appearance: none; width: 11px; height: 11px; border-radius: 50%;
+  background: #6CF0CE; box-shadow: 0 0 6px rgba(108, 240, 206, .55); cursor: pointer;
+}
+.pill.mk { font-size: 9.5px; padding: 3px 8px; }
+
 /* ── 杂项 ── */
 .empty { padding: 26px 10px; text-align: center; color: var(--mute); font-size: 10.5px; line-height: 1.8; }
 .mono { font-variant-numeric: tabular-nums; }
