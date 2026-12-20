@@ -16,11 +16,19 @@ const PAGE = {
   method: ["方法", "METHOD"], data: ["数据", "DATA"],
 };
 
-const S = { snap: null, paths: {}, dots: {}, iso: {}, prod: null, cfg: null, rules: null, health: null, chg: null };
+const S = { snap: null, paths: {}, dots: {}, iso: {}, prod: null, cfg: null, rules: null, health: null, chg: null, flags: {}, measures: {} };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const num = (v, d) => (v == null || isNaN(v) ? "—" : Number(v).toFixed(d == null ? 1 : d));
 const bandColor = (b) => (b && b.color) || "#2BB79C";
+
+function flagImg(name) {
+  const a3 = (S.iso || {})[name] || "";
+  const a2 = (S.flags || {})[a3] || "";
+  if (!a2) return '<span class="flag"></span>';
+  return '<img class="flag" src="https://flagcdn.com/w40/' + a2 + '.png" alt="" loading="lazy" ' +
+    'referrerpolicy="no-referrer" onerror="this.removeAttribute(&quot;src&quot;);this.style.opacity=.22">';
+}
 
 /* ── 数据载入 ── */
 async function jget(p) {
@@ -66,6 +74,11 @@ async function boot() {
     S.measures = await jget("data/measures_index.json");
   } catch (e) {
     S.measures = {};
+  }
+  try {
+    S.flags = await jget("data/flag_map.json");
+  } catch (e) {
+    S.flags = {};
   }
 
   const idx = S.snap.index;
@@ -131,11 +144,16 @@ function radarSVG(vals, size) {
   });
   const valsArr = DKEYS.map((k) => (vals[k] == null ? 0 : Math.max(0, Math.min(100, vals[k]))));
   const poly = valsArr.map((v, i) => pt(i, v / 100).map((x) => x.toFixed(1)).join(",")).join(" ");
-  g += '<polygon points="' + poly + '" fill="rgba(70,224,184,.20)" stroke="#46E0B8" stroke-width="1.4" ' +
-    'style="filter:drop-shadow(0 0 6px rgba(70,224,184,.45))"/>';
+  g += '<defs><radialGradient id="rgF" cx="50%" cy="50%" r="54%">' +
+    '<stop offset="0%" stop-color="rgba(140,243,220,.30)"/><stop offset="68%" stop-color="rgba(70,224,184,.14)"/>' +
+    '<stop offset="100%" stop-color="rgba(70,224,184,.045)"/></radialGradient></defs>';
+  g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .98).toFixed(1) + '" fill="rgba(70,224,184,.022)"/>';
+  g += '<polygon points="' + poly + '" fill="url(#rgF)" stroke="#6BEDCB" stroke-width="1.3" ' +
+    'style="filter:drop-shadow(0 0 8px rgba(70,224,184,.42))"/>';
   valsArr.forEach((v, i) => {
     const p = pt(i, v / 100);
-    g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="1.9" fill="#8CF3DC"/>';
+    g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.2" fill="rgba(140,243,220,.16)"/>' +
+      '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="1.9" fill="#C8FBEC"/>';
   });
   DKEYS.forEach((k, i) => {
     const p = pt(i, 1.22);
@@ -165,50 +183,79 @@ function sparkSVG(vals, color) {
     '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 }
 
+function shade(hex, t) {
+  const n = parseInt(hex.slice(1), 16);
+  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  if (t >= 0) { r += (255 - r) * t; g += (255 - g) * t; b += (255 - b) * t; }
+  else { r *= 1 + t; g *= 1 + t; b *= 1 + t; }
+  return "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+}
+
 function mapHTML(opts) {
   opts = opts || {};
   const metric = opts.metric || "score";
   const vb = "0 0 1000 404";
-  let g = '<rect x="0" y="0" width="1000" height="404" fill="rgba(9,22,31,.55)"/>';
+  let g = '<defs>' +
+    '<radialGradient id="sea" cx="48%" cy="42%" r="72%">' +
+      '<stop offset="0%" stop-color="#0B202A"/><stop offset="62%" stop-color="#07161E"/><stop offset="100%" stop-color="#050D13"/>' +
+    '</radialGradient>' +
+    '<radialGradient id="seaGlow" cx="50%" cy="46%" r="52%">' +
+      '<stop offset="0%" stop-color="rgba(70,224,184,.10)"/><stop offset="100%" stop-color="rgba(70,224,184,0)"/>' +
+    '</radialGradient>' +
+    '<linearGradient id="vign" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="rgba(5,13,19,0)"/><stop offset="70%" stop-color="rgba(4,11,17,.05)"/>' +
+      '<stop offset="100%" stop-color="rgba(3,9,14,.22)"/>' +
+    '</linearGradient>' +
+    "</defs>";
+  g += '<rect x="0" y="0" width="1000" height="404" fill="url(#sea)"/>';
+  g += '<rect x="0" y="0" width="1000" height="404" fill="url(#seaGlow)"/>';
   for (let lo = -150; lo < 180; lo += 30) {
     const x = ((lo + 180) / 360) * 1000;
-    g += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="404" stroke="rgba(127,191,208,.055)" stroke-width=".7"/>';
+    g += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="404" stroke="rgba(127,191,208,.055)" stroke-width=".6"/>';
   }
   for (let la = -60; la <= 60; la += 30) {
     const y = ((90 - la) / 180) * 500;
-    g += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="rgba(127,191,208,.055)" stroke-width=".7"/>';
+    g += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="rgba(127,191,208,.055)" stroke-width=".6"/>';
   }
+
+  const fillOf = (c) => {
+    if (!c) return { f: "#16242E", s: "#22343F", on: false };
+    const v = metric === "score" ? c.score : c.dims[metric];
+    if (v == null) return { f: "#1B2C37", s: "#263B47", on: false };
+    const col = bandColor(metric === "score" ? c.band : bandOf(v));
+    return { f: shade(col, -.05), s: shade(col, .50), on: true };
+  };
+
   Object.keys(S.paths).forEach((iso3) => {
     const c = S.byIso[iso3];
-    let fill = "#1B2B36";
-    if (!c) {
-      fill = "#1B2B36";
-    } else {
-      const v = metric === "score" ? c.score : c.dims[metric];
-      fill = v == null ? "#243743" : bandColor(c.score != null && metric === "score" ? c.band : bandOf(v));
+    const k = fillOf(c);
+    const d = S.paths[iso3];
+    if (k.on) {
+      g += '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="3" stroke-opacity=".16" pointer-events="none"/>';
     }
-    g += '<path d="' + S.paths[iso3] + '" fill="' + fill + '" data-iso="' + iso3 + '"' +
+    g += '<path d="' + d + '" fill="' + k.f + '" fill-opacity="' + (k.on ? ".74" : ".88") + '" stroke="' + k.s +
+      '" stroke-width=".5" stroke-opacity="' + (k.on ? ".72" : ".42") + '" data-iso="' + iso3 + '"' +
       (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
+  g += '<rect x="0" y="0" width="1000" height="404" fill="url(#vign)" pointer-events="none"/>';
   Object.keys(S.dots).forEach((iso3) => {
     const c = S.byIso[iso3];
     const [x, y] = S.dots[iso3];
-    let fill = "#243743";
-    if (c) {
-      const v = metric === "score" ? c.score : c.dims[metric];
-      fill = v == null ? "#243743" : bandColor(metric === "score" ? c.band : bandOf(v));
-    }
-    g += '<circle cx="' + x + '" cy="' + y + '" r="2.6" fill="' + fill + '" stroke="rgba(6,24,34,.9)" stroke-width=".5"' +
+    const k = fillOf(c);
+    g += '<circle cx="' + x + '" cy="' + y + '" r="2.4" fill="' + k.f + '" stroke="' + k.s + '" stroke-width=".6"' +
       ' data-iso="' + iso3 + '"' + (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
-  // 主要关境标注，减少只靠颜色的辨认成本
-  const LAB = [["USA", 222, 139], ["MEX", 217, 188], ["BRA", 356, 278], ["DEU", 529, 106],
-               ["RUS", 764, 80], ["IND", 717, 192], ["JPN", 884, 150], ["AUS", 872, 322],
+  // 主要关境标注：深底药丸 + 白字，降低只靠颜色辨认的成本
+  const LAB = [["USA", 222, 137], ["MEX", 217, 188], ["BRA", 356, 278], ["DEU", 529, 104],
+               ["RUS", 764, 80], ["IND", 717, 192], ["JPN", 890, 150], ["AUS", 872, 322],
                ["ZAF", 569, 331], ["VNM", 796, 208], ["ARE", 650, 184], ["NGA", 522, 226]];
   LAB.forEach(([a3, x, y]) => {
     if (!S.byIso[a3]) return;
-    g += '<text x="' + x + '" y="' + y + '" fill="rgba(255,255,255,.94)" font-size="7.4" font-weight="600" ' +
-      'text-anchor="middle" pointer-events="none" style="paint-order:stroke;stroke:rgba(4,18,26,.8);stroke-width:2.4">' + a3 + "</text>";
+    g += '<g pointer-events="none">' +
+      '<rect x="' + (x - 13.5) + '" y="' + (y - 6.2) + '" width="27" height="12.4" rx="6.2" ' +
+      'fill="rgba(5,17,24,.72)" stroke="rgba(200,235,245,.22)" stroke-width=".45"/>' +
+      '<text x="' + x + '" y="' + (y + 2.5) + '" fill="rgba(238,250,255,.96)" font-size="6.6" font-weight="600" ' +
+      'letter-spacing=".35" text-anchor="middle">' + a3 + "</text></g>";
   });
   return '<svg class="map-svg" viewBox="' + vb + '" data-metric="' + metric + '">' + g + "</svg>";
 }
@@ -242,8 +289,9 @@ function bindMap(root) {
 
 function legendHTML() {
   const b = [["极高 80–100", "#FF6B5E"], ["较高 60–79.9", "#FFA23C"], ["中等 40–59.9", "#FFD24A"],
-             ["较低 20–39.9", "#46E0B8"], ["极低 0–19.9", "#2BB79C"], ["无数据", "#243743"]];
-  return '<div class="legend">' + b.map((x) => '<span><i style="background:' + x[1] + '"></i>' + x[0] + "</span>").join("") + "</div>";
+             ["较低 20–39.9", "#46E0B8"], ["极低 0–19.9", "#2BB79C"], ["无数据", "#3A4E5C"]];
+  return '<div class="legend">' + b.map((x) =>
+    '<span><i style="background:' + x[1] + ";color:" + x[1] + '"></i>' + x[0] + "</span>").join("") + "</div>";
 }
 
 /* ── 总览 ── */
@@ -264,25 +312,34 @@ function renderOverview() {
 
   const top = S.sorted.slice(0, 12);
   const maxH = Math.max(1, ...DKEYS.map((k) => ruleHits[k] || 0));
+  const nA = S.snap.countries.filter((c) => c.tier === "A").length;
+  const nB = S.snap.countries.filter((c) => c.tier === "B").length;
+  const bar = (pct, c1, c2, col) =>
+    '<div class="kpi-bar"><div style="width:' + Math.max(2, Math.min(100, pct)).toFixed(1) +
+    "%;background:linear-gradient(90deg," + c1 + "," + c2 + ");color:" + col + '"></div></div>';
 
   const html =
     '<div class="kpis">' +
-      '<div class="card kpi"><div class="kpi-lab">覆盖关境 <span class="tag">190</span></div>' +
+      '<div class="card kpi"><div class="kpi-lab">覆盖关境 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span></div>' +
         '<div class="kpi-num"><b>' + idx.n_total + '</b><i>个</i></div>' +
-        '<div class="kpi-d">A 层 ' + (S.snap.countries.filter((c) => c.tier === "A").length) + ' · B 层 ' + (S.snap.countries.filter((c) => c.tier === "B").length) + '</div></div>' +
-      '<div class="card kpi"><div class="kpi-lab">规则命中</div>' +
+        '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div>' +
+        bar(100, "#2BB79C", "#8CF3DC", "#46E0B8") + '</div>' +
+      '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + S.rules.rules.length + ' 条</span></div>' +
         '<div class="kpi-num"><b>' + hits + '</b><i>条</i></div>' +
-        '<div class="kpi-d">元规则 ' + S.rules.rules.length + ' 条，按法域展开</div></div>' +
-      '<div class="card kpi"><div class="kpi-lab">六维齐全</div>' +
+        '<div class="kpi-d">元规则按法域展开后计入</div>' +
+        bar(hits / 700 * 100, "#3E7FD0", "#8FC6FF", "#8FC6FF") + '</div>' +
+      '<div class="card kpi"><div class="kpi-lab">六维齐全 <span class="badge b3">' + (idx.n_total - idx.n_scored) + ' 待精算</span></div>' +
         '<div class="kpi-num"><b>' + idx.n_scored + '</b><i>/ ' + idx.n_total + '</i></div>' +
-        '<div class="kpi-d">待精算 ' + (idx.n_total - idx.n_scored) + ' 个关境</div></div>' +
-      '<div class="card kpi"><div class="kpi-lab">全球综合</div>' +
+        '<div class="kpi-d">缺维不入综合，单列待精算</div>' +
+        bar(idx.n_scored / idx.n_total * 100, "#8B5CF6", "#C9A6FF", "#C9A6FF") + '</div>' +
+      '<div class="card kpi"><div class="kpi-lab">全球综合 <span class="badge b4">' + esc(bandOf(idx.global).name) + '</span></div>' +
         '<div class="kpi-num"><b style="color:' + bandColor(bandOf(idx.global)) + '">' + num(idx.global) + '</b><i>分</i></div>' +
-        '<div class="kpi-d">' + bandOf(idx.global).name + ' · 等权平均</div></div>' +
+        '<div class="kpi-d">一百九十关境等权平均</div>' +
+        bar(idx.global, "#FFA23C", "#FFD24A", "#FFD24A") + '</div>' +
       '<div class="card kpi"><div class="kpi-lab">六维均值</div>' +
         '<div class="dim-bars" style="margin-top:6px">' + DKEYS.map((k) =>
           '<div class="dim-b" style="grid-template-columns:52px 1fr 26px"><span>' + k + '</span>' +
-          '<span class="track"><div class="fill" style="width:' + num(dimAvg[k] || 0) + '%;background:linear-gradient(90deg,' + bandColor(bandOf(dimAvg[k])) + ',rgba(255,255,255,.35))"></div></span>' +
+          '<span class="track"><div class="fill" style="width:' + num(dimAvg[k] || 0) + "%;background:linear-gradient(90deg," + bandColor(bandOf(dimAvg[k])) + ",rgba(255,255,255,.35))" + '"></div></span>' +
           '<u>' + num(dimAvg[k]) + '</u></div>').join("") + '</div></div>' +
     "</div>" +
 
@@ -290,8 +347,8 @@ function renderOverview() {
       '<div class="card"><div class="card-h"><b>国别风险分级</b><span>EQUAL EARTH · 190 国</span>' +
         '<span class="sp"></span><span class="nh">悬停看分值，点按进国别</span></div>' +
         '<div class="map-wrap" id="ovMap">' + mapHTML({}) + '</div>' + legendHTML() + '</div>' +
-      '<div class="card"><div class="card-h"><b>今日变动</b><span>TODAY</span><span class="sp"></span>' +
-        '<span class="nh">' + esc(S.chg.day) + ' · ' + S.chg.counts.today + " 条</span></div>" +
+      '<div class="card"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
+        '<span class="nh">按生效日倒序 · 6 条</span></div>' +
         '<div class="tl">' + todayTimeline() + '</div>' +
         '<div class="card-h" style="margin:12px 0 6px"><b>维度分布</b><span>BY DIMENSION</span></div>' +
         '<div class="dim-bars">' + DKEYS.map((k) =>
@@ -312,9 +369,10 @@ function renderOverview() {
       '<div class="card"><div class="card-h"><b>国家风险排序</b><span>0–100 · 由高到低</span><span class="sp"></span>' +
         '<span class="nh">前 12 / 共 ' + S.sorted.length + '</span></div>' +
         '<div class="rank">' + top.map((c, i) =>
-          '<div class="rank-i" data-c="' + esc(c.country) + '"><u>' + (i + 1) + '</u>' +
+          '<div class="rank-i" data-c="' + esc(c.country) + '"><u>' + (i + 1 < 10 ? "0" + (i + 1) : (i + 1)) + "</u>" +
+          flagImg(c.country) +
           '<span>' + esc(c.country) + '</span>' +
-          '<span class="bar"><div style="width:' + num(c.score) + '%;background:linear-gradient(90deg,' + bandColor(c.band) + ',rgba(255,255,255,.25))"></div></span>' +
+          '<span class="bar"><div style="width:' + num(c.score) + "%;background:linear-gradient(90deg," + bandColor(c.band) + ",rgba(255,255,255,.32));color:" + bandColor(c.band) + '"></div></span>' +
           "<u>" + num(c.score) + "</u></div>").join("") + "</div></div>" +
       '<div class="card"><div class="card-h"><b>采集健康</b><span>' + S.health.total + ' / 22 条已接入</span></div>' +
         '<div class="health">' +
@@ -352,15 +410,14 @@ function loDim(a) {
 }
 
 function todayTimeline() {
-  const items = S.health.items.slice(0, 4).map((it) => ({
-    t: (it.fetched_at || "").slice(11, 16), tag: it.ok ? "源" : "警",
-    p: it.name + (it.ok ? " 抓取成功，摘要 " + (it.bytes / 1024).toFixed(0) + " KB" : " 抓取失败：" + (it.error || "未知")),
-  }));
-  const extra = S.snap.countries.slice(0, 2).map((c) => ({
-    t: "—", tag: "册", p: c.country + " 命中 " + c.hits.length + " 条规则，综合 " + num(c.score) + " 分",
-  }));
-  return items.concat(extra).map((x) =>
-    '<div class="tl-i"><time>' + esc(x.t) + "</time><em>" + esc(x.tag) + "</em><p>" + esc(x.p) + "</p></div>").join("");
+  const rs = S.rules.rules.filter((r) => r.effective_from)
+    .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1)).slice(0, 6);
+  return rs.map((r) => {
+    const d = String(r.effective_from);
+    const t = d.length >= 10 ? d.slice(5, 7) + "." + d.slice(8, 10) : d;
+    return '<div class="tl-i"><time>' + esc(t) + "</time><em>" + esc(r.jur) + "</em><p>" +
+      esc(r.name) + (r.status === "expired" && r.name.indexOf("已期满") < 0 ? "（已期满）" : "") + "</p></div>";
+  }).join("");
 }
 
 /* ── 地图页 ── */
@@ -434,8 +491,8 @@ function drawCtyList(q) {
     .sort((a, b) => (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score));
   const filt = list.filter((c) => !q || c.country.includes(q) || (S.iso[c.country] || "").toLowerCase().includes(q.toLowerCase()));
   $("#ctyList").innerHTML = filt.map((c) =>
-    '<div class="cty-i" data-c="' + esc(c.country) + '"><span>' + esc(c.country) +
-    "<small>" + esc(S.iso[c.country] || "") + "</small></span>" +
+    '<div class="cty-i" data-c="' + esc(c.country) + '"><span class="nm">' + flagImg(c.country) + "<b>" + esc(c.country) +
+    "</b><small>" + esc(S.iso[c.country] || "") + "</small></span>" +
     '<span class="sc" style="color:' + bandColor(c.band) + '">' + num(c.score) + "</span></div>").join("");
   $("#ctyList").querySelectorAll(".cty-i").forEach((el) => {
     el.addEventListener("click", () => selectCountry(el.dataset.c));
@@ -491,7 +548,7 @@ function selectCountry(name) {
       '<div><div class="card" style="margin-bottom:10px"><div class="card-h"><b>风险画像</b><span>PROFILE</span></div>' +
         radarSVG(c.dims, 220) + "</div>" +
         '<div class="card"><div class="card-h"><b>该关境的指标观测</b><span>INDICATORS</span></div>' +
-        '<div class="note">' + indList(c) + "</div></div></div>" +
+        '<div class="note scroll-y" style="max-height:392px;padding-right:4px">' + indList(c) + "</div></div></div>" +
       "</div></div>";
   $("#ctyDetail").innerHTML = html;
 }
@@ -722,7 +779,7 @@ function renderEnterprise() {
           '<div class="dim-b" style="grid-template-columns:24px 1fr 30px"><span>' + k + '</span><span class="track">' +
           '<div class="fill" style="width:' + num(c.dims[k] || 0) + "%;background:linear-gradient(90deg," + bandColor(bandOf(c.dims[k])) + ",rgba(255,255,255,.25))" + '"></div></span>' +
           "<u>" + num(c.dims[k]) + "</u></div>").join("") + "</div></div>" +
-      '<div class="note" style="padding:8px 10px;border-radius:10px;background:rgba(70,224,184,.05);border:1px solid rgba(70,224,184,.15)">' +
+      '<div class="note" style="margin-top:auto;padding:8px 10px;border-radius:10px;background:rgba(70,224,184,.05);border:1px solid rgba(70,224,184,.15)">' +
         "<b>判断</b> " + esc(verdict(vc, onN, pr.length)) + "</div>";
 
     $("#entRules").innerHTML =
@@ -742,7 +799,7 @@ function renderEnterprise() {
         certs.map((x) => "<tr><td><b class='nowrap'>" + esc(x) + "</b></td><td class='muted'>" +
           esc(CERT_NOTE[x] || "该品类在出口申报或上架时需提供的资质文件") + "</td></tr>").join("") +
         "</tbody></table>" : '<div class="empty">该品类在品类树里尚未标注认证要求。</div>') +
-      '<div class="note" style="margin-top:8px">认证清单取自品类树节点，与规则判定分开：认证是投放市场的准入要件，' +
+      '<div class="note" style="margin-top:auto;padding-top:10px">认证清单取自品类树节点，与规则判定分开：认证是投放市场的准入要件，' +
       "规则判定的是该关境对该品类实际生效的法规义务。</div>";
 
     const byDim = {};
@@ -992,6 +1049,13 @@ function rescoreW(bump) {
 }
 
 /* ── 检索页 ── */
+function srIdle() {
+  const hot = ["301", "232 钢铝", "UFLPA", "电池", "UN38.3", "FCC", "阿联酋", "越南", "反倾销", "两用物项", "服务器", "对讲机"];
+  return '<div class="sr-idle"><div class="sr-tip">输入关键词开始检索，或点下列常用词。</div>' +
+    '<div class="pills" id="srHot">' + hot.map((h) =>
+      '<span class="pill" data-q="' + esc(h) + '">' + esc(h) + "</span>").join("") + "</div></div>";
+}
+
 function renderSearch() {
   const html =
     '<div class="card"><div class="card-h"><b>检索</b><span>SEARCH</span><span class="sp"></span>' +
@@ -1000,7 +1064,15 @@ function renderSearch() {
       '<div class="pills" id="srScope" style="margin-bottom:10px">' +
         '<span class="pill on" data-s="all">全部</span><span class="pill" data-s="rule">规则</span>' +
         '<span class="pill" data-s="cty">关境</span><span class="pill" data-s="prod">品类</span></div>' +
-      '<div id="srOut"><div class="empty">输入关键词开始检索。</div></div></div>';
+      '<div id="srOut">' + srIdle() + "</div></div>" +
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>可检索范围</b><span>COVERAGE</span></div>' +
+      '<div class="sr-cov">' + [
+        ["44", "条元规则", "US 30 · EU 7 · IN 4 · SEA 1 · CN 1 · GLOBAL 1"],
+        ["190", "个关境", "六维齐全 178 个，待精算 12 个"],
+        ["71", "个末级品类", "分属 22 中类、6 大类"],
+        ["941", "条税号级证据", "232 钢铝 480 · 汽车 147 · UFLPA 210 等"],
+      ].map((x) => '<div class="sr-cov-i"><b>' + x[0] + "</b><span>" + x[1] + "</span><u>" + x[2] + "</u></div>").join("") +
+      "</div></div>";
   $("#v-search").innerHTML = html;
   let scope = "all";
   $("#srScope").addEventListener("click", (e) => {
@@ -1012,10 +1084,16 @@ function renderSearch() {
     run();
   });
   $("#srInput").addEventListener("input", run);
+  $("#srOut").addEventListener("click", (e) => {
+    const p = e.target.closest("#srHot .pill");
+    if (!p) return;
+    $("#srInput").value = p.dataset.q;
+    run();
+  });
 
   function run() {
     const q = $("#srInput").value.trim().toLowerCase();
-    if (!q) { $("#srOut").innerHTML = '<div class="empty">输入关键词开始检索。</div>'; return; }
+    if (!q) { $("#srOut").innerHTML = srIdle(); return; }
     let html = "";
     if (scope === "all" || scope === "rule") {
       const rs = S.rules.rules.filter((r) =>
@@ -1077,11 +1155,13 @@ function renderMethod() {
         b.lo + "–" + b.hi + "</td><td class='mono muted'>" + b.color + "</td></tr>").join("") +
       "</tbody></table></div>" +
 
-      '<div class="card"><div class="card-h"><b>二十四项二级指标</b><span>INDICATORS</span></div>' +
-      '<div class="scroll-y"><table class="tb"><thead><tr><th>编号</th><th>指标</th><th>维</th><th>源</th><th>切点</th></tr></thead><tbody>' +
-      ind.map((i) => "<tr><td class='mono'>" + esc(i.id) + "</td><td><b>" + esc(i.name) + "</b></td><td>" + esc(i.dim) +
-        "</td><td class='muted'>" + esc(i.source || "—") + "</td><td class='muted'>" + esc(i.cut || "—") + "</td></tr>").join("") +
-      "</tbody></table></div></div>" +
+      '<div class="card"><div class="card-h"><b>二十四项二级指标</b><span>INDICATORS</span><span class="sp"></span>' +
+        '<span class="nh">六维 · 24 项 · 源与切点详见数据页</span></div>' +
+      '<div class="ind2">' + [0, 1].map((k) =>
+        '<table class="tb"><thead><tr><th>编号</th><th>指标</th><th>维</th><th>切点</th></tr></thead><tbody>' +
+        ind.slice(k * 12, k * 12 + 12).map((i) => "<tr><td class='mono'>" + esc(i.id) + "</td><td><b>" + esc(i.name) +
+          "</b></td><td>" + esc(i.dim) + "</td><td class='muted'>" + esc(i.cut || "—") + "</td></tr>").join("") +
+        "</tbody></table>").join("") + "</div></div>" +
     "</div>" +
 
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>' + rules.length + ' 条元规则</b><span>RULE BOOK</span>' +
