@@ -1329,7 +1329,10 @@ function renderMethod() {
       S.cfg.bands.map((b) => "<tr><td><b style='color:" + b.color + "'>" + b.name + "</b></td><td class='mono'>" +
         b.lo + "–" + b.hi + "</td><td class='mono muted'><i class='swatch' style='background:" + b.color +
         ";box-shadow:0 0 8px " + b.color + "'></i>" + b.color + "</td></tr>").join("") +
-      "</tbody></table></div>" +
+      "</tbody></table>" +
+      '<div class="note" style="margin-top:7px">评分、榜单与国别页的档位一律用上表的绝对区间。' +
+      "封面地图另按当期分位切档，只影响配色，不改分数；两套口径的档位名称一致、切点不同，地图页图例给出当期真实区间。</div>" +
+      "</div>" +
 
       '<div class="card"><div class="card-h"><b>二十四项二级指标</b><span>INDICATORS</span><span class="sp"></span>' +
         '<span class="nh">六维 · 24 项 · 源与切点详见数据页</span></div>' +
