@@ -20,7 +20,7 @@ const S = { snap: null, paths: {}, dots: {}, iso: {}, prod: null, cfg: null, rul
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const num = (v, d) => (v == null || isNaN(v) ? "—" : Number(v).toFixed(d == null ? 1 : d));
-const bandColor = (b) => (b && b.color) || "#2BB79C";
+const bandColor = (b) => (b && b.color) || "#2BB88F";
 
 function flagImg(name) {
   const a3 = (S.iso || {})[name] || "";
@@ -84,8 +84,20 @@ async function boot() {
   bindNav();
   renderAll();
   route();
+  fitZoom();
+  window.addEventListener("resize", fitZoom);
   document.body.dataset.boot = String(Math.round(performance.now()));
   window.addEventListener("hashchange", route);
+}
+
+/* 视口高度不足 1080 时整体等比缩放，保证总览页一屏不滚动 */
+function fitZoom() {
+  const vs = document.querySelector(".views");
+  if (!vs) return;
+  const avail = window.innerHeight - 48 - 58;
+  const need = 974;
+  const z = Math.min(1, Math.max(.58, avail / need));
+  vs.style.zoom = z > .999 ? "" : z.toFixed(3);
 }
 
 function bindNav() {
@@ -160,9 +172,9 @@ function radarSVG(vals, size) {
   const kOf = (v) => 0.42 + 0.58 * (v / 100);
   const poly = valsArr.map((v, i) => pt(i, kOf(v)).map((x) => x.toFixed(1)).join(",")).join(" ");
   g += '<defs><radialGradient id="rgF" cx="50%" cy="50%" r="56%">' +
-    '<stop offset="0%" stop-color="#8CF3DC" stop-opacity=".26"/><stop offset="64%" stop-color="#46E0B8" stop-opacity=".12"/>' +
-    '<stop offset="100%" stop-color="#46E0B8" stop-opacity=".035"/></radialGradient></defs>';
-  g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .98).toFixed(1) + '" fill="#46E0B8" fill-opacity=".018"/>';
+    '<stop offset="0%" stop-color="#8CF3DC" stop-opacity=".26"/><stop offset="64%" stop-color="#3FD9B0" stop-opacity=".12"/>' +
+    '<stop offset="100%" stop-color="#3FD9B0" stop-opacity=".035"/></radialGradient></defs>';
+  g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .98).toFixed(1) + '" fill="#3FD9B0" fill-opacity=".018"/>';
   g += '<polygon points="' + poly + '" fill="url(#rgF)" stroke="#8CF3DC" stroke-width="1.45" stroke-linejoin="round" ' +
     'style="filter:drop-shadow(0 0 9px rgba(70,224,184,.50))"/>';
   valsArr.forEach((v, i) => {
@@ -192,10 +204,10 @@ function sparkSVG(vals, color) {
   const id = "g" + Math.random().toString(36).slice(2, 7);
   return '<svg class="kpi-spark" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none">' +
     '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
-    '<stop offset="0" stop-color="' + color + '" stop-opacity=".32"/>' +
+    '<stop offset="0" stop-color="' + color + '" stop-opacity=".42"/>' +
     '<stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
     '<path d="' + area + '" fill="url(#' + id + ')"/>' +
-    '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+    '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 }
 
 /* ── 折线 ──
@@ -264,21 +276,21 @@ function tintDark(hex, w, base) {
 function mapHTML(opts) {
   opts = opts || {};
   const metric = opts.metric || "score";
-  const vb = "0 0 1000 404";
+  const vb = opts.fit === "slice" ? "0 26 1000 356" : "0 0 1000 404";
   let g = '<defs>' +
-    '<radialGradient id="sea" cx="47%" cy="40%" r="76%">' +
-      '<stop offset="0%" stop-color="#0C2129"/><stop offset="54%" stop-color="#05121A"/><stop offset="100%" stop-color="#02080D"/>' +
+    '<radialGradient id="sea" cx="48%" cy="42%" r="78%">' +
+      '<stop offset="0%" stop-color="#0A1418"/><stop offset="52%" stop-color="#080E12"/><stop offset="100%" stop-color="#06090D"/>' +
     '</radialGradient>' +
-    '<radialGradient id="seaGlow" cx="50%" cy="42%" r="58%">' +
-      '<stop offset="0%" stop-color="#46E0B8" stop-opacity=".14"/>' +
-      '<stop offset="54%" stop-color="#46E0B8" stop-opacity=".042"/>' +
-      '<stop offset="100%" stop-color="#46E0B8" stop-opacity="0"/>' +
+    '<radialGradient id="seaGlow" cx="50%" cy="44%" r="60%">' +
+      '<stop offset="0%" stop-color="#3FD9B0" stop-opacity=".085"/>' +
+      '<stop offset="56%" stop-color="#3FD9B0" stop-opacity=".026"/>' +
+      '<stop offset="100%" stop-color="#3FD9B0" stop-opacity="0"/>' +
     '</radialGradient>' +
     '<linearGradient id="vign" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#02070C" stop-opacity=".30"/>' +
-      '<stop offset="26%" stop-color="#02070C" stop-opacity="0"/>' +
-      '<stop offset="76%" stop-color="#02070C" stop-opacity="0"/>' +
-      '<stop offset="100%" stop-color="#02070C" stop-opacity=".38"/>' +
+      '<stop offset="0%" stop-color="#06090D" stop-opacity=".34"/>' +
+      '<stop offset="26%" stop-color="#06090D" stop-opacity="0"/>' +
+      '<stop offset="76%" stop-color="#06090D" stop-opacity="0"/>' +
+      '<stop offset="100%" stop-color="#06090D" stop-opacity=".40"/>' +
     '</linearGradient>' +
     "</defs>";
   g += '<rect x="0" y="0" width="1000" height="404" fill="url(#sea)"/>';
@@ -286,28 +298,27 @@ function mapHTML(opts) {
   // 经纬网：淡青细线，给地图一层全息底纹
   for (let lo = -150; lo < 180; lo += 30) {
     const x = ((lo + 180) / 360) * 1000;
-    g += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="404" stroke="#7CFDE6" stroke-opacity=".13" stroke-width=".55"/>';
+    g += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="404" stroke="#7CFDE6" stroke-opacity=".075" stroke-width=".5"/>';
   }
   for (let la = -60; la <= 60; la += 30) {
     const y = ((90 - la) / 180) * 500;
-    g += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity=".13" stroke-width=".55"/>';
+    g += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity=".075" stroke-width=".5"/>';
   }
 
-  // 陆地压暗但保留档位色相：每档用各自的暗底，红棕、橙棕、黄棕、暗青、暗绿明显分开
-  // 边界亮度按档位分层，让高风险区先被看到
+  // 陆地：暗填充保色相，亮描边加三层光晕，让轮廓在深底上散出淡淡的光
   const QBASE = {
-    极高: [24, 9, 9], 较高: [24, 14, 7], 中等: [23, 19, 5],
-    较低: [5, 24, 26], 极低: [5, 23, 14],
+    极高: [21, 9, 9], 较高: [21, 14, 7], 中等: [21, 18, 6],
+    较低: [7, 22, 22], 极低: [6, 20, 15],
   };
   const fillOf = (c) => {
-    if (!c) return { f: "#12222C", s: "#43606E", so: .30, sw: .5, on: false };
+    if (!c) return { f: "#0D191D", s: "#3B525C", so: .22, sw: .45, on: false };
     const v = metric === "score" ? c.score : c.dims[metric];
-    if (v == null) return { f: "#132531", s: "#466574", so: .34, sw: .5, on: false };
+    if (v == null) return { f: "#0E1B20", s: "#405864", so: .24, sw: .45, on: false };
     const bd = qBand(v, metric);
     const nm = bd.name, col = bd.color;
-    const w = nm === "极高" ? .26 : nm === "较高" ? .17 : nm === "中等" ? .13 : nm === "较低" ? .21 : .24;
-    const so = nm === "极高" ? .98 : nm === "较高" ? .84 : nm === "中等" ? .62 : .76;
-    const sw = nm === "极高" ? 1.2 : nm === "较高" ? 1.05 : .95;
+    const w = nm === "极高" ? .34 : nm === "较高" ? .28 : nm === "中等" ? .24 : nm === "较低" ? .26 : .26;
+    const so = nm === "极高" ? 1 : nm === "较高" ? .95 : nm === "中等" ? .86 : .90;
+    const sw = nm === "极高" ? 1.30 : nm === "较高" ? 1.20 : 1.10;
     return { f: tintDark(col, w, QBASE[nm]), s: col, so: so, sw: sw, on: true };
   };
 
@@ -317,10 +328,10 @@ function mapHTML(opts) {
     const d = S.paths[iso3];
     if (k.on) {
       // 三层描边模拟霓虹光晕：最外极淡、中间半透、面层清晰
-      g += '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="5" stroke-opacity=".05" pointer-events="none"/>' +
-           '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="2.2" stroke-opacity=".16" pointer-events="none"/>';
+      g += '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="4.6" stroke-opacity=".055" pointer-events="none"/>' +
+           '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="2" stroke-opacity=".17" pointer-events="none"/>';
     }
-    g += '<path d="' + d + '" fill="' + k.f + '" fill-opacity=".93" stroke="' + k.s +
+    g += '<path d="' + d + '" fill="' + k.f + '" fill-opacity=".42" stroke="' + k.s +
       '" stroke-width="' + k.sw + '" stroke-opacity="' + k.so + '" stroke-linejoin="round" data-iso="' + iso3 + '"' +
       (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
@@ -336,28 +347,33 @@ function mapHTML(opts) {
     g += '<circle cx="' + x + '" cy="' + y + '" r="2.5" fill="' + k.f + '" stroke="' + k.s + '" stroke-width=".75" stroke-opacity="' + k.so + '"' +
       ' data-iso="' + iso3 + '"' + (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
-  // 主要关境标注：空心白圈 + 中心亮点 + 右侧代码
+  // 主要关境标注：深色胶囊 + 细边 + 亮心 + 代码
   const LAB = [["USA", 222, 137], ["MEX", 217, 188], ["BRA", 356, 278], ["DEU", 529, 104],
                ["RUS", 764, 80], ["IND", 717, 192], ["JPN", 890, 150], ["AUS", 872, 322],
                ["ZAF", 569, 331], ["VNM", 796, 208], ["ARE", 650, 184], ["NGA", 522, 226]];
   LAB.forEach(([a3, x, y]) => {
     if (!S.byIso[a3]) return;
+    const w = 15 + a3.length * 5.2;
     g += '<g pointer-events="none">' +
-      '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#041017" fill-opacity=".42" stroke="#DCF8FF" stroke-opacity=".58" stroke-width=".85"/>' +
-      '<circle cx="' + x + '" cy="' + y + '" r="1.7" fill="#B8FFF0"/>' +
-      '<text x="' + (x + 10) + '" y="' + (y + 2.6) + '" fill="#EDFBFF" fill-opacity=".93" font-size="7" font-weight="600" ' +
-      'letter-spacing=".45">' + a3 + "</text></g>";
+      '<rect x="' + (x - 7.5) + '" y="' + (y - 7) + '" width="' + w + '" height="14" rx="7" ' +
+        'fill="#08120F" fill-opacity=".88" stroke="#9EEBDA" stroke-opacity=".28" stroke-width=".6"/>' +
+      '<circle cx="' + (x - .5) + '" cy="' + y + '" r="2.1" fill="#B8FFF0"/>' +
+      '<circle cx="' + (x - .5) + '" cy="' + y + '" r="3.7" fill="none" stroke="#B8FFF0" stroke-opacity=".38" stroke-width=".7"/>' +
+      '<text x="' + (x + 4.6) + '" y="' + (y + 2.4) + '" fill="#EAFBF6" font-size="6.6" font-weight="700" ' +
+      'letter-spacing=".5">' + a3 + "</text></g>";
   });
-  return '<svg class="map-svg" viewBox="' + vb + '" data-metric="' + metric + '">' + g + "</svg>";
+  return '<svg class="map-svg" viewBox="' + vb + '" preserveAspectRatio="' +
+    "xMidYMid meet" +
+    '" data-metric="' + metric + '">' + g + "</svg>";
 }
 
 function bandOf(v) {
-  if (v == null) return { name: "无数据", color: "#243743" };
-  if (v >= 80) return { name: "极高", color: "#FF6B5E" };
-  if (v >= 60) return { name: "较高", color: "#FFA23C" };
-  if (v >= 40) return { name: "中等", color: "#FFD24A" };
-  if (v >= 20) return { name: "较低", color: "#46E0B8" };
-  return { name: "极低", color: "#2BB79C" };
+  if (v == null) return { name: "无数据", color: "#33474F" };
+  if (v >= 80) return { name: "极高", color: "#F26050" };
+  if (v >= 60) return { name: "较高", color: "#F0A030" };
+  if (v >= 40) return { name: "中等", color: "#EFD04E" };
+  if (v >= 20) return { name: "较低", color: "#40E0B0" };
+  return { name: "极低", color: "#2BB88F" };
 }
 
 /* ── 分位分档 ──
@@ -380,7 +396,7 @@ function quantileBands(metric) {
   return q;
 }
 
-const QB_COLOR = { 极高: "#FF6B5E", 较高: "#FFA23C", 中等: "#FFD24A", 较低: "#46E0B8", 极低: "#3FD98B" };
+const QB_COLOR = { 极高: "#F26050", 较高: "#F0A030", 中等: "#EFD04E", 较低: "#40E0B0", 极低: "#2FC49B" };
 
 function qBand(v, metric) {
   if (v == null) return { name: "无数据", color: "#3A4E5C" };
@@ -477,9 +493,9 @@ function renderOverview() {
   const nA = S.snap.countries.filter((c) => c.tier === "A").length;
   const nB = S.snap.countries.filter((c) => c.tier === "B").length;
   const bar = (pct, c1, c2, col) =>
-    '<div class="kpi-bar"><div style="width:' + Math.max(2, Math.min(100, pct)).toFixed(1) +
-    "%;background:linear-gradient(90deg," + c1 + "," + c2 + ");box-shadow:0 0 8px 2px " + col +
-    ",0 0 20px 7px " + col + '"></div></div>';
+    '<div class="kpi-bar"><div style="width:' + Math.max(6, Math.min(58, pct * 0.58)).toFixed(1) +
+    "%;background:linear-gradient(90deg," + c1 + "," + c2 + ");box-shadow:0 0 6px " + col +
+    ",0 0 14px " + col + '99,0 0 22px ' + col + '33"></div></div>';
 
   const html =
     '<div class="kpis">' +
@@ -488,8 +504,8 @@ function renderOverview() {
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + idx.n_total + '</b><i>个</i></div>' +
           '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div></div>' +
-          '<div class="kpi-side">' + sparkline(SPARK_DEMO.coverage, "#46E0B8") + '<i class="demo">示意</i></div></div>' +
-        bar(100, "#2BB79C", "#8CF3DC", "#46E0B8") + '</div>' +
+          '<div class="kpi-side">' + sparkline(SPARK_DEMO.coverage, "#3FD9B0") + '<i class="demo">示意</i></div></div>' +
+        bar(100, "#1F8F6E", "#8CF3DC", "#3FD9B0") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + S.rules.rules.length + ' 条</span>' +
         '<span class="sp"></span><span class="kpi-delta">' + SPARK_DEMO.delta.rules + '</span></div>' +
@@ -497,7 +513,7 @@ function renderOverview() {
           '<div class="kpi-num"><b>' + hits + '</b><i>条</i></div>' +
           '<div class="kpi-d">元规则按法域展开后计入</div></div>' +
           '<div class="kpi-side">' + sparkline(SPARK_DEMO.rules, "#8FC6FF") + '<i class="demo">示意</i></div></div>' +
-        bar(hits / 760 * 100, "#3E7FD0", "#8FC6FF", "#8FC6FF") + '</div>' +
+        bar(hits / 760 * 100, "#2F6FC4", "#8FC6FF", "#8FC6FF") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">六维齐全 <span class="badge b3">' + (idx.n_total - idx.n_scored) + ' 待精算</span>' +
         '<span class="sp"></span><span class="kpi-delta">' + SPARK_DEMO.delta.complete + '</span></div>' +
@@ -505,31 +521,35 @@ function renderOverview() {
           '<div class="kpi-num"><b>' + idx.n_scored + '</b><i>/ ' + idx.n_total + '</i></div>' +
           '<div class="kpi-d">缺维不入综合，单列待精算</div></div>' +
           '<div class="kpi-side">' + sparkline(SPARK_DEMO.complete, "#C9A6FF") + '<i class="demo">示意</i></div></div>' +
-        bar(idx.n_scored / idx.n_total * 100, "#8B5CF6", "#C9A6FF", "#C9A6FF") + '</div>' +
+        bar(idx.n_scored / idx.n_total * 100, "#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">全球综合 <span class="badge b4">' + esc(bandOf(idx.global).name) + '</span></div>' +
         '<div class="kpi-num"><b style="color:' + bandColor(bandOf(idx.global)) + '">' + num(idx.global) + '</b><i>分</i></div>' +
         '<div class="kpi-d">一百九十关境等权平均</div>' +
-        bar(idx.global, "#FFA23C", "#FFD24A", "#FFD24A") + '</div>' +
-      '<div class="card kpi"><div class="kpi-lab">六维均值</div>' +
-        '<div class="dim-bars" style="margin-top:6px">' + DKEYS.map((k) =>
-          '<div class="dim-b" style="grid-template-columns:52px 1fr 26px"><span>' + k + '</span>' +
-          '<span class="track"><div class="fill" style="width:' + num(dimAvg[k] || 0) + "%;background:linear-gradient(90deg," + bandColor(bandOf(dimAvg[k])) + ",rgba(255,255,255,.35))" + '"></div></span>' +
-          '<u>' + num(dimAvg[k]) + '</u></div>').join("") + '</div></div>' +
+        bar(idx.global, "#E08A20", "#EFD04E", "#F0A030") + '</div>' +
+
+      '<div class="kpi-trend">' +
+        '<div class="kt-h"><span>近 30 日综合风险指数</span><u class="demo">示意</u></div>' +
+        '<div class="kt-v"><b>' + num(idx.global) + '</b><i>▲ 2.6</i><span>较 11.21 起点</span></div>' +
+        '<div class="kt-curve">' + curveSVG(SPARK_DEMO.global30, "#3FD9B0") + '</div>' +
+        '<div class="kt-foot"><span>11.21</span><span>12.05</span><span>12.20</span></div>' +
+      "</div>" +
     "</div>" +
 
     '<div class="ov-1">' +
       '<div class="card"><div class="card-h"><b>国别风险分级</b><span>EQUAL EARTH · 190 国</span>' +
         '<span class="sp"></span><span class="nh">悬停看分值，点按进国别</span></div>' +
-        '<div class="map-wrap" id="ovMap">' + mapHTML({}) + '</div>' + legendHTML() + '</div>' +
-      '<div class="card"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
-        '<span class="nh">按生效日倒序 · 6 条</span></div>' +
+        '<div class="map-wrap" id="ovMap">' + mapHTML({fit: "slice"}) + '</div>' + legendHTML() + '</div>' +
+      '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
+        '<span class="nh">按生效日倒序 · 近 7 / ' + (S.rules.rules.filter((r) => r.effective_from).length) + ' 条</span></div>' +
         '<div class="tl">' + todayTimeline() + '</div>' +
-        '<div class="card-h" style="margin:10px 0 4px"><b>近 30 日综合风险</b><span>30D TREND</span>' +
-          '<span class="sp"></span><span class="demo">示意</span></div>' +
-        '<div class="curve-box">' + curveSVG(SPARK_DEMO.global30, "#46E0B8") + '</div>' +
-        '<div class="curve-foot"><span>11.21 起点</span><span>61.2 → 63.8</span><span>12.20</span></div>' +
-        '<div class="note" style="margin-top:4px">曲线为界面示意，不是采集值；真实快照积累到 7 天后替换同一条数据源，组件不动。</div>' +
+        '<div class="card-h" style="margin:12px 0 6px"><b>按维度分布</b><span>BY DIM</span>' +
+          '<span class="sp"></span><span class="nh">规则命中条数</span></div>' +
+        '<div class="dimdist">' + DKEYS.map((k) =>
+          '<div class="dd-row"><span>' + k + " " + DIM[k].n + '</span>' +
+          '<span class="dd-track"><i style="width:' + Math.max(4, (ruleHits[k] || 0) / maxH * 100).toFixed(0) + "%;background:" +
+          bandColor(bandOf(dimAvg[k])) + '"></i></span>' +
+          '<u>' + (ruleHits[k] || 0) + "</u></div>").join("") + '</div>' +
       "</div>" +
     "</div>" +
 
@@ -584,7 +604,7 @@ function loDim(a) {
 
 function todayTimeline() {
   const rs = S.rules.rules.filter((r) => r.effective_from)
-    .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1)).slice(0, 6);
+    .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1)).slice(0, 7);
   return rs.map((r) => {
     const d = String(r.effective_from);
     const t = d.length >= 10 ? d.slice(5, 7) + "." + d.slice(8, 10) : d;
@@ -625,7 +645,7 @@ function renderMapPage() {
 
 function bandStats(metric) {
   const order = ["极高", "较高", "中等", "较低", "极低", "无数据"];
-  const CN = { 极高: "#FF6B5E", 较高: "#FFA23C", 中等: "#FFD24A", 较低: "#46E0B8", 极低: "#3FD98B", 无数据: "#243743" };
+  const CN = { 极高: "#F26050", 较高: "#F0A030", 中等: "#EFD04E", 较低: "#40E0B0", 极低: "#2FC49B", 无数据: "#33474F" };
   const cnt = {}, list = {};
   S.snap.countries.forEach((c) => {
     const v = metric && metric !== "score" ? c.dims[metric] : c.score;
