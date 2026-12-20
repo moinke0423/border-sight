@@ -150,7 +150,10 @@ def main():
             for h in hs:
                 hit_ids.append({"rule": h["rule"], "name": h["name"], "severity": h["severity"],
                                 "action": h["action"],
-                                "url": (h["evidence"][0]["url"] if h["evidence"] else "")})
+                                "kind": h.get("kind", ""),
+                                "basis": h.get("basis", ""),
+                                "n_scope": h.get("n_scope", 1),
+                                "url": h.get("source") or (h["evidence"][0]["url"] if h["evidence"] else "")})
 
             missing = [d for d in DIMS if dims[d] is None]
             if missing:
