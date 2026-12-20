@@ -70,6 +70,8 @@ def main():
                 "partial_score": r["partial_score"],
                 "band": r["band"],
                 "hits": r["hits"],
+                "rules_used": r.get("rules_used", {}),
+                "indicators_used": r.get("indicators_used", {}),
                 "coverage": r["coverage"],
             }
             for r in scores["countries"]

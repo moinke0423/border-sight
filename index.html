@@ -3,20 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="3C 消费电子企业出海法律合规风险平台，覆盖 190 个关境、六个风险维度、四十余条元规则，每个分值可回溯到法条原文。">
 <title>关境之间 · BORDER SIGHT</title>
-<style>
-  html,body{margin:0;height:100%}
-  body{background:radial-gradient(120% 90% at 50% 0%,#16303F 0%,#0E1B26 48%,#080F16 100%);
-       color:#DCEEF7;font-family:"Microsoft YaHei",sans-serif;
-       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
-  h1{margin:0;font-size:30px;letter-spacing:7px;font-weight:600}
-  .en{font-size:12px;letter-spacing:6px;color:#7FBFD0}
-  .tip{font-size:13px;color:#8FA9B8;margin-top:18px}
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-  <h1>关境之间</h1>
-  <div class="en">B O R D E R　S I G H T</div>
-  <div class="tip">3C 消费电子出海法律合规风险平台　骨架已就位，页面施工中</div>
+<div class="app">
+
+  <nav class="nav" id="nav">
+    <div class="nav-logo">BS</div>
+    <a class="nav-item" data-page="overview">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>总览</span>
+    </a>
+    <a class="nav-item" data-page="map">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18M12 3c-2.5 3-2.5 15 0 18"/></svg>
+      <span>地图</span>
+    </a>
+    <a class="nav-item" data-page="country">
+      <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span>国别</span>
+    </a>
+    <a class="nav-item" data-page="enterprise">
+      <svg viewBox="0 0 24 24"><path d="M4 20V7l8-3 8 3v13"/><path d="M9 20v-5h6v5"/><path d="M8 10h2M14 10h2"/></svg>
+      <span>企业</span>
+    </a>
+    <a class="nav-item" data-page="trend">
+      <svg viewBox="0 0 24 24"><path d="M4 17l5-6 4 3 7-8"/><path d="M4 21h16"/></svg>
+      <span>趋势</span>
+    </a>
+    <a class="nav-item" data-page="search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <span>检索</span>
+    </a>
+    <a class="nav-item" data-page="method">
+      <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <span>方法</span>
+    </a>
+    <a class="nav-item" data-page="data">
+      <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+      <span>数据</span>
+    </a>
+  </nav>
+
+  <main class="main">
+    <header class="top">
+      <div class="top-page"><b id="pageName">总览</b><span id="pageEn">OVERVIEW</span></div>
+      <div class="top-brand">关境之间 <i>·</i> BORDER SIGHT <em>3C</em> 消费电子企业出海法律合规风险平台</div>
+      <div class="top-meta"><span class="dot"></span><span id="topReady">数据载入中</span><span id="topTime"></span></div>
+    </header>
+
+    <div class="views">
+      <section class="view" id="v-overview"></section>
+      <section class="view" id="v-map"></section>
+      <section class="view" id="v-country"></section>
+      <section class="view" id="v-enterprise"></section>
+      <section class="view" id="v-trend"></section>
+      <section class="view" id="v-search"></section>
+      <section class="view" id="v-method"></section>
+      <section class="view" id="v-data"></section>
+    </div>
+  </main>
+</div>
+
+<div class="tip" id="tip"></div>
+<script src="assets/app.js"></script>
 </body>
 </html>
