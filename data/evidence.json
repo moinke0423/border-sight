@@ -348,11 +348,11 @@
       {
         "法域": "欧盟",
         "清单名称": "Regulation (EU) 2021/821 Annex I（双用途物项清单）",
-        "条目描述": "3A001 Electronic items having any of the following characteristics...（电子器件/集成电路，含抗辐射、高频、模数转换等类别；3C中高端芯片、射频器件直接落入）",
+        "条目描述": "Electronic items as follows: a. General purpose integrated circuits; b. Microwave or millimetre wave items; c. Acoustic wave devices and specially designed components therefor; d. Electronic devices and circuits containing components manufactured from superconductive materials; e. High energy devices; f. Rotary input type absolute position encoders; g. Solid-state pulsed power switching thyristor devices and thyristor modules; h. Solid-state power semiconductor switches, diodes or modules; i. Intensity, amplitude or phase electro-optic modulators",
         "管制编码": "3A001（Category 3 Part A：Systems, equipment and components）",
         "severity": 78,
-        "severity_reason": "瓦森纳电子器件清单，含高性能集成电路与射频器件，对华出口需许可、实质审查",
-        "官方URL": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L:2017:334:FULL"
+        "severity_reason": "瓦森纳电子器件清单，含高性能集成电路与射频器件，对华出口需许可、实质审查；本轮已逐条读到 a 至 i 子项，完整正文 36549 字符存档 data/refs/eu_dualuse_3A001.txt",
+        "官方URL": "https://eur-lex.europa.eu/eli/reg/2021/821/oj"
       },
       {
         "法域": "欧盟",
@@ -492,11 +492,11 @@
       {
         "法域": "欧盟",
         "清单名称": "Regulation (EU) 2021/821 Annex I（双用途物项清单）",
-        "条目描述": "3A002 Electronic equipment having any of the following characteristics...（通用电子设备，含高稳频率源、信号发生器、频谱分析仪等）",
+        "条目描述": "General purpose electronic assemblies, modules and equipment, as follows: a. Recording equipment and oscilloscopes; b. Not used; c. Signal analysers; d. Signal generators; e. Network analysers; f. Microwave test receivers; g. Atomic frequency standards; h. Electronic assemblies, modules or equipment, specified to perform all of the following",
         "管制编码": "3A002（Category 3 Part A）",
         "severity": 60,
-        "severity_reason": "通用高端电子测试/频率设备，瓦森纳两用主体范围，需许可审查",
-        "官方URL": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L:2017:334:FULL"
+        "severity_reason": "通用高端电子测试/频率设备，瓦森纳两用主体范围，需许可审查；本轮已逐条读到 a 至 i 子项，完整正文 9516 字符存档 data/refs/eu_dualuse_3A002.txt",
+        "官方URL": "https://eur-lex.europa.eu/eli/reg/2021/821/oj"
       },
       {
         "法域": "欧盟",

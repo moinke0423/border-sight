@@ -1,5 +1,5 @@
 {
-  "version": "1.8",
+  "version": "1.9",
   "meta_rule_count": 43,
   "instantiation": {
     "method": "(法域 × 目的国 × HS8 × 措施类型) 展开",
@@ -3269,6 +3269,66 @@
       "verified_at": "2026-12-20",
       "pack": "H",
       "family": "SE-WEEE"
+    },
+    {
+      "id": "IE-PACK",
+      "name": "爱尔兰包装生产者登记（reg. 13）",
+      "jur": "IE",
+      "dim": "D1",
+      "action": "market-access",
+      "severity": 45,
+      "severity_raw": 45,
+      "source_family": "成员国EPR义务",
+      "review_days": 60,
+      "basis": "European Union (Packaging) Regulations 2014（S.I. No. 282 of 2014）reg. 13(1)：主要生产者须就其各场所向所在地地方当局申请注册，首次不迟于 2008 年 3 月 31 日或开业之日；reg. 13(3)：未取得地方当局签发的注册证书（Certificate of Registration）不视为已注册。分值口径：登记许可类同 EU-RED 计 45，申报标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；与包 H 瑞典两条同一张表；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "source": "https://www.irishstatutebook.ie/eli/2014/si/282/made/en/print",
+      "effective_from": "2014-06-21",
+      "status": "in-force",
+      "scope_note": "M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "verified_at": "2026-12-20",
+      "pack": "H",
+      "family": "IE-PACK",
+      "note": "官方法令书全文页逐条读到 reg. 13(1)(a) 与 13(3)；reg. 3 规定公布次日生效，Iris Oifigiúil 公布日 2014-06-20"
+    },
+    {
+      "id": "IE-WEEE",
+      "name": "爱尔兰电子电器生产者登记（reg. 10(5)）",
+      "jur": "IE",
+      "dim": "D1",
+      "action": "market-access",
+      "severity": 40,
+      "severity_raw": 40,
+      "source_family": "成员国EPR义务",
+      "review_days": 60,
+      "basis": "European Union (Waste Electrical and Electronic Equipment) Regulations 2014（S.I. No. 149 of 2014）reg. 10(5)：已在爱尔兰市场投放电子电气设备的生产者须(a) 向登记机构（registration body）注册、(b) 申报设备已按 reg. 28(1) 标识、(c) 在发票与送货单上显示注册号、(d) 缴纳规定费用、(e) 按附表 5 第二部分报送信息。分值口径：登记许可类同 EU-RED 计 45，申报标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；与包 H 瑞典两条同一张表；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "source": "https://www.irishstatutebook.ie/eli/2014/si/149/made/en/print",
+      "effective_from": "",
+      "status": "in-force",
+      "scope_note": "M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "verified_at": "2026-12-20",
+      "pack": "H",
+      "family": "IE-WEEE",
+      "note": "官方法令书全文页逐条读到 reg. 10(5)；reg. 45 规定公布次日生效，公布日未在该页正文显示，故生效日留空"
+    },
+    {
+      "id": "IE-BATT",
+      "name": "爱尔兰电池生产者登记（reg. 17）",
+      "jur": "IE",
+      "dim": "D1",
+      "action": "market-access",
+      "severity": 30,
+      "severity_raw": 30,
+      "source_family": "成员国EPR义务",
+      "review_days": 60,
+      "basis": "European Union (Batteries and Accumulators) Regulations 2014（S.I. No. 283 of 2014）reg. 17(1)：每个在市场上投放电池的生产者须向登记机构注册，并就其电池按 reg. 31 标识一事作出申报，同时缴纳规定费用。分值口径：登记许可类同 EU-RED 计 45，申报标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；与包 H 瑞典两条同一张表；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "source": "https://www.irishstatutebook.ie/eli/2014/si/283/made/en/print",
+      "effective_from": "",
+      "status": "in-force",
+      "scope_note": "M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "verified_at": "2026-12-20",
+      "pack": "H",
+      "family": "IE-BATT",
+      "note": "官方法令书全文页逐条读到 reg. 17(1)(a)(i) 与 17(1)(a)(ii)；生效日同 reg. 45 体例，公布日未在正文显示，留空"
     }
   ],
   "rule_note": "版本 1.5：按 2026 年官方原文更新八条规则的依据与生效状态，新增 232 多晶硅一条，规则数由四十三增至四十四",
@@ -3334,7 +3394,7 @@
     "jurisdictions": [
       "SE"
     ],
-    "count": 2,
+    "count": 5,
     "held": [
       {
         "id": "SE-BATT",
@@ -3537,30 +3597,6 @@
         "reason": "net.jogtar.hu 命中 197/2014（电废）但仅读到定义条款，未逐字读到生产者登记(nyilvántartásba vétel)条款"
       },
       {
-        "id": "IE-PACK",
-        "jur": "IE",
-        "name": "包装 EPR 生产者登记",
-        "dim": "D1",
-        "severity_if_verified": 45,
-        "reason": "irishstatutebook.ie 命中 S.I.326/2021(一次性塑料)、272/2014(教育)等无关法令，未逐条读到包装/WEEE/电池生产者登记 S.I."
-      },
-      {
-        "id": "IE-WEEE",
-        "jur": "IE",
-        "name": "WEEE 生产者登记",
-        "dim": "D1",
-        "severity_if_verified": 40,
-        "reason": "irishstatutebook.ie 命中 S.I.326/2021(一次性塑料)、272/2014(教育)等无关法令，未逐条读到包装/WEEE/电池生产者登记 S.I."
-      },
-      {
-        "id": "IE-BATT",
-        "jur": "IE",
-        "name": "电池 EPR 生产者登记",
-        "dim": "D1",
-        "severity_if_verified": 30,
-        "reason": "irishstatutebook.ie 命中 S.I.326/2021(一次性塑料)、272/2014(教育)等无关法令，未逐条读到包装/WEEE/电池生产者登记 S.I."
-      },
-      {
         "id": "RO-PACK",
         "jur": "RO",
         "name": "包装 EPR 生产者登记",
@@ -3586,6 +3622,16 @@
       }
     ],
     "skipped": [],
-    "note": "全部 D1，均为包装与电子电器生产者登记义务；分值 45/40 与 EU-RED、EU-GPSR 同域。held 中 31 条为官方库 403 或只命中栏目页，source 为空故不入算分，待人工在各国官方公报逐条复核后再定档"
+    "note": "全部 D1，均为包装与电子电器生产者登记义务；分值 45/40 与 EU-RED、EU-GPSR 同域。held 中 31 条为官方库 403 或只命中栏目页，source 为空故不入算分，待人工在各国官方公报逐条复核后再定档",
+    "supplement": {
+      "by": "MainAgent 直连 irishstatutebook.ie 采于 2026-12-20",
+      "reason": "WorkBuddy 环境命中无关法令，未取到生产者登记条款",
+      "count": 3,
+      "ids": [
+        "IE-PACK",
+        "IE-WEEE",
+        "IE-BATT"
+      ]
+    }
   }
 }

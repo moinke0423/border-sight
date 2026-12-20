@@ -1,8 +1,8 @@
 {
   "meta": {
     "snapshot": "2026.12.20",
-    "generated_at": "2026-12-20T17:37:06+0800",
-    "rule_version": "1.9",
+    "generated_at": "2026-12-20T17:55:49+0800",
+    "rule_version": "1.10",
     "days_of_pipeline": 2
   },
   "index": {
@@ -8719,14 +8719,14 @@
       "country": "爱尔兰",
       "tier": "A",
       "dims": {
-        "D1": 70.8,
+        "D1": 71.7,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 83.4,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 58.7,
+      "score": 58.8,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -8832,13 +8832,46 @@
           "basis": "出口管制法（2020）与两用物项出口管制条例",
           "n_scope": 190,
           "url": "http://www.npc.gov.cn/npc/index.html"
+        },
+        {
+          "rule": "IE-PACK",
+          "name": "爱尔兰包装生产者登记（reg. 13）",
+          "severity": 45,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "European Union (Packaging) Regulations 2014（S.I. No. 282 of 2014）reg. 13(1)：主要生产者须就其各场所向所在地地方当局申请注册，首次不迟于 2008 年 3 月 31 日或开业之日；reg. 13(3)：未取得地方当局签发的注册证书（Certificate of Registration）不视为已注册。分值口径：登记许可类同 EU-RED 计 45，申报标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；与包 H 瑞典两条同一张表；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.irishstatutebook.ie/eli/2014/si/282/made/en/print"
+        },
+        {
+          "rule": "IE-WEEE",
+          "name": "爱尔兰电子电器生产者登记（reg. 10(5)）",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "European Union (Waste Electrical and Electronic Equipment) Regulations 2014（S.I. No. 149 of 2014）reg. 10(5)：已在爱尔兰市场投放电子电气设备的生产者须(a) 向登记机构（registration body）注册、(b) 申报设备已按 reg. 28(1) 标识、(c) 在发票与送货单上显示注册号、(d) 缴纳规定费用、(e) 按附表 5 第二部分报送信息。分值口径：登记许可类同 EU-RED 计 45，申报标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；与包 H 瑞典两条同一张表；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.irishstatutebook.ie/eli/2014/si/149/made/en/print"
+        },
+        {
+          "rule": "IE-BATT",
+          "name": "爱尔兰电池生产者登记（reg. 17）",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "European Union (Batteries and Accumulators) Regulations 2014（S.I. No. 283 of 2014）reg. 17(1)：每个在市场上投放电池的生产者须向登记机构注册，并就其电池按 reg. 31 标识一事作出申报，同时缴纳规定费用。分值口径：登记许可类同 EU-RED 计 45，申报标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；与包 H 瑞典两条同一张表；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.irishstatutebook.ie/eli/2014/si/283/made/en/print"
         }
       ],
       "rules_used": {
         "D1": [
           "EU-RED",
           "EU-PPWR",
-          "EU-TARIC"
+          "EU-TARIC",
+          "IE-PACK",
+          "IE-WEEE",
+          "IE-BATT"
         ],
         "D2": [
           "EU-AI-ACT",
