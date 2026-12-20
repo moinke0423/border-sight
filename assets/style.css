@@ -793,6 +793,25 @@ b, strong { font-weight: 600; }
 .scroll-y::-webkit-scrollbar { width: 6px; }
 .scroll-y::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .11); border-radius: 3px; }
 
+/* 跨包证据表：法域与税号列定宽，长条目走多行，不撑破卡片 */
+.ev-du { table-layout: fixed; }
+.ev-du th:nth-child(1), .ev-du td:nth-child(1) { width: 56px; }
+.ev-du th:nth-child(3), .ev-du td:nth-child(3) { width: 116px; }
+.ev-du th:nth-child(4), .ev-du td:nth-child(4) { width: 42px; text-align: center; }
+.ev-du th:nth-child(5), .ev-du td:nth-child(5) { width: 38px; text-align: right; }
+.ev-ad { table-layout: fixed; }
+.ev-ad th:nth-child(1), .ev-ad td:nth-child(1) { width: 52px; }
+.ev-ad th:nth-child(3), .ev-ad td:nth-child(3) { width: 152px; word-break: break-word; line-height: 1.5; }
+.ev-ad th:nth-child(4), .ev-ad td:nth-child(4) { width: 34px; text-align: center; }
+.ev-ad th:nth-child(5), .ev-ad td:nth-child(5) { width: 92px; }
+.ev-ad th:nth-child(6), .ev-ad td:nth-child(6) { width: 36px; text-align: right; }
+.ev-tf { table-layout: fixed; }
+.ev-tf th:nth-child(1), .ev-tf td:nth-child(1) { width: 62px; white-space: nowrap; }
+.ev-tf th:nth-child(2), .ev-tf td:nth-child(2) { width: 92px; }
+.ev-tf th:nth-child(4), .ev-tf td:nth-child(4) { width: 70px; white-space: nowrap; }
+.ev-tf th:nth-child(5), .ev-tf td:nth-child(5) { width: 106px; }
+.ev-tf th:nth-child(6), .ev-tf td:nth-child(6) { width: 36px; text-align: right; }
+
 @media (max-width: 1400px) {
   .kpis { grid-template-columns: repeat(4, 1fr); }
   .kpi:last-child { grid-column: 1 / -1; }

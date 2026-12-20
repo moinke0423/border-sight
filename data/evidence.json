@@ -1,0 +1,1100 @@
+{
+  "generated_at": "2026-12-20",
+  "source": "WorkBuddy 采集，逐条挂官方域名",
+  "adcvd": {
+    "n": 17,
+    "n_3c": 7,
+    "rows": [
+      {
+        "国家": "印度",
+        "案件号": "AD/OI/079/2026（2026-11-09立案）",
+        "涉案产品": "铝挤压型材（含散热器、LED及照明用型材、门窗幕墙、光伏安装结构）",
+        "对应HS码": "7604 10 20/31/39、7604 21 00、7604 29 30/90、7608 10 00、7608 20 00、7610 10 00、7610 90 10/20/30/90、7616 99 90",
+        "反倾销税率": null,
+        "反补贴税率": null,
+        "状态": "调查中，未征税",
+        "生效日": null,
+        "官方URL": "https://dgtr.gov.in/sites/default/files/2026-11/Eng%20Initiation%20Notification%20Aluminium%20Extrusion%2009.11.2026.pdf",
+        "is_3c_related": true,
+        "is_3c_reason": "铝挤压型材含散热器、LED照明用型材，属3C结构件范畴"
+      },
+      {
+        "国家": "印度",
+        "案件号": "AD(OI)-16/2022 / 03/2024-Customs(ADD)",
+        "涉案产品": "印刷电路板（PCB，含手机用裸PCB；手机电池用裸PCB经2026-12-04 CAAR裁定仍需缴税）",
+        "对应HS码": "8534 00 00",
+        "反倾销税率": "现行AD（税率按生产商，本次未核到逐档数值）",
+        "反补贴税率": null,
+        "状态": "现行征税",
+        "生效日": "2024-03-14",
+        "官方URL": "https://dgtr.gov.in/en/anti-dumping-investigation-in-india",
+        "is_3c_related": true,
+        "is_3c_reason": "PCB含手机用裸PCB，属3C电子元器件"
+      },
+      {
+        "国家": "印度",
+        "案件号": "无（HS 8507项下无对华AD/CVD）",
+        "涉案产品": "锂离子蓄电池",
+        "对应HS码": "8507 60 00",
+        "反倾销税率": null,
+        "反补贴税率": null,
+        "状态": "无现行令",
+        "生效日": null,
+        "官方URL": "https://dgtr.gov.in/en/anti-dumping-investigation-in-india",
+        "is_3c_related": true,
+        "is_3c_reason": "锂离子蓄电池，属3C电芯（注：无对华AD/CVD现行令）"
+      },
+      {
+        "国家": "巴西",
+        "案件号": "无（3C品类无对华AD/CVD现行令）",
+        "涉案产品": "消费电子3C品类",
+        "对应HS码": "8517/8504/8507/8471/8528",
+        "反倾销税率": null,
+        "反补贴税率": null,
+        "状态": "未核到现行令",
+        "生效日": null,
+        "官方URL": "https://www.gov.br/mdic/pt-br/assuntos/comercio-exterior/defesa-comercial",
+        "is_3c_related": true,
+        "is_3c_reason": "消费电子3C品类（注：未核到对华现行令）"
+      },
+      {
+        "国家": "欧盟",
+        "案件号": "C/2026/3479（2026-07-02立案）/ Reg.(EU)2026/2049（登记）",
+        "涉案产品": "碱性二氧化锰原电池及电池组（AA/AAA干电池，不可充电）",
+        "对应HS码": "CN 8506 10 11",
+        "反倾销税率": null,
+        "反补贴税率": null,
+        "状态": "调查+海关登记中，未征税（登记2026-09-16起9个月）",
+        "生效日": null,
+        "官方URL": "https://eur-lex.europa.eu/eli/reg/2026/2049/oj",
+        "is_3c_related": true,
+        "is_3c_reason": "碱性AA/AAA干电池，属2C电池品类"
+      },
+      {
+        "国家": "欧盟",
+        "案件号": "无对华锂离子电池本体AD/CVD令",
+        "涉案产品": "锂离子电池本体",
+        "对应HS码": "8507 60",
+        "反倾销税率": null,
+        "反补贴税率": null,
+        "状态": "无现行令",
+        "生效日": null,
+        "官方URL": "https://tron.trade.ec.europa.eu/",
+        "is_3c_related": true,
+        "is_3c_reason": "锂离子电池本体，属3C电芯（注：无对华本体令）"
+      },
+      {
+        "国家": "越南",
+        "案件号": "无（3C品类未核到对华AD/CVD现行令）",
+        "涉案产品": "消费电子3C品类",
+        "对应HS码": "8517/8504/8507/8471/8528",
+        "反倾销税率": null,
+        "反补贴税率": null,
+        "状态": "未核到现行令",
+        "生效日": null,
+        "官方URL": "https://www.moit.gov.vn/",
+        "is_3c_related": true,
+        "is_3c_reason": "消费电子3C品类（注：未核到对华现行令）"
+      },
+      {
+        "国家": "印尼",
+        "案件号": "PMK 71/2024（第三次日落复审）",
+        "涉案产品": "H型钢/I型钢（高度≥80mm非合金）",
+        "对应HS码": "7216.32.10/90、7216.33.11/19",
+        "反倾销税率": "11.93%",
+        "反补贴税率": null,
+        "状态": "现行征税（5年）",
+        "生效日": "2024-10-18（后7个工作日生效）",
+        "官方URL": "https://jdih.kemenkeu.go.id/download/a41458ad-d3a6-48c0-ae1e-709795fee917/2024pmkeuangan071.pdf",
+        "is_3c_related": false,
+        "is_3c_reason": "H型钢/I型钢，属建材型钢非3C"
+      },
+      {
+        "国家": "印尼",
+        "案件号": "AD.02/591/KADI/09/2026（2026-09-15）",
+        "涉案产品": "镀锌钢板（BJLS）",
+        "对应HS码": "7210 49.11/.17/.18/.19、7212 30.12/.13/.19、7225 92.90、7225 99.90",
+        "反倾销税率": null,
+        "反补贴税率": null,
+        "状态": "调查中，未征税",
+        "生效日": null,
+        "官方URL": "https://kadi.kemendag.go.id/",
+        "is_3c_related": false,
+        "is_3c_reason": "镀锌钢板BJLS，属钢材非3C"
+      },
+      {
+        "国家": "印度",
+        "案件号": "F.No.6/7/2023-DGTR / 16/2024-Customs(ADD)",
+        "涉案产品": "太阳能电池板阳极氧化铝边框（Anodized Aluminium Frames for Solar Panels/Modules）",
+        "对应HS码": "7610 9010 / 7610 9030 / 7616 9990",
+        "反倾销税率": "403–577 美元/吨（分生产商：江阴天泽433、源硕505、月嘉403、海虹418、海虹精工511、太和/优佳511、其他577）",
+        "反补贴税率": null,
+        "状态": "现行征税（5年）",
+        "生效日": "2024-09-27",
+        "官方URL": "https://egazette.nic.in/WriteReadData/2024/255127.pdf",
+        "is_3c_related": false,
+        "is_3c_reason": "光伏边框，属光伏配套非3C结构件"
+      },
+      {
+        "国家": "印度",
+        "案件号": "AD(OI)-24/2024（终裁2025-09-29）",
+        "涉案产品": "太阳能电池（含组件/面板，晶硅及薄膜）",
+        "对应HS码": "8541 4200 / 8541 4300",
+        "反倾销税率": "建议：晶科/天合0%、爱旭及合作企业23%、其他30%（CIF，3年）",
+        "反补贴税率": null,
+        "状态": "终裁建议但司法暂停，未征税",
+        "生效日": null,
+        "官方URL": "https://www.dgtr.gov.in/sites/default/files/2025-09/NCV%20FF%20Solar%20Cells__Modules%2029.09.2025.pdf",
+        "is_3c_related": false,
+        "is_3c_reason": "太阳能电池/组件，属光伏非3C"
+      },
+      {
+        "国家": "印度",
+        "案件号": "64/2021-Customs(ADD) / 复审AD(SSR)-04/2026",
+        "涉案产品": "无缝钢管及空心型材（非钢结构件）",
+        "对应HS码": "7304系列",
+        "反倾销税率": "最低限价961.33–1610.67美元/吨差额；复审建议改为268美元/吨",
+        "反补贴税率": null,
+        "状态": "现行（有效至2026-10-27）/复审中",
+        "生效日": "2021-10-28",
+        "官方URL": "https://dgtr.gov.in/en/anti-dumping-investigation-in-india",
+        "is_3c_related": false,
+        "is_3c_reason": "无缝钢管/空心型材，属钢铁建材非3C"
+      },
+      {
+        "国家": "土耳其",
+        "案件号": "2026/23号公告（2026-06-24）",
+        "涉案产品": "光伏组件用铝边框（fotovoltaik paneller için alüminyum çerçeveler）",
+        "对应HS码": "8541.90.00.00.11",
+        "反倾销税率": "38.26%（六家企业）/45.99%（其他），CIF",
+        "反补贴税率": null,
+        "状态": "现行征税（5年）",
+        "生效日": "2026-06-24",
+        "官方URL": "https://www.resmigazete.gov.tr/eskiler/2026/06/20260624-7.htm",
+        "is_3c_related": false,
+        "is_3c_reason": "光伏组件铝边框，属光伏非3C"
+      },
+      {
+        "国家": "土耳其",
+        "案件号": "2026/16号公告（2026-05-24）",
+        "涉案产品": "铝箔（落日复审续征）",
+        "对应HS码": "76章相关税号",
+        "反倾销税率": "22% CIF",
+        "反补贴税率": null,
+        "状态": "现行续征（5年）",
+        "生效日": "2026-05-24",
+        "官方URL": "https://www.resmigazete.gov.tr/",
+        "is_3c_related": false,
+        "is_3c_reason": "铝箔，属金属材料非3C结构件"
+      },
+      {
+        "国家": "欧盟",
+        "案件号": "AD664 / Reg.(EU)2021/546 / 复审R850",
+        "涉案产品": "铝挤压材（Aluminium Extrusions）",
+        "对应HS码": "ex7604 10 10/90、7604 21 00、7604 29 10/90、ex7608 10 00、7608 20 81/89、ex7610 90 90",
+        "反倾销税率": "21.2%（豪美/精美）、25.0%（澳美）、22.1%（合作）、32.1%（其他）",
+        "反补贴税率": null,
+        "状态": "现行（复审中措施继续有效）",
+        "生效日": "2021-03-31",
+        "官方URL": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32021R0546&from=EN",
+        "is_3c_related": false,
+        "is_3c_reason": "铝挤压材，属金属材料非3C结构件"
+      },
+      {
+        "国家": "欧盟",
+        "案件号": "Reg.(EU)2019/73→2025/120（AD）",
+        "涉案产品": "电动自行车（整车，非电池单体）",
+        "对应HS码": "8711.60等",
+        "反倾销税率": "10.3%–70.1%（合作加权24.2%/16.2%，不合作70.1%，其他62.1%）",
+        "反补贴税率": "（CVD见下行）",
+        "状态": "现行（日落续延5年）",
+        "生效日": "2025-01-24",
+        "官方URL": "https://eur-lex.europa.eu/eli/reg_impl/2025/120/oj",
+        "is_3c_related": false,
+        "is_3c_reason": "电动自行车整车，非3C消费电子"
+      },
+      {
+        "国家": "欧盟",
+        "案件号": "Reg.(EU)2019/72→2025/114（CVD）",
+        "涉案产品": "电动自行车（整车）反补贴",
+        "对应HS码": "8711.60等",
+        "反倾销税率": null,
+        "反补贴税率": "3.9%–17.2%",
+        "状态": "现行（续延5年）",
+        "生效日": "2025-01-25",
+        "官方URL": "https://eur-lex.europa.eu/eli/reg_impl/2025/114/oj",
+        "is_3c_related": false,
+        "is_3c_reason": "电动自行车整车反补贴，非3C消费电子"
+      }
+    ],
+    "note": "按涉案产品是否属于 3C 结构件或电池标注；标为是的案件里只有部分有对华现行征税令，引用时看状态列"
+  },
+  "dualuse": {
+    "n": 32,
+    "by_jur": {
+      "加拿大": 4,
+      "日本": 18,
+      "澳大利亚": 3,
+      "英国": 3,
+      "韩国": 4
+    },
+    "by_sev": {
+      "90": 1,
+      "78": 14,
+      "60": 14,
+      "20": 3
+    },
+    "rows": [
+      {
+        "法域": "日本",
+        "清单名称": "最终用户清单（End User List）",
+        "条目描述": "被列实体的出口许可审查清单",
+        "管制编码": "实体清单（无ECCN类编码）",
+        "severity": 90,
+        "severity_reason": "被列实体出口须逐笔许可审查，性质等同实体清单，对标US-ENTITY-LIST 100但取五档最高",
+        "官方URL": "https://www.meti.go.jp/english/press/2025/0131_001.html"
+      },
+      {
+        "法域": "加拿大",
+        "清单名称": "Export Control List Group 2",
+        "条目描述": "军品清单",
+        "管制编码": "Group 2",
+        "severity": 78,
+        "severity_reason": "ECL Group 2军品清单属明确禁止级管制",
+        "官方URL": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-89-202/"
+      },
+      {
+        "法域": "加拿大",
+        "清单名称": "Export Control List Group 3/4",
+        "条目描述": "核及核两用",
+        "管制编码": "Group 3/4",
+        "severity": 78,
+        "severity_reason": "核及核两用物项属禁止级管制，实质审查从严",
+        "官方URL": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-89-202/"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第1项：武器（Arms）",
+        "管制编码": "项1（ML（瓦森纳军品清单））",
+        "severity": 78,
+        "severity_reason": "瓦森纳军品清单，武器类明确禁止出口，强管制",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第2项：核（原子能）",
+        "管制编码": "项2（NSG）",
+        "severity": 78,
+        "severity_reason": "核物项属NSG管制，实质审查且推定拒绝倾向",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第3项：化学武器",
+        "管制编码": "项3（澳大利亚集团AG）",
+        "severity": 78,
+        "severity_reason": "化学武器前体属澳大利亚集团管制，明确禁止级",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第3-2项：生物武器",
+        "管制编码": "项3-2（澳大利亚集团AG）",
+        "severity": 78,
+        "severity_reason": "生物武器相关属澳大利亚集团管制，明确禁止级",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第4项：导弹",
+        "管制编码": "项4（MTCR）",
+        "severity": 78,
+        "severity_reason": "导弹与无人机技术属MTCR管制，实质审查严于一般两用",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第7项：电子器件",
+        "管制编码": "项7（瓦森纳CAT.3（含含FPLD模块/组件，2026-02-14新增7-(x)-2））",
+        "severity": 78,
+        "severity_reason": "电子器件含FPLD加密模块，对标US-EAR-5A002 70锚点，取偏上档",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第15项：敏感物项",
+        "管制编码": "项15（瓦森纳 Very Sensitive List）",
+        "severity": 78,
+        "severity_reason": "非常敏感清单（Very Sensitive List）审查严于一般两用，推定拒绝倾向",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一 第16项",
+        "条目描述": "全面管制（catch-all）：1-15项外几乎所有物项，按最终用途/用户判定",
+        "管制编码": "项16（全面管制）",
+        "severity": 78,
+        "severity_reason": "catch-all按最终用途/用户判定需个案许可；低于实体清单90档，不倒挂",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "澳大利亚",
+        "清单名称": "Defence and Strategic Goods List 2024 Part 1",
+        "条目描述": "军品清单（含ML901-910澳特有）",
+        "管制编码": "ML",
+        "severity": 78,
+        "severity_reason": "DSGL Part 1军品（含ML901-910澳特有）属明确禁止级",
+        "官方URL": "https://www.legislation.gov.au/F2024L01024/latest/text"
+      },
+      {
+        "法域": "英国",
+        "清单名称": "Export Control Order 2008 Schedule 2",
+        "条目描述": "军品清单",
+        "管制编码": "ML",
+        "severity": 78,
+        "severity_reason": "军品清单属明确禁止级管制",
+        "官方URL": "https://www.legislation.gov.uk/uksi/2008/3231/contents"
+      },
+      {
+        "法域": "韩国",
+        "清单名称": "战略物资进出口告示 别表2-2",
+        "条目描述": "兜底管制物项（catch-all）",
+        "管制编码": "别表2-2",
+        "severity": 78,
+        "severity_reason": "别表2-2兜底catch-all按最终用途判定，审查严于一般清单，低于实体清单档",
+        "官方URL": "https://www.law.go.kr/행정규칙/전략물자수출입고시"
+      },
+      {
+        "法域": "韩国",
+        "清单名称": "战略物资进出口告示 别表3",
+        "条目描述": "军需品清单（与瓦森纳军品清单同）",
+        "管制编码": "别表3（ML）",
+        "severity": 78,
+        "severity_reason": "军需品清单（ML）明确禁止级管制",
+        "官方URL": "https://www.law.go.kr/행정규칙/전략물자수출입고시"
+      },
+      {
+        "法域": "加拿大",
+        "清单名称": "Export Control List（SOR/89-202）Group 1",
+        "条目描述": "两用物项清单",
+        "管制编码": "Group 1条目（如1C、3A）",
+        "severity": 60,
+        "severity_reason": "ECL Group 1两用物项需许可实质审查，对标CN-EXP-CTRL 60",
+        "官方URL": "https://laws-lois.justice.gc.ca/eng/regulations/SOR-89-202/"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第5项：尖端材料",
+        "管制编码": "项5（瓦森纳CAT.1）",
+        "severity": 60,
+        "severity_reason": "尖端材料属两用主体清单，需许可且实质审查，与CN-EXP-CTRL 60可比",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第6项：材料加工",
+        "管制编码": "项6（瓦森纳CAT.2）",
+        "severity": 60,
+        "severity_reason": "材料加工设备属两用主体清单，需许可且实质审查",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第8项：电子计算机",
+        "管制编码": "项8（瓦森纳CAT.4）",
+        "severity": 60,
+        "severity_reason": "电子计算机属两用主体清单，需许可实质审查",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第9项：通信设备/信息安全",
+        "管制编码": "项9（瓦森纳CAT.5）",
+        "severity": 60,
+        "severity_reason": "通信/信息安全设备属瓦森纳CAT.5主体范围，常规实质审查",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第10项：传感器与激光",
+        "管制编码": "项10（瓦森纳CAT.6）",
+        "severity": 60,
+        "severity_reason": "传感器与激光属两用主体清单，需许可实质审查",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第11项：导航与航空电子",
+        "管制编码": "项11（瓦森纳CAT.7）",
+        "severity": 60,
+        "severity_reason": "导航与航空电子属两用主体清单，需许可实质审查",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第12项：海洋相关",
+        "管制编码": "项12（瓦森纳CAT.8）",
+        "severity": 60,
+        "severity_reason": "海洋相关物项属两用主体清单，需许可实质审查",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第13项：推进装置/航空航天",
+        "管制编码": "项13（瓦森纳CAT.9）",
+        "severity": 60,
+        "severity_reason": "推进装置与航空航天属两用主体清单，需许可实质审查",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "日本",
+        "清单名称": "输出贸易管理令 别表第一（安全保障出口管制清单）",
+        "条目描述": "第14项：其他（杂项）",
+        "管制编码": "项14（ML其余项）",
+        "severity": 60,
+        "severity_reason": "其余杂项属两用主体清单，需许可实质审查",
+        "官方URL": "https://www.meti.go.jp/policy/anpo/law00.html"
+      },
+      {
+        "法域": "澳大利亚",
+        "清单名称": "Defence and Strategic Goods List 2024 Part 2",
+        "条目描述": "两用清单（Category 0-9）",
+        "管制编码": "Category 0-9",
+        "severity": 60,
+        "severity_reason": "DSGL Part 2两用Category 0-9需许可实质审查，对标CN-EXP-CTRL 60",
+        "官方URL": "https://www.legislation.gov.au/F2024L01024/latest/text"
+      },
+      {
+        "法域": "英国",
+        "清单名称": "UK Strategic Export Control Lists（合并清单）Schedule 3",
+        "条目描述": "英国管制两用品",
+        "管制编码": "_control list条目",
+        "severity": 60,
+        "severity_reason": "英国合并两用清单需许可实质审查，对标CN-EXP-CTRL 60",
+        "官方URL": "https://www.gov.uk/government/publications/uk-strategic-export-control-lists-the-consolidated-list-of-strategic-military-and-dual-use-items-that-require-export-authorisation"
+      },
+      {
+        "法域": "英国",
+        "清单名称": "Assimilated EU Regulation 428/2009 Annex I",
+        "条目描述": "欧盟两用条例留用清单",
+        "管制编码": "ECCN类（如3A001）",
+        "severity": 60,
+        "severity_reason": "留用欧盟两用条例Annex I，需许可实质审查",
+        "官方URL": "https://www.legislation.gov.uk/uksi/2008/3231/contents"
+      },
+      {
+        "法域": "韩国",
+        "清单名称": "战略物资进出口告示（전략물자 수출입고시）别表2",
+        "条目描述": "两用品清单（仿瓦森纳0-9类）",
+        "管制编码": "类0-9（如1C230、3A501）",
+        "severity": 60,
+        "severity_reason": "战略物资两用品清单（仿瓦森纳0-9类），需许可实质审查，对标CN-EXP-CTRL 60",
+        "官方URL": "https://www.law.go.kr/행정규칙/전략물자수출입고시"
+      },
+      {
+        "法域": "加拿大",
+        "清单名称": "A Guide to Canada's Export Control List",
+        "条目描述": "官方清单指南",
+        "管制编码": "分类编码（Guide）",
+        "severity": 20,
+        "severity_reason": "官方分类指南本身仅作申报指引，非独立管制义务",
+        "官方URL": "https://www.international.gc.ca/trade-commerce/controls-controles/ecl-lec/index.aspx?lang=eng"
+      },
+      {
+        "法域": "澳大利亚",
+        "清单名称": "DSGL 2024 解释性声明",
+        "条目描述": "修订说明",
+        "管制编码": "说明性文件",
+        "severity": 20,
+        "severity_reason": "解释性声明仅作修订说明，非独立管制物项",
+        "官方URL": "https://www.legislation.gov.au/F2024L01024/asmade"
+      },
+      {
+        "法域": "韩国",
+        "清单名称": "YESTRADE战略物资综合管理系统",
+        "条目描述": "许可/自助判定系统",
+        "管制编码": "系统编码（无独立ECCN）",
+        "severity": 20,
+        "severity_reason": "YESTRADE为许可与自助判定系统，本身仅信息申报工具，非独立管制物项",
+        "官方URL": "https://www.yestrade.go.kr"
+      }
+    ],
+    "note": "双用途清单是对特定物项与最终用途的出口许可，不对全部 3C 品类恒生效，停在证据层不进算分"
+  },
+  "tariff": {
+    "n": 60,
+    "n_valued": 10,
+    "by_market": {
+      "俄罗斯": 0,
+      "加拿大": 5,
+      "印尼": 0,
+      "土耳其": 0,
+      "墨西哥": 0,
+      "巴西": 0,
+      "沙特": 0,
+      "泰国": 0,
+      "澳大利亚": 5,
+      "越南": 0,
+      "阿联酋": 0,
+      "韩国": 0
+    },
+    "rows": [
+      {
+        "市场": "加拿大",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（对华同率）",
+        "税率": 0.0,
+        "官方URL": "https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/html/00/ch84-eng.html",
+        "basis": "8471.30.00 行 NMB=Free；对华无单独优惠税率，适用MFN"
+      },
+      {
+        "市场": "加拿大",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（对华同率）",
+        "税率": 7.0,
+        "官方URL": "https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/html/00/ch85-eng.html",
+        "basis": "锂离子 Other 子目 8507.60.90 行 NMB=7%（.10电动车用/.20摩托车用为Free，3C属.90 Other）；对华适用MFN 7%"
+      },
+      {
+        "市场": "加拿大",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（对华同率）",
+        "税率": 0.0,
+        "官方URL": "https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/html/00/ch85-eng.html",
+        "basis": "8517.13.00 行 NMB=Free；对华无单独优惠税率，适用MFN"
+      },
+      {
+        "市场": "加拿大",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（对华同率）",
+        "税率": 0.0,
+        "官方URL": "https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/html/00/ch85-eng.html",
+        "basis": "8518.30.10 与 8518.30.90 行 NMB=Free；对华无单独优惠税率，适用MFN"
+      },
+      {
+        "市场": "加拿大",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（对华同率）",
+        "税率": 0.0,
+        "官方URL": "https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/html/00/ch85-eng.html",
+        "basis": "8528.52.00 行 NMB=Free；对华无单独优惠税率，适用MFN"
+      },
+      {
+        "市场": "澳大利亚",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（General）",
+        "税率": 0.0,
+        "官方URL": "https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-3/section-xvi/chapter-84",
+        "basis": "Schedule 3 第84章 8471.30.00 行 General rate=Free"
+      },
+      {
+        "市场": "澳大利亚",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（General）",
+        "税率": 5.0,
+        "官方URL": "https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-3/section-xvi/chapter-85",
+        "basis": "Schedule 3 第85章 8507.60.00 行 General rate=5%（CA:Free 为加拿大优惠，对华不适用）"
+      },
+      {
+        "市场": "澳大利亚",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（General）",
+        "税率": 0.0,
+        "官方URL": "https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-3/section-xvi/chapter-85",
+        "basis": "Schedule 3 第85章 8517.13.00 行 General rate=Free"
+      },
+      {
+        "市场": "澳大利亚",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（General）",
+        "税率": 0.0,
+        "官方URL": "https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-3/section-xvi/chapter-85",
+        "basis": "Schedule 3 第85章 8518.30.10/.90 行 General=Free（2019-07-01起）"
+      },
+      {
+        "市场": "澳大利亚",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（General）",
+        "税率": 0.0,
+        "官方URL": "https://www.abf.gov.au/importing-exporting-and-manufacturing/tariff-classification/current-tariff/schedule-3/section-xvi/chapter-85",
+        "basis": "Schedule 3 第85章 8528.52.00 行 General rate=Free"
+      },
+      {
+        "市场": "俄罗斯",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://eec.eaeunion.org",
+        "basis": "EAEU 对外关税为税则数据库，未逐号读到；不采用二手转述值；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+      },
+      {
+        "市场": "俄罗斯",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://eec.eaeunion.org",
+        "basis": "EAEU 对外关税为税则数据库，未逐号读到；不采用二手转述值；8507.60.00 锂离子蓄电池"
+      },
+      {
+        "市场": "俄罗斯",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://eec.eaeunion.org",
+        "basis": "EAEU 对外关税为税则数据库，未逐号读到；不采用二手转述值；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+      },
+      {
+        "市场": "俄罗斯",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://eec.eaeunion.org",
+        "basis": "EAEU 对外关税为税则数据库，未逐号读到；不采用二手转述值；8518.30.00 耳机与头戴式耳机"
+      },
+      {
+        "市场": "俄罗斯",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://eec.eaeunion.org",
+        "basis": "EAEU 对外关税为税则数据库，未逐号读到；不采用二手转述值；8528.52.00 可直接连接ADP的监视器"
+      },
+      {
+        "市场": "印尼",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.beacukai.go.id/btki-dan-tarif",
+        "basis": "Bea dan Cukai BTKI 为动态查询器，未逐号读到；不采用二手转述值；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+      },
+      {
+        "市场": "印尼",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.beacukai.go.id/btki-dan-tarif",
+        "basis": "Bea dan Cukai BTKI 为动态查询器，未逐号读到；不采用二手转述值；8507.60.00 锂离子蓄电池"
+      },
+      {
+        "市场": "印尼",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.beacukai.go.id/btki-dan-tarif",
+        "basis": "Bea dan Cukai BTKI 为动态查询器，未逐号读到；不采用二手转述值；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+      },
+      {
+        "市场": "印尼",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.beacukai.go.id/btki-dan-tarif",
+        "basis": "Bea dan Cukai BTKI 为动态查询器，未逐号读到；不采用二手转述值；8518.30.00 耳机与头戴式耳机"
+      },
+      {
+        "市场": "印尼",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.beacukai.go.id/btki-dan-tarif",
+        "basis": "Bea dan Cukai BTKI 为动态查询器，未逐号读到；不采用二手转述值；8528.52.00 可直接连接ADP的监视器"
+      },
+      {
+        "市场": "土耳其",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.gbs.gov.tr",
+        "basis": "Gümrük Tarife 查询器访问超时，未逐号核实（按约定填null）；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+      },
+      {
+        "市场": "土耳其",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.gbs.gov.tr",
+        "basis": "Gümrük Tarife 查询器访问超时，未逐号核实（按约定填null）；8507.60.00 锂离子蓄电池"
+      },
+      {
+        "市场": "土耳其",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.gbs.gov.tr",
+        "basis": "Gümrük Tarife 查询器访问超时，未逐号核实（按约定填null）；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+      },
+      {
+        "市场": "土耳其",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.gbs.gov.tr",
+        "basis": "Gümrük Tarife 查询器访问超时，未逐号核实（按约定填null）；8518.30.00 耳机与头戴式耳机"
+      },
+      {
+        "市场": "土耳其",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.gbs.gov.tr",
+        "basis": "Gümrük Tarife 查询器访问超时，未逐号核实（按约定填null）；8528.52.00 可直接连接ADP的监视器"
+      },
+      {
+        "市场": "墨西哥",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.snice.gob.mx/",
+        "basis": "SNICE 为动态查询器，未逐号读到；不采用二手转述值；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+      },
+      {
+        "市场": "墨西哥",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.snice.gob.mx/",
+        "basis": "SNICE 为动态查询器，未逐号读到；不采用二手转述值；8507.60.00 锂离子蓄电池"
+      },
+      {
+        "市场": "墨西哥",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.snice.gob.mx/",
+        "basis": "SNICE 为动态查询器，未逐号读到；不采用二手转述值；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+      },
+      {
+        "市场": "墨西哥",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.snice.gob.mx/",
+        "basis": "SNICE 为动态查询器，未逐号读到；不采用二手转述值；8518.30.00 耳机与头戴式耳机"
+      },
+      {
+        "市场": "墨西哥",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.snice.gob.mx/",
+        "basis": "SNICE 为动态查询器，未逐号读到；不采用二手转述值；8528.52.00 可直接连接ADP的监视器"
+      },
+      {
+        "市场": "巴西",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://portalunico.siscomex.gov.br/classif/",
+        "basis": "官方TIPI为二进制xlsx且为IPI（工业税），进口关税II需逐号查NCM；未逐号核实，不采用二手转述值；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+      },
+      {
+        "市场": "巴西",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://portalunico.siscomex.gov.br/classif/",
+        "basis": "官方TIPI为二进制xlsx且为IPI（工业税），进口关税II需逐号查NCM；未逐号核实，不采用二手转述值；8507.60.00 锂离子蓄电池"
+      },
+      {
+        "市场": "巴西",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://portalunico.siscomex.gov.br/classif/",
+        "basis": "官方TIPI为二进制xlsx且为IPI（工业税），进口关税II需逐号查NCM；未逐号核实，不采用二手转述值；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+      },
+      {
+        "市场": "巴西",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://portalunico.siscomex.gov.br/classif/",
+        "basis": "官方TIPI为二进制xlsx且为IPI（工业税），进口关税II需逐号查NCM；未逐号核实，不采用二手转述值；8518.30.00 耳机与头戴式耳机"
+      },
+      {
+        "市场": "巴西",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://portalunico.siscomex.gov.br/classif/",
+        "basis": "官方TIPI为二进制xlsx且为IPI（工业税），进口关税II需逐号查NCM；未逐号核实，不采用二手转述值；8528.52.00 可直接连接ADP的监视器"
+      },
+      {
+        "市场": "沙特",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx",
+        "basis": "ZATCA 关税查询器访问超时，未逐号核实（按约定填null）；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+      },
+      {
+        "市场": "沙特",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx",
+        "basis": "ZATCA 关税查询器访问超时，未逐号核实（按约定填null）；8507.60.00 锂离子蓄电池"
+      },
+      {
+        "市场": "沙特",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx",
+        "basis": "ZATCA 关税查询器访问超时，未逐号核实（按约定填null）；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+      },
+      {
+        "市场": "沙特",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx",
+        "basis": "ZATCA 关税查询器访问超时，未逐号核实（按约定填null）；8518.30.00 耳机与头戴式耳机"
+      },
+      {
+        "市场": "沙特",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx",
+        "basis": "ZATCA 关税查询器访问超时，未逐号核实（按约定填null）；8528.52.00 可直接连接ADP的监视器"
+      },
+      {
+        "市场": "泰国",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://itd.customs.go.th",
+        "basis": "海关税则查询器访问超时，未逐号读到；不采用二手转述值；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+      },
+      {
+        "市场": "泰国",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://itd.customs.go.th",
+        "basis": "海关税则查询器访问超时，未逐号读到；不采用二手转述值；8507.60.00 锂离子蓄电池"
+      },
+      {
+        "市场": "泰国",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://itd.customs.go.th",
+        "basis": "海关税则查询器访问超时，未逐号读到；不采用二手转述值；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+      },
+      {
+        "市场": "泰国",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://itd.customs.go.th",
+        "basis": "海关税则查询器访问超时，未逐号读到；不采用二手转述值；8518.30.00 耳机与头戴式耳机"
+      },
+      {
+        "市场": "泰国",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://itd.customs.go.th",
+        "basis": "海关税则查询器访问超时，未逐号读到；不采用二手转述值；8528.52.00 可直接连接ADP的监视器"
+      },
+      {
+        "市场": "越南",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.customs.gov.vn/",
+        "basis": "海关总署入口为动态查询/访问超时，未逐号读到；不采用二手转述值；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+      },
+      {
+        "市场": "越南",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.customs.gov.vn/",
+        "basis": "海关总署入口为动态查询/访问超时，未逐号读到；不采用二手转述值；8507.60.00 锂离子蓄电池"
+      },
+      {
+        "市场": "越南",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.customs.gov.vn/",
+        "basis": "海关总署入口为动态查询/访问超时，未逐号读到；不采用二手转述值；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+      },
+      {
+        "市场": "越南",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.customs.gov.vn/",
+        "basis": "海关总署入口为动态查询/访问超时，未逐号读到；不采用二手转述值；8518.30.00 耳机与头戴式耳机"
+      },
+      {
+        "市场": "越南",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://www.customs.gov.vn/",
+        "basis": "海关总署入口为动态查询/访问超时，未逐号读到；不采用二手转述值；8528.52.00 可直接连接ADP的监视器"
+      },
+      {
+        "市场": "阿联酋",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://icp.gov.ae/en/central-customs-tariff-system/",
+        "basis": "ICP 中央关税系统为动态查询器，未逐号核实（按约定填null）；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+      },
+      {
+        "市场": "阿联酋",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://icp.gov.ae/en/central-customs-tariff-system/",
+        "basis": "ICP 中央关税系统为动态查询器，未逐号核实（按约定填null）；8507.60.00 锂离子蓄电池"
+      },
+      {
+        "市场": "阿联酋",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://icp.gov.ae/en/central-customs-tariff-system/",
+        "basis": "ICP 中央关税系统为动态查询器，未逐号核实（按约定填null）；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+      },
+      {
+        "市场": "阿联酋",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://icp.gov.ae/en/central-customs-tariff-system/",
+        "basis": "ICP 中央关税系统为动态查询器，未逐号核实（按约定填null）；8518.30.00 耳机与头戴式耳机"
+      },
+      {
+        "市场": "阿联酋",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://icp.gov.ae/en/central-customs-tariff-system/",
+        "basis": "ICP 中央关税系统为动态查询器，未逐号核实（按约定填null）；8528.52.00 可直接连接ADP的监视器"
+      },
+      {
+        "市场": "韩国",
+        "八位税号": "8471.30.00",
+        "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://unipass.customs.go.kr/clip/index.do",
+        "basis": "UNIPASS 关税查询为动态查询器，未逐号读到；不采用二手转述值；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+      },
+      {
+        "市场": "韩国",
+        "八位税号": "8507.60.00",
+        "商品名": "锂离子蓄电池",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://unipass.customs.go.kr/clip/index.do",
+        "basis": "UNIPASS 关税查询为动态查询器，未逐号读到；不采用二手转述值；8507.60.00 锂离子蓄电池"
+      },
+      {
+        "市场": "韩国",
+        "八位税号": "8517.13.00",
+        "商品名": "智能手机（智能手机及蜂窝网络电话）",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://unipass.customs.go.kr/clip/index.do",
+        "basis": "UNIPASS 关税查询为动态查询器，未逐号读到；不采用二手转述值；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+      },
+      {
+        "市场": "韩国",
+        "八位税号": "8518.30.00",
+        "商品名": "耳机与头戴式耳机",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://unipass.customs.go.kr/clip/index.do",
+        "basis": "UNIPASS 关税查询为动态查询器，未逐号读到；不采用二手转述值；8518.30.00 耳机与头戴式耳机"
+      },
+      {
+        "市场": "韩国",
+        "八位税号": "8528.52.00",
+        "商品名": "可直接连接ADP的监视器",
+        "税率类型": "MFN（未逐号核实）",
+        "税率": null,
+        "官方URL": "https://unipass.customs.go.kr/clip/index.do",
+        "basis": "UNIPASS 关税查询为动态查询器，未逐号读到；不采用二手转述值；8528.52.00 可直接连接ADP的监视器"
+      }
+    ],
+    "note": "只填从官方成表逐号读到的值，动态查询器读不到的保持 null，不采二手转述"
+  }
+}

@@ -16,7 +16,7 @@ const PAGE = {
   method: ["方法", "METHOD"], data: ["数据", "DATA"],
 };
 
-const S = { snap: null, paths: {}, dots: {}, iso: {}, prod: null, cfg: null, rules: null, health: null, chg: null, flags: {}, measures: {} };
+const S = { snap: null, paths: {}, dots: {}, iso: {}, prod: null, cfg: null, rules: null, health: null, chg: null, flags: {}, measures: {}, evidence: null };
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const num = (v, d) => (v == null || isNaN(v) ? "—" : Number(v).toFixed(d == null ? 1 : d));
@@ -74,6 +74,11 @@ async function boot() {
     S.measures = await jget("data/measures_index.json");
   } catch (e) {
     S.measures = {};
+  }
+  try {
+    S.evidence = await jget("data/evidence.json");
+  } catch (e) {
+    S.evidence = null;
   }
   try {
     S.flags = await jget("data/flag_map.json");
@@ -1280,7 +1285,7 @@ function renderDataPage() {
           ((S.snap.pending.sample || []).map((p) => "<tr><td><b>" + esc(p.country) + "</b></td><td>" + esc(p.tier) +
             "</td><td class='mono'>" + esc((p.dims || []).join(" ")) + "</td><td class='muted'>" + esc(p.reason) + "</td></tr>").join("")) +
           "</tbody></table>" : '<div class="empty">所有关境六维齐全。</div>') + "</div>" +
-      '<div class="card"><div class="card-h"><b>一次性源</b><span>ONE-OFF · 19 项</span></div>' +
+      '<div class="card"><div class="card-h"><b>一次性源</b><span>ONE-OFF · 18 项</span></div>' +
         '<table class="tb"><thead><tr><th>源</th><th>用于</th><th>状态</th></tr></thead><tbody>' +
         [["World Bank WGI 2026", "G-04 政治稳定、C-02 法治、F-02 反腐", "已入库"],
          ["World Bank LPI", "L-01 物流绩效指数", "已入库"],
@@ -1294,7 +1299,12 @@ function renderDataPage() {
          ["PEM 附件二", "T-04 原产地规则", "已入库 26 国"],
          ["FCC 涵盖清单", "四项设备类规则", "已入库 18 行"],
          ["USTR 301 公告", "八条 301 规则", "逐日更新"],
-         ["OFAC SDN", "SDN 制裁名单", "逐日更新"]].map((r) =>
+         ["OFAC SDN", "SDN 制裁名单", "逐日更新"],
+         ["包A 十四国准入", "D1 本国强制准入义务", "入算分 82 条"],
+         ["包E 六国 EPR", "D1 成员国登记与回收", "入算分 53 条"],
+         ["包B 反倾销反补贴", "D1 案件税率", "证据表 17 行"],
+         ["包F 双用途清单", "D3 出口许可条文", "证据表 32 行"],
+         ["包G 关税对照", "D1 税号级进口税率", "有值 10 行"]].map((r) =>
           "<tr><td><b>" + esc(r[0]) + "</b></td><td class='muted'>" + esc(r[1]) + "</td><td class='hl'>" + esc(r[2]) + "</td></tr>").join("") +
         "</tbody></table></div></div>" +
 
@@ -1328,7 +1338,73 @@ function renderDataPage() {
         "</tbody></table>" +
         '<div class="note" style="margin-top:8px">版权保留的来源只做事实引用与署名，不复制原表、不再分发。' +
         "抓取原文存于本地 raw 目录，不随仓库发布。</div></div></div>";
-  $("#v-data").innerHTML = html;
+  $("#v-data").innerHTML = html + evidenceHTML();
+}
+
+/* 跨包证据表：包 B 反倾销、包 F 双用途、包 G 关税。三包都不进算分，
+   适用面各自不同：对特定案件、特定物项、特定税号生效，不按全品类展开。 */
+function evidenceHTML() {
+  const ev = S.evidence;
+  if (!ev) return "";
+  const jurN = Object.keys(ev.dualuse.by_jur || {}).length;
+  const markets = ev.tariff.by_market || {};
+  const valued = Object.keys(markets).filter((m) => markets[m] > 0);
+  const blank = Object.keys(markets).filter((m) => !markets[m]);
+
+  const du = ev.dualuse.rows.map((r) =>
+    "<tr><td><b>" + esc(r["法域"]) + "</b></td><td>" + esc(r["清单名称"]) +
+    "<br><span class='muted'>" + esc(r["条目描述"]) + "</span></td><td class='mono'>" + esc(r["管制编码"]) +
+    "</td><td class='mono'>" + (r.severity == null ? "—" : r.severity) + "</td><td>" +
+    (r["官方URL"] ? '<a href="' + esc(r["官方URL"]) + '" target="_blank" rel="noopener">原文</a>' : "—") +
+    "</td></tr>").join("");
+
+  const ad = ev.adcvd.rows.map((r) =>
+    "<tr><td><b>" + esc(r["国家"]) + "</b></td><td>" + esc(r["涉案产品"]) +
+    "<br><span class='muted mono'>" + esc(r["案件号"]) + "</span></td><td class='mono'>" + esc(r["对应HS码"]) +
+    "</td><td>" + (r.is_3c_related ? "<span class='hl'>是</span>" : "<span class='muted'>否</span>") +
+    "</td><td class='muted'>" + esc(r["状态"]) + "</td><td>" +
+    (r["官方URL"] ? '<a href="' + esc(r["官方URL"]) + '" target="_blank" rel="noopener">原文</a>' : "—") +
+    "</td></tr>").join("");
+
+  const tf = ev.tariff.rows.map((r) => {
+    const v = r["税率"];
+    const cell = v == null ? "<span class='muted'>未核到</span>"
+      : (v === 0 ? "<span class='hl'>0 免税</span>" : "<b>" + v + "%</b>");
+    return "<tr><td>" + esc(r["市场"]) + "</td><td class='mono nowrap'>" + esc(r["八位税号"]) +
+      "</td><td class='muted'>" + esc(r["商品名"]) + "</td><td class='mono nowrap'>" + cell +
+      "</td><td class='muted'>" + esc(r["税率类型"]) + "</td><td>" +
+      (r["官方URL"] ? '<a href="' + esc(r["官方URL"]) + '" target="_blank" rel="noopener">入口</a>' : "—") +
+      "</td></tr>";
+  }).join("");
+
+  return '<div class="mt-grid" style="margin-top:10px">' +
+      '<div class="card"><div class="card-h"><b>双用途清单条目</b><span>' + ev.dualuse.n + " 条</span>" +
+        '<span class="sp"></span><span class="nh">' + jurN + " 个法域</span></div>" +
+        '<div class="scroll-y"><table class="tb ev-du"><thead><tr><th>法域</th><th>清单与条目</th><th>管制编码</th><th>分值</th><th>原文</th></tr></thead><tbody>' +
+        du + "</tbody></table></div>" +
+        '<div class="note" style="margin-top:8px">' + esc(ev.dualuse.note) + "</div></div>" +
+
+      '<div class="card"><div class="card-h"><b>反倾销与反补贴案件</b><span>' + ev.adcvd.n + " 条</span>" +
+        '<span class="sp"></span><span class="nh">属 3C ' + ev.adcvd.n_3c + " 条</span></div>" +
+        '<div class="scroll-y"><table class="tb ev-ad"><thead><tr><th>国别</th><th>涉案产品与案件号</th><th>HS 码</th><th>3C</th><th>状态</th><th>原文</th></tr></thead><tbody>' +
+        ad + "</tbody></table></div>" +
+        '<div class="note" style="margin-top:8px">' + esc(ev.adcvd.note) + "</div></div>" +
+    "</div>" +
+
+    '<div class="mt-grid" style="margin-top:10px"><div class="card"><div class="card-h"><b>关税对照表</b><span>' +
+      ev.tariff.n + " 行</span><span class='sp'></span><span class='nh'>" + ev.tariff.n_valued + " 行有值 · " +
+      blank.length + " 个市场未逐号核实</span></div>" +
+      '<div class="scroll-y"><table class="tb ev-tf"><thead><tr><th>市场</th><th>八位税号</th><th>商品</th><th>进口税率</th><th>税率类型</th><th>原文</th></tr></thead><tbody>' +
+      tf + "</tbody></table></div>" +
+      '<div class="note" style="margin-top:8px">' + esc(ev.tariff.note) +
+      "<br>已逐号读到：" + esc(valued.join("、")) + "。未核到：" + esc(blank.join("、")) + "。</div></div>" +
+    '<div class="card"><div class="card-h"><b>证据层口径</b><span>WHY NOT SCORED</span></div>' +
+      '<div class="note"><ul>' +
+      "<li><b>反倾销</b> 征税对象是案件列明的税号与生产商，不构成对全部 3C 品类的准入门槛，计入会把单一案件放大成国别风险</li>" +
+      "<li><b>双用途</b> 触发条件是物项参数与最终用途，消费品绝大多数落在清单之外，按法域展开会让所有出口都背上许可风险</li>" +
+      "<li><b>关税</b> 是成本项不是障碍项，MFN 税率已在 D1 通过 T-01 指标参与折算，逐号税率只作查询与报价依据</li>" +
+      "<li><b>共同点</b> 三张表都可逐条回查原文，缺值保持空白，不用区域均值或邻国税率顶替</li></ul></div></div>" +
+    "</div>";
 }
 
 document.addEventListener("DOMContentLoaded", boot);

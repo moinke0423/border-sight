@@ -1,12 +1,12 @@
 {
   "meta": {
     "snapshot": "2026.12.20",
-    "generated_at": "2026-12-20T13:25:00+0800",
-    "rule_version": "1.7",
+    "generated_at": "2026-12-20T13:56:08+0800",
+    "rule_version": "1.8",
     "days_of_pipeline": 2
   },
   "index": {
-    "global": 63.7,
+    "global": 63.8,
     "n_scored": 178,
     "n_total": 190,
     "method": "等权，出口额权重待导入后替换",
@@ -4554,14 +4554,14 @@
       "country": "匈牙利",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 66.6,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.4,
+      "score": 64.6,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -4577,6 +4577,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -4662,6 +4672,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -5107,14 +5118,14 @@
       "country": "罗马尼亚",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 69.8,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.7,
+      "score": 64.9,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -5130,6 +5141,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -5215,6 +5236,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -5313,14 +5335,14 @@
       "country": "意大利",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 71.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 67.7,
         "D5": 50.4,
         "D6": 40.0
       },
-      "score": 60.9,
+      "score": 61.3,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -5336,6 +5358,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -5416,12 +5448,101 @@
           "basis": "出口管制法（2020）与两用物项出口管制条例",
           "n_scope": 190,
           "url": "http://www.npc.gov.cn/npc/index.html"
+        },
+        {
+          "rule": "IT-RAEE-REG",
+          "name": "意大利RAEE国家登记",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "D.Lgs 49/2014 art.29：生产者须在意大利国家RAEE登记簿登记后方可投放。经授权代表（art.30）办理；登记簿依DM 185/2007运营；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：意操作前须登记RAEE且须在商会登记，实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014;49~art29"
+        },
+        {
+          "rule": "IT-RAEE-DIST",
+          "name": "意大利远距离销售RAEE登记",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "D.Lgs 49/2014 art.22：通过远程销售投放EEE者须履行登记与代表义务。跨境电商适用；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：远程销售者须登记并指定代表，实质义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014;49~art22"
+        },
+        {
+          "rule": "IT-RAEE-INFO",
+          "name": "意大利RAEE登记信息报送",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "D.Lgs 49/2014 art.29 c.6：登记须按附件X提供生产者信息。通过registroaee.it办理；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：登记须按附件X报送信息，属信息义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014;49~art29"
+        },
+        {
+          "rule": "IT-BATTERIE-REG",
+          "name": "意大利电池生产者登记（新法）",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "D.Lgs 29/2026 art.20：电池生产者须在RENAP的电池生产者登记簿登记，商会登记后30日内标注号。现行法D.Lgs 29/2026适配(EU)2023/1542；登记开放以环境部公告为准；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：新法须在RENAP行业分册登记，实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4",
+          "n_scope": 1,
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026;29"
+        },
+        {
+          "rule": "IT-BATTERIE-OLD",
+          "name": "意大利旧电池登记簿过渡有效",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "D.Lgs 29/2026 art.35 c.4：旧D.Lgs 188/2008 art.14登记簿在新登记簿全面实施前保持有效。当前仍经registropile.it办理旧簿事务；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：旧登记簿在新簿全面实施前继续有效，属过渡义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4",
+          "n_scope": 1,
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2008;188"
+        },
+        {
+          "rule": "IT-CONAI",
+          "name": "意大利包装CONAI加入义务",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "D.Lgs 152/2006 art.221：包装生产者/使用者须参加CONAI，例外为自设系统获准。EPR义务自第一件包装起；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：包装生产者须参加CONAI或自建体系，实质义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:::2006;152~art221"
+        },
+        {
+          "rule": "IT-CONAI-CAC",
+          "name": "意大利包装环境贡献费CAC",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "D.Lgs 152/2006 art.224：包装生产者须向CONAI缴纳环境贡献（CAC）。费率按材质与可回收性调整；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须按包装缴纳环境贡献费，属实质经济义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.normattiva.it/uri-res/N2Ls?urn:nir:::2006;152~art224"
+        },
+        {
+          "rule": "IT-RENAP",
+          "name": "意大利EPR统一登记 RENAP",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "D.Lgs 152/2006 art.178-ter/178-quater + DM 144/2024：设国家生产者登记簿RENAP及平台简化。PPWR (EU)2025/40第44/45条自2026-08-12直接适用；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：EPR生产者须在国家登记簿登记，属登记义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.renap.gov.it"
         }
       ],
       "rules_used": {
         "D1": [
           "EU-RED",
-          "EU-TARIC"
+          "EU-PPWR",
+          "EU-TARIC",
+          "IT-RAEE-REG",
+          "IT-RAEE-DIST",
+          "IT-RAEE-INFO",
+          "IT-BATTERIE-REG",
+          "IT-BATTERIE-OLD",
+          "IT-CONAI",
+          "IT-CONAI-CAC",
+          "IT-RENAP"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -5639,14 +5760,14 @@
       "country": "波兰",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 71.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 68.8,
         "D5": 50.4,
         "D6": 40.0
       },
-      "score": 61.0,
+      "score": 61.4,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -5662,6 +5783,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -5742,12 +5873,101 @@
           "basis": "出口管制法（2020）与两用物项出口管制条例",
           "n_scope": 190,
           "url": "http://www.npc.gov.cn/npc/index.html"
+        },
+        {
+          "rule": "PL-BDO",
+          "name": "波兰废弃物登记 BDO 总登记",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "废弃物法 art.49/50 ust.2：开展须登记活动前须申请列入BDO登记簿。BDO登记簿2018-01-24上线；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：开展活动前须申请BDO登记，属实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20130000021"
+        },
+        {
+          "rule": "PL-BDO-ZMIANA",
+          "name": "波兰BDO登记信息变更申报",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "废弃物法 art.59 ust.1：登记信息变更须30日内通知。逾期有行政处罚；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：登记数据变更须30日内申报，属信息义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20130000021"
+        },
+        {
+          "rule": "PL-BDO-SPRAWOZDANIE",
+          "name": "波兰BDO年度报告",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "废弃物法 art.73：登记主体须提交年度废弃物报告。经BDO电子系统提交；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须按年提交废弃物报告，属定期申报；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20130000021"
+        },
+        {
+          "rule": "PL-BDO-NR",
+          "name": "波兰BDO登记号标注义务",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "废弃物法 art.63：BDO登记号须在相关文件与单据上标注。适用于废弃物转移单据；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：登记号须写入相关单据，属标示义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20130000021"
+        },
+        {
+          "rule": "PL-PAKOWANIE-BDO",
+          "name": "波兰包装生产者BDO登记",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "包装及包装废弃物法 art.10（Dz.U.2013 poz.888 / 2026 poz.619）：包装投放者须登记。≤1Mg/年仍须登记，仅免部分义务；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：包装投放者须BDO登记并履行回收义务，实质义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=wdu20130000888"
+        },
+        {
+          "rule": "PL-ZSEE-BDO",
+          "name": "波兰废弃电子电气设备BDO登记",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "ZSEE法 art.7（Dz.U.2015 poz.1688）：生产者须申请BDO登记，art.9规定年费500-4000兹罗提。art.21规定注册号；art.27/28财务保障；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：WEEE生产者须向GIOŚ登记，属实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=wdu20150001688"
+        },
+        {
+          "rule": "PL-ZSEE-FIN",
+          "name": "波兰WEEE财务保障",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "ZSEE法 art.27/28：生产者须为WEEE回收提供财务保障。适用于投放电子设备的生产者；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须提供回收财务保障，属实质经济义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=wdu20150001688"
+        },
+        {
+          "rule": "PL-BATERIE-BDO",
+          "name": "波兰电池生产者BDO登记",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "电池与蓄电池法 art.4/7（Dz.U.2009 nr79 poz.666）：电池投放者须依art.49废弃物法登记。整合版Dz.U.2024 poz.1004；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：电池投放者须按废弃物法登记，实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4",
+          "n_scope": 1,
+          "url": "https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20090790666"
         }
       ],
       "rules_used": {
         "D1": [
           "EU-RED",
-          "EU-TARIC"
+          "EU-PPWR",
+          "EU-TARIC",
+          "PL-BDO",
+          "PL-BDO-ZMIANA",
+          "PL-BDO-SPRAWOZDANIE",
+          "PL-BDO-NR",
+          "PL-PAKOWANIE-BDO",
+          "PL-ZSEE-BDO",
+          "PL-ZSEE-FIN",
+          "PL-BATERIE-BDO"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -5845,14 +6065,14 @@
       "country": "希腊",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 68.8,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.6,
+      "score": 64.8,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -5868,6 +6088,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -5953,6 +6183,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -6277,14 +6508,14 @@
       "country": "捷克",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 66.6,
         "D5": 47.9,
         "D6": 40.0
       },
-      "score": 60.2,
+      "score": 60.4,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -6300,6 +6531,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -6385,6 +6626,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -6477,14 +6719,14 @@
       "country": "西班牙",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 71.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 66.2,
         "D5": 50.4,
         "D6": 40.0
       },
-      "score": 60.7,
+      "score": 61.1,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -6500,6 +6742,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -6580,12 +6832,101 @@
           "basis": "出口管制法（2020）与两用物项出口管制条例",
           "n_scope": 190,
           "url": "http://www.npc.gov.cn/npc/index.html"
+        },
+        {
+          "rule": "ES-RAEE-RII",
+          "name": "西班牙WEEE生产者登记 RII-AEE",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "RD 110/2015 art.8：生产者/授权代表须在RII-AEE登记并按附件VI提供信息，1个月内更新。办理页sede.serviciosmin.gob.es（S.I.A. 996678）；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：生产者或授权代表须在工业登记簿AEE分册登记，实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762"
+        },
+        {
+          "rule": "ES-RAEE-NUM",
+          "name": "西班牙WEEE登记号公示",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "RD 110/2015 art.9：生产者登记号须在发票及商业文件、远程销售页面显示。跨境电商网页须展示；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：登记号须在发票、商业文件与远程销售页显示，属标示义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762"
+        },
+        {
+          "rule": "ES-RAEE-RAPP",
+          "name": "西班牙WEEE季度申报",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "RD 110/2015 art.8 c.4：生产者须每季度通过电子方式申报。经RD 27/2021修订自2021-01-21；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须按季度电子申报，属定期申报；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762"
+        },
+        {
+          "rule": "ES-BATERIA-RII",
+          "name": "西班牙电池生产者登记 RII-PyA",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "RD 106/2008 art.5.6：生产者须向Registro Integrado Industrial申报；分册经RD 710/2015修订为RII-PyA。经RD 27/2021再修订；S.I.A. 996679；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：电池生产者须向工业登记簿电池分册申报，实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4",
+          "n_scope": 1,
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2008-2387"
+        },
+        {
+          "rule": "ES-ENVASE-RPP",
+          "name": "西班牙包装生产者登记 RPP",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "RD 1055/2022 art.15：生产者/授权代表须在法令生效3个月内登记并取得注册号。登记号须显示于发票；注册号格式ENV/年份/9位；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须在生产者登记簿包装分册登记，实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690"
+        },
+        {
+          "rule": "ES-ENVASE-DECL",
+          "name": "西班牙包装年度信息申报",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "RD 1055/2022 art.16：生产者须年度申报，年投放<15吨者简化。经MITECO RPP系统办理；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须按年申报投放量，<15吨可简化，属定期申报；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690"
+        },
+        {
+          "rule": "ES-REP-REPRESENTANTE",
+          "name": "西班牙非西设立生产者授权代表",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "RD 1055/2022 art.17.2：非西班牙设立的生产者须指定授权代表。PPWR (EU)2025/40第44/45条自2026-08-12直接适用；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：非西设立生产者须委托授权代表，属代理义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690"
+        },
+        {
+          "rule": "ES-ENVASE-COMERCIAL",
+          "name": "西班牙商业与工业包装EPR",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "RD 1055/2022 过渡第三项：商业与工业包装自2024-12-31起适用。2025-01-01起商业/工业包装全适用；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：商业/工业包装亦纳入EPR，实质义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690"
         }
       ],
       "rules_used": {
         "D1": [
           "EU-RED",
-          "EU-TARIC"
+          "EU-PPWR",
+          "EU-TARIC",
+          "ES-RAEE-RII",
+          "ES-RAEE-NUM",
+          "ES-RAEE-RAPP",
+          "ES-BATERIA-RII",
+          "ES-ENVASE-RPP",
+          "ES-ENVASE-DECL",
+          "ES-REP-REPRESENTANTE",
+          "ES-ENVASE-COMERCIAL"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -6683,14 +7024,14 @@
       "country": "葡萄牙",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 68.8,
         "D5": 47.9,
         "D6": 40.0
       },
-      "score": 60.6,
+      "score": 60.8,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -6706,6 +7047,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -6791,6 +7142,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -6889,14 +7241,14 @@
       "country": "比利时",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 66.2,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 56.7,
+      "score": 56.9,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -6912,6 +7264,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -6997,6 +7359,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -7095,14 +7458,14 @@
       "country": "德国",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 71.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 66.2,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 56.7,
+      "score": 57.1,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -7118,6 +7481,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -7198,12 +7571,134 @@
           "basis": "出口管制法（2020）与两用物项出口管制条例",
           "n_scope": 190,
           "url": "http://www.npc.gov.cn/npc/index.html"
+        },
+        {
+          "rule": "DE-VERPACKDG-REG",
+          "name": "德国包装法 LUCID 登记",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "VerpackDG §6：生产者投放系统参与包装前须向ZSVR登记，取得注册号。现行法为VerpackDG（原VerpackG已于2026-08-12废止）；境外企业须依§5委任代表；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：投放前须向中央登记处登记并取得LUCID号，未登记不得投放，属实质前置义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/verpackdg/__6.html"
+        },
+        {
+          "rule": "DE-VERPACKDG-SYSTEM",
+          "name": "德国包装法二元回收系统参与",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "VerpackDG §7：系统参与包装须投放前加入一个或多个获准系统并申报材质与质量。旧系统在2026-12-31前过渡有效，2027起须按§7重新缔约；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须与获准二元系统签约并按材质重量申报，未参与不得销售；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/verpackdg/__7.html"
+        },
+        {
+          "rule": "DE-VERPACKDG-DATA",
+          "name": "德国包装法系统参与数据申报",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "VerpackDG §9：Systembeteiligung数据（注册号、材质质量、系统名、期间）须报ZSVR，<10吨可年度申报。年投放低于10吨者改为次年6月1日前年度申报；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：向系统申报后同步报ZSVR，属常规申报义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/verpackdg/__9.html"
+        },
+        {
+          "rule": "DE-VERPACKDG-VOLL",
+          "name": "德国包装法完整性声明",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "VerpackDG §10：系统参与生产者按数量阈值须向ZSVR提交完整性声明。依据阈值判断，未达阈值免交；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：达到阈值须提交完整性声明，属定期申报；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/verpackdg/__10.html"
+        },
+        {
+          "rule": "DE-VERPACKDG-MARK",
+          "name": "德国包装材质标识义务",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "VerpackDG §4：包装须按PPWR要求作材质识别标识。配合PPWR (EU)2025/40材质标签；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：包装须按材质标识，属标示义务无前置审批；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/verpackdg/__4.html"
+        },
+        {
+          "rule": "DE-BATTDG-REG",
+          "name": "德国电池法生产者登记",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "BattDG §5：首次投放电池前生产者须按品牌与电池类别向主管机关登记。现行法为BattDG（原BattG已于2025-10-07废止）；旧登记2026-01-15前须转换；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：按品牌与电池类别向Stiftung EAR登记，未登记不得投放，实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/battdg/__5.html"
+        },
+        {
+          "rule": "DE-BATTDG-VERKEHR",
+          "name": "德国电池法投放禁令",
+          "severity": 45,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "BattDG §4：未依§5登记者不得投放电池，零售商不得提供、履约商不得仓储发货。未登记即触发投放禁令，风险高于单纯登记义务；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：未登记者禁止投放，零售商与履约商连带禁止，明确销售禁令；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/battdg/__4.html"
+        },
+        {
+          "rule": "DE-BATTDG-OFH",
+          "name": "德国电池生产者责任组织加入",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "BattDG §7：生产者须对每一电池类别加入获准生产者责任组织（OfH）并报告数量。OfH自2026-01-01起可获准执业；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须按每一电池类别加入获准EPR组织并报量，属实质义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/battdg/__7.html"
+        },
+        {
+          "rule": "DE-ELEKTROG-REG",
+          "name": "德国电子电气设备WEEE登记",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "ElektroG §6：投放前须按设备类目与品牌登记；未登记者不得投放、平台不得上架。ElektroG4修订自2026-01-01适用，§6义务结构未变；须在报价与发票写WEEE号；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：按设备类目与品牌向Stiftung EAR登记，未登记不得投放且电商须下架；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/elektrog_2015/__6.html"
+        },
+        {
+          "rule": "DE-ELEKTROG-MARK",
+          "name": "德国WEEE标识义务",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "ElektroG §9：电子电气设备须标划叉垃圾桶符号及生产者标识。ElektroG4调整了部分标识与退货义务；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：设备与包装须标划叉垃圾桶符号，属标示义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/elektrog_2015/__9.html"
+        },
+        {
+          "rule": "DE-ELEKTROG-MELD",
+          "name": "德国WEEE年度数量申报",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "ElektroG §27：生产者须按年度向主管机关申报投放市场的设备数量。违规最高罚10万欧元（§45）；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：每年申报投放数量，属定期申报；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://www.gesetze-im-internet.de/elektrog_2015/__27.html"
         }
       ],
       "rules_used": {
         "D1": [
           "EU-RED",
-          "EU-TARIC"
+          "EU-PPWR",
+          "EU-TARIC",
+          "DE-VERPACKDG-REG",
+          "DE-VERPACKDG-SYSTEM",
+          "DE-VERPACKDG-DATA",
+          "DE-VERPACKDG-VOLL",
+          "DE-VERPACKDG-MARK",
+          "DE-BATTDG-REG",
+          "DE-BATTDG-VERKEHR",
+          "DE-BATTDG-OFH",
+          "DE-ELEKTROG-REG",
+          "DE-ELEKTROG-MARK",
+          "DE-ELEKTROG-MELD"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -7301,14 +7796,14 @@
       "country": "荷兰",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 71.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 66.2,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 56.7,
+      "score": 57.1,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -7324,6 +7819,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -7404,12 +7909,90 @@
           "basis": "出口管制法（2020）与两用物项出口管制条例",
           "n_scope": 190,
           "url": "http://www.npc.gov.cn/npc/index.html"
+        },
+        {
+          "rule": "NL-WEEE-REG",
+          "name": "荷兰WEEE生产者登记（NWR）",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regeling AEEA art.18+19：生产者须向Stichting Nationaal (W)EEE Register登记并按附件X报信息。现行整合文本Geldend van 02-07-2026；注意ARN不是WEEE登记处；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须向国家WEEE登记处登记，属实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://wetten.overheid.nl/BWBR0034782/2026-07-02/0"
+        },
+        {
+          "rule": "NL-WEEE-RAPPORT",
+          "name": "荷兰WEEE年度数据报送",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regeling AEEA art.19 lid 3：生产者每年5月1日前向登记处报前一日历年度数据。同步报出口再用与出口回收重量；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：每年5月1日前报送上一年度数据，属定期申报；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://wetten.overheid.nl/BWBR0034782/2026-07-02/0"
+        },
+        {
+          "rule": "NL-VERPAKKING-MELD",
+          "name": "荷兰包装生产者通报义务",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Besluit beheer verpakkingen 2014 art.9：年投放>50,000kg生产者须melding并共同履行义务。<50,000kg豁免缴费（押金与一次性塑料贡献除外）；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：年投放超5万公斤须向部长通报，属实质义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://wetten.overheid.nl/BWBR0035711/2024-01-01/0"
+        },
+        {
+          "rule": "NL-VERPAKKING-RAPPORT",
+          "name": "荷兰包装年度环境报告",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Besluit beheer verpakkingen 2014 art.8/8a：生产者须在每年8月1日前提交年度环境报告。通常经Verpact集体履行；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须按年提交包装投放与回收报告，属定期申报；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://wetten.overheid.nl/BWBR0035711/2024-01-01/0"
+        },
+        {
+          "rule": "NL-UPV-MELD",
+          "name": "荷兰EPR通用令通报",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Besluit regeling UPV art.4：生产者须在EPR规则适用后6周内向部长作melding。通报内容含回收系统与财务机制说明；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：EPR规则适用后6周内向部长通报，属信息义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://wetten.overheid.nl/BWBR0044197/2020-07-01/1/"
+        },
+        {
+          "rule": "NL-UPV-INNAME",
+          "name": "荷兰EPR回收系统提供义务",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Besluit regeling UPV art.2 lid 2：生产者须确保其投放产品有适当可回收系统。实践多经集体组织履行；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须为投放产品提供适当回收系统，属实质义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://wetten.overheid.nl/BWBR0044197/2020-07-01/1/"
+        },
+        {
+          "rule": "NL-BATTERIJ-REG",
+          "name": "荷兰电池生产者登记（EU 2023/1542第VIII章）",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Uitvoeringsbesluit Hoofdstuk VIII EU-verordening batterijen (BWBR0053099) art.3/5：生产者须经电子设施登记。上位法(EU)2023/1542第VIII章自2025-08-18适用；过渡依托Stichting OPEN；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：首次投放电池前须电子登记，属实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4",
+          "n_scope": 1,
+          "url": "https://wetten.overheid.nl/wet/BWBR0053099"
         }
       ],
       "rules_used": {
         "D1": [
           "EU-RED",
-          "EU-TARIC"
+          "EU-PPWR",
+          "EU-TARIC",
+          "NL-WEEE-REG",
+          "NL-WEEE-RAPPORT",
+          "NL-VERPAKKING-MELD",
+          "NL-VERPAKKING-RAPPORT",
+          "NL-UPV-MELD",
+          "NL-UPV-INNAME",
+          "NL-BATTERIJ-REG"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -7727,14 +8310,14 @@
       "country": "奥地利",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 64.8,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 56.6,
+      "score": 56.8,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -7750,6 +8333,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -7835,6 +8428,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -8125,14 +8719,14 @@
       "country": "爱尔兰",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 83.4,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 58.4,
+      "score": 58.7,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -8148,6 +8742,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -8233,6 +8837,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -8331,14 +8936,14 @@
       "country": "法国",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 72.0,
         "D2": 73.6,
         "D3": 67.2,
         "D4": 66.2,
         "D5": 50.4,
         "D6": 20.0
       },
-      "score": 57.2,
+      "score": 57.7,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -8354,6 +8959,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -8434,12 +9049,134 @@
           "basis": "出口管制法（2020）与两用物项出口管制条例",
           "n_scope": 190,
           "url": "http://www.npc.gov.cn/npc/index.html"
+        },
+        {
+          "rule": "FR-IDU",
+          "name": "法国EPR唯一识别号 IDU（UIN）",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "环境法典 L.541-10-13：EPR生产者须向主管机关登记取得唯一识别号，并按年申报。一名生产者按涉及的每个EPR流程各持一个IDU（包装/电子/电池分开）；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：每个EPR流程须向ADEME登记并取得IDU，平台核验后方可销售，实质前置；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041583847"
+        },
+        {
+          "rule": "FR-IDU-DISPLAY",
+          "name": "法国IDU销售文件与网站公示",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "环境法典 R.541-173：生产者须在通用销售条件或合同文件载明IDU，有网站者须公示。JORF文本以Légifrance检索为准，LEGIARTI号随修订更新；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须在销售条件与网站公示IDU，属标示义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041788673"
+        },
+        {
+          "rule": "FR-IDU-BUYER",
+          "name": "法国销售者应买方要求提供IDU",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "环境法典 L.541-10-10：销售者应买方要求须告知履行该产品EPR义务的生产者IDU。主要影响电商与B2B交易；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：买方索取时须提供生产者IDU，属信息义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041583846"
+        },
+        {
+          "rule": "FR-TRIMAN",
+          "name": "法国Triman标志与Info-tri分类信息",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "环境法典 L.541-9-3：家庭用EPR产品须带分类标识与信息，逐部件说明投放方式。家用玻璃饮料包装除外；欧委会起诉案C-249/26未判决，现行义务不中止；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：家庭EPR产品须带Triman标志与分类信息，未标有罚，标示义务较强；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041556010"
+        },
+        {
+          "rule": "FR-TRIMAN-DECRET",
+          "name": "法国Triman实施法令",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Décret n°2021-835 du 29 juin 2021：设R.541-12-17至R.541-12-23（图样、并列、贴纸、10/20cm²阈值）。注意：法令号是2021-835，非2021-837（后者为环境评估法令）；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：实施法令细化图样与表面阈值，属配套标示细则；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043684193"
+        },
+        {
+          "rule": "FR-EMBALLAGE-EPR",
+          "name": "法国家庭包装与图形纸EPR",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "环境法典 L.541-10-1 1°：家庭包装与图形纸须履行EPR（2024-01-01合并为EMPAP单一流程）。一个EMPAP流程对应一个IDU；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须加入获批生态组织（Citeo/Léko）并申报缴费，实质义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042160557"
+        },
+        {
+          "rule": "FR-DEEE-EPR",
+          "name": "法国电子电气设备EPR（DEEE）",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "环境法典 R.543-172至R.543-180：EEE分7/8类，生产者须履行DEEE的EPR与标识义务。生态组织ecosystem/Ecologic/Soren按类别分工；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须加入获批生态组织并按7/8类申报，实质义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S2",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/"
+        },
+        {
+          "rule": "FR-BATTERIE-EPR",
+          "name": "法国电池与蓄电池EPR",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "环境法典 R.543-125及以下（经Décret 2020-1718重编）：电池蓄电池EPR生产者定义与申报义务。生态组织Corepile/Batribox；欧盟新电池法规2023/1542自2025-08-18分阶段适用；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：须加入获批电池生态组织并申报，实质义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042835343"
+        },
+        {
+          "rule": "FR-EPR-TRANSFER",
+          "name": "法国EPR义务集体转移原则",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "环境法典 L.541-10：EPR义务须转移给获批生态组织或经批准的自建体系，批准期最长6年。生态组织需非营利，按cahier des charges经营；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：可向获批生态组织转移义务，属制度性基础义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042160553"
+        },
+        {
+          "rule": "FR-PLATEFORME",
+          "name": "法国电商平台核验卖方IDU义务",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "环境法典 L.541-10-9：电子界面在第三方卖方不能证明履行EPR时须承担该产品EPR义务。直接影响跨境电商上架；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：平台在卖方不能证明履行EPR时承担义务，实质责任；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041583845"
+        },
+        {
+          "rule": "FR-REP-MANDA",
+          "name": "法国境外生产者法国代表",
+          "severity": 30,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "环境法典 L.541-10-9-1（Loi 2026-602第5条创设）：非法国设立生产者须书面委托法国境内代表。生效日2026-07-10；覆盖全部EPR流程；分值与平台既有标定对齐：登记许可类同 EU-RED 计 45，申报与标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；原值见 severity_raw；分值口径：非法国设立生产者须书面委托法国境内代表，属代理义务；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+          "n_scope": 1,
+          "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053146974"
         }
       ],
       "rules_used": {
         "D1": [
           "EU-RED",
-          "EU-TARIC"
+          "EU-PPWR",
+          "EU-TARIC",
+          "FR-IDU",
+          "FR-IDU-DISPLAY",
+          "FR-IDU-BUYER",
+          "FR-TRIMAN",
+          "FR-TRIMAN-DECRET",
+          "FR-EMBALLAGE-EPR",
+          "FR-DEEE-EPR",
+          "FR-BATTERIE-EPR",
+          "FR-EPR-TRANSFER",
+          "FR-PLATEFORME",
+          "FR-REP-MANDA"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -8719,14 +9456,14 @@
       "country": "瑞典",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 67.7,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 56.7,
+      "score": 56.9,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -8742,6 +9479,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -8827,6 +9574,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -8925,14 +9673,14 @@
       "country": "芬兰",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 83.0,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 58.3,
+      "score": 58.5,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -8948,6 +9696,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -9033,6 +9791,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -9383,14 +10142,14 @@
       "country": "丹麦",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 67.7,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 56.9,
+      "score": 57.1,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -9406,6 +10165,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -9491,6 +10260,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -9715,14 +10485,14 @@
       "country": "挪威",
       "tier": "A",
       "dims": {
-        "D1": 62.6,
+        "D1": 65.5,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 83.4,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 57.0,
+      "score": 57.6,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -9738,6 +10508,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -9823,6 +10603,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -11104,14 +11885,14 @@
       "country": "保加利亚",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 92.5,
         "D5": 67.0,
         "D6": 60.0
       },
-      "score": 69.6,
+      "score": 69.8,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -11127,6 +11908,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -11212,6 +12003,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -11310,14 +12102,14 @@
       "country": "克罗地亚",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 69.8,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.7,
+      "score": 64.9,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -11333,6 +12125,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -11418,6 +12220,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -11516,14 +12319,14 @@
       "country": "立陶宛",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 83.4,
         "D5": 47.9,
         "D6": 40.0
       },
-      "score": 61.9,
+      "score": 62.1,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -11539,6 +12342,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -11624,6 +12437,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -11722,14 +12536,14 @@
       "country": "爱沙尼亚",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 83.4,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 58.3,
+      "score": 58.5,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -11745,6 +12559,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -11830,6 +12654,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -11928,14 +12753,14 @@
       "country": "斯洛文尼亚",
       "tier": "A",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 69.8,
         "D5": 50.4,
         "D6": 40.0
       },
-      "score": 60.9,
+      "score": 61.2,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -11951,6 +12776,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -12036,6 +12871,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -17527,14 +18363,14 @@
       "country": "冰岛",
       "tier": "B",
       "dims": {
-        "D1": 62.6,
+        "D1": 65.5,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 92.5,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 57.9,
+      "score": 58.5,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -17550,6 +18386,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -17635,6 +18481,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -18399,14 +19246,14 @@
       "country": "拉脱维亚",
       "tier": "B",
       "dims": {
-        "D1": 62.6,
+        "D1": 65.5,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 83.4,
         "D5": 47.9,
         "D6": 40.0
       },
-      "score": 60.6,
+      "score": 61.2,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -18422,6 +19269,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -18507,6 +19364,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -19073,14 +19931,14 @@
       "country": "列支敦士登",
       "tier": "B",
       "dims": {
-        "D1": 61.1,
+        "D1": 64.8,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 63.0,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 54.7,
+      "score": 55.4,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -19096,6 +19954,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -19181,6 +20049,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -19253,14 +20122,14 @@
       "country": "卢森堡",
       "tier": "B",
       "dims": {
-        "D1": 69.0,
+        "D1": 70.5,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 66.6,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 56.5,
+      "score": 56.8,
       "partial_score": null,
       "band": {
         "name": "中等",
@@ -19276,6 +20145,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -19361,6 +20240,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -19915,14 +20795,14 @@
       "country": "马耳他",
       "tier": "B",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 71.7,
         "D3": 67.2,
         "D4": 68.8,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.4,
+      "score": 64.7,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -19938,6 +20818,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -20023,6 +20913,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [
@@ -23320,14 +24211,14 @@
       "country": "斯洛伐克",
       "tier": "B",
       "dims": {
-        "D1": 69.6,
+        "D1": 70.8,
         "D2": 72.7,
         "D3": 67.2,
         "D4": 66.6,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.4,
+      "score": 64.6,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -23343,6 +24234,16 @@
           "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
           "n_scope": 29,
           "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+        },
+        {
+          "rule": "EU-PPWR",
+          "name": "包装与包装废弃物法规 PPWR",
+          "severity": 50,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "Regulation (EU) 2025/40，2025-02-11 生效，主要义务 2026-08-12 起适用，同日 Directive 94/62/EC 在主要部分废止。对投放欧盟市场的全部包装设定可回收性、包装最小化、空域比率上限与统一标签要求，成员国以本国实施法落地，德国对应 VerpackDG，法国对应包装 EPR 与 Triman 标识",
+          "n_scope": 29,
+          "url": "https://eur-lex.europa.eu/eli/reg/2025/40/oj"
         },
         {
           "rule": "EU-GPSR",
@@ -23428,6 +24329,7 @@
       "rules_used": {
         "D1": [
           "EU-RED",
+          "EU-PPWR",
           "EU-TARIC"
         ],
         "D2": [

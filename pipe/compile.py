@@ -28,10 +28,15 @@ FCC_VIDEO = ["hytera", "海能达", "hikvision", "海康", "dahua", "大华"]
 JUR_TO_COUNTRY = {"US": "美国", "EU": "欧盟", "IN": "印度", "CN": "中国", "SEA": "东南亚", "GLOBAL": "全球",
                   "JP": "日本", "KR": "韩国", "GB": "英国", "CA": "加拿大", "AU": "澳大利亚",
                   "BR": "巴西", "MX": "墨西哥", "VN": "越南", "ID": "印度尼西亚", "TH": "泰国",
-                  "SA": "沙特阿拉伯", "AE": "阿联酋", "TR": "土耳其", "RU": "俄罗斯"}
+                  "SA": "沙特阿拉伯", "AE": "阿联酋", "TR": "土耳其", "RU": "俄罗斯",
+                  "DE": "德国", "FR": "法国", "NL": "荷兰", "PL": "波兰", "IT": "意大利", "ES": "西班牙"}
 
 # 包 A：单国法域，规则挂在各国本国强制准入上，恒对该国生效
 PACK_A_SINGLE = ["JP", "KR", "GB", "CA", "AU", "BR", "MX", "VN", "ID", "TH", "SA", "AE", "TR", "RU"]
+
+# 包 E：欧盟六成员国本地法，在欧盟层面规则之上叠加本国 EPR 义务，只对该国生效。
+# 六国不在 EU 基线之外另设关境，欧盟层面规则仍按 EU_MEMBERS 展开。
+PACK_E_SINGLE = ["DE", "FR", "NL", "PL", "IT", "ES"]
 
 # 法规存在性规则：只要该法域有这部法规，对进入该法域的全部商品恒生效，不依赖条目源命中。
 # 清单型规则（301 各项、232、SDN、FCC 清单、Entity List、UFLPA、AD/CVD）仍走条目源。
@@ -44,7 +49,7 @@ SEA_MEMBERS = ["文莱", "柬埔寨", "印度尼西亚", "老挝", "马来西亚
                "新加坡", "泰国", "越南"]
 BASELINE = {
     "US": ["US-FCC-15", "US-DG-UN383", "US-LOWVALUE", "US-IOR", "US-IP-337", "US-TAR-MFN"],
-    "EU": ["EU-RED", "EU-GPSR", "EU-BATT-REG", "EU-AI-ACT", "EU-GDPR", "EU-CBAM", "EU-TARIC"],
+    "EU": ["EU-RED", "EU-PPWR", "EU-GPSR", "EU-BATT-REG", "EU-AI-ACT", "EU-GDPR", "EU-CBAM", "EU-TARIC"],
     "IN": ["IN-BIS", "IN-DGFT", "IN-SCOMET", "IN-TARIFF"],
     "SEA": ["SEA-CUSTOMS"],
     "GLOBAL": ["GLOBAL-INCOTERM"],
@@ -174,14 +179,15 @@ def main():
             })
             base_n += 1
 
-    # 包 A：各国本国强制准入，法规存在性展开到该国单一关境
+    # 包 A 与包 E：单国法域规则，法规存在性展开到该国单一关境
     allset = set(all_countries)
-    for jur in PACK_A_SINGLE:
+    cond_of = {"A": "本国强制准入恒生效", "E": "成员国 EPR 义务恒生效"}
+    for jur in PACK_A_SINGLE + PACK_E_SINGLE:
         cn = JUR_TO_COUNTRY[jur]
         if cn not in allset:
             continue
         for rid, r in rules.items():
-            if r.get("jur") != jur or r.get("pack") != "A" or not r.get("severity"):
+            if r.get("jur") != jur or r.get("pack") not in ("A", "E") or not r.get("severity"):
                 continue
             hits.append({
                 "rule": rid,
@@ -191,7 +197,7 @@ def main():
                 "dim": r["dim"],
                 "action": r["action"],
                 "severity": r["severity"],
-                "condition": "本国强制准入恒生效",
+                "condition": cond_of[r["pack"]],
                 "field": "法规基线",
                 "kind": "法规存在性",
                 "basis": r.get("basis", ""),
