@@ -1528,8 +1528,9 @@ function evidenceHTML() {
     "</div>" +
 
     '<div class="mt-grid" style="margin-top:10px"><div class="card"><div class="card-h"><b>关税对照表</b><span>' +
-      ev.tariff.n + " 行</span><span class='sp'></span><span class='nh'>" + ev.tariff.n_valued + " 行有值 · " +
-      blank.length + " 个市场未逐号核实</span></div>" +
+      ev.tariff.n + " 行</span><span class='sp'></span><span class='nh'>" + ev.tariff.n_valued + " 行有值" +
+      (valued.length ? "（" + valued.map((m) => m + " " + ev.tariff.by_market[m]).join(" / ") + "）" : "") +
+      " · " + blank.length + " 个市场未逐号核实</span></div>" +
       '<div class="scroll-y"><table class="tb ev-tf"><thead><tr><th>市场</th><th>八位税号</th><th>商品</th><th>进口税率</th><th>税率类型</th><th>原文</th></tr></thead><tbody>' +
       tf + "</tbody></table></div>" +
       '<div class="note" style="margin-top:8px">' + esc(ev.tariff.note) +
