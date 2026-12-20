@@ -26,9 +26,24 @@ function flagImg(name) {
   const a3 = (S.iso || {})[name] || "";
   const a2 = (S.flags || {})[a3] || "";
   if (!a2) return '<span class="flag"></span>';
-  return '<img class="flag" src="https://flagcdn.com/w40/' + a2 + '.png" alt="" loading="lazy" ' +
-    'referrerpolicy="no-referrer" onerror="this.removeAttribute(&quot;src&quot;);this.style.opacity=.22">';
+  /* 本地矢量旗优先，CDN 只作回退；两者都取不到时留一块暗色占位，不显示破图 */
+  return '<img class="flag" src="assets/flags/' + a2 + '.svg" data-fb="https://flagcdn.com/w40/' +
+    a2 + '.png" alt="" loading="lazy">';
 }
+
+/* 国旗兜底：先换 CDN，再换占位。捕获阶段监听，动态插入的 img 也能接住 */
+document.addEventListener("error", function (e) {
+  const t = e.target;
+  if (!t || t.tagName !== "IMG" || !t.classList.contains("flag")) return;
+  const fb = t.dataset.fb;
+  if (fb) {
+    delete t.dataset.fb;
+    t.src = fb;
+  } else {
+    t.removeAttribute("src");
+    t.style.opacity = ".22";
+  }
+}, true);
 
 /* ── 数据载入 ── */
 const DATA_V = "1.9";
