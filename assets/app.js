@@ -82,22 +82,29 @@ async function boot() {
   $("#topTime").textContent = "已评分 " + idx.n_scored + " / " + idx.n_total;
 
   bindNav();
+  bindMapZoom();
   renderAll();
   route();
-  fitZoom();
-  window.addEventListener("resize", fitZoom);
   document.body.dataset.boot = String(Math.round(performance.now()));
   window.addEventListener("hashchange", route);
 }
 
-/* 视口高度不足 1080 时整体等比缩放，保证总览页一屏不滚动 */
-function fitZoom() {
-  const vs = document.querySelector(".views");
-  if (!vs) return;
-  const avail = window.innerHeight - 48 - 58;
-  const need = 974;
-  const z = Math.min(1, Math.max(.58, avail / need));
-  vs.style.zoom = z > .999 ? "" : z.toFixed(3);
+/* 地图缩放：按住 Ctrl 再滚轮，以光标为锚点放大到 4 倍，不按 Ctrl 时正常滚动页面 */
+function bindMapZoom() {
+  const ZOOM = new WeakMap();
+  document.addEventListener("wheel", (e) => {
+    const svg = e.target && e.target.closest ? e.target.closest("svg.map-svg") : null;
+    if (!svg || !e.ctrlKey) return;
+    e.preventDefault();
+    const r = svg.getBoundingClientRect();
+    const mx = ((e.clientX - r.left) / r.width) * 100;
+    const my = ((e.clientY - r.top) / r.height) * 100;
+    let z = ZOOM.get(svg) || 1;
+    z = Math.min(4, Math.max(1, z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+    ZOOM.set(svg, z);
+    svg.style.transformOrigin = mx.toFixed(1) + "% " + my.toFixed(1) + "%";
+    svg.style.transform = z > 1.002 ? "scale(" + z.toFixed(3) + ")" : "";
+  }, { passive: false });
 }
 
 function bindNav() {
@@ -468,8 +475,7 @@ function legendHTML(metric) {
   ];
   return '<div class="legend">' + b.map((x) =>
     '<span><i style="background:' + x[1] + ";color:" + x[1] + '"></i>' + x[0] + "</span>").join("") + "</div>" +
-    '<div class="note" style="margin-top:5px">区间按当期 ' + q.n +
-    " 个有分关境的实际分值切分位，各档占比 15 / 20 / 30 / 20 / 15，数据更新后自动重算；无数据与推算层不参与切分。</div>";
+    '<div class="note lg-note">按当期 ' + q.n + " 个有分关境的实测分值切分位，各档 15/20/30/20/15；无数据不参与切分。</div>";
 }
 
 /* ── 总览 ── */
@@ -488,14 +494,14 @@ function renderOverview() {
     if (d && ruleHits[d] != null) ruleHits[d] += 1;
   }));
 
-  const top = S.sorted.slice(0, 12);
+  const top = S.sorted.slice(0, 8);
   const maxH = Math.max(1, ...DKEYS.map((k) => ruleHits[k] || 0));
   const nA = S.snap.countries.filter((c) => c.tier === "A").length;
   const nB = S.snap.countries.filter((c) => c.tier === "B").length;
   const bar = (pct, c1, c2, col) =>
     '<div class="kpi-bar"><div style="width:' + Math.max(6, Math.min(58, pct * 0.58)).toFixed(1) +
     "%;background:linear-gradient(90deg," + c1 + "," + c2 + ");box-shadow:0 0 6px " + col +
-    ",0 0 14px " + col + '99,0 0 22px ' + col + '33"></div></div>';
+    ",0 0 12px " + col + '88"></div></div>';
 
   const html =
     '<div class="kpis">' +
@@ -538,15 +544,15 @@ function renderOverview() {
 
     '<div class="ov-1">' +
       '<div class="card"><div class="card-h"><b>国别风险分级</b><span>EQUAL EARTH · 190 国</span>' +
-        '<span class="sp"></span><span class="nh">悬停看分值，点按进国别</span></div>' +
+        '<span class="sp"></span><span class="nh">悬停看分值，点按进国别 · Ctrl+滚轮缩放</span></div>' +
         '<div class="map-wrap" id="ovMap">' + mapHTML({fit: "slice"}) + '</div>' + legendHTML() + '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
-        '<span class="nh">按生效日倒序 · 近 7 / ' + (S.rules.rules.filter((r) => r.effective_from).length) + ' 条</span></div>' +
+        '<span class="nh">近 7 / ' + (S.rules.rules.filter((r) => r.effective_from).length) + ' 条 · 按生效日倒序</span></div>' +
         '<div class="tl">' + todayTimeline() + '</div>' +
         '<div class="card-h" style="margin:12px 0 6px"><b>按维度分布</b><span>BY DIM</span>' +
           '<span class="sp"></span><span class="nh">规则命中条数</span></div>' +
         '<div class="dimdist">' + DKEYS.map((k) =>
-          '<div class="dd-row"><span>' + k + " " + DIM[k].n + '</span>' +
+          '<div class="dd-row"><span>' + k + " " + DIM[k].n.replace("出口管制与两用物项", "出口管制") + '</span>' +
           '<span class="dd-track"><i style="width:' + Math.max(4, (ruleHits[k] || 0) / maxH * 100).toFixed(0) + "%;background:" +
           bandColor(bandOf(dimAvg[k])) + '"></i></span>' +
           '<u>' + (ruleHits[k] || 0) + "</u></div>").join("") + '</div>' +
@@ -555,12 +561,14 @@ function renderOverview() {
 
     '<div class="ov-2">' +
       '<div class="card"><div class="card-h"><b>六维雷达</b><span>COMPOSITE ' + num(idx.global) + '</span></div>' +
-        '<div class="radar-box">' + radarSVG(dimAvg, 200) +
+        '<div class="radar-box">' + radarSVG(dimAvg, 168) +
           '<div class="radar-legend">' + DKEYS.map((k) =>
-            "<div><span>" + DIM[k].n + "</span><b>" + num(dimAvg[k]) + "</b></div>").join("") + "</div></div>" +
-        '<div class="note" style="margin-top:6px">最高 ' + hiDim(dimAvg) + "，最低 " + loDim(dimAvg) + "。</div></div>" +
+            '<div class="rl-i"><span>' + DIM[k].n + '</span>' +
+            '<span class="rl-track"><i style="width:' + num(dimAvg[k]) + '%;background:' + bandColor(bandOf(dimAvg[k])) + '"></i></span>' +
+            '<b>' + num(dimAvg[k]) + '</b></div>').join("") + "</div></div>" +
+        '<div class="note" style="margin-top:4px">最高 ' + hiDim(dimAvg) + "，最低 " + loDim(dimAvg) + "。</div></div>" +
       '<div class="card"><div class="card-h"><b>国家风险排序</b><span>0–100 · 由高到低</span><span class="sp"></span>' +
-        '<span class="nh">前 12 / 共 ' + S.sorted.length + '</span></div>' +
+        '<span class="nh">前 8 / 共 ' + S.sorted.length + '</span></div>' +
         '<div class="rank">' + top.map((c, i) =>
           '<div class="rank-i" data-c="' + esc(c.country) + '"><u>' + (i + 1 < 10 ? "0" + (i + 1) : (i + 1)) + "</u>" +
           flagImg(c.country) +
@@ -578,7 +586,7 @@ function renderOverview() {
           '<div class="h-row"><span>规则版本</span><b>v' + esc(S.snap.meta.rule_version) + "</b></div>" +
           '<div class="h-row"><span>快照日期</span><b>' + esc(S.snap.meta.snapshot) + "</b></div>" +
         "</div>" +
-        '<div class="note" style="margin-top:8px">自动管道 3 条源每日核对连通性与摘要；一次性源见数据页。</div></div>' +
+        '<div class="note" style="margin-top:8px">自动管道 3 条源每日核对连通性，一次性源见数据页。</div></div>' +
     "</div>";
 
   $("#v-overview").innerHTML = html;
