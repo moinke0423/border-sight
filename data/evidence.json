@@ -741,8 +741,8 @@
         "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://eec.eaeunion.org",
-        "basis": "EAEU 对外关税为税则数据库，未逐号读到；不采用二手转述值；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+        "官方URL": "https://www.eurasiancommission.org/ru/act/tam/tamo/Pages/default.aspx",
+        "basis": "本轮重试：eurasiancommission.org / eec.eaeunion.org 连接失败；EAEU统一关税(ЕТТ)为数据库动态查询，无静态逐号表可读；保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
       },
       {
         "市场": "俄罗斯",
@@ -750,8 +750,8 @@
         "商品名": "锂离子蓄电池",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://eec.eaeunion.org",
-        "basis": "EAEU 对外关税为税则数据库，未逐号读到；不采用二手转述值；8507.60.00 锂离子蓄电池"
+        "官方URL": "https://www.eurasiancommission.org/ru/act/tam/tamo/Pages/default.aspx",
+        "basis": "本轮重试：eurasiancommission.org / eec.eaeunion.org 连接失败；EAEU统一关税(ЕТТ)为数据库动态查询，无静态逐号表可读；保持null；税号8507.60.00（锂离子蓄电池）"
       },
       {
         "市场": "俄罗斯",
@@ -759,8 +759,8 @@
         "商品名": "智能手机（智能手机及蜂窝网络电话）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://eec.eaeunion.org",
-        "basis": "EAEU 对外关税为税则数据库，未逐号读到；不采用二手转述值；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+        "官方URL": "https://www.eurasiancommission.org/ru/act/tam/tamo/Pages/default.aspx",
+        "basis": "本轮重试：eurasiancommission.org / eec.eaeunion.org 连接失败；EAEU统一关税(ЕТТ)为数据库动态查询，无静态逐号表可读；保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
       },
       {
         "市场": "俄罗斯",
@@ -768,8 +768,8 @@
         "商品名": "耳机与头戴式耳机",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://eec.eaeunion.org",
-        "basis": "EAEU 对外关税为税则数据库，未逐号读到；不采用二手转述值；8518.30.00 耳机与头戴式耳机"
+        "官方URL": "https://www.eurasiancommission.org/ru/act/tam/tamo/Pages/default.aspx",
+        "basis": "本轮重试：eurasiancommission.org / eec.eaeunion.org 连接失败；EAEU统一关税(ЕТТ)为数据库动态查询，无静态逐号表可读；保持null；税号8518.30.00（耳机与头戴式耳机）"
       },
       {
         "市场": "俄罗斯",
@@ -777,8 +777,8 @@
         "商品名": "可直接连接ADP的监视器",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://eec.eaeunion.org",
-        "basis": "EAEU 对外关税为税则数据库，未逐号读到；不采用二手转述值；8528.52.00 可直接连接ADP的监视器"
+        "官方URL": "https://www.eurasiancommission.org/ru/act/tam/tamo/Pages/default.aspx",
+        "basis": "本轮重试：eurasiancommission.org / eec.eaeunion.org 连接失败；EAEU统一关税(ЕТТ)为数据库动态查询，无静态逐号表可读；保持null；税号8528.52.00（可直接连接ADP的监视器）"
       },
       {
         "市场": "印尼",
@@ -786,8 +786,8 @@
         "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://www.insw.go.id/",
-        "basis": "换源重试：insw.go.id / beacukai.go.id BTKI 查询为动态接口，财政部JDIH原文下载不通；此前取得的Chapter85官方PDF只有税号与品名、无税率列，不再采用；未逐号读到，保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
+        "官方URL": "https://repository.beacukai.go.id/download/2022/03/a9e033e776c2f740a53f5d005de0c727-chapter-85.pdf",
+        "basis": "本轮重试：下载印尼海关总署repository官方Chapter85 PDF(425KB,21页)并逐页解析，确认该PDF为\"Buku Tarif Bea Masuk\"品名表：仅含HS码+印尼/英文品名(如8517.13.00 Smartphone)，无Bea Masuk税率列；insw.go.id为动态接口；未逐号读到税率，保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
       },
       {
         "市场": "印尼",
@@ -795,8 +795,8 @@
         "商品名": "锂离子蓄电池",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://www.insw.go.id/",
-        "basis": "换源重试：insw.go.id / beacukai.go.id BTKI 查询为动态接口，财政部JDIH原文下载不通；此前取得的Chapter85官方PDF只有税号与品名、无税率列，不再采用；未逐号读到，保持null；税号8507.60.00（锂离子蓄电池）"
+        "官方URL": "https://repository.beacukai.go.id/download/2022/03/a9e033e776c2f740a53f5d005de0c727-chapter-85.pdf",
+        "basis": "本轮重试：下载印尼海关总署repository官方Chapter85 PDF(425KB,21页)并逐页解析，确认该PDF为\"Buku Tarif Bea Masuk\"品名表：仅含HS码+印尼/英文品名(如8517.13.00 Smartphone)，无Bea Masuk税率列；insw.go.id为动态接口；未逐号读到税率，保持null；税号8507.60.00（锂离子蓄电池）"
       },
       {
         "市场": "印尼",
@@ -804,8 +804,8 @@
         "商品名": "智能手机（智能手机及蜂窝网络电话）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://www.insw.go.id/",
-        "basis": "换源重试：insw.go.id / beacukai.go.id BTKI 查询为动态接口，财政部JDIH原文下载不通；此前取得的Chapter85官方PDF只有税号与品名、无税率列，不再采用；未逐号读到，保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
+        "官方URL": "https://repository.beacukai.go.id/download/2022/03/a9e033e776c2f740a53f5d005de0c727-chapter-85.pdf",
+        "basis": "本轮重试：下载印尼海关总署repository官方Chapter85 PDF(425KB,21页)并逐页解析，确认该PDF为\"Buku Tarif Bea Masuk\"品名表：仅含HS码+印尼/英文品名(如8517.13.00 Smartphone)，无Bea Masuk税率列；insw.go.id为动态接口；未逐号读到税率，保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
       },
       {
         "市场": "印尼",
@@ -813,8 +813,8 @@
         "商品名": "耳机与头戴式耳机",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://www.insw.go.id/",
-        "basis": "换源重试：insw.go.id / beacukai.go.id BTKI 查询为动态接口，财政部JDIH原文下载不通；此前取得的Chapter85官方PDF只有税号与品名、无税率列，不再采用；未逐号读到，保持null；税号8518.30.00（耳机与头戴式耳机）"
+        "官方URL": "https://repository.beacukai.go.id/download/2022/03/a9e033e776c2f740a53f5d005de0c727-chapter-85.pdf",
+        "basis": "本轮重试：下载印尼海关总署repository官方Chapter85 PDF(425KB,21页)并逐页解析，确认该PDF为\"Buku Tarif Bea Masuk\"品名表：仅含HS码+印尼/英文品名(如8517.13.00 Smartphone)，无Bea Masuk税率列；insw.go.id为动态接口；未逐号读到税率，保持null；税号8518.30.00（耳机与头戴式耳机）"
       },
       {
         "市场": "印尼",
@@ -822,8 +822,8 @@
         "商品名": "可直接连接ADP的监视器",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://www.insw.go.id/",
-        "basis": "换源重试：insw.go.id / beacukai.go.id BTKI 查询为动态接口，财政部JDIH原文下载不通；此前取得的Chapter85官方PDF只有税号与品名、无税率列，不再采用；未逐号读到，保持null；税号8528.52.00（可直接连接ADP的监视器）"
+        "官方URL": "https://repository.beacukai.go.id/download/2022/03/a9e033e776c2f740a53f5d005de0c727-chapter-85.pdf",
+        "basis": "本轮重试：下载印尼海关总署repository官方Chapter85 PDF(425KB,21页)并逐页解析，确认该PDF为\"Buku Tarif Bea Masuk\"品名表：仅含HS码+印尼/英文品名(如8517.13.00 Smartphone)，无Bea Masuk税率列；insw.go.id为动态接口；未逐号读到税率，保持null；税号8528.52.00（可直接连接ADP的监视器）"
       },
       {
         "市场": "土耳其",
@@ -831,8 +831,8 @@
         "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://www.gbs.gov.tr",
-        "basis": "Gümrük Tarife 查询器访问超时，未逐号核实（按约定填null）；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+        "官方URL": "https://www.ticaret.gov.tr/",
+        "basis": "本轮重试：resmigazete.gov.tr 公报PDF 404、ticaret.gov.tr 未取到；土耳其关税经Gümrük Tarife动态查询器提供，本环境无法逐号导出；保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
       },
       {
         "市场": "土耳其",
@@ -840,8 +840,8 @@
         "商品名": "锂离子蓄电池",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://www.gbs.gov.tr",
-        "basis": "Gümrük Tarife 查询器访问超时，未逐号核实（按约定填null）；8507.60.00 锂离子蓄电池"
+        "官方URL": "https://www.ticaret.gov.tr/",
+        "basis": "本轮重试：resmigazete.gov.tr 公报PDF 404、ticaret.gov.tr 未取到；土耳其关税经Gümrük Tarife动态查询器提供，本环境无法逐号导出；保持null；税号8507.60.00（锂离子蓄电池）"
       },
       {
         "市场": "土耳其",
@@ -849,8 +849,8 @@
         "商品名": "智能手机（智能手机及蜂窝网络电话）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://www.gbs.gov.tr",
-        "basis": "Gümrük Tarife 查询器访问超时，未逐号核实（按约定填null）；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+        "官方URL": "https://www.ticaret.gov.tr/",
+        "basis": "本轮重试：resmigazete.gov.tr 公报PDF 404、ticaret.gov.tr 未取到；土耳其关税经Gümrük Tarife动态查询器提供，本环境无法逐号导出；保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
       },
       {
         "市场": "土耳其",
@@ -858,8 +858,8 @@
         "商品名": "耳机与头戴式耳机",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://www.gbs.gov.tr",
-        "basis": "Gümrük Tarife 查询器访问超时，未逐号核实（按约定填null）；8518.30.00 耳机与头戴式耳机"
+        "官方URL": "https://www.ticaret.gov.tr/",
+        "basis": "本轮重试：resmigazete.gov.tr 公报PDF 404、ticaret.gov.tr 未取到；土耳其关税经Gümrük Tarife动态查询器提供，本环境无法逐号导出；保持null；税号8518.30.00（耳机与头戴式耳机）"
       },
       {
         "市场": "土耳其",
@@ -867,8 +867,8 @@
         "商品名": "可直接连接ADP的监视器",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://www.gbs.gov.tr",
-        "basis": "Gümrük Tarife 查询器访问超时，未逐号核实（按约定填null）；8528.52.00 可直接连接ADP的监视器"
+        "官方URL": "https://www.ticaret.gov.tr/",
+        "basis": "本轮重试：resmigazete.gov.tr 公报PDF 404、ticaret.gov.tr 未取到；土耳其关税经Gümrük Tarife动态查询器提供，本环境无法逐号导出；保持null；税号8528.52.00（可直接连接ADP的监视器）"
       },
       {
         "市场": "墨西哥",
@@ -877,7 +877,7 @@
         "税率类型": "MFN",
         "税率": null,
         "官方URL": "https://www.dof.gob.mx/",
-        "basis": "换源重试：dof.gob.mx 公报页 fetch 失败、索引总页不可达，未取到 LIGIE 2020 附录一逐号税额页；SNICE 动态查询器按约定放弃，未逐号读到，保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
+        "basis": "本轮重试：dof.gob.mx 公报正文页 fetch 失败、http版返回502，未取到LIGIE 2020附录一(第85章)逐号税额页；SNICE动态查询器按约定放弃，保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
       },
       {
         "市场": "墨西哥",
@@ -886,7 +886,7 @@
         "税率类型": "MFN",
         "税率": null,
         "官方URL": "https://www.dof.gob.mx/",
-        "basis": "换源重试：dof.gob.mx 公报页 fetch 失败、索引总页不可达，未取到 LIGIE 2020 附录一逐号税额页；SNICE 动态查询器按约定放弃，未逐号读到，保持null；税号8507.60.00（锂离子蓄电池）"
+        "basis": "本轮重试：dof.gob.mx 公报正文页 fetch 失败、http版返回502，未取到LIGIE 2020附录一(第85章)逐号税额页；SNICE动态查询器按约定放弃，保持null；税号8507.60.00（锂离子蓄电池）"
       },
       {
         "市场": "墨西哥",
@@ -895,7 +895,7 @@
         "税率类型": "MFN",
         "税率": null,
         "官方URL": "https://www.dof.gob.mx/",
-        "basis": "换源重试：dof.gob.mx 公报页 fetch 失败、索引总页不可达，未取到 LIGIE 2020 附录一逐号税额页；SNICE 动态查询器按约定放弃，未逐号读到，保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
+        "basis": "本轮重试：dof.gob.mx 公报正文页 fetch 失败、http版返回502，未取到LIGIE 2020附录一(第85章)逐号税额页；SNICE动态查询器按约定放弃，保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
       },
       {
         "市场": "墨西哥",
@@ -904,7 +904,7 @@
         "税率类型": "MFN",
         "税率": null,
         "官方URL": "https://www.dof.gob.mx/",
-        "basis": "换源重试：dof.gob.mx 公报页 fetch 失败、索引总页不可达，未取到 LIGIE 2020 附录一逐号税额页；SNICE 动态查询器按约定放弃，未逐号读到，保持null；税号8518.30.00（耳机与头戴式耳机）"
+        "basis": "本轮重试：dof.gob.mx 公报正文页 fetch 失败、http版返回502，未取到LIGIE 2020附录一(第85章)逐号税额页；SNICE动态查询器按约定放弃，保持null；税号8518.30.00（耳机与头戴式耳机）"
       },
       {
         "市场": "墨西哥",
@@ -913,7 +913,7 @@
         "税率类型": "MFN",
         "税率": null,
         "官方URL": "https://www.dof.gob.mx/",
-        "basis": "换源重试：dof.gob.mx 公报页 fetch 失败、索引总页不可达，未取到 LIGIE 2020 附录一逐号税额页；SNICE 动态查询器按约定放弃，未逐号读到，保持null；税号8528.52.00（可直接连接ADP的监视器）"
+        "basis": "本轮重试：dof.gob.mx 公报正文页 fetch 失败、http版返回502，未取到LIGIE 2020附录一(第85章)逐号税额页；SNICE动态查询器按约定放弃，保持null；税号8528.52.00（可直接连接ADP的监视器）"
       },
       {
         "市场": "巴西",
@@ -921,8 +921,8 @@
         "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://portalunico.siscomex.gov.br/classif/",
-        "basis": "官方TIPI为二进制xlsx且为IPI（工业税），进口关税II需逐号查NCM；未逐号核实，不采用二手转述值；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+        "官方URL": "https://www.gov.br/receitafederal/pt-br/assuntos/meio-ambiente-e-comercio-exterior/comercio-exterior",
+        "basis": "本轮重试：gov.br/receitafederal 进口关税(Imposto de Importação)按NCM逐号载于TEC表，portalunico为动态分类查询；TIPI为IPI工业税非进口关税；未逐号读到II税率，保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
       },
       {
         "市场": "巴西",
@@ -930,8 +930,8 @@
         "商品名": "锂离子蓄电池",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://portalunico.siscomex.gov.br/classif/",
-        "basis": "官方TIPI为二进制xlsx且为IPI（工业税），进口关税II需逐号查NCM；未逐号核实，不采用二手转述值；8507.60.00 锂离子蓄电池"
+        "官方URL": "https://www.gov.br/receitafederal/pt-br/assuntos/meio-ambiente-e-comercio-exterior/comercio-exterior",
+        "basis": "本轮重试：gov.br/receitafederal 进口关税(Imposto de Importação)按NCM逐号载于TEC表，portalunico为动态分类查询；TIPI为IPI工业税非进口关税；未逐号读到II税率，保持null；税号8507.60.00（锂离子蓄电池）"
       },
       {
         "市场": "巴西",
@@ -939,8 +939,8 @@
         "商品名": "智能手机（智能手机及蜂窝网络电话）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://portalunico.siscomex.gov.br/classif/",
-        "basis": "官方TIPI为二进制xlsx且为IPI（工业税），进口关税II需逐号查NCM；未逐号核实，不采用二手转述值；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+        "官方URL": "https://www.gov.br/receitafederal/pt-br/assuntos/meio-ambiente-e-comercio-exterior/comercio-exterior",
+        "basis": "本轮重试：gov.br/receitafederal 进口关税(Imposto de Importação)按NCM逐号载于TEC表，portalunico为动态分类查询；TIPI为IPI工业税非进口关税；未逐号读到II税率，保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
       },
       {
         "市场": "巴西",
@@ -948,8 +948,8 @@
         "商品名": "耳机与头戴式耳机",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://portalunico.siscomex.gov.br/classif/",
-        "basis": "官方TIPI为二进制xlsx且为IPI（工业税），进口关税II需逐号查NCM；未逐号核实，不采用二手转述值；8518.30.00 耳机与头戴式耳机"
+        "官方URL": "https://www.gov.br/receitafederal/pt-br/assuntos/meio-ambiente-e-comercio-exterior/comercio-exterior",
+        "basis": "本轮重试：gov.br/receitafederal 进口关税(Imposto de Importação)按NCM逐号载于TEC表，portalunico为动态分类查询；TIPI为IPI工业税非进口关税；未逐号读到II税率，保持null；税号8518.30.00（耳机与头戴式耳机）"
       },
       {
         "市场": "巴西",
@@ -957,8 +957,8 @@
         "商品名": "可直接连接ADP的监视器",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://portalunico.siscomex.gov.br/classif/",
-        "basis": "官方TIPI为二进制xlsx且为IPI（工业税），进口关税II需逐号查NCM；未逐号核实，不采用二手转述值；8528.52.00 可直接连接ADP的监视器"
+        "官方URL": "https://www.gov.br/receitafederal/pt-br/assuntos/meio-ambiente-e-comercio-exterior/comercio-exterior",
+        "basis": "本轮重试：gov.br/receitafederal 进口关税(Imposto de Importação)按NCM逐号载于TEC表，portalunico为动态分类查询；TIPI为IPI工业税非进口关税；未逐号读到II税率，保持null；税号8528.52.00（可直接连接ADP的监视器）"
       },
       {
         "市场": "沙特",
@@ -966,8 +966,8 @@
         "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx",
-        "basis": "ZATCA 关税查询器访问超时，未逐号核实（按约定填null）；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+        "官方URL": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/Customs-Duty.aspx",
+        "basis": "本轮重试：zatca.gov.sa / eservices.zatca.gov.sa 连接失败；沙特关税仅经ZATCA动态查询器提供，本环境无法逐号导出；保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
       },
       {
         "市场": "沙特",
@@ -975,8 +975,8 @@
         "商品名": "锂离子蓄电池",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx",
-        "basis": "ZATCA 关税查询器访问超时，未逐号核实（按约定填null）；8507.60.00 锂离子蓄电池"
+        "官方URL": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/Customs-Duty.aspx",
+        "basis": "本轮重试：zatca.gov.sa / eservices.zatca.gov.sa 连接失败；沙特关税仅经ZATCA动态查询器提供，本环境无法逐号导出；保持null；税号8507.60.00（锂离子蓄电池）"
       },
       {
         "市场": "沙特",
@@ -984,8 +984,8 @@
         "商品名": "智能手机（智能手机及蜂窝网络电话）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx",
-        "basis": "ZATCA 关税查询器访问超时，未逐号核实（按约定填null）；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+        "官方URL": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/Customs-Duty.aspx",
+        "basis": "本轮重试：zatca.gov.sa / eservices.zatca.gov.sa 连接失败；沙特关税仅经ZATCA动态查询器提供，本环境无法逐号导出；保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
       },
       {
         "市场": "沙特",
@@ -993,8 +993,8 @@
         "商品名": "耳机与头戴式耳机",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx",
-        "basis": "ZATCA 关税查询器访问超时，未逐号核实（按约定填null）；8518.30.00 耳机与头戴式耳机"
+        "官方URL": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/Customs-Duty.aspx",
+        "basis": "本轮重试：zatca.gov.sa / eservices.zatca.gov.sa 连接失败；沙特关税仅经ZATCA动态查询器提供，本环境无法逐号导出；保持null；税号8518.30.00（耳机与头戴式耳机）"
       },
       {
         "市场": "沙特",
@@ -1002,8 +1002,8 @@
         "商品名": "可直接连接ADP的监视器",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://eservices.zatca.gov.sa/sites/sc/en/tariff/Pages/TariffPages/TariffSearch.aspx",
-        "basis": "ZATCA 关税查询器访问超时，未逐号核实（按约定填null）；8528.52.00 可直接连接ADP的监视器"
+        "官方URL": "https://zatca.gov.sa/en/RulesRegulations/Taxes/Pages/Customs-Duty.aspx",
+        "basis": "本轮重试：zatca.gov.sa / eservices.zatca.gov.sa 连接失败；沙特关税仅经ZATCA动态查询器提供，本环境无法逐号导出；保持null；税号8528.52.00（可直接连接ADP的监视器）"
       },
       {
         "市场": "泰国",
@@ -1012,7 +1012,7 @@
         "税率类型": "MFN",
         "税率": null,
         "官方URL": "https://itd.customs.go.th/",
-        "basis": "换源重试：customs.go.itd/关税司查询器需动态查询，本环境无法逐号导出成表；此前dtn.go.th旧表(2005-2025)文本层缺该税号现行值，不采二手站；未逐号读到，保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
+        "basis": "本轮重试：itd.customs.go.th 连接失败；此前dtn.go.th旧表(2005-2025)文本层缺8517.13/8507.60/8528.52，仅读到8471.30与8518.30法定列且为旧表，不满足现行有效；未逐号读到，保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
       },
       {
         "市场": "泰国",
@@ -1021,7 +1021,7 @@
         "税率类型": "MFN",
         "税率": null,
         "官方URL": "https://itd.customs.go.th/",
-        "basis": "换源重试：customs.go.itd/关税司查询器需动态查询，本环境无法逐号导出成表；此前dtn.go.th旧表(2005-2025)文本层缺该税号现行值，不采二手站；未逐号读到，保持null；税号8507.60.00（锂离子蓄电池）"
+        "basis": "本轮重试：itd.customs.go.th 连接失败；此前dtn.go.th旧表(2005-2025)文本层缺8517.13/8507.60/8528.52，仅读到8471.30与8518.30法定列且为旧表，不满足现行有效；未逐号读到，保持null；税号8507.60.00（锂离子蓄电池）"
       },
       {
         "市场": "泰国",
@@ -1030,7 +1030,7 @@
         "税率类型": "MFN",
         "税率": null,
         "官方URL": "https://itd.customs.go.th/",
-        "basis": "换源重试：customs.go.itd/关税司查询器需动态查询，本环境无法逐号导出成表；此前dtn.go.th旧表(2005-2025)文本层缺该税号现行值，不采二手站；未逐号读到，保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
+        "basis": "本轮重试：itd.customs.go.th 连接失败；此前dtn.go.th旧表(2005-2025)文本层缺8517.13/8507.60/8528.52，仅读到8471.30与8518.30法定列且为旧表，不满足现行有效；未逐号读到，保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
       },
       {
         "市场": "泰国",
@@ -1039,7 +1039,7 @@
         "税率类型": "MFN",
         "税率": null,
         "官方URL": "https://itd.customs.go.th/",
-        "basis": "换源重试：customs.go.itd/关税司查询器需动态查询，本环境无法逐号导出成表；此前dtn.go.th旧表(2005-2025)文本层缺该税号现行值，不采二手站；未逐号读到，保持null；税号8518.30.00（耳机与头戴式耳机）"
+        "basis": "本轮重试：itd.customs.go.th 连接失败；此前dtn.go.th旧表(2005-2025)文本层缺8517.13/8507.60/8528.52，仅读到8471.30与8518.30法定列且为旧表，不满足现行有效；未逐号读到，保持null；税号8518.30.00（耳机与头戴式耳机）"
       },
       {
         "市场": "泰国",
@@ -1048,7 +1048,7 @@
         "税率类型": "MFN",
         "税率": null,
         "官方URL": "https://itd.customs.go.th/",
-        "basis": "换源重试：customs.go.itd/关税司查询器需动态查询，本环境无法逐号导出成表；此前dtn.go.th旧表(2005-2025)文本层缺该税号现行值，不采二手站；未逐号读到，保持null；税号8528.52.00（可直接连接ADP的监视器）"
+        "basis": "本轮重试：itd.customs.go.th 连接失败；此前dtn.go.th旧表(2005-2025)文本层缺8517.13/8507.60/8528.52，仅读到8471.30与8518.30法定列且为旧表，不满足现行有效；未逐号读到，保持null；税号8528.52.00（可直接连接ADP的监视器）"
       },
       {
         "市场": "越南",
@@ -1056,8 +1056,8 @@
         "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://congbao.chinhphu.vn/",
-        "basis": "换源重试：congbao.chinhphu.vn 公报检索仅返回当期公报目录，未取到 Decree 26/2023/ND-CP 附录二逐号税额页；二手站对智能手机给出0%与5%冲突值，按红线不采，保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
+        "官方URL": "https://vbpl.vn/TW/Pages/vbpqen-toanvan.aspx?ItemID=155351",
+        "basis": "本轮重试：congbao.chinhphu.vn 该ItemID仅返回当期公报(649期)前台页，非Decree 26/2023；vbpl.vn全文页为JS壳(仅\"Đang tải dữ liệu\")，正文不落地；Decree 26/2023附录二逐号税额未读到，二手站0%/5%冲突不采，保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
       },
       {
         "市场": "越南",
@@ -1065,8 +1065,8 @@
         "商品名": "锂离子蓄电池",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://congbao.chinhphu.vn/",
-        "basis": "换源重试：congbao.chinhphu.vn 公报检索仅返回当期公报目录，未取到 Decree 26/2023/ND-CP 附录二逐号税额页；二手站对智能手机给出0%与5%冲突值，按红线不采，保持null；税号8507.60.00（锂离子蓄电池）"
+        "官方URL": "https://vbpl.vn/TW/Pages/vbpqen-toanvan.aspx?ItemID=155351",
+        "basis": "本轮重试：congbao.chinhphu.vn 该ItemID仅返回当期公报(649期)前台页，非Decree 26/2023；vbpl.vn全文页为JS壳(仅\"Đang tải dữ liệu\")，正文不落地；Decree 26/2023附录二逐号税额未读到，二手站0%/5%冲突不采，保持null；税号8507.60.00（锂离子蓄电池）"
       },
       {
         "市场": "越南",
@@ -1074,8 +1074,8 @@
         "商品名": "智能手机（智能手机及蜂窝网络电话）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://congbao.chinhphu.vn/",
-        "basis": "换源重试：congbao.chinhphu.vn 公报检索仅返回当期公报目录，未取到 Decree 26/2023/ND-CP 附录二逐号税额页；二手站对智能手机给出0%与5%冲突值，按红线不采，保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
+        "官方URL": "https://vbpl.vn/TW/Pages/vbpqen-toanvan.aspx?ItemID=155351",
+        "basis": "本轮重试：congbao.chinhphu.vn 该ItemID仅返回当期公报(649期)前台页，非Decree 26/2023；vbpl.vn全文页为JS壳(仅\"Đang tải dữ liệu\")，正文不落地；Decree 26/2023附录二逐号税额未读到，二手站0%/5%冲突不采，保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
       },
       {
         "市场": "越南",
@@ -1083,8 +1083,8 @@
         "商品名": "耳机与头戴式耳机",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://congbao.chinhphu.vn/",
-        "basis": "换源重试：congbao.chinhphu.vn 公报检索仅返回当期公报目录，未取到 Decree 26/2023/ND-CP 附录二逐号税额页；二手站对智能手机给出0%与5%冲突值，按红线不采，保持null；税号8518.30.00（耳机与头戴式耳机）"
+        "官方URL": "https://vbpl.vn/TW/Pages/vbpqen-toanvan.aspx?ItemID=155351",
+        "basis": "本轮重试：congbao.chinhphu.vn 该ItemID仅返回当期公报(649期)前台页，非Decree 26/2023；vbpl.vn全文页为JS壳(仅\"Đang tải dữ liệu\")，正文不落地；Decree 26/2023附录二逐号税额未读到，二手站0%/5%冲突不采，保持null；税号8518.30.00（耳机与头戴式耳机）"
       },
       {
         "市场": "越南",
@@ -1092,8 +1092,8 @@
         "商品名": "可直接连接ADP的监视器",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://congbao.chinhphu.vn/",
-        "basis": "换源重试：congbao.chinhphu.vn 公报检索仅返回当期公报目录，未取到 Decree 26/2023/ND-CP 附录二逐号税额页；二手站对智能手机给出0%与5%冲突值，按红线不采，保持null；税号8528.52.00（可直接连接ADP的监视器）"
+        "官方URL": "https://vbpl.vn/TW/Pages/vbpqen-toanvan.aspx?ItemID=155351",
+        "basis": "本轮重试：congbao.chinhphu.vn 该ItemID仅返回当期公报(649期)前台页，非Decree 26/2023；vbpl.vn全文页为JS壳(仅\"Đang tải dữ liệu\")，正文不落地；Decree 26/2023附录二逐号税额未读到，二手站0%/5%冲突不采，保持null；税号8528.52.00（可直接连接ADP的监视器）"
       },
       {
         "市场": "阿联酋",
@@ -1101,8 +1101,8 @@
         "商品名": "便携式自动数据处理设备（笔记本，≤10kg）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://icp.gov.ae/en/central-customs-tariff-system/",
-        "basis": "ICP 中央关税系统为动态查询器，未逐号核实（按约定填null）；8471.30.00 便携式自动数据处理设备（笔记本，≤10kg）"
+        "官方URL": "https://www.fca.gov.ae/en/services/customs/customs-tariff",
+        "basis": "本轮重试：fca.gov.ae 连接失败；ICP中央关税系统为动态查询器，无静态成表可逐号读取；保持null；税号8471.30.00（便携式自动数据处理设备（笔记本，≤10kg））"
       },
       {
         "市场": "阿联酋",
@@ -1110,8 +1110,8 @@
         "商品名": "锂离子蓄电池",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://icp.gov.ae/en/central-customs-tariff-system/",
-        "basis": "ICP 中央关税系统为动态查询器，未逐号核实（按约定填null）；8507.60.00 锂离子蓄电池"
+        "官方URL": "https://www.fca.gov.ae/en/services/customs/customs-tariff",
+        "basis": "本轮重试：fca.gov.ae 连接失败；ICP中央关税系统为动态查询器，无静态成表可逐号读取；保持null；税号8507.60.00（锂离子蓄电池）"
       },
       {
         "市场": "阿联酋",
@@ -1119,8 +1119,8 @@
         "商品名": "智能手机（智能手机及蜂窝网络电话）",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://icp.gov.ae/en/central-customs-tariff-system/",
-        "basis": "ICP 中央关税系统为动态查询器，未逐号核实（按约定填null）；8517.13.00 智能手机（智能手机及蜂窝网络电话）"
+        "官方URL": "https://www.fca.gov.ae/en/services/customs/customs-tariff",
+        "basis": "本轮重试：fca.gov.ae 连接失败；ICP中央关税系统为动态查询器，无静态成表可逐号读取；保持null；税号8517.13.00（智能手机（智能手机及蜂窝网络电话））"
       },
       {
         "市场": "阿联酋",
@@ -1128,8 +1128,8 @@
         "商品名": "耳机与头戴式耳机",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://icp.gov.ae/en/central-customs-tariff-system/",
-        "basis": "ICP 中央关税系统为动态查询器，未逐号核实（按约定填null）；8518.30.00 耳机与头戴式耳机"
+        "官方URL": "https://www.fca.gov.ae/en/services/customs/customs-tariff",
+        "basis": "本轮重试：fca.gov.ae 连接失败；ICP中央关税系统为动态查询器，无静态成表可逐号读取；保持null；税号8518.30.00（耳机与头戴式耳机）"
       },
       {
         "市场": "阿联酋",
@@ -1137,8 +1137,8 @@
         "商品名": "可直接连接ADP的监视器",
         "税率类型": "MFN",
         "税率": null,
-        "官方URL": "https://icp.gov.ae/en/central-customs-tariff-system/",
-        "basis": "ICP 中央关税系统为动态查询器，未逐号核实（按约定填null）；8528.52.00 可直接连接ADP的监视器"
+        "官方URL": "https://www.fca.gov.ae/en/services/customs/customs-tariff",
+        "basis": "本轮重试：fca.gov.ae 连接失败；ICP中央关税系统为动态查询器，无静态成表可逐号读取；保持null；税号8528.52.00（可直接连接ADP的监视器）"
       }
     ],
     "note": "只填从官方成表逐号读到的值，动态查询器读不到的保持 null，不采二手转述；三国对华均无单独协定优惠，故 MFN 即对华适用税率"

@@ -1,5 +1,5 @@
 {
-  "version": "1.9",
+  "version": "1.10",
   "meta_rule_count": 43,
   "instantiation": {
     "method": "(法域 × 目的国 × HS8 × 措施类型) 展开",
@@ -3329,6 +3329,86 @@
       "pack": "H",
       "family": "IE-BATT",
       "note": "官方法令书全文页逐条读到 reg. 17(1)(a)(i) 与 17(1)(a)(ii)；生效日同 reg. 45 体例，公布日未在正文显示，留空"
+    },
+    {
+      "id": "FI-PACK",
+      "name": "芬兰包装生产者登记（jätelaki 646/2011 §101 + §48(1)6）",
+      "jur": "FI",
+      "dim": "D1",
+      "action": "market-access",
+      "severity": 45,
+      "severity_raw": 45,
+      "source_family": "成员国EPR义务",
+      "review_days": 60,
+      "basis": "（类别：包装 pakkaukset，§48(1) 第 6 项）Jätelaki 646/2011 §101 \"Hakemus tuottajarekisteriin hyväksymiseksi\"：\"Edellä 48 §:ssä säädetyn tuottajan ... on tehtävä Pirkanmaan elinkeino-, liikenne- ja ympäristökeskukselle hakemus 142 §:n 1 momentin 3 kohdassa tarkoitettuun tuottajarekisteriin hyväksymiseksi. Hakemus on tehtävä hyvissä ajoin...\"；§48(1)明列包装(pakkaukset)、电子电气设备(sähkö- ja elektroniikkalaitteet)、电池蓄电池(paristot ja akut)三类均属生产者责任，§15另有\"kieltää tuottajaa saattamasta 48 §:ssä tarkoitettua tuotetta markkinoille, kunnes tuottaja on hyväksytty tai merkitty 142 §:n mukaiseen tuottajarekisteriin\"（未登记不得投放市场）。分值口径：登记许可类同 EU-RED 计 45，申报标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；与包 H 瑞典、爱尔兰同表；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "source": "https://www.finlex.fi/fi/laki/alkup/2011/20110646",
+      "effective_from": "2011-07-01",
+      "status": "in-force",
+      "scope_note": "M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "verified_at": "2026-12-20",
+      "pack": "H",
+      "family": "FI-PACK",
+      "note": "finlex.fi 官方 alkup 全文经 Next.js RSC 数据流解析逐字读到；§48(1)第6项包装由PPWR定义生产者，§101登记义务，§15市场禁入条款；中文转述：生产者须在投放市场前向PIRKANMAA ELY中心申请列入生产者登记册，未登记不得销售；本机复核条号结构一致后入算分"
+    },
+    {
+      "id": "FI-WEEE",
+      "name": "芬兰电子电器生产者登记（jätelaki 646/2011 §101 + §48(1)3）",
+      "jur": "FI",
+      "dim": "D1",
+      "action": "market-access",
+      "severity": 40,
+      "severity_raw": 40,
+      "source_family": "成员国EPR义务",
+      "review_days": 60,
+      "basis": "（类别：电子电气设备 sähkö- ja elektroniikkalaitteet，§48(1) 第 3 项）Jätelaki 646/2011 §101 \"Hakemus tuottajarekisteriin hyväksymiseksi\"：\"Edellä 48 §:ssä säädetyn tuottajan ... on tehtävä Pirkanmaan elinkeino-, liikenne- ja ympäristökeskukselle hakemus 142 §:n 1 momentin 3 kohdassa tarkoitettuun tuottajarekisteriin hyväksymiseksi. Hakemus on tehtävä hyvissä ajoin...\"；§48(1)明列包装(pakkaukset)、电子电气设备(sähkö- ja elektroniikkalaitteet)、电池蓄电池(paristot ja akut)三类均属生产者责任，§15另有\"kieltää tuottajaa saattamasta 48 §:ssä tarkoitettua tuotetta markkinoille, kunnes tuottaja on hyväksytty tai merkitty 142 §:n mukaiseen tuottajarekisteriin\"（未登记不得投放市场）。分值口径：登记许可类同 EU-RED 计 45，申报标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；与包 H 瑞典、爱尔兰同表；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "source": "https://www.finlex.fi/fi/laki/alkup/2011/20110646",
+      "effective_from": "2011-07-01",
+      "status": "in-force",
+      "scope_note": "M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "verified_at": "2026-12-20",
+      "pack": "H",
+      "family": "FI-WEEE",
+      "note": "同法§48(1)第3项明列电子电气设备，生产者为制造商/进口商/自有品牌销售商；§101登记义务原文同上；中文转述：电子电气设备生产者须向ELY中心申请登记后方可投放市场；本机复核条号结构一致后入算分"
+    },
+    {
+      "id": "FI-BATT",
+      "name": "芬兰电池生产者登记（jätelaki 646/2011 §101 + §48(1)4）",
+      "jur": "FI",
+      "dim": "D1",
+      "action": "market-access",
+      "severity": 30,
+      "severity_raw": 30,
+      "source_family": "成员国EPR义务",
+      "review_days": 60,
+      "basis": "（类别：电池与蓄电池 paristot ja akut，§48(1) 第 4 项）Jätelaki 646/2011 §101 \"Hakemus tuottajarekisteriin hyväksymiseksi\"：\"Edellä 48 §:ssä säädetyn tuottajan ... on tehtävä Pirkanmaan elinkeino-, liikenne- ja ympäristökeskukselle hakemus 142 §:n 1 momentin 3 kohdassa tarkoitettuun tuottajarekisteriin hyväksymiseksi. Hakemus on tehtävä hyvissä ajoin...\"；§48(1)明列包装(pakkaukset)、电子电气设备(sähkö- ja elektroniikkalaitteet)、电池蓄电池(paristot ja akut)三类均属生产者责任，§15另有\"kieltää tuottajaa saattamasta 48 §:ssä tarkoitettua tuotetta markkinoille, kunnes tuottaja on hyväksytty tai merkitty 142 §:n mukaiseen tuottajarekisteriin\"（未登记不得投放市场）。分值口径：登记许可类同 EU-RED 计 45，申报标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；与包 H 瑞典、爱尔兰同表；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "source": "https://www.finlex.fi/fi/laki/alkup/2011/20110646",
+      "effective_from": "2011-07-01",
+      "status": "in-force",
+      "scope_note": "M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "verified_at": "2026-12-20",
+      "pack": "H",
+      "family": "FI-BATT",
+      "note": "同法§48(1)第4项明列电池与蓄电池（含嵌入电子设备的电池），生产者依电池法规定义；§101登记义务原文同上；中文转述：电池生产者须列入生产者登记册后方可投放市场；本机复核条号结构一致后入算分"
+    },
+    {
+      "id": "GR-PACK",
+      "name": "希腊包装生产者登记（Ν.4819/2021 Άρθρο 11 §5 / Άρθρο 14 / ΕΜΠΑ）",
+      "jur": "GR",
+      "dim": "D1",
+      "action": "market-access",
+      "severity": 45,
+      "severity_raw": 45,
+      "source_family": "成员国EPR义务",
+      "review_days": 60,
+      "basis": "（类别：包装 συσκευασία，Άρθρο 11 παρ.1 义务人）Νόμος 4819/2021 Άρθρο 11 παρ.5：\"Ο Ε.Ο.ΑΝ. τηρεί το Εθνικό Μητρώο Παραγωγών Συσκευασιών και Άλλων Προϊόντων (ΕΜΠΑ), στο οποίο καταχωρίζονται οι υπόχρεοι της παρ. 1\"；Άρθρο 14：\"Οι διακινητές συσκευασίας ... υποχρεούνται να διακινούν μόνο τα προϊόντα των παραγωγών ... που έχουν εκπληρώσει τις υποχρεώσεις των παρ. 3 και 5 του άρθρου 11\"（仅可流通已履行§11(3)(5)义务生产者之产品）；Άρθρο 11 παρ.2γ\"πιστοποιητικό εγγραφής στο ΕΜΠΑ\"、παρ.7\"εγγράφειν τον αριθμό του ΕΜΠΑ στα παραστατικά πώλησης\"。分值口径：登记许可类同 EU-RED 计 45，申报标识类同 EU-GPSR 计 40，年度报告类同 GLOBAL-INCOTERM 计 30；与包 H 瑞典、爱尔兰同表；适用中类 M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "source": "https://www.et.gr/api/DownloadFeksApi/?fek_pdf=20210100129",
+      "effective_from": "2021-07-23",
+      "status": "in-force",
+      "scope_note": "M1 M2 C1 C2 C3 C4 A1 A2 A3 A4 P1 P2 P3 P4 P5 I1 I2 I3 I4 S1 S2 S3",
+      "verified_at": "2026-12-20",
+      "pack": "H",
+      "family": "GR-PACK",
+      "note": "et.gr 官方公报 PDF（ΦΕΚ Α'129/23.07.2021）180页全文逐字读取；登记机构ΕΟΑΝ，登记册ΕΜΠΑ；中文转述：ΕΟΑΝ维护包装及其他产品生产者国家登记册，义务人须登记，销售凭证须标注ΕΜΠΑ号，经销商只能流通已登记生产者产品；本机复核条号结构一致后入算分"
     }
   ],
   "rule_note": "版本 1.5：按 2026 年官方原文更新八条规则的依据与生效状态，新增 232 多晶硅一条，规则数由四十三增至四十四",
@@ -3394,7 +3474,7 @@
     "jurisdictions": [
       "SE"
     ],
-    "count": 5,
+    "count": 9,
     "held": [
       {
         "id": "SE-BATT",
@@ -3477,30 +3557,6 @@
         "reason": "retsinformation.dk 命中多项无关 bekendtgørelse，mst.dk 为说明页非逐条法条；未逐条读到 Emballagebekendtgørelsen 登记条款"
       },
       {
-        "id": "FI-PACK",
-        "jur": "FI",
-        "name": "包装 EPR 生产者登记",
-        "dim": "D1",
-        "severity_if_verified": 45,
-        "reason": "finlex 命中 Waste Act 646/2011 英译及政府令852/2004，Section 15 提及 producer data register，但本环境未逐条读到现行法（Pykälä 50b等）的登记条款原文"
-      },
-      {
-        "id": "FI-WEEE",
-        "jur": "FI",
-        "name": "WEEE 生产者登记",
-        "dim": "D1",
-        "severity_if_verified": 40,
-        "reason": "finlex 命中 Waste Act 646/2011 英译及政府令852/2004，Section 15 提及 producer data register，但本环境未逐条读到现行法（Pykälä 50b等）的登记条款原文"
-      },
-      {
-        "id": "FI-BATT",
-        "jur": "FI",
-        "name": "电池 EPR 生产者登记",
-        "dim": "D1",
-        "severity_if_verified": 30,
-        "reason": "finlex 命中 Waste Act 646/2011 英译及政府令852/2004，Section 15 提及 producer data register，但本环境未逐条读到现行法（Pykälä 50b等）的登记条款原文"
-      },
-      {
         "id": "PT-PACK",
         "jur": "PT",
         "name": "包装 EPR 生产者登记",
@@ -3547,14 +3603,6 @@
         "dim": "D1",
         "severity_if_verified": 30,
         "reason": "未命中 477/2001 Sb.(包装)/181/2017 Sb.(电废)/228/2018 Sb.(电池)逐条页；zakonyprolidi.cz 非政府域名，按红线不采"
-      },
-      {
-        "id": "GR-PACK",
-        "jur": "GR",
-        "name": "包装 EPR 生产者登记",
-        "dim": "D1",
-        "severity_if_verified": 45,
-        "reason": "et.gr/hellenicparliament.gr 仅命中招标公告与无关内容，未逐条读到 4819/2021 生产者登记条款"
       },
       {
         "id": "GR-WEEE",
@@ -3631,7 +3679,17 @@
         "IE-PACK",
         "IE-WEEE",
         "IE-BATT"
-      ]
+      ],
+      "batch2": {
+        "by": "WorkBuddy 1220b 回传，finlex.fi RSC 与 et.gr ΦΕΚ Α'129/2021 PDF；本机比对后入库",
+        "count": 4,
+        "ids": [
+          "FI-PACK",
+          "FI-WEEE",
+          "FI-BATT",
+          "GR-PACK"
+        ]
+      }
     }
   }
 }
