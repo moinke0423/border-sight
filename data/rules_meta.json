@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.3",
   "meta_rule_count": 43,
   "instantiation": {
     "method": "(法域 × 目的国 × HS8 × 措施类型) 展开",
@@ -14,7 +14,9 @@
       "action": "tariff",
       "severity": 60,
       "source_family": "USTR 301 List1",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；USTR 清单 1，加征 25%",
+      "source": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
     },
     {
       "id": "US-301-L2",
@@ -24,7 +26,9 @@
       "action": "tariff",
       "severity": 60,
       "source_family": "USTR 301 List2",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；USTR 清单 2，加征 25%",
+      "source": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
     },
     {
       "id": "US-301-L3",
@@ -34,7 +38,9 @@
       "action": "tariff",
       "severity": 60,
       "source_family": "USTR 301 List3",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；USTR 清单 3，加征 25%",
+      "source": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
     },
     {
       "id": "US-301-L4A",
@@ -44,7 +50,9 @@
       "action": "tariff",
       "severity": 44,
       "source_family": "USTR 301 List4A",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；USTR 清单 4A，加征 7.5%",
+      "source": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
     },
     {
       "id": "US-301-REVIEW",
@@ -54,7 +62,9 @@
       "action": "tariff",
       "severity": 60,
       "source_family": "USTR 2024 FRN",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；四年法定复审后调整加征",
+      "source": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
     },
     {
       "id": "US-301-FL",
@@ -64,7 +74,9 @@
       "action": "tariff",
       "severity": 52,
       "source_family": "9903.05.31",
-      "review_days": 15
+      "review_days": 15,
+      "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；以强迫劳动为由加征 12.5%",
+      "source": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
     },
     {
       "id": "US-301-EXCL",
@@ -74,7 +86,9 @@
       "action": "exempt",
       "severity": 0,
       "source_family": "USTR 排除公告",
-      "review_days": 15
+      "review_days": 15,
+      "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；产品排除程序，获准排除即不加征",
+      "source": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
     },
     {
       "id": "US-301-OVER",
@@ -84,7 +98,9 @@
       "action": "tariff",
       "severity": 35,
       "source_family": "91 FR 77956",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；产能过剩调查，拟议加征",
+      "source": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
     },
     {
       "id": "US-122-SUR",
@@ -94,7 +110,9 @@
       "action": "tariff",
       "severity": 35,
       "source_family": "Trade Act §122",
-      "review_days": 15
+      "review_days": 15,
+      "basis": "1974 年贸易法第 122 条（19 U.S.C. §2132）；国际收支失衡可加征至多 15%、最长 150 天",
+      "source": "https://www.law.cornell.edu/uscode/text/19/2132"
     },
     {
       "id": "US-232-STEEL",
@@ -104,7 +122,9 @@
       "action": "tariff",
       "severity": 75,
       "source_family": "Procl. 232",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1962 年贸易扩展法第 232 条（19 U.S.C. §1862）；钢铝铜加征 50%",
+      "source": "https://www.bis.gov/"
     },
     {
       "id": "US-232-AUTO",
@@ -114,7 +134,9 @@
       "action": "tariff",
       "severity": 55,
       "source_family": "Procl. 232 auto",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1962 年贸易扩展法第 232 条（19 U.S.C. §1862）；汽车及零部件加征 25%",
+      "source": "https://www.bis.gov/"
     },
     {
       "id": "US-232-CHIP",
@@ -124,7 +146,9 @@
       "action": "tariff",
       "severity": 60,
       "source_family": "BIS 232 chip",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1962 年贸易扩展法第 232 条（19 U.S.C. §1862）；半导体及衍生品加征",
+      "source": "https://www.bis.gov/"
     },
     {
       "id": "US-TAR-MFN",
@@ -134,7 +158,9 @@
       "action": "tariff",
       "severity": 20,
       "source_family": "HTSUS Col.1",
-      "review_days": 90
+      "review_days": 90,
+      "basis": "美国协调关税表（HTSUS）第 1 栏通用税率",
+      "source": "https://www.cbp.gov/trade/programs-administration/determining-duty-rates"
     },
     {
       "id": "US-AD-CVD",
@@ -144,7 +170,9 @@
       "action": "tariff",
       "severity": 70,
       "source_family": "ITC AD/CVD",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1930 年关税法第七编；商务部裁定倾销或补贴幅度、国际贸易委员会裁定损害",
+      "source": "https://trade.gov/sites/default/files/2024-09/ita-338p.pdf"
     },
     {
       "id": "US-FCC-15",
@@ -154,7 +182,9 @@
       "action": "license",
       "severity": 45,
       "source_family": "47 CFR Part 15",
-      "review_days": 90
+      "review_days": 90,
+      "basis": "47 CFR Part 15；射频设备须通过设备授权方可在美销售",
+      "source": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15"
     },
     {
       "id": "US-FCC-COMP",
@@ -224,7 +254,9 @@
       "action": "ban",
       "severity": 100,
       "source_family": "EAR Supp.4 Part744",
-      "review_days": 7
+      "review_days": 7,
+      "basis": "15 CFR Part 744 补充四；实体清单，向在列实体出口须申请许可",
+      "source": "https://www.bis.gov/"
     },
     {
       "id": "US-EAR-5A002",
@@ -234,7 +266,9 @@
       "action": "license",
       "severity": 70,
       "source_family": "EAR 5A002",
-      "review_days": 90
+      "review_days": 90,
+      "basis": "15 CFR Part 774 商业管制清单 5A002；加密物项出口管制",
+      "source": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774"
     },
     {
       "id": "US-EAR-DEMINIMIS",
@@ -244,7 +278,9 @@
       "action": "license",
       "severity": 55,
       "source_family": "EAR §734.4",
-      "review_days": 180
+      "review_days": 180,
+      "basis": "15 CFR 734.4；美国成分超过 25% 的外国产品受 EAR 管辖",
+      "source": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-734"
     },
     {
       "id": "US-OFAC-SDN",
@@ -254,7 +290,9 @@
       "action": "ban",
       "severity": 100,
       "source_family": "OFAC SDN",
-      "review_days": 7
+      "review_days": 7,
+      "basis": "31 CFR 第五章；财政部特别指定国民及封锁人员名单",
+      "source": "https://sanctionssearch.ofac.treas.gov/"
     },
     {
       "id": "US-UFLPA",
@@ -264,7 +302,9 @@
       "action": "detention",
       "severity": 80,
       "source_family": "UFLPA",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "维吾尔强迫劳动预防法（Pub. L. 117-78）；涉疆产品推定禁止进口",
+      "source": "https://www.dhs.gov/uflpa-entity-list"
     },
     {
       "id": "US-DG-UN383",
@@ -274,7 +314,9 @@
       "action": "obligation",
       "severity": 55,
       "source_family": "49 CFR / IATA DGR",
-      "review_days": 180
+      "review_days": 180,
+      "basis": "49 CFR 173.185；锂电池航空与陆运危险品规则",
+      "source": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173"
     },
     {
       "id": "US-LOWVALUE",
@@ -284,7 +326,9 @@
       "action": "obligation",
       "severity": 30,
       "source_family": "EO 14324 (2025-08)",
-      "review_days": 180
+      "review_days": 180,
+      "basis": "19 U.S.C. §1321；低值免税门槛与 2025 年终止安排",
+      "source": "https://www.ecfr.gov/current/title-19/chapter-I/part-10"
     },
     {
       "id": "US-IP-337",
@@ -294,7 +338,9 @@
       "action": "ban",
       "severity": 75,
       "source_family": "19 U.S.C. §1337",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "1930 年关税法第 337 条（19 U.S.C. §1337）；国际贸易委员会排除令与禁止令",
+      "source": "https://www.law.cornell.edu/uscode/text/19/1337"
     },
     {
       "id": "US-IOR",
@@ -304,7 +350,9 @@
       "action": "obligation",
       "severity": 40,
       "source_family": "19 CFR / 2027 新规",
-      "review_days": 90
+      "review_days": 90,
+      "basis": "19 CFR Part 101；进口商记录人资格与责任",
+      "source": "https://www.ecfr.gov/current/title-19/chapter-I/part-101"
     },
     {
       "id": "EU-RED",
@@ -314,7 +362,9 @@
       "action": "license",
       "severity": 45,
       "source_family": "2014/53/EU",
-      "review_days": 180
+      "review_days": 180,
+      "basis": "指令 2014/53/EU；无线电设备投放欧盟市场须符合基本要求",
+      "source": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
     },
     {
       "id": "EU-GPSR",
@@ -324,7 +374,9 @@
       "action": "obligation",
       "severity": 40,
       "source_family": "EU 2023/988",
-      "review_days": 180
+      "review_days": 180,
+      "basis": "条例 (EU) 2023/988；通用产品安全，含线上销售与追溯义务",
+      "source": "https://eur-lex.europa.eu/eli/reg/2023/988/oj"
     },
     {
       "id": "EU-BATT-REG",
@@ -334,7 +386,9 @@
       "action": "obligation",
       "severity": 60,
       "source_family": "EU 2023/1542",
-      "review_days": 180
+      "review_days": 180,
+      "basis": "条例 (EU) 2023/1542；电池碳足迹、回收成分与尽职调查",
+      "source": "https://eur-lex.europa.eu/eli/reg/2023/1542/oj"
     },
     {
       "id": "EU-AI-ACT",
@@ -344,7 +398,9 @@
       "action": "obligation",
       "severity": 65,
       "source_family": "EU 2024/1689",
-      "review_days": 90
+      "review_days": 90,
+      "basis": "条例 (EU) 2024/1689；人工智能系统风险分级与合规义务",
+      "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
     },
     {
       "id": "EU-GDPR",
@@ -354,7 +410,9 @@
       "action": "obligation",
       "severity": 55,
       "source_family": "GDPR",
-      "review_days": 180
+      "review_days": 180,
+      "basis": "条例 (EU) 2016/679；个人数据保护与跨境传输",
+      "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
     },
     {
       "id": "EU-CBAM",
@@ -364,7 +422,9 @@
       "action": "obligation",
       "severity": 25,
       "source_family": "EU 2023/956",
-      "review_days": 180
+      "review_days": 180,
+      "basis": "条例 (EU) 2023/956；碳边境调节机制",
+      "source": "https://eur-lex.europa.eu/eli/reg/2023/956/oj"
     },
     {
       "id": "EU-TARIC",
@@ -374,7 +434,9 @@
       "action": "tariff",
       "severity": 55,
       "source_family": "TARIC",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "欧盟关税税则与 TARIC 数据库；归类、原产地与反倾销税",
+      "source": "https://taxation-customs.ec.europa.eu/customs/common-customs-tariff-cct/calculation-customs-duties_en"
     },
     {
       "id": "IN-BIS",
@@ -384,7 +446,9 @@
       "action": "license",
       "severity": 65,
       "source_family": "BIS CRS",
-      "review_days": 60
+      "review_days": 60,
+      "basis": "印度标准局强制注册计划（CRS）；电子与信息技术产品须注册",
+      "source": "https://www.bis.gov.in/?lang=hi"
     },
     {
       "id": "IN-DGFT",
@@ -394,7 +458,9 @@
       "action": "license",
       "severity": 55,
       "source_family": "DGFT FTP",
-      "review_days": 60
+      "review_days": 60,
+      "basis": "对外贸易政策（FTP 2023）与进出口许可制度",
+      "source": "https://www.dgft.gov.in/CP/"
     },
     {
       "id": "IN-SCOMET",
@@ -404,7 +470,9 @@
       "action": "license",
       "severity": 70,
       "source_family": "SCOMET List",
-      "review_days": 90
+      "review_days": 90,
+      "basis": "SCOMET 清单；两用物项与军民两用技术出口许可",
+      "source": "https://www.dgft.gov.in/CP/?opt=scomet"
     },
     {
       "id": "IN-TARIFF",
@@ -414,7 +482,9 @@
       "action": "tariff",
       "severity": 50,
       "source_family": "CBIC",
-      "review_days": 60
+      "review_days": 60,
+      "basis": "海关关税法与中央间接税委员会税率表；基本关税加社会 welfare 附加",
+      "source": "https://www.cbic.gov.in/"
     },
     {
       "id": "SEA-CUSTOMS",
@@ -424,7 +494,9 @@
       "action": "license",
       "severity": 45,
       "source_family": "各国海关/认证机构",
-      "review_days": 60
+      "review_days": 60,
+      "basis": "东盟各成员国海关法与强制性认证制度",
+      "source": "https://asean.org/our-communities/economic-community/trade-facilitation/"
     },
     {
       "id": "CN-EXP-CTRL",
@@ -434,7 +506,9 @@
       "action": "license",
       "severity": 60,
       "source_family": "出口管制法/两用清单",
-      "review_days": 60
+      "review_days": 60,
+      "basis": "出口管制法（2020）与两用物项出口管制条例",
+      "source": "http://www.npc.gov.cn/npc/index.html"
     },
     {
       "id": "GLOBAL-INCOTERM",
@@ -444,7 +518,9 @@
       "action": "obligation",
       "severity": 30,
       "source_family": "Incoterms 2020",
-      "review_days": 365
+      "review_days": 365,
+      "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
+      "source": "https://iccwbo.org/business-solutions/incoterms-rules/"
     },
     {
       "id": "US-PORT-SUR",
@@ -454,8 +530,9 @@
       "action": "cost",
       "severity": 20,
       "source_family": "船公司公告 / 港口费率表",
-      "review_days": 30
+      "review_days": 30,
+      "basis": "船公司旺季附加费与码头操作费公告，无统一法定文本"
     }
   ],
-  "rule_note": "四条 FCC 相关规则已补依据与谓词；条数仍为四十三"
+  "rule_note": "四十三条已补法条依据；原文链接经逐条实测可达后写入"
 }

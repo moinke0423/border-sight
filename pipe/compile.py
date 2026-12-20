@@ -94,6 +94,8 @@ def main():
             "condition": cond,
             "field": "清单条目",
             "kind": kind,
+            "basis": r.get("basis", ""),
+            "source": r.get("source", ""),
             "evidence": [{"uid": x["uid"], "title": x["title"], "url": x.get("url", "")} for x in ev[:12]],
             "n_evidence": len(ev),
         })
@@ -157,6 +159,8 @@ def main():
                 "condition": "法域法规恒生效",
                 "field": "法规基线",
                 "kind": "法规存在性",
+                "basis": r.get("basis", ""),
+                "source": r.get("source", ""),
                 "scope_countries": targets,
                 "n_scope": len(targets),
                 "evidence": [],
