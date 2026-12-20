@@ -31,8 +31,10 @@ function flagImg(name) {
 }
 
 /* ── 数据载入 ── */
+const DATA_V = "1.9";
 async function jget(p) {
-  const r = await fetch(p, { cache: "no-store" });
+  const u = p + (p.indexOf("?") >= 0 ? "&" : "?") + "v=" + DATA_V;
+  const r = await fetch(u, { cache: "force-cache" });
   if (!r.ok) throw new Error(p + " " + r.status);
   return r.json();
 }
@@ -63,28 +65,17 @@ async function boot() {
 
   S.ruleMap = {};
   S.rules.rules.forEach((r) => { S.ruleMap[r.id] = r; });
-  try {
-    const ind = await jget("data/indicators.json");
-    S.indMeta = ind.indicators || {};
-    S.indVal = ind.values || {};
-  } catch (e) {
-    S.indMeta = {}; S.indVal = {};
-  }
-  try {
-    S.measures = await jget("data/measures_index.json");
-  } catch (e) {
-    S.measures = {};
-  }
-  try {
-    S.evidence = await jget("data/evidence.json");
-  } catch (e) {
-    S.evidence = null;
-  }
-  try {
-    S.flags = await jget("data/flag_map.json");
-  } catch (e) {
-    S.flags = {};
-  }
+  const [ind, meas, evd, flg] = await Promise.all([
+    jget("data/indicators.json").catch(() => null),
+    jget("data/measures_index.json").catch(() => null),
+    jget("data/evidence.json").catch(() => null),
+    jget("data/flag_map.json").catch(() => null),
+  ]);
+  S.indMeta = (ind && ind.indicators) || {};
+  S.indVal = (ind && ind.values) || {};
+  S.measures = meas || {};
+  S.evidence = evd || null;
+  S.flags = flg || {};
 
   const idx = S.snap.index;
   $("#topReady").textContent = "快照 " + S.snap.meta.snapshot + " · 规则 v" + S.snap.meta.rule_version;

@@ -851,6 +851,19 @@ b, strong { font-weight: 600; }
 #ctyDetail .tb th { white-space: nowrap; }
 #ctyDetail .tb td:first-child { width: 44px; }
 
+/* 首屏骨架：数据到达前先给结构，避免白屏 */
+.skeleton { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+.skeleton .sk-row { display: flex; gap: 12px; height: 96px; flex: 0 0 96px; }
+.skeleton .sk-row i, .skeleton .sk-main {
+  flex: 1; border-radius: 14px;
+  background: linear-gradient(100deg, rgba(255,255,255,.028) 0%, rgba(255,255,255,.075) 42%, rgba(255,255,255,.028) 78%);
+  background-size: 240% 100%;
+  animation: sk 1.5s linear infinite;
+}
+.skeleton .sk-main { flex: 1 1 auto; height: auto; }
+.skeleton .sk-bot { height: 276px; flex: 0 0 276px; }
+@keyframes sk { 0% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+
 @media (max-width: 1400px) {
   .kpis { grid-template-columns: repeat(4, 1fr); }
   .kpi:last-child { grid-column: 1 / -1; }
