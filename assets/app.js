@@ -135,30 +135,31 @@ function radarSVG(vals, size) {
   let g = "";
   [0.25, 0.5, 0.75, 1].forEach((k) => {
     g += '<polygon points="' + DKEYS.map((_, i) => pt(i, k).map((v) => v.toFixed(1)).join(",")).join(" ") +
-      '" fill="none" stroke="rgba(255,255,255,.07)" stroke-width=".6"/>';
+      '" fill="none" stroke="#7CFDE6" stroke-opacity=".10" stroke-width=".55"/>';
   });
   DKEYS.forEach((_, i) => {
     const p = pt(i, 1);
     g += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) +
-      '" stroke="rgba(255,255,255,.06)" stroke-width=".6"/>';
+      '" stroke="#7CFDE6" stroke-opacity=".085" stroke-width=".55"/>';
   });
   const valsArr = DKEYS.map((k) => (vals[k] == null ? 0 : Math.max(0, Math.min(100, vals[k]))));
-  const poly = valsArr.map((v, i) => pt(i, v / 100).map((x) => x.toFixed(1)).join(",")).join(" ");
-  g += '<defs><radialGradient id="rgF" cx="50%" cy="50%" r="54%">' +
-    '<stop offset="0%" stop-color="rgba(140,243,220,.30)"/><stop offset="68%" stop-color="rgba(70,224,184,.14)"/>' +
-    '<stop offset="100%" stop-color="rgba(70,224,184,.045)"/></radialGradient></defs>';
-  g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .98).toFixed(1) + '" fill="rgba(70,224,184,.022)"/>';
-  g += '<polygon points="' + poly + '" fill="url(#rgF)" stroke="#6BEDCB" stroke-width="1.3" ' +
-    'style="filter:drop-shadow(0 0 8px rgba(70,224,184,.42))"/>';
+  const kOf = (v) => 0.42 + 0.58 * (v / 100);
+  const poly = valsArr.map((v, i) => pt(i, kOf(v)).map((x) => x.toFixed(1)).join(",")).join(" ");
+  g += '<defs><radialGradient id="rgF" cx="50%" cy="50%" r="56%">' +
+    '<stop offset="0%" stop-color="#8CF3DC" stop-opacity=".26"/><stop offset="64%" stop-color="#46E0B8" stop-opacity=".12"/>' +
+    '<stop offset="100%" stop-color="#46E0B8" stop-opacity=".035"/></radialGradient></defs>';
+  g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .98).toFixed(1) + '" fill="#46E0B8" fill-opacity=".018"/>';
+  g += '<polygon points="' + poly + '" fill="url(#rgF)" stroke="#8CF3DC" stroke-width="1.45" stroke-linejoin="round" ' +
+    'style="filter:drop-shadow(0 0 9px rgba(70,224,184,.50))"/>';
   valsArr.forEach((v, i) => {
-    const p = pt(i, v / 100);
-    g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="4.2" fill="rgba(140,243,220,.16)"/>' +
-      '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="1.9" fill="#C8FBEC"/>';
+    const p = pt(i, kOf(v));
+    g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.7" fill="#8CF3DC" fill-opacity=".18"/>' +
+      '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="1.7" fill="#EAFFFA"/>';
   });
   DKEYS.forEach((k, i) => {
-    const p = pt(i, 1.22);
+    const p = pt(i, 1.2);
     g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 2.6).toFixed(1) +
-      '" fill="#5E7686" font-size="7" text-anchor="middle">' + k + "</text>";
+      '" fill="#6E8A99" font-size="7" letter-spacing=".3" text-anchor="middle">' + k + "</text>";
   });
   return '<svg class="radar-svg" viewBox="0 0 ' + R * 2 + " " + R * 2 + '">' + g + "</svg>";
 }
@@ -191,39 +192,60 @@ function shade(hex, t) {
   return "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 }
 
+/* 把分档色按权重混进一个极暗的青底，得到只留色相的陆地填充色 */
+function tintDark(hex, w) {
+  const n = parseInt(hex.slice(1), 16);
+  const r0 = 6, g0 = 25, b0 = 27;
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return "#" + [r0 + (r - r0) * w, g0 + (g - g0) * w, b0 + (b - b0) * w]
+    .map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
+}
+
 function mapHTML(opts) {
   opts = opts || {};
   const metric = opts.metric || "score";
   const vb = "0 0 1000 404";
   let g = '<defs>' +
-    '<radialGradient id="sea" cx="48%" cy="42%" r="72%">' +
-      '<stop offset="0%" stop-color="#0B202A"/><stop offset="62%" stop-color="#07161E"/><stop offset="100%" stop-color="#050D13"/>' +
+    '<radialGradient id="sea" cx="47%" cy="40%" r="76%">' +
+      '<stop offset="0%" stop-color="#0C2129"/><stop offset="54%" stop-color="#05121A"/><stop offset="100%" stop-color="#02080D"/>' +
     '</radialGradient>' +
-    '<radialGradient id="seaGlow" cx="50%" cy="46%" r="52%">' +
-      '<stop offset="0%" stop-color="rgba(70,224,184,.10)"/><stop offset="100%" stop-color="rgba(70,224,184,0)"/>' +
+    '<radialGradient id="seaGlow" cx="50%" cy="42%" r="58%">' +
+      '<stop offset="0%" stop-color="#46E0B8" stop-opacity=".14"/>' +
+      '<stop offset="54%" stop-color="#46E0B8" stop-opacity=".042"/>' +
+      '<stop offset="100%" stop-color="#46E0B8" stop-opacity="0"/>' +
     '</radialGradient>' +
     '<linearGradient id="vign" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="rgba(5,13,19,0)"/><stop offset="70%" stop-color="rgba(4,11,17,.05)"/>' +
-      '<stop offset="100%" stop-color="rgba(3,9,14,.22)"/>' +
+      '<stop offset="0%" stop-color="#02070C" stop-opacity=".30"/>' +
+      '<stop offset="26%" stop-color="#02070C" stop-opacity="0"/>' +
+      '<stop offset="76%" stop-color="#02070C" stop-opacity="0"/>' +
+      '<stop offset="100%" stop-color="#02070C" stop-opacity=".38"/>' +
     '</linearGradient>' +
     "</defs>";
   g += '<rect x="0" y="0" width="1000" height="404" fill="url(#sea)"/>';
   g += '<rect x="0" y="0" width="1000" height="404" fill="url(#seaGlow)"/>';
+  // 经纬网：淡青细线，给地图一层全息底纹
   for (let lo = -150; lo < 180; lo += 30) {
     const x = ((lo + 180) / 360) * 1000;
-    g += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="404" stroke="rgba(127,191,208,.055)" stroke-width=".6"/>';
+    g += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="404" stroke="#7CFDE6" stroke-opacity=".13" stroke-width=".55"/>';
   }
   for (let la = -60; la <= 60; la += 30) {
     const y = ((90 - la) / 180) * 500;
-    g += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="rgba(127,191,208,.055)" stroke-width=".6"/>';
+    g += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity=".13" stroke-width=".55"/>';
   }
 
+  // 陆地压暗但保留档位色相：高风险给足红棕、中等几乎压黑、低风险留暗绿
+  // 边界亮度按档位分层，让高风险区先被看到，避免全图一片暖色
   const fillOf = (c) => {
-    if (!c) return { f: "#16242E", s: "#22343F", on: false };
+    if (!c) return { f: "#12222C", s: "#43606E", so: .30, sw: .5, on: false };
     const v = metric === "score" ? c.score : c.dims[metric];
-    if (v == null) return { f: "#1B2C37", s: "#263B47", on: false };
-    const col = bandColor(metric === "score" ? c.band : bandOf(v));
-    return { f: shade(col, -.05), s: shade(col, .50), on: true };
+    if (v == null) return { f: "#132531", s: "#466574", so: .34, sw: .5, on: false };
+    const bd = metric === "score" ? c.band : bandOf(v);
+    const nm = bd && bd.name ? bd.name : "";
+    const col = bandColor(bd);
+    const w = nm === "极高" ? .24 : nm === "较高" ? .12 : nm === "中等" ? .085 : nm === "较低" ? .19 : .21;
+    const so = nm === "极高" ? .98 : nm === "较高" ? .80 : nm === "中等" ? .60 : .74;
+    const sw = nm === "极高" ? 1.15 : nm === "较高" ? 1 : .9;
+    return { f: tintDark(col, w), s: col, so: so, sw: sw, on: true };
   };
 
   Object.keys(S.paths).forEach((iso3) => {
@@ -231,31 +253,37 @@ function mapHTML(opts) {
     const k = fillOf(c);
     const d = S.paths[iso3];
     if (k.on) {
-      g += '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="3" stroke-opacity=".16" pointer-events="none"/>';
+      // 三层描边模拟霓虹光晕：最外极淡、中间半透、面层清晰
+      g += '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="5" stroke-opacity=".05" pointer-events="none"/>' +
+           '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="2.2" stroke-opacity=".16" pointer-events="none"/>';
     }
-    g += '<path d="' + d + '" fill="' + k.f + '" fill-opacity="' + (k.on ? ".74" : ".88") + '" stroke="' + k.s +
-      '" stroke-width=".5" stroke-opacity="' + (k.on ? ".72" : ".42") + '" data-iso="' + iso3 + '"' +
+    g += '<path d="' + d + '" fill="' + k.f + '" fill-opacity=".96" stroke="' + k.s +
+      '" stroke-width="' + k.sw + '" stroke-opacity="' + k.so + '" stroke-linejoin="round" data-iso="' + iso3 + '"' +
       (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
   g += '<rect x="0" y="0" width="1000" height="404" fill="url(#vign)" pointer-events="none"/>';
   Object.keys(S.dots).forEach((iso3) => {
     const c = S.byIso[iso3];
+    if (!c) return;
     const [x, y] = S.dots[iso3];
     const k = fillOf(c);
-    g += '<circle cx="' + x + '" cy="' + y + '" r="2.4" fill="' + k.f + '" stroke="' + k.s + '" stroke-width=".6"' +
+    if (k.on) {
+      g += '<circle cx="' + x + '" cy="' + y + '" r="5.4" fill="none" stroke="' + k.s + '" stroke-opacity=".16" stroke-width="1.6" pointer-events="none"/>';
+    }
+    g += '<circle cx="' + x + '" cy="' + y + '" r="2.5" fill="' + k.f + '" stroke="' + k.s + '" stroke-width=".75" stroke-opacity="' + k.so + '"' +
       ' data-iso="' + iso3 + '"' + (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
-  // 主要关境标注：深底药丸 + 白字，降低只靠颜色辨认的成本
+  // 主要关境标注：空心白圈 + 中心亮点 + 右侧代码
   const LAB = [["USA", 222, 137], ["MEX", 217, 188], ["BRA", 356, 278], ["DEU", 529, 104],
                ["RUS", 764, 80], ["IND", 717, 192], ["JPN", 890, 150], ["AUS", 872, 322],
                ["ZAF", 569, 331], ["VNM", 796, 208], ["ARE", 650, 184], ["NGA", 522, 226]];
   LAB.forEach(([a3, x, y]) => {
     if (!S.byIso[a3]) return;
     g += '<g pointer-events="none">' +
-      '<rect x="' + (x - 13.5) + '" y="' + (y - 6.2) + '" width="27" height="12.4" rx="6.2" ' +
-      'fill="rgba(5,17,24,.72)" stroke="rgba(200,235,245,.22)" stroke-width=".45"/>' +
-      '<text x="' + x + '" y="' + (y + 2.5) + '" fill="rgba(238,250,255,.96)" font-size="6.6" font-weight="600" ' +
-      'letter-spacing=".35" text-anchor="middle">' + a3 + "</text></g>";
+      '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#041017" fill-opacity=".42" stroke="#DCF8FF" stroke-opacity=".58" stroke-width=".85"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="1.7" fill="#B8FFF0"/>' +
+      '<text x="' + (x + 10) + '" y="' + (y + 2.6) + '" fill="#EDFBFF" fill-opacity=".93" font-size="7" font-weight="600" ' +
+      'letter-spacing=".45">' + a3 + "</text></g>";
   });
   return '<svg class="map-svg" viewBox="' + vb + '" data-metric="' + metric + '">' + g + "</svg>";
 }
@@ -362,7 +390,7 @@ function renderOverview() {
 
     '<div class="ov-2">' +
       '<div class="card"><div class="card-h"><b>六维雷达</b><span>COMPOSITE ' + num(idx.global) + '</span></div>' +
-        '<div class="radar-box">' + radarSVG(dimAvg, 220) +
+        '<div class="radar-box">' + radarSVG(dimAvg, 200) +
           '<div class="radar-legend">' + DKEYS.map((k) =>
             "<div><span>" + DIM[k].n + "</span><b>" + num(dimAvg[k]) + "</b></div>").join("") + "</div></div>" +
         '<div class="note" style="margin-top:6px">最高 ' + hiDim(dimAvg) + "，最低 " + loDim(dimAvg) + "。</div></div>" +
@@ -1057,6 +1085,12 @@ function srIdle() {
 }
 
 function renderSearch() {
+  const rl = (S.rules && S.rules.rules) || [];
+  const jurCnt = {};
+  rl.forEach((r) => { if (r.jur) jurCnt[r.jur] = (jurCnt[r.jur] || 0) + 1; });
+  const jurTop = Object.keys(jurCnt).sort((a, b) => jurCnt[b] - jurCnt[a]).slice(0, 6)
+    .map((k) => k + " " + jurCnt[k]).join(" · ");
+  const nWide = Object.keys(jurCnt).length;
   const html =
     '<div class="card"><div class="card-h"><b>检索</b><span>SEARCH</span><span class="sp"></span>' +
       '<span class="nh">规则名称、法条依据、关境、品类</span></div>' +
@@ -1065,9 +1099,9 @@ function renderSearch() {
         '<span class="pill on" data-s="all">全部</span><span class="pill" data-s="rule">规则</span>' +
         '<span class="pill" data-s="cty">关境</span><span class="pill" data-s="prod">品类</span></div>' +
       '<div id="srOut">' + srIdle() + "</div></div>" +
-    '<div class="card" style="margin-top:10px"><div class="card-h"><b>可检索范围</b><span>COVERAGE</span></div>' +
+    '<div class="card" id="srCovCard" style="margin-top:10px"><div class="card-h"><b>可检索范围</b><span>COVERAGE</span></div>' +
       '<div class="sr-cov">' + [
-        ["44", "条元规则", "US 30 · EU 7 · IN 4 · SEA 1 · CN 1 · GLOBAL 1"],
+        [String(rl.length), "条规则", nWide + " 个法域 · " + jurTop],
         ["190", "个关境", "六维齐全 178 个，待精算 12 个"],
         ["71", "个末级品类", "分属 22 中类、6 大类"],
         ["941", "条税号级证据", "232 钢铝 480 · 汽车 147 · UFLPA 210 等"],
@@ -1152,7 +1186,8 @@ function renderMethod() {
       '<div class="card-h" style="margin-top:10px"><b>五档区间</b><span>BANDS</span></div>' +
       '<table class="tb"><thead><tr><th>档位</th><th>区间</th><th>色值</th></tr></thead><tbody>' +
       S.cfg.bands.map((b) => "<tr><td><b style='color:" + b.color + "'>" + b.name + "</b></td><td class='mono'>" +
-        b.lo + "–" + b.hi + "</td><td class='mono muted'>" + b.color + "</td></tr>").join("") +
+        b.lo + "–" + b.hi + "</td><td class='mono muted'><i class='swatch' style='background:" + b.color +
+        ";box-shadow:0 0 8px " + b.color + "'></i>" + b.color + "</td></tr>").join("") +
       "</tbody></table></div>" +
 
       '<div class="card"><div class="card-h"><b>二十四项二级指标</b><span>INDICATORS</span><span class="sp"></span>' +
