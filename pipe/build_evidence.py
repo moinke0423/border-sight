@@ -38,12 +38,20 @@ def pick(rows, keep, extra=None):
 def main():
     ad = load("pack_b_adcvd_3c_tagged.json")
     du = load("pack_f_dualuse_scored.json")
-    tf = load("pack_g_tariffs_5hs.json")
+    # 包G 有两版：初版 10 行有值，补数版新增韩国 5 行（8% MFN），优先用补数版
+    tf_name = "pack_g_tariffs_5hs_filled.json"
+    if not (SRC / tf_name).exists():
+        tf_name = "pack_g_tariffs_5hs.json"
+    tf = load(tf_name)
 
     ad_rows = sorted(pick(ad, KEEP_AD, ["is_3c_related", "is_3c_reason"]),
                      key=lambda x: (not x.get("is_3c_related"), x.get("国家") or ""))
     du_rows = sorted(pick(du, KEEP_DU), key=lambda x: (-(x.get("severity") or 0), x.get("法域") or ""))
     tf_rows = sorted(pick(tf, KEEP_TF), key=lambda x: (x.get("税率") is None, x.get("市场") or "", x.get("八位税号") or ""))
+    # 三国来源标注不同（对华同等 / General / 基本税率A），归一成同一口径，避免被读成三种税率制度
+    for r in tf_rows:
+        if r.get("税率类型"):
+            r["税率类型"] = "MFN"
 
     out = {
         "generated_at": "2026-12-20",
@@ -68,7 +76,7 @@ def main():
             "by_market": {m: sum(1 for r in tf_rows if r["市场"] == m and r.get("税率") is not None)
                           for m in sorted({r["市场"] for r in tf_rows})},
             "rows": tf_rows,
-            "note": "只填从官方成表逐号读到的值，动态查询器读不到的保持 null，不采二手转述",
+            "note": "只填从官方成表逐号读到的值，动态查询器读不到的保持 null，不采二手转述；三国对华均无单独协定优惠，故 MFN 即对华适用税率",
         },
     }
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
