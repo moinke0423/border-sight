@@ -89,9 +89,18 @@ async function boot() {
   window.addEventListener("hashchange", route);
 }
 
-/* 地图缩放：按住 Ctrl 再滚轮，以光标为锚点放大到 4 倍，不按 Ctrl 时正常滚动页面 */
+/* 地图缩放与拖拽：Ctrl + 滚轮以光标为锚点缩放（1–4 倍），放大后可按住拖动平移 */
 function bindMapZoom() {
-  const ZOOM = new WeakMap();
+  const ST = new WeakMap();
+  const get = (svg) => ST.get(svg) || { z: 1, dx: 0, dy: 0 };
+  const paint = (svg, st) => {
+    svg.style.transform = st.z > 1.002 || st.dx || st.dy
+      ? "translate(" + st.dx.toFixed(1) + "px," + st.dy.toFixed(1) + "px) scale(" + st.z.toFixed(3) + ")"
+      : "";
+    const wrap = svg.closest(".map-wrap");
+    if (wrap) wrap.classList.toggle("zoomed", st.z > 1.002);
+  };
+
   document.addEventListener("wheel", (e) => {
     const svg = e.target && e.target.closest ? e.target.closest("svg.map-svg") : null;
     if (!svg || !e.ctrlKey) return;
@@ -99,12 +108,50 @@ function bindMapZoom() {
     const r = svg.getBoundingClientRect();
     const mx = ((e.clientX - r.left) / r.width) * 100;
     const my = ((e.clientY - r.top) / r.height) * 100;
-    let z = ZOOM.get(svg) || 1;
-    z = Math.min(4, Math.max(1, z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
-    ZOOM.set(svg, z);
+    const st = get(svg);
+    st.z = Math.min(4, Math.max(1, st.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
+    if (st.z <= 1.002) { st.z = 1; st.dx = 0; st.dy = 0; }
+    ST.set(svg, st);
     svg.style.transformOrigin = mx.toFixed(1) + "% " + my.toFixed(1) + "%";
-    svg.style.transform = z > 1.002 ? "scale(" + z.toFixed(3) + ")" : "";
+    paint(svg, st);
   }, { passive: false });
+
+  let drag = null;
+  document.addEventListener("pointerdown", (e) => {
+    const svg = e.target && e.target.closest ? e.target.closest("svg.map-svg") : null;
+    if (!svg || e.button !== 0) return;
+    const st = get(svg);
+    if (st.z <= 1.002) return;
+    drag = { svg, x: e.clientX, y: e.clientY, dx: st.dx, dy: st.dy, moved: false };
+    svg.style.transition = "none";
+    const wrap = svg.closest(".map-wrap");
+    if (wrap) wrap.classList.add("dragging");
+  });
+  document.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const mx = e.clientX - drag.x, my = e.clientY - drag.y;
+    if (Math.abs(mx) + Math.abs(my) > 3) drag.moved = true;
+    const st = get(drag.svg);
+    st.dx = drag.dx + mx;
+    st.dy = drag.dy + my;
+    ST.set(drag.svg, st);
+    paint(drag.svg, st);
+  });
+  const end = () => {
+    if (!drag) return;
+    const svg = drag.svg, moved = drag.moved;
+    drag = null;
+    svg.style.transition = "";
+    const wrap = svg.closest(".map-wrap");
+    if (wrap) wrap.classList.remove("dragging");
+    if (moved) {
+      const kill = (ev) => { ev.stopPropagation(); ev.preventDefault(); };
+      document.addEventListener("click", kill, { capture: true, once: true });
+      setTimeout(() => document.removeEventListener("click", kill, true), 80);
+    }
+  };
+  document.addEventListener("pointerup", end);
+  document.addEventListener("pointercancel", end);
 }
 
 function bindNav() {
@@ -224,7 +271,8 @@ const SPARK_DEMO = {
   coverage: [186, 186, 187, 187, 188, 188, 189, 189, 190, 190, 190, 190],
   rules: [560, 588, 612, 634, 655, 671, 690, 703, 716, 728, 739, 747],
   complete: [164, 166, 168, 169, 171, 172, 174, 175, 176, 177, 178, 178],
-  delta: { coverage: "+4", rules: "+19", complete: "+14" },
+  global12: [62.6, 62.4, 62.8, 62.7, 63.0, 62.9, 63.1, 63.0, 63.3, 63.2, 63.5, 63.8],
+  delta: { coverage: "+4 较上周", rules: "+19 较上周", complete: "+14 较上周", global: "+4 较上周" },
   global30: [61.2, 61.0, 61.4, 61.3, 61.6, 61.5, 61.8, 62.0, 61.7, 62.1,
              62.3, 62.0, 62.4, 62.2, 62.6, 62.5, 62.8, 62.7, 63.0, 62.9,
              63.1, 63.0, 63.3, 63.2, 63.5, 63.4, 63.6, 63.5, 63.7, 63.8],
@@ -474,8 +522,20 @@ function legendHTML(metric) {
     ["无数据", "#3A4E5C"],
   ];
   return '<div class="legend">' + b.map((x) =>
-    '<span><i style="background:' + x[1] + ";color:" + x[1] + '"></i>' + x[0] + "</span>").join("") + "</div>" +
-    '<div class="note lg-note">按当期 ' + q.n + " 个有分关境的实测分值切分位，各档 15/20/30/20/15；无数据不参与切分。</div>";
+    '<span><i style="background:' + x[1] + ";color:" + x[1] + '"></i>' + x[0] + "</span>").join("") +
+    mapNote(metric) + "</div>";
+}
+
+/* 图例说明：与图例同行右对齐，浮在地图卡右下角，字号与卡片右上角提示一致 */
+function mapNote(metric) {
+  const q = quantileBands(metric || "score");
+  if (!q) return "";
+  /* 窄屏用短版，保证与图例同处一行 */
+  if (window.innerWidth <= 1520) {
+    return '<span class="map-note">按当期 ' + q.n + " 个有分关境切分位，各档 15/20/30/20/15。</span>";
+  }
+  return '<span class="map-note">按当期 ' + q.n +
+    " 个有分关境的实测分值切分位，各档 15/20/30/20/15；无数据不参与切分。</span>";
 }
 
 /* ── 总览 ── */
@@ -495,13 +555,14 @@ function renderOverview() {
   }));
 
   const top = S.sorted.slice(0, 8);
+  /* 矮屏折叠右列时间线条数，避免把维度分布挤出卡外 */
+  const TLN = window.innerHeight <= 840 ? 4 : 7;
   const maxH = Math.max(1, ...DKEYS.map((k) => ruleHits[k] || 0));
   const nA = S.snap.countries.filter((c) => c.tier === "A").length;
   const nB = S.snap.countries.filter((c) => c.tier === "B").length;
-  const bar = (pct, c1, c2, col) =>
-    '<div class="kpi-bar"><div style="width:' + Math.max(6, Math.min(58, pct * 0.58)).toFixed(1) +
-    "%;background:linear-gradient(90deg," + c1 + "," + c2 + ");box-shadow:0 0 6px " + col +
-    ",0 0 12px " + col + '88"></div></div>';
+  const bar = (c1, c2, col) =>
+    '<div class="kpi-bar"><div style="background:linear-gradient(90deg,' + c1 + "," + c2 +
+    ");box-shadow:0 0 6px " + col + ",0 0 13px " + col + '99"></div></div>';
 
   const html =
     '<div class="kpis">' +
@@ -511,7 +572,7 @@ function renderOverview() {
           '<div class="kpi-num"><b>' + idx.n_total + '</b><i>个</i></div>' +
           '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div></div>' +
           '<div class="kpi-side">' + sparkline(SPARK_DEMO.coverage, "#3FD9B0") + '<i class="demo">示意</i></div></div>' +
-        bar(100, "#1F8F6E", "#8CF3DC", "#3FD9B0") + '</div>' +
+        bar("#1F8F6E", "#8CF3DC", "#3FD9B0") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + S.rules.rules.length + ' 条</span>' +
         '<span class="sp"></span><span class="kpi-delta">' + SPARK_DEMO.delta.rules + '</span></div>' +
@@ -519,7 +580,7 @@ function renderOverview() {
           '<div class="kpi-num"><b>' + hits + '</b><i>条</i></div>' +
           '<div class="kpi-d">元规则按法域展开后计入</div></div>' +
           '<div class="kpi-side">' + sparkline(SPARK_DEMO.rules, "#8FC6FF") + '<i class="demo">示意</i></div></div>' +
-        bar(hits / 760 * 100, "#2F6FC4", "#8FC6FF", "#8FC6FF") + '</div>' +
+        bar("#2F6FC4", "#8FC6FF", "#8FC6FF") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">六维齐全 <span class="badge b3">' + (idx.n_total - idx.n_scored) + ' 待精算</span>' +
         '<span class="sp"></span><span class="kpi-delta">' + SPARK_DEMO.delta.complete + '</span></div>' +
@@ -527,12 +588,15 @@ function renderOverview() {
           '<div class="kpi-num"><b>' + idx.n_scored + '</b><i>/ ' + idx.n_total + '</i></div>' +
           '<div class="kpi-d">缺维不入综合，单列待精算</div></div>' +
           '<div class="kpi-side">' + sparkline(SPARK_DEMO.complete, "#C9A6FF") + '<i class="demo">示意</i></div></div>' +
-        bar(idx.n_scored / idx.n_total * 100, "#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
+        bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
-      '<div class="card kpi"><div class="kpi-lab">全球综合 <span class="badge b4">' + esc(bandOf(idx.global).name) + '</span></div>' +
-        '<div class="kpi-num"><b style="color:' + bandColor(bandOf(idx.global)) + '">' + num(idx.global) + '</b><i>分</i></div>' +
-        '<div class="kpi-d">一百九十关境等权平均</div>' +
-        bar(idx.global, "#E08A20", "#EFD04E", "#F0A030") + '</div>' +
+      '<div class="card kpi"><div class="kpi-lab">全球综合 <span class="badge b4">' + esc(bandOf(idx.global).name) + '</span>' +
+        '<span class="sp"></span><span class="kpi-delta">' + SPARK_DEMO.delta.global + '</span></div>' +
+        '<div class="kpi-top"><div>' +
+          '<div class="kpi-num"><b style="color:' + bandColor(bandOf(idx.global)) + '">' + num(idx.global) + '</b><i>分</i></div>' +
+          '<div class="kpi-d">一百九十关境等权平均</div></div>' +
+          '<div class="kpi-side">' + sparkline(SPARK_DEMO.global12, "#F0A030") + '<i class="demo">示意</i></div></div>' +
+        bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
       '<div class="kpi-trend">' +
         '<div class="kt-h"><span>近 30 日综合风险指数</span><u class="demo">示意</u></div>' +
@@ -547,8 +611,8 @@ function renderOverview() {
         '<span class="sp"></span><span class="nh">悬停看分值，点按进国别 · Ctrl+滚轮缩放</span></div>' +
         '<div class="map-wrap" id="ovMap">' + mapHTML({fit: "slice"}) + '</div>' + legendHTML() + '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
-        '<span class="nh">近 7 / ' + (S.rules.rules.filter((r) => r.effective_from).length) + ' 条 · 按生效日倒序</span></div>' +
-        '<div class="tl">' + todayTimeline() + '</div>' +
+        '<span class="nh">近 ' + TLN + ' / ' + (S.rules.rules.filter((r) => r.effective_from).length) + ' 条 · 按生效日倒序</span></div>' +
+        '<div class="tl">' + todayTimeline(TLN) + '</div>' +
         '<div class="card-h" style="margin:12px 0 6px"><b>按维度分布</b><span>BY DIM</span>' +
           '<span class="sp"></span><span class="nh">规则命中条数</span></div>' +
         '<div class="dimdist">' + DKEYS.map((k) =>
@@ -563,7 +627,7 @@ function renderOverview() {
       '<div class="card"><div class="card-h"><b>六维雷达</b><span>COMPOSITE ' + num(idx.global) + '</span></div>' +
         '<div class="radar-box">' + radarSVG(dimAvg, 168) +
           '<div class="radar-legend">' + DKEYS.map((k) =>
-            '<div class="rl-i"><span>' + DIM[k].n + '</span>' +
+            '<div class="rl-i"><span>' + DIM[k].n.replace("出口管制与两用物项", "出口管制") + '</span>' +
             '<span class="rl-track"><i style="width:' + num(dimAvg[k]) + '%;background:' + bandColor(bandOf(dimAvg[k])) + '"></i></span>' +
             '<b>' + num(dimAvg[k]) + '</b></div>').join("") + "</div></div>" +
         '<div class="note" style="margin-top:4px">最高 ' + hiDim(dimAvg) + "，最低 " + loDim(dimAvg) + "。</div></div>" +
@@ -610,9 +674,9 @@ function loDim(a) {
   return k ? k + " " + DIM[k].n + " " + num(a[k]) : "—";
 }
 
-function todayTimeline() {
+function todayTimeline(limit) {
   const rs = S.rules.rules.filter((r) => r.effective_from)
-    .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1)).slice(0, 7);
+    .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1)).slice(0, limit || 7);
   return rs.map((r) => {
     const d = String(r.effective_from);
     const t = d.length >= 10 ? d.slice(5, 7) + "." + d.slice(8, 10) : d;
