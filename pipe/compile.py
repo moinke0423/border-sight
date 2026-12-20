@@ -27,6 +27,24 @@ FCC_VIDEO = ["hytera", "海能达", "hikvision", "海康", "dahua", "大华"]
 
 JUR_TO_COUNTRY = {"US": "美国", "EU": "欧盟", "IN": "印度", "CN": "中国", "SEA": "东南亚", "GLOBAL": "全球"}
 
+# 法规存在性规则：只要该法域有这部法规，对进入该法域的全部商品恒生效，不依赖条目源命中。
+# 清单型规则（301 各项、232、SDN、FCC 清单、Entity List、UFLPA、AD/CVD）仍走条目源。
+EU_MEMBERS = ["匈牙利", "罗马尼亚", "意大利", "波兰", "希腊", "捷克", "西班牙", "葡萄牙",
+              "比利时", "德国", "荷兰", "奥地利", "爱尔兰", "法国", "瑞典", "芬兰",
+              "丹麦", "保加利亚", "克罗地亚", "立陶宛", "爱沙尼亚", "斯洛文尼亚",
+              "拉脱维亚", "卢森堡", "马耳他", "斯洛伐克"]
+EEA_EXTRA = ["挪威", "冰岛", "列支敦士登"]
+SEA_MEMBERS = ["文莱", "柬埔寨", "印度尼西亚", "老挝", "马来西亚", "缅甸",
+               "新加坡", "泰国", "越南"]
+BASELINE = {
+    "US": ["US-FCC-15", "US-DG-UN383", "US-LOWVALUE", "US-IOR", "US-IP-337", "US-TAR-MFN"],
+    "EU": ["EU-RED", "EU-GPSR", "EU-BATT-REG", "EU-AI-ACT", "EU-GDPR", "EU-CBAM", "EU-TARIC"],
+    "IN": ["IN-BIS", "IN-DGFT", "IN-SCOMET", "IN-TARIFF"],
+    "SEA": ["SEA-CUSTOMS"],
+    "GLOBAL": ["GLOBAL-INCOTERM"],
+    "CN": ["CN-EXP-CTRL"],
+}
+
 
 def load(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
@@ -111,11 +129,47 @@ def main():
     except Exception:
         new_ver = base + ".1"
 
+    # 法规存在性规则：按法域展开到关境，不受条目源命中限制
+    all_countries = [x["country"] for t in ("A", "B") for x in load(ROOT / "data" / "countries.json")[t]]
+    scope = {
+        "US": ["美国"],
+        "EU": EU_MEMBERS + EEA_EXTRA,
+        "IN": ["印度"],
+        "SEA": SEA_MEMBERS,
+        "GLOBAL": all_countries,
+        "CN": all_countries,
+    }
+    base_n = 0
+    for jur, rids in BASELINE.items():
+        targets = [n for n in scope[jur] if n in set(all_countries)]
+        for rid in rids:
+            r = rules.get(rid)
+            if not r or not targets:
+                continue
+            hits.append({
+                "rule": rid,
+                "name": r["name"],
+                "jur": r["jur"],
+                "country": JUR_TO_COUNTRY.get(r["jur"], r["jur"]),
+                "dim": r["dim"],
+                "action": r["action"],
+                "severity": r["severity"],
+                "condition": "法域法规恒生效",
+                "field": "法规基线",
+                "kind": "法规存在性",
+                "scope_countries": targets,
+                "n_scope": len(targets),
+                "evidence": [],
+                "n_evidence": 0,
+            })
+            base_n += 1
+
     out = {
         "day": day,
         "rule_version_base": base,
         "rule_version": new_ver if changed else base,
         "hits": hits,
+        "baseline_rules": base_n,
         "changed_params": changed,
         "note": "白名单自动改；schema 不过转人工，不进快照",
     }

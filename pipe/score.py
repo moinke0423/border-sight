@@ -14,6 +14,7 @@
 """
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -93,6 +94,12 @@ def band_of(score, bands):
 
 
 def main():
+    # BS_NOIND=1 只跑规则层，用于对照指标层的抬升幅度，不写正式快照
+    noind = os.environ.get("BS_NOIND") == "1"
+    if noind:
+        IND_SPEC.clear()
+        IND_RAW.clear()
+        IND_HIT.clear()
     days = sorted([p.name for p in RAW.iterdir() if p.is_dir()])
     if not days:
         return 1
@@ -109,7 +116,11 @@ def main():
 
     hit_by_country = {}
     for h in comp["hits"]:
-        hit_by_country.setdefault(h["country"], []).append(h)
+        if h.get("scope_countries"):
+            for c in h["scope_countries"]:
+                hit_by_country.setdefault(c, []).append(h)
+        else:
+            hit_by_country.setdefault(h["country"], []).append(h)
 
     rows, pending = [], []
     for tier in ("A", "B"):
