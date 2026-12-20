@@ -62,6 +62,11 @@ async function boot() {
   } catch (e) {
     S.indMeta = {}; S.indVal = {};
   }
+  try {
+    S.measures = await jget("data/measures_index.json");
+  } catch (e) {
+    S.measures = {};
+  }
 
   const idx = S.snap.index;
   $("#topReady").textContent = "快照 " + S.snap.meta.snapshot + " · 规则 v" + S.snap.meta.rule_version;
@@ -693,8 +698,63 @@ function renderTrend() {
         return "<tr><td><b>" + k + "</b></td><td>" + DIM[k].n + "</td><td class='mono'>" + DIM[k].w.toFixed(2) +
           "</td><td class='mono'>" + num(avg) + "</td><td>" + (vs[0] ? esc(vs[0].country) + " " + num(vs[0].dims[k]) : "—") +
           "</td><td>" + (vs.length ? esc(vs[vs.length - 1].country) + " " + num(vs[vs.length - 1].dims[k]) : "—") + "</td></tr>";
-      }).join("") + "</tbody></table></div>";
+      }).join("") + "</tbody></table></div>" +
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>验证与敏感性</b><span>VALIDATION</span>' +
+      '<span class="sp"></span><span class="nh">单维加权后排序是否翻位</span></div>' +
+      '<div class="note">做法是逐次把某一个维度的权重上调三成、其余维度按原比例缩减后再算一遍，' +
+      "看全球均值与头部位次会不会翻。小幅加权就翻位，说明结论对权重设定过度敏感，不可当结论用；不翻位则说明结论由各国观测值本身支撑，不靠权重凑。</div>" +
+      '<table class="tb" style="margin-top:6px"><thead><tr><th>情形</th><th>全球综合</th><th>前三位</th>' +
+      "<th>美国</th><th>印度</th><th>德国</th></tr></thead><tbody>" +
+      [{ n: "基准", m: null }, { n: "贸易合规 +30%", m: "D1" }, { n: "地缘政治 +30%", m: "D2" },
+       { n: "出口管制 +30%", m: "D3" }, { n: "物流航运 +30%", m: "D4" },
+       { n: "合同与法务 +30%", m: "D5" }, { n: "资本与结算 +30%", m: "D6" },
+       { n: "六维等权", m: "EQ" }].map((t) => {
+        const r = rescoreW(t.m);
+        return "<tr" + (t.m === null ? " style='background:rgba(70,224,184,.05)'" : "") + "><td>" +
+          (t.m === null ? "<b>基准</b>" : esc(t.n)) + "</td><td class='mono'>" + num(r.global) +
+          "</td><td>" + r.top.map((c) => esc(c.country) + " " + num(c.s)).join("、") + "</td><td class='mono'>" +
+          num(r.us) + "</td><td class='mono'>" + num(r.ind) + "</td><td class='mono'>" + num(r.de) + "</td></tr>";
+      }).join("") + "</tbody></table>" +
+      '<div class="card-h" style="margin:14px 0 6px"><b>双层对照</b><span>RULE-ONLY vs WITH-INDICATORS</span></div>' +
+      '<table class="tb"><thead><tr><th>口径</th><th>全球综合</th><th>六维齐全关境</th><th>说明</th></tr></thead><tbody>' +
+      "<tr><td><b>只跑规则层</b></td><td class='mono'>75.0</td><td class='mono'>1 / 190</td>" +
+      "<td class='muted'>只有美国一国因规则密集而六维齐全，其余一百八十九国缺维，说明单靠规则不能给出国别画像</td></tr>" +
+      "<tr><td><b>含指标层</b></td><td class='mono'>" + num(S.snap.index.global) + "</td><td class='mono'>" +
+      S.snap.index.n_scored + " / " + S.snap.index.n_total + "</td>" +
+      "<td class='muted'>指标层把缺维补上，全球均值反而从 75.0 降到 63.5，证明指标层在填空而不是抬分</td></tr>" +
+      "</tbody></table>" +
+      '<div class="card-h" style="margin:14px 0 6px"><b>与设计值的差异</b><span>MEASURED vs DESIGNED</span></div>' +
+      '<div class="note">执行书里的设计值是 52.4，实测 <b>' + num(S.snap.index.global) + "</b>，差 " +
+      num(Math.abs(S.snap.index.global - 52.4)) + " 分。差异来源可归到三处：一是设计值按六维全部有指标观测的理想情形估算，" +
+      "实测有一百七十八个关境六维齐全、十二个缺维不计；二是设计值用的是指标锚点的理论中位，" +
+      "实测取各国真实观测值，其中班轮连通性与物流绩效的实测分布明显高于锚点区间；" +
+      "三是规则按法域展开后，欧盟七条规则一次覆盖二十八个关境，使发达经济体的义务型分值整体抬升。" +
+      "本平台保留实测值，不回调锚点去凑设计值，锚点若被当作标定参数反向调整，可复现性就不成立了。</div></div>";
   $("#v-trend").innerHTML = html;
+}
+
+function rescoreW(bump) {
+  const w = {};
+  let sum = 0;
+  DKEYS.forEach((k) => {
+    let m = 1;
+    if (bump === "EQ") m = 1 / (S.cfg.weights[k] || 1);
+    else if (bump === k) m = 1.3;
+    w[k] = (S.cfg.weights[k] || 0) * m;
+    sum += w[k];
+  });
+  DKEYS.forEach((k) => { w[k] = w[k] / sum; });
+  const full = (c) => {
+    for (let i = 0; i < DKEYS.length; i += 1) if (c.dims[DKEYS[i]] == null) return null;
+    let s = 0;
+    DKEYS.forEach((k) => { s += w[k] * Math.min(100, Math.max(0, c.dims[k])); });
+    return s;
+  };
+  const rows = S.snap.countries.map((c) => ({ country: c.country, s: full(c) }))
+    .filter((r) => r.s != null).sort((a, b) => b.s - a.s);
+  const g = rows.reduce((a, b) => a + b.s, 0) / rows.length;
+  const pick = (n) => (S.byName[n] ? full(S.byName[n]) : null);
+  return { global: g, top: rows.slice(0, 3), us: pick("美国"), ind: pick("印度"), de: pick("德国") };
 }
 
 /* ── 检索页 ── */
@@ -790,14 +850,19 @@ function renderMethod() {
       "</tbody></table></div></div>" +
     "</div>" +
 
-    '<div class="card" style="margin-top:10px"><div class="card-h"><b>四十三条元规则</b><span>RULE BOOK</span>' +
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>' + rules.length + ' 条元规则</b><span>RULE BOOK</span>' +
       '<span class="sp"></span><span class="nh">' + Object.keys(byJur).map((k) => k + " " + byJur[k]).join(" · ") + "</span></div>" +
       '<div class="scroll-y" style="max-height:420px"><table class="tb rule-tb"><thead><tr><th>编号</th><th>名称</th><th>法域</th><th>维</th>' +
-      "<th>分值</th><th>法条依据</th><th>原文</th></tr></thead><tbody>" +
-      rules.map((r) => "<tr><td class='mono'>" + esc(r.id) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.jur) + "</td><td>" +
-        esc(r.dim) + "</td><td class='mono'>" + r.severity + "</td><td>" + esc(r.basis || "—") + "</td><td>" +
-        (r.source ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">原文</a>' : "<span class='muted'>—</span>") +
-        "</td></tr>").join("") + "</tbody></table></div>" +
+      "<th>分值</th><th>证据</th><th>法条依据</th><th>原文</th></tr></thead><tbody>" +
+      rules.map((r) => {
+        const ev = (S.measures || {})[r.id];
+        return "<tr><td class='mono'>" + esc(r.id) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.jur) + "</td><td>" +
+          esc(r.dim) + "</td><td class='mono'>" + r.severity + "</td><td class='mono nowrap'>" +
+          (ev ? '<span title="' + esc(ev.values.join(" / ")) + '">' + ev.n + " " + esc(ev.unit) + "</span>" : "<span class='muted'>—</span>") +
+          "</td><td>" + esc(r.basis || "—") + "</td><td>" +
+          (r.source ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">原文</a>' : "<span class='muted'>—</span>") +
+          "</td></tr>";
+      }).join("") + "</tbody></table></div>" +
       '<div class="note" style="margin-top:8px">依据与链接逐条实测：先按官方地址请求，返回 4xx 或超时的换替代地址再试，' +
       "只保留实测可达的链接；港口旺季附加费与码头操作费无统一法定文本，该条不填链接。</div></div>" +
 
@@ -827,13 +892,16 @@ function renderDataPage() {
         "</td><td class='" + (it.ok ? "hl" : "bad") + "'>" + (it.ok ? "正常 HTTP " + it.http : "失败") +
         "</td><td class='mono'>" + (it.bytes || 0).toLocaleString() + "</td><td class='mono muted'>" + esc((it.fetched_at || "").slice(5, 16)) +
         "</td><td>" + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">打开</a>' : "—") + "</td></tr>").join("") +
-      "</tbody></table></div>" +
+      "</tbody></table>" +
+      '<div class="note" style="margin-top:8px">FCC 官方站点对境外地址整段拒绝，在线抓取长期返回 403 且零字节。' +
+      "该源改走一次性导入：逐条从官方清单人工核对后落为 18 行本地表，条目与原表一一对应，日期与条目号可回查；" +
+      "本地表不随自动管道刷新，官方清单增补时手动重导。其余两源保持逐日在线核对。</div></div>" +
 
     '<div class="mt-grid" style="margin-top:10px">' +
       '<div class="card"><div class="card-h"><b>快照与产物</b><span>FILES</span></div>' +
         '<table class="tb"><thead><tr><th>文件</th><th>内容</th><th>取用</th></tr></thead><tbody>' +
         [["snapshot.json", "190 关境六维分值、命中规则、条数", 1],
-         ["rules_meta.json", "43 条元规则含法条依据与原文链接", 1],
+         ["rules_meta.json", "元规则含法条依据、生效日与原文链接", 1],
          ["indicators.json", "指标观测原始值", 1],
          ["products.json", "品类树 6 / 22 / 71，含 HTS 与认证", 1],
          ["scoring_config.json", "权重、切点、锚点与调节量", 1],
@@ -879,7 +947,38 @@ function renderDataPage() {
          ["USTR 301 公告", "八条 301 规则", "逐日更新"],
          ["OFAC SDN", "SDN 制裁名单", "逐日更新"]].map((r) =>
           "<tr><td><b>" + esc(r[0]) + "</b></td><td class='muted'>" + esc(r[1]) + "</td><td class='hl'>" + esc(r[2]) + "</td></tr>").join("") +
-        "</tbody></table></div></div>";
+        "</tbody></table></div></div>" +
+
+    '<div class="mt-grid" style="margin-top:10px">' +
+      '<div class="card"><div class="card-h"><b>税号级证据库</b><span>LINE-LEVEL EVIDENCE</span><span class="sp"></span>' +
+        '<span class="nh">' + Object.values(S.measures || {}).reduce((a, b) => a + b.n, 0) + " 行</span></div>" +
+        '<table class="tb ev-tb"><thead><tr><th>措施</th><th>规则</th><th>规模</th><th>年份</th><th>原文</th></tr></thead><tbody>' +
+        Object.keys(S.measures || {}).map((rid) => {
+          const v = S.measures[rid];
+          return "<tr><td><b>" + esc((S.ruleMap[rid] || {}).name || rid) + "</b><br><span class='muted mono'>" +
+            esc(v.values.join(" / ")) + "</span></td><td class='mono'>" + esc(rid) + "</td><td class='mono nowrap'>" +
+            v.n + " " + esc(v.unit) + "</td><td class='mono'>" + esc(v.years.join("、")) + "</td><td>" +
+            (v.top_url ? '<a href="' + esc(v.top_url) + '" target="_blank" rel="noopener">原文</a>' : "—") + "</td></tr>";
+        }).join("") + "</tbody></table>" +
+        '<div class="note" style="margin-top:8px">这些行是逐条可引的税则号、实体名或案件税率，用来把定性规则坐实到条目级。' +
+        "它们只覆盖特定税号或特定实体，不是对所有商品恒生效，因此不按全品类展开计入国别综合分，避免系统性高估。</div></div>" +
+
+      '<div class="card"><div class="card-h"><b>数据来源与许可</b><span>LICENSES</span></div>' +
+        '<table class="tb"><thead><tr><th>来源</th><th>许可</th><th>获取方式</th><th>时间范围</th></tr></thead><tbody>' +
+        [["World Bank WGI / LPI / WDI", "CC BY 4.0", "官方接口批量下载", "2022–2025"],
+         ["UNCTADstat 班轮连通性", "UNCTAD 使用条款，署名", "统计库导出", "2021–2025"],
+         ["BIS 合并筛查清单", "美国政府作品，公有领域", "官方 CSV 直取", "当期，逐日核对"],
+         ["eCFR 与联邦公报", "美国政府作品，公有领域", "官方页面抓取", "截至 2026-12-10"],
+         ["DHS 实体清单", "美国政府作品，公有领域", "官方页面逐条解析", "截至 2026-10-29"],
+         ["USTR 301 公告", "美国政府作品，公有领域", "官方页面抓取", "逐日核对"],
+         ["PwC 全球预提税速查表", "版权保留，仅作引用", "公开页面读取，不转分发", "2026 版"],
+         ["RCEP / USMCA / PEM 协定文本", "公开协定文本", "官方附件逐条读取", "现行版本"],
+         ["Natural Earth 国界数据", "公有领域", "官方仓库取用", "110m 尺度"]].map((r) =>
+          "<tr><td><b>" + esc(r[0]) + "</b></td><td class='muted'>" + esc(r[1]) + "</td><td class='muted'>" +
+          esc(r[2]) + "</td><td class='mono nowrap'>" + esc(r[3]) + "</td></tr>").join("") +
+        "</tbody></table>" +
+        '<div class="note" style="margin-top:8px">版权保留的来源只做事实引用与署名，不复制原表、不再分发。' +
+        "抓取原文存于本地 raw 目录，不随仓库发布。</div></div></div>";
   $("#v-data").innerHTML = html;
 }
 

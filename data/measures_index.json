@@ -1,0 +1,272 @@
+{
+ "US-232-STEEL": {
+  "unit": "税则号",
+  "n": 480,
+  "years": [
+   2025
+  ],
+  "values": [
+   50.0
+  ],
+  "top_url": "https://www.govinfo.gov/content/pkg/FR-2025-08-19/pdf/2025-15819.pdf",
+  "sample": [
+   {
+    "key": "HTSUS 7216.91.00",
+    "value": 50.0,
+    "basis": "HTSUS 7216.91.00；钢铁全额计税；Proclamation 10896/10947、90 FR 40326 Annex I note16(m)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-19/pdf/2025-15819.pdf"
+   },
+   {
+    "key": "HTSUS 7302.90.90",
+    "value": 50.0,
+    "basis": "HTSUS 7302.90.90；钢铁全额计税；Proclamation 10896/10947、90 FR 40326 Annex I note16(m)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-19/pdf/2025-15819.pdf"
+   },
+   {
+    "key": "HTSUS 7307.19.30",
+    "value": 50.0,
+    "basis": "HTSUS 7307.19.30；钢铁全额计税；Proclamation 10896/10947、90 FR 40326 Annex I note16(m)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-19/pdf/2025-15819.pdf"
+   },
+   {
+    "key": "HTSUS 7307.19.90",
+    "value": 50.0,
+    "basis": "HTSUS 7307.19.90；钢铁全额计税；Proclamation 10896/10947、90 FR 40326 Annex I note16(m)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-19/pdf/2025-15819.pdf"
+   },
+   {
+    "key": "HTSUS 0402.99.68",
+    "value": 50.0,
+    "basis": "HTSUS 0402.99.68；按钢铁含量计税；Proclamation 10896/10947、90 FR 40326 Annex I note16(n)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-19/pdf/2025-15819.pdf"
+   },
+   {
+    "key": "HTSUS 0402.99.70",
+    "value": 50.0,
+    "basis": "HTSUS 0402.99.70；按钢铁含量计税；Proclamation 10896/10947、90 FR 40326 Annex I note16(n)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-19/pdf/2025-15819.pdf"
+   }
+  ]
+ },
+ "US-232-AUTO": {
+  "unit": "整车税则号",
+  "n": 147,
+  "years": [
+   2025
+  ],
+  "values": [
+   25.0
+  ],
+  "top_url": "https://content.govdelivery.com/attachments/USDHSCBP/2025/05/01/file_attachments/3247574/Attachment%202_Auto%20Parts%20HTS%20List%201.pdf",
+  "sample": [
+   {
+    "key": "HTSUS 8703.22.01",
+    "value": 25.0,
+    "basis": "HTSUS 8703.22.01；乘用车/轻卡整车25%；Proclamation 10908 Annex I A节、9903.94.01",
+    "url": "https://www.federalregister.gov/documents/2025/04/03/2025-06640/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states"
+   },
+   {
+    "key": "HTSUS 8703.23.01",
+    "value": 25.0,
+    "basis": "HTSUS 8703.23.01；乘用车/轻卡整车25%；Proclamation 10908 Annex I A节、9903.94.01",
+    "url": "https://www.federalregister.gov/documents/2025/04/03/2025-06640/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states"
+   },
+   {
+    "key": "HTSUS 8703.24.01",
+    "value": 25.0,
+    "basis": "HTSUS 8703.24.01；乘用车/轻卡整车25%；Proclamation 10908 Annex I A节、9903.94.01",
+    "url": "https://www.federalregister.gov/documents/2025/04/03/2025-06640/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states"
+   },
+   {
+    "key": "HTSUS 8703.31.01",
+    "value": 25.0,
+    "basis": "HTSUS 8703.31.01；乘用车/轻卡整车25%；Proclamation 10908 Annex I A节、9903.94.01",
+    "url": "https://www.federalregister.gov/documents/2025/04/03/2025-06640/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states"
+   },
+   {
+    "key": "HTSUS 8703.32.01",
+    "value": 25.0,
+    "basis": "HTSUS 8703.32.01；乘用车/轻卡整车25%；Proclamation 10908 Annex I A节、9903.94.01",
+    "url": "https://www.federalregister.gov/documents/2025/04/03/2025-06640/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states"
+   },
+   {
+    "key": "HTSUS 8703.33.01",
+    "value": 25.0,
+    "basis": "HTSUS 8703.33.01；乘用车/轻卡整车25%；Proclamation 10908 Annex I A节、9903.94.01",
+    "url": "https://www.federalregister.gov/documents/2025/04/03/2025-06640/adjusting-imports-of-automobiles-and-automobile-parts-into-the-united-states"
+   }
+  ]
+ },
+ "US-232-CHIP": {
+  "unit": "税则号",
+  "n": 3,
+  "years": [
+   2026
+  ],
+  "values": [
+   25.0
+  ],
+  "top_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-20/pdf/2026-01052.pdf",
+  "sample": [
+   {
+    "key": "HTSUS 8471.50（服务器/处理单元）",
+    "value": 25.0,
+    "basis": "HTSUS 8471.50（服务器/处理单元）；须同时满足note39(b)性能门槛(TPP 14000-17500且DRAM 4500-5000GB/s，或TPP 20800-21100且DRAM 5800-6200GB/s)；9903.",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-20/pdf/2026-01052.pdf"
+   },
+   {
+    "key": "HTSUS 8471.80（GPU/加速卡等）",
+    "value": 25.0,
+    "basis": "HTSUS 8471.80（GPU/加速卡等）；须同时满足note39(b)性能门槛(TPP 14000-17500且DRAM 4500-5000GB/s，或TPP 20800-21100且DRAM 5800-6200GB/s)；9903.",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-20/pdf/2026-01052.pdf"
+   },
+   {
+    "key": "HTSUS 8473.30（8471零件附件）",
+    "value": 25.0,
+    "basis": "HTSUS 8473.30（8471零件附件）；须同时满足note39(b)性能门槛(TPP 14000-17500且DRAM 4500-5000GB/s，或TPP 20800-21100且DRAM 5800-6200GB/s)；9903.",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-20/pdf/2026-01052.pdf"
+   }
+  ]
+ },
+ "US-301-FL": {
+  "unit": "税章",
+  "n": 97,
+  "years": [
+   2026
+  ],
+  "values": [
+   12.5
+  ],
+  "top_url": "https://www.govinfo.gov/app/details/FR-2026-07-28/2026-15181",
+  "sample": [
+   {
+    "key": "HS第01章",
+    "value": 12.5,
+    "basis": "HS第01章；中国(含香港)原产商品加征12.5%；9903.05.31；覆盖HS1-97章；豁免见9903.05.85-.92(含8471计算机、钢铁铝铜半导体232项、药品、民用航空器、信息材料)；与UFLPA为两套独立机制，交301不",
+    "url": "https://www.govinfo.gov/app/details/FR-2026-07-28/2026-15181"
+   },
+   {
+    "key": "HS第02章",
+    "value": 12.5,
+    "basis": "HS第02章；中国(含香港)原产商品加征12.5%；9903.05.31；覆盖HS1-97章；豁免见9903.05.85-.92(含8471计算机、钢铁铝铜半导体232项、药品、民用航空器、信息材料)；与UFLPA为两套独立机制，交301不",
+    "url": "https://www.govinfo.gov/app/details/FR-2026-07-28/2026-15181"
+   },
+   {
+    "key": "HS第03章",
+    "value": 12.5,
+    "basis": "HS第03章；中国(含香港)原产商品加征12.5%；9903.05.31；覆盖HS1-97章；豁免见9903.05.85-.92(含8471计算机、钢铁铝铜半导体232项、药品、民用航空器、信息材料)；与UFLPA为两套独立机制，交301不",
+    "url": "https://www.govinfo.gov/app/details/FR-2026-07-28/2026-15181"
+   },
+   {
+    "key": "HS第04章",
+    "value": 12.5,
+    "basis": "HS第04章；中国(含香港)原产商品加征12.5%；9903.05.31；覆盖HS1-97章；豁免见9903.05.85-.92(含8471计算机、钢铁铝铜半导体232项、药品、民用航空器、信息材料)；与UFLPA为两套独立机制，交301不",
+    "url": "https://www.govinfo.gov/app/details/FR-2026-07-28/2026-15181"
+   },
+   {
+    "key": "HS第05章",
+    "value": 12.5,
+    "basis": "HS第05章；中国(含香港)原产商品加征12.5%；9903.05.31；覆盖HS1-97章；豁免见9903.05.85-.92(含8471计算机、钢铁铝铜半导体232项、药品、民用航空器、信息材料)；与UFLPA为两套独立机制，交301不",
+    "url": "https://www.govinfo.gov/app/details/FR-2026-07-28/2026-15181"
+   },
+   {
+    "key": "HS第06章",
+    "value": 12.5,
+    "basis": "HS第06章；中国(含香港)原产商品加征12.5%；9903.05.31；覆盖HS1-97章；豁免见9903.05.85-.92(含8471计算机、钢铁铝铜半导体232项、药品、民用航空器、信息材料)；与UFLPA为两套独立机制，交301不",
+    "url": "https://www.govinfo.gov/app/details/FR-2026-07-28/2026-15181"
+   }
+  ]
+ },
+ "US-UFLPA": {
+  "unit": "实体",
+  "n": 210,
+  "years": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026
+  ],
+  "values": [
+   1
+  ],
+  "top_url": "https://www.dhs.gov/uflpa-entity-list",
+  "sample": [
+   {
+    "key": "实体 Baoding LYSZD Trade and Business Co., Ltd.",
+    "value": 1,
+    "basis": "实体 Baoding LYSZD Trade and Business Co., Ltd.；子清单 UFLPA §2(d)(2)(B)(i)；生效日 2022-06-21；在册标记value=1；产业领域(基于名称推断,非DHS官方字段):",
+    "url": "https://www.dhs.gov/uflpa-entity-list"
+   },
+   {
+    "key": "实体 Hetian Haolin Hair Accessories Co. Ltd.",
+    "value": 1,
+    "basis": "实体 Hetian Haolin Hair Accessories Co. Ltd.；子清单 UFLPA §2(d)(2)(B)(i)；生效日 2022-06-21；在册标记value=1；产业领域(基于名称推断,非DHS官方字段): 服装",
+    "url": "https://www.dhs.gov/uflpa-entity-list"
+   },
+   {
+    "key": "实体 Hetian Taida Apparel Co., Ltd",
+    "value": 1,
+    "basis": "实体 Hetian Taida Apparel Co., Ltd；子清单 UFLPA §2(d)(2)(B)(i)；生效日 2022-06-21；在册标记value=1；产业领域(基于名称推断,非DHS官方字段): 服装纺织",
+    "url": "https://www.dhs.gov/uflpa-entity-list"
+   },
+   {
+    "key": "实体 Hoshine Silicon Industry",
+    "value": 1,
+    "basis": "实体 Hoshine Silicon Industry；子清单 UFLPA §2(d)(2)(B)(i)；生效日 2022-06-21；在册标记value=1；产业领域(基于名称推断,非DHS官方字段): 多晶硅/光伏",
+    "url": "https://www.dhs.gov/uflpa-entity-list"
+   },
+   {
+    "key": "实体 Xinjiang Daqo New Energy, Co. Ltd",
+    "value": 1,
+    "basis": "实体 Xinjiang Daqo New Energy, Co. Ltd；子清单 UFLPA §2(d)(2)(B)(i)；生效日 2022-06-21；在册标记value=1；产业领域(基于名称推断,非DHS官方字段): 待核",
+    "url": "https://www.dhs.gov/uflpa-entity-list"
+   },
+   {
+    "key": "实体 Xinjiang East Hope Nonferrous Metals Co., Ltd",
+    "value": 1,
+    "basis": "实体 Xinjiang East Hope Nonferrous Metals Co., Ltd.；子清单 UFLPA §2(d)(2)(B)(i)；生效日 2024-11-25；在册标记value=1；产业领域(基于名称推断,非DHS官方",
+    "url": "https://www.dhs.gov/uflpa-entity-list"
+   }
+  ]
+ },
+ "US-AD-CVD": {
+  "unit": "案件税率",
+  "n": 4,
+  "years": [
+   2026
+  ],
+  "values": [
+   86.01,
+   118.04,
+   164.29
+  ],
+  "top_url": "https://www.gpo.gov/fdsys/pkg/FR-2026-08-17/html/2026-16753.htm",
+  "sample": [
+   {
+    "key": "HTSUS 铝型材(7604等,覆盖3C结构件)",
+    "value": 86.01,
+    "basis": "HTSUS 铝型材(7604等,覆盖3C结构件)；A-570-967 反倾销中国普遍率86.01%；2024-2025复审18家企业无单独税率；AD率行",
+    "url": "https://www.gpo.gov/fdsys/pkg/FR-2026-08-17/html/2026-16753.htm"
+   },
+   {
+    "key": "HTSUS 铝型材(7604等,覆盖3C结构件)",
+    "value": 164.29,
+    "basis": "HTSUS 铝型材(7604等,覆盖3C结构件)；C-570-968 反补贴AFA率164.29%(6家不合作企业)；2024复审；CVD率行",
+    "url": "https://www.gpo.gov/fdsys/pkg/FR-2026-08-11/html/2026-16362.htm"
+   },
+   {
+    "key": "HTSUS 7317钢钉",
+    "value": 118.04,
+    "basis": "HTSUS 7317钢钉；A-570-909 反倾销中国普遍率118.04%(上海悦达单独率28.28%)；CVD率未在本次可引原文中获取；AD率行",
+    "url": "https://www.gpo.gov/fdsys/pkg/FR-2026-05-19/html/2026-10004.htm"
+   },
+   {
+    "key": "HS码未公布(未成令,无HTSUS归类)",
+    "value": null,
+    "basis": "HS码未公布(未成令,无HTSUS归类)；活性阳极材料(锂电池负极,排除已装入电芯的产品)；A-570-194/C-570-195 商务部终裁AD 93.50%(中国普遍102.72%)、CVD 66.82-66.86%，但ITC 2026",
+    "url": "https://cacs.mofcom.gov.cn/cacscms/articleDetail/ckys?articleId=187508&id=53d8a6e29ca2aea1019d03ca7ff40827"
+   }
+  ]
+ }
+}

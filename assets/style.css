@@ -482,15 +482,24 @@ b, strong { font-weight: 600; }
   overflow-x: auto;
 }
 
+/* 证据库表：措施名占主列，规则编号与规模不折行 */
+.ev-tb td:nth-child(1) { min-width: 186px; }
+.ev-tb td:nth-child(2) { width: 106px; white-space: nowrap; }
+.ev-tb td:nth-child(3) { width: 100px; white-space: nowrap; }
+.ev-tb td:nth-child(4) { width: 132px; }
+.ev-tb td:nth-child(5) { width: 38px; text-align: right; }
+.ev-tb td { line-height: 1.5; }
+
 /* 规则表列宽：法条依据占主列，原文列不折行 */
-.rule-tb td:nth-child(1) { width: 92px; }
-.rule-tb td:nth-child(2) { min-width: 150px; }
-.rule-tb td:nth-child(3) { width: 34px; }
-.rule-tb td:nth-child(4) { width: 26px; }
-.rule-tb td:nth-child(5) { width: 34px; }
-.rule-tb td:nth-child(7) { width: 40px; white-space: nowrap; }
+.rule-tb td:nth-child(1) { width: 88px; }
+.rule-tb td:nth-child(2) { min-width: 132px; }
+.rule-tb td:nth-child(3) { width: 32px; }
+.rule-tb td:nth-child(4) { width: 24px; }
+.rule-tb td:nth-child(5) { width: 32px; }
+.rule-tb td:nth-child(6) { width: 64px; }
+.rule-tb td:nth-child(8) { width: 38px; white-space: nowrap; }
 .rule-tb td { line-height: 1.5; }
-.rule-tb th:nth-child(7) { text-align: right; }
+.rule-tb th:nth-child(8) { text-align: right; }
 
 /* ── 企业页 ── */
 .ent-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 10px; }

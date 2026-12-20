@@ -1,6 +1,6 @@
 {
   "day": "2026-12-20",
-  "checked_at": "2026-12-20T12:35:06+0800",
+  "checked_at": "2026-12-20T12:46:55+0800",
   "total": 3,
   "ok": 2,
   "fail": 1,
@@ -41,7 +41,7 @@
       "http": null,
       "bytes": 0,
       "sha256": null,
-      "fetched_at": "2026-12-20T12:26:13+0800",
+      "fetched_at": "2026-12-20T12:46:55+0800",
       "stale_hours": null,
       "reused": false,
       "note": "从未成功取到，进待核",

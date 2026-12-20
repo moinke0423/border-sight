@@ -1,8 +1,8 @@
 {
   "meta": {
     "snapshot": "2026.12.20",
-    "generated_at": "2026-12-20T12:35:06+0800",
-    "rule_version": "1.4",
+    "generated_at": "2026-12-20T12:46:55+0800",
+    "rule_version": "1.6",
     "days_of_pipeline": 2
   },
   "index": {
@@ -2452,7 +2452,7 @@
           "severity": 60,
           "action": "tariff",
           "kind": "",
-          "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；USTR 清单 1，加征 25%",
+          "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；2018 年起四批清单之一，加征 25%，现行仍有效。2026-07-24 起另有依同一法条对六十个国家和地区分四档加征的关税，与之叠加而非替代",
           "n_scope": 1,
           "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
         },
@@ -2462,7 +2462,7 @@
           "severity": 60,
           "action": "tariff",
           "kind": "",
-          "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；USTR 清单 2，加征 25%",
+          "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；清单 2，加征 25%，现行仍有效，与新 301 叠加",
           "n_scope": 1,
           "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
         },
@@ -2472,7 +2472,7 @@
           "severity": 60,
           "action": "tariff",
           "kind": "",
-          "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；USTR 清单 3，加征 25%",
+          "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；清单 3，加征 25%，现行仍有效，与新 301 叠加",
           "n_scope": 1,
           "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
         },
@@ -2482,7 +2482,7 @@
           "severity": 44,
           "action": "tariff",
           "kind": "",
-          "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；USTR 清单 4A，加征 7.5%",
+          "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；清单 4A，加征 7.5%，现行仍有效，与新 301 叠加",
           "n_scope": 1,
           "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
         },
@@ -2492,7 +2492,7 @@
           "severity": 60,
           "action": "tariff",
           "kind": "",
-          "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；四年法定复审后调整加征",
+          "basis": "1974 年贸易法第 301 条（19 U.S.C. §2411）；四年法定复审后维持并调整部分税目",
           "n_scope": 1,
           "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
         },

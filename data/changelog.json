@@ -1,6 +1,6 @@
 {
   "day": "2026-12-20",
-  "updated_at": "2026-12-20T12:35:06+0800",
+  "updated_at": "2026-12-20T12:46:55+0800",
   "first_run": false,
   "counts": {
     "today": 445,
@@ -12,5 +12,5 @@
   "added": [],
   "removed": [],
   "changed": [],
-  "rule_version": "1.4"
+  "rule_version": "1.6"
 }
