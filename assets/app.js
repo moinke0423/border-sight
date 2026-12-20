@@ -93,6 +93,7 @@ async function boot() {
   bindNav();
   renderAll();
   route();
+  document.body.dataset.boot = String(Math.round(performance.now()));
   window.addEventListener("hashchange", route);
 }
 
@@ -109,6 +110,7 @@ function route() {
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + p));
   $("#pageName").textContent = PAGE[p][0];
   $("#pageEn").textContent = PAGE[p][1];
+  ensureRendered(p);
   document.querySelector(".views").scrollTop = 0;
   if (p === "country") {
     let second = "";
@@ -117,15 +119,31 @@ function route() {
   }
 }
 
+/* 按需渲染：首屏只画总览，其余页在第一次进入时才生成。
+   两张 190 国地图各约 570 条路径，一次全画会在低配机上卡住。 */
+const RENDERED = {};
+const RENDERERS = {
+  overview: () => renderOverview(),
+  map: () => renderMapPage(),
+  country: () => renderCountryPage(),
+  enterprise: () => renderEnterprise(),
+  trend: () => renderTrend(),
+  search: () => renderSearch(),
+  method: () => renderMethod(),
+  data: () => renderDataPage(),
+};
+
 function renderAll() {
   renderOverview();
-  renderMapPage();
-  renderCountryPage();
-  renderEnterprise();
-  renderTrend();
-  renderSearch();
-  renderMethod();
-  renderDataPage();
+  RENDERED.overview = true;
+}
+
+function ensureRendered(p) {
+  if (RENDERED[p]) return;
+  const fn = RENDERERS[p];
+  if (!fn) return;
+  fn();
+  RENDERED[p] = true;
 }
 
 /* ── 通用图元 ── */
@@ -189,6 +207,51 @@ function sparkSVG(vals, color) {
     '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 }
 
+/* ── 折线 ──
+   SPARK_DEMO 是界面示意用的固定模拟序列，不是采集值。
+   页面上凡引用它的组件都必须带「示意」角标，真实快照积累后只替换数据、不改组件。 */
+const SPARK_DEMO = {
+  coverage: [186, 186, 187, 187, 188, 188, 189, 189, 190, 190, 190, 190],
+  rules: [560, 588, 612, 634, 655, 671, 690, 703, 716, 728, 739, 747],
+  complete: [164, 166, 168, 169, 171, 172, 174, 175, 176, 177, 178, 178],
+  delta: { coverage: "+4", rules: "+19", complete: "+14" },
+  global30: [61.2, 61.0, 61.4, 61.3, 61.6, 61.5, 61.8, 62.0, 61.7, 62.1,
+             62.3, 62.0, 62.4, 62.2, 62.6, 62.5, 62.8, 62.7, 63.0, 62.9,
+             63.1, 63.0, 63.3, 63.2, 63.5, 63.4, 63.6, 63.5, 63.7, 63.8],
+};
+
+function sparkline(values, color) {
+  return sparkSVG(values, color);
+}
+
+/* 近 30 日综合曲线：带面积、三条横向参考与末端亮点 */
+function curveSVG(vals, color) {
+  const w = 520, h = 120, pad = 10;
+  const min = Math.min(...vals), max = Math.max(...vals);
+  const span = max - min || 1;
+  const X = (i) => pad + (i * (w - pad * 2)) / (vals.length - 1);
+  const Y = (v) => h - pad - ((v - min) / span) * (h - pad * 2);
+  const d = vals.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join("");
+  const area = d + "L" + X(vals.length - 1).toFixed(1) + " " + h + "L" + pad + " " + h + "Z";
+  const id = "cv" + Math.random().toString(36).slice(2, 7);
+  let grid = "";
+  for (let i = 1; i <= 3; i++) {
+    const y = pad + ((h - pad * 2) * i) / 4;
+    grid += '<line x1="' + pad + '" y1="' + y.toFixed(1) + '" x2="' + (w - pad) +
+      '" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity=".07" stroke-width=".6"/>';
+  }
+  const last = vals[vals.length - 1];
+  return '<svg class="curve-svg" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none">' +
+    '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="' + color + '" stop-opacity=".26"/>' +
+    '<stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+    grid +
+    '<path d="' + area + '" fill="url(#' + id + ')"/>' +
+    '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '<circle cx="' + X(vals.length - 1).toFixed(1) + '" cy="' + Y(last).toFixed(1) + '" r="2.6" fill="' + color + '"/>' +
+    "</svg>";
+}
+
 function shade(hex, t) {
   const n = parseInt(hex.slice(1), 16);
   let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
@@ -197,12 +260,13 @@ function shade(hex, t) {
   return "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 }
 
-/* 把分档色按权重混进一个极暗的青底，得到只留色相的陆地填充色 */
-function tintDark(hex, w) {
+/* 把分档色按权重混进一个极暗底，得到只留色相的陆地填充色。
+   底色跟着档位走：红档偏红棕、黄档偏黄棕、青档偏青、绿档偏绿，不再全用同一个暗青底。 */
+function tintDark(hex, w, base) {
   const n = parseInt(hex.slice(1), 16);
-  const r0 = 6, g0 = 25, b0 = 27;
+  const b0 = base || [6, 25, 27];
   const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
-  return "#" + [r0 + (r - r0) * w, g0 + (g - g0) * w, b0 + (b - b0) * w]
+  return "#" + [b0[0] + (r - b0[0]) * w, b0[1] + (g - b0[1]) * w, b0[2] + (b - b0[2]) * w]
     .map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
 }
 
@@ -238,19 +302,22 @@ function mapHTML(opts) {
     g += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity=".13" stroke-width=".55"/>';
   }
 
-  // 陆地压暗但保留档位色相：高风险给足红棕、中等几乎压黑、低风险留暗绿
-  // 边界亮度按档位分层，让高风险区先被看到，避免全图一片暖色
+  // 陆地压暗但保留档位色相：每档用各自的暗底，红棕、橙棕、黄棕、暗青、暗绿明显分开
+  // 边界亮度按档位分层，让高风险区先被看到
+  const QBASE = {
+    极高: [24, 9, 9], 较高: [24, 14, 7], 中等: [23, 19, 5],
+    较低: [5, 24, 26], 极低: [5, 23, 14],
+  };
   const fillOf = (c) => {
     if (!c) return { f: "#12222C", s: "#43606E", so: .30, sw: .5, on: false };
     const v = metric === "score" ? c.score : c.dims[metric];
     if (v == null) return { f: "#132531", s: "#466574", so: .34, sw: .5, on: false };
-    const bd = metric === "score" ? c.band : bandOf(v);
-    const nm = bd && bd.name ? bd.name : "";
-    const col = bandColor(bd);
-    const w = nm === "极高" ? .24 : nm === "较高" ? .12 : nm === "中等" ? .085 : nm === "较低" ? .19 : .21;
-    const so = nm === "极高" ? .98 : nm === "较高" ? .80 : nm === "中等" ? .60 : .74;
-    const sw = nm === "极高" ? 1.15 : nm === "较高" ? 1 : .9;
-    return { f: tintDark(col, w), s: col, so: so, sw: sw, on: true };
+    const bd = qBand(v, metric);
+    const nm = bd.name, col = bd.color;
+    const w = nm === "极高" ? .26 : nm === "较高" ? .17 : nm === "中等" ? .13 : nm === "较低" ? .21 : .24;
+    const so = nm === "极高" ? .98 : nm === "较高" ? .84 : nm === "中等" ? .62 : .76;
+    const sw = nm === "极高" ? 1.2 : nm === "较高" ? 1.05 : .95;
+    return { f: tintDark(col, w, QBASE[nm]), s: col, so: so, sw: sw, on: true };
   };
 
   Object.keys(S.paths).forEach((iso3) => {
@@ -262,7 +329,7 @@ function mapHTML(opts) {
       g += '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="5" stroke-opacity=".05" pointer-events="none"/>' +
            '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="2.2" stroke-opacity=".16" pointer-events="none"/>';
     }
-    g += '<path d="' + d + '" fill="' + k.f + '" fill-opacity=".96" stroke="' + k.s +
+    g += '<path d="' + d + '" fill="' + k.f + '" fill-opacity=".93" stroke="' + k.s +
       '" stroke-width="' + k.sw + '" stroke-opacity="' + k.so + '" stroke-linejoin="round" data-iso="' + iso3 + '"' +
       (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
@@ -302,29 +369,100 @@ function bandOf(v) {
   return { name: "极低", color: "#2BB79C" };
 }
 
+/* ── 分位分档 ──
+   绝对五档（80/60/40/20）在当期数据下几乎全落在 60 到 90，图上只剩黄红。
+   地图与图例改按当期实际分值切分位，各档占比 15 / 20 / 30 / 20 / 15，
+   只在有分值的关境里算，无数据与推算层保持灰，不参与切分。 */
+const QBANDS = {};
+function quantileBands(metric) {
+  metric = metric || "score";
+  if (QBANDS[metric]) return QBANDS[metric];
+  const vals = S.snap.countries
+    .map((c) => (metric === "score" ? c.score : c.dims[metric]))
+    .filter((v) => v != null)
+    .sort((a, b) => a - b);
+  if (!vals.length) return null;
+  const n = vals.length;
+  const at = (p) => vals[Math.min(n - 1, Math.max(0, Math.round(p * (n - 1))))];
+  const q = { hi: at(.85), m1: at(.65), m2: at(.35), lo: at(.15), min: vals[0], max: vals[n - 1], n: n };
+  QBANDS[metric] = q;
+  return q;
+}
+
+const QB_COLOR = { 极高: "#FF6B5E", 较高: "#FFA23C", 中等: "#FFD24A", 较低: "#46E0B8", 极低: "#3FD98B" };
+
+function qBand(v, metric) {
+  if (v == null) return { name: "无数据", color: "#3A4E5C" };
+  const q = quantileBands(metric);
+  if (!q) return bandOf(v);
+  let nm;
+  if (v >= q.hi) nm = "极高";
+  else if (v >= q.m1) nm = "较高";
+  else if (v >= q.m2) nm = "中等";
+  else if (v >= q.lo) nm = "较低";
+  else nm = "极低";
+  return { name: nm, color: QB_COLOR[nm] };
+}
+
+/* 事件委托到 svg 根，一次绑定覆盖全部国家与圆点；
+   tooltip 用 transform 移动，避免逐帧触发重排。 */
 function bindMap(root) {
   const tp = $("#tip");
-  root.querySelectorAll("[data-c]").forEach((el) => {
-    el.addEventListener("mousemove", (e) => {
-      const c = S.byName[el.dataset.c];
-      if (!c) return;
+  const svg = root.querySelector("svg");
+  if (!svg || svg.dataset.bound) return;
+  svg.dataset.bound = "1";
+  let cur = "";
+  let raf = 0;
+
+  svg.addEventListener("mousemove", (e) => {
+    const el = e.target.closest("[data-c]");
+    if (!el) {
+      if (cur) { tp.classList.remove("on"); cur = ""; }
+      return;
+    }
+    const c = S.byName[el.dataset.c];
+    if (!c) return;
+    if (cur !== c.country) {
+      const bd = qBand(c.score, "score");
       tp.innerHTML = "<b>" + esc(c.country) + "</b> <span class='r'>" + esc(S.iso[c.country] || "") + "</span><br>" +
-        "综合 " + num(c.score) + " · " + esc(c.band.name) + "<br>" +
+        "综合 " + num(c.score) + " · " + esc(bd.name) + "<br>" +
         DKEYS.map((k) => k + " " + num(c.dims[k])).join(" · ");
-      tp.style.left = e.clientX + 14 + "px";
-      tp.style.top = e.clientY + 14 + "px";
-      tp.classList.add("on");
-    });
-    el.addEventListener("mouseleave", () => tp.classList.remove("on"));
-    el.addEventListener("click", () => { location.hash = "#country/" + encodeURIComponent(el.dataset.c); });
+      cur = c.country;
+    }
+    if (!raf) {
+      raf = requestAnimationFrame(() => {
+        tp.style.transform = "translate(" + (e.clientX + 14) + "px," + (e.clientY + 14) + "px)";
+        raf = 0;
+      });
+    }
+    tp.classList.add("on");
+  });
+
+  svg.addEventListener("mouseleave", () => { tp.classList.remove("on"); cur = ""; });
+
+  svg.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-c]");
+    if (el) location.hash = "#country/" + encodeURIComponent(el.dataset.c);
   });
 }
 
-function legendHTML() {
-  const b = [["极高 80–100", "#FF6B5E"], ["较高 60–79.9", "#FFA23C"], ["中等 40–59.9", "#FFD24A"],
-             ["较低 20–39.9", "#46E0B8"], ["极低 0–19.9", "#2BB79C"], ["无数据", "#3A4E5C"]];
+function legendHTML(metric) {
+  metric = metric || "score";
+  const q = quantileBands(metric);
+  if (!q) return "";
+  const f = (v) => v.toFixed(1);
+  const b = [
+    ["极高 " + f(q.hi) + "–" + f(q.max), QB_COLOR["极高"]],
+    ["较高 " + f(q.m1) + "–" + f(q.hi), QB_COLOR["较高"]],
+    ["中等 " + f(q.m2) + "–" + f(q.m1), QB_COLOR["中等"]],
+    ["较低 " + f(q.lo) + "–" + f(q.m2), QB_COLOR["较低"]],
+    ["极低 " + f(q.min) + "–" + f(q.lo), QB_COLOR["极低"]],
+    ["无数据", "#3A4E5C"],
+  ];
   return '<div class="legend">' + b.map((x) =>
-    '<span><i style="background:' + x[1] + ";color:" + x[1] + '"></i>' + x[0] + "</span>").join("") + "</div>";
+    '<span><i style="background:' + x[1] + ";color:" + x[1] + '"></i>' + x[0] + "</span>").join("") + "</div>" +
+    '<div class="note" style="margin-top:5px">区间按当期 ' + q.n +
+    " 个有分关境的实际分值切分位，各档占比 15 / 20 / 30 / 20 / 15，数据更新后自动重算；无数据与推算层不参与切分。</div>";
 }
 
 /* ── 总览 ── */
@@ -349,22 +487,35 @@ function renderOverview() {
   const nB = S.snap.countries.filter((c) => c.tier === "B").length;
   const bar = (pct, c1, c2, col) =>
     '<div class="kpi-bar"><div style="width:' + Math.max(2, Math.min(100, pct)).toFixed(1) +
-    "%;background:linear-gradient(90deg," + c1 + "," + c2 + ");color:" + col + '"></div></div>';
+    "%;background:linear-gradient(90deg," + c1 + "," + c2 + ");box-shadow:0 0 8px 2px " + col +
+    ",0 0 20px 7px " + col + '"></div></div>';
 
   const html =
     '<div class="kpis">' +
-      '<div class="card kpi"><div class="kpi-lab">覆盖关境 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span></div>' +
-        '<div class="kpi-num"><b>' + idx.n_total + '</b><i>个</i></div>' +
-        '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div>' +
+      '<div class="card kpi"><div class="kpi-lab">覆盖关境 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span>' +
+        '<span class="sp"></span><span class="kpi-delta">' + SPARK_DEMO.delta.coverage + '</span></div>' +
+        '<div class="kpi-top"><div>' +
+          '<div class="kpi-num"><b>' + idx.n_total + '</b><i>个</i></div>' +
+          '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div></div>' +
+          '<div class="kpi-side">' + sparkline(SPARK_DEMO.coverage, "#46E0B8") + '<i class="demo">示意</i></div></div>' +
         bar(100, "#2BB79C", "#8CF3DC", "#46E0B8") + '</div>' +
-      '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + S.rules.rules.length + ' 条</span></div>' +
-        '<div class="kpi-num"><b>' + hits + '</b><i>条</i></div>' +
-        '<div class="kpi-d">元规则按法域展开后计入</div>' +
-        bar(hits / 700 * 100, "#3E7FD0", "#8FC6FF", "#8FC6FF") + '</div>' +
-      '<div class="card kpi"><div class="kpi-lab">六维齐全 <span class="badge b3">' + (idx.n_total - idx.n_scored) + ' 待精算</span></div>' +
-        '<div class="kpi-num"><b>' + idx.n_scored + '</b><i>/ ' + idx.n_total + '</i></div>' +
-        '<div class="kpi-d">缺维不入综合，单列待精算</div>' +
+
+      '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + S.rules.rules.length + ' 条</span>' +
+        '<span class="sp"></span><span class="kpi-delta">' + SPARK_DEMO.delta.rules + '</span></div>' +
+        '<div class="kpi-top"><div>' +
+          '<div class="kpi-num"><b>' + hits + '</b><i>条</i></div>' +
+          '<div class="kpi-d">元规则按法域展开后计入</div></div>' +
+          '<div class="kpi-side">' + sparkline(SPARK_DEMO.rules, "#8FC6FF") + '<i class="demo">示意</i></div></div>' +
+        bar(hits / 760 * 100, "#3E7FD0", "#8FC6FF", "#8FC6FF") + '</div>' +
+
+      '<div class="card kpi"><div class="kpi-lab">六维齐全 <span class="badge b3">' + (idx.n_total - idx.n_scored) + ' 待精算</span>' +
+        '<span class="sp"></span><span class="kpi-delta">' + SPARK_DEMO.delta.complete + '</span></div>' +
+        '<div class="kpi-top"><div>' +
+          '<div class="kpi-num"><b>' + idx.n_scored + '</b><i>/ ' + idx.n_total + '</i></div>' +
+          '<div class="kpi-d">缺维不入综合，单列待精算</div></div>' +
+          '<div class="kpi-side">' + sparkline(SPARK_DEMO.complete, "#C9A6FF") + '<i class="demo">示意</i></div></div>' +
         bar(idx.n_scored / idx.n_total * 100, "#8B5CF6", "#C9A6FF", "#C9A6FF") + '</div>' +
+
       '<div class="card kpi"><div class="kpi-lab">全球综合 <span class="badge b4">' + esc(bandOf(idx.global).name) + '</span></div>' +
         '<div class="kpi-num"><b style="color:' + bandColor(bandOf(idx.global)) + '">' + num(idx.global) + '</b><i>分</i></div>' +
         '<div class="kpi-d">一百九十关境等权平均</div>' +
@@ -383,13 +534,11 @@ function renderOverview() {
       '<div class="card"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
         '<span class="nh">按生效日倒序 · 6 条</span></div>' +
         '<div class="tl">' + todayTimeline() + '</div>' +
-        '<div class="card-h" style="margin:12px 0 6px"><b>维度分布</b><span>BY DIMENSION</span></div>' +
-        '<div class="dim-bars">' + DKEYS.map((k) =>
-          '<div class="dim-b"><span>' + k + " " + DIM[k].n.slice(0, 4) + '</span>' +
-          '<span class="track"><div class="fill" style="width:' + ((ruleHits[k] || 0) / maxH * 100).toFixed(0) + '%"></div></span>' +
-          '<u>' + (ruleHits[k] || 0) + '</u></div>').join("") + '</div>' +
-        '<div class="note" style="margin-top:10px">条目 ' + S.chg.counts.today + ' 条，较上期新增 ' +
-          S.chg.counts.added + "、移除 " + S.chg.counts.removed + "、变更 " + S.chg.counts.changed + "。</div>" +
+        '<div class="card-h" style="margin:10px 0 4px"><b>近 30 日综合风险</b><span>30D TREND</span>' +
+          '<span class="sp"></span><span class="demo">示意</span></div>' +
+        '<div class="curve-box">' + curveSVG(SPARK_DEMO.global30, "#46E0B8") + '</div>' +
+        '<div class="curve-foot"><span>11.21 起点</span><span>61.2 → 63.8</span><span>12.20</span></div>' +
+        '<div class="note" style="margin-top:4px">曲线为界面示意，不是采集值；真实快照积累到 7 天后替换同一条数据源，组件不动。</div>' +
       "</div>" +
     "</div>" +
 
@@ -460,12 +609,14 @@ function renderMapPage() {
     '<div class="card"><div class="card-h"><b>190 关境风险分级</b><span>WORLD MAP</span><span class="sp"></span>' +
       '<div class="pills" id="mapPills">' + metrics.map((m, i) =>
         '<span class="pill' + (i === 0 ? " on" : "") + '" data-m="' + m[0] + '">' + m[1] + "</span>").join("") + "</div></div>" +
-      '<div class="map-wrap" id="bigMap">' + mapHTML({}) + "</div>" + legendHTML() +
-      '<div class="note" style="margin-top:8px">分级按各关境综合分的五档区间着色；切到单维时按该维自身分值重新分档。' +
+      '<div class="map-wrap" id="bigMap">' + mapHTML({}) + "</div>" +
+      '<div id="mapLegend">' + legendHTML("score") + "</div>" +
+      '<div class="note" style="margin-top:8px">分级按当期分位切分，切到单维时按该维自身分值重新算分位。' +
       "无面几何的城市国家与小岛以圆点标注位置，口径不因几何缺失而改变。</div></div>" +
 
-    '<div class="card" style="margin-top:10px"><div class="card-h"><b>分档统计</b><span>BY BAND</span></div>' +
-      bandStats() + "</div>";
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>分档统计</b><span>BY BAND</span>' +
+      '<span class="sp"></span><span class="nh">按分位档，非绝对阈值</span></div>' +
+      '<div id="mapStats">' + bandStats("score") + "</div></div>";
   $("#v-map").innerHTML = html;
   bindMap($("#bigMap"));
   $("#mapPills").addEventListener("click", (e) => {
@@ -473,37 +624,31 @@ function renderMapPage() {
     if (!p) return;
     $("#mapPills").querySelectorAll(".pill").forEach((x) => x.classList.remove("on"));
     p.classList.add("on");
-    $("#bigMap").innerHTML = mapHTML({ metric: p.dataset.m });
+    const m = p.dataset.m;
+    $("#bigMap").innerHTML = mapHTML({ metric: m });
     bindMap($("#bigMap"));
+    $("#mapLegend").innerHTML = legendHTML(m);
+    $("#mapStats").innerHTML = bandStats(m);
   });
 }
 
-function bandStats() {
+function bandStats(metric) {
   const order = ["极高", "较高", "中等", "较低", "极低", "无数据"];
-  const cnt = {}, avg = {};
+  const CN = { 极高: "#FF6B5E", 较高: "#FFA23C", 中等: "#FFD24A", 较低: "#46E0B8", 极低: "#3FD98B", 无数据: "#243743" };
+  const cnt = {}, list = {};
   S.snap.countries.forEach((c) => {
-    const n = c.score == null ? "无数据" : c.band.name;
+    const v = metric && metric !== "score" ? c.dims[metric] : c.score;
+    const n = v == null ? "无数据" : qBand(v, metric || "score").name;
     cnt[n] = (cnt[n] || 0) + 1;
-    if (c.score != null) (avg[n] = avg[n] || []).push(c.score);
-  });
-  const rows = order.filter((k) => cnt[k]).map((k) => {
-    const col = bandColor(bandOf(avg[k] ? avg[k][0] : null));
-    const c = { 极高: "#FF6B5E", 较高: "#FFA23C", 中等: "#FFD24A", 较低: "#46E0B8", 极低: "#2BB79C", 无数据: "#243743" }[k];
-    return '<tr><td><b style="color:' + c + '">' + k + "</b></td><td class='mono'>" + cnt[k] +
-      "</td><td class='mono'>" + ((cnt[k] / S.snap.countries.length) * 100).toFixed(1) + "%</td></tr>";
-  }).join("");
-  const list = {};
-  S.snap.countries.forEach((c) => {
-    const n = c.score == null ? "无数据" : c.band.name;
     (list[n] = list[n] || []).push(c.country);
   });
+  const total = S.snap.countries.length;
   return '<table class="tb"><thead><tr><th>档位</th><th>关境数</th><th>占比</th><th>代表关境</th></tr></thead><tbody>' +
-    order.filter((k) => cnt[k]).map((k) => {
-      const c = { 极高: "#FF6B5E", 较高: "#FFA23C", 中等: "#FFD24A", 较低: "#46E0B8", 极低: "#2BB79C", 无数据: "#243743" }[k];
-      return '<tr><td><b style="color:' + c + '">' + k + "</b></td><td class='mono'>" + cnt[k] +
-        "</td><td class='mono'>" + ((cnt[k] / S.snap.countries.length) * 100).toFixed(1) + "%</td><td>" +
-        list[k].slice(0, 10).join("、") + (list[k].length > 10 ? " 等" : "") + "</td></tr>";
-    }).join("") + "</tbody></table>";
+    order.filter((k) => cnt[k]).map((k) =>
+      '<tr><td><b style="color:' + CN[k] + '">' + k + "</b></td><td class='mono'>" + cnt[k] +
+      "</td><td class='mono'>" + ((cnt[k] / total) * 100).toFixed(1) + "%</td><td>" +
+      list[k].slice(0, 10).join("、") + (list[k].length > 10 ? " 等" : "") + "</td></tr>").join("") +
+    "</tbody></table>";
 }
 
 /* ── 国别页 ── */

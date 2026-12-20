@@ -101,8 +101,7 @@ b, strong { font-weight: 600; }
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .11);
   background:
-    linear-gradient(166deg, rgba(11, 37, 41, .76) 0%, rgba(6, 18, 23, .83) 46%, rgba(5, 14, 18, .90) 100%);
-  backdrop-filter: blur(18px) saturate(126%);
+    linear-gradient(166deg, rgba(9, 32, 37, .93) 0%, rgba(6, 18, 23, .95) 46%, rgba(4, 12, 16, .97) 100%);
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, .50),
     0 32px 84px rgba(0, 0, 0, .62),
@@ -152,8 +151,7 @@ b, strong { font-weight: 600; }
   gap: 3px;
   padding: 16px 0 18px;
   border-right: 1px solid rgba(255, 255, 255, .045);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .038), rgba(255, 255, 255, .008) 58%, rgba(0, 0, 0, .12));
-  backdrop-filter: blur(22px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .042), rgba(255, 255, 255, .010) 58%, rgba(0, 0, 0, .14));
 }
 
 .nav-logo {
@@ -237,8 +235,7 @@ b, strong { font-weight: 600; }
   gap: 18px;
   padding: 0 20px 0 24px;
   border-bottom: 1px solid rgba(255, 255, 255, .05);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .034), rgba(255, 255, 255, .006));
-  backdrop-filter: blur(18px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .042), rgba(255, 255, 255, .008));
   box-shadow: 0 1px 0 rgba(0, 0, 0, .30), inset 0 1px 0 rgba(255, 255, 255, .05);
 }
 
@@ -313,8 +310,7 @@ b, strong { font-weight: 600; }
   border-radius: var(--r-card);
   border: 1px solid rgba(255, 255, 255, .072);
   background:
-    linear-gradient(168deg, rgba(196, 250, 240, .072) 0%, rgba(255, 255, 255, .024) 46%, rgba(255, 255, 255, .010) 100%);
-  backdrop-filter: blur(16px) saturate(130%);
+    linear-gradient(168deg, rgba(196, 250, 240, .085) 0%, rgba(255, 255, 255, .030) 46%, rgba(255, 255, 255, .012) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, .105),
     inset 0 0 0 1px rgba(255, 255, 255, .014),
@@ -369,7 +365,9 @@ b, strong { font-weight: 600; }
 /* ── 数字卡 ── */
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr) 1.35fr; gap: 11px; margin-bottom: 11px; }
 
-.kpi { padding: 12px 15px 24px; display: flex; flex-direction: column; }
+/* 光从卡片里透出来：底边亮条加同色双层辉光，卡片不裁切 */
+.kpi { padding: 11px 15px 27px; display: flex; flex-direction: column; overflow: visible; }
+.kpi::before { content: none; }
 .kpi > .dim-bars { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 16px; align-content: space-between; }
 .kpi > .dim-bars .dim-b { grid-template-columns: 26px 1fr 24px; gap: 5px; font-size: 8.5px; }
 .kpi-lab {
@@ -391,15 +389,14 @@ b, strong { font-weight: 600; }
   position: absolute;
   left: 15px;
   right: 15px;
-  bottom: 11px;
-  height: 2.5px;
-  border-radius: 3px;
+  bottom: 9px;
+  height: 2px;
+  border-radius: 2px;
   background: rgba(255, 255, 255, .06);
-  overflow: hidden;
+  overflow: visible;
 }
 .kpi-bar div {
-  height: 100%; border-radius: 3px;
-  box-shadow: 0 0 12px currentColor, 0 0 4px currentColor;
+  height: 2px; border-radius: 2px;
 }
 
 .badge {
@@ -474,14 +471,15 @@ b, strong { font-weight: 600; }
 /* 地图悬浮提示 */
 .tip {
   position: fixed;
+  left: 0;
+  top: 0;
   z-index: 90;
   padding: 8px 10px;
   border-radius: 10px;
   font-size: 10.5px;
   line-height: 1.6;
   color: var(--txt);
-  background: rgba(6, 18, 24, .82);
-  backdrop-filter: blur(20px) saturate(140%);
+  background: rgba(6, 18, 24, .94);
   border: 1px solid rgba(124, 253, 230, .34);
   box-shadow: 0 10px 30px rgba(0, 0, 0, .58), 0 0 26px rgba(70, 224, 184, .16);
   pointer-events: none;
@@ -811,6 +809,47 @@ b, strong { font-weight: 600; }
 .ev-tf th:nth-child(4), .ev-tf td:nth-child(4) { width: 70px; white-space: nowrap; }
 .ev-tf th:nth-child(5), .ev-tf td:nth-child(5) { width: 106px; }
 .ev-tf th:nth-child(6), .ev-tf td:nth-child(6) { width: 36px; text-align: right; }
+
+/* ── 总览整屏：三段按比例分配，地图吃掉剩余空间，不出现整页滚动 ── */
+#v-overview.on {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  height: 100%;
+  min-height: 0;
+}
+#v-overview .kpis { flex: 0 0 auto; margin-bottom: 0; }
+#v-overview .ov-1 { flex: 1 1 auto; min-height: 0; margin-bottom: 0; }
+#v-overview .ov-1 > .card { display: flex; flex-direction: column; min-height: 0; }
+#v-overview .map-wrap { position: relative; flex: 1 1 auto; min-height: 0; }
+#v-overview .map-wrap .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#v-overview .legend { flex: 0 0 auto; }
+#v-overview .ov-2 { flex: 0 0 276px; margin-bottom: 0; }
+#v-overview .ov-2 > .card { min-height: 0; display: flex; flex-direction: column; }
+#v-overview .rank, #v-overview .health, #v-overview .tl { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+#v-overview .rank::-webkit-scrollbar, #v-overview .health::-webkit-scrollbar, #v-overview .tl::-webkit-scrollbar { width: 5px; }
+#v-overview .rank::-webkit-scrollbar-thumb, #v-overview .health::-webkit-scrollbar-thumb, #v-overview .tl::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .10); border-radius: 3px; }
+#v-overview .radar-box { flex: 1 1 auto; min-height: 0; }
+
+/* 演示数据角标：出现在任何含示意值的组件上 */
+.demo {
+  font-size: 8px; letter-spacing: .5px; padding: 1px 5px; border-radius: 3px;
+  color: #FFD24A; background: rgba(255, 210, 74, .13);
+  box-shadow: inset 0 0 0 1px rgba(255, 210, 74, .32);
+}
+.curve-box { flex: 1 1 auto; min-height: 70px; display: flex; align-items: stretch; }
+.curve-svg { display: block; width: 100%; height: 100%; min-height: 70px; overflow: visible; }
+.curve-foot { display: flex; align-items: center; justify-content: space-between; font-size: 9px; color: var(--mute); margin-top: 4px; }
+.kpi-spark { display: block; width: 100%; height: 26px; overflow: visible; }
+.kpi-delta { font-size: 9.5px; color: var(--cy-hi); letter-spacing: .3px; font-variant-numeric: tabular-nums; }
+.kpi-lab .sp { flex: 1; }
+.kpi-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+.kpi-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.kpi-side .kpi-spark { width: 66px; height: 26px; }
+.kpi-side .demo { font-size: 8px; padding: 0 4px; letter-spacing: .3px; }
+
+#ctyDetail .tb th { white-space: nowrap; }
+#ctyDetail .tb td:first-child { width: 44px; }
 
 @media (max-width: 1400px) {
   .kpis { grid-template-columns: repeat(4, 1fr); }
