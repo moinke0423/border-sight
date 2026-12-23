@@ -125,16 +125,23 @@ function bindMapZoom() {
     return w ? w.querySelector("svg.map-svg") : null;
   };
 
+  /* 滚轮直接缩放：鼠标放在地图上，向上滚放大、向下滚缩小，不必按 Ctrl。
+     只认纵向滚动，触摸板的横向滑动仍然交还给页面。 */
   document.addEventListener("wheel", (e) => {
     const svg = pickSvg(e.target);
-    if (!svg || !e.ctrlKey) return;
+    if (!svg) return;
+    if (!e.deltaY) return;
+    const st0 = get(svg);
+    /* 已经是原始比例还继续往下滚，说明用户想滚页面，交还给浏览器 */
+    if (e.deltaY > 0 && st0.z <= 1.002) return;
     e.preventDefault();
     const r = svg.getBoundingClientRect();
     const mx = ((e.clientX - r.left) / r.width) * 100;
     const my = ((e.clientY - r.top) / r.height) * 100;
     const st = get(svg);
-    st.z = Math.min(4, Math.max(1, st.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
-    if (st.z <= 1.002) st.z = 1;
+    const step = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    st.z = Math.min(6, Math.max(1, st.z * step));
+    if (st.z <= 1.002) { st.z = 1; st.dx = 0; st.dy = 0; }
     ST.set(svg, st);
     svg.style.transformOrigin = mx.toFixed(1) + "% " + my.toFixed(1) + "%";
     paint(svg, st);
@@ -246,9 +253,23 @@ function ensureRendered(p) {
 }
 
 /* ── 通用图元 ── */
+/* 六维雷达：网格淡青，多边形按每一维自己的档位分色，顶点与轴标签同色 */
+/* 六维专用热力色：从青绿（弱维）经黄、橙到橙红（强维）连续过渡。
+   只用于六维雷达与它的六条进度条，让"强维暖、弱维冷"一眼看出，不再是一整片同色。 */
+const DIM_STOPS = [[44, [43, 184, 143]], [56, [64, 224, 176]], [64, [239, 208, 78]],
+                   [71, [240, 160, 48]], [80, [242, 96, 80]]];
+function dimHeat(v) {
+  v = v == null ? 0 : Math.max(0, Math.min(100, v));
+  let i = 0;
+  while (i < DIM_STOPS.length - 2 && v > DIM_STOPS[i + 1][0]) i++;
+  const a = DIM_STOPS[i], b = DIM_STOPS[i + 1];
+  const t = b[0] === a[0] ? 0 : Math.max(0, Math.min(1, (v - a[0]) / (b[0] - a[0])));
+  return "rgb(" + a[1].map((x, k) => Math.round(x + (b[1][k] - x) * t)).join(",") + ")";
+}
+const DIM_SHORT = { D1: "合规", D2: "地缘", D3: "出口", D4: "物流", D5: "合同", D6: "资本" };
 function radarSVG(vals, size) {
   const R = (size || 150) / 2;
-  const cx = R, cy = R, r = R - 26;
+  const cx = R, cy = R, r = R - 32;
   const n = DKEYS.length;
   const pt = (i, k) => {
     const a = (Math.PI * 2 * i) / n - Math.PI / 2;
@@ -266,22 +287,35 @@ function radarSVG(vals, size) {
   });
   const valsArr = DKEYS.map((k) => (vals[k] == null ? 0 : Math.max(0, Math.min(100, vals[k]))));
   const kOf = (v) => 0.42 + 0.58 * (v / 100);
-  const poly = valsArr.map((v, i) => pt(i, kOf(v)).map((x) => x.toFixed(1)).join(",")).join(" ");
+  const ring = valsArr.map((v, i) => pt(i, kOf(v)));
+  const poly = ring.map((p) => p.map((x) => x.toFixed(1)).join(",")).join(" ");
   g += '<defs><radialGradient id="rgF" cx="50%" cy="50%" r="56%">' +
-    '<stop offset="0%" stop-color="#8CF3DC" stop-opacity=".26"/><stop offset="64%" stop-color="#3FD9B0" stop-opacity=".12"/>' +
-    '<stop offset="100%" stop-color="#3FD9B0" stop-opacity=".035"/></radialGradient></defs>';
-  g += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .98).toFixed(1) + '" fill="#3FD9B0" fill-opacity=".018"/>';
-  g += '<polygon points="' + poly + '" fill="url(#rgF)" stroke="#8CF3DC" stroke-width="1.45" stroke-linejoin="round" ' +
-    'style="filter:drop-shadow(0 0 9px rgba(70,224,184,.50))"/>';
-  valsArr.forEach((v, i) => {
-    const p = pt(i, kOf(v));
-    g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.7" fill="#8CF3DC" fill-opacity=".18"/>' +
-      '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="1.7" fill="#EAFFFA"/>';
-  });
+    '<stop offset="0%" stop-color="#A8F2DE" stop-opacity=".34"/><stop offset="64%" stop-color="#5FD5BE" stop-opacity=".17"/>' +
+    '<stop offset="100%" stop-color="#3FD9B0" stop-opacity=".07"/></radialGradient></defs>';
+  g += '<polygon points="' + poly + '" fill="url(#rgF)" stroke="none"/>';
+  /* 六条边按两端平均分取档位色，形成多色闭环 */
   DKEYS.forEach((k, i) => {
-    const p = pt(i, 1.2);
-    g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 2.6).toFixed(1) +
-      '" fill="#6E8A99" font-size="7" letter-spacing=".3" text-anchor="middle">' + k + "</text>";
+    const a = ring[i], b = ring[(i + 1) % n];
+    const mid = (valsArr[i] + valsArr[(i + 1) % n]) / 2;
+    const c = dimHeat(mid);
+    g += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) +
+      '" y2="' + b[1].toFixed(1) + '" stroke="' + c + '" stroke-width="1.7" stroke-linecap="round" ' +
+      'style="filter:drop-shadow(0 0 5px ' + c + 'cc)"/>';
+  });
+  ring.forEach((p, i) => {
+    const c = dimHeat(valsArr[i]);
+    g += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.8" fill="' + c +
+      '" fill-opacity=".30"/><circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="2.1" fill="' + c + '"/>';
+  });
+  /* 轴标签两行：第一行 D1，第二行维度简称，颜色跟档位 */
+  DKEYS.forEach((k, i) => {
+    const p = pt(i, 1.32);
+    const c = dimHeat(valsArr[i]);
+    const anchor = "middle";
+    g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 1.5).toFixed(1) + '" fill="#7C93A0" font-size="6.4" ' +
+      'letter-spacing=".4" text-anchor="' + anchor + '">' + k + "</text>" +
+      '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 7).toFixed(1) + '" fill="' + c + '" font-size="8.2" ' +
+      'font-weight="700" letter-spacing=".2" text-anchor="' + anchor + '">' + DIM_SHORT[k] + "</text>";
   });
   return '<svg class="radar-svg" viewBox="0 0 ' + R * 2 + " " + R * 2 + '">' + g + "</svg>";
 }
@@ -374,7 +408,9 @@ function tintDark(hex, w, base) {
 function mapHTML(opts) {
   opts = opts || {};
   const metric = opts.metric || "score";
-  const vb = opts.fit === "slice" ? "0 26 1000 356" : "0 0 1000 404";
+  /* 完整世界：0–1000 × 0–500 覆盖南北纬 90 度，南极洲（y≈488）与南美南端都在框内，
+     不会出现"大陆被边缘切断"。初始不缩放时整幅完整可见，超出部分靠拖拽与缩放看。 */
+  const vb = "0 0 1000 500";
   /* 背景层：深底 + 经纬网，单独一张 svg 绝对定位铺满整框。
      地图层缩放拖拽时只动 .map-svg，背景原地不动。 */
   const bgDefs = '<defs>' +
@@ -387,9 +423,9 @@ function mapHTML(opts) {
       '<stop offset="100%" stop-color="#3FD9B0" stop-opacity="0"/>' +
     '</radialGradient>' +
     "</defs>";
-  let bg = '<rect x="0" y="0" width="1000" height="404" fill="url(#sea)"/>' +
-    '<rect x="0" y="0" width="1000" height="404" fill="url(#seaGlow)"/>';
-  const bgSVG = '<svg class="map-bg" viewBox="0 0 1000 404" preserveAspectRatio="none" aria-hidden="true">' +
+  let bg = '<rect x="0" y="0" width="1000" height="500" fill="url(#sea)"/>' +
+    '<rect x="0" y="0" width="1000" height="500" fill="url(#seaGlow)"/>';
+  const bgSVG = '<svg class="map-bg" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">' +
     bgDefs + bg + "</svg>";
   let g = "";
 
@@ -664,22 +700,24 @@ function renderOverview() {
 
     '<div class="ov-1">' +
       '<div class="card"><div class="card-h"><b>国别风险分级</b><span>EQUAL EARTH · 190 国</span>' +
-        '<span class="sp"></span><span class="nh">悬停看分值 · 拖动平移 · Ctrl+滚轮缩放 · 双击复位</span></div>' +
+        '<span class="sp"></span><span class="nh">悬停看分值 · 拖动平移 · 滚轮缩放 · 双击复位</span></div>' +
         '<div class="map-wrap" id="ovMap">' + mapHTML({fit: "slice"}) + '</div>' + legendHTML() + '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
-        '<span class="nh">近 ' + TLN + ' / ' + (S.rules.rules.filter((r) => r.effective_from).length) + ' 条 · 按生效日倒序</span></div>' +
-        '<div class="tl">' + todayTimeline(TLN) + '</div>' +
+        '<span class="nh">全部 ' + S.rules.rules.filter((r) => r.effective_from).length + ' 条 · 按生效日倒序 · 可滚动</span></div>' +
+        '<div class="tl" id="effList">' + todayTimeline(0) + '</div>' +
       "</div>" +
     "</div>" +
 
     '<div class="ov-2">' +
       '<div class="card"><div class="card-h"><b>六维雷达</b><span>COMPOSITE ' + num(idx.global) + '</span></div>' +
-        '<div class="radar-box">' + radarSVG(dimAvg, 168) +
+        '<div class="radar-box">' + radarSVG(dimAvg, 204) +
           '<div class="radar-legend">' + DKEYS.map((k) =>
-            '<div class="rl-i"><span>' + DIM[k].n.replace("出口管制与两用物项", "出口管制") + '</span>' +
-            '<span class="rl-track"><i style="width:' + num(dimAvg[k]) + '%;background:' + bandColor(bandOf(dimAvg[k])) + '"></i></span>' +
+            '<div class="rl-i"><span class="rl-k">' + k + '</span>' +
+            '<span class="rl-n">' + esc(DIM[k].n.replace("出口管制与两用物项", "出口管制").replace("资本与结算", "资本结算")) + '</span>' +
+            '<span class="rl-track"><i style="width:' + num(dimAvg[k]) + '%;background:' +
+              dimHeat(dimAvg[k]) + ";box-shadow:0 0 9px " + dimHeat(dimAvg[k]) + '"></i></span>' +
             '<b>' + num(dimAvg[k]) + '</b></div>').join("") + "</div></div>" +
-        '<div class="note" style="margin-top:4px">最高 ' + hiDim(dimAvg) + "，最低 " + loDim(dimAvg) + "。</div></div>" +
+        '<div class="rd-foot"><span>最强 · ' + hiDim(dimAvg) + '</span><span>最弱 · ' + loDim(dimAvg) + '</span></div></div>' +
       '<div class="card"><div class="card-h"><b>国家风险排序</b><span>0–100 · 由高到低</span><span class="sp"></span>' +
         '<span class="nh">共 ' + S.sorted.length + ' 个关境 · 滚轮或拖滚动条</span></div>' +
         '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
@@ -837,8 +875,9 @@ function loDim(a) {
 }
 
 function todayTimeline(limit) {
-  const rs = S.rules.rules.filter((r) => r.effective_from)
-    .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1)).slice(0, limit || 7);
+  const all = S.rules.rules.filter((r) => r.effective_from)
+    .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1));
+  const rs = limit ? all.slice(0, limit) : all;
   return rs.map((r) => {
     const d = String(r.effective_from);
     const t = d.length >= 10 ? d.slice(5, 7) + "." + d.slice(8, 10) : d;
