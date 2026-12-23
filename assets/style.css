@@ -321,8 +321,9 @@ b, strong { font-weight: 600; }
   --tint2: 0, 198, 255;
   --ti: .13;
   background:
-    radial-gradient(138% 106% at 3% -14%, rgba(var(--tint), var(--ti)), rgba(var(--tint), .052) 46%, rgba(var(--tint), 0) 80%),
-    radial-gradient(96% 74% at 104% 106%, rgba(var(--tint2), calc(var(--ti) * .62)), rgba(var(--tint2), 0) 64%),
+    radial-gradient(80% 114% at 0% -8%, rgba(var(--tint), calc(var(--ti) * 1.28)), rgba(var(--tint), calc(var(--ti) * .17)) 44%, rgba(var(--tint), 0) 76%),
+    radial-gradient(188% 214% at 7% -40%, rgba(var(--tint), calc(var(--ti) * .44)), rgba(var(--tint), .018) 62%, rgba(var(--tint), 0) 90%),
+    radial-gradient(110% 84% at 102% 104%, rgba(var(--tint2), calc(var(--ti) * .48)), rgba(var(--tint2), 0) 68%),
     linear-gradient(168deg, rgba(150, 250, 232, .030) 0%, rgba(160, 240, 226, .010) 46%, rgba(255, 255, 255, .006) 100%);
   /* --ea/--eb：描边渐变两端主色；--eg：外侧泛光 */
   --ea: rgba(0, 255, 163, .58);
@@ -375,17 +376,17 @@ b, strong { font-weight: 600; }
 }
 
 /* 卡片各自主色：描边色对 + 卡内渐变光色对 */
-.ov-1 > .card:first-child { --tint: 0, 255, 163; --tint2: 255, 140, 60; --ti: .045;
+.ov-1 > .card:first-child { --tint: 0, 255, 163; --tint2: 255, 140, 60; --ti: .085;
   --ea: rgba(255, 106, 0, .54); --eb: rgba(0, 255, 163, .42); --eg: rgba(255, 140, 60, .13); }
-.ov-side { --tint: 0, 198, 255; --tint2: 255, 210, 74; --ti: .17;
+.ov-side { --tint: 0, 198, 255; --tint2: 255, 210, 74; --ti: .27;
   --ea: rgba(0, 198, 255, .40); --eb: rgba(255, 210, 74, .22); --eg: rgba(0, 198, 255, .12); }
-.ov-2 > .card:nth-child(1) { --tint: 255, 179, 71; --tint2: 255, 210, 74; --ti: .155;
+.ov-2 > .card:nth-child(1) { --tint: 255, 179, 71; --tint2: 255, 210, 74; --ti: .26;
   --ea: rgba(255, 179, 71, .44); --eb: rgba(255, 210, 74, .18); --eg: rgba(255, 179, 71, .12); }
-.ov-2 > .card:nth-child(2) { --tint: 255, 106, 94; --tint2: 255, 140, 40; --ti: .155;
+.ov-2 > .card:nth-child(2) { --tint: 255, 106, 94; --tint2: 255, 140, 40; --ti: .26;
   --ea: rgba(255, 106, 94, .44); --eb: rgba(255, 106, 0, .20); --eg: rgba(255, 106, 94, .12); }
-.ov-2 > .card:nth-child(3) { --tint: 0, 255, 163; --tint2: 0, 198, 255; --ti: .155;
+.ov-2 > .card:nth-child(3) { --tint: 0, 255, 163; --tint2: 0, 198, 255; --ti: .26;
   --ea: rgba(0, 255, 163, .42); --eb: rgba(0, 198, 255, .18); --eg: rgba(0, 255, 163, .12); }
-#v-map .card:first-child { --tint: 0, 255, 163; --tint2: 255, 140, 60; --ti: .035;
+#v-map .card:first-child { --tint: 0, 255, 163; --tint2: 255, 140, 60; --ti: .075;
   --ea: rgba(255, 106, 0, .50); --eb: rgba(0, 255, 163, .40); --eg: rgba(255, 140, 60, .12); }
 
 .card-h {
@@ -405,13 +406,13 @@ b, strong { font-weight: 600; }
 /* ── 数字卡 ── */
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr) 1.22fr; gap: 11px; margin-bottom: 11px; grid-auto-rows: minmax(96px, auto); }
 
-.kpis > .kpi:nth-child(1) { --tint: 0, 255, 163; --tint2: 0, 143, 122; --ti: .195;
+.kpis > .kpi:nth-child(1) { --tint: 0, 255, 163; --tint2: 0, 143, 122; --ti: .30;
   --ea: rgba(0, 255, 163, .50); --eb: rgba(0, 143, 122, .30); --eg: rgba(0, 255, 163, .14); }
-.kpis > .kpi:nth-child(2) { --tint: 0, 198, 255; --tint2: 0, 114, 255; --ti: .195;
+.kpis > .kpi:nth-child(2) { --tint: 0, 198, 255; --tint2: 0, 114, 255; --ti: .30;
   --ea: rgba(0, 198, 255, .50); --eb: rgba(0, 114, 255, .28); --eg: rgba(0, 198, 255, .13); }
-.kpis > .kpi:nth-child(3) { --tint: 138, 43, 226; --tint2: 75, 0, 130; --ti: .195;
+.kpis > .kpi:nth-child(3) { --tint: 138, 43, 226; --tint2: 75, 0, 130; --ti: .30;
   --ea: rgba(138, 43, 226, .48); --eb: rgba(75, 0, 130, .36); --eg: rgba(138, 43, 226, .13); }
-.kpis > .kpi:nth-child(4) { --tint: 255, 179, 71; --tint2: 255, 106, 0; --ti: .195;
+.kpis > .kpi:nth-child(4) { --tint: 255, 179, 71; --tint2: 255, 106, 0; --ti: .30;
   --ea: rgba(255, 179, 71, .50); --eb: rgba(255, 106, 0, .30); --eg: rgba(255, 160, 48, .14); }
 
 /* KPI 行右侧的 30 日曲线：不套卡片，直接浮在背景上 */
@@ -432,16 +433,11 @@ b, strong { font-weight: 600; }
 .kt-curve svg { display: block; width: 100%; height: 30px; overflow: visible; }
 .kt-foot { display: flex; justify-content: space-between; font-size: 8.5px; color: #4F6E6A; margin-top: 2px; }
 
-/* 右侧卡的维度分布条 */
+/* 右侧卡：最近生效时间线铺满整列 */
 .ov-side { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
-.ov-side .tl { flex: 0 0 auto; gap: 12px; }
-.ov-side .tl-i { padding: 3px 0; }
-.ov-side .dimdist { margin-top: 0; padding-top: 12px; }
-.dimdist { display: flex; flex-direction: column; gap: 7px; }
-.dd-row { display: grid; grid-template-columns: 96px 1fr 24px; gap: 9px; align-items: center; font-size: 10.5px; color: #93B3AE; }
-.dd-track { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .05); overflow: hidden; }
-.dd-track i { display: block; height: 6px; border-radius: 3px; box-shadow: 0 0 9px currentColor; opacity: .92; }
-.dd-row u { text-align: right; font-family: var(--mono); color: #CBE8E2; font-size: 10.5px; }
+.ov-side .tl { flex: 1 1 auto; min-height: 0; gap: 0; justify-content: space-between; padding-bottom: 1px; }
+.ov-side .tl-i { padding: 2px 0; }
+.ov-side .tl-i p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* 光从卡片里透出来：底边亮条加同色双层辉光，卡片不裁切 */
 .kpi { padding: 8px 15px 15px; display: flex; flex-direction: column; justify-content: space-between; overflow: visible; }
@@ -513,13 +509,25 @@ b, strong { font-weight: 600; }
 
 /* ── 总览网格 ── */
 .ov-1 { display: grid; grid-template-columns: 1fr 428px; gap: 11px; margin-bottom: 11px; }
+/* 地图卡：头 / 地图 / 图例 三段，图例压到卡片下边缘 */
+.ov-1 > .card:first-child { display: grid; grid-template-rows: auto 1fr auto; padding-bottom: 9px; }
+.ov-1 > .card:first-child .map-wrap { display: flex; align-items: center; }
+.ov-1 > .card:first-child .legend { padding-top: 5px; margin-top: 0; }
 .ov-1 > .card:last-child { display: flex; flex-direction: column; }
 .ov-1 > .card:last-child > .dim-bars { flex: 1; justify-content: space-around; }
 .ov-2 { display: grid; grid-template-columns: 0.9fr 1.06fr 452px; gap: 11px; }
 
 /* ── 地图 ── */
+/* 背景层（深底 + 经纬网）绝对定位铺满整框，缩放拖拽只动 .map-svg，背景原地不动 */
 .map-wrap { position: relative; overflow: hidden; contain: paint; }
-.map-svg { display: block; width: 100%; height: auto; transition: transform .12s var(--ease); }
+.map-bg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+/* 暗角压在图层之上、背景之下的视觉平衡：固定不随地图位移 */
+.map-wrap::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 20px 34px -20px rgba(4, 8, 10, .62), inset 0 -22px 34px -22px rgba(4, 8, 10, .66),
+              inset 26px 0 40px -30px rgba(4, 8, 10, .55), inset -26px 0 40px -30px rgba(4, 8, 10, .55);
+}
+.map-svg { position: relative; display: block; width: 100%; height: auto; flex: 0 0 auto; transition: transform .12s var(--ease); }
 .map-svg path { cursor: pointer; }
 .map-svg path:hover { filter: brightness(1.45); }
 .map-svg circle[data-c] { cursor: pointer; }
@@ -935,7 +943,7 @@ b, strong { font-weight: 600; }
 #v-overview .ov-2 { flex: 0 0 192px; margin-bottom: 0; }
 #v-overview .ov-2 > .card { min-height: 0; display: flex; flex-direction: column; }
 #v-overview .rank, #v-overview .health { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
-#v-overview .ov-side .tl { flex: 0 0 auto; overflow: visible; }
+#v-overview .ov-side .tl { flex: 1 1 auto; overflow: hidden; }
 #v-overview .rank::-webkit-scrollbar, #v-overview .health::-webkit-scrollbar { width: 5px; }
 #v-overview .rank::-webkit-scrollbar-thumb, #v-overview .health::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .10); border-radius: 3px; }
 #v-overview .radar-box { flex: 1 1 auto; min-height: 0; }
@@ -1006,7 +1014,8 @@ b, strong { font-weight: 600; }
   .kpi-d { font-size: 9px; letter-spacing: .2px; }
   .kpi-delta { font-size: 9.5px; }
   .kpis { grid-template-columns: repeat(4, 1fr) 1.08fr; gap: 9px; }
-  .kpi-bar { left: 12px; right: 12px; }`n  .legend { font-size: 10px; gap: 8px 11px; }
+  .kpi-bar { left: 12px; right: 12px; }
+  .legend { font-size: 10px; gap: 8px 11px; }
   .ov-1 { grid-template-columns: 1fr 358px; gap: 9px; }
   .ov-2 { grid-template-columns: 0.9fr 1.02fr 384px; gap: 9px; }
   .top-brand b { font-size: 18px; letter-spacing: 2.6px; }
@@ -1017,16 +1026,13 @@ b, strong { font-weight: 600; }
 
 @media (max-height: 840px) {
   #v-overview.on { min-height: auto; }
-  #v-overview .map-wrap { flex: 0 0 214px; }
+  #v-overview .ov-1 > .card:first-child { grid-template-rows: auto 214px auto; }
   #v-overview .ov-2 { flex: 0 0 214px; min-height: 0; }
-  #v-overview .legend { margin-top: 6px; font-size: 10.5px; gap: 13px; }
+  #v-overview .legend { margin-top: 0; padding-top: 4px; font-size: 10.5px; gap: 13px; }
   #v-overview .rank { gap: 2px; }
   #v-overview .rank-i { padding: 2px 5px; }
   #v-overview .radar-box { flex: 0 0 auto; }
-  #v-overview .ov-side .tl { flex: 0 0 auto; gap: 4px; }
-  .ov-side .tl-i { padding: 2px 0; }
-  .dimdist { gap: 3px; margin-top: 7px !important; padding-top: 0 !important; }
-  .dd-row { grid-template-columns: 86px 1fr 20px; gap: 6px; font-size: 9.5px; }
-  .dd-track { height: 5px; }
-  .dd-track i { height: 5px; }
+  #v-overview .ov-side .tl { flex: 1 1 auto; gap: 0; }
+  .ov-side .tl-i { padding: 1px 0; }
+  .ov-side .tl-i p { -webkit-line-clamp: 2; font-size: 10.5px; line-height: 1.45; }
 }

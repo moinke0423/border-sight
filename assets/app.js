@@ -347,33 +347,34 @@ function mapHTML(opts) {
   opts = opts || {};
   const metric = opts.metric || "score";
   const vb = opts.fit === "slice" ? "0 26 1000 356" : "0 0 1000 404";
-  let g = '<defs>' +
+  /* 背景层：深底 + 经纬网，单独一张 svg 绝对定位铺满整框。
+     地图层缩放拖拽时只动 .map-svg，背景原地不动。 */
+  const bgDefs = '<defs>' +
     '<radialGradient id="sea" cx="48%" cy="42%" r="78%">' +
-      '<stop offset="0%" stop-color="#0A1418"/><stop offset="52%" stop-color="#080E12"/><stop offset="100%" stop-color="#06090D"/>' +
+      '<stop offset="0%" stop-color="#0B1A1E"/><stop offset="52%" stop-color="#081114"/><stop offset="100%" stop-color="#050A0D"/>' +
     '</radialGradient>' +
     '<radialGradient id="seaGlow" cx="50%" cy="44%" r="60%">' +
-      '<stop offset="0%" stop-color="#3FD9B0" stop-opacity=".085"/>' +
-      '<stop offset="56%" stop-color="#3FD9B0" stop-opacity=".026"/>' +
+      '<stop offset="0%" stop-color="#3FD9B0" stop-opacity=".11"/>' +
+      '<stop offset="56%" stop-color="#3FD9B0" stop-opacity=".034"/>' +
       '<stop offset="100%" stop-color="#3FD9B0" stop-opacity="0"/>' +
     '</radialGradient>' +
-    '<linearGradient id="vign" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#06090D" stop-opacity=".34"/>' +
-      '<stop offset="26%" stop-color="#06090D" stop-opacity="0"/>' +
-      '<stop offset="76%" stop-color="#06090D" stop-opacity="0"/>' +
-      '<stop offset="100%" stop-color="#06090D" stop-opacity=".40"/>' +
-    '</linearGradient>' +
     "</defs>";
-  g += '<rect x="0" y="0" width="1000" height="404" fill="url(#sea)"/>';
-  g += '<rect x="0" y="0" width="1000" height="404" fill="url(#seaGlow)"/>';
-  // 经纬网：淡青细线，给地图一层全息底纹
+  let bg = '<rect x="0" y="0" width="1000" height="404" fill="url(#sea)"/>' +
+    '<rect x="0" y="0" width="1000" height="404" fill="url(#seaGlow)"/>';
+  // 经纬网：30 度一格，画在背景层，不随地图缩放平移
   for (let lo = -150; lo < 180; lo += 30) {
     const x = ((lo + 180) / 360) * 1000;
-    g += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="404" stroke="#7CFDE6" stroke-opacity=".075" stroke-width=".5"/>';
+    bg += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="404" stroke="#7CFDE6" stroke-opacity="' +
+      (lo === 0 ? ".34" : ".20") + '" stroke-width=".75"/>';
   }
   for (let la = -60; la <= 60; la += 30) {
     const y = ((90 - la) / 180) * 500;
-    g += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity=".075" stroke-width=".5"/>';
+    bg += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity="' +
+      (la === 0 ? ".34" : ".20") + '" stroke-width=".75"/>';
   }
+  const bgSVG = '<svg class="map-bg" viewBox="0 0 1000 404" preserveAspectRatio="none" aria-hidden="true">' +
+    bgDefs + bg + "</svg>";
+  let g = "";
 
   // 陆地：暗填充保色相，亮描边加三层光晕，让轮廓在深底上散出淡淡的光
   const QBASE = {
@@ -405,7 +406,7 @@ function mapHTML(opts) {
       '" stroke-width="' + k.sw + '" stroke-opacity="' + k.so + '" stroke-linejoin="round" data-iso="' + iso3 + '"' +
       (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
-  g += '<rect x="0" y="0" width="1000" height="404" fill="url(#vign)" pointer-events="none"/>';
+  g += '<rect x="0" y="0" width="1000" height="404" fill="none" pointer-events="none"/>';
   Object.keys(S.dots).forEach((iso3) => {
     const c = S.byIso[iso3];
     if (!c) return;
@@ -432,7 +433,7 @@ function mapHTML(opts) {
       '<text x="' + (x + 4.6) + '" y="' + (y + 2.4) + '" fill="#EAFBF6" font-size="6.6" font-weight="700" ' +
       'letter-spacing=".5">' + a3 + "</text></g>";
   });
-  return '<svg class="map-svg" viewBox="' + vb + '" preserveAspectRatio="' +
+  return bgSVG + '<svg class="map-svg" viewBox="' + vb + '" preserveAspectRatio="' +
     "xMidYMid meet" +
     '" data-metric="' + metric + '">' + g + "</svg>";
 }
@@ -485,7 +486,7 @@ function qBand(v, metric) {
    tooltip 用 transform 移动，避免逐帧触发重排。 */
 function bindMap(root) {
   const tp = $("#tip");
-  const svg = root.querySelector("svg");
+  const svg = root.querySelector("svg.map-svg");
   if (!svg || svg.dataset.bound) return;
   svg.dataset.bound = "1";
   let cur = "";
@@ -570,9 +571,8 @@ function renderOverview() {
   }));
 
   const top = S.sorted.slice(0, 8);
-  /* 矮屏折叠右列时间线条数，避免把维度分布挤出卡外 */
-  const TLN = (window.innerWidth <= 1520 || window.innerHeight <= 840) ? 3 : 7;
-  const maxH = Math.max(1, ...DKEYS.map((k) => ruleHits[k] || 0));
+  /* 右列只放时间线：按可用高度铺满整列，矮屏少放几条 */
+  const TLN = window.innerHeight <= 840 ? 8 : window.innerHeight <= 960 ? 11 : 12;
   const nA = S.snap.countries.filter((c) => c.tier === "A").length;
   const nB = S.snap.countries.filter((c) => c.tier === "B").length;
   const bar = (c1, c2, col) =>
@@ -628,13 +628,6 @@ function renderOverview() {
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
         '<span class="nh">近 ' + TLN + ' / ' + (S.rules.rules.filter((r) => r.effective_from).length) + ' 条 · 按生效日倒序</span></div>' +
         '<div class="tl">' + todayTimeline(TLN) + '</div>' +
-        '<div class="card-h" style="margin:12px 0 6px"><b>按维度分布</b><span>BY DIM</span>' +
-          '<span class="sp"></span><span class="nh">规则命中条数</span></div>' +
-        '<div class="dimdist">' + DKEYS.map((k) =>
-          '<div class="dd-row"><span>' + k + " " + DIM[k].n.replace("出口管制与两用物项", "出口管制") + '</span>' +
-          '<span class="dd-track"><i style="width:' + Math.max(4, (ruleHits[k] || 0) / maxH * 100).toFixed(0) + "%;background:" +
-          bandColor(bandOf(dimAvg[k])) + '"></i></span>' +
-          '<u>' + (ruleHits[k] || 0) + "</u></div>").join("") + '</div>' +
       "</div>" +
     "</div>" +
 
