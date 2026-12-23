@@ -1,30 +1,56 @@
 name: daily-update
 
+# 每天北京时间 06:00（UTC 22:00 前一天）抓一次，抓完重编译、重算分、发布快照。
+# 手动跑：仓库 Actions 页 → daily-update → Run workflow。
 on:
-  # schedule:
-  #   - cron: "0 18 * * *"
+  schedule:
+    - cron: "0 22 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# 不让两次运行叠在一起抢同一个 ref
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - run: pip install requests lxml pdfplumber
-      - run: python pipe/run_all.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: raw
-          path: data/raw
-      - run: |
+
+      # 单源失败不算整轮失败（fetch 会沿用上次成功值），只有全源都取不到才返回非零
+      - name: 跑管道（抓取→解析→比对→编译→重算→发布）
+        run: python pipe/run_all.py
+
+      - name: 提交当天快照
+        run: |
           git config user.name  border-sight-bot
           git config user.email bot@users.noreply.github.com
-          git add data/snapshot.json data/snapshot data/changelog.json
-          git diff --staged --quiet || git commit -m "data: snapshot $(date -u +%F)"
-          git push
+          git add data
+          if git diff --staged --quiet; then
+            echo "今天没有变化，不提交"
+          else
+            git commit -m "data: daily snapshot $(TZ=Asia/Shanghai date +%F)"
+            git push
+          fi
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw-${{ github.run_id }}
+          path: |
+            data/raw/*/fetch_report.json
+            data/raw/*/*.meta.json
+          retention-days: 7

@@ -1,7 +1,15 @@
-data/raw/
 data/annual/
 data/snapshot.json.bak
 __pycache__/
 *.pyc
 
 *.bak.*
+
+# 抓回来的原始文件不入库（ofac 单份 5.8MB，每天一份会撑爆仓库）
+data/raw/**
+# 但解析后的条目清单要入库：第二天比对、跨环境回退都靠它，约 180KB/天
+!data/raw/
+!data/raw/*/
+!data/raw/*/parsed.json
+!data/raw/*/diff.json
+!data/raw/*/fetch_report.json

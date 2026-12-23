@@ -1,0 +1,61 @@
+{
+  "day": "2026-12-19",
+  "fetched_at": "2026-12-19T21:33:16+0800",
+  "total": 3,
+  "ok": 2,
+  "fail": 1,
+  "items": [
+    {
+      "id": "ustr301",
+      "name": "USTR Section 301 调查",
+      "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations",
+      "fetched_at": "2026-12-19T21:12:44+0800",
+      "http": 200,
+      "ok": true,
+      "bytes": 39662,
+      "sha256": "f137ed56154b5fcdde7fb6be3135c4e4b5bd92d31738e4a10d54e6a66da8418b",
+      "etag": "\"1797685514-gzip\"",
+      "last_modified": "Sat, 19 Dec 2026 13:05:14 GMT",
+      "reused": false,
+      "stale_hours": 0,
+      "prev_day": null,
+      "attempts": 1,
+      "note": ""
+    },
+    {
+      "id": "ofac_sdn",
+      "name": "OFAC 特别指定国民与被封锁人员名单",
+      "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
+      "fetched_at": "2026-12-19T21:20:51+0800",
+      "http": 200,
+      "ok": true,
+      "bytes": 5873521,
+      "sha256": "067395a42033cca889fc746155a93f79a566d625c94673ae0e34c12714ceb0f8",
+      "etag": "\"9674ac33ce9c23a5b9e8d32bb2e8ca5f\"",
+      "last_modified": "Fri, 18 Dec 2026 16:32:31 GMT",
+      "reused": false,
+      "stale_hours": 0,
+      "prev_day": null,
+      "attempts": 2,
+      "note": ""
+    },
+    {
+      "id": "fcc_covered",
+      "name": "FCC 涵盖清单",
+      "url": "https://www.fcc.gov/supplychain/coveredlist",
+      "fetched_at": "2026-12-19T21:33:16+0800",
+      "http": null,
+      "ok": false,
+      "bytes": 0,
+      "sha256": null,
+      "etag": null,
+      "last_modified": null,
+      "reused": false,
+      "stale_hours": null,
+      "prev_day": null,
+      "attempts": 3,
+      "error": "RuntimeError: HTTP 403",
+      "note": "从未成功取到，进待核"
+    }
+  ]
+}

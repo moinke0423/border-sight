@@ -318,6 +318,7 @@ const SPARK_DEMO = {
   global30: [61.2, 61.0, 61.4, 61.3, 61.6, 61.5, 61.8, 62.0, 61.7, 62.1,
              62.3, 62.0, 62.4, 62.2, 62.6, 62.5, 62.8, 62.7, 63.0, 62.9,
              63.1, 63.0, 63.3, 63.2, 63.5, 63.4, 63.6, 63.5, 63.7, 63.8],
+  moves: [3, 6, 4, 9, 5, 8, 7],
 };
 
 function sparkline(values, color) {
@@ -388,20 +389,23 @@ function mapHTML(opts) {
     "</defs>";
   let bg = '<rect x="0" y="0" width="1000" height="404" fill="url(#sea)"/>' +
     '<rect x="0" y="0" width="1000" height="404" fill="url(#seaGlow)"/>';
-  // 经纬网：30 度一格，画在背景层，不随地图缩放平移
-  for (let lo = -150; lo < 180; lo += 30) {
-    const x = ((lo + 180) / 360) * 1000;
-    bg += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="404" stroke="#7CFDE6" stroke-opacity="' +
-      (lo === 0 ? ".46" : ".27") + '" stroke-width=".8"/>';
-  }
-  for (let la = -60; la <= 60; la += 30) {
-    const y = ((90 - la) / 180) * 500;
-    bg += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity="' +
-      (la === 0 ? ".46" : ".27") + '" stroke-width=".8"/>';
-  }
   const bgSVG = '<svg class="map-bg" viewBox="0 0 1000 404" preserveAspectRatio="none" aria-hidden="true">' +
     bgDefs + bg + "</svg>";
   let g = "";
+
+  /* 经纬网：15 度一格，画在地图坐标系里，随缩放与平移一起动。
+     投影与陆地一致（W1000 × H500，y=(90-lat)/180*H），所以网格和海岸线是对齐的。
+     网格向四周多画 3 倍范围，配合 .map-svg{overflow:visible}：
+     把地图拖出边界时，露出来的地方仍然是有经纬线的空海，不会变成一块死黑。 */
+  const STEP = 1000 / 24;
+  for (let x = -1000; x <= 3000; x += STEP) {
+    g += '<line x1="' + x.toFixed(1) + '" y1="-800" x2="' + x.toFixed(1) + '" y2="1300" stroke="#7CFDE6" stroke-opacity="' +
+      (Math.abs(x - 500) < 0.6 ? ".30" : ".135") + '" stroke-width=".7" pointer-events="none"/>';
+  }
+  for (let y = -500; y <= 1000; y += STEP) {
+    g += '<line x1="-1000" y1="' + y.toFixed(1) + '" x2="3000" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity="' +
+      (Math.abs(y - 250) < 0.6 ? ".30" : ".135") + '" stroke-width=".7" pointer-events="none"/>';
+  }
 
   // 陆地：暗填充保色相，亮描边加三层光晕，让轮廓在深底上散出淡淡的光
   const QBASE = {
@@ -606,6 +610,16 @@ function renderOverview() {
     '<div class="kpi-bar"><div style="background:linear-gradient(90deg,' + c1 + "," + c2 +
     ");box-shadow:0 0 6px " + col + ",0 0 13px " + col + '99"></div></div>';
 
+  /* 今日异动：增删改合计为主数字，入档量与源连通性放副行，全部取 changelog 与 health 的真值 */
+  const chg = S.chg || {};
+  const cnt = chg.counts || {};
+  const moves = (cnt.added || 0) + (cnt.removed || 0) + (cnt.changed || 0);
+  const todayN = cnt.today || 0;
+  const moveDelta = todayN - (cnt.prev || 0);
+  const chgDay = (chg.day || "").slice(5).replace("-", ".") || "—";
+  const srcOk = (S.health && S.health.ok) || 0;
+  const srcAll = (S.health && S.health.total) || 0;
+
   const html =
     '<div class="kpis">' +
       '<div class="card kpi"><div class="kpi-lab">覆盖关境 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span>' +
@@ -632,12 +646,12 @@ function renderOverview() {
           '<div class="kpi-side">' + sparkline(SPARK_DEMO.complete, "#C9A6FF") + '<i class="demo">示意</i></div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
-      '<div class="card kpi"><div class="kpi-lab">全球综合 <span class="badge b4">' + esc(bandOf(idx.global).name) + '</span>' +
-        '<span class="sp"></span><span class="kpi-delta">' + SPARK_DEMO.delta.global + '</span></div>' +
+      '<div class="card kpi"><div class="kpi-lab">今日异动 <span class="badge b4">' + esc(chgDay) + '</span>' +
+        '<span class="sp"></span><span class="kpi-delta">' + (moveDelta >= 0 ? "+" : "") + moveDelta + ' 较昨日</span></div>' +
         '<div class="kpi-top"><div>' +
-          '<div class="kpi-num"><b style="color:' + bandColor(bandOf(idx.global)) + '">' + num(idx.global) + '</b><i>分</i></div>' +
-          '<div class="kpi-d">一百九十关境等权平均</div></div>' +
-          '<div class="kpi-side">' + sparkline(SPARK_DEMO.global12, "#F0A030") + '<i class="demo">示意</i></div></div>' +
+          '<div class="kpi-num"><b>' + moves + '</b><i class="pill">条</i></div>' +
+          '<div class="kpi-d">今日入档 ' + todayN + ' 条 · ' + srcOk + '/' + srcAll + ' 源连通</div></div>' +
+          '<div class="kpi-side">' + sparkline(SPARK_DEMO.moves, "#F0A030") + '<i class="demo">示意</i></div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
       '<div class="kpi-trend">' +

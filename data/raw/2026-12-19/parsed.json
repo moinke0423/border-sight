@@ -1,0 +1,5837 @@
+{
+  "day": "2026-12-19",
+  "items": [
+    {
+      "uid": "ustr301:section-301-germanys-persistent-underpayment-innovative-pharmaceutical-products",
+      "src": "ustr301",
+      "title": "Section 301 – Germany’s Persistent Underpayment for Innovative Pharmaceutical Products",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-germanys-persistent-underpayment-innovative-pharmaceutical-products",
+      "countries": [
+        "德国"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "13b1a35e6fc5"
+    },
+    {
+      "uid": "ustr301:section-301-investigation-vietnams-acts-policies-and-practices-related-intellectual-property",
+      "src": "ustr301",
+      "title": "Section 301 Investigation – Vietnam’s Acts, Policies, and Practices Related to Intellectual Property Protection and Enforcement",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-investigation-vietnams-acts-policies-and-practices-related-intellectual-property",
+      "countries": [
+        "越南"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "9988d14e0ec6"
+    },
+    {
+      "uid": "ustr301:section-301-failure-impose-and-effectively-enforce-prohibition-importation-goods-produced-forced",
+      "src": "ustr301",
+      "title": "Section 301 – Failure to Impose and Effectively Enforce a Prohibition on the Importation of Goods Produced with Forced Labor",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-failure-impose-and-effectively-enforce-prohibition-importation-goods-produced-forced",
+      "countries": [],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "87eb24161bd9"
+    },
+    {
+      "uid": "ustr301:section-301-structural-excess-capacity-and-production-manufacturing-sectors",
+      "src": "ustr301",
+      "title": "Section 301 – Structural Excess Capacity and Production in Manufacturing Sectors",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-structural-excess-capacity-and-production-manufacturing-sectors",
+      "countries": [],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "f58fe2e4731d"
+    },
+    {
+      "uid": "ustr301:section-301-koreas-acts-policies-and-practices-concerning-coupang-petition",
+      "src": "ustr301",
+      "title": "Section 301 – Korea's Acts, Policies, and Practices Concerning Coupang (Petition)",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-koreas-acts-policies-and-practices-concerning-coupang-petition",
+      "countries": [
+        "韩国"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "b209fd99cd5d"
+    },
+    {
+      "uid": "ustr301:section-301-chinas-implementation-commitments-under-phase-one-agreement",
+      "src": "ustr301",
+      "title": "Section 301 – China’s Implementation of Commitments Under the Phase One Agreement",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-chinas-implementation-commitments-under-phase-one-agreement",
+      "countries": [
+        "中国"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "284a919fa149"
+    },
+    {
+      "uid": "ustr301:section-301-brazils-acts-policies-and-practices-related-digital-trade-and-electronic-payment",
+      "src": "ustr301",
+      "title": "Section 301 – Brazil’s Acts, Policies, and Practices Related to Digital Trade and Electronic Payment Services; Unfair, Preferential Tariffs; Anti-Corruption Enforcement; Intellectual Property Protection; Ethanol Market Access; and Illegal Deforestation",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-brazils-acts-policies-and-practices-related-digital-trade-and-electronic-payment",
+      "countries": [
+        "巴西"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "fda87354b17c"
+    },
+    {
+      "uid": "ustr301:section-301-chinas-targeting-semiconductor-industry-dominance",
+      "src": "ustr301",
+      "title": "Section 301 – China's Targeting of the Semiconductor Industry for Dominance",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-chinas-targeting-semiconductor-industry-dominance",
+      "countries": [
+        "中国"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "9d778693b674"
+    },
+    {
+      "uid": "ustr301:section-301-nicaragua-labor-rights-human-rights-and-rule-law",
+      "src": "ustr301",
+      "title": "Section 301 – Nicaragua Labor Rights, Human Rights, and Rule of Law",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-nicaragua-labor-rights-human-rights-and-rule-law",
+      "countries": [
+        "尼加拉瓜"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "6be888421efa"
+    },
+    {
+      "uid": "ustr301:section-301-china-targeting-maritime-logistics-and-shipbuilding-sectors-dominance",
+      "src": "ustr301",
+      "title": "Section 301 – China-Targeting the Maritime, Logistics, and Shipbuilding Sectors for Dominance",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-china-targeting-maritime-logistics-and-shipbuilding-sectors-dominance",
+      "countries": [
+        "中国"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "01b9f28e0cb0"
+    },
+    {
+      "uid": "ustr301:section-301-china-illicit-fentanyl-petition",
+      "src": "ustr301",
+      "title": "Section 301 – China Illicit Fentanyl (Petition)",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-china-illicit-fentanyl-petition",
+      "countries": [
+        "中国"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "253a00a42433"
+    },
+    {
+      "uid": "ustr301:section-301-seasonal-and-perishable-agricultural-products-petition",
+      "src": "ustr301",
+      "title": "Section 301 – Seasonal and Perishable Agricultural Products (Petition)",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-seasonal-and-perishable-agricultural-products-petition",
+      "countries": [],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "575f0318f54f"
+    },
+    {
+      "uid": "ustr301:section-301-vietnam-currency",
+      "src": "ustr301",
+      "title": "Section 301 – Vietnam Currency",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-vietnam-currency",
+      "countries": [
+        "越南"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "6fbec8d9ce73"
+    },
+    {
+      "uid": "ustr301:section-301-vietnam-timber",
+      "src": "ustr301",
+      "title": "Section 301 – Vietnam Timber",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-vietnam-timber",
+      "countries": [
+        "越南"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "d2a4a129eb1b"
+    },
+    {
+      "uid": "ustr301:section-301-digital-services-taxes",
+      "src": "ustr301",
+      "title": "Section 301 – Digital Services Taxes",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-digital-services-taxes",
+      "countries": [],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "73e9a6a3eec7"
+    },
+    {
+      "uid": "ustr301:section-301-large-civil-aircraft",
+      "src": "ustr301",
+      "title": "Section 301 – Large Civil Aircraft",
+      "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/section-301-large-civil-aircraft",
+      "countries": [],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "3fb7f5635c3a"
+    },
+    {
+      "uid": "ustr301:section-301-china",
+      "src": "ustr301",
+      "title": "Section 301 – China Technology Transfer",
+      "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/section-301-china",
+      "countries": [
+        "中国"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "5533db709c5b"
+    },
+    {
+      "uid": "ustr301:section-301-eu-beef",
+      "src": "ustr301",
+      "title": "Section 301 – EU Beef",
+      "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/section-301-eu-beef",
+      "countries": [
+        "欧盟"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "1dcb2fe79eba"
+    },
+    {
+      "uid": "ustr301:section-301-petition-koreas-acts-policies-and-practices-concerning-coupang",
+      "src": "ustr301",
+      "title": "Korea's Acts, Policies, and Practices Concerning Coupang (Petition)",
+      "url": "https://ustr.gov/trade-topics/enforcement/section-301-investigations/section-301-petition-koreas-acts-policies-and-practices-concerning-coupang",
+      "countries": [
+        "韩国"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "8f5add196952"
+    },
+    {
+      "uid": "ustr301:section-301-china-illicit-fentanyl",
+      "src": "ustr301",
+      "title": "China Illicit Fentanyl (Withdrawn)",
+      "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations/section-301-china-illicit-fentanyl",
+      "countries": [
+        "中国"
+      ],
+      "kind": "301 调查",
+      "date": null,
+      "hash": "388505f25ed3"
+    },
+    {
+      "uid": "ofac_sdn:8408",
+      "src": "ofac_sdn",
+      "title": "TECHNOLOGY AND DEVELOPMENT GROUP LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=8408",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAQ2",
+      "hash": "dfe494d7e05a"
+    },
+    {
+      "uid": "ofac_sdn:9520",
+      "src": "ofac_sdn",
+      "title": "TOSONG TECHNOLOGY TRADING CORPORATION",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=9520",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "fb6324b28412"
+    },
+    {
+      "uid": "ofac_sdn:9750",
+      "src": "ofac_sdn",
+      "title": "BEIJING ALITE TECHNOLOGIES CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=9750",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "a77cbf2adc89"
+    },
+    {
+      "uid": "ofac_sdn:10128",
+      "src": "ofac_sdn",
+      "title": "HIGHER INSTITUTE OF APPLIED SCIENCE AND TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=10128",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "702f5a583d47"
+    },
+    {
+      "uid": "ofac_sdn:10129",
+      "src": "ofac_sdn",
+      "title": "ELECTRONICS INSTITUTE",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=10129",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "1c2d488324f2"
+    },
+    {
+      "uid": "ofac_sdn:11183",
+      "src": "ofac_sdn",
+      "title": "SHIRAZ ELECTRONICS INDUSTRIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11183",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "4cf613730549"
+    },
+    {
+      "uid": "ofac_sdn:11184",
+      "src": "ofac_sdn",
+      "title": "IRAN ELECTRONICS INDUSTRIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11184",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR] [IRAN-TRA",
+      "hash": "8288f4dc0ff5"
+    },
+    {
+      "uid": "ofac_sdn:11533",
+      "src": "ofac_sdn",
+      "title": "HONG KONG ELECTRONICS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11533",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "5fc5ea060e63"
+    },
+    {
+      "uid": "ofac_sdn:11615",
+      "src": "ofac_sdn",
+      "title": "ASCOTEC SCIENCE & TECHNOLOGY GMBH",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11615",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN",
+      "hash": "cc1de3efe170"
+    },
+    {
+      "uid": "ofac_sdn:11616",
+      "src": "ofac_sdn",
+      "title": "BREYELLER STAHL TECHNOLOGY GMBH & CO. KG",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=11616",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN",
+      "hash": "8fe12c066232"
+    },
+    {
+      "uid": "ofac_sdn:12547",
+      "src": "ofac_sdn",
+      "title": "GOLDI ELECTRONICS S.A.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12547",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "c8f52663fe33"
+    },
+    {
+      "uid": "ofac_sdn:12584",
+      "src": "ofac_sdn",
+      "title": "CONNECT TELECOM GENERAL TRADING LLC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12584",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "4a6d089e5839"
+    },
+    {
+      "uid": "ofac_sdn:12941",
+      "src": "ofac_sdn",
+      "title": "IRAN CENTRIFUGE TECHNOLOGY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12941",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "aa4cab6e6479"
+    },
+    {
+      "uid": "ofac_sdn:12979",
+      "src": "ofac_sdn",
+      "title": "GLOBAL TECHNOLOGY IMPORT & EXPORT, S.A. (GTI)",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=12979",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "e4750cee7e87"
+    },
+    {
+      "uid": "ofac_sdn:13062",
+      "src": "ofac_sdn",
+      "title": "BOZTEPE, Omer",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13062",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "060f6bdcad47"
+    },
+    {
+      "uid": "ofac_sdn:13116",
+      "src": "ofac_sdn",
+      "title": "DEEP OFFSHORE TECHNOLOGY COMPANY, P.J.S.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13116",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT] [NPWMD] [IRGC] [IFSR",
+      "hash": "03c280b0734b"
+    },
+    {
+      "uid": "ofac_sdn:13119",
+      "src": "ofac_sdn",
+      "title": "DATAK TELECOM",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13119",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "HRIT-IR",
+      "hash": "e230027358d5"
+    },
+    {
+      "uid": "ofac_sdn:13152",
+      "src": "ofac_sdn",
+      "title": "MALEK ASHTAR UNIVERSITY OF TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=13152",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "25202fad6402"
+    },
+    {
+      "uid": "ofac_sdn:15098",
+      "src": "ofac_sdn",
+      "title": "ADVANCED INFORMATION AND COMMUNICATION TECHNOLOGY CENTER",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15098",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "202f23f98ee7"
+    },
+    {
+      "uid": "ofac_sdn:15148",
+      "src": "ofac_sdn",
+      "title": "CENTER FOR INNOVATION AND TECHNOLOGY COOPERATION",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15148",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR] [IRAN-CON-ARMS-EO",
+      "hash": "76048a571856"
+    },
+    {
+      "uid": "ofac_sdn:15666",
+      "src": "ofac_sdn",
+      "title": "KOREAN COMMITTEE FOR SPACE TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=15666",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "90d05f6d3aac"
+    },
+    {
+      "uid": "ofac_sdn:16520",
+      "src": "ofac_sdn",
+      "title": "ADVANCE ELECTRICAL AND INDUSTRIAL TECHNOLOGIES SL",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=16520",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "383ecf42d21f"
+    },
+    {
+      "uid": "ofac_sdn:16868",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY CONCERN RADIO ELECTRONIC TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=16868",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "UKRAINE-EO13661] [RUSSIA-EO14024",
+      "hash": "084076581acf"
+    },
+    {
+      "uid": "ofac_sdn:17586",
+      "src": "ofac_sdn",
+      "title": "DOURAN SOFTWARE TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=17586",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-TRA",
+      "hash": "a3540a3561ad"
+    },
+    {
+      "uid": "ofac_sdn:18661",
+      "src": "ofac_sdn",
+      "title": "KAIKAI TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=18661",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "5dca67ba1a1e"
+    },
+    {
+      "uid": "ofac_sdn:18770",
+      "src": "ofac_sdn",
+      "title": "OPEN JOINT STOCK COMPANY RUSSIAN ELECTRONICS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=18770",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
+      "hash": "9b5970d581e0"
+    },
+    {
+      "uid": "ofac_sdn:20202",
+      "src": "ofac_sdn",
+      "title": "SUE RC 'FEODOSIA OPTICAL PLANT'",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=20202",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "UKRAINE-EO13685",
+      "hash": "fd03be0e2f2b"
+    },
+    {
+      "uid": "ofac_sdn:21332",
+      "src": "ofac_sdn",
+      "title": "SPECIAL TECHNOLOGY CENTER",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=21332",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "CYBER2",
+      "hash": "f8dcb796fed4"
+    },
+    {
+      "uid": "ofac_sdn:22255",
+      "src": "ofac_sdn",
+      "title": "SYRIAN COMPANY FOR INFORMATION TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22255",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "c3075e2b2a9a"
+    },
+    {
+      "uid": "ofac_sdn:22905",
+      "src": "ofac_sdn",
+      "title": "A+ ENGINEERING, ELECTRONICS & MEDIA PRINTING CO. LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=22905",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SOUTH SUDAN",
+      "hash": "fe5d5a5e0f26"
+    },
+    {
+      "uid": "ofac_sdn:23305",
+      "src": "ofac_sdn",
+      "title": "BADJIE, Yankuba",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23305",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "GLOMAG",
+      "hash": "f6f4cac517ae"
+    },
+    {
+      "uid": "ofac_sdn:23465",
+      "src": "ofac_sdn",
+      "title": "GREEN WAVE TELECOMMUNICATION",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23465",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "571aeed7a434"
+    },
+    {
+      "uid": "ofac_sdn:23519",
+      "src": "ofac_sdn",
+      "title": "HANA ELECTRONICS JVC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23519",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "DPRK4",
+      "hash": "6d34fc12cf44"
+    },
+    {
+      "uid": "ofac_sdn:23763",
+      "src": "ofac_sdn",
+      "title": "CHANG AN SHIPPING & TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=23763",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "DPRK4",
+      "hash": "daed0d935db2"
+    },
+    {
+      "uid": "ofac_sdn:24744",
+      "src": "ofac_sdn",
+      "title": "ELECTRONICS KATRANGI TRADING",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24744",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "f20795a9b7c0"
+    },
+    {
+      "uid": "ofac_sdn:24750",
+      "src": "ofac_sdn",
+      "title": "EKT SMART TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24750",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "2011ce33c683"
+    },
+    {
+      "uid": "ofac_sdn:24755",
+      "src": "ofac_sdn",
+      "title": "TOP TECHNOLOGIES SARL",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24755",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "83ae90a4c00b"
+    },
+    {
+      "uid": "ofac_sdn:24977",
+      "src": "ofac_sdn",
+      "title": "YANBIAN SILVERSTAR NETWORK TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=24977",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "DPRK3] [DPRK4",
+      "hash": "85ed736377c1"
+    },
+    {
+      "uid": "ofac_sdn:25477",
+      "src": "ofac_sdn",
+      "title": "MARINE INFORMATION TECHNOLOGY DEVELOPMENT COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=25477",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN",
+      "hash": "91ccbdcba325"
+    },
+    {
+      "uid": "ofac_sdn:25647",
+      "src": "ofac_sdn",
+      "title": "ADVANCED TECHNOLOGIES COMPANY OF IRAN",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=25647",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN] [NPWMD] [IFSR",
+      "hash": "54df6dfe88de"
+    },
+    {
+      "uid": "ofac_sdn:25662",
+      "src": "ofac_sdn",
+      "title": "NUCLEAR SCIENCE AND TECHNOLOGY RESEARCH INSTITUTE",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=25662",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN] [NPWMD] [IFSR",
+      "hash": "fdd70fc56644"
+    },
+    {
+      "uid": "ofac_sdn:26325",
+      "src": "ofac_sdn",
+      "title": "QINSHENG PHARMACEUTICAL TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26325",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "31ed53a9c773"
+    },
+    {
+      "uid": "ofac_sdn:26465",
+      "src": "ofac_sdn",
+      "title": "SMILE TECHNOLOGIES S.A.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26465",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "9d79cab3f16a"
+    },
+    {
+      "uid": "ofac_sdn:26468",
+      "src": "ofac_sdn",
+      "title": "SMILE TECHNOLOGIES CANADA LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26468",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "0ef6bd0d3524"
+    },
+    {
+      "uid": "ofac_sdn:26529",
+      "src": "ofac_sdn",
+      "title": "ANSAR INFORMATION TECHNOLOGY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26529",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT] [IRGC] [IFSR",
+      "hash": "b32fb639ed82"
+    },
+    {
+      "uid": "ofac_sdn:26557",
+      "src": "ofac_sdn",
+      "title": "SHAHID SHOKRI SCIENCE AND TECHNOLOGY RESEARCH CENTER",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26557",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "23f45911daeb"
+    },
+    {
+      "uid": "ofac_sdn:26561",
+      "src": "ofac_sdn",
+      "title": "SHEIKH BAHA'I SCIENCE AND TECHNOLOGY RESEARCH CENTER",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26561",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "cce979a60034"
+    },
+    {
+      "uid": "ofac_sdn:26604",
+      "src": "ofac_sdn",
+      "title": "SMILE TECHNOLOGIES S.A. LLC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=26604",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "dd1149fdd9d2"
+    },
+    {
+      "uid": "ofac_sdn:27248",
+      "src": "ofac_sdn",
+      "title": "DIMACO TECHNOLOGY, S.A.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=27248",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "VENEZUELA-EO13850",
+      "hash": "b500e43c3df4"
+    },
+    {
+      "uid": "ofac_sdn:27646",
+      "src": "ofac_sdn",
+      "title": "GLOBAL UNITED BIOTECHNOLOGY INC.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=27646",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "86690dd4f3a1"
+    },
+    {
+      "uid": "ofac_sdn:27989",
+      "src": "ofac_sdn",
+      "title": "ALLYRISE TECHNOLOGY GROUP CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=27989",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDNTK",
+      "hash": "76c06cb8e15a"
+    },
+    {
+      "uid": "ofac_sdn:29060",
+      "src": "ofac_sdn",
+      "title": "ALEL TECHNOLOGIES LLC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29060",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "VENEZUELA-EO13850",
+      "hash": "f2d375b09cd6"
+    },
+    {
+      "uid": "ofac_sdn:29063",
+      "src": "ofac_sdn",
+      "title": "LUZY TECHNOLOGIES LLC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29063",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "VENEZUELA-EO13850",
+      "hash": "ac65743e8d75"
+    },
+    {
+      "uid": "ofac_sdn:29605",
+      "src": "ofac_sdn",
+      "title": "JINGHO TECHNOLOGY CO. LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29605",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13846",
+      "hash": "0d95fe6d31ce"
+    },
+    {
+      "uid": "ofac_sdn:29794",
+      "src": "ofac_sdn",
+      "title": "IRANIAN OIL PIPELINES AND TELECOMMUNICATION CO.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=29794",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT] [IFSR",
+      "hash": "5f10cf10e811"
+    },
+    {
+      "uid": "ofac_sdn:30287",
+      "src": "ofac_sdn",
+      "title": "NAZ TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30287",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "8df475ba989a"
+    },
+    {
+      "uid": "ofac_sdn:30390",
+      "src": "ofac_sdn",
+      "title": "INTERNATIONAL TRADE AND INDUSTRIAL TECHNOLOGY ITRITEC GMBH",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30390",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13876",
+      "hash": "77e3de0a41ac"
+    },
+    {
+      "uid": "ofac_sdn:30723",
+      "src": "ofac_sdn",
+      "title": "STATE SCIENTIFIC RESEARCH INSTITUTE OF ORGANIC CHEMISTRY AND TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30723",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "f647bb10204b"
+    },
+    {
+      "uid": "ofac_sdn:30754",
+      "src": "ofac_sdn",
+      "title": "KAIFENG PINGMEI NEW CARBON MATERIALS TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30754",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IFCA] [IRAN-EO13871",
+      "hash": "1b6f35e81097"
+    },
+    {
+      "uid": "ofac_sdn:30852",
+      "src": "ofac_sdn",
+      "title": "RAZAVI INFORMATION AND COMMUNICATION TECHNOLOGY CO.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=30852",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13876",
+      "hash": "ac2b59eff1b9"
+    },
+    {
+      "uid": "ofac_sdn:32312",
+      "src": "ofac_sdn",
+      "title": "HEBEI HUANHAO BIOTECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=32312",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "1ad02209ce68"
+    },
+    {
+      "uid": "ofac_sdn:32391",
+      "src": "ofac_sdn",
+      "title": "DJIBO, Ousmane Illiassou",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=32391",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT",
+      "hash": "632034955b5f"
+    },
+    {
+      "uid": "ofac_sdn:34179",
+      "src": "ofac_sdn",
+      "title": "WUHAN YUANCHENG GONGCHUANG TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34179",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "738fc6bbb8c7"
+    },
+    {
+      "uid": "ofac_sdn:34760",
+      "src": "ofac_sdn",
+      "title": "SOVCOMBANK TECHNOLOGIES LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=34760",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "a03ffd0dce32"
+    },
+    {
+      "uid": "ofac_sdn:35137",
+      "src": "ofac_sdn",
+      "title": "0DAY TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35137",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ac72b6115880"
+    },
+    {
+      "uid": "ofac_sdn:35259",
+      "src": "ofac_sdn",
+      "title": "AO RUSSIAN HIGH TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35259",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "c2bdb3321bac"
+    },
+    {
+      "uid": "ofac_sdn:35937",
+      "src": "ofac_sdn",
+      "title": "MOLECULAR ELECTRONICS RESEARCH INSTITUTE, JOINT STOCK COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=35937",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "8a0c0edc3261"
+    },
+    {
+      "uid": "ofac_sdn:36369",
+      "src": "ofac_sdn",
+      "title": "NECHIPORUK, Roman Viktorovich",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36369",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "482a9ad1844b"
+    },
+    {
+      "uid": "ofac_sdn:36410",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY SBERBANK TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36410",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "606d1d8bef95"
+    },
+    {
+      "uid": "ofac_sdn:36423",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY DIGITAL TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36423",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "72216fe11fb2"
+    },
+    {
+      "uid": "ofac_sdn:36428",
+      "src": "ofac_sdn",
+      "title": "BANKRUPTCY TECHNOLOGY CENTER LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=36428",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "a86231144cdf"
+    },
+    {
+      "uid": "ofac_sdn:37662",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY CORPORATION MOSCOW INSTITUTE OF HEAT TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37662",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "804176a6f2d6"
+    },
+    {
+      "uid": "ofac_sdn:37685",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY CENTER OF RESEARCH AND TECHNOLOGY SERVICES DINAMIKA",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37685",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ca61f4586f9b"
+    },
+    {
+      "uid": "ofac_sdn:37689",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY PRODUCTION ASSOCIATION URAL OPTICAL AND MECHANICAL PLANT NAMED AFTER E.S. YALAMOV",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37689",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "1f976cb95dce"
+    },
+    {
+      "uid": "ofac_sdn:37791",
+      "src": "ofac_sdn",
+      "title": "RT-PROJECT TECHNOLOGY OPEN JOINT STOCK COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37791",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "2ef6f495af97"
+    },
+    {
+      "uid": "ofac_sdn:37877",
+      "src": "ofac_sdn",
+      "title": "NAJEE TECHNOLOGY HOOSHMAND FATER LLC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=37877",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRGC] [IFSR] [CYBER2",
+      "hash": "4ced916e0275"
+    },
+    {
+      "uid": "ofac_sdn:38097",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY PROMISING INDUSTRIAL AND INFRASTRUCTURE TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38097",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "7b91db0b2d41"
+    },
+    {
+      "uid": "ofac_sdn:38136",
+      "src": "ofac_sdn",
+      "title": "FEDERAL STATE BUDGETARY SCIENTIFIC INSTITUTION RESEARCH AND PRODUCTION COMPLEX TECHNOLOGY CENTER",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38136",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "179499c7ffc8"
+    },
+    {
+      "uid": "ofac_sdn:38139",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY DESIGN TECHNOLOGY CENTER ELEKTRONIKA",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38139",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "8546ec19582f"
+    },
+    {
+      "uid": "ofac_sdn:38160",
+      "src": "ofac_sdn",
+      "title": "JSC ZELENOGRAD NANOTECHNOLOGY CENTER",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38160",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "58e522ffe1be"
+    },
+    {
+      "uid": "ofac_sdn:38222",
+      "src": "ofac_sdn",
+      "title": "SKOLKOVO INSTITUTE OF SCIENCE AND TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38222",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "595b624e3dfd"
+    },
+    {
+      "uid": "ofac_sdn:38316",
+      "src": "ofac_sdn",
+      "title": "FEDERAL STATE INSTITUTION OF HIGHER VOCATIONAL EDUCATION MOSCOW INSTITUTE OF PHYSICS AND TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38316",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
+      "hash": "956e276bcceb"
+    },
+    {
+      "uid": "ofac_sdn:38641",
+      "src": "ofac_sdn",
+      "title": "SINNO ELECTRONICS CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38641",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "f931c30404ba"
+    },
+    {
+      "uid": "ofac_sdn:38796",
+      "src": "ofac_sdn",
+      "title": "MILUR ELECTRONICS LLC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=38796",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "181e974686c4"
+    },
+    {
+      "uid": "ofac_sdn:39139",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY ROSSIYSKIYE KOSMICHESKIYE SISTEMY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39139",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
+      "hash": "de2d754831bb"
+    },
+    {
+      "uid": "ofac_sdn:39147",
+      "src": "ofac_sdn",
+      "title": "FEDERAL STATE FINANCED INSTITUTION OF SCIENCE PHYSICS AND TECHNOLOGY INSTITUTE NAMED AFTER A. F. IOFFE OF THE RUSSIAN FEDERATION ACADEMY OF SCIENCES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39147",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "be5be28d19af"
+    },
+    {
+      "uid": "ofac_sdn:39148",
+      "src": "ofac_sdn",
+      "title": "FEDERAL STATE FINANCED INSTITUTION OF SCIENCE PHYSICS AND TECHNOLOGY INSTITUTE NAMED AFTER K. A. VALIEVA OF THE RUSSIAN FEDERATION ACADEMY OF SCIENCES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39148",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "4acc0d511ffc"
+    },
+    {
+      "uid": "ofac_sdn:39178",
+      "src": "ofac_sdn",
+      "title": "BAIKAL ELECTRONICS JSC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39178",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "8f64796639b8"
+    },
+    {
+      "uid": "ofac_sdn:39180",
+      "src": "ofac_sdn",
+      "title": "JSC MOSCOW CENTER OF SPARC TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39180",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "25cbb2e3a952"
+    },
+    {
+      "uid": "ofac_sdn:39182",
+      "src": "ofac_sdn",
+      "title": "JSC ADDITIVE TECHNOLOGIES CENTER",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39182",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "04604c9d7545"
+    },
+    {
+      "uid": "ofac_sdn:39186",
+      "src": "ofac_sdn",
+      "title": "RZHANOV INSTITUTE OF SEMICONDUCTOR PHYSICS SIBERIAN BRANCH OF RUSSIAN ACADEMY OF SCIENCES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39186",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "cb503b923a51"
+    },
+    {
+      "uid": "ofac_sdn:39187",
+      "src": "ofac_sdn",
+      "title": "JOINT VENTURE QUANTUM TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39187",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "a749fdcb0914"
+    },
+    {
+      "uid": "ofac_sdn:39188",
+      "src": "ofac_sdn",
+      "title": "INTERNATIONAL CENTER FOR QUANTUM OPTICS AND QUANTUM TECHNOLOGIES LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39188",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9e6db3909bcd"
+    },
+    {
+      "uid": "ofac_sdn:39702",
+      "src": "ofac_sdn",
+      "title": "TECHNOLOGY BRIGHT INTERNATIONAL LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39702",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT",
+      "hash": "814f87754594"
+    },
+    {
+      "uid": "ofac_sdn:39817",
+      "src": "ofac_sdn",
+      "title": "ACCESS TECHNOLOGY TRADING L.L.C",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=39817",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13846",
+      "hash": "8c2905acd97f"
+    },
+    {
+      "uid": "ofac_sdn:40477",
+      "src": "ofac_sdn",
+      "title": "CHANGSHA TIANYI SPACE SCIENCE AND TECHNOLOGY RESEARCH INSTITUTE CO. LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40477",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "8e6ef4d246c8"
+    },
+    {
+      "uid": "ofac_sdn:40499",
+      "src": "ofac_sdn",
+      "title": "TEXEL F.C.G. TECHNOLOGY 2100 LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40499",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "8d0d3e5224e6"
+    },
+    {
+      "uid": "ofac_sdn:40914",
+      "src": "ofac_sdn",
+      "title": "PSV TECHNOLOGIES LLC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=40914",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "6885566fbf40"
+    },
+    {
+      "uid": "ofac_sdn:41046",
+      "src": "ofac_sdn",
+      "title": "FEDERAL STATE UNITARY ENTERPRISE FEDERAL CENTER OF DUAL TECHNOLOGIES SOYUZ",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41046",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "8e2ba2176733"
+    },
+    {
+      "uid": "ofac_sdn:41068",
+      "src": "ofac_sdn",
+      "title": "CLOSED JOINT STOCK COMPANY RSK TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41068",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "cfbd4dfe50ec"
+    },
+    {
+      "uid": "ofac_sdn:41121",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY GARDA TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41121",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "05233ea79536"
+    },
+    {
+      "uid": "ofac_sdn:41127",
+      "src": "ofac_sdn",
+      "title": "GUILIN ALPHA RUBBER & PLASTICS TECHNOLOGY CO., LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41127",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "55eadf075c9b"
+    },
+    {
+      "uid": "ofac_sdn:41134",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN CASPRO TECHNOLOGY CO., LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41134",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "e6c898882654"
+    },
+    {
+      "uid": "ofac_sdn:41299",
+      "src": "ofac_sdn",
+      "title": "WUHAN SHUOKANG BIOLOGICAL TECHNOLOGY CO., LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41299",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "263261738edb"
+    },
+    {
+      "uid": "ofac_sdn:41376",
+      "src": "ofac_sdn",
+      "title": "YOULI TECHNOLOGY DEVELOPMENT CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41376",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "5d84d6f30b2e"
+    },
+    {
+      "uid": "ofac_sdn:41380",
+      "src": "ofac_sdn",
+      "title": "YASON ELECTRONICS TECHNOLOGY CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41380",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "3c67a006e1a5"
+    },
+    {
+      "uid": "ofac_sdn:41481",
+      "src": "ofac_sdn",
+      "title": "DEFENSE TECHNOLOGY AND SCIENCE RESEARCH CENTER",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41481",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "8d298c9eca90"
+    },
+    {
+      "uid": "ofac_sdn:41861",
+      "src": "ofac_sdn",
+      "title": "KING-PAI TECHNOLOGY HK CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41861",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "6789d96c5a37"
+    },
+    {
+      "uid": "ofac_sdn:41921",
+      "src": "ofac_sdn",
+      "title": "STORM TECHNOLOGIES LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41921",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9ad39b67e22d"
+    },
+    {
+      "uid": "ofac_sdn:41966",
+      "src": "ofac_sdn",
+      "title": "PHOENIX ELECTRONICS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=41966",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "b77656e36425"
+    },
+    {
+      "uid": "ofac_sdn:42004",
+      "src": "ofac_sdn",
+      "title": "TARGET ELECTRONICS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42004",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "0294fdac4be5"
+    },
+    {
+      "uid": "ofac_sdn:42031",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY USM TELECOM",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42031",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "f4f2c81f8d2b"
+    },
+    {
+      "uid": "ofac_sdn:42034",
+      "src": "ofac_sdn",
+      "title": "INTERNATIONAL DIGITAL TECHNOLOGY CENTRE LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42034",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "a4f9ec8aa24a"
+    },
+    {
+      "uid": "ofac_sdn:42035",
+      "src": "ofac_sdn",
+      "title": "AF TELECOM HOLDING LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42035",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "3e4db2155181"
+    },
+    {
+      "uid": "ofac_sdn:42068",
+      "src": "ofac_sdn",
+      "title": "JSC NAUCHNO ISSLEDOVATELSKY I KONSTRUKTORSKY INSTITUT MONTAZHNOY TECHNOLOGY ATOMSTROY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42068",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "1e5603102d13"
+    },
+    {
+      "uid": "ofac_sdn:42075",
+      "src": "ofac_sdn",
+      "title": "CHINA HEAD AEROSPACE TECHNOLOGY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42075",
+      "countries": [
+        "美国",
+        "中国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "624747591052"
+    },
+    {
+      "uid": "ofac_sdn:42084",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY LAND TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42084",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "750402aba184"
+    },
+    {
+      "uid": "ofac_sdn:42326",
+      "src": "ofac_sdn",
+      "title": "JOTRIN ELECTRONICS LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42326",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "0372deb78e79"
+    },
+    {
+      "uid": "ofac_sdn:42328",
+      "src": "ofac_sdn",
+      "title": "VOHOM TECHNOLOGY HK CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42328",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "e57d2ea82ca5"
+    },
+    {
+      "uid": "ofac_sdn:42356",
+      "src": "ofac_sdn",
+      "title": "YINKE HK ELECTRONICS COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42356",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "d61c61799086"
+    },
+    {
+      "uid": "ofac_sdn:42723",
+      "src": "ofac_sdn",
+      "title": "THE FEDERAL STATE UNITARY ENTERPRISE V.A. KARGIN SCIENTIFIC RESEARCH INSTITUTE OF CHEMISTRY AND TECHNOLOGY OF POLYMERS WITH A PILOT PRODUCTION PLANT",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42723",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9c4e45e92781"
+    },
+    {
+      "uid": "ofac_sdn:42942",
+      "src": "ofac_sdn",
+      "title": "BEIJING SHINY NIGHTS TECHNOLOGY DEVELOPMENT CO., LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=42942",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "27fe409a6d91"
+    },
+    {
+      "uid": "ofac_sdn:43121",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY SCIENTIFIC-PRODUCTION FIRM RADIO-ELECTRONIC TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43121",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "48238820e92d"
+    },
+    {
+      "uid": "ofac_sdn:43144",
+      "src": "ofac_sdn",
+      "title": "BEIJING LUCHENG WEIYE TECHNOLOGY DEVELOPMENT COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43144",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "bb38f34021bd"
+    },
+    {
+      "uid": "ofac_sdn:43195",
+      "src": "ofac_sdn",
+      "title": "BEIJING XINGHUA HENGCHENG TECHNOLOGY DEVELOPMENT COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43195",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "fc2e31f87281"
+    },
+    {
+      "uid": "ofac_sdn:43196",
+      "src": "ofac_sdn",
+      "title": "RUSATOM ADDITIVE TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43196",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "1620106274f4"
+    },
+    {
+      "uid": "ofac_sdn:43286",
+      "src": "ofac_sdn",
+      "title": "OCEAN ELECTRONICS LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43286",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "82219c5da1fa"
+    },
+    {
+      "uid": "ofac_sdn:43287",
+      "src": "ofac_sdn",
+      "title": "NEVA ELECTRONICS JOINT STOCK COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43287",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "f8788258865e"
+    },
+    {
+      "uid": "ofac_sdn:43379",
+      "src": "ofac_sdn",
+      "title": "CHINYONG INFORMATION TECHNOLOGY COOPERATION COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43379",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "DPRK2",
+      "hash": "7cebf5fc3267"
+    },
+    {
+      "uid": "ofac_sdn:43522",
+      "src": "ofac_sdn",
+      "title": "ARVANCLOUD GLOBAL TECHNOLOGIES L.L.C.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43522",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13846",
+      "hash": "3c208190a739"
+    },
+    {
+      "uid": "ofac_sdn:43537",
+      "src": "ofac_sdn",
+      "title": "SUDAN MASTER TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43537",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SUDAN-EO14098",
+      "hash": "cf3dfed8a876"
+    },
+    {
+      "uid": "ofac_sdn:43999",
+      "src": "ofac_sdn",
+      "title": "TECHNOLOGIES SYSTEMS AND COMPLEXES LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=43999",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "7c9222080341"
+    },
+    {
+      "uid": "ofac_sdn:44018",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN JIASIBO TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44018",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "51157a44568f"
+    },
+    {
+      "uid": "ofac_sdn:44081",
+      "src": "ofac_sdn",
+      "title": "INSTITUTE OF LASER PHYSICS OF THE SIBERIAN BRANCH OF THE RUSSIAN ACADEMY OF SCIENCES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44081",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "a87cc5fa2e60"
+    },
+    {
+      "uid": "ofac_sdn:44083",
+      "src": "ofac_sdn",
+      "title": "CLOSED JOINT STOCK COMPANY SUPERCONDUCTING NANOTECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44083",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "a2a2e10d6775"
+    },
+    {
+      "uid": "ofac_sdn:44298",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY AVIATION ELECTRONICS AND COMMUNICATION SYSTEMS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44298",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "e6d44c55c705"
+    },
+    {
+      "uid": "ofac_sdn:44320",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY ASTROPHYSIKA NATIONAL CENTRE OF LASER SYSTEMS AND COMPLEXES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44320",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "05f2df70fce4"
+    },
+    {
+      "uid": "ofac_sdn:44521",
+      "src": "ofac_sdn",
+      "title": "BCI TECHNOLOGIES C.A.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=44521",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT",
+      "hash": "5dc010cb815e"
+    },
+    {
+      "uid": "ofac_sdn:45348",
+      "src": "ofac_sdn",
+      "title": "JIANGSU BANGDEYA NEW MATERIAL TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45348",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "0afa2ace6e08"
+    },
+    {
+      "uid": "ofac_sdn:45351",
+      "src": "ofac_sdn",
+      "title": "XINGTAI DONG CHUANG NEW MATERIAL TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45351",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "4025a01144aa"
+    },
+    {
+      "uid": "ofac_sdn:45357",
+      "src": "ofac_sdn",
+      "title": "DALI RF TECHNOLOGY CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45357",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "8c1d313fa408"
+    },
+    {
+      "uid": "ofac_sdn:45358",
+      "src": "ofac_sdn",
+      "title": "NANXIGU TECHNOLOGY CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45358",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "8587ced3cb2e"
+    },
+    {
+      "uid": "ofac_sdn:45379",
+      "src": "ofac_sdn",
+      "title": "HANHONG PHARMACEUTICAL TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45379",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "66a6e9452750"
+    },
+    {
+      "uid": "ofac_sdn:45380",
+      "src": "ofac_sdn",
+      "title": "HEBEI GUANLANG BIOTECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45380",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "432599dcb2d8"
+    },
+    {
+      "uid": "ofac_sdn:45396",
+      "src": "ofac_sdn",
+      "title": "HEBEI GUANLANG BIOTECHNOLOGY CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45396",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "b12b01a62e8f"
+    },
+    {
+      "uid": "ofac_sdn:45408",
+      "src": "ofac_sdn",
+      "title": "QINGDAO CEMO TECHNOLOGY DEVELOP CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45408",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "ILLICIT-DRUGS-EO14059",
+      "hash": "0bebfe211969"
+    },
+    {
+      "uid": "ofac_sdn:45589",
+      "src": "ofac_sdn",
+      "title": "GAZPROMNEFT SCIENCE AND TECHNOLOGY CENTRE LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45589",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "27f427fcad60"
+    },
+    {
+      "uid": "ofac_sdn:45591",
+      "src": "ofac_sdn",
+      "title": "IRS LASER TECHNOLOGY LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45591",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "b590e5bbede1"
+    },
+    {
+      "uid": "ofac_sdn:45701",
+      "src": "ofac_sdn",
+      "title": "ICGOO ELECTRONICS LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45701",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "1d2f245a660b"
+    },
+    {
+      "uid": "ofac_sdn:45706",
+      "src": "ofac_sdn",
+      "title": "ENGINEERING CENTER OF INNOVATIVE TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45706",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "d16e3a056cba"
+    },
+    {
+      "uid": "ofac_sdn:45716",
+      "src": "ofac_sdn",
+      "title": "GENERAL TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45716",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "8e1de23a2492"
+    },
+    {
+      "uid": "ofac_sdn:45717",
+      "src": "ofac_sdn",
+      "title": "BEIJING LUO LUO TECHNOLOGY DEVELOPMENT CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45717",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "695cd1b0a5af"
+    },
+    {
+      "uid": "ofac_sdn:45753",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY I MACHINE TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45753",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "6e0db402989b"
+    },
+    {
+      "uid": "ofac_sdn:45761",
+      "src": "ofac_sdn",
+      "title": "JSC IQB TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45761",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "7c8ad602c886"
+    },
+    {
+      "uid": "ofac_sdn:45768",
+      "src": "ofac_sdn",
+      "title": "LIMITED COMPANY LASER SYSTEMS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45768",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "b911aef3349a"
+    },
+    {
+      "uid": "ofac_sdn:45769",
+      "src": "ofac_sdn",
+      "title": "LLC SPC LASERS AND APPARATUS TM",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45769",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ac861dd1d4f8"
+    },
+    {
+      "uid": "ofac_sdn:45771",
+      "src": "ofac_sdn",
+      "title": "ADVANCED INDUSTRIAL TECHNOLOGIES GMBH",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45771",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "0a218b24047e"
+    },
+    {
+      "uid": "ofac_sdn:45784",
+      "src": "ofac_sdn",
+      "title": "JACBAC TECHNOLOGY DIS TICARET LIMITED SIRKETI",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45784",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9c0abfd6c328"
+    },
+    {
+      "uid": "ofac_sdn:45829",
+      "src": "ofac_sdn",
+      "title": "CHINA TALY AVIATION TECHNOLOGIES CORP.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45829",
+      "countries": [
+        "美国",
+        "中国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "8f83c5f35366"
+    },
+    {
+      "uid": "ofac_sdn:45891",
+      "src": "ofac_sdn",
+      "title": "BEIJING JIAHEHENGDE TECHNOLOGY COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45891",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "207567339bf2"
+    },
+    {
+      "uid": "ofac_sdn:45892",
+      "src": "ofac_sdn",
+      "title": "BEIJING SHANGYIXIANDA TECHNOLOGY COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45892",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "c4ef8fdc06cf"
+    },
+    {
+      "uid": "ofac_sdn:45920",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY SPUTNIK ELECTRONICS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45920",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ca4b235118e3"
+    },
+    {
+      "uid": "ofac_sdn:45933",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY NANOCHIP",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45933",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "a8c7192473d0"
+    },
+    {
+      "uid": "ofac_sdn:45936",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY N CHIP MSK",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45936",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "d16030230681"
+    },
+    {
+      "uid": "ofac_sdn:45943",
+      "src": "ofac_sdn",
+      "title": "LLC LASER COMPONENTS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45943",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ca8e70f3ffb6"
+    },
+    {
+      "uid": "ofac_sdn:45950",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY SCIENTIFIC PRODUCTION COMPANY ELECTRONIC OPTICAL AND MECHANICAL SYSTEMS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45950",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "8ffa71de6ffa"
+    },
+    {
+      "uid": "ofac_sdn:45975",
+      "src": "ofac_sdn",
+      "title": "NEWAY TECHNOLOGIES LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=45975",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "bdb219850788"
+    },
+    {
+      "uid": "ofac_sdn:46022",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY KISMET TELECOM INFRASTRUCTURE",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46022",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "2189885ddc9f"
+    },
+    {
+      "uid": "ofac_sdn:46028",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY KISMET TELECOM INFRASTRUCTURE 2",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46028",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "2f006592cb01"
+    },
+    {
+      "uid": "ofac_sdn:46054",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY NEW TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46054",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "58319f772273"
+    },
+    {
+      "uid": "ofac_sdn:46592",
+      "src": "ofac_sdn",
+      "title": "MICRO ELECTRONICS TECHNOLOGIES PTE LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46592",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "a5b4284567db"
+    },
+    {
+      "uid": "ofac_sdn:46627",
+      "src": "ofac_sdn",
+      "title": "IMAXCHIP TECHNOLOGY CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46627",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "6bb679f5d917"
+    },
+    {
+      "uid": "ofac_sdn:46633",
+      "src": "ofac_sdn",
+      "title": "WUHAN GLOBAL SENSOR TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46633",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "81009f626386"
+    },
+    {
+      "uid": "ofac_sdn:46650",
+      "src": "ofac_sdn",
+      "title": "JIANGXI LIANSHENG TECHNOLOGY CO., LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46650",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "c0cd5fef39bd"
+    },
+    {
+      "uid": "ofac_sdn:46659",
+      "src": "ofac_sdn",
+      "title": "OPEN JOINT STOCK COMPANY RIKOR ELECTRONICS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46659",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "24b65b3daf64"
+    },
+    {
+      "uid": "ofac_sdn:46669",
+      "src": "ofac_sdn",
+      "title": "CHANG GUANG SATELLITE TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46669",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-CON-ARMS-EO] [RUSSIA-EO14024",
+      "hash": "4808b3e7c984"
+    },
+    {
+      "uid": "ofac_sdn:46677",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY DM TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46677",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "fa18dc72d8f5"
+    },
+    {
+      "uid": "ofac_sdn:46680",
+      "src": "ofac_sdn",
+      "title": "BEIJING YUNZE TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46680",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ebf272da4dcb"
+    },
+    {
+      "uid": "ofac_sdn:46692",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY KRASNOZNAMENSK SEMICONDUCTORS FACTORY ARSENAL",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46692",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "28b07c3d009b"
+    },
+    {
+      "uid": "ofac_sdn:46695",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY PRIUS ELECTRONICS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46695",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "5b8df6dc521c"
+    },
+    {
+      "uid": "ofac_sdn:46697",
+      "src": "ofac_sdn",
+      "title": "IZZITION E-TECHNOLOGY CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46697",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "d3f20f8e6069"
+    },
+    {
+      "uid": "ofac_sdn:46700",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY NORTHERN TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46700",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "97cf1e45f01a"
+    },
+    {
+      "uid": "ofac_sdn:46712",
+      "src": "ofac_sdn",
+      "title": "C&I SEMICONDUCTORS CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46712",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "e3b23db2f42f"
+    },
+    {
+      "uid": "ofac_sdn:46718",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY CHIPDEVICE",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46718",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "169b42c396ae"
+    },
+    {
+      "uid": "ofac_sdn:46719",
+      "src": "ofac_sdn",
+      "title": "UNITED ELECTRONICS GROUP COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46719",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "4ec09f0faefb"
+    },
+    {
+      "uid": "ofac_sdn:46721",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY MODERN CONVERSION TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46721",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "e2245ad3d23e"
+    },
+    {
+      "uid": "ofac_sdn:46724",
+      "src": "ofac_sdn",
+      "title": "LASERCHIPS FZCO",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46724",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "6a6fa5a8f976"
+    },
+    {
+      "uid": "ofac_sdn:46725",
+      "src": "ofac_sdn",
+      "title": "UU INNOVATION TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46725",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "e7d6bcb8251f"
+    },
+    {
+      "uid": "ofac_sdn:46730",
+      "src": "ofac_sdn",
+      "title": "SHENG CORE TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46730",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "3966a357f5af"
+    },
+    {
+      "uid": "ofac_sdn:46733",
+      "src": "ofac_sdn",
+      "title": "ROBOTRONIX SEMICONDUCTORS LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46733",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "37aa5d4bc58c"
+    },
+    {
+      "uid": "ofac_sdn:46736",
+      "src": "ofac_sdn",
+      "title": "TURKIK UNION DIGITAL TECHNOLOGY TRANSFORMATION OFFICE INCORPORATED COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46736",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "84da6fc411e0"
+    },
+    {
+      "uid": "ofac_sdn:46779",
+      "src": "ofac_sdn",
+      "title": "RESEARCH AND TECHNOLOGICAL INSTITUTE OF OPTICAL MATERIALS ALL RUSSIA SCIENTIFIC CENTER SI VAVILOV STATE OPTICAL INSTITUTE",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46779",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "206dd04706fb"
+    },
+    {
+      "uid": "ofac_sdn:46809",
+      "src": "ofac_sdn",
+      "title": "EUROPEAN TRADING TECHNOLOGY B.V.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46809",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "6d2dd043cdbf"
+    },
+    {
+      "uid": "ofac_sdn:46823",
+      "src": "ofac_sdn",
+      "title": "TECHNOLOGY 5 CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46823",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "bbfd54abc662"
+    },
+    {
+      "uid": "ofac_sdn:46913",
+      "src": "ofac_sdn",
+      "title": "KAVAN ELECTRONICS BEHRAD LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46913",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IRGC] [IFSR",
+      "hash": "26e9b13ae5d2"
+    },
+    {
+      "uid": "ofac_sdn:46920",
+      "src": "ofac_sdn",
+      "title": "DIRAC TECHNOLOGY HK LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46920",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IRGC] [IFSR",
+      "hash": "1dbd56928673"
+    },
+    {
+      "uid": "ofac_sdn:46921",
+      "src": "ofac_sdn",
+      "title": "INTEGRATED SCIENTIFIC MICROWAVE TECHNOLOGY SDN BHD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=46921",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IRGC] [IFSR",
+      "hash": "1718795a6935"
+    },
+    {
+      "uid": "ofac_sdn:47356",
+      "src": "ofac_sdn",
+      "title": "DULING TECHNOLOGY HK LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47356",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "2ea4ef6ad1ac"
+    },
+    {
+      "uid": "ofac_sdn:47368",
+      "src": "ofac_sdn",
+      "title": "WUHAN TONGSHENG TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47368",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "400786e2407a"
+    },
+    {
+      "uid": "ofac_sdn:47392",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY RESEARCH AND PRODUCTION ASSOCIATION RUSSIAN BASIC INFORMATION TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47392",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "a1c1890dab6f"
+    },
+    {
+      "uid": "ofac_sdn:47393",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY SMARTS QUANTTELECOM",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47393",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "358f2c963ca0"
+    },
+    {
+      "uid": "ofac_sdn:47514",
+      "src": "ofac_sdn",
+      "title": "CENTER OF DIGITAL TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47514",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "94efc6826da8"
+    },
+    {
+      "uid": "ofac_sdn:47544",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY IT1 TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47544",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "d109eac0cec3"
+    },
+    {
+      "uid": "ofac_sdn:47546",
+      "src": "ofac_sdn",
+      "title": "TECHNOLOGY PLATFORM LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47546",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9366004ed41f"
+    },
+    {
+      "uid": "ofac_sdn:47565",
+      "src": "ofac_sdn",
+      "title": "NVS NAVIGATION TECHNOLOGIES LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47565",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "904e5b7ec79f"
+    },
+    {
+      "uid": "ofac_sdn:47575",
+      "src": "ofac_sdn",
+      "title": "OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU SPUTNIKOVYE INNOVATSIONNYE KOSMICHESKIE SISTEMY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47575",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "50ae00ae1e47"
+    },
+    {
+      "uid": "ofac_sdn:47593",
+      "src": "ofac_sdn",
+      "title": "CUBIT SEMICONDUCTOR LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47593",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "0cede8b45ca6"
+    },
+    {
+      "uid": "ofac_sdn:47615",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY INTEGRATED ELECTRON OPTICAL SYSTEMS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47615",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "95252ae3f896"
+    },
+    {
+      "uid": "ofac_sdn:47677",
+      "src": "ofac_sdn",
+      "title": "ICL ELECTRONICS LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47677",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ff006b5b8010"
+    },
+    {
+      "uid": "ofac_sdn:47687",
+      "src": "ofac_sdn",
+      "title": "STACK TELECOM LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47687",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ab4d39695aca"
+    },
+    {
+      "uid": "ofac_sdn:47697",
+      "src": "ofac_sdn",
+      "title": "GUANGZHOU AUSAY TECHNOLOGY CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47697",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "76aa4df7217a"
+    },
+    {
+      "uid": "ofac_sdn:47700",
+      "src": "ofac_sdn",
+      "title": "YILUFA ELECTRONICS LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47700",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "d540c42bc7d5"
+    },
+    {
+      "uid": "ofac_sdn:47703",
+      "src": "ofac_sdn",
+      "title": "NEW IDEA GUANGZHOU TECHNOLOGY CO. LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47703",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "b4460a5358f2"
+    },
+    {
+      "uid": "ofac_sdn:47717",
+      "src": "ofac_sdn",
+      "title": "FEDERAL STATE ENTERPRISE SCIENCE AND TECHNOLOGY ASSOCIATION KAZAN PLANT OF PRECISION ENGINEERING",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47717",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
+      "hash": "212ac34a4209"
+    },
+    {
+      "uid": "ofac_sdn:47758",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY HYPERSPACE TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47758",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ce049777e45a"
+    },
+    {
+      "uid": "ofac_sdn:47761",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY OFFICE TECHNOLOGY JETCOM",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47761",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "5cd4d12e805d"
+    },
+    {
+      "uid": "ofac_sdn:47800",
+      "src": "ofac_sdn",
+      "title": "WUHAN XIAORUIZHI SCIENCE AND TECHNOLOGY COMPANY, LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47800",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "CYBER2",
+      "hash": "7f8545536e5a"
+    },
+    {
+      "uid": "ofac_sdn:47844",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY 2050 ADDITIVE TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47844",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "304b0caa6ced"
+    },
+    {
+      "uid": "ofac_sdn:47857",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY ENGINEERING CENTER OF ADDITIVE TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47857",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "361ab2cafbb6"
+    },
+    {
+      "uid": "ofac_sdn:47862",
+      "src": "ofac_sdn",
+      "title": "FUND FOR THE DEVELOPMENT OF WEAPONS TECHNOLOGIES AND PRODUCTION LOBAEV FOUNDATION",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47862",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ef57afafd3a8"
+    },
+    {
+      "uid": "ofac_sdn:47902",
+      "src": "ofac_sdn",
+      "title": "FEDERAL STATE UNITARY ENTERPRISE ALEXANDROV RESEARCH INSTITUTE OF TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47902",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "70e6ecb95f1e"
+    },
+    {
+      "uid": "ofac_sdn:47926",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY ECHELON TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47926",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "f0b8b0deb196"
+    },
+    {
+      "uid": "ofac_sdn:47949",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY SPRUT TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47949",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "882fa70f5ba5"
+    },
+    {
+      "uid": "ofac_sdn:47981",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY NEW COMMUNAL TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47981",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "5439f0e7fd30"
+    },
+    {
+      "uid": "ofac_sdn:47998",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY ADDITIVE TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=47998",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "584669a7461a"
+    },
+    {
+      "uid": "ofac_sdn:48019",
+      "src": "ofac_sdn",
+      "title": "COREBAI MICROELECTRONICS BEIJING COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48019",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "19ac78e5dd09"
+    },
+    {
+      "uid": "ofac_sdn:48381",
+      "src": "ofac_sdn",
+      "title": "ZHONGCHENG HEAVY EQUIPMENT DEFENSE TECHNOLOGY SHANDONG GROUP CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48381",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9fe8b95875ea"
+    },
+    {
+      "uid": "ofac_sdn:48430",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY UNITED LIFESAVING TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48430",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "eedd51f5d29c"
+    },
+    {
+      "uid": "ofac_sdn:48438",
+      "src": "ofac_sdn",
+      "title": "JSC INNOVATION WEAPONS TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48438",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "32f7075d82d9"
+    },
+    {
+      "uid": "ofac_sdn:48440",
+      "src": "ofac_sdn",
+      "title": "INFORMATION TELECOMMUNICATION TECHNOLOGIES JOINT STOCK COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48440",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "4e1f1b00be43"
+    },
+    {
+      "uid": "ofac_sdn:48484",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY LASERFORM",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48484",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "d9e1a245db4a"
+    },
+    {
+      "uid": "ofac_sdn:48485",
+      "src": "ofac_sdn",
+      "title": "LASERCUT LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48485",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "b3a96fda6dce"
+    },
+    {
+      "uid": "ofac_sdn:48505",
+      "src": "ofac_sdn",
+      "title": "SMART TURBO TECHNOLOGY LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48505",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9cf1dffb8be6"
+    },
+    {
+      "uid": "ofac_sdn:48507",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY RAMEC VS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48507",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "3dcb74ba9dc8"
+    },
+    {
+      "uid": "ofac_sdn:48589",
+      "src": "ofac_sdn",
+      "title": "FINDER TECHNOLOGY LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48589",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "362068ed27e0"
+    },
+    {
+      "uid": "ofac_sdn:48590",
+      "src": "ofac_sdn",
+      "title": "JUHANG AVIATION TECHNOLOGY SHENZHEN CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48590",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "47ebbabc7c58"
+    },
+    {
+      "uid": "ofac_sdn:48620",
+      "src": "ofac_sdn",
+      "title": "XI'AN LONGDE TECHNOLOGY DEVELOPMENT COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48620",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "f417dbf1aa75"
+    },
+    {
+      "uid": "ofac_sdn:48654",
+      "src": "ofac_sdn",
+      "title": "K TECHNOLOGIES JOINT STOCK COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48654",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "593d4e86014b"
+    },
+    {
+      "uid": "ofac_sdn:48660",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY RM TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48660",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "65871e2a72fe"
+    },
+    {
+      "uid": "ofac_sdn:48729",
+      "src": "ofac_sdn",
+      "title": "JINMINGSHENG TECHNOLOGY HK CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48729",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "af2c00bcf3f5"
+    },
+    {
+      "uid": "ofac_sdn:48741",
+      "src": "ofac_sdn",
+      "title": "SECRET TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48741",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "5b84935b978e"
+    },
+    {
+      "uid": "ofac_sdn:48755",
+      "src": "ofac_sdn",
+      "title": "SHVABE OPTO-ELECTRONICS CO., LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48755",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ea284a26d303"
+    },
+    {
+      "uid": "ofac_sdn:48759",
+      "src": "ofac_sdn",
+      "title": "CHENGDU KEYLINK WIRELESS TECHNOLOGY CO., LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48759",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "468b82d25eb8"
+    },
+    {
+      "uid": "ofac_sdn:48781",
+      "src": "ofac_sdn",
+      "title": "HK HENGBANGWEI ELECTRONICS LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48781",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9deca94a06e1"
+    },
+    {
+      "uid": "ofac_sdn:48782",
+      "src": "ofac_sdn",
+      "title": "CHIP SPACE ELECTRONICS CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48782",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "54b6d6be768d"
+    },
+    {
+      "uid": "ofac_sdn:48807",
+      "src": "ofac_sdn",
+      "title": "MORNSUN GUANGZHOU SCIENCE AND TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48807",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "beb67f425912"
+    },
+    {
+      "uid": "ofac_sdn:48808",
+      "src": "ofac_sdn",
+      "title": "YANTAI IRAY TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48808",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "6c4f36fed74a"
+    },
+    {
+      "uid": "ofac_sdn:48825",
+      "src": "ofac_sdn",
+      "title": "SILVER TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48825",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "2655cb92ece1"
+    },
+    {
+      "uid": "ofac_sdn:48949",
+      "src": "ofac_sdn",
+      "title": "HANGZHOU KEMING INTELLIGENT TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=48949",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "67a7a42f956c"
+    },
+    {
+      "uid": "ofac_sdn:49102",
+      "src": "ofac_sdn",
+      "title": "DESIGN PARTNER MICROCHIP LLC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49102",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ac3de7a52d0d"
+    },
+    {
+      "uid": "ofac_sdn:49126",
+      "src": "ofac_sdn",
+      "title": "SHANDONG OREE LASER TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49126",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "fd1243d7c014"
+    },
+    {
+      "uid": "ofac_sdn:49128",
+      "src": "ofac_sdn",
+      "title": "SUPERCHIP LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49128",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "82d6edbfebfd"
+    },
+    {
+      "uid": "ofac_sdn:49136",
+      "src": "ofac_sdn",
+      "title": "WAY GOOD TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49136",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "a1ed39e2c746"
+    },
+    {
+      "uid": "ofac_sdn:49181",
+      "src": "ofac_sdn",
+      "title": "REGIONAL CENTER FOR LASER TECHNOLOGIES CJSC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49181",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9486b8db5735"
+    },
+    {
+      "uid": "ofac_sdn:49183",
+      "src": "ofac_sdn",
+      "title": "PJSC ROSTOV OPTICAL AND MECHANICAL PLANT",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49183",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "c8c1b7d2d2a6"
+    },
+    {
+      "uid": "ofac_sdn:49188",
+      "src": "ofac_sdn",
+      "title": "TECHNOLOGY RESEARCH CENTRE ANK LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49188",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "6a8b8290d387"
+    },
+    {
+      "uid": "ofac_sdn:49209",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK CORPORATION SHIPBUILDING AND SHIP REPAIR TECHNOLOGY CENTER",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49209",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "092e7fdcde83"
+    },
+    {
+      "uid": "ofac_sdn:49277",
+      "src": "ofac_sdn",
+      "title": "RESEARCH AND MANUFACTURING ASSOCIATION DEVELOPMENT OF INNOVATIVE TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49277",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "804ba6267b67"
+    },
+    {
+      "uid": "ofac_sdn:49279",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY PRIME RADAR TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49279",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ffdfa0088238"
+    },
+    {
+      "uid": "ofac_sdn:49305",
+      "src": "ofac_sdn",
+      "title": "OSTEC SMART TECHNOLOGIES LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49305",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "233f307df777"
+    },
+    {
+      "uid": "ofac_sdn:49310",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY INSTITUTE FOR NETWORKING TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49310",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "5067db25f5ac"
+    },
+    {
+      "uid": "ofac_sdn:49311",
+      "src": "ofac_sdn",
+      "title": "INSTITUTE OF HIGH CURRENT ELECTRONICS SIBERIAN BRANCH RUSSIAN ACADEMY OF SCIENCES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49311",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "7314a6d4e6db"
+    },
+    {
+      "uid": "ofac_sdn:49327",
+      "src": "ofac_sdn",
+      "title": "LENINGRAD LASER SYSTEMS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49327",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "5e514c4dce2e"
+    },
+    {
+      "uid": "ofac_sdn:49329",
+      "src": "ofac_sdn",
+      "title": "GKER LASER TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49329",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "603e4803baee"
+    },
+    {
+      "uid": "ofac_sdn:49356",
+      "src": "ofac_sdn",
+      "title": "HK NICEST ELECTRIC TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49356",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "49845f2e3a31"
+    },
+    {
+      "uid": "ofac_sdn:49357",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN YOUXIN TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49357",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "789f9efd0a17"
+    },
+    {
+      "uid": "ofac_sdn:49401",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY MODERN FORGING TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49401",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "190566d7a288"
+    },
+    {
+      "uid": "ofac_sdn:49412",
+      "src": "ofac_sdn",
+      "title": "MILE HAO XIANG TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49412",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "c3353865b9bf"
+    },
+    {
+      "uid": "ofac_sdn:49446",
+      "src": "ofac_sdn",
+      "title": "POLY TECHNOLOGIES INCORPORATED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49446",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "32a5639469bb"
+    },
+    {
+      "uid": "ofac_sdn:49451",
+      "src": "ofac_sdn",
+      "title": "ANALOG TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49451",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "5d2c7057d9a5"
+    },
+    {
+      "uid": "ofac_sdn:49528",
+      "src": "ofac_sdn",
+      "title": "GUANGDONG PRATIC CNC TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49528",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "d274b1188a09"
+    },
+    {
+      "uid": "ofac_sdn:49753",
+      "src": "ofac_sdn",
+      "title": "BEIJING JINGHUA QIDI ELECTRONIC TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49753",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "81fe685d91fa"
+    },
+    {
+      "uid": "ofac_sdn:49754",
+      "src": "ofac_sdn",
+      "title": "BEIJING SANSHUNDA ELECTRONICS SCIENCE AND TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49754",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "863e92096d2f"
+    },
+    {
+      "uid": "ofac_sdn:49755",
+      "src": "ofac_sdn",
+      "title": "QIDONG HENGCHENG ELECTRONICS FACTORY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49755",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "6c89fa470449"
+    },
+    {
+      "uid": "ofac_sdn:49764",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN CITY MEAN WELL ELECTRONICS CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49764",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD",
+      "hash": "299d6ff7874e"
+    },
+    {
+      "uid": "ofac_sdn:49783",
+      "src": "ofac_sdn",
+      "title": "YLH ELECTRONICS HK CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49783",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "768dcd122e8e"
+    },
+    {
+      "uid": "ofac_sdn:49786",
+      "src": "ofac_sdn",
+      "title": "ALLCHIPS LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49786",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "11da95ba79c8"
+    },
+    {
+      "uid": "ofac_sdn:49857",
+      "src": "ofac_sdn",
+      "title": "TAS TECHNOLOGY COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49857",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "dee0d0bfa64a"
+    },
+    {
+      "uid": "ofac_sdn:49876",
+      "src": "ofac_sdn",
+      "title": "SILIBORN TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49876",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "bed55cc8e998"
+    },
+    {
+      "uid": "ofac_sdn:49877",
+      "src": "ofac_sdn",
+      "title": "SMART KIT TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49877",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "d9939a9064e5"
+    },
+    {
+      "uid": "ofac_sdn:49924",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN RION TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49924",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT] [NPWMD] [IFSR",
+      "hash": "4d3d7d4f81ce"
+    },
+    {
+      "uid": "ofac_sdn:49926",
+      "src": "ofac_sdn",
+      "title": "XIN QUAN ELECTRONICS CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49926",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "0af232715dc3"
+    },
+    {
+      "uid": "ofac_sdn:49927",
+      "src": "ofac_sdn",
+      "title": "HONGKONG CHIP LINE INTERNATIONAL CO",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49927",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "85c137cadf50"
+    },
+    {
+      "uid": "ofac_sdn:49929",
+      "src": "ofac_sdn",
+      "title": "GREEN CHIP LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49929",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "662c9615e3b2"
+    },
+    {
+      "uid": "ofac_sdn:49930",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN ROYO TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49930",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "acafd64f70d7"
+    },
+    {
+      "uid": "ofac_sdn:49933",
+      "src": "ofac_sdn",
+      "title": "JINHUA HAIRUN POWER TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49933",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "127db5bff98d"
+    },
+    {
+      "uid": "ofac_sdn:49935",
+      "src": "ofac_sdn",
+      "title": "SPEECH TECHNOLOGY CENTER LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49935",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "b57a70a021a2"
+    },
+    {
+      "uid": "ofac_sdn:49979",
+      "src": "ofac_sdn",
+      "title": "CENTRE OF FINANCIAL TECHNOLOGIES GROUP",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=49979",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ecfb2f66a521"
+    },
+    {
+      "uid": "ofac_sdn:50000",
+      "src": "ofac_sdn",
+      "title": "FOSHAN GOLDEN AGE MOTOR TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50000",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "1f98ed524fef"
+    },
+    {
+      "uid": "ofac_sdn:50001",
+      "src": "ofac_sdn",
+      "title": "NAUCHNO ISSLEDOVATELSKAYA LABORATORIYA AEROKOSMICHESKOI TEKHNIKI DOSAAF",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50001",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "37a1e8a7b76a"
+    },
+    {
+      "uid": "ofac_sdn:50080",
+      "src": "ofac_sdn",
+      "title": "YEMEN TELECOMMUNICATION ASSET COMPANY FOR INFORMATION TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50080",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT",
+      "hash": "3e67766c3b6d"
+    },
+    {
+      "uid": "ofac_sdn:50116",
+      "src": "ofac_sdn",
+      "title": "FEPOOD ELECTRONICS HK CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50116",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "4e2df51a0076"
+    },
+    {
+      "uid": "ofac_sdn:50224",
+      "src": "ofac_sdn",
+      "title": "LLC LABORATORY OF ADDITIVE TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50224",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "BELARUS-EO14038",
+      "hash": "c2664216e4b5"
+    },
+    {
+      "uid": "ofac_sdn:50244",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY 41 CENTRAL PLANT OF THE RAILWAY TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50244",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "e5b5e954821e"
+    },
+    {
+      "uid": "ofac_sdn:50286",
+      "src": "ofac_sdn",
+      "title": "CHIP EXPERT LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50286",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "e6157041b528"
+    },
+    {
+      "uid": "ofac_sdn:50300",
+      "src": "ofac_sdn",
+      "title": "INDUSTRIAL TECHNOLOGIES GROUP FRANCE",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50300",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "3a64571192a0"
+    },
+    {
+      "uid": "ofac_sdn:50303",
+      "src": "ofac_sdn",
+      "title": "S M S TELECOM FZCO",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50303",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "4cb755231309"
+    },
+    {
+      "uid": "ofac_sdn:50354",
+      "src": "ofac_sdn",
+      "title": "CHENGDU JINGXIN TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50354",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "2a9396a31577"
+    },
+    {
+      "uid": "ofac_sdn:50355",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN HUASHUO SEMICONDUCTOR CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50355",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "1ac3574faa7c"
+    },
+    {
+      "uid": "ofac_sdn:50358",
+      "src": "ofac_sdn",
+      "title": "AGU INFORMATION TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50358",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "42f643c0463e"
+    },
+    {
+      "uid": "ofac_sdn:50372",
+      "src": "ofac_sdn",
+      "title": "GUANGZHOU CHIPHOME INFORMATION TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50372",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "47019dcbf8aa"
+    },
+    {
+      "uid": "ofac_sdn:50420",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN SHENCHUANGHUI TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50420",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "b49edd8ce51d"
+    },
+    {
+      "uid": "ofac_sdn:50425",
+      "src": "ofac_sdn",
+      "title": "GENERAL TECHNOLOGY GROUP DALIAN MACHINE TOOL IMPORT & EXPORT CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50425",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9b295128e6de"
+    },
+    {
+      "uid": "ofac_sdn:50432",
+      "src": "ofac_sdn",
+      "title": "DONGGUAN BINONG TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50432",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "c71e50c2ef46"
+    },
+    {
+      "uid": "ofac_sdn:50433",
+      "src": "ofac_sdn",
+      "title": "RUI EN KOO TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50433",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "cbfc072a3f01"
+    },
+    {
+      "uid": "ofac_sdn:50499",
+      "src": "ofac_sdn",
+      "title": "SHANGHAI OCEANEN ENVIRONMENTAL SCIENCE AND TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50499",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "5df5814474e7"
+    },
+    {
+      "uid": "ofac_sdn:50543",
+      "src": "ofac_sdn",
+      "title": "INTEGRITY TECHNOLOGY GROUP, INCORPORATED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50543",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "CYBER2",
+      "hash": "d051742064c0"
+    },
+    {
+      "uid": "ofac_sdn:50624",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN JINGHON ELECTRONICS LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50624",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT",
+      "hash": "3b258e7b115b"
+    },
+    {
+      "uid": "ofac_sdn:50700",
+      "src": "ofac_sdn",
+      "title": "TELECOM INTEGRATION LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50700",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "686b7088ce1d"
+    },
+    {
+      "uid": "ofac_sdn:50743",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY SCIENTIFIC RESEARCH INSTITUTE OF ORGANIC TECHNOLOGIES INORGANIC CHEMISTRY AND BIOTECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50743",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "578ecd1163c6"
+    },
+    {
+      "uid": "ofac_sdn:50746",
+      "src": "ofac_sdn",
+      "title": "CENTURY OF TECHNOLOGIES HTE COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50746",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "2821d9e2bc00"
+    },
+    {
+      "uid": "ofac_sdn:50763",
+      "src": "ofac_sdn",
+      "title": "POINTER ELECTRONICS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50763",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "e0f8d3f56721"
+    },
+    {
+      "uid": "ofac_sdn:50767",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY LASERSERVICE",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50767",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "258bdcb79bd5"
+    },
+    {
+      "uid": "ofac_sdn:50776",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY JSC UNMANNED TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50776",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "2bce02220fbb"
+    },
+    {
+      "uid": "ofac_sdn:50777",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY UNMANNED TECHNOLOGIES OF MORDOVIA",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50777",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "fb240cc543b8"
+    },
+    {
+      "uid": "ofac_sdn:50884",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY RESEARCH INSTITUTE OF SEMICONDUCTOR DEVICES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50884",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "5a44fdc65c39"
+    },
+    {
+      "uid": "ofac_sdn:50894",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY ORGANIC AND PRINTED ELECTRONICS TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50894",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "1ef310286260"
+    },
+    {
+      "uid": "ofac_sdn:50896",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY SCIENCE AND PRODUCTION ENTERPRISE AIR AND MARINE ELECTRONICS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50896",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "29d81bbae659"
+    },
+    {
+      "uid": "ofac_sdn:50907",
+      "src": "ofac_sdn",
+      "title": "AO CHIP I DIP",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50907",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "c450d16bde83"
+    },
+    {
+      "uid": "ofac_sdn:50922",
+      "src": "ofac_sdn",
+      "title": "HK LINK ASIA ELECTRONICS LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50922",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "65472c90722f"
+    },
+    {
+      "uid": "ofac_sdn:50925",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN A TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50925",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "48ebf9d0f894"
+    },
+    {
+      "uid": "ofac_sdn:50939",
+      "src": "ofac_sdn",
+      "title": "HONG KONG QISU ELECTRONIC TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50939",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "0399865027c7"
+    },
+    {
+      "uid": "ofac_sdn:50941",
+      "src": "ofac_sdn",
+      "title": "HONESTWIN TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50941",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9e4ef2e47a8b"
+    },
+    {
+      "uid": "ofac_sdn:50943",
+      "src": "ofac_sdn",
+      "title": "CHIPGOO ELECTRONICS LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50943",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "bdc7032d6f6e"
+    },
+    {
+      "uid": "ofac_sdn:50946",
+      "src": "ofac_sdn",
+      "title": "ELE TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50946",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "d6f5b12835aa"
+    },
+    {
+      "uid": "ofac_sdn:50996",
+      "src": "ofac_sdn",
+      "title": "NEW TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=50996",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "967ca2f06d53"
+    },
+    {
+      "uid": "ofac_sdn:51090",
+      "src": "ofac_sdn",
+      "title": "ABHAR TECHNOLOGIES AND SERVICES PRIVATE LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51090",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "4b9176c11fea"
+    },
+    {
+      "uid": "ofac_sdn:51126",
+      "src": "ofac_sdn",
+      "title": "MOROTACK TIANJIN TECHNOLOGY CO LTD CHINA",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51126",
+      "countries": [
+        "美国",
+        "中国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ba013d143316"
+    },
+    {
+      "uid": "ofac_sdn:51144",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY PRECISION LASER SYSTEMS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51144",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "9f24d165e0f3"
+    },
+    {
+      "uid": "ofac_sdn:51165",
+      "src": "ofac_sdn",
+      "title": "CHIPS RESOURCES LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51165",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "07507234d88f"
+    },
+    {
+      "uid": "ofac_sdn:51169",
+      "src": "ofac_sdn",
+      "title": "AVTEX SEMICONDUCTOR LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51169",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "1a985d5847cf"
+    },
+    {
+      "uid": "ofac_sdn:51172",
+      "src": "ofac_sdn",
+      "title": "MEGACHIPS LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51172",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "293014084eda"
+    },
+    {
+      "uid": "ofac_sdn:51173",
+      "src": "ofac_sdn",
+      "title": "POLAR BEAR ELECTRONICS CO., LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51173",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "559c64f16a52"
+    },
+    {
+      "uid": "ofac_sdn:51216",
+      "src": "ofac_sdn",
+      "title": "ETOP ELECTRONICS HK CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51216",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "aec60ba3fcce"
+    },
+    {
+      "uid": "ofac_sdn:51220",
+      "src": "ofac_sdn",
+      "title": "ZHUHAI RAYSHARP TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51220",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "ef6443e24cdc"
+    },
+    {
+      "uid": "ofac_sdn:51225",
+      "src": "ofac_sdn",
+      "title": "ROSATOM MICROELECTRONICS JOINT STOCK COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51225",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "b525e8cd0015"
+    },
+    {
+      "uid": "ofac_sdn:51226",
+      "src": "ofac_sdn",
+      "title": "OBSHCHESTVO S OGRANICHENNOI OTVETSTVENNOSTYU RTK TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51226",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "7eafabce1721"
+    },
+    {
+      "uid": "ofac_sdn:51249",
+      "src": "ofac_sdn",
+      "title": "MMP ELECTRONICS COMP CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51249",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "f9689f8581d2"
+    },
+    {
+      "uid": "ofac_sdn:51342",
+      "src": "ofac_sdn",
+      "title": "CJSC PERSPECTIVE TECHNOLOGIES AGENCY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51342",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "f58df4be2344"
+    },
+    {
+      "uid": "ofac_sdn:51345",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY PERSPECTIVE TECHNOLOGIES CENTER",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51345",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "47c2adf6c272"
+    },
+    {
+      "uid": "ofac_sdn:51431",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY DEPOSITARY AND CORPORATE TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51431",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "e864f6e1680b"
+    },
+    {
+      "uid": "ofac_sdn:51516",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY OFS TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51516",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
+      "hash": "913cd2ff88da"
+    },
+    {
+      "uid": "ofac_sdn:51563",
+      "src": "ofac_sdn",
+      "title": "PETRO WELT TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=51563",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
+      "hash": "8c85f5fd6d75"
+    },
+    {
+      "uid": "ofac_sdn:52112",
+      "src": "ofac_sdn",
+      "title": "SICHUAN SILENCE INFORMATION TECHNOLOGY COMPANY, LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52112",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "CYBER2",
+      "hash": "b2b32f7219c3"
+    },
+    {
+      "uid": "ofac_sdn:52187",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY TELECOM AND MICROELECTRONICS INDUSTRIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52187",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "917112c06604"
+    },
+    {
+      "uid": "ofac_sdn:52195",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY AIDRONEKS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52195",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "1e87e06d954a"
+    },
+    {
+      "uid": "ofac_sdn:52198",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY TIMECHIPS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52198",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "397798abd870"
+    },
+    {
+      "uid": "ofac_sdn:52214",
+      "src": "ofac_sdn",
+      "title": "ZHEJIANG GFIR TECHNOLOGY AND INDUSTRIAL CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52214",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "cb058cc220be"
+    },
+    {
+      "uid": "ofac_sdn:52215",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY ITA TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52215",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "92008405a588"
+    },
+    {
+      "uid": "ofac_sdn:52217",
+      "src": "ofac_sdn",
+      "title": "TAIHUI ELECTRONICS SHENZHEN CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52217",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "3173b9a5455e"
+    },
+    {
+      "uid": "ofac_sdn:52225",
+      "src": "ofac_sdn",
+      "title": "LIMITED LIABILITY COMPANY CHEYNCHIP",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52225",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "00668e317d7c"
+    },
+    {
+      "uid": "ofac_sdn:52500",
+      "src": "ofac_sdn",
+      "title": "PARSA FIDAR PAYDAR ENGINEERING AND TECHNOLOGY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52500",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13902",
+      "hash": "6147d376ac9a"
+    },
+    {
+      "uid": "ofac_sdn:52599",
+      "src": "ofac_sdn",
+      "title": "JOINT STOCK COMPANY LYTKARINO OPTICAL GLASS PLANT",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52599",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "c35f7122c039"
+    },
+    {
+      "uid": "ofac_sdn:52605",
+      "src": "ofac_sdn",
+      "title": "JIANGSU KUNYEE ENVIRONMENTAL TECHNOLOGIES COMPANY LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52605",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "4f6441ddc06e"
+    },
+    {
+      "uid": "ofac_sdn:52617",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN YISHENGDA INTERNATIONAL TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52617",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "RUSSIA-EO14024",
+      "hash": "8bcd318e53eb"
+    },
+    {
+      "uid": "ofac_sdn:52749",
+      "src": "ofac_sdn",
+      "title": "SICHUAN JUXINHE NETWORK TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52749",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "CYBER3",
+      "hash": "5478a3206094"
+    },
+    {
+      "uid": "ofac_sdn:52753",
+      "src": "ofac_sdn",
+      "title": "DINGTAI INDUSTRIAL TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52753",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "f8ea8993d4ac"
+    },
+    {
+      "uid": "ofac_sdn:52829",
+      "src": "ofac_sdn",
+      "title": "SHANGHAI HEIYING INFORMATION TECHNOLOGY COMPANY, LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=52829",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "CYBER3",
+      "hash": "aa6188c589f2"
+    },
+    {
+      "uid": "ofac_sdn:53834",
+      "src": "ofac_sdn",
+      "title": "ZIBO SHENBO MACHINELECTRONICS CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=53834",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "a74e723a088a"
+    },
+    {
+      "uid": "ofac_sdn:53835",
+      "src": "ofac_sdn",
+      "title": "DIAMOND CASTLE ELECTRONICS TRADING LLC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=53835",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "2665abf9ec81"
+    },
+    {
+      "uid": "ofac_sdn:53953",
+      "src": "ofac_sdn",
+      "title": "FUNNULL TECHNOLOGY INC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=53953",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "CYBER3",
+      "hash": "06f7639c32fb"
+    },
+    {
+      "uid": "ofac_sdn:54153",
+      "src": "ofac_sdn",
+      "title": "QINGDAO PREMIER TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=54153",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "3ea52126116d"
+    },
+    {
+      "uid": "ofac_sdn:54160",
+      "src": "ofac_sdn",
+      "title": "SHARIF HAMRAH SCIENCE AND TECHNOLOGY RESEARCHERS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=54160",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "27b63ba7bc15"
+    },
+    {
+      "uid": "ofac_sdn:54165",
+      "src": "ofac_sdn",
+      "title": "SHANGHAI NINESTEX NEW MATERIAL TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=54165",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "137085ec2b63"
+    },
+    {
+      "uid": "ofac_sdn:54166",
+      "src": "ofac_sdn",
+      "title": "SHANGHAI TANCHAIN NEW MATERIAL TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=54166",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "8260502b8f6f"
+    },
+    {
+      "uid": "ofac_sdn:54493",
+      "src": "ofac_sdn",
+      "title": "SHANDONG MINGMING NEW MATERIAL TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=54493",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT",
+      "hash": "f324c7874a4d"
+    },
+    {
+      "uid": "ofac_sdn:54977",
+      "src": "ofac_sdn",
+      "title": "PASARGAD ARIAN INFORMATION AND COMMUNICATION TECHNOLOGY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=54977",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13902",
+      "hash": "cf4ced820aa2"
+    },
+    {
+      "uid": "ofac_sdn:55010",
+      "src": "ofac_sdn",
+      "title": "ARVAND ARIAN PASARGAD COMMUNICATIONS AND INFORMATION TECHNOLOGY PAYMENT COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55010",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13902",
+      "hash": "f7dab6036c2b"
+    },
+    {
+      "uid": "ofac_sdn:55014",
+      "src": "ofac_sdn",
+      "title": "ARIAN PASARGAD COMMUNICATIONS AND INFORMATION TECHNOLOGY INFRASTRUCTURE COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55014",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13902",
+      "hash": "4e9eceff9bab"
+    },
+    {
+      "uid": "ofac_sdn:55015",
+      "src": "ofac_sdn",
+      "title": "ARIAN PASARGAD COMMUNICATIONS AND INFORMATION TECHNOLOGY ECOSYSTEM DEVELOPMENT COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55015",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13902",
+      "hash": "09baa2a8a003"
+    },
+    {
+      "uid": "ofac_sdn:55016",
+      "src": "ofac_sdn",
+      "title": "ARMAN KISH DATA COMMUNICATIONS AND INFORMATION TECHNOLOGY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55016",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13902",
+      "hash": "7f7accb352fb"
+    },
+    {
+      "uid": "ofac_sdn:55062",
+      "src": "ofac_sdn",
+      "title": "SHENYANG GEUMPUNGRI NETWORK TECHNOLOGY CO., LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55062",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "DPRK2",
+      "hash": "e53fc204632f"
+    },
+    {
+      "uid": "ofac_sdn:55403",
+      "src": "ofac_sdn",
+      "title": "WESTCOM TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55403",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "9f2729e06947"
+    },
+    {
+      "uid": "ofac_sdn:55406",
+      "src": "ofac_sdn",
+      "title": "EXCELLENT BEIJING TECHNOLOGY DEVELOPMENT COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55406",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "dac5892b47ab"
+    },
+    {
+      "uid": "ofac_sdn:55407",
+      "src": "ofac_sdn",
+      "title": "INNOVIA ELECTRONIC TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55407",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "7b896d7e9580"
+    },
+    {
+      "uid": "ofac_sdn:55408",
+      "src": "ofac_sdn",
+      "title": "LONGSTONE TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55408",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "a4ec0f1d6cdd"
+    },
+    {
+      "uid": "ofac_sdn:55443",
+      "src": "ofac_sdn",
+      "title": "KHAZRA COMMUNICATIONS TECHNOLOGY SOLUTIONS",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55443",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "ef18f9c477af"
+    },
+    {
+      "uid": "ofac_sdn:55456",
+      "src": "ofac_sdn",
+      "title": "RAYMING TECHNOLOGY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55456",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "7c32fbea8293"
+    },
+    {
+      "uid": "ofac_sdn:55458",
+      "src": "ofac_sdn",
+      "title": "HANGZHOU JIEPEI INFORMATION TECHNOLOGY CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55458",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "569c649f32fd"
+    },
+    {
+      "uid": "ofac_sdn:55606",
+      "src": "ofac_sdn",
+      "title": "ANDISHEH DAMAVAND INTERNATIONAL TECHNOLOGIES",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55606",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "09275f483107"
+    },
+    {
+      "uid": "ofac_sdn:55861",
+      "src": "ofac_sdn",
+      "title": "AWESOME SOFTWARE TECHNOLOGIES CO. LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55861",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "TCO",
+      "hash": "9d259cdfa308"
+    },
+    {
+      "uid": "ofac_sdn:55980",
+      "src": "ofac_sdn",
+      "title": "WARP DATA TECHNOLOGY LAO SOLE CO. LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=55980",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "TCO",
+      "hash": "bad84a59db03"
+    },
+    {
+      "uid": "ofac_sdn:56044",
+      "src": "ofac_sdn",
+      "title": "KOREA MANGYONGDAE COMPUTER TECHNOLOGY CORPORATION",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=56044",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "DPRK4",
+      "hash": "a4239ceeeb43"
+    },
+    {
+      "uid": "ofac_sdn:56303",
+      "src": "ofac_sdn",
+      "title": "MEDIA LAND TECHNOLOGY LIMITED LIABILITY COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=56303",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "CAATSA - RUSSIA] [CYBER4",
+      "hash": "39bd288cfc9a"
+    },
+    {
+      "uid": "ofac_sdn:56427",
+      "src": "ofac_sdn",
+      "title": "DAMAI TECHNOLOGY DEVELOPMENT LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=56427",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT] [IFSR",
+      "hash": "d89d462c9a6e"
+    },
+    {
+      "uid": "ofac_sdn:56992",
+      "src": "ofac_sdn",
+      "title": "SPECIAL TECHNOLOGY SERVICES LLC FZ",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=56992",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "CAATSA - RUSSIA] [CYBER4] [PAIPA",
+      "hash": "ec8836778976"
+    },
+    {
+      "uid": "ofac_sdn:57056",
+      "src": "ofac_sdn",
+      "title": "AMNOKGANG TECHNOLOGY DEVELOPMENT COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57056",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "DPRK4",
+      "hash": "6726dfa2bad5"
+    },
+    {
+      "uid": "ofac_sdn:57558",
+      "src": "ofac_sdn",
+      "title": "GLOBE TECHNOLOGY PROVIDERS SARL",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57558",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT",
+      "hash": "89ed611329b2"
+    },
+    {
+      "uid": "ofac_sdn:57593",
+      "src": "ofac_sdn",
+      "title": "MEENTROPY TECHNOLOGY HANGZHOU CO LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57593",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-CON-ARMS-EO",
+      "hash": "d6f578fe8c23"
+    },
+    {
+      "uid": "ofac_sdn:57861",
+      "src": "ofac_sdn",
+      "title": "LUFFA TECHNOLOGY NETWORK COMPANY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57861",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "TCO",
+      "hash": "fa4a2e75f9cb"
+    },
+    {
+      "uid": "ofac_sdn:57868",
+      "src": "ofac_sdn",
+      "title": "HALO NETWORK TECHNOLOGY LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57868",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "TCO",
+      "hash": "f1a2eece2910"
+    },
+    {
+      "uid": "ofac_sdn:57871",
+      "src": "ofac_sdn",
+      "title": "FORTUNE NETWORK TECHNOLOGY LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=57871",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "TCO",
+      "hash": "da75b5a2345d"
+    },
+    {
+      "uid": "ofac_sdn:58280",
+      "src": "ofac_sdn",
+      "title": "EC MOJO TECHNOLOGY CO LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58280",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "9336a5c0ace2"
+    },
+    {
+      "uid": "ofac_sdn:58288",
+      "src": "ofac_sdn",
+      "title": "SHELBIT TECHNOLOGIES LTD SPOLKA Z OGRANICZONA ODPOWIEDZIALNOSCIA W LIKWIDACJI",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58288",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT",
+      "hash": "a6b6a4b9987f"
+    },
+    {
+      "uid": "ofac_sdn:58334",
+      "src": "ofac_sdn",
+      "title": "SHENZHEN SWEET OCEAN TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58334",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "3f9816e6811f"
+    },
+    {
+      "uid": "ofac_sdn:58336",
+      "src": "ofac_sdn",
+      "title": "TIANY TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58336",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "8d31fab0920d"
+    },
+    {
+      "uid": "ofac_sdn:58348",
+      "src": "ofac_sdn",
+      "title": "RPT TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58348",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "60b874777386"
+    },
+    {
+      "uid": "ofac_sdn:58360",
+      "src": "ofac_sdn",
+      "title": "HK JIATAI TECHNOLOGY LIMITED",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58360",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "081a41c7e879"
+    },
+    {
+      "uid": "ofac_sdn:58362",
+      "src": "ofac_sdn",
+      "title": "ANWEN TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58362",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "TCO",
+      "hash": "fdc2c9ac198d"
+    },
+    {
+      "uid": "ofac_sdn:58365",
+      "src": "ofac_sdn",
+      "title": "SAFEW TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58365",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "TCO",
+      "hash": "c7aeec56c2d2"
+    },
+    {
+      "uid": "ofac_sdn:58561",
+      "src": "ofac_sdn",
+      "title": "AIN AL IRAQ FOR PROTECTION SYSTEMS TECHNOLOGY AND AUDIO, VISUAL, AND COMMUNICATIONS SOLUTIONS COMPANY LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58561",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "SDGT",
+      "hash": "bc5d958ffc2d"
+    },
+    {
+      "uid": "ofac_sdn:58573",
+      "src": "ofac_sdn",
+      "title": "TIAN XU INTERNATIONAL TECHNOLOGY PLC",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58573",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "TCO",
+      "hash": "393f80ffcac1"
+    },
+    {
+      "uid": "ofac_sdn:58597",
+      "src": "ofac_sdn",
+      "title": "SUPER LIGHT SPEED KH TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58597",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "TCO",
+      "hash": "4165509eacbb"
+    },
+    {
+      "uid": "ofac_sdn:58599",
+      "src": "ofac_sdn",
+      "title": "CAVALIER DYNAMICS FOR TECHNOLOGIES COMPANY",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58599",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "NPWMD] [IFSR",
+      "hash": "bc268795092c"
+    },
+    {
+      "uid": "ofac_sdn:58638",
+      "src": "ofac_sdn",
+      "title": "LINKEDUS TECHNOLOGY CO., LTD.",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58638",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "TCO",
+      "hash": "6de95e6e7b60"
+    },
+    {
+      "uid": "ofac_sdn:58917",
+      "src": "ofac_sdn",
+      "title": "BEIJING H AND C TECHNOLOGIES CO., LTD",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=58917",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "CUBA-EO14404",
+      "hash": "e91b9aef70f0"
+    },
+    {
+      "uid": "ofac_sdn:59055",
+      "src": "ofac_sdn",
+      "title": "OCEANIEK TECHNOLOGIES INDIA",
+      "url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=59055",
+      "countries": [
+        "美国"
+      ],
+      "kind": "清单命中",
+      "date": null,
+      "program": "IRAN-EO13902",
+      "hash": "86bbb5c0ec0c"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-01",
+      "src": "fcc_covered",
+      "title": "RETN 美国公司（RETN US LLC）",
+      "url": "https://www.fcc.gov/document/fcc-places-retn-us-llc-communications-services-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2026-12-02",
+      "equipment_class": "通信服务：长短途互联网连接（IP transit、peering、远端 IX 接入、BGP 路由）、私有网络服务、云/分布式计算与数据中心互联（含托管）、DDoS 缓解服务",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；国家安全认定（NSD）",
+      "doc_no": "待核（2026-12-02 Public Notice: FCC Places RETN US LLC Communications Services on Covered List）",
+      "hash": "fa7cb937cf90"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-02",
+      "src": "fcc_covered",
+      "title": "外国生产的先进机器人设备（Foreign-produced advanced robotic devices）",
+      "url": "https://www.fcc.gov/document/fcc-adds-foreign-produced-power-inverters-and-robots-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "整类入列",
+      "date": "2026-07-28",
+      "equipment_class": "先进机器人设备（整类，按产地）；DoW 已给予 Conditional Approval 的除外",
+      "covers_3c": "部分",
+      "basis": "Secure Networks Act §2(a)；2026-07-28 NSD（robots-nsd.pdf）",
+      "doc_no": "待核（2026-07-28 Public Notice: FCC Adds Foreign-Produced Power Inverters and Robots to Covered List）",
+      "hash": "5cf47614b57f"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-03",
+      "src": "fcc_covered",
+      "title": "外国生产的电源逆变器（Foreign-produced power inverters）",
+      "url": "https://www.fcc.gov/sites/default/files/nsd-dow-power-inverter.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2026-07-28",
+      "equipment_class": "并网逆变器（UL 1741 定义，含预留通信接口可后装远程通信组件者）；DoW/DHS 条件批准者除外",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；2026-07-28 NSD；2026-08-20 DA 26-870 修订条目定义",
+      "doc_no": "DA 26-870（2026-08-20 修订）；入列公告编号待核",
+      "hash": "eb2d837d1e09"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-04",
+      "src": "fcc_covered",
+      "title": "Digitalsystem 技术公司（Digitalsystem Technology Inc.）",
+      "url": "https://www.fcc.gov/document/fcc-adds-digitalsystem-technology-inc-services-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2026-07-07",
+      "equipment_class": "国际电信服务（Communications Act §214）",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；Team Telecom 认定",
+      "doc_no": "DA 26-673",
+      "hash": "e808685aabcd"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-05",
+      "src": "fcc_covered",
+      "title": "外国生产的路由器（Routers produced in a foreign country）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "整类入列",
+      "date": "2026-03-23",
+      "equipment_class": "消费级路由器（整类，按产地；NIST IR 8425A 定义：主要供住宅使用、用户可自行安装）；DoW/DHS 条件批准者除外",
+      "covers_3c": "是",
+      "basis": "Secure Networks Act §2(a)；2026-03-20 NSD（NSD-Routers0326.pdf）；47 CFR §§1.50002(a), 1.50003",
+      "doc_no": "DA 26-278（41 FCC Rcd 2178）",
+      "hash": "4779c244508f"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-06",
+      "src": "fcc_covered",
+      "title": "外国生产的无人航空器系统及关键部件（Uncrewed aircraft systems (UAS) and UAS critical components produced in a foreign country）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "整类入列",
+      "date": "2025-12-22",
+      "equipment_class": "无人机及关键部件（整类，按产地）；豁免：DCMA Blue UAS 清单、Buy American 国内最终产品（均至 2028-01-01）、DoW/DHS 条件批准、Toy Drones 及其含外国产部件的型号（2026-06-15 起）",
+      "covers_3c": "是",
+      "basis": "Secure Networks Act §2；FY2025 NDAA §1709；2025-12-21 NSD；47 CFR §§1.50002(a), 1.50003",
+      "doc_no": "DA 25-1086（40 FCC Rcd 10215）；DA 26-761 延长豁免至 2028-01-01",
+      "hash": "58a3f900704a"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-07",
+      "src": "fcc_covered",
+      "title": "FY25 NDAA §1709(a)(1) 所列通信与视频监控设备及服务（含 DJI、Autel）（All communications and video surveillance equipment and services listed in Section 1709(a)(1) of the FY25 NDAA）",
+      "url": "https://www.congress.gov/118/plaws/publ159/PLAW-118publ159.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2025-12-22",
+      "equipment_class": "通信与视频监控设备与服务（按法条列举，含大疆、道通等无人机厂商）",
+      "covers_3c": "部分",
+      "basis": "FY2025 NDAA §1709(a)(1), Pub. L. 118-159；Secure Networks Act §2",
+      "doc_no": "DA 25-1086",
+      "hash": "cf2a7f88f9b0"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-08",
+      "src": "fcc_covered",
+      "title": "卡巴斯基实验室公司（Kaspersky Lab, Inc.）",
+      "url": "https://www.fcc.gov/document/fcc-adds-certain-kaspersky-software-products-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2024-07-23",
+      "equipment_class": "网络安全与杀毒软件及其继承人与受让人；DA 24-886 明确扩展至集成该软件的硬件设备",
+      "covers_3c": "部分",
+      "basis": "Secure Networks Act §2(a)；商务部 ICTS 最终认定（89 FR 52434, 2024-06-24）",
+      "doc_no": "DA 24-712（39 FCC Rcd 8395）；DA 24-886（2024-09-03 集成设备禁令）",
+      "hash": "bf1f6a0eefde"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-09",
+      "src": "fcc_covered",
+      "title": "中国联通（美洲）运营有限公司（China Unicom (Americas) Operations Limited）",
+      "url": "https://www.fcc.gov/document/fcc-expands-list-equipment-and-services-pose-security-threat-0",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2022-09-20",
+      "equipment_class": "国际电信服务（Communications Act §214）",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；Team Telecom 认定",
+      "doc_no": "待核（2022-09-20 Public Notice: FCC Announces Additions to the Covered List）",
+      "hash": "b1ba12fccca8"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-10",
+      "src": "fcc_covered",
+      "title": "Pacific Networks 公司及其全资子公司 ComNet (USA)（Pacific Networks Corp and ComNet (USA) LLC）",
+      "url": "https://www.fcc.gov/document/fcc-expands-list-equipment-and-services-pose-security-threat-0",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2022-09-20",
+      "equipment_class": "国际电信服务（Communications Act §214）",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；Team Telecom 认定",
+      "doc_no": "待核（2022-09-20 Public Notice）",
+      "hash": "df1988e45a33"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-11",
+      "src": "fcc_covered",
+      "title": "中国电信（美洲）公司（China Telecom (Americas) Corp.）",
+      "url": "https://www.fcc.gov/document/announcement-additions-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2022-03-25",
+      "equipment_class": "电信服务（Communications Act §214）",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；Team Telecom 认定",
+      "doc_no": "DA 22-320",
+      "hash": "65ee25387c6a"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-12",
+      "src": "fcc_covered",
+      "title": "中国移动国际（美国）公司（China Mobile International USA Inc.）",
+      "url": "https://www.fcc.gov/document/announcement-additions-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2022-03-25",
+      "equipment_class": "国际电信服务（Communications Act §214）",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；Team Telecom 认定",
+      "doc_no": "DA 22-320",
+      "hash": "04638b5ee99b"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-13",
+      "src": "fcc_covered",
+      "title": "卡巴斯基实验室股份公司（俄罗斯）（AO Kaspersky Lab）",
+      "url": "https://www.fcc.gov/document/announcement-additions-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2022-03-25",
+      "equipment_class": "信息安全产品、方案与服务（含前任、继任、母子公司及关联方）",
+      "covers_3c": "部分",
+      "basis": "Secure Networks Act §2(a)；DHS 2017  Binding Operational Directive",
+      "doc_no": "DA 22-320",
+      "hash": "f6eb7fee69dd"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-14",
+      "src": "fcc_covered",
+      "title": "浙江大华技术股份有限公司（Dahua Technology Company）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2021-03-12",
+      "equipment_class": "视频监控与电信设备（含服务、子公司及关联方）；限公共安全、政府设施安保、关键基础设施实体安防等国家安全用途",
+      "covers_3c": "部分（摄像头）",
+      "basis": "Secure Networks Act §2(a)；定义源 NDAA FY2019 §889(f)(3)(B)；设备授权禁止依 Secure Equipment Act 2021",
+      "doc_no": "DA 21-309（36 FCC Rcd 5534）",
+      "hash": "8c23e39a3d89"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-15",
+      "src": "fcc_covered",
+      "title": "杭州海康威视数字技术股份有限公司（Hangzhou Hikvision Digital Technology Company）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2021-03-12",
+      "equipment_class": "视频监控与电信设备（含服务、子公司及关联方）；限公共安全、政府设施安保、关键基础设施实体安防等国家安全用途",
+      "covers_3c": "部分（摄像头）",
+      "basis": "Secure Networks Act §2(a)；定义源 NDAA FY2019 §889(f)(3)(B)；设备授权禁止依 Secure Equipment Act 2021",
+      "doc_no": "DA 21-309（36 FCC Rcd 5534）",
+      "hash": "cbf459831a86"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-16",
+      "src": "fcc_covered",
+      "title": "海能达通信股份有限公司（Hytera Communications Corporation）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2021-03-12",
+      "equipment_class": "视频监控与电信设备（专网双向无线电为主，含服务、子公司及关联方）；限公共安全、政府设施安保、关键基础设施实体安防等国家安全用途",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；定义源 NDAA FY2019 §889(f)(3)(B)；设备授权禁止依 Secure Equipment Act 2021",
+      "doc_no": "DA 21-309（36 FCC Rcd 5534）",
+      "hash": "897bc4108631"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-17",
+      "src": "fcc_covered",
+      "title": "中兴通讯股份有限公司（ZTE Corporation）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2021-03-12",
+      "equipment_class": "电信设备（含视频监控服务、子公司及关联方）；须具备 Secure Networks Act §2(b)(2)(A)-(C) 所列功能",
+      "covers_3c": "部分（手机/CPE）",
+      "basis": "Secure Networks Act §2(a)；定义源 NDAA FY2019 §889(f)(3)(A)；设备授权禁止依 Secure Equipment Act 2021",
+      "doc_no": "DA 21-309（36 FCC Rcd 5534）",
+      "hash": "340dba1ec1e1"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-18",
+      "src": "fcc_covered",
+      "title": "华为技术有限公司（Huawei Technologies Company）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2021-03-12",
+      "equipment_class": "电信设备（含视频监控服务、子公司及关联方，如海思 HiSilicon）；须具备 Secure Networks Act §2(b)(2)(A)-(C) 所列功能",
+      "covers_3c": "部分（手机/CPE）",
+      "basis": "Secure Networks Act §2(a)；定义源 NDAA FY2019 §889(f)(3)(A)；设备授权禁止依 Secure Equipment Act 2021",
+      "doc_no": "DA 21-309（36 FCC Rcd 5534）",
+      "hash": "fde6ff603f5d"
+    }
+  ],
+  "review": [
+    {
+      "line": [
+        "\u001a"
+      ],
+      "why": "列数不足"
+    }
+  ],
+  "stats": {
+    "ustr301": 20,
+    "ofac_sdn_total": 19635,
+    "ofac_sdn": 407,
+    "fcc_covered": 18,
+    "fcc_note": {
+      "from": "兜底清单",
+      "file": "data/annual/fcc_covered_list.json",
+      "page_last_updated": "2026-12-02",
+      "row_count": 18
+    }
+  }
+}
