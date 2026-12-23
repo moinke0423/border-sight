@@ -1,12 +1,12 @@
 {
   "meta": {
     "snapshot": "2026.12.23",
-    "generated_at": "2026-12-23T20:07:29+0800",
+    "generated_at": "2026-12-23T20:16:53+0800",
     "rule_version": "1.14",
     "days_of_pipeline": 3
   },
   "index": {
-    "global": 63.8,
+    "global": 63.7,
     "n_scored": 178,
     "n_total": 190,
     "method": "等权，出口额权重待导入后替换",
@@ -2712,12 +2712,12 @@
       "dims": {
         "D1": 71.9,
         "D2": 100.0,
-        "D3": 96.3,
+        "D3": 67.2,
         "D4": 59.9,
         "D5": 79.3,
         "D6": 47.2
       },
-      "score": 77.2,
+      "score": 70.2,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -2783,46 +2783,6 @@
           "basis": "31 CFR 第五章；财政部特别指定国民及封锁人员名单",
           "n_scope": 1,
           "url": "https://sanctionssearch.ofac.treas.gov/"
-        },
-        {
-          "rule": "US-FCC-ROUTER-BAN",
-          "name": "外国产消费级路由器类别禁令",
-          "severity": 98,
-          "action": "ban",
-          "kind": "整类入列",
-          "basis": "Secure Networks Act §2(a)；2026-03-20 国家安全认定；47 CFR 1.50002(a)、1.50003",
-          "n_scope": 1,
-          "url": "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf"
-        },
-        {
-          "rule": "US-FCC-UAS",
-          "name": "外国产无人机及关键部件类别禁令",
-          "severity": 92,
-          "action": "ban",
-          "kind": "整类入列、点名实体",
-          "basis": "Secure Networks Act §2(a)；FY2025 NDAA §1709(a)(1)，Pub. L. 118-159",
-          "n_scope": 1,
-          "url": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf"
-        },
-        {
-          "rule": "US-FCC-COMP",
-          "name": "含清单实体逻辑组件不予授权",
-          "severity": 95,
-          "action": "ban",
-          "kind": "点名实体",
-          "basis": "47 CFR 2.903(a)、2.939(e)；FCC 26-50 第三报告与命令，ET Docket 21-232，2026-07-22 通过，2026-10-13 生效",
-          "n_scope": 1,
-          "url": "https://www.federalregister.gov/documents/2026/09/11/2026-18535/"
-        },
-        {
-          "rule": "US-NDAA-889",
-          "name": "视频监控与电信设备清单禁令（NDAA §889(f)(3) 定义）",
-          "severity": 85,
-          "action": "ban",
-          "kind": "点名实体",
-          "basis": "Secure and Trusted Communications Networks Act of 2019 §2(a)，47 U.S.C. §1601；定义源 NDAA FY2019 §889(f)(3)(B)；设备授权禁令依 Secure Equipment Act of 2021，实施于 47 CFR 2.939(e)。§889(a)(b) 的 Part A/B 是联邦采购禁令，不适用于私营企业",
-          "n_scope": 1,
-          "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
         },
         {
           "rule": "US-FCC-15",
@@ -2917,13 +2877,9 @@
           "US-TAR-MFN"
         ],
         "D2": [
-          "US-OFAC-SDN",
-          "US-FCC-ROUTER-BAN",
-          "US-FCC-UAS",
-          "US-NDAA-889"
+          "US-OFAC-SDN"
         ],
         "D3": [
-          "US-FCC-COMP",
           "CN-EXP-CTRL"
         ],
         "D4": [
@@ -27067,14 +27023,123 @@
     "day": "2026-12-23",
     "first_run": false,
     "counts": {
-      "today": 445,
+      "today": 427,
       "prev": 445,
       "added": 0,
-      "removed": 0,
+      "removed": 18,
       "changed": 0
     },
     "added": [],
-    "removed": [],
+    "removed": [
+      {
+        "uid": "fcc_covered:FCC-CL-01",
+        "title": "RETN 美国公司（RETN US LLC）",
+        "src": "fcc_covered",
+        "url": "https://www.fcc.gov/document/fcc-places-retn-us-llc-communications-services-covered-list"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-02",
+        "title": "外国生产的先进机器人设备（Foreign-produced advanced robotic devices）",
+        "src": "fcc_covered",
+        "url": "https://www.fcc.gov/document/fcc-adds-foreign-produced-power-inverters-and-robots-covered-list"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-03",
+        "title": "外国生产的电源逆变器（Foreign-produced power inverters）",
+        "src": "fcc_covered",
+        "url": "https://www.fcc.gov/sites/default/files/nsd-dow-power-inverter.pdf"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-04",
+        "title": "Digitalsystem 技术公司（Digitalsystem Technology Inc.）",
+        "src": "fcc_covered",
+        "url": "https://www.fcc.gov/document/fcc-adds-digitalsystem-technology-inc-services-covered-list"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-05",
+        "title": "外国生产的路由器（Routers produced in a foreign country）",
+        "src": "fcc_covered",
+        "url": "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-06",
+        "title": "外国生产的无人航空器系统及关键部件（Uncrewed aircraft systems (UAS) and UAS critical components produced in a foreign country）",
+        "src": "fcc_covered",
+        "url": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-07",
+        "title": "FY25 NDAA §1709(a)(1) 所列通信与视频监控设备及服务（含 DJI、Autel）（All communications and video surveillance equipment and services listed in Section 1709(a)(1) of the FY25 NDAA）",
+        "src": "fcc_covered",
+        "url": "https://www.congress.gov/118/plaws/publ159/PLAW-118publ159.pdf"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-08",
+        "title": "卡巴斯基实验室公司（Kaspersky Lab, Inc.）",
+        "src": "fcc_covered",
+        "url": "https://www.fcc.gov/document/fcc-adds-certain-kaspersky-software-products-covered-list"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-09",
+        "title": "中国联通（美洲）运营有限公司（China Unicom (Americas) Operations Limited）",
+        "src": "fcc_covered",
+        "url": "https://www.fcc.gov/document/fcc-expands-list-equipment-and-services-pose-security-threat-0"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-10",
+        "title": "Pacific Networks 公司及其全资子公司 ComNet (USA)（Pacific Networks Corp and ComNet (USA) LLC）",
+        "src": "fcc_covered",
+        "url": "https://www.fcc.gov/document/fcc-expands-list-equipment-and-services-pose-security-threat-0"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-11",
+        "title": "中国电信（美洲）公司（China Telecom (Americas) Corp.）",
+        "src": "fcc_covered",
+        "url": "https://www.fcc.gov/document/announcement-additions-covered-list"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-12",
+        "title": "中国移动国际（美国）公司（China Mobile International USA Inc.）",
+        "src": "fcc_covered",
+        "url": "https://www.fcc.gov/document/announcement-additions-covered-list"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-13",
+        "title": "卡巴斯基实验室股份公司（俄罗斯）（AO Kaspersky Lab）",
+        "src": "fcc_covered",
+        "url": "https://www.fcc.gov/document/announcement-additions-covered-list"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-14",
+        "title": "浙江大华技术股份有限公司（Dahua Technology Company）",
+        "src": "fcc_covered",
+        "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-15",
+        "title": "杭州海康威视数字技术股份有限公司（Hangzhou Hikvision Digital Technology Company）",
+        "src": "fcc_covered",
+        "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-16",
+        "title": "海能达通信股份有限公司（Hytera Communications Corporation）",
+        "src": "fcc_covered",
+        "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-17",
+        "title": "中兴通讯股份有限公司（ZTE Corporation）",
+        "src": "fcc_covered",
+        "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+      },
+      {
+        "uid": "fcc_covered:FCC-CL-18",
+        "title": "华为技术有限公司（Huawei Technologies Company）",
+        "src": "fcc_covered",
+        "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+      }
+    ],
     "changed": []
   },
   "pending": {

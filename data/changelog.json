@@ -1,16 +1,125 @@
 {
   "day": "2026-12-23",
-  "updated_at": "2026-12-23T20:07:29+0800",
+  "updated_at": "2026-12-23T20:16:53+0800",
   "first_run": false,
   "counts": {
-    "today": 445,
+    "today": 427,
     "prev": 445,
     "added": 0,
-    "removed": 0,
+    "removed": 18,
     "changed": 0
   },
   "added": [],
-  "removed": [],
+  "removed": [
+    {
+      "uid": "fcc_covered:FCC-CL-01",
+      "title": "RETN 美国公司（RETN US LLC）",
+      "src": "fcc_covered",
+      "url": "https://www.fcc.gov/document/fcc-places-retn-us-llc-communications-services-covered-list"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-02",
+      "title": "外国生产的先进机器人设备（Foreign-produced advanced robotic devices）",
+      "src": "fcc_covered",
+      "url": "https://www.fcc.gov/document/fcc-adds-foreign-produced-power-inverters-and-robots-covered-list"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-03",
+      "title": "外国生产的电源逆变器（Foreign-produced power inverters）",
+      "src": "fcc_covered",
+      "url": "https://www.fcc.gov/sites/default/files/nsd-dow-power-inverter.pdf"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-04",
+      "title": "Digitalsystem 技术公司（Digitalsystem Technology Inc.）",
+      "src": "fcc_covered",
+      "url": "https://www.fcc.gov/document/fcc-adds-digitalsystem-technology-inc-services-covered-list"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-05",
+      "title": "外国生产的路由器（Routers produced in a foreign country）",
+      "src": "fcc_covered",
+      "url": "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-06",
+      "title": "外国生产的无人航空器系统及关键部件（Uncrewed aircraft systems (UAS) and UAS critical components produced in a foreign country）",
+      "src": "fcc_covered",
+      "url": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-07",
+      "title": "FY25 NDAA §1709(a)(1) 所列通信与视频监控设备及服务（含 DJI、Autel）（All communications and video surveillance equipment and services listed in Section 1709(a)(1) of the FY25 NDAA）",
+      "src": "fcc_covered",
+      "url": "https://www.congress.gov/118/plaws/publ159/PLAW-118publ159.pdf"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-08",
+      "title": "卡巴斯基实验室公司（Kaspersky Lab, Inc.）",
+      "src": "fcc_covered",
+      "url": "https://www.fcc.gov/document/fcc-adds-certain-kaspersky-software-products-covered-list"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-09",
+      "title": "中国联通（美洲）运营有限公司（China Unicom (Americas) Operations Limited）",
+      "src": "fcc_covered",
+      "url": "https://www.fcc.gov/document/fcc-expands-list-equipment-and-services-pose-security-threat-0"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-10",
+      "title": "Pacific Networks 公司及其全资子公司 ComNet (USA)（Pacific Networks Corp and ComNet (USA) LLC）",
+      "src": "fcc_covered",
+      "url": "https://www.fcc.gov/document/fcc-expands-list-equipment-and-services-pose-security-threat-0"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-11",
+      "title": "中国电信（美洲）公司（China Telecom (Americas) Corp.）",
+      "src": "fcc_covered",
+      "url": "https://www.fcc.gov/document/announcement-additions-covered-list"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-12",
+      "title": "中国移动国际（美国）公司（China Mobile International USA Inc.）",
+      "src": "fcc_covered",
+      "url": "https://www.fcc.gov/document/announcement-additions-covered-list"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-13",
+      "title": "卡巴斯基实验室股份公司（俄罗斯）（AO Kaspersky Lab）",
+      "src": "fcc_covered",
+      "url": "https://www.fcc.gov/document/announcement-additions-covered-list"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-14",
+      "title": "浙江大华技术股份有限公司（Dahua Technology Company）",
+      "src": "fcc_covered",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-15",
+      "title": "杭州海康威视数字技术股份有限公司（Hangzhou Hikvision Digital Technology Company）",
+      "src": "fcc_covered",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-16",
+      "title": "海能达通信股份有限公司（Hytera Communications Corporation）",
+      "src": "fcc_covered",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-17",
+      "title": "中兴通讯股份有限公司（ZTE Corporation）",
+      "src": "fcc_covered",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-18",
+      "title": "华为技术有限公司（Huawei Technologies Company）",
+      "src": "fcc_covered",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
+    }
+  ],
   "changed": [],
   "rule_version": "1.14"
 }
