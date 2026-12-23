@@ -386,8 +386,8 @@ b, strong { font-weight: 600; }
   --ea: rgba(255, 106, 94, .44); --eb: rgba(255, 106, 0, .20); --eg: rgba(255, 106, 94, .12); }
 .ov-2 > .card:nth-child(3) { --tint: 0, 255, 163; --tint2: 0, 198, 255; --ti: .26;
   --ea: rgba(0, 255, 163, .42); --eb: rgba(0, 198, 255, .18); --eg: rgba(0, 255, 163, .12); }
-#v-map .card:first-child { --tint: 0, 255, 163; --tint2: 255, 140, 60; --ti: .075;
-  --ea: rgba(255, 106, 0, .50); --eb: rgba(0, 255, 163, .40); --eg: rgba(255, 140, 60, .12); }
+#v-map .card:first-child { --tint: 0, 255, 163; --tint2: 0, 198, 255; --ti: .10;
+  --ea: rgba(0, 255, 163, .48); --eb: rgba(0, 198, 255, .30); --eg: rgba(0, 255, 163, .14); }
 
 .card-h {
   display: flex;
@@ -528,17 +528,23 @@ b, strong { font-weight: 600; }
               inset 26px 0 40px -30px rgba(4, 8, 10, .55), inset -26px 0 40px -30px rgba(4, 8, 10, .55);
 }
 .map-svg { position: relative; display: block; width: 100%; height: auto; flex: 0 0 auto; transition: transform .12s var(--ease); }
-.map-svg path { cursor: pointer; }
-.map-svg path:hover { filter: brightness(1.45); }
-.map-svg circle[data-c] { cursor: pointer; }
-.map-svg circle[data-c]:hover { filter: brightness(1.6); }
+/* 鼠标一放上去就是抓手：1:1 也能平移，拖出边界露出背景经纬线 */
+.map-svg path[data-iso] { cursor: grab; }
+.map-svg circle[data-c] { cursor: grab; }
+/* hover 用描边加粗代替 filter：filter 会让整张 570 条路径的 SVG 重绘，是拖动卡顿的主因 */
+.map-svg path[data-iso]:hover { stroke-width: 2.1; stroke-opacity: 1; }
+.map-svg circle[data-c]:hover { stroke-width: 1.5; stroke-opacity: 1; }
 
-/* 放大后拖拽平移 */
-.map-wrap.zoomed .map-svg path,
-.map-wrap.zoomed .map-svg circle[data-c] { cursor: grab; }
+/* 放大或拖拽期间：只做合成，不重排 */
+.map-wrap.zoomed .map-svg,
+.map-wrap.dragging .map-svg { will-change: transform; }
+.map-wrap.dragging { cursor: grabbing; }
+.map-wrap.dragging .map-svg { transition: none; }
+/* 拖动期间关掉两层描边光晕：少画近 400 条路径，帧率立刻回来 */
+.map-wrap.dragging .map-svg path.gl { display: none; }
+.map-wrap.dragging .map-svg { shape-rendering: optimizeSpeed; }
 .map-wrap.dragging .map-svg path,
 .map-wrap.dragging .map-svg circle[data-c] { cursor: grabbing; }
-.map-wrap.dragging .map-svg { transition: none; }
 
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: auto; padding-top: 9px; font-size: 11px; color: var(--dim); }
 .map-note {
@@ -626,9 +632,19 @@ b, strong { font-weight: 600; }
   box-shadow: 0 0 8px currentColor;
 }
 
-/* ── 排行榜 ── */
-.rank { display: flex; flex-direction: column; gap: 4px; }
+/* ── 排行榜：容器滚动，行绝对定位，只渲染视口内的行 ── */
+.rank-wrap { position: relative; display: flex; flex: 1 1 auto; min-height: 0; }
+.rank { position: relative; display: block; flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 12px; overscroll-behavior: contain; scrollbar-width: none; }
+.rank::-webkit-scrollbar { width: 0; height: 0; }
+.rank-bar { position: absolute; right: 1px; top: 3px; bottom: 3px; width: 5px; border-radius: 3px; background: rgba(255, 255, 255, .055); cursor: pointer; touch-action: none; }
+.rank-bar i { position: absolute; left: 0; display: block; width: 5px; border-radius: 3px; background: linear-gradient(180deg, rgba(124, 253, 230, .52), rgba(0, 198, 255, .42)); box-shadow: 0 0 10px rgba(124, 253, 230, .32); transition: background .15s ease, box-shadow .15s ease; }
+.rank-bar:hover i, .rank-bar.on i { background: linear-gradient(180deg, rgba(124, 253, 230, .96), rgba(0, 198, 255, .86)); box-shadow: 0 0 14px rgba(124, 253, 230, .7); }
+.rank-ph { position: absolute; left: 0; top: 0; width: 1px; pointer-events: none; }
 .rank-i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 25px;
   display: grid;
   grid-template-columns: 17px 19px 60px 1fr 34px;
   gap: 8px;
@@ -944,7 +960,7 @@ b, strong { font-weight: 600; }
 #v-overview .ov-2 > .card { min-height: 0; display: flex; flex-direction: column; }
 #v-overview .rank, #v-overview .health { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 #v-overview .ov-side .tl { flex: 1 1 auto; overflow: hidden; }
-#v-overview .rank::-webkit-scrollbar, #v-overview .health::-webkit-scrollbar { width: 5px; }
+#v-overview .rank::-webkit-scrollbar, #v-overview .health::-webkit-scrollbar { width: 0; height: 0; }
 #v-overview .rank::-webkit-scrollbar-thumb, #v-overview .health::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .10); border-radius: 3px; }
 #v-overview .radar-box { flex: 1 1 auto; min-height: 0; }
 

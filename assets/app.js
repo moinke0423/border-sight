@@ -116,8 +116,17 @@ function bindMapZoom() {
     if (wrap) wrap.classList.toggle("zoomed", st.z > 1.002);
   };
 
+  const pickSvg = (t) => {
+    if (!t || !t.closest) return null;
+    const s = t.closest("svg.map-svg");
+    if (s) return s;
+    /* 地图被拖走以后，鼠标落在露出来的背景上也要能继续拖 */
+    const w = t.closest(".map-wrap");
+    return w ? w.querySelector("svg.map-svg") : null;
+  };
+
   document.addEventListener("wheel", (e) => {
-    const svg = e.target && e.target.closest ? e.target.closest("svg.map-svg") : null;
+    const svg = pickSvg(e.target);
     if (!svg || !e.ctrlKey) return;
     e.preventDefault();
     const r = svg.getBoundingClientRect();
@@ -125,18 +134,19 @@ function bindMapZoom() {
     const my = ((e.clientY - r.top) / r.height) * 100;
     const st = get(svg);
     st.z = Math.min(4, Math.max(1, st.z * (e.deltaY < 0 ? 1.15 : 1 / 1.15)));
-    if (st.z <= 1.002) { st.z = 1; st.dx = 0; st.dy = 0; }
+    if (st.z <= 1.002) st.z = 1;
     ST.set(svg, st);
     svg.style.transformOrigin = mx.toFixed(1) + "% " + my.toFixed(1) + "%";
     paint(svg, st);
   }, { passive: false });
 
   let drag = null;
+  let panRaf = 0;
   document.addEventListener("pointerdown", (e) => {
-    const svg = e.target && e.target.closest ? e.target.closest("svg.map-svg") : null;
+    const svg = pickSvg(e.target);
     if (!svg || e.button !== 0) return;
     const st = get(svg);
-    if (st.z <= 1.002) return;
+    /* 1:1 也能拖：地图可以整块移出视野，露出背后的经纬线底纹 */
     drag = { svg, x: e.clientX, y: e.clientY, dx: st.dx, dy: st.dy, moved: false };
     svg.style.transition = "none";
     const wrap = svg.closest(".map-wrap");
@@ -150,7 +160,13 @@ function bindMapZoom() {
     st.dx = drag.dx + mx;
     st.dy = drag.dy + my;
     ST.set(drag.svg, st);
-    paint(drag.svg, st);
+    if (!panRaf) {
+      const svg = drag.svg;
+      panRaf = requestAnimationFrame(() => {
+        panRaf = 0;
+        paint(svg, get(svg));
+      });
+    }
   });
   const end = () => {
     if (!drag) return;
@@ -287,7 +303,7 @@ const SPARK_DEMO = {
   rules: [560, 588, 612, 634, 655, 671, 690, 703, 716, 728, 739, 747],
   complete: [164, 166, 168, 169, 171, 172, 174, 175, 176, 177, 178, 178],
   global12: [62.6, 62.4, 62.8, 62.7, 63.0, 62.9, 63.1, 63.0, 63.3, 63.2, 63.5, 63.8],
-  delta: { coverage: "+4 较上周", rules: "+19 较上周", complete: "+14 较上周", global: "+4 较上周" },
+  delta: { coverage: "较上周 +4", rules: "较上周 +19", complete: "较上周 +14", global: "较上周 +4" },
   global30: [61.2, 61.0, 61.4, 61.3, 61.6, 61.5, 61.8, 62.0, 61.7, 62.1,
              62.3, 62.0, 62.4, 62.2, 62.6, 62.5, 62.8, 62.7, 63.0, 62.9,
              63.1, 63.0, 63.3, 63.2, 63.5, 63.4, 63.6, 63.5, 63.7, 63.8],
@@ -399,8 +415,8 @@ function mapHTML(opts) {
     const d = S.paths[iso3];
     if (k.on) {
       // 三层描边模拟霓虹光晕：最外极淡、中间半透、面层清晰
-      g += '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="4.6" stroke-opacity=".055" pointer-events="none"/>' +
-           '<path d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="2" stroke-opacity=".17" pointer-events="none"/>';
+      g += '<path class="gl" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="6.2" stroke-opacity=".10" pointer-events="none"/>' +
+           '<path class="gl" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="3.4" stroke-opacity=".26" pointer-events="none"/>';
     }
     g += '<path d="' + d + '" fill="' + k.f + '" fill-opacity=".42" stroke="' + k.s +
       '" stroke-width="' + k.sw + '" stroke-opacity="' + k.so + '" stroke-linejoin="round" data-iso="' + iso3 + '"' +
@@ -415,7 +431,7 @@ function mapHTML(opts) {
     if (k.on) {
       g += '<circle cx="' + x + '" cy="' + y + '" r="5.4" fill="none" stroke="' + k.s + '" stroke-opacity=".16" stroke-width="1.6" pointer-events="none"/>';
     }
-    g += '<circle cx="' + x + '" cy="' + y + '" r="2.5" fill="' + k.f + '" stroke="' + k.s + '" stroke-width=".75" stroke-opacity="' + k.so + '"' +
+    g += '<circle cx="' + x + '" cy="' + y + '" r="2.6" fill="' + k.s + '" fill-opacity=".62" stroke="' + k.s + '" stroke-width=".75" stroke-opacity="' + k.so + '"' +
       ' data-iso="' + iso3 + '"' + (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
   // 主要关境标注：深色胶囊 + 细边 + 亮心 + 代码
@@ -640,13 +656,8 @@ function renderOverview() {
             '<b>' + num(dimAvg[k]) + '</b></div>').join("") + "</div></div>" +
         '<div class="note" style="margin-top:4px">最高 ' + hiDim(dimAvg) + "，最低 " + loDim(dimAvg) + "。</div></div>" +
       '<div class="card"><div class="card-h"><b>国家风险排序</b><span>0–100 · 由高到低</span><span class="sp"></span>' +
-        '<span class="nh">前 8 / 共 ' + S.sorted.length + '</span></div>' +
-        '<div class="rank">' + top.map((c, i) =>
-          '<div class="rank-i" data-c="' + esc(c.country) + '"><u>' + (i + 1 < 10 ? "0" + (i + 1) : (i + 1)) + "</u>" +
-          flagImg(c.country) +
-          '<span>' + esc(c.country) + '</span>' +
-          '<span class="bar"><div style="width:' + num(c.score) + "%;background:linear-gradient(90deg," + bandColor(c.band) + ",rgba(255,255,255,.32));color:" + bandColor(c.band) + '"></div></span>' +
-          "<u>" + num(c.score) + "</u></div>").join("") + "</div></div>" +
+        '<span class="nh">共 ' + S.sorted.length + ' 个关境 · 滚轮或拖滚动条</span></div>' +
+        '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
       '<div class="card"><div class="card-h"><b>采集健康</b><span>' + S.health.total + ' / 22 条已接入</span></div>' +
         '<div class="health">' +
           '<div class="h-row"><span>连通正常</span><b class="hl">' + S.health.ok + " / " + S.health.total + "</b></div>" +
@@ -663,9 +674,127 @@ function renderOverview() {
 
   $("#v-overview").innerHTML = html;
   bindMap($("#ovMap"));
+  mountRank($("#rankList"), S.sorted);
   $("#v-overview").querySelectorAll(".rank-i").forEach((el) => {
     el.addEventListener("click", () => { location.hash = "#country/" + encodeURIComponent(el.dataset.c); });
   });
+}
+
+/* 排名榜：全部关境可滚，只渲染视口内的行，滚动时增量换行文本，节点复用不重建 */
+const RANK_ROW = 25;
+function mountRank(box, list) {
+  if (!box) return;
+  box.innerHTML = "";
+  const ph = document.createElement("div");
+  ph.className = "rank-ph";
+  ph.style.height = (list.length * RANK_ROW) + "px";
+  box.appendChild(ph);
+
+  const nodes = [];
+  let lastA = -1, raf = 0;
+
+  const build = (n, c, i) => {
+    const key = i + "|" + c.country;
+    if (n._k === key) return;
+    n._k = key;
+    n.dataset.c = c.country;
+    n.innerHTML = "<u>" + (i + 1 < 10 ? "0" + (i + 1) : i + 1) + "</u>" + flagImg(c.country) +
+      "<span>" + esc(c.country) + "</span>" +
+      '<span class="bar"><div style="width:' + num(c.score) + "%;background:linear-gradient(90deg," +
+      bandColor(c.band) + ",rgba(255,255,255,.32));color:" + bandColor(c.band) + '"></div></span>' +
+      "<u>" + num(c.score) + "</u>";
+  };
+
+  const ensure = (k) => {
+    while (nodes.length < k) {
+      const n = document.createElement("div");
+      n.className = "rank-i";
+      n.style.top = "0px";
+      box.appendChild(n);
+      nodes.push(n);
+    }
+  };
+
+  const paint = () => {
+    raf = 0;
+    const h = box.clientHeight || 200;
+    const need = Math.ceil(h / RANK_ROW) + 6;
+    ensure(need);
+    const a = Math.max(0, Math.floor(box.scrollTop / RANK_ROW) - 2);
+    if (a === lastA) return;
+    lastA = a;
+    nodes.forEach((n, k) => {
+      const i = a + k;
+      if (i >= list.length) { n.style.display = "none"; return; }
+      n.style.display = "";
+      n.style.top = (i * RANK_ROW) + "px";
+      build(n, list[i], i);
+    });
+  };
+
+  box.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  box.addEventListener("click", (e) => {
+    const el = e.target.closest(".rank-i");
+    if (el && el.dataset.c) location.hash = "#country/" + encodeURIComponent(el.dataset.c);
+  });
+  attachScrollbar(box);
+  paint();
+  requestAnimationFrame(paint);
+  setTimeout(paint, 260);
+}
+
+/* 自绘进度条：Edge 的 overlay 滚动条不常显，单独画一条可拖的细条 */
+function attachScrollbar(box) {
+  const wrap = box.parentElement;
+  if (!wrap || wrap.querySelector(".rank-bar")) return;
+  const bar = document.createElement("div");
+  bar.className = "rank-bar";
+  bar.innerHTML = "<i></i>";
+  wrap.appendChild(bar);
+  const thumb = bar.firstChild;
+
+  const sync = () => {
+    const sh = box.scrollHeight, ch = box.clientHeight;
+    if (sh <= ch + 2) { bar.style.display = "none"; return; }
+    bar.style.display = "";
+    const h = Math.max(22, (ch * ch) / sh);
+    thumb.style.height = h.toFixed(1) + "px";
+    thumb.style.top = ((box.scrollTop / (sh - ch)) * (ch - h)).toFixed(1) + "px";
+  };
+
+  let on = false, y0 = 0, t0 = 0;
+  thumb.addEventListener("pointerdown", (e) => {
+    on = true; y0 = e.clientY; t0 = parseFloat(thumb.style.top) || 0;
+    try { thumb.setPointerCapture(e.pointerId); } catch (_) {}
+    e.preventDefault(); e.stopPropagation();
+    bar.classList.add("on");
+  });
+  thumb.addEventListener("pointermove", (e) => {
+    if (!on) return;
+    const ch = box.clientHeight, sh = box.scrollHeight, h = thumb.offsetHeight;
+    const max = ch - h;
+    const top = Math.min(max, Math.max(0, t0 + e.clientY - y0));
+    box.scrollTop = (top / max) * (sh - ch);
+    sync();
+  });
+  const end = () => { on = false; bar.classList.remove("on"); };
+  thumb.addEventListener("pointerup", end);
+  thumb.addEventListener("pointercancel", end);
+
+  bar.addEventListener("pointerdown", (e) => {
+    if (e.target === thumb) return;
+    const r = bar.getBoundingClientRect();
+    const ch = box.clientHeight, sh = box.scrollHeight, h = thumb.offsetHeight;
+    const ratio = (e.clientY - r.top - h / 2) / Math.max(1, r.height - h);
+    box.scrollTop = Math.min(1, Math.max(0, ratio)) * (sh - ch);
+    sync();
+  });
+
+  box.addEventListener("scroll", () => {
+    if (!bar._raf) bar._raf = requestAnimationFrame(() => { bar._raf = 0; sync(); });
+  }, { passive: true });
+  new ResizeObserver(sync).observe(box);
+  sync();
 }
 
 const DIM_OF_RULE = {};
@@ -696,20 +825,29 @@ function todayTimeline(limit) {
 /* ── 地图页 ── */
 function renderMapPage() {
   const metrics = [["score", "综合"]].concat(DKEYS.map((k) => [k, k + " " + DIM[k].n]));
-  const html =
+  const cardMap =
     '<div class="card"><div class="card-h"><b>190 关境风险分级</b><span>WORLD MAP</span><span class="sp"></span>' +
       '<div class="pills" id="mapPills">' + metrics.map((m, i) =>
         '<span class="pill' + (i === 0 ? " on" : "") + '" data-m="' + m[0] + '">' + m[1] + "</span>").join("") + "</div></div>" +
       '<div class="map-wrap" id="bigMap">' + mapHTML({}) + "</div>" +
       '<div id="mapLegend">' + legendHTML("score") + "</div>" +
       '<div class="note" style="margin-top:8px">分级按当期分位切分，切到单维时按该维自身分值重新算分位。' +
-      "无面几何的城市国家与小岛以圆点标注位置，口径不因几何缺失而改变。</div></div>" +
+      "无面几何的城市国家与小岛以圆点标注位置，口径不因几何缺失而改变。</div></div>";
 
+  const cardStat =
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>分档统计</b><span>BY BAND</span>' +
       '<span class="sp"></span><span class="nh">按分位档，非绝对阈值</span></div>' +
       '<div id="mapStats">' + bandStats("score") + "</div></div>";
-  $("#v-map").innerHTML = html;
+
+  const host = $("#v-map");
+  host.innerHTML = "";
+  /* 流式：先落地图主卡（首帧就能拖），分档统计留到下一帧 */
+  host.insertAdjacentHTML("beforeend", cardMap);
   bindMap($("#bigMap"));
+  requestAnimationFrame(() => {
+    if (!$("#bigMap")) return;
+    host.insertAdjacentHTML("beforeend", cardStat);
+  });
   $("#mapPills").addEventListener("click", (e) => {
     const p = e.target.closest(".pill");
     if (!p) return;
@@ -719,7 +857,7 @@ function renderMapPage() {
     $("#bigMap").innerHTML = mapHTML({ metric: m });
     bindMap($("#bigMap"));
     $("#mapLegend").innerHTML = legendHTML(m);
-    $("#mapStats").innerHTML = bandStats(m);
+    if ($("#mapStats")) $("#mapStats").innerHTML = bandStats(m);
   });
 }
 
@@ -748,24 +886,45 @@ function renderCountryPage() {
     '<div class="cty-wrap"><div class="card"><input class="search" id="ctySearch" placeholder="搜索关境名或 ISO3">' +
       '<div class="cty-list" id="ctyList"></div></div><div id="ctyDetail"></div></div>';
   $("#v-country").innerHTML = html;
+  $("#ctyList").addEventListener("click", (e) => {
+    const el = e.target.closest(".cty-i");
+    if (el && el.dataset.c) selectCountry(el.dataset.c);
+  });
   drawCtyList("");
   const first = S.sorted[0];
   if (first) selectCountry(first.country);
   $("#ctySearch").addEventListener("input", (e) => drawCtyList(e.target.value.trim()));
 }
 
+let ctySeq = 0;
 function drawCtyList(q) {
+  const seq = ++ctySeq;
+  const box = $("#ctyList");
+  if (!box) return;
   const list = S.snap.countries
     .slice()
     .sort((a, b) => (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score));
   const filt = list.filter((c) => !q || c.country.includes(q) || (S.iso[c.country] || "").toLowerCase().includes(q.toLowerCase()));
-  $("#ctyList").innerHTML = filt.map((c) =>
-    '<div class="cty-i" data-c="' + esc(c.country) + '"><span class="nm">' + flagImg(c.country) + "<b>" + esc(c.country) +
-    "</b><small>" + esc(S.iso[c.country] || "") + "</small></span>" +
-    '<span class="sc" style="color:' + bandColor(c.band) + '">' + num(c.score) + "</span></div>").join("");
-  $("#ctyList").querySelectorAll(".cty-i").forEach((el) => {
-    el.addEventListener("click", () => selectCountry(el.dataset.c));
-  });
+  box.innerHTML = "";
+  /* 流式：每帧补 45 行，190 个关境分四帧落完，输入搜索时不阻塞键盘 */
+  let i = 0;
+  const step = () => {
+    if (seq !== ctySeq) return;
+    const end = Math.min(i + 45, filt.length);
+    let s = "";
+    for (; i < end; i++) {
+      const c = filt[i];
+      s += '<div class="cty-i" data-c="' + esc(c.country) + '"><span class="nm">' + flagImg(c.country) + "<b>" + esc(c.country) +
+        "</b><small>" + esc(S.iso[c.country] || "") + "</small></span>" +
+        '<span class="sc" style="color:' + bandColor(c.band) + '">' + num(c.score) + "</span></div>";
+    }
+    box.insertAdjacentHTML("beforeend", s);
+    if (i < filt.length) requestAnimationFrame(step);
+    else if (curCty) {
+      box.querySelectorAll(".cty-i").forEach((el) => el.classList.toggle("on", el.dataset.c === curCty));
+    }
+  };
+  step();
 }
 
 let curCty = null;
