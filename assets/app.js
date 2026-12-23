@@ -183,6 +183,17 @@ function bindMapZoom() {
   };
   document.addEventListener("pointerup", end);
   document.addEventListener("pointercancel", end);
+
+  /* 拖歪了能回原位：双击地图复位 */
+  document.addEventListener("dblclick", (e) => {
+    const svg = pickSvg(e.target);
+    if (!svg) return;
+    ST.set(svg, { z: 1, dx: 0, dy: 0 });
+    svg.style.transformOrigin = "50% 50%";
+    svg.style.transition = "transform .22s cubic-bezier(.2,.7,.3,1)";
+    paint(svg, { z: 1, dx: 0, dy: 0 });
+    setTimeout(() => { svg.style.transition = ""; }, 260);
+  });
 }
 
 function bindNav() {
@@ -381,12 +392,12 @@ function mapHTML(opts) {
   for (let lo = -150; lo < 180; lo += 30) {
     const x = ((lo + 180) / 360) * 1000;
     bg += '<line x1="' + x.toFixed(1) + '" y1="0" x2="' + x.toFixed(1) + '" y2="404" stroke="#7CFDE6" stroke-opacity="' +
-      (lo === 0 ? ".34" : ".20") + '" stroke-width=".75"/>';
+      (lo === 0 ? ".46" : ".27") + '" stroke-width=".8"/>';
   }
   for (let la = -60; la <= 60; la += 30) {
     const y = ((90 - la) / 180) * 500;
     bg += '<line x1="0" y1="' + y.toFixed(1) + '" x2="1000" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity="' +
-      (la === 0 ? ".34" : ".20") + '" stroke-width=".75"/>';
+      (la === 0 ? ".46" : ".27") + '" stroke-width=".8"/>';
   }
   const bgSVG = '<svg class="map-bg" viewBox="0 0 1000 404" preserveAspectRatio="none" aria-hidden="true">' +
     bgDefs + bg + "</svg>";
@@ -639,7 +650,7 @@ function renderOverview() {
 
     '<div class="ov-1">' +
       '<div class="card"><div class="card-h"><b>国别风险分级</b><span>EQUAL EARTH · 190 国</span>' +
-        '<span class="sp"></span><span class="nh">悬停看分值，点按进国别 · Ctrl+滚轮缩放</span></div>' +
+        '<span class="sp"></span><span class="nh">拖动平移 · Ctrl+滚轮缩放 · 双击复位</span></div>' +
         '<div class="map-wrap" id="ovMap">' + mapHTML({fit: "slice"}) + '</div>' + legendHTML() + '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
         '<span class="nh">近 ' + TLN + ' / ' + (S.rules.rules.filter((r) => r.effective_from).length) + ' 条 · 按生效日倒序</span></div>' +
