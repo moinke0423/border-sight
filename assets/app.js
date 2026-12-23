@@ -650,7 +650,7 @@ function renderOverview() {
 
     '<div class="ov-1">' +
       '<div class="card"><div class="card-h"><b>国别风险分级</b><span>EQUAL EARTH · 190 国</span>' +
-        '<span class="sp"></span><span class="nh">拖动平移 · Ctrl+滚轮缩放 · 双击复位</span></div>' +
+        '<span class="sp"></span><span class="nh">悬停看分值 · 拖动平移 · Ctrl+滚轮缩放 · 双击复位</span></div>' +
         '<div class="map-wrap" id="ovMap">' + mapHTML({fit: "slice"}) + '</div>' + legendHTML() + '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
         '<span class="nh">近 ' + TLN + ' / ' + (S.rules.rules.filter((r) => r.effective_from).length) + ' 条 · 按生效日倒序</span></div>' +
