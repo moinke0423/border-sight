@@ -163,6 +163,35 @@ b, strong { font-weight: 600; }
 }
 @keyframes lgSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
+/* 地球自转：经线在球面上由宽变窄再变宽，转到边缘时压成一条细线 */
+.nav-logo .lg-mer {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lgMer 9s linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes lgMer {
+  0%   { transform: scaleX(1);    opacity: .95; }
+  34%  { transform: scaleX(.52); opacity: .62; }
+  50%  { transform: scaleX(.035); opacity: .28; }
+  66%  { transform: scaleX(.52); opacity: .62; }
+  100% { transform: scaleX(1);    opacity: .95; }
+}
+/* 自转方向：地球自西向东转，球面上的东西在地图投影里就是从左往右走，
+   用一条贴着球面的高光从左移到右，让人看出是在转而不是在闪。 */
+.nav-logo .lg-sheen {
+  opacity: 0;
+  animation: lgSheen 9s linear infinite;
+  will-change: transform, opacity;
+}
+@keyframes lgSheen {
+  0%   { transform: translateX(-12.2px); opacity: 0; }
+  8%   { opacity: .42; }
+  50%  { transform: translateX(0); opacity: .5; }
+  92%  { opacity: .42; }
+  100% { transform: translateX(12.2px); opacity: 0; }
+}
+
 .nav-logo .lg-dot {
   transform-box: fill-box;
   transform-origin: center;
@@ -734,6 +763,14 @@ b, strong { font-weight: 600; }
 .tl-i em { font-style: normal; font-size: 10.5px; letter-spacing: .5px; color: var(--cy); text-shadow: 0 0 8px rgba(70, 224, 184, .5); }
 .tl-i p { margin: 0; color: var(--dim); line-height: 1.95; }
 
+/* 联邦公报线索行：混排在「最近生效」里，只加重标记与「未入算分」小注，不抢主列表 */
+.tl-i.tl-fr { text-decoration: none; border-radius: 7px; margin: 0 -6px; padding: 2px 6px; transition: background .16s; }
+.tl-i.tl-fr em { color: #7BD2F0; text-shadow: 0 0 8px rgba(123, 210, 240, .45); }
+.tl-i.tl-fr p { color: #C9DEEA; }
+.tl-i.tl-fr p u { text-decoration: none; font-size: 10.5px; color: #8BA3B0; letter-spacing: .2px; }
+.tl-i.tl-fr:hover { background: rgba(123, 210, 240, .07); }
+.tl-i.tl-fr:hover p { color: #EAF6FC; }
+
 /* 维度分布 */
 .dim-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
 .dim-b { display: grid; grid-template-columns: 62px 1fr 20px; gap: 8px; align-items: center; font-size: 11px; color: var(--dim); }
@@ -769,9 +806,9 @@ b, strong { font-weight: 600; }
 .radar-legend .rl-track i::after {
   content: ""; position: absolute; inset: 0; border-radius: 5px; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, .86) 0%, rgba(255, 255, 255, .22) 32%, rgba(255, 255, 255, 0) 56%,
-      rgba(255, 255, 255, .0) 82%, rgba(255, 255, 255, .26) 100%),
-    radial-gradient(130% 240% at 3% 50%, rgba(255, 255, 255, .58), rgba(255, 255, 255, 0) 54%);
+    linear-gradient(180deg, rgba(255, 255, 255, .52) 0%, rgba(255, 255, 255, .10) 30%, rgba(255, 255, 255, 0) 52%,
+      rgba(255, 255, 255, .0) 82%, rgba(255, 255, 255, .18) 100%),
+    radial-gradient(130% 240% at 3% 50%, rgba(255, 255, 255, .30), rgba(255, 255, 255, 0) 52%);
   mix-blend-mode: screen;
 }
 /* 雷达底部：最强 / 最弱 两端对齐 */
@@ -1151,7 +1188,7 @@ b, strong { font-weight: 600; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#v-overview .ov-2 { flex: 0 0 208px; margin-bottom: 0; }
+#v-overview .ov-2 { flex: 0 0 196px; margin-bottom: 0; }
 #v-overview .ov-2 > .card { min-height: 0; display: flex; flex-direction: column; }
 #v-overview .rank, #v-overview .health { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 #v-overview .ov-side .tl { flex: 1 1 auto; overflow-y: auto; }
@@ -1174,8 +1211,13 @@ b, strong { font-weight: 600; }
   display: inline-flex; flex-direction: column; align-items: flex-end; gap: 0;
   letter-spacing: .3px; font-variant-numeric: tabular-nums; line-height: 1.25;
 }
-.kpi-delta b { font-size: 11.5px; font-weight: 700; color: rgb(var(--tint)); text-shadow: 0 0 10px rgba(var(--tint), .55); }
+.kpi-delta b { font-size: 11.5px; font-weight: 700; color: var(--bar, rgb(var(--tint))); text-shadow: 0 0 10px var(--bar-glow, rgba(var(--tint), .55)); }
 .kpi-delta u { text-decoration: none; font-size: 9.5px; color: #5FE8A6; letter-spacing: .4px; }
+/* 差值数字直接取本卡底部那条光带的颜色，四卡各不相同 */
+.kpis > .kpi:nth-child(1) { --bar: #3FE0BE; --bar-glow: rgba(63, 224, 190, .55); }
+.kpis > .kpi:nth-child(2) { --bar: #7CB8FF; --bar-glow: rgba(124, 184, 255, .55); }
+.kpis > .kpi:nth-child(3) { --bar: #BE93FF; --bar-glow: rgba(190, 147, 255, .55); }
+.kpis > .kpi:nth-child(4) { --bar: #F5B03C; --bar-glow: rgba(245, 176, 60, .55); }
 .kpi-lab .sp { flex: 1; }
 .kpi-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
 .kpi-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
