@@ -1699,3 +1699,36 @@ b, strong { font-weight: 600; }
 }
 .at-hit { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 10px; }
 .at-hit b { font-size: 10px; color: var(--dim); }
+
+/* ── ⑤ 清单与类目触发 ── */
+.tg-wrap { display: grid; gap: 7px; }
+.tg-r {
+  display: grid; grid-template-columns: 1.05fr 1.5fr auto; gap: 12px; align-items: center;
+  padding: 9px 12px; border-radius: 11px;
+  background: rgba(255, 255, 255, .028); border: 1px solid var(--line);
+}
+.tg-l { font-size: 11.5px; color: var(--txt); line-height: 1.35; }
+.tg-s { font-size: 9.5px; color: var(--mute); line-height: 1.4; }
+.tg-b { display: flex; gap: 5px; }
+.tg-b .pill { font-size: 10px; padding: 4px 10px; min-width: 52px; text-align: center; }
+.tg-b .pill.on {
+  background: linear-gradient(135deg, rgba(70, 224, 184, .22), rgba(70, 224, 184, .07));
+  border-color: rgba(124, 253, 230, .42); color: #CBFFF1;
+}
+
+/* 顶栏采集状态：失败源标红 */
+.top-src { font-style: normal; color: var(--dim); }
+.top-src.bad { color: #FF7B6A; text-shadow: 0 0 10px rgba(255, 107, 94, .35); }
+
+
+/* 地图描边：线宽交给变量，放大时按 1/z 收窄，保证 50m 边界放大后依然锐利不发糊 */
+.map-svg path[data-sw="w1"]{stroke-width:calc(.45px * var(--swz,1))}
+.map-svg path[data-sw="w2"]{stroke-width:calc(1.10px * var(--swz,1))}
+.map-svg path[data-sw="w3"]{stroke-width:calc(1.20px * var(--swz,1))}
+.map-svg path[data-sw="w4"]{stroke-width:calc(1.30px * var(--swz,1))}
+.map-svg path[data-sw="g1"]{stroke-width:calc(4.40px * var(--swz,1))}
+.map-svg path[data-sw="g2"]{stroke-width:calc(2.50px * var(--swz,1))}
+
+/* 时间线里的分值标签不折行，窄栏下保持一行 */
+.tl-i .mt .sc{white-space:nowrap}
+

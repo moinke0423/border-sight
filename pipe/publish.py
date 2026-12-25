@@ -60,6 +60,10 @@ def main():
             "n_total": scores["global"]["n_total"],
             "method": scores["global"]["method"],
             "note": scores["global"]["note"],
+            "home_index": scores.get("home_index"),
+            "home_mix": scores.get("home_mix"),
+            "home_dims": scores.get("home_dims"),
+            "cond_cap": scores.get("cond_cap"),
         },
         "countries": [
             {
@@ -67,11 +71,16 @@ def main():
                 "tier": r["tier"],
                 "dims": r["dims"],
                 "score": r["score"],
+                "score_dest": r.get("score_dest"),
+                "home_index": r.get("home_index"),
+                "home_mix": r.get("home_mix"),
                 "partial_score": r["partial_score"],
                 "band": r["band"],
                 "hits": r["hits"],
                 "rules_used": r.get("rules_used", {}),
                 "indicators_used": r.get("indicators_used", {}),
+                "basis_scope": r.get("basis_scope"),
+                "local_rules": r.get("local_rules"),
                 "coverage": r["coverage"],
             }
             for r in scores["countries"]

@@ -46,6 +46,22 @@ IND_RAW = {"E-02"}
 IND_HIT = set()
 ANCH = [20, 40, 60, 78, 90]
 
+# ── 口径 v5.02（2026-12-25 修正） ──
+# 1) 母国出口义务不再逐维计入目的地：中国出口侧九维规则只构成「母国指数」，
+#    在综合分上按 15% 混合，六维永远只显示目的地口径。
+#    依据：出口管制法、两用物项条例、数据出境、反外国制裁法等义务对注册在中国的
+#    出口主体恒成立，但它们不是目的国市场准入条件，不能把中国 44 条法规复制到 191 关境。
+# 2) 点名实体与品类禁令（OFAC SDN、BIS 实体清单、FCC 路由器/无人机禁令、NDAA §889）
+#    属个案触发项，未指定企业时按「机制存在」封顶 70 计，企业页命中后顶格。
+HOME_IDS = {
+    "CN-EXP-CTRL", "CN-EXP-LAW", "CN-DUAL-REG", "CN-DUAL-LIST", "CN-TECH-IMP",
+    "CN-CRYPTO", "CN-DATA-SEC", "CN-DATA-EXP", "CN-DATA-FLOW",
+    "CN-ANTI-SANCTION", "CN-UNRELIABLE", "CN-BLOCKING", "CN-FOREIGN-REL",
+}
+COND_CAP = 70
+HOME_MIX = 0.15
+
+
 
 def load(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
@@ -127,14 +143,16 @@ def main():
         else:
             hits_active.append(h)
 
-    # 母国叠加（挂）：出口主体注册在中国，国内法义务与目的地法义务同时成立，
-    # 所以把中国规则额外计入每个非中国关境的评分。BS_NO_HOME=1 可关掉做对照。
+    # 母国口径（v5.02）：中国出口侧规则不再逐维挂到每个关境，改为独立指数，
+    # 只在综合分上按 HOME_MIX 混合。BS_NO_HOME=1 可关掉看纯目的地口径。
     home_stack = os.environ.get("BS_NO_HOME") != "1"
     HOME_JUR = "CN"
     home_hits = []
+    home_dims = {}
     if home_stack:
+        fam_sev = {}
         for r in meta["rules"]:
-            if r.get("jur") != HOME_JUR:
+            if r.get("jur") != HOME_JUR or r.get("id") not in HOME_IDS:
                 continue
             ef = str(r.get("effective_from") or "")[:10]
             if ef and ef > day:
@@ -148,14 +166,47 @@ def main():
                 "scope_countries": None, "n_scope": 1,
                 "evidence": [{"url": r.get("source", "")}] if r.get("source") else [],
             })
+            f = r.get("family") or r["id"]
+            fam_sev[f] = max(fam_sev.get(f, 0), r["severity"])
+        by_dim = {}
+        for r in meta["rules"]:
+            if r.get("jur") != HOME_JUR or r.get("id") not in HOME_IDS:
+                continue
+            ef = str(r.get("effective_from") or "")[:10]
+            if ef and ef > day:
+                continue
+            f = r.get("family") or r["id"]
+            by_dim.setdefault(r["dim"], {})[f] = max(
+                by_dim.setdefault(r["dim"], {}).get(f, 0), r["severity"])
+        for d, fam in by_dim.items():
+            home_dims[d] = agg(list(fam.values()))
+    wsum_home = sum(w[d] for d in home_dims) or 1
+    home_index = round(sum(w[d] * home_dims[d] for d in home_dims) / wsum_home, 1) if home_dims else None
 
     hit_by_country = {}
     for h in hits_active:
-        if h.get("scope_countries"):
-            for c in h["scope_countries"]:
-                hit_by_country.setdefault(c, []).append(h)
-        else:
-            hit_by_country.setdefault(h["country"], []).append(h)
+        rid = h["rule"]
+        if rid in HOME_IDS and h.get("country") != "中国":
+            continue
+        r = rules_meta.get(rid) or {}
+        cond = r.get("action") in ("ban", "sanctions") and (r.get("severity") or 0) >= 85
+        if cond:
+            h = dict(h)
+            h["severity_full"] = h["severity"]
+            h["severity"] = min(h["severity"], COND_CAP)
+            h["cond"] = True
+        targets = h.get("scope_countries") or [h.get("country")]
+        for c in targets:
+            if not c:
+                continue
+            # 中国出口侧规则只在中国本国口径里作为目的地规则出现，
+            # 对其他关境只通过母国指数混合，不能再当成目的国义务挂一遍
+            if rid in HOME_IDS and c != "中国":
+                continue
+            bucket = hit_by_country.setdefault(c, [])
+            if any(x["rule"] == h["rule"] for x in bucket):
+                continue
+            bucket.append(h)
 
     rows, pending = [], []
     for tier in ("A", "B"):
@@ -175,11 +226,13 @@ def main():
                 for h in hs:
                     if h["dim"] != d:
                         continue
+                    if h.get("home") and name != "中国":
+                        continue
                     f = h.get("family") or h["rule"]
                     if f not in fam_best or h["severity"] > fam_best[f]:
                         fam_best[f] = h["severity"]
                 signals = list(fam_best.values())
-                rules_used[d] = [h["rule"] for h in hs if h["dim"] == d]
+                rules_used[d] = [h["rule"] for h in hs if h["dim"] == d and not h.get("home")]
                 inds_used[d] = []
                 for iid, iv in cv.items():
                     m = ind_meta.get(iid)
@@ -200,30 +253,41 @@ def main():
                                 "basis": h.get("basis", ""),
                                 "n_scope": h.get("n_scope", 1),
                                 "home": bool(h.get("home")),
+                                "cond": bool(h.get("cond")),
+                                "severity_full": h.get("severity_full"),
                                 "url": h.get("source") or (h["evidence"][0]["url"] if h["evidence"] else "")})
 
             missing = [d for d in DIMS if dims[d] is None]
             if missing:
                 pending.append({"country": name, "tier": tier, "dims": missing,
                                 "reason": "该维既无规则命中也无指标观测值"})
-            total = None
+            dest = None
             if not missing:
-                total = round(sum(w[d] * min(100.0, max(0.0, dims[d])) for d in DIMS), 1)
+                dest = round(sum(w[d] * min(100.0, max(0.0, dims[d])) for d in DIMS), 1)
+            total = dest
+            if dest is not None and name != "中国" and home_index is not None and home_stack:
+                total = round((1 - HOME_MIX) * dest + HOME_MIX * home_index, 1)
             got = [d for d in DIMS if dims[d] is not None]
             partial = None
             if got and missing:
                 wsum = sum(w[d] for d in got)
                 partial = round(sum(w[d] * dims[d] for d in got) / wsum, 1)
+            local_n = len({h["rule"] for h in hs if not h.get("home") and h.get("country") == name})
             rows.append({
                 "country": name,
                 "tier": tier,
                 "dims": dims,
                 "score": total,
+                "score_dest": dest,
+                "home_index": None if name == "中国" else home_index,
+                "home_mix": 0 if name == "中国" else HOME_MIX,
                 "partial_score": partial,
                 "band": band_of(total, bands),
                 "hits": hit_ids,
                 "rules_used": rules_used,
                 "indicators_used": inds_used,
+                "basis_scope": "local" if local_n else "reference",
+                "local_rules": local_n,
                 "coverage": {"target": c.get("coverage_target"), "actual": len(got), "dims_filled": got},
             })
 
@@ -242,9 +306,14 @@ def main():
     out = {
         "day": day,
         "future_rules": sorted(future_rules.values(), key=lambda x: x["effective_from"] or ""),
-        "rule_version": comp["rule_version"],
+        "rule_version": meta.get("version") or comp["rule_version"],
         "generated_at": datetime.now(CST).strftime("%Y-%m-%dT%H:%M:%S%z"),
         "dim_weights": w,
+        "home_index": home_index,
+        "home_dims": home_dims,
+        "home_mix": HOME_MIX,
+        "home_rule_count": len(home_hits),
+        "cond_cap": COND_CAP,
         "global": {
             "score": g,
             "method": "等权，出口额权重待导入后替换",
