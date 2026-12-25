@@ -114,8 +114,21 @@ def main():
     ind_meta = ind.get("indicators", {})
     ind_vals = ind.get("values", {})
 
-    hit_by_country = {}
+    # 生效日门控（执行书口径补丁）：未到施行日的规则记「待生效」，不进当期计分，
+    # 管道每天跑，一到施行日自动转为有效并开始计分。
+    meta = load(ROOT / "data" / "rules_meta.json")
+    rules_meta = {r["id"]: r for r in meta["rules"]}
+    hits_active, hits_future = [], []
     for h in comp["hits"]:
+        r = rules_meta.get(h["rule"]) or {}
+        ef = str(r.get("effective_from") or "")[:10]
+        if ef and ef > day:
+            hits_future.append(h)
+        else:
+            hits_active.append(h)
+
+    hit_by_country = {}
+    for h in hits_active:
         if h.get("scope_countries"):
             for c in h["scope_countries"]:
                 hit_by_country.setdefault(c, []).append(h)
@@ -191,8 +204,19 @@ def main():
 
     scored = [r for r in rows if r["score"] is not None]
     g = None if not scored else round(sum(r["score"] for r in scored) / len(scored), 1)
+    future_rules = {}
+    for h in hits_future:
+        r = rules_meta.get(h["rule"]) or {}
+        future_rules.setdefault(h["rule"], {
+            "rule": h["rule"], "name": h.get("name"), "jur": h.get("jur"),
+            "dim": h.get("dim"), "severity": h.get("severity"),
+            "effective_from": r.get("effective_from"),
+            "scope": h.get("scope_countries") or [h.get("country")],
+        })
+
     out = {
         "day": day,
+        "future_rules": sorted(future_rules.values(), key=lambda x: x["effective_from"] or ""),
         "rule_version": comp["rule_version"],
         "generated_at": datetime.now(CST).strftime("%Y-%m-%dT%H:%M:%S%z"),
         "dim_weights": w,
@@ -207,7 +231,8 @@ def main():
         "pending": pending[:400],
         "pending_total": len(pending),
         "stats": {
-            "hits": len(comp["hits"]),
+            "hits": len(hits_active),
+            "hits_future": len(hits_future),
             "countries_with_hits": len(hit_by_country),
             "dim_filled": sum(1 for r in rows for d in DIMS if r["dims"][d] is not None),
         },

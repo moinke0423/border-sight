@@ -10,6 +10,7 @@ sources:
     ext: html
     url: https://ustr.gov/issue-areas/enforcement/section-301-investigations
     frequency: daily
+    jur: US
     license: 美国联邦政府作品，公有领域，转载须注明出处
     family: 官方公告
   - id: ofac_sdn
@@ -18,6 +19,7 @@ sources:
     ext: csv
     url: https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV
     frequency: daily
+    jur: US
     license: 美国财政部公开发布，非商业研究与教学使用
     family: 清单
   - id: fcc_covered
@@ -26,6 +28,7 @@ sources:
     ext: html
     url: https://www.fcc.gov/supplychain/coveredlist
     frequency: daily
+    jur: US
     license: 美国联邦通信委员会公开信息，再发布条款待核
     family: 清单
   - id: wgi
@@ -34,13 +37,126 @@ sources:
     ext: xlsx
     url: https://www.worldbank.org/content/dam/sites/govindicators/doc/wgidataset_with_sourcedata-2026.xlsx
     frequency: once
+    jur: GLOBAL
     license: 世界银行开放数据，CC BY 4.0，须署名
     family: 指数
   - id: lpi
     name: 世界银行物流绩效指数
+    jur: GLOBAL
     kind: 指数类
     ext: zip
     url: https://databankfiles.worldbank.org/public/ddpext_download/LPI_CSV.zip
     frequency: once
     license: 世界银行开放数据，CC BY 4.0，须署名
     family: 指数
+
+  # ── 2026-12-25 扩容：把日更采集从一个法域铺到主要法域 ──
+  # 每条都实抓过（200 且正文非空），jur 为法域码，供覆盖表归国
+  - id: cn_gov_policy
+    name: 中国政府网 最新政策
+    kind: 法规原文
+    ext: html
+    url: https://www.gov.cn/zhengce/zuixin/
+    frequency: daily
+    jur: CN
+    license: 中国政府网公开信息，转载须注明来源
+    family: 官方公告
+  - id: cn_mof_policy
+    name: 财政部 政策发布
+    kind: 法规原文
+    ext: html
+    url: https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/
+    frequency: daily
+    jur: CN
+    license: 财政部公开信息
+    family: 官方公告
+  - id: us_fedreg
+    name: 美国联邦公报 最新文件 API
+    kind: 法规原文
+    ext: json
+    url: https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest
+    frequency: daily
+    jur: US
+    license: 美国联邦政府作品，公有领域
+    family: 官方公告
+  - id: us_bis_reg
+    name: 美国工业与安全局 出口管理条例
+    kind: 法规原文
+    ext: html
+    url: https://www.bis.doc.gov/index.php/regulations
+    frequency: daily
+    jur: US
+    license: 美国联邦政府作品，公有领域
+    family: 官方公告
+  - id: au_legis_new
+    name: 澳大利亚联邦立法登记 最新
+    kind: 法规原文
+    ext: html
+    url: https://www.legislation.gov.au/whats-new
+    frequency: daily
+    jur: AU
+    license: 澳大利亚联邦立法登记公开信息，CC BY 4.0
+    family: 官方公告
+  - id: in_dgft
+    name: 印度对外贸易总局 政策通告
+    kind: 法规原文
+    ext: html
+    url: https://www.dgft.gov.in/CP/
+    frequency: daily
+    jur: IN
+    license: 印度政府公开信息
+    family: 官方公告
+  - id: de_recht
+    name: 德国联邦法律公报
+    kind: 法规原文
+    ext: html
+    url: https://www.recht.bund.de/
+    frequency: daily
+    jur: DE
+    license: 德国联邦司法部公开信息
+    family: 官方公告
+  - id: tr_resmi
+    name: 土耳其官方公报
+    kind: 法规原文
+    ext: html
+    url: https://www.resmigazete.gov.tr/
+    frequency: daily
+    jur: TR
+    license: 土耳其政府公开信息
+    family: 官方公告
+  - id: ru_pravo
+    name: 俄罗斯官方法律信息门户
+    kind: 法规原文
+    ext: html
+    url: http://publication.pravo.gov.ru/
+    frequency: daily
+    jur: RU
+    license: 俄罗斯政府公开信息
+    family: 官方公告
+  - id: vn_legal
+    name: 越南法律文书库
+    kind: 法规原文
+    ext: html
+    url: https://thuvienphapluat.vn/
+    frequency: daily
+    jur: VN
+    license: 越南公开法规汇编，教学研究引用
+    family: 官方公告
+  - id: wto_news
+    name: WTO 新闻与通报
+    kind: 官方公告
+    ext: html
+    url: https://www.wto.org/english/news_e/news_e.htm
+    frequency: daily
+    jur: GLOBAL
+    license: WTO 公开信息，引用须注明
+    family: 官方公告
+  - id: wco_news
+    name: 世界海关组织 新闻室
+    kind: 官方公告
+    ext: html
+    url: https://www.wcoomd.org/en/media/newsroom.aspx
+    frequency: daily
+    jur: GLOBAL
+    license: WCO 公开信息，引用须注明
+    family: 官方公告

@@ -1,5 +1,5 @@
 {
-  "day": "2026-12-25",
+  "day": "2026-12-23",
   "items": [
     {
       "uid": "ustr301:section-301-germanys-persistent-underpayment-innovative-pharmaceutical-products",
@@ -5524,6 +5524,294 @@
       "date": null,
       "program": "IRAN-EO13902",
       "hash": "86bbb5c0ec0c"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-01",
+      "src": "fcc_covered",
+      "title": "RETN 美国公司（RETN US LLC）",
+      "url": "https://www.fcc.gov/document/fcc-places-retn-us-llc-communications-services-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2026-12-02",
+      "equipment_class": "通信服务：长短途互联网连接（IP transit、peering、远端 IX 接入、BGP 路由）、私有网络服务、云/分布式计算与数据中心互联（含托管）、DDoS 缓解服务",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；国家安全认定（NSD）",
+      "doc_no": "待核（2026-12-02 Public Notice: FCC Places RETN US LLC Communications Services on Covered List）",
+      "hash": "fa7cb937cf90"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-02",
+      "src": "fcc_covered",
+      "title": "外国生产的先进机器人设备（Foreign-produced advanced robotic devices）",
+      "url": "https://www.fcc.gov/document/fcc-adds-foreign-produced-power-inverters-and-robots-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "整类入列",
+      "date": "2026-07-28",
+      "equipment_class": "先进机器人设备（整类，按产地）；DoW 已给予 Conditional Approval 的除外",
+      "covers_3c": "部分",
+      "basis": "Secure Networks Act §2(a)；2026-07-28 NSD（robots-nsd.pdf）",
+      "doc_no": "待核（2026-07-28 Public Notice: FCC Adds Foreign-Produced Power Inverters and Robots to Covered List）",
+      "hash": "5cf47614b57f"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-03",
+      "src": "fcc_covered",
+      "title": "外国生产的电源逆变器（Foreign-produced power inverters）",
+      "url": "https://www.fcc.gov/sites/default/files/nsd-dow-power-inverter.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2026-07-28",
+      "equipment_class": "并网逆变器（UL 1741 定义，含预留通信接口可后装远程通信组件者）；DoW/DHS 条件批准者除外",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；2026-07-28 NSD；2026-08-20 DA 26-870 修订条目定义",
+      "doc_no": "DA 26-870（2026-08-20 修订）；入列公告编号待核",
+      "hash": "eb2d837d1e09"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-04",
+      "src": "fcc_covered",
+      "title": "Digitalsystem 技术公司（Digitalsystem Technology Inc.）",
+      "url": "https://www.fcc.gov/document/fcc-adds-digitalsystem-technology-inc-services-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2026-07-07",
+      "equipment_class": "国际电信服务（Communications Act §214）",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；Team Telecom 认定",
+      "doc_no": "DA 26-673",
+      "hash": "e808685aabcd"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-05",
+      "src": "fcc_covered",
+      "title": "外国生产的路由器（Routers produced in a foreign country）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "整类入列",
+      "date": "2026-03-23",
+      "equipment_class": "消费级路由器（整类，按产地；NIST IR 8425A 定义：主要供住宅使用、用户可自行安装）；DoW/DHS 条件批准者除外",
+      "covers_3c": "是",
+      "basis": "Secure Networks Act §2(a)；2026-03-20 NSD（NSD-Routers0326.pdf）；47 CFR §§1.50002(a), 1.50003",
+      "doc_no": "DA 26-278（41 FCC Rcd 2178）",
+      "hash": "4779c244508f"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-06",
+      "src": "fcc_covered",
+      "title": "外国生产的无人航空器系统及关键部件（Uncrewed aircraft systems (UAS) and UAS critical components produced in a foreign country）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "整类入列",
+      "date": "2025-12-22",
+      "equipment_class": "无人机及关键部件（整类，按产地）；豁免：DCMA Blue UAS 清单、Buy American 国内最终产品（均至 2028-01-01）、DoW/DHS 条件批准、Toy Drones 及其含外国产部件的型号（2026-06-15 起）",
+      "covers_3c": "是",
+      "basis": "Secure Networks Act §2；FY2025 NDAA §1709；2025-12-21 NSD；47 CFR §§1.50002(a), 1.50003",
+      "doc_no": "DA 25-1086（40 FCC Rcd 10215）；DA 26-761 延长豁免至 2028-01-01",
+      "hash": "58a3f900704a"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-07",
+      "src": "fcc_covered",
+      "title": "FY25 NDAA §1709(a)(1) 所列通信与视频监控设备及服务（含 DJI、Autel）（All communications and video surveillance equipment and services listed in Section 1709(a)(1) of the FY25 NDAA）",
+      "url": "https://www.congress.gov/118/plaws/publ159/PLAW-118publ159.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2025-12-22",
+      "equipment_class": "通信与视频监控设备与服务（按法条列举，含大疆、道通等无人机厂商）",
+      "covers_3c": "部分",
+      "basis": "FY2025 NDAA §1709(a)(1), Pub. L. 118-159；Secure Networks Act §2",
+      "doc_no": "DA 25-1086",
+      "hash": "cf2a7f88f9b0"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-08",
+      "src": "fcc_covered",
+      "title": "卡巴斯基实验室公司（Kaspersky Lab, Inc.）",
+      "url": "https://www.fcc.gov/document/fcc-adds-certain-kaspersky-software-products-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2024-07-23",
+      "equipment_class": "网络安全与杀毒软件及其继承人与受让人；DA 24-886 明确扩展至集成该软件的硬件设备",
+      "covers_3c": "部分",
+      "basis": "Secure Networks Act §2(a)；商务部 ICTS 最终认定（89 FR 52434, 2024-06-24）",
+      "doc_no": "DA 24-712（39 FCC Rcd 8395）；DA 24-886（2024-09-03 集成设备禁令）",
+      "hash": "bf1f6a0eefde"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-09",
+      "src": "fcc_covered",
+      "title": "中国联通（美洲）运营有限公司（China Unicom (Americas) Operations Limited）",
+      "url": "https://www.fcc.gov/document/fcc-expands-list-equipment-and-services-pose-security-threat-0",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2022-09-20",
+      "equipment_class": "国际电信服务（Communications Act §214）",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；Team Telecom 认定",
+      "doc_no": "待核（2022-09-20 Public Notice: FCC Announces Additions to the Covered List）",
+      "hash": "b1ba12fccca8"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-10",
+      "src": "fcc_covered",
+      "title": "Pacific Networks 公司及其全资子公司 ComNet (USA)（Pacific Networks Corp and ComNet (USA) LLC）",
+      "url": "https://www.fcc.gov/document/fcc-expands-list-equipment-and-services-pose-security-threat-0",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2022-09-20",
+      "equipment_class": "国际电信服务（Communications Act §214）",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；Team Telecom 认定",
+      "doc_no": "待核（2022-09-20 Public Notice）",
+      "hash": "df1988e45a33"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-11",
+      "src": "fcc_covered",
+      "title": "中国电信（美洲）公司（China Telecom (Americas) Corp.）",
+      "url": "https://www.fcc.gov/document/announcement-additions-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2022-03-25",
+      "equipment_class": "电信服务（Communications Act §214）",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；Team Telecom 认定",
+      "doc_no": "DA 22-320",
+      "hash": "65ee25387c6a"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-12",
+      "src": "fcc_covered",
+      "title": "中国移动国际（美国）公司（China Mobile International USA Inc.）",
+      "url": "https://www.fcc.gov/document/announcement-additions-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2022-03-25",
+      "equipment_class": "国际电信服务（Communications Act §214）",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；Team Telecom 认定",
+      "doc_no": "DA 22-320",
+      "hash": "04638b5ee99b"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-13",
+      "src": "fcc_covered",
+      "title": "卡巴斯基实验室股份公司（俄罗斯）（AO Kaspersky Lab）",
+      "url": "https://www.fcc.gov/document/announcement-additions-covered-list",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2022-03-25",
+      "equipment_class": "信息安全产品、方案与服务（含前任、继任、母子公司及关联方）",
+      "covers_3c": "部分",
+      "basis": "Secure Networks Act §2(a)；DHS 2017  Binding Operational Directive",
+      "doc_no": "DA 22-320",
+      "hash": "f6eb7fee69dd"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-14",
+      "src": "fcc_covered",
+      "title": "浙江大华技术股份有限公司（Dahua Technology Company）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2021-03-12",
+      "equipment_class": "视频监控与电信设备（含服务、子公司及关联方）；限公共安全、政府设施安保、关键基础设施实体安防等国家安全用途",
+      "covers_3c": "部分（摄像头）",
+      "basis": "Secure Networks Act §2(a)；定义源 NDAA FY2019 §889(f)(3)(B)；设备授权禁止依 Secure Equipment Act 2021",
+      "doc_no": "DA 21-309（36 FCC Rcd 5534）",
+      "hash": "8c23e39a3d89"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-15",
+      "src": "fcc_covered",
+      "title": "杭州海康威视数字技术股份有限公司（Hangzhou Hikvision Digital Technology Company）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2021-03-12",
+      "equipment_class": "视频监控与电信设备（含服务、子公司及关联方）；限公共安全、政府设施安保、关键基础设施实体安防等国家安全用途",
+      "covers_3c": "部分（摄像头）",
+      "basis": "Secure Networks Act §2(a)；定义源 NDAA FY2019 §889(f)(3)(B)；设备授权禁止依 Secure Equipment Act 2021",
+      "doc_no": "DA 21-309（36 FCC Rcd 5534）",
+      "hash": "cbf459831a86"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-16",
+      "src": "fcc_covered",
+      "title": "海能达通信股份有限公司（Hytera Communications Corporation）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2021-03-12",
+      "equipment_class": "视频监控与电信设备（专网双向无线电为主，含服务、子公司及关联方）；限公共安全、政府设施安保、关键基础设施实体安防等国家安全用途",
+      "covers_3c": "否",
+      "basis": "Secure Networks Act §2(a)；定义源 NDAA FY2019 §889(f)(3)(B)；设备授权禁止依 Secure Equipment Act 2021",
+      "doc_no": "DA 21-309（36 FCC Rcd 5534）",
+      "hash": "897bc4108631"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-17",
+      "src": "fcc_covered",
+      "title": "中兴通讯股份有限公司（ZTE Corporation）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2021-03-12",
+      "equipment_class": "电信设备（含视频监控服务、子公司及关联方）；须具备 Secure Networks Act §2(b)(2)(A)-(C) 所列功能",
+      "covers_3c": "部分（手机/CPE）",
+      "basis": "Secure Networks Act §2(a)；定义源 NDAA FY2019 §889(f)(3)(A)；设备授权禁止依 Secure Equipment Act 2021",
+      "doc_no": "DA 21-309（36 FCC Rcd 5534）",
+      "hash": "340dba1ec1e1"
+    },
+    {
+      "uid": "fcc_covered:FCC-CL-18",
+      "src": "fcc_covered",
+      "title": "华为技术有限公司（Huawei Technologies Company）",
+      "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+      "countries": [
+        "美国"
+      ],
+      "kind": "点名实体",
+      "date": "2021-03-12",
+      "equipment_class": "电信设备（含视频监控服务、子公司及关联方，如海思 HiSilicon）；须具备 Secure Networks Act §2(b)(2)(A)-(C) 所列功能",
+      "covers_3c": "部分（手机/CPE）",
+      "basis": "Secure Networks Act §2(a)；定义源 NDAA FY2019 §889(f)(3)(A)；设备授权禁止依 Secure Equipment Act 2021",
+      "doc_no": "DA 21-309（36 FCC Rcd 5534）",
+      "hash": "fde6ff603f5d"
     }
   ],
   "review": [
@@ -5532,16 +5820,18 @@
         "\u001a"
       ],
       "why": "列数不足"
-    },
-    {
-      "why": "原文与兜底清单都缺失"
     }
   ],
   "stats": {
     "ustr301": 20,
     "ofac_sdn_total": 19635,
     "ofac_sdn": 407,
-    "fcc_covered": 0,
-    "fcc_note": {}
+    "fcc_covered": 18,
+    "fcc_note": {
+      "from": "兜底清单",
+      "file": "data/annual/fcc_covered_list.json",
+      "page_last_updated": "2026-12-02",
+      "row_count": 18
+    }
   }
 }

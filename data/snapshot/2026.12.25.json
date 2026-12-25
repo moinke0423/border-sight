@@ -1,18 +1,567 @@
 {
   "meta": {
     "snapshot": "2026.12.25",
-    "generated_at": "2026-12-25T10:10:31+0800",
-    "rule_version": "1.14",
-    "days_of_pipeline": 5
+    "generated_at": "2026-12-25T18:36:46+0800",
+    "rule_version": "1.15",
+    "days_of_pipeline": 4
   },
   "index": {
-    "global": 63.7,
-    "n_scored": 178,
-    "n_total": 190,
+    "global": 63.8,
+    "n_scored": 179,
+    "n_total": 191,
     "method": "等权，出口额权重待导入后替换",
     "note": "六维齐全的关境才计入"
   },
   "countries": [
+    {
+      "country": "中国",
+      "tier": "A",
+      "dims": {
+        "D1": 65.4,
+        "D2": 69.0,
+        "D3": 69.8,
+        "D4": 55.0,
+        "D5": 55.1,
+        "D6": 55.0
+      },
+      "score": 62.4,
+      "partial_score": null,
+      "band": {
+        "name": "较高",
+        "color": "#FFA23C"
+      },
+      "hits": [
+        {
+          "rule": "GLOBAL-INCOTERM",
+          "name": "贸易术语与责任划分",
+          "severity": 30,
+          "action": "obligation",
+          "kind": "法规存在性",
+          "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
+          "n_scope": 191,
+          "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "CN-EXP-CTRL",
+          "name": "中国出口管制与两用物项",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "出口管制法（2020）与两用物项出口管制条例",
+          "n_scope": 191,
+          "url": "http://www.npc.gov.cn/npc/index.html"
+        },
+        {
+          "rule": "CN-EXP-LAW",
+          "name": "中国出口管制法",
+          "severity": 60,
+          "action": "export-control",
+          "kind": "法规存在性",
+          "basis": "出口管制法第2条、第9条、第12条：两用物项、技术、服务的出口须经许可；管控名单与最终用户审查。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-DUAL-REG",
+          "name": "两用物项出口管制条例",
+          "severity": 55,
+          "action": "export-control",
+          "kind": "法规存在性",
+          "basis": "国务院令第792号。整合原散见于多部条例的两用物项管制，确立统一清单、通用许可与最终用户/最终用途证明。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-DUAL-LIST",
+          "name": "两用物项出口管制清单",
+          "severity": 55,
+          "action": "export-control",
+          "kind": "法规存在性",
+          "basis": "商务部、海关总署2024年第XX号公告发布的统一清单，替代原分散管制清单；3C 类涉及高性能芯片、部分射频与加密物项。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-TECH-IMP",
+          "name": "技术进出口管理条例",
+          "severity": 45,
+          "action": "export-control",
+          "kind": "法规存在性",
+          "basis": "国务院令第331号（2020年修订）。技术出口分禁止、限制、自由三类，限制类须申请技术出口许可证。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-CRYPTO",
+          "name": "商用密码管理条例",
+          "severity": 45,
+          "action": "export-control",
+          "kind": "法规存在性",
+          "basis": "国务院令第760号（2023年修订）。商用密码进口许可与出口管制清单管理，涉及加密功能的 3C 设备。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-DATA-SEC",
+          "name": "数据安全法",
+          "severity": 55,
+          "action": "export-control",
+          "kind": "法规存在性",
+          "basis": "数据安全法第36条、第41条：重要数据出境须经安全评估；境外司法或执法机构调取数据须经批准。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-DATA-EXP",
+          "name": "数据出境安全评估办法",
+          "severity": 45,
+          "action": "export-control",
+          "kind": "法规存在性",
+          "basis": "国家网信办2022年第11号令。重要数据、关键信息基础设施运营者个人信息出境须申报安全评估。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-DATA-FLOW",
+          "name": "促进和规范数据跨境流动规定",
+          "severity": 40,
+          "action": "export-control",
+          "kind": "法规存在性",
+          "basis": "国家网信办2024年3月22日发布。明确免申报情形、自贸区负面清单与安全评估/标准合同/认证三条路径的适用门槛。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-ANTI-SANCTION",
+          "name": "反外国制裁法",
+          "severity": 60,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "反外国制裁法第3条至第12条：对列入反制清单的主体可采取禁止交易、限制入境、查封财产等措施，境内主体须遵守。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-UNRELIABLE",
+          "name": "不可靠实体清单规定",
+          "severity": 55,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "商务部2020年第4号令。对危害国家主权安全或断供歧视的外国实体列入清单，可限制其在华经营与人员入境。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-BLOCKING",
+          "name": "阻断外国法律与措施不当域外适用办法",
+          "severity": 45,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "商务部2021年第1号令。外国次级制裁若不当域外适用，中国企业可申请豁免，并须在30日内向商务部报告。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-FDI-SCREEN",
+          "name": "外商投资安全审查办法",
+          "severity": 55,
+          "action": "investment-screen",
+          "kind": "法规存在性",
+          "basis": "发改委、商务部2020年第37号令。涉及军工、重要农产品、重要能源资源、重要文化产品与服务的投资须申报安全审查。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-CII-REG",
+          "name": "关键信息基础设施安全保护条例",
+          "severity": 45,
+          "action": "investment-screen",
+          "kind": "法规存在性",
+          "basis": "国务院令第745号。CII 运营者采购网络产品与服务须经网络安全审查，跨境数据传输受更严格限制。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-NSA",
+          "name": "国家安全法",
+          "severity": 45,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "国家安全法第59条、第60条：建立国家安全审查监管制度，对影响国家安全的外资、特定物项与技术实施审查。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-FOREIGN-REL",
+          "name": "对外关系法",
+          "severity": 45,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "对外关系法第30条至第33条：对危害国家利益的外国行为可采取反制，明确反制措施的法律依据与适用。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-TARIFF-LAW",
+          "name": "关税法",
+          "severity": 60,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "关税法第2条、第8条、第16条：进出口货物关税计征、税率适用与反倾销反补贴税的征收依据。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-FT-LAW",
+          "name": "对外贸易法",
+          "severity": 45,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "对外贸易法（2022年修正）第16条至第19条：限制或禁止进出口的货物与技术目录，国营贸易与自动许可。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-AD",
+          "name": "反倾销条例",
+          "severity": 45,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "国务院令第328号（2018年修订）。进口产品倾销并造成损害的，可征收反倾销税，税率按倾销幅度。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-CVD",
+          "name": "反补贴条例",
+          "severity": 45,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "国务院令第329号（2018年修订）。出口国存在补贴并造成损害的，可征收反补贴税。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-SG",
+          "name": "保障措施条例",
+          "severity": 40,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "国务院令第330号。进口激增造成严重损害的，可采取提高关税或数量限制等保障措施。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-ORIGIN",
+          "name": "进出口货物原产地条例",
+          "severity": 40,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "国务院令第416号。非优惠原产地规则与实质性改变标准，用于最惠国税率、反倾销与国别配额判定。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-CUSTOMS",
+          "name": "海关法",
+          "severity": 55,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "海关法（2021年修正）第23条至第31条：报关、查验、保税与转关；第82条至第85条走私与违规处罚。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-CIQ",
+          "name": "进出口商品检验法",
+          "severity": 45,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "进出口商品检验法（2021年修正）：法定检验目录内商品须报检，目录由海关总署动态调整。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-CERT-ACC",
+          "name": "认证认可条例",
+          "severity": 45,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "国务院令第390号（2020年修订）。强制性产品认证（CCC）制度的法律基础，未获认证不得出厂销售进口。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-CCC-RULE",
+          "name": "强制性产品认证管理规定",
+          "severity": 40,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "质检总局2001年第5号令（现行有效版本）。CCC 目录内 3C 产品须经指定机构认证并加施 CCC 标志方可进口销售。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-PRODUCT-QUAL",
+          "name": "产品质量法",
+          "severity": 45,
+          "action": "market-access",
+          "kind": "法规存在性",
+          "basis": "产品质量法（2018年修正）：生产者、销售者的产品安全与标识义务，缺陷产品召回与赔偿责任。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-MARITIME",
+          "name": "海商法",
+          "severity": 45,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "海商法：海上货物运输合同、提单、承运人责任限制与共同海损；国际海运纠纷的实体法基础。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-SEA-SAFETY",
+          "name": "海上交通安全法",
+          "severity": 40,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "海上交通安全法（2021年修订）：船舶适航、载运危险货物申报与港口国监督。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-PORT",
+          "name": "港口法",
+          "severity": 40,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "港口法（2018年修正）：港口经营许可、危险货物作业与港口设施保安。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-HAZCHEM",
+          "name": "危险化学品安全管理条例",
+          "severity": 55,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "国务院令第591号（2013年修订）。锂电池等危险化学品的生产、储存、运输与进出口须取得许可并按规定包装标识。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-INTL-SHIP",
+          "name": "国际海运条例",
+          "severity": 45,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "国务院令第335号（2019年修订）。国际船舶运输、无船承运与海运辅助业须备案，运价报备。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-CIVIL",
+          "name": "民法典",
+          "severity": 45,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "民法典合同编与涉外编：合同成立与效力、违约责任、代理与经销；涉外民事关系的法律适用以当事人选择为先。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-APPL-LAW",
+          "name": "涉外民事关系法律适用法",
+          "severity": 40,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "涉外民事关系法律适用法第41条、第43条：合同准据法由当事人选择，未选择时适用最密切联系地法。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-ARBITRATION",
+          "name": "仲裁法",
+          "severity": 40,
+          "action": "dispute",
+          "kind": "法规存在性",
+          "basis": "仲裁法：仲裁协议效力、仲裁程序与裁决的承认执行；涉外仲裁适用涉外仲裁特别规定。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-ARB-2026",
+          "name": "仲裁法（2025年修订）",
+          "severity": 45,
+          "action": "dispute",
+          "kind": "法规存在性",
+          "basis": "2025年修订通过的仲裁法，涉外仲裁制度大幅调整（临时措施、涉外仲裁地、裁决国籍）；施行前仍适用1994年法。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-IP-CUSTOMS",
+          "name": "知识产权海关保护条例",
+          "severity": 45,
+          "action": "ip",
+          "kind": "法规存在性",
+          "basis": "国务院令第395号（2018年修订）。进出口货物涉侵权可依申请或依职权扣留，权利人须在3个工作日内答复。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-TRADEMARK",
+          "name": "商标法",
+          "severity": 40,
+          "action": "ip",
+          "kind": "法规存在性",
+          "basis": "商标法（2019年修正）：商标注册、先用权与侵权责任；定牌加工出口涉商标授权链条举证。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-PATENT",
+          "name": "专利法",
+          "severity": 40,
+          "action": "ip",
+          "kind": "法规存在性",
+          "basis": "专利法（2020年修正）：出口产品的专利侵权风险、临时禁令与惩罚性赔偿。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-ANTI-UNFAIR",
+          "name": "反不正当竞争法",
+          "severity": 40,
+          "action": "ip",
+          "kind": "法规存在性",
+          "basis": "反不正当竞争法（2025年修订，2025-10-15施行）：商业秘密保护、商业标识混淆与网络不正当竞争。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-FX",
+          "name": "外汇管理条例",
+          "severity": 55,
+          "action": "fx",
+          "kind": "法规存在性",
+          "basis": "国务院令第532号。经常项目与资本项目外汇管理、跨境收付与结售汇；违规可处违法金额30%以下罚款。",
+          "n_scope": 1,
+          "url": "https://www.gov.cn/zhengce/"
+        },
+        {
+          "rule": "CN-FDI-LAW",
+          "name": "外商投资法",
+          "severity": 45,
+          "action": "investment",
+          "kind": "法规存在性",
+          "basis": "外商投资法及实施条例：准入前国民待遇与负面清单、外商投资信息报告制度。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-EIT",
+          "name": "企业所得税法",
+          "severity": 45,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "企业所得税法（2018年修正）第41条：关联交易不符合独立交易原则的，税务机关可按合理方法调整（转让定价）。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        },
+        {
+          "rule": "CN-VAT-2026",
+          "name": "增值税法",
+          "severity": 50,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "增值税法（2024年12月通过，2026-01-01施行）：出口货物零税率与退税、跨境应税交易的征管口径。",
+          "n_scope": 1,
+          "url": "https://flk.npc.gov.cn/"
+        }
+      ],
+      "rules_used": {
+        "D1": [
+          "CN-TARIFF-LAW",
+          "CN-FT-LAW",
+          "CN-AD",
+          "CN-CVD",
+          "CN-SG",
+          "CN-ORIGIN",
+          "CN-CUSTOMS",
+          "CN-CIQ",
+          "CN-CERT-ACC",
+          "CN-CCC-RULE",
+          "CN-PRODUCT-QUAL"
+        ],
+        "D2": [
+          "CN-ANTI-SANCTION",
+          "CN-UNRELIABLE",
+          "CN-BLOCKING",
+          "CN-FDI-SCREEN",
+          "CN-CII-REG",
+          "CN-NSA",
+          "CN-FOREIGN-REL"
+        ],
+        "D3": [
+          "CN-EXP-CTRL",
+          "CN-EXP-LAW",
+          "CN-DUAL-REG",
+          "CN-DUAL-LIST",
+          "CN-TECH-IMP",
+          "CN-CRYPTO",
+          "CN-DATA-SEC",
+          "CN-DATA-EXP",
+          "CN-DATA-FLOW"
+        ],
+        "D4": [
+          "CN-MARITIME",
+          "CN-SEA-SAFETY",
+          "CN-PORT",
+          "CN-HAZCHEM",
+          "CN-INTL-SHIP"
+        ],
+        "D5": [
+          "GLOBAL-INCOTERM",
+          "CN-CIVIL",
+          "CN-APPL-LAW",
+          "CN-ARBITRATION",
+          "CN-ARB-2026",
+          "CN-IP-CUSTOMS",
+          "CN-TRADEMARK",
+          "CN-PATENT",
+          "CN-ANTI-UNFAIR"
+        ],
+        "D6": [
+          "CN-FX",
+          "CN-FDI-LAW",
+          "CN-EIT",
+          "CN-VAT-2026"
+        ]
+      },
+      "indicators_used": {
+        "D1": [],
+        "D2": [],
+        "D3": [],
+        "D4": [],
+        "D5": [],
+        "D6": []
+      },
+      "coverage": {
+        "target": 6,
+        "actual": 6,
+        "dims_filled": [
+          "D1",
+          "D2",
+          "D3",
+          "D4",
+          "D5",
+          "D6"
+        ]
+      }
+    },
     {
       "country": "印度",
       "tier": "A",
@@ -78,7 +627,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -88,7 +637,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -213,7 +762,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -223,7 +772,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -341,7 +890,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -351,7 +900,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -516,7 +1065,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -526,7 +1075,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -732,7 +1281,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -742,7 +1291,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -852,7 +1401,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -862,7 +1411,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -972,7 +1521,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -982,7 +1531,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -1092,7 +1641,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -1102,7 +1651,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -1212,7 +1761,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -1222,7 +1771,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -1387,7 +1936,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -1397,7 +1946,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -1509,7 +2058,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -1519,7 +2068,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -1690,7 +2239,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -1700,7 +2249,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -1818,7 +2367,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -1828,7 +2377,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -1938,7 +2487,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -1948,7 +2497,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -2058,7 +2607,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -2068,7 +2617,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -2178,7 +2727,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -2188,7 +2737,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -2308,7 +2857,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -2318,7 +2867,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -2491,7 +3040,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -2501,7 +3050,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -2611,7 +3160,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -2621,7 +3170,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -2712,12 +3261,12 @@
       "dims": {
         "D1": 71.9,
         "D2": 100.0,
-        "D3": 67.2,
+        "D3": 96.3,
         "D4": 59.9,
         "D5": 79.3,
         "D6": 47.2
       },
-      "score": 70.2,
+      "score": 77.2,
       "partial_score": null,
       "band": {
         "name": "较高",
@@ -2783,6 +3332,46 @@
           "basis": "31 CFR 第五章；财政部特别指定国民及封锁人员名单",
           "n_scope": 1,
           "url": "https://sanctionssearch.ofac.treas.gov/"
+        },
+        {
+          "rule": "US-FCC-ROUTER-BAN",
+          "name": "外国产消费级路由器类别禁令",
+          "severity": 98,
+          "action": "ban",
+          "kind": "整类入列",
+          "basis": "Secure Networks Act §2(a)；2026-03-20 国家安全认定；47 CFR 1.50002(a)、1.50003",
+          "n_scope": 1,
+          "url": "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf"
+        },
+        {
+          "rule": "US-FCC-UAS",
+          "name": "外国产无人机及关键部件类别禁令",
+          "severity": 92,
+          "action": "ban",
+          "kind": "整类入列、点名实体",
+          "basis": "Secure Networks Act §2(a)；FY2025 NDAA §1709(a)(1)，Pub. L. 118-159",
+          "n_scope": 1,
+          "url": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf"
+        },
+        {
+          "rule": "US-FCC-COMP",
+          "name": "含清单实体逻辑组件不予授权",
+          "severity": 95,
+          "action": "ban",
+          "kind": "点名实体",
+          "basis": "47 CFR 2.903(a)、2.939(e)；FCC 26-50 第三报告与命令，ET Docket 21-232，2026-07-22 通过，2026-10-13 生效",
+          "n_scope": 1,
+          "url": "https://www.federalregister.gov/documents/2026/09/11/2026-18535/"
+        },
+        {
+          "rule": "US-NDAA-889",
+          "name": "视频监控与电信设备清单禁令（NDAA §889(f)(3) 定义）",
+          "severity": 85,
+          "action": "ban",
+          "kind": "点名实体",
+          "basis": "Secure and Trusted Communications Networks Act of 2019 §2(a)，47 U.S.C. §1601；定义源 NDAA FY2019 §889(f)(3)(B)；设备授权禁令依 Secure Equipment Act of 2021，实施于 47 CFR 2.939(e)。§889(a)(b) 的 Part A/B 是联邦采购禁令，不适用于私营企业",
+          "n_scope": 1,
+          "url": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf"
         },
         {
           "rule": "US-FCC-15",
@@ -2851,7 +3440,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -2861,7 +3450,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -2877,9 +3466,13 @@
           "US-TAR-MFN"
         ],
         "D2": [
-          "US-OFAC-SDN"
+          "US-OFAC-SDN",
+          "US-FCC-ROUTER-BAN",
+          "US-FCC-UAS",
+          "US-NDAA-889"
         ],
         "D3": [
+          "US-FCC-COMP",
           "CN-EXP-CTRL"
         ],
         "D4": [
@@ -2987,7 +3580,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -2997,7 +3590,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -3107,7 +3700,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -3117,7 +3710,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -3227,7 +3820,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -3237,7 +3830,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -3414,7 +4007,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -3424,7 +4017,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -3538,7 +4131,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -3548,7 +4141,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -3721,7 +4314,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -3731,7 +4324,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -3841,7 +4434,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -3851,7 +4444,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -3961,7 +4554,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -3971,7 +4564,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -4137,7 +4730,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -4147,7 +4740,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -4291,7 +4884,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -4301,7 +4894,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -4411,7 +5004,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -4421,7 +5014,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -4611,7 +5204,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -4621,7 +5214,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -4752,7 +5345,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -4762,7 +5355,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -4880,7 +5473,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -4890,7 +5483,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -5175,7 +5768,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -5185,7 +5778,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -5392,7 +5985,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -5402,7 +5995,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -5617,7 +6210,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -5627,7 +6220,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -5817,7 +6410,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -5827,7 +6420,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -6122,7 +6715,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -6132,7 +6725,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -6270,7 +6863,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -6280,7 +6873,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -6576,7 +7169,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -6586,7 +7179,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -6787,7 +7380,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -6797,7 +7390,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -7092,7 +7685,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -7102,7 +7695,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -7309,7 +7902,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -7319,7 +7912,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -7526,7 +8119,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -7536,7 +8129,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -7864,7 +8457,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -7874,7 +8467,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -8078,7 +8671,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -8088,7 +8681,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -8378,7 +8971,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -8388,7 +8981,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -8542,7 +9135,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -8552,7 +9145,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -8820,7 +9413,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -8830,7 +9423,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -9070,7 +9663,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -9080,7 +9673,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -9328,7 +9921,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -9338,7 +9931,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -9590,7 +10183,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -9600,7 +10193,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -9840,7 +10433,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -9850,7 +10443,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         },
         {
@@ -10010,7 +10603,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -10020,7 +10613,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -10134,7 +10727,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -10144,7 +10737,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -10342,7 +10935,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -10352,7 +10945,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -10479,7 +11072,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -10489,7 +11082,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -10685,7 +11278,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -10695,7 +11288,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -10816,7 +11409,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -10826,7 +11419,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -10936,7 +11529,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -10946,7 +11539,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -11050,7 +11643,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -11060,7 +11653,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -11164,7 +11757,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -11174,7 +11767,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -11288,7 +11881,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -11298,7 +11891,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -11416,7 +12009,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -11426,7 +12019,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -11536,7 +12129,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -11546,7 +12139,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -11656,7 +12249,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -11666,7 +12259,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -11773,7 +12366,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -11783,7 +12376,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -11885,7 +12478,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -11895,7 +12488,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -12085,7 +12678,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -12095,7 +12688,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -12302,7 +12895,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -12312,7 +12905,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -12519,7 +13112,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -12529,7 +13122,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -12736,7 +13329,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -12746,7 +13339,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -12953,7 +13546,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -12963,7 +13556,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -13090,7 +13683,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -13100,7 +13693,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -13204,7 +13797,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -13214,7 +13807,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -13324,7 +13917,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -13334,7 +13927,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -13444,7 +14037,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -13454,7 +14047,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -13564,7 +14157,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -13574,7 +14167,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -13684,7 +14277,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -13694,7 +14287,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -13804,7 +14397,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -13814,7 +14407,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -13918,7 +14511,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -13928,7 +14521,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -14038,7 +14631,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -14048,7 +14641,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -14155,7 +14748,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -14165,7 +14758,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -14253,7 +14846,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -14263,7 +14856,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -14367,7 +14960,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -14377,7 +14970,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -14481,7 +15074,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -14491,7 +15084,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -14601,7 +15194,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -14611,7 +15204,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -14715,7 +15308,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -14725,7 +15318,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -14829,7 +15422,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -14839,7 +15432,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -14943,7 +15536,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -14953,7 +15546,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -15063,7 +15656,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -15073,7 +15666,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -15177,7 +15770,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -15187,7 +15780,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -15291,7 +15884,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -15301,7 +15894,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -15405,7 +15998,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -15415,7 +16008,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -15519,7 +16112,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -15529,7 +16122,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -15633,7 +16226,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -15643,7 +16236,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -15747,7 +16340,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -15757,7 +16350,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -15861,7 +16454,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -15871,7 +16464,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -15981,7 +16574,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -15991,7 +16584,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -16095,7 +16688,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -16105,7 +16698,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -16209,7 +16802,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -16219,7 +16812,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -16329,7 +16922,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -16339,7 +16932,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -16449,7 +17042,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -16459,7 +17052,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -16569,7 +17162,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -16579,7 +17172,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -16689,7 +17282,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -16699,7 +17292,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -16809,7 +17402,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -16819,7 +17412,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -16923,7 +17516,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -16933,7 +17526,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -17043,7 +17636,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -17053,7 +17646,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -17163,7 +17756,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -17173,7 +17766,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -17283,7 +17876,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -17293,7 +17886,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -17403,7 +17996,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -17413,7 +18006,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -17523,7 +18116,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -17533,7 +18126,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -17643,7 +18236,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -17653,7 +18246,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -17763,7 +18356,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -17773,7 +18366,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -17883,7 +18476,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -17893,7 +18486,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -18003,7 +18596,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -18013,7 +18606,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -18123,7 +18716,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -18133,7 +18726,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -18243,7 +18836,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -18253,7 +18846,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -18363,7 +18956,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -18373,7 +18966,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -18563,7 +19156,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -18573,7 +19166,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -18694,7 +19287,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -18704,7 +19297,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -18814,7 +19407,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -18824,7 +19417,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -18931,7 +19524,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -18941,7 +19534,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -19034,7 +19627,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -19044,7 +19637,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -19132,7 +19725,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -19142,7 +19735,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -19252,7 +19845,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -19262,7 +19855,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -19446,7 +20039,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -19456,7 +20049,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -19577,7 +20170,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -19587,7 +20180,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -19697,7 +20290,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -19707,7 +20300,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -19811,7 +20404,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -19821,7 +20414,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -19931,7 +20524,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -19941,7 +20534,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -20131,7 +20724,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -20141,7 +20734,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -20322,7 +20915,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -20332,7 +20925,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -20447,7 +21040,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -20457,7 +21050,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -20567,7 +21160,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -20577,7 +21170,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -20681,7 +21274,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -20691,7 +21284,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -20801,7 +21394,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -20811,7 +21404,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -20995,7 +21588,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -21005,7 +21598,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -21132,7 +21725,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -21142,7 +21735,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -21252,7 +21845,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -21262,7 +21855,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -21369,7 +21962,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -21379,7 +21972,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -21475,7 +22068,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -21485,7 +22078,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -21592,7 +22185,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -21602,7 +22195,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -21690,7 +22283,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -21700,7 +22293,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -21810,7 +22403,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -21820,7 +22413,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -21930,7 +22523,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -21940,7 +22533,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -22050,7 +22643,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -22060,7 +22653,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -22164,7 +22757,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -22174,7 +22767,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -22284,7 +22877,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -22294,7 +22887,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -22395,7 +22988,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -22405,7 +22998,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -22501,7 +23094,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -22511,7 +23104,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -22615,7 +23208,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -22625,7 +23218,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -22726,7 +23319,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -22736,7 +23329,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -22832,7 +23425,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -22842,7 +23435,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -22952,7 +23545,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -22962,7 +23555,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -23072,7 +23665,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -23082,7 +23675,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -23192,7 +23785,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -23202,7 +23795,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -23306,7 +23899,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -23316,7 +23909,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -23420,7 +24013,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -23430,7 +24023,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -23534,7 +24127,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -23544,7 +24137,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -23648,7 +24241,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -23658,7 +24251,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -23759,7 +24352,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -23769,7 +24362,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -23857,7 +24450,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -23867,7 +24460,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -23977,7 +24570,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -23987,7 +24580,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -24097,7 +24690,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -24107,7 +24700,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -24211,7 +24804,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -24221,7 +24814,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -24411,7 +25004,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -24421,7 +25014,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -24542,7 +25135,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -24552,7 +25145,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -24659,7 +25252,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -24669,7 +25262,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -24768,7 +25361,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -24778,7 +25371,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -24866,7 +25459,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -24876,7 +25469,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -24986,7 +25579,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -24996,7 +25589,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -25100,7 +25693,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -25110,7 +25703,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -25220,7 +25813,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -25230,7 +25823,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -25334,7 +25927,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -25344,7 +25937,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -25454,7 +26047,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -25464,7 +26057,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -25574,7 +26167,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -25584,7 +26177,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -25688,7 +26281,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -25698,7 +26291,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -25808,7 +26401,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -25818,7 +26411,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -25928,7 +26521,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -25938,7 +26531,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -26042,7 +26635,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -26052,7 +26645,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -26156,7 +26749,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -26166,7 +26759,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -26270,7 +26863,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -26280,7 +26873,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -26390,7 +26983,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -26400,7 +26993,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -26501,7 +27094,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -26511,7 +27104,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -26569,7 +27162,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -26579,7 +27172,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -26689,7 +27282,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -26699,7 +27292,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -26809,7 +27402,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -26819,7 +27412,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -26923,7 +27516,7 @@
           "action": "obligation",
           "kind": "法规存在性",
           "basis": "国际商会国际贸易术语解释通则 2020；风险与费用划分",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
@@ -26933,7 +27526,7 @@
           "action": "license",
           "kind": "法规存在性",
           "basis": "出口管制法（2020）与两用物项出口管制条例",
-          "n_scope": 190,
+          "n_scope": 191,
           "url": "http://www.npc.gov.cn/npc/index.html"
         }
       ],
@@ -27023,8 +27616,8 @@
     "day": "2026-12-25",
     "first_run": false,
     "counts": {
-      "today": 427,
-      "prev": 427,
+      "today": 445,
+      "prev": 445,
       "added": 0,
       "removed": 0,
       "changed": 0

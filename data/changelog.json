@@ -1,10 +1,10 @@
 {
   "day": "2026-12-25",
-  "updated_at": "2026-12-25T10:10:31+0800",
+  "updated_at": "2026-12-25T18:36:46+0800",
   "first_run": false,
   "counts": {
-    "today": 427,
-    "prev": 427,
+    "today": 445,
+    "prev": 445,
     "added": 0,
     "removed": 0,
     "changed": 0
@@ -12,5 +12,5 @@
   "added": [],
   "removed": [],
   "changed": [],
-  "rule_version": "1.14"
+  "rule_version": "1.15"
 }

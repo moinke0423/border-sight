@@ -33,7 +33,7 @@ JUR_TO_COUNTRY = {"US": "美国", "EU": "欧盟", "IN": "印度", "CN": "中国"
                   "SE": "瑞典", "IE": "爱尔兰", "FI": "芬兰", "GR": "希腊", "AT": "奥地利"}
 
 # 包 A：单国法域，规则挂在各国本国强制准入上，恒对该国生效
-PACK_A_SINGLE = ["JP", "KR", "GB", "CA", "AU", "BR", "MX", "VN", "ID", "TH", "SA", "AE", "TR", "RU"]
+PACK_A_SINGLE = ["CN", "JP", "KR", "GB", "CA", "AU", "BR", "MX", "VN", "ID", "TH", "SA", "AE", "TR", "RU"]
 
 # 包 E：欧盟六成员国本地法，在欧盟层面规则之上叠加本国 EPR 义务，只对该国生效。
 # 六国不在 EU 基线之外另设关境，欧盟层面规则仍按 EU_MEMBERS 展开。

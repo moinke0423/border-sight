@@ -81,14 +81,16 @@ async function boot() {
 
   S.ruleMap = {};
   S.rules.rules.forEach((r) => { S.ruleMap[r.id] = r; });
-  const [ind, meas, evd, flg, frw, orig] = await Promise.all([
+  const [ind, meas, evd, flg, frw, orig, cov] = await Promise.all([
     jget("data/indicators.json").catch(() => null),
     jget("data/measures_index.json").catch(() => null),
     jget("data/evidence.json").catch(() => null),
     jget("data/flag_map.json").catch(() => null),
     jget("data/fr_watch.json").catch(() => null),
     jget("data/rules_orig.json").catch(() => null),
+    jget("data/coverage.json").catch(() => null),
   ]);
+  S.cov = cov || null;
   S.frw = frw || null;
   S.orig = orig || {};
   S.indMeta = (ind && ind.indicators) || {};
@@ -1269,44 +1271,111 @@ const ENT_KW = [
 ];
 const ENT_MK = ["美国", "德国", "英国", "法国", "日本", "韩国", "印度", "越南", "墨西哥", "巴西", "阿联酋", "沙特", "印度尼西亚", "泰国", "荷兰", "波兰"];
 
+/* ── 时间口径：按某一天的生效状态重算六维 ──
+   规则命中里带 effective_from，指标折算分不随日期变。给定评估日，
+   凡施行日晚于该日的规则不算进当期，这就是"出口那天法条有没有生效"。 */
+function aggJS(sev) {
+  if (!sev || !sev.length) return null;
+  const v = sev.slice().sort((a, b) => b - a);
+  let m = v[0], prod = 1;
+  for (let i = 1; i < v.length; i += 1) prod *= (1 - v[i] / 100);
+  return Math.round((m + 0.30 * (100 - m) * (1 - prod)) * 10) / 10;
+}
+function dimsAt(c, dateStr) {
+  const date = String(dateStr || "").slice(0, 10);
+  const out = {};
+  DKEYS.forEach((d) => {
+    const fam = {};
+    (c.hits || []).forEach((h) => {
+      const r = S.ruleMap[h.rule] || {};
+      if (r.dim !== d) return;
+      const ef = String(r.effective_from || "").slice(0, 10);
+      if (ef && date && ef > date) return;
+      const f = r.family || h.rule;
+      if (fam[f] == null || h.severity > fam[f]) fam[f] = h.severity;
+    });
+    const sig = Object.keys(fam).map((k) => fam[k]);
+    ((c.indicators_used || {})[d] || []).forEach((x) => sig.push(x.score));
+    out[d] = aggJS(sig);
+  });
+  return out;
+}
+function scoreWithDims(dm, w) {
+  for (let i = 0; i < DKEYS.length; i += 1) if (dm[DKEYS[i]] == null) return null;
+  let s = 0;
+  DKEYS.forEach((k) => { s += w[k] * Math.min(100, Math.max(0, dm[k])); });
+  return Math.round(s * 10) / 10;
+}
+function isoToday() {
+  const d = new Date();
+  const p = (x) => (x < 10 ? "0" + x : "" + x);
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+
 function renderEnterprise() {
   const nodes = S.prod.nodes;
   const l1 = nodes.filter((n) => n.level === 1);
   if (!S.ent) {
-    S.ent = { name: "", biz: "", markets: ["美国"], w: Object.assign({}, S.cfg.weights) };
+    S.ent = { name: "", biz: "", markets: ["美国"], w: Object.assign({}, S.cfg.weights),
+      tMode: "day", tDate: isoToday(), tEnd: isoToday() };
   }
   const E = S.ent;
 
   const html =
-    '<div class="card"><div class="card-h"><b>企业档案</b><span>FIRM PROFILE</span><span class="sp"></span>' +
-      '<span class="nh">填写名称与经营范围，系统据此匹配品类</span></div>' +
-      '<div class="ent-form">' +
-        '<label>企业名称<input class="search" id="entName" placeholder="例如 安克创新科技股份有限公司" value="' + esc(E.name) + '"></label>' +
-        '<label class="grow">经营范围<input class="search" id="entBiz" placeholder="例如 消费电子研发与销售，主营氮化镓快充、充电宝与数据线" value="' + esc(E.biz) + '"></label>' +
-        '<button class="btn" id="entMatch">识别品类</button>' +
-      "</div>" +
-      '<div class="note" id="entHint" style="margin-top:8px">识别按经营范围里的关键词匹配到品类树的中类，匹配结果可直接在下方改。</div></div>' +
+    /* ── 页首：一眼看清这是干什么的，输入区放大 ── */
+    '<div class="ent-hero">' +
+      '<div class="ent-hero-l">' +
+        '<div class="eh-k">ENTERPRISE RISK BRIEF · 企业出海合规测算</div>' +
+        '<h2 class="eh-t">输入企业与出口计划，出六维风险系数与法务报告</h2>' +
+        '<p class="eh-p">填企业名称与经营范围，选 3C 品类与目标市场，再定出口日期或时间区间。' +
+          '平台按"出口那天法条是否已生效"逐条判定，给出贸易、地缘、出口管制、物流、合同、资本六维系数。' +
+          '未施行或已废止的规则不计入当期，报告里会单列。</p>' +
+        '<div class="ent-form2">' +
+          '<label class="ef-w">企业名称<input class="search" id="entName" placeholder="例如 安克创新科技股份有限公司" value="' + esc(E.name) + '"></label>' +
+          '<label class="ef-w grow">经营范围<input class="search" id="entBiz" placeholder="例如 消费电子研发与销售，主营氮化镓快充、充电宝、数据线与蓝牙耳机" value="' + esc(E.biz) + '"></label>' +
+          '<button class="btn btn-primary" id="entMatch">识别品类</button>' +
+        '</div>' +
+        '<div class="note" id="entHint">按经营范围里的关键词匹配品类树的中类，匹配结果可随时手改。</div>' +
+      '</div>' +
+      '<div class="ent-hero-r" id="entQuick"></div>' +
+    '</div>' +
 
-    '<div class="card" style="margin-top:10px"><div class="card-h"><b>选品与目标市场</b><span>PRODUCT × MARKET</span><span class="sp"></span>' +
-      '<span class="nh">品类树 6 大类 / 22 中类 / 71 末级</span></div>' +
+    /* ── ① 品类与市场 ── */
+    '<div class="card" style="margin-top:12px"><div class="card-h"><b>① 3C 品类与目标市场</b><span>PRODUCT × MARKET</span>' +
+      '<span class="sp"></span><span class="nh">品类树 6 大类 / 22 中类 / 71 末级，市场可多选，首位为主市场</span></div>' +
       '<div class="sel-row" id="entL1">' + l1.map((n, i) =>
-        '<span class="pill' + (i === 0 ? " on" : "") + '" data-id="' + n.id + '">' + esc(n.name) + "</span>").join("") + "</div>" +
+        '<span class="pill' + (i === 0 ? " on" : "") + '" data-id="' + n.id + '">' + esc(n.name) + "</span>").join("") + '</div>' +
       '<div class="sel-row" id="entL3"></div>' +
-      '<div class="sel-row" id="entMK" style="margin-top:6px">' + ENT_MK.map((m) =>
+      '<div class="sel-lab">目标市场</div>' +
+      '<div class="sel-row" id="entMK">' + ENT_MK.map((m) =>
         '<span class="pill mk' + (E.markets.indexOf(m) >= 0 ? " on" : "") + '" data-m="' + esc(m) + '">' + esc(m) + "</span>").join("") +
-        '<span class="muted" style="font-size:10px;align-self:center">可多选，首位为主市场</span></div>' +
-      "</div>" +
+        '</div>' +
+      '</div>' +
 
-    '<div class="card" style="margin-top:10px"><div class="card-h"><b>风险系数设置</b><span>COEFFICIENTS</span>' +
-      '<span class="sp"></span><span class="nh">拖动即重算，系数按相对权重归一</span></div>' +
+    /* ── ② 出口时间 ── */
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>② 出口时间窗口</b><span>TIME WINDOW</span>' +
+      '<span class="sp"></span><span class="nh">按生效日判定，未施行的法条不计入当期</span></div>' +
+      '<div class="ent-time">' +
+        '<div class="t-seg" id="entTMode">' +
+          '<span class="pill' + (E.tMode === "day" ? " on" : "") + '" data-m="day">指定日期</span>' +
+          '<span class="pill' + (E.tMode === "range" ? " on" : "") + '" data-m="range">时间区间</span>' +
+        '</div>' +
+        '<label class="ef-w">评估日 / 区间起<input class="date-in" type="date" id="entDate" value="' + esc(E.tDate) + '"></label>' +
+        '<label class="ef-w' + (E.tMode === "range" ? "" : " off") + '" id="entEndWrap">区间止<input class="date-in" type="date" id="entEnd" value="' + esc(E.tEnd) + '"></label>' +
+        '<div class="t-hint" id="entTimeHint"></div>' +
+      '</div></div>' +
+
+    /* ── ③ 系数 ── */
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>③ 六维风险系数权重</b><span>COEFFICIENTS</span>' +
+      '<span class="sp"></span><span class="nh">拖动即重算，按相对权重归一</span></div>' +
       '<div class="wt-grid" id="entW">' + DKEYS.map((k) =>
         '<div class="wt-row"><span class="wt-k">' + k + " " + esc({ D1: "贸易合规", D2: "地缘政治", D3: "出口管制", D4: "物流航运", D5: "合同法务", D6: "资本结算" }[k]) + "</span>" +
         '<input type="range" min="4" max="40" step="1" data-k="' + k + '" value="' + Math.round((E.w[k] || 0.18) * 100) + '">' +
-        "<u>" + (E.w[k] || 0).toFixed(2) + "</u></div>").join("") + "</div>" +
-      '<div class="note" style="margin-top:6px">这六条就是可调的维度风险系数，默认值与方法页公布的设计权重一致。' +
-      "右侧数值是原始权重，实际计算按相对比例归一，因此调高任一维会同时压低其余维的占比。改动后综合系数立即重算。</div></div>" +
+        "<u>" + (E.w[k] || 0).toFixed(2) + "</u></div>").join("") + '</div>' +
+      '<div class="note" style="margin-top:6px">六条权重默认与方法页公布的设计值一致，调高任一维会按比例压低其余维。</div></div>' +
 
-    '<div class="ent-grid" style="margin-top:10px"><div class="card" id="entOut"></div>' +
+    /* ── 结果 ── */
+    '<div class="ent-grid" style="margin-top:12px"><div class="card" id="entOut"></div>' +
       '<div class="card" id="entRules"></div></div>' +
     '<div class="ent-grid" style="margin-top:10px"><div class="card" id="entCert"></div>' +
       '<div class="card" id="entAll"></div></div>' +
@@ -1396,6 +1465,61 @@ function renderEnterprise() {
     drawReport();
   });
 
+  /* 时间窗口交互：指定日期 / 区间，改完立即重算 */
+  $("#entTMode").addEventListener("click", (e) => {
+    const p = e.target.closest(".pill");
+    if (!p) return;
+    E.tMode = p.dataset.m;
+    $("#entTMode").querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === p));
+    const wrap = $("#entEndWrap");
+    if (wrap) wrap.classList.toggle("off", E.tMode !== "range");
+    drawOut();
+    drawReport();
+  });
+  $("#entDate").addEventListener("change", (e) => {
+    E.tDate = e.target.value || isoToday();
+    if (E.tEnd < E.tDate) { E.tEnd = E.tDate; if ($("#entEnd")) $("#entEnd").value = E.tEnd; }
+    drawOut();
+    drawReport();
+  });
+  $("#entEnd").addEventListener("change", (e) => {
+    E.tEnd = e.target.value || E.tDate;
+    drawOut();
+    drawReport();
+  });
+
+  /* 页首快速读数：主市场评估日系数 */
+  function paintQuick(c, dm, sc) {
+    const host = $("#entQuick");
+    if (!host) return;
+    const node = curNode();
+    const nOn = (c.hits || []).filter((h) => {
+      const ef = String((S.ruleMap[h.rule] || {}).effective_from || "").slice(0, 10);
+      return !ef || ef <= String(E.tDate || "").slice(0, 10);
+    }).length;
+    host.innerHTML =
+      '<div class="q-k">主市场 · ' + esc(c.country) + '</div>' +
+      '<div class="q-v" style="color:' + bandColor(bandOf(sc)) + '">' + num(sc) + '</div>' +
+      '<div class="q-b">' + esc(bandOf(sc).name) + ' ｜ 0–100，越高合规负担越重</div>' +
+      '<div class="q-r"><span>评估日</span><b>' + esc(E.tDate) + '</b></div>' +
+      '<div class="q-r"><span>品类</span><b>' + esc(node ? node.name : "—") + '</b></div>' +
+      '<div class="q-r"><span>到评估日已生效</span><b>' + nOn + ' 条</b></div>' +
+      '<div class="q-r"><span>六维</span><b>' + DKEYS.map((k) => (dm[k] == null ? "—" : num(dm[k]))).join(" / ") + '</b></div>';
+    const th = $("#entTimeHint");
+    if (th) {
+      const all = (S.rules && S.rules.rules) || [];
+      const dcut = String(E.tDate || "").slice(0, 10);
+      let fut = 0, act = 0;
+      all.forEach((r) => {
+        const ef = String(r.effective_from || "").slice(0, 10);
+        if (ef && ef > dcut) fut += 1; else act += 1;
+      });
+      th.innerHTML = "规则库 " + all.length + " 条：至 " + esc(E.tDate) + " 已施行 <b>" + act + "</b> 条，待施行 <b>" + fut +
+        "</b> 条" + (fut ? "（含中国增值税法等未生效条目，一到施行日自动计入当期）" : "") +
+        (E.tMode === "range" ? "；下方按区间起点与终点分别计算并给出差值。" : "；改日期即按当日法条状态重算六维。");
+    }
+  }
+
   function weights() {
     let s = 0;
     DKEYS.forEach((k) => { s += E.w[k] || 0; });
@@ -1404,12 +1528,11 @@ function renderEnterprise() {
     return w;
   }
 
-  function scoreOf(c, w) {
-    for (let i = 0; i < DKEYS.length; i += 1) if (c.dims[DKEYS[i]] == null) return null;
-    let s = 0;
-    DKEYS.forEach((k) => { s += w[k] * Math.min(100, Math.max(0, c.dims[k])); });
-    return s;
+  function scoreOf(c, w, date) {
+    const dm = dimsAt(c, date || E.tDate);
+    return scoreWithDims(dm, w);
   }
+  function dimsOf(c, date) { return dimsAt(c, date || E.tDate); }
 
   function curNode() {
     const sel = $("#entL3").querySelector(".pill.on");
@@ -1428,26 +1551,32 @@ function renderEnterprise() {
       return { rid, name: m.name || rid, dim: m.dim || "—", sev: m.severity, basis: m.basis || "", source: m.source || "",
                on: hitNames.has(rid) };
     });
+    const dm = dimsOf(c, E.tDate);
+    const sc = scoreWithDims(dm, w);
+    const vc = Object.assign({}, c, { score: sc, band: bandOf(sc), dims: dm });
     const onN = bound.filter((b) => b.on).length;
-    const sc = scoreOf(c, w);
-    const vc = Object.assign({}, c, { score: sc == null ? null : Math.round(sc * 10) / 10,
-      band: bandOf(sc), dims: c.dims });
+    /* 到评估日为止已经施行的条数 / 还没施行的条数 */
+    const futN = bound.filter((b) => {
+      const ef = String((S.ruleMap[b.rid] || {}).effective_from || "").slice(0, 10);
+      return ef && ef > String(E.tDate || "").slice(0, 10);
+    }).length;
 
     $("#entOut").innerHTML =
       '<div class="card-h"><b>' + esc(node.name) + "</b><span>× " + esc(c.country) + "</span></div>" +
       (E.name ? '<div class="note" style="margin-top:2px">申报主体 <b>' + esc(E.name) + "</b></div>" : "") +
-      '<div class="note"><b>HTS</b> ' + esc(node.hts_us || "待核") + "　<b>关联规则</b> " + pr.length +
-      " 条，其中在该国家生效 " + onN + " 条<br><b>认证</b> " + (node.certs || []).join("、") + "</div>" +
+      '<div class="note"><b>评估日</b> ' + esc(E.tDate) + "　<b>HTS</b> " + esc(node.hts_us || "待核") + "　<b>关联规则</b> " + pr.length +
+      " 条；到 " + esc(E.tDate) + " 已施行 " + (onN - futN) + " 条，另有 " + futN + " 条尚未施行<br><b>认证</b> " + (node.certs || []).join("、") + "</div>" +
       '<div style="display:grid;grid-template-columns:104px 1fr;gap:12px;align-items:center;margin:10px 0 8px">' +
         '<div><div class="muted" style="font-size:9px">风险系数</div>' +
         '<div style="font-size:27px;font-weight:600;line-height:1.15;color:' + bandColor(vc.band) + '">' + num(vc.score) + "</div>" +
         '<div class="muted" style="font-size:9px">' + esc(vc.band.name) + " · 0–100</div></div>" +
         '<div>' + DKEYS.map((k) =>
           '<div class="dim-b" style="grid-template-columns:24px 1fr 30px"><span>' + k + '</span><span class="track">' +
-          '<div class="fill" style="width:' + num(c.dims[k] || 0) + "%;background:linear-gradient(90deg," + bandColor(bandOf(c.dims[k])) + ",rgba(255,255,255,.25))" + '"></div></span>' +
-          "<u>" + num(c.dims[k]) + "</u></div>").join("") + "</div></div>" +
+          '<div class="fill" style="width:' + num(dm[k] || 0) + "%;background:linear-gradient(90deg," + bandColor(bandOf(dm[k])) + ",rgba(255,255,255,.25))" + '"></div></span>' +
+          "<u>" + num(dm[k]) + "</u></div>").join("") + "</div></div>" +
       '<div class="note" style="margin-top:auto;padding:8px 10px;border-radius:10px;background:rgba(70,224,184,.05);border:1px solid rgba(70,224,184,.15)">' +
         "<b>判断</b> " + esc(verdict(vc, onN, pr.length)) + "</div>";
+    paintQuick(c, dm, sc);
 
     $("#entRules").innerHTML =
       '<div class="card-h"><b>规则逐条判定</b><span>' + pr.length + " 条</span></div>" +
@@ -1455,7 +1584,11 @@ function renderEnterprise() {
       bound.map((b) =>
         "<tr><td><b>" + esc(b.name) + "</b><br><span class='muted mono'>" + esc(b.rid) + "</span></td>" +
         "<td>" + esc(b.dim) + "</td>" +
-        "<td>" + (b.on ? '<span class="rule-pill">生效</span>' : '<span class="muted">不适用</span>') + "</td>" +
+        "<td>" + (b.on
+          ? (String((S.ruleMap[b.rid] || {}).effective_from || "").slice(0, 10) > String(E.tDate || "").slice(0, 10)
+              ? '<span class="rule-pill wait">待生效 ' + esc(String((S.ruleMap[b.rid] || {}).effective_from || "").slice(5, 10).replace("-", ".")) + "</span>"
+              : '<span class="rule-pill">生效</span>')
+          : '<span class="muted">不适用</span>') + "</td>" +
         "<td>" + esc(b.basis || "—") + (b.source ? ' <a href="' + esc(b.source) + '" target="_blank" rel="noopener">原文</a>' : "") + "</td></tr>").join("") +
       "</tbody></table>";
 
@@ -1490,49 +1623,91 @@ function renderEnterprise() {
     const w = weights();
     if (!node) { $("#entReport").innerHTML = ""; return; }
     const pr = node.rules || [];
+    const d0 = E.tDate || isoToday();
+    const d1 = E.tMode === "range" ? (E.tEnd || d0) : d0;
     const rows = E.markets.map((m) => {
       const c = S.byName[m];
       if (!c) return null;
-      const sc = scoreOf(c, w);
-      const on = pr.filter((rid) => c.hits.some((h) => h.rule === rid));
+      const dm0 = dimsOf(c, d0), dm1 = dimsOf(c, d1);
+      const s0 = scoreWithDims(dm0, w), s1 = scoreWithDims(dm1, w);
+      const dmA = dimsOf(c, d0);
       let top = null;
-      DKEYS.forEach((k) => { if (c.dims[k] != null && (!top || c.dims[k] > c.dims[top])) top = k; });
-      return { m, c, sc, on, top };
+      DKEYS.forEach((k) => { if (dmA[k] != null && (!top || dmA[k] > dmA[top])) top = k; });
+      /* 区间内（含区间止）新开始施行的规则 */
+      const born = (c.hits || []).filter((h) => {
+        const ef = String((S.ruleMap[h.rule] || {}).effective_from || "").slice(0, 10);
+        return ef && ef > d0 && ef <= d1;
+      });
+      const on = pr.filter((rid) => {
+        const ef = String((S.ruleMap[rid] || {}).effective_from || "").slice(0, 10);
+        return c.hits.some((h) => h.rule === rid) && (!ef || ef <= d1);
+      });
+      return { m, c, s0, s1, dm0, dm1, top, born, on };
     }).filter(Boolean);
 
-    const valid = rows.filter((r) => r.sc != null);
+    const valid = rows.filter((r) => r.s1 != null);
+    const avg0 = valid.length ? num(valid.reduce((a, b) => a + (b.s0 == null ? b.s1 : b.s0), 0) / valid.length) : "—";
+    const avg1 = valid.length ? num(valid.reduce((a, b) => a + b.s1, 0) / valid.length) : "—";
     const head = valid.length
-      ? "在 " + E.markets.length + " 个目标市场里，" + valid.length + " 个能给出完整系数，均值 " +
-        num(valid.reduce((a, b) => a + b.sc, 0) / valid.length) + " 分，最高的市场是 " +
-        esc(valid.slice().sort((a, b) => b.sc - a.sc)[0].m) + "。"
+      ? "在 " + E.markets.length + " 个目标市场里，" + valid.length + " 个能给出完整系数。" +
+        (E.tMode === "range"
+          ? "从 " + d0 + " 到 " + d1 + "，组合均值由 " + avg0 + " 变为 " + avg1 + "，期间共计 " +
+            rows.reduce((a, b) => a + b.born.length, 0) + " 条规则新开始施行。"
+          : "评估日 " + d0 + " 的组合均值 " + avg1 + " 分，最高的市场是 " +
+            esc(valid.slice().sort((a, b) => b.s1 - a.s1)[0].m) + "。")
       : "所选市场六维不全，暂不出综合系数。";
 
     $("#entReport").innerHTML =
-      '<div class="card-h"><b>全球合规风险报告</b><span>REPORT</span><span class="sp"></span>' +
-        '<button class="btn" id="entDl">导出 Markdown</button></div>' +
-      '<div class="note" style="margin-top:2px"><b>申报主体</b> ' + esc(E.name || "未填写") +
-        "　<b>经营范围</b> " + esc(E.biz || "未填写") + "　<b>品类</b> " + esc(node.name) +
-        "　<b>生成时间</b> " + esc(S.snap.meta.snapshot) + "　<b>规则版本</b> v" + esc(S.snap.meta.rule_version) + "</div>" +
+      '<div class="card-h"><b>全球合规风险报告 · 法务咨询摘要</b><span>REPORT</span><span class="sp"></span>' +
+        '<button class="btn btn-primary" id="entPdf">导出 PDF 报告</button>' +
+        '<button class="btn" id="entDl" style="margin-left:8px">导出 Markdown</button></div>' +
+      '<div class="rep-meta">' +
+        '<span><b>申报主体</b>' + esc(E.name || "未填写") + "</span>" +
+        '<span><b>经营范围</b>' + esc(E.biz || "未填写") + "</span>" +
+        '<span><b>品类</b>' + esc(node.name) + "（" + esc(node.id) + "）</span>" +
+        '<span><b>评估口径</b>' + (E.tMode === "range" ? d0 + " → " + d1 : d0) + "</span>" +
+        '<span><b>规则版本</b>v' + esc(S.snap.meta.rule_version) + " · 快照 " + esc(S.snap.meta.snapshot) + "</span>" +
+      "</div>" +
       '<div class="note" style="margin-top:6px">' + head + "</div>" +
-      '<table class="tb fit-tb rep-tb" style="margin-top:8px"><thead><tr><th>市场</th><th>风险系数</th><th>档位</th>' +
-        "<th>最高维</th><th>本品类生效规则</th><th>六维</th></tr></thead><tbody>" +
-      rows.map((r) =>
-        "<tr><td><b>" + esc(r.m) + "</b></td><td class='mono' style='color:" + bandColor(bandOf(r.sc)) + "'>" +
-        num(r.sc) + "</td><td>" + esc(bandOf(r.sc).name) + "</td><td>" +
-        (r.top ? esc(r.top) + " " + num(r.c.dims[r.top]) : "—") + "</td><td class='mono nowrap'>" +
-        r.on.length + " / " + pr.length + "</td><td>" + DKEYS.map((k) => num(r.c.dims[k])).join(" · ") + "</td></tr>").join("") +
-      "</tbody></table>" +
-      '<div class="card-h" style="margin:14px 0 6px"><b>分市场结论与建议</b><span>ADVICE</span></div>' +
+      '<table class="tb fit-tb rep-tb" style="margin-top:10px"><thead><tr><th>市场</th>' +
+        (E.tMode === "range" ? "<th>" + esc(d0.slice(5)) + " 系数</th><th>" + esc(d1.slice(5)) + " 系数</th><th>变化</th>" : "<th>风险系数</th>") +
+        "<th>档位</th><th>最高维</th><th>本品类生效规则</th><th>区间新生效</th><th>六维</th></tr></thead><tbody>" +
       rows.map((r) => {
-        const risk = r.sc == null ? "" : r.sc >= 80 ? "高风险" : r.sc >= 60 ? "中高风险" : r.sc >= 40 ? "中等" : "较低";
-        const acts = r.on.map((rid) => {
-          const m2 = S.rules.rules.find((x) => x.id === rid) || {};
-          return esc(m2.name || rid);
-        });
-        return '<div class="note" style="margin-bottom:8px"><b>' + esc(r.m) + "</b>　" +
-          (r.sc == null ? "六维未齐，不出系数" : "风险系数 " + num(r.sc) + "，属" + risk) +
-          (r.top ? "，最重的一维是 " + esc(r.top) + " " + esc(DIM[r.top].n) + "（" + num(r.c.dims[r.top]) + "）" : "") +
-          "。<br><b>落地动作</b> " + (acts.length ? acts.join("；") : "该品类在本市场没有绑定规则命中，按常规单证与认证推进") + "。</div>";
+        const dl = (r.s0 == null || r.s1 == null) ? null : Math.round((r.s1 - r.s0) * 10) / 10;
+        return "<tr><td><b>" + esc(r.m) + "</b></td>" +
+          (E.tMode === "range"
+            ? "<td class='mono'>" + num(r.s0) + "</td><td class='mono' style='color:" + bandColor(bandOf(r.s1)) + "'>" + num(r.s1) + "</td>" +
+              "<td class='mono " + (dl > 0 ? "up" : dl < 0 ? "dn" : "") + "'>" + (dl == null ? "—" : (dl > 0 ? "+" : "") + dl) + "</td>"
+            : "<td class='mono' style='color:" + bandColor(bandOf(r.s1)) + "'>" + num(r.s1) + "</td>") +
+          "<td>" + esc(bandOf(r.s1).name) + "</td><td>" + (r.top ? esc(r.top) + " " + num(r.dm1[r.top]) : "—") + "</td>" +
+          "<td class='mono nowrap'>" + r.on.length + " / " + pr.length + "</td>" +
+          "<td class='mono nowrap'>" + (r.born.length ? "+" + r.born.length : "—") + "</td>" +
+          "<td>" + DKEYS.map((k) => num(r.dm1[k])).join(" · ") + "</td></tr>";
+      }).join("") +
+      "</tbody></table>" +
+
+      '<div class="card-h" style="margin:16px 0 8px"><b>期间新生效法条</b><span>EFFECTIVE IN WINDOW</span></div>' +
+      (E.tMode === "range" && rows.some((r) => r.born.length)
+        ? '<div class="born-wrap">' + rows.map((r) => r.born.length
+            ? "<div class='born'><b>" + esc(r.m) + "</b><ul>" + r.born.map((h) => {
+                const rr = S.ruleMap[h.rule] || {};
+                return "<li><span class='mono'>" + esc(String(rr.effective_from || "").replace(/-/g, ".")) + "</span>　" +
+                  esc(h.name) + "　<span class='muted'>" + esc(h.rule) + " · " + num(h.severity) + " 分</span></li>";
+              }).join("") + "</ul></div>"
+            : "").join("") + "</div>"
+        : '<div class="note">所选范围内没有新开始施行的规则。切到「时间区间」并把区间止往后放，可以看到未来法条生效会怎样改变分数。</div>') +
+
+      '<div class="card-h" style="margin:16px 0 8px"><b>分市场结论与法务建议</b><span>ADVICE</span></div>' +
+      rows.map((r) => {
+        const sc = r.s1;
+        const risk = sc == null ? "" : sc >= 80 ? "高风险" : sc >= 60 ? "中高风险" : sc >= 40 ? "中等" : "较低";
+        const acts = r.on.map((rid) => esc((S.ruleMap[rid] || {}).name || rid));
+        return '<div class="adv"><div class="adv-h"><b>' + esc(r.m) + '</b><span class="mono" style="color:' + bandColor(bandOf(sc)) + '">' +
+          num(sc) + "</span><span class='muted'>" + risk + "</span></div>" +
+          "<p>" + (sc == null ? "六维未齐，不出系数" :
+            "风险系数 " + num(sc) + "，属" + risk + (r.top ? "，最重的一维是 " + esc(r.top) + " " + esc(DIM[r.top].n) + "（" + num(r.dm1[r.top]) + "）" : "") +
+            "。" + (r.born.length ? "区间内新增 " + r.born.length + " 条生效规则，分数由 " + num(r.s0) + " 变为 " + num(r.s1) + "。" : "")) + "</p>" +
+          "<p><b>落地动作</b> " + (acts.length ? acts.join("；") : "该品类在本市场没有绑定规则命中，按常规单证与认证推进") + "。</p></div>";
       }).join("");
 
     $("#entDl").addEventListener("click", () => {
@@ -1540,11 +1715,12 @@ function renderEnterprise() {
       const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "合规风险报告_" + (E.name || "未命名") + "_" + S.snap.meta.snapshot + ".md";
+      a.download = "合规风险报告_" + (E.name || "未命名") + "_" + (E.tMode === "range" ? d0 + "_" + d1 : d0) + ".md";
       document.body.appendChild(a);
       a.click();
       a.remove();
     });
+    $("#entPdf").addEventListener("click", () => exportPDF(node, rows, d0, d1, head));
   }
 
   function buildMD(node, rows) {
@@ -1554,6 +1730,8 @@ function renderEnterprise() {
     L.push("- 经营范围：" + (E.biz || "未填写"));
     L.push("- 主营品类：" + node.name + "（" + node.id + "）");
     L.push("- 目标市场：" + E.markets.join("、"));
+    L.push("- 评估口径：" + (E.tMode === "range" ? "区间 " + E.tDate + " 至 " + E.tEnd : "单日 " + E.tDate) +
+      "（按每个法条的施行日判定该日是否已生效）");
     L.push("- 规则版本：v" + S.snap.meta.rule_version + "，快照日期 " + S.snap.meta.snapshot);
     L.push("- 维度权重：" + DKEYS.map((k) => k + " " + (E.w[k] || 0).toFixed(2)).join("，"));
     L.push("");
@@ -1588,6 +1766,87 @@ function renderEnterprise() {
     L.push("系数由六维合成后按权重归一，取值 0–100，越高表示合规负担越重，不等于违法概率。");
     L.push("所有规则的依据与原文链接见平台方法页，数据来源与许可见数据页。");
     return L.join("\n");
+  }
+
+
+  /* 导出 PDF：生成一份排好的打印视图，浏览器打印对话框里选"另存为 PDF"。
+     不依赖任何第三方库，离线也能用；A4 竖排，表格自带换行。 */
+  function exportPDF(node, rows, d0, d1, head) {
+    const w = weights();
+    const dt = new Date();
+    const stamp = dt.getFullYear() + "-" + (dt.getMonth() + 1) + "-" + dt.getDate() + " " +
+      (dt.getHours() < 10 ? "0" : "") + dt.getHours() + ":" + (dt.getMinutes() < 10 ? "0" : "") + dt.getMinutes();
+    const dimName = { D1: "贸易合规", D2: "地缘政治", D3: "出口管制与两用物项", D4: "物流航运", D5: "合同法务", D6: "资本流动与结算" };
+    const bg = (sc) => (sc >= 80 ? "#c8402f" : sc >= 60 ? "#b8730f" : sc >= 40 ? "#8a7a12" : "#1f7d68");
+    const H = [];
+    H.push("<!doctype html><html lang=zh><head><meta charset=utf-8><title>" + esc(E.name || "未命名企业") + " 合规风险报告</title><style>");
+    H.push("@page{size:A4;margin:14mm 12mm}body{font-family:'Songti SC','SimSun',serif;color:#1a1a1a;font-size:11pt;line-height:1.6}");
+    H.push("h1{font-size:19pt;margin:0 0 2mm;letter-spacing:.5px}h2{font-size:12.5pt;margin:7mm 0 2mm;border-left:3px solid #1f7d68;padding-left:6px}");
+    H.push(".sub{color:#555;font-size:9.5pt;margin-bottom:4mm}.kv{font-size:10pt;color:#333;margin-bottom:6mm}");
+    H.push("table{width:100%;border-collapse:collapse;font-size:9pt;margin-top:2mm}th,td{border:1px solid #bbb;padding:3px 5px;vertical-align:top}");
+    H.push("th{background:#f2f4f4;font-weight:600;text-align:left}td.n{font-variant-numeric:tabular-nums}.sm{font-size:8.5pt;color:#666}");
+    H.push("ul{margin:1mm 0 0 4mm;padding:0}li{margin:0 0 1mm}.foot{margin-top:8mm;font-size:8.5pt;color:#777;border-top:1px solid #ccc;padding-top:3mm}");
+    H.push("</style></head><body>");
+    H.push("<h1>" + esc(E.name || "未命名企业") + " 出海法律合规风险报告</h1>");
+    H.push("<div class=sub>关境之间 BORDER SIGHT · 3C 消费电子企业出海法律合规风险平台 · 生成于 " + stamp + "</div>");
+    H.push("<div class=kv>经营范围：" + esc(E.biz || "未填写") + "<br>品类：" + esc(node.name) + "（" + esc(node.id) + "）　HTS：" + esc(node.hts_us || "待核") +
+      "<br>目标市场：" + E.markets.join("、") + "<br>评估口径：" + (E.tMode === "range" ? "区间 " + d0 + " 至 " + d1 : "单日 " + d0) +
+      "　规则版本 v" + esc(S.snap.meta.rule_version) + "　快照 " + esc(S.snap.meta.snapshot) + "</div>");
+    H.push("<h2>一、结论摘要</h2><p>" + head + "</p>");
+    H.push("<h2>二、分市场风险系数</h2><table><tr><th>市场</th><th>" + (E.tMode === "range" ? d0 + "</th><th>" + d1 + "</th><th>变化" : "风险系数") +
+      "</th><th>档位</th><th>最高维</th><th>D1</th><th>D2</th><th>D3</th><th>D4</th><th>D5</th><th>D6</th></tr>");
+    rows.forEach((r) => {
+      const dl = (r.s0 == null || r.s1 == null) ? null : Math.round((r.s1 - r.s0) * 10) / 10;
+      H.push("<tr><td><b>" + esc(r.m) + "</b></td>" +
+        (E.tMode === "range"
+          ? "<td class=n>" + num(r.s0) + "</td><td class=n><b>" + num(r.s1) + "</b></td><td class=n>" + (dl == null ? "—" : (dl > 0 ? "+" : "") + dl) + "</td>"
+          : "<td class=n><b style='color:" + bg(r.s1) + "'>" + num(r.s1) + "</b></td>") +
+        "<td>" + esc(bandOf(r.s1).name) + "</td><td>" + (r.top ? esc(r.top) + " " + num(r.dm1[r.top]) : "—") + "</td>" +
+        DKEYS.map((k) => "<td class=n>" + num(r.dm1[k]) + "</td>").join("") + "</tr>");
+    });
+    H.push("</table><div class=sm>六维：D1 " + dimName.D1 + "、D2 " + dimName.D2 + "、D3 " + dimName.D3 + "、D4 " + dimName.D4 + "、D5 " + dimName.D5 + "、D6 " + dimName.D6 + "。取值 0–100，越高合规负担越重，不等于违法概率。</div>");
+    if (E.tMode === "range") {
+      H.push("<h2>三、区间内新生效法条</h2>");
+      const any = rows.some((r) => r.born.length);
+      if (!any) H.push("<p>区间 " + d0 + " 至 " + d1 + " 内无新开始施行的法条。</p>");
+      rows.forEach((r) => {
+        if (!r.born.length) return;
+        H.push("<p><b>" + esc(r.m) + "</b></p><ul>" + r.born.map((h) => {
+          const rr = S.ruleMap[h.rule] || {};
+          return "<li>" + esc(String(rr.effective_from || "").replace(/-/g, ".")) + " 起施行　" + esc(h.name) +
+            "（" + esc(h.rule) + "，折算 " + num(h.severity) + " 分）</li>";
+        }).join("") + "</ul>");
+      });
+      H.push("<div class=sm>这些规则在区间起点尚未生效、区间内开始生效，是分数变化的主要原因。</div>");
+    }
+    H.push("<h2>" + (E.tMode === "range" ? "四" : "三") + "、分市场义务与法务建议</h2>");
+    rows.forEach((r) => {
+      const sc = r.s1;
+      const risk = sc == null ? "六维未齐" : sc >= 80 ? "高风险" : sc >= 60 ? "中高风险" : sc >= 40 ? "中等" : "较低";
+      H.push("<p><b>" + esc(r.m) + "</b>　风险系数 " + num(sc) + "（" + risk + (r.top ? "，最重 " + esc(r.top) + " " + num(r.dm1[r.top]) : "") + "）</p>");
+      if (r.on.length) {
+        H.push("<ul>" + r.on.map((rid) => {
+          const rr = S.ruleMap[rid] || {};
+          const ef = String(rr.effective_from || "").replace(/-/g, ".");
+          return "<li>" + esc(rr.name || rid) + "（" + esc(rid) + "，本项 " + num(rr.severity) + " 分" +
+            (ef ? "，施行 " + esc(ef) : "") + "）：" + esc(rr.basis || "") + "</li>";
+        }).join("") + "</ul>");
+      } else H.push("<p class=sm>该品类在本市场没有绑定规则命中，按常规单证与认证推进。</p>");
+    });
+    H.push("<h2>" + (E.tMode === "range" ? "五" : "四") + "、口径与免责</h2>");
+    H.push("<p class=sm>风险系数按六维加权合成后归一，权重为 " + DKEYS.map((k) => k + " " + (w[k] || 0).toFixed(3)).join("、") +
+      "。每条规则带施行日，评估日之前未施行的规则不计入当期；区间模式下分别计算起点与终点的分数并给出差值。" +
+      "本报告由平台按公开法规库自动生成，供内部合规评估与法务沟通使用，不构成正式法律意见。</p>");
+    H.push("<div class=foot>数据来源：各国官方公报与法规库、平台规则库 v" + esc(S.snap.meta.rule_version) + "。报告编号 " +
+      esc((S.snap.meta.snapshot || "").replace(/\./g, "")) + "-" + esc((E.name || "NA").slice(0, 6)) + "-" + (E.tMode === "range" ? "R" : "D") + "</div>");
+    H.push("</body></html>");
+    const win = window.open("", "_blank");
+    if (!win) { alert("浏览器拦截了新窗口，允许弹窗后可再导出。"); return; }
+    win.document.open();
+    win.document.write(H.join("\n"));
+    win.document.close();
+    win.focus();
+    setTimeout(() => { try { win.print(); } catch (e) {} }, 500);
   }
 
   drawL3();
@@ -1876,8 +2135,34 @@ function renderDataPage() {
     ofac_sdn: "OFAC 特别指定国民与被封锁人员名单，逐日核对更新",
     fcc_covered: "FCC 涵盖清单，逐日核对；官网对本地出口拒绝时读年度留档",
   };
+  const cov = S.cov;
+  const covCard = cov ? (
+    '<div class="card">' +
+      '<div class="card-h"><b>采集覆盖 · 关境对表</b><span>' + cov.totals.countries + " 关境</span><span class='sp'></span>" +
+        '<span class="nh">编排时间 ' + esc((cov.generated_at || "").slice(0, 16).replace("T", " ")) + "</span></div>" +
+      '<div class="cov-kpis">' +
+        '<div class="cov-k"><b>' + cov.totals.daily_and_pack + "</b><span>日更源 + 法包</span></div>" +
+        '<div class="cov-k"><b>' + cov.totals.pack_only + "</b><span>仅本地法包</span></div>" +
+        '<div class="cov-k"><b>' + cov.totals.daily_only + "</b><span>仅日更源</span></div>" +
+        '<div class="cov-k warn"><b>' + cov.totals.none + "</b><span>两者皆缺</span></div>" +
+        '<div class="cov-k"><b>' + cov.totals.daily_sources + "</b><span>日更源条数</span></div>" +
+        '<div class="cov-k"><b>' + cov.totals.rules + "</b><span>规则条数</span></div>" +
+      "</div>" +
+      '<div class="cov-wrap"><table class="tb"><thead><tr><th>关境</th><th>法域</th><th>日更源</th><th>规则</th><th>最近抓取</th><th>覆盖</th></tr></thead><tbody>' +
+      cov.rows.filter((r) => r.mode !== "空缺").map((r) =>
+        "<tr><td><b>" + esc(r.country) + "</b></td><td class='mono'>" + esc(r.jur || "—") + "</td>" +
+        "<td class='muted'>" + (r.daily.length ? r.daily.length + " 个" : "—") + "</td>" +
+        "<td class='mono'>" + (r.rules || "—") + "</td>" +
+        "<td class='mono muted'>" + esc((r.daily_last || "").slice(5, 16)) + "</td>" +
+        "<td>" + (r.mode === "日更+法包" ? "<span class='hl'>日更+法包</span>" : "<span class='muted'>仅法包</span>") + "</td></tr>").join("") +
+      "</tbody></table></div>" +
+      '<div class="note" style="margin-top:8px">两类都缺的 ' + cov.totals.none + " 个关境以非洲、中亚、小岛屿经济体为主，" +
+        "其规则尚未建包、也无稳定的官方日更源，按口径不出分、不补零，留作下一轮建包清单。</div></div>"
+  ) : "";
+
   const html =
-    '<div class="card"><div class="card-h"><b>自动管道源</b><span>' + S.health.total + " 条</span><span class='sp'></span>" +
+    covCard +
+    '<div class="card"' + (cov ? ' style="margin-top:10px"' : "") + '><div class="card-h"><b>自动管道源</b><span>' + S.health.total + " 条</span><span class='sp'></span>" +
       '<span class="nh">' + esc(S.health.checked_at) + "</span></div>" +
       '<table class="tb"><thead><tr><th>源</th><th>说明</th><th>状态</th><th>字节</th><th>核对时间</th><th>入口</th></tr></thead><tbody>' +
       S.health.items.map((it) => "<tr><td><b>" + esc(it.name) + "</b></td><td class='muted'>" + esc(srcNote[it.id] || "") +
@@ -1885,9 +2170,9 @@ function renderDataPage() {
         "</td><td class='mono'>" + (it.bytes || 0).toLocaleString() + "</td><td class='mono muted'>" + esc((it.fetched_at || "").slice(5, 16)) +
         "</td><td>" + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">打开</a>' : "—") + "</td></tr>").join("") +
       "</tbody></table>" +
-      '<div class="note" style="margin-top:8px">FCC 官方站点对境外地址整段拒绝，在线抓取长期返回 403 且零字节。' +
-      "该源改走一次性导入：逐条从官方清单人工核对后落为 18 行本地表，条目与原表一一对应，日期与条目号可回查；" +
-      "本地表不随自动管道刷新，官方清单增补时手动重导。其余两源保持逐日在线核对。</div></div>" +
+      '<div class="note" style="margin-top:8px">日更源已扩到 15 条，覆盖中国、美国、德国、澳大利亚、印度、土耳其、俄罗斯、越南八个法域，另有三条全球源。' +
+      "FCC 与印度 DGFT 两个站点对境外地址不稳：FCC 长期 403 且零字节，改走一次性人工核对导入的本地表；" +
+      "DGFT 今日连接被重置，按退避重试后失败则沿用上一次成功原文，并在「陈旧小时数」里记明，不写零、不推估。</div></div>" +
 
     '<div class="mt-grid" style="margin-top:10px">' +
       '<div class="card"><div class="card-h"><b>快照与产物</b><span>FILES</span></div>' +
