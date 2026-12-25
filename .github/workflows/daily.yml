@@ -1,10 +1,13 @@
 name: daily-update
 
 # 每天北京时间 06:00（UTC 22:00 前一天）抓一次，抓完重编译、重算分、发布快照。
+# 09:00（UTC 01:00）再补一次：GitHub 的定时队列经常延迟几小时，
+# 主跑被推后时这一趟兜底，保证当天一定有一份成功快照。
 # 手动跑：仓库 Actions 页 → daily-update → Run workflow。
 on:
   schedule:
     - cron: "0 22 * * *"
+    - cron: "0 1 * * *"
   workflow_dispatch:
 
 permissions:

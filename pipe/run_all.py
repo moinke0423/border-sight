@@ -26,6 +26,7 @@ STEPS = [
     ("compile", "编译"),
     ("score", "重算"),
     ("publish", "发布"),
+    ("watch_fr", "联邦公报"),
 ]
 
 
@@ -42,7 +43,7 @@ def main():
             print("停在【%s】第 %s 步，返回码 %s，不提交" % (name, mod, rc))
             return rc
         print("  第 %s 步 %s 完成，%ss" % (STEPS.index((mod, name)) + 1, name, used))
-    print("六步全过，用时 %ss" % round(time.time() - started, 1))
+    print("七步全过，用时 %ss" % round(time.time() - started, 1))
     print("=" * 46)
     return 0
 
