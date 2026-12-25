@@ -127,7 +127,9 @@
    "source": "https://ustr.gov/issue-areas/enforcement/section-301-investigations",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-301-OVER",
@@ -142,7 +144,9 @@
    "source": "https://ustr.gov/issue-areas/enforcement/section-301-investigations",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-122-SUR",
@@ -257,7 +261,9 @@
    "source": "https://www.cbp.gov/trade/programs-administration/determining-duty-rates",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-AD-CVD",
@@ -302,7 +308,9 @@
    "source": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-FCC-COMP",
@@ -319,7 +327,9 @@
    "scope_note": "只管新申请与组件变更，存量授权不追溯；按产地整类入列的路由器、无人机、逆变器、机器人不走本条",
    "source": "https://www.federalregister.gov/documents/2026/09/11/2026-18535/",
    "role": "cond",
-   "source_level": "direct"
+   "source_level": "direct",
+   "status": "in-force",
+   "status_basis": "declared"
   },
   {
    "id": "US-FCC-ROUTER-BAN",
@@ -336,7 +346,9 @@
    "scope_note": "按产地整类入列，不触发针对点名实体的组件规则；条件批准可撤销并附持续披露义务",
    "source": "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf",
    "role": "cond",
-   "source_level": "direct"
+   "source_level": "direct",
+   "status": "in-force",
+   "status_basis": "declared"
   },
   {
    "id": "US-FCC-UAS",
@@ -353,7 +365,9 @@
    "scope_note": "§1709(a)(1) 点名大疆、道通，并延伸至其子公司、关联方、合资方与技术授权对象",
    "source": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf",
    "role": "cond",
-   "source_level": "direct"
+   "source_level": "direct",
+   "status": "in-force",
+   "status_basis": "declared"
   },
   {
    "id": "US-NDAA-889",
@@ -370,7 +384,9 @@
    "scope_note": "清单原文对 §889(f)(3)(B) 类条目列明国家安全用途，2022 年 Secure Equipment Act 实施后扩展至全部设备授权申请",
    "source": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
    "role": "cond",
-   "source_level": "direct"
+   "source_level": "direct",
+   "status": "in-force",
+   "status_basis": "declared"
   },
   {
    "id": "US-ENTITY-LIST",
@@ -385,7 +401,9 @@
    "source": "https://www.bis.gov/",
    "role": "cond",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-EAR-5A002",
@@ -400,7 +418,9 @@
    "source": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-774",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-EAR-DEMINIMIS",
@@ -415,7 +435,9 @@
    "source": "https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-734",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-OFAC-SDN",
@@ -430,7 +452,9 @@
    "source": "https://sanctionssearch.ofac.treas.gov/",
    "role": "cond",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-UFLPA",
@@ -477,7 +501,9 @@
    "source": "https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-LOWVALUE",
@@ -492,7 +518,9 @@
    "source": "https://www.ecfr.gov/current/title-19/chapter-I/part-10",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-IP-337",
@@ -507,7 +535,9 @@
    "source": "https://www.law.cornell.edu/uscode/text/19/1337",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-IOR",
@@ -522,7 +552,9 @@
    "source": "https://www.ecfr.gov/current/title-19/chapter-I/part-101",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EU-RED",
@@ -537,7 +569,9 @@
    "source": "https://eur-lex.europa.eu/eli/dir/2014/53/oj",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EU-GPSR",
@@ -552,7 +586,9 @@
    "source": "https://eur-lex.europa.eu/eli/reg/2023/988/oj",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EU-BATT-REG",
@@ -567,7 +603,9 @@
    "source": "https://eur-lex.europa.eu/eli/reg/2023/1542/oj",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EU-AI-ACT",
@@ -582,7 +620,9 @@
    "source": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EU-GDPR",
@@ -597,7 +637,9 @@
    "source": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EU-CBAM",
@@ -612,7 +654,9 @@
    "source": "https://eur-lex.europa.eu/eli/reg/2023/956/oj",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EU-TARIC",
@@ -627,7 +671,9 @@
    "source": "https://taxation-customs.ec.europa.eu/customs/common-customs-tariff-cct/calculation-customs-duties_en",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IN-BIS",
@@ -642,7 +688,9 @@
    "source": "https://www.bis.gov.in/?lang=hi",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IN-DGFT",
@@ -657,7 +705,9 @@
    "source": "https://www.dgft.gov.in/CP/",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IN-SCOMET",
@@ -672,7 +722,9 @@
    "source": "https://www.dgft.gov.in/CP/?opt=scomet",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IN-TARIFF",
@@ -687,7 +739,9 @@
    "source": "https://www.cbic.gov.in/",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "SEA-CUSTOMS",
@@ -702,7 +756,9 @@
    "source": "https://asean.org/our-communities/economic-community/trade-facilitation/",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CN-EXP-CTRL",
@@ -718,7 +774,9 @@
    "role": "home",
    "source_level": "direct",
    "date_flag": "missing",
-   "family": "CN-EXPORT"
+   "family": "CN-EXPORT",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "GLOBAL-INCOTERM",
@@ -733,7 +791,9 @@
    "source": "https://iccwbo.org/business-solutions/incoterms-rules/",
    "role": "dest",
    "source_level": "direct",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-PORT-SUR",
@@ -747,7 +807,9 @@
    "basis": "船公司旺季附加费与码头操作费公告，无统一法定文本",
    "role": "dest",
    "source_level": "none",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "US-232-POLY",
@@ -6830,7 +6892,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "SG-SAFETY",
@@ -6849,7 +6913,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "SG-STRAT",
@@ -6868,7 +6934,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "SG-RIEA",
@@ -6887,7 +6955,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "SG-MPA",
@@ -6906,7 +6976,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "SG-TM",
@@ -6925,7 +6997,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "SG-PSA",
@@ -6944,7 +7018,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MY-CUS",
@@ -6963,7 +7039,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MY-SIRIM",
@@ -6982,7 +7060,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MY-STRAT",
@@ -7001,7 +7081,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MY-PROHIB",
@@ -7020,7 +7102,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MY-SHIP",
@@ -7039,7 +7123,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MY-TM",
@@ -7058,7 +7144,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MY-FX",
@@ -7077,7 +7165,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "ZA-CUS",
@@ -7096,7 +7186,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "ZA-NRCS",
@@ -7115,7 +7207,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "ZA-ITA",
@@ -7134,7 +7228,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "ZA-DATA",
@@ -7153,7 +7249,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "ZA-PORT",
@@ -7172,7 +7270,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "ZA-TM",
@@ -7191,7 +7291,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "ZA-FX",
@@ -7210,7 +7312,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IL-CUS",
@@ -7229,7 +7333,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IL-STD",
@@ -7248,7 +7354,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IL-DEC",
@@ -7267,7 +7375,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IL-CGO",
@@ -7286,7 +7396,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IL-PORT",
@@ -7305,7 +7417,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IL-TM",
@@ -7324,7 +7438,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "IL-AML",
@@ -7343,7 +7459,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EG-CUS",
@@ -7362,7 +7480,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EG-GOEIC",
@@ -7381,7 +7501,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EG-SANCT",
@@ -7400,7 +7522,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EG-DATA",
@@ -7419,7 +7543,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EG-PORT",
@@ -7438,7 +7564,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EG-IP",
@@ -7457,7 +7585,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "EG-FX",
@@ -7476,7 +7606,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "NG-CUS",
@@ -7495,7 +7627,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "NG-SON",
@@ -7514,7 +7648,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "NG-SANCT",
@@ -7533,7 +7669,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "NG-PROHIB",
@@ -7552,7 +7690,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "NG-PORT",
@@ -7571,7 +7711,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "NG-TM",
@@ -7590,7 +7732,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "NG-FX",
@@ -7609,7 +7753,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KE-CUS",
@@ -7628,7 +7774,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KE-KEBS",
@@ -7647,7 +7795,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KE-SANCT",
@@ -7666,7 +7816,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KE-DATA",
@@ -7685,7 +7837,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KE-PORT",
@@ -7704,7 +7858,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KE-TM",
@@ -7723,7 +7879,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KE-FX",
@@ -7742,7 +7900,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CL-CUS",
@@ -7761,7 +7921,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CL-SUBTEL",
@@ -7780,7 +7942,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CL-SANCT",
@@ -7799,7 +7963,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CL-DATA",
@@ -7818,7 +7984,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CL-PORT",
@@ -7837,7 +8005,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CL-IP",
@@ -7856,7 +8026,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CL-FX",
@@ -7875,7 +8047,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PE-CUS",
@@ -7894,7 +8068,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PE-STD",
@@ -7913,7 +8089,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PE-SANCT",
@@ -7932,7 +8110,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PE-DATA",
@@ -7951,7 +8131,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PE-PORT",
@@ -7970,7 +8152,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PE-IP",
@@ -7989,7 +8173,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PE-FX",
@@ -8008,7 +8194,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CO-CUS",
@@ -8027,7 +8215,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CO-STD",
@@ -8046,7 +8236,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CO-SANCT",
@@ -8065,7 +8257,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CO-DATA",
@@ -8084,7 +8278,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CO-PORT",
@@ -8103,7 +8299,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CO-IP",
@@ -8122,7 +8320,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "CO-FX",
@@ -8141,7 +8341,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UA-CUS",
@@ -8160,7 +8362,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UA-TR",
@@ -8179,7 +8383,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UA-EXP",
@@ -8198,7 +8404,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UA-DATA",
@@ -8217,7 +8425,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UA-PORT",
@@ -8236,7 +8446,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UA-TM",
@@ -8255,7 +8467,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UA-FX",
@@ -8274,7 +8488,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KZ-CUS",
@@ -8293,7 +8509,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KZ-TR",
@@ -8312,7 +8530,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KZ-EXP",
@@ -8331,7 +8551,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KZ-DATA",
@@ -8350,7 +8572,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KZ-TRANS",
@@ -8369,7 +8593,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KZ-TM",
@@ -8388,7 +8614,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KZ-FX",
@@ -8407,7 +8635,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PK-CUS",
@@ -8426,7 +8656,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PK-PSQCA",
@@ -8445,7 +8677,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PK-STRAT",
@@ -8464,7 +8698,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PK-DATA",
@@ -8483,7 +8719,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PK-PORT",
@@ -8502,7 +8740,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PK-TM",
@@ -8521,7 +8761,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "PK-FX",
@@ -8540,7 +8782,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "BD-CUS",
@@ -8559,7 +8803,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "BD-BSTI",
@@ -8578,7 +8824,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "BD-PROHIB",
@@ -8597,7 +8845,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "BD-DATA",
@@ -8616,7 +8866,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "BD-PORT",
@@ -8635,7 +8887,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "BD-TM",
@@ -8654,7 +8908,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "BD-FX",
@@ -8673,7 +8929,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KH-CUS",
@@ -8692,7 +8950,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KH-ISC",
@@ -8711,7 +8971,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KH-SANCT",
@@ -8730,7 +8992,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KH-DATA",
@@ -8749,7 +9013,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KH-PORT",
@@ -8768,7 +9034,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KH-TM",
@@ -8787,7 +9055,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "KH-FX",
@@ -8806,7 +9076,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MM-CUS",
@@ -8825,7 +9097,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MM-STD",
@@ -8844,7 +9118,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MM-EXP",
@@ -8863,7 +9139,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MM-DATA",
@@ -8882,7 +9160,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MM-PORT",
@@ -8901,7 +9181,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MM-TM",
@@ -8920,7 +9202,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MM-FX",
@@ -8939,7 +9223,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "QA-CUS",
@@ -8958,7 +9244,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "QA-STD",
@@ -8977,7 +9265,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "QA-SANCT",
@@ -8996,7 +9286,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "QA-DATA",
@@ -9015,7 +9307,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "QA-PORT",
@@ -9034,7 +9328,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "QA-TM",
@@ -9053,7 +9349,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "QA-FX",
@@ -9072,7 +9370,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MA-CUS",
@@ -9091,7 +9391,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MA-IMANOR",
@@ -9110,7 +9412,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MA-SANCT",
@@ -9129,7 +9433,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MA-DATA",
@@ -9148,7 +9454,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MA-PORT",
@@ -9167,7 +9475,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MA-IP",
@@ -9186,7 +9496,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "MA-FX",
@@ -9205,7 +9517,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "TZ-CUS",
@@ -9224,7 +9538,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "TZ-TBS",
@@ -9243,7 +9559,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "TZ-SANCT",
@@ -9262,7 +9580,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "TZ-DATA",
@@ -9281,7 +9601,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "TZ-PORT",
@@ -9300,7 +9622,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "TZ-TM",
@@ -9319,7 +9643,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "TZ-FX",
@@ -9338,7 +9664,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "GH-CUS",
@@ -9357,7 +9685,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "GH-GSA",
@@ -9376,7 +9706,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "GH-SANCT",
@@ -9395,7 +9727,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "GH-DATA",
@@ -9414,7 +9748,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "GH-PORT",
@@ -9433,7 +9769,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "GH-TM",
@@ -9452,7 +9790,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "GH-FX",
@@ -9471,7 +9811,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "LK-CUS",
@@ -9490,7 +9832,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "LK-SLSI",
@@ -9509,7 +9853,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "LK-IMP",
@@ -9528,7 +9874,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "LK-DATA",
@@ -9547,7 +9895,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "LK-PORT",
@@ -9566,7 +9916,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "LK-TM",
@@ -9585,7 +9937,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "LK-FX",
@@ -9604,7 +9958,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "HK-IEO",
@@ -9623,7 +9979,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "HK-CPSO",
@@ -9642,7 +10000,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "HK-SGC",
@@ -9661,7 +10021,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "HK-SGR",
@@ -9680,7 +10042,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "HK-SHIP",
@@ -9699,7 +10063,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "HK-TM",
@@ -9718,7 +10084,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "HK-AMLO",
@@ -9737,7 +10105,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UZ-CUS",
@@ -9756,7 +10126,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UZ-TR",
@@ -9775,7 +10147,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UZ-EXP",
@@ -9794,7 +10168,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UZ-DATA",
@@ -9813,7 +10189,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UZ-TRANS",
@@ -9832,7 +10210,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UZ-TM",
@@ -9851,7 +10231,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "UZ-FX",
@@ -9870,7 +10252,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "RS-CUS",
@@ -9889,7 +10273,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "RS-STD",
@@ -9908,7 +10294,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "RS-DUAL",
@@ -9927,7 +10315,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "RS-DATA",
@@ -9946,7 +10336,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "RS-PORT",
@@ -9965,7 +10357,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "RS-TM",
@@ -9984,7 +10378,9 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   },
   {
    "id": "RS-FX",
@@ -10003,10 +10399,12 @@
    "effective_from": "",
    "role": "dest",
    "source_level": "homepage",
-   "date_flag": "missing"
+   "date_flag": "missing",
+   "status": "in-force",
+   "status_basis": "assumed"
   }
  ],
- "rule_note": "版本 1.19（2026-12-25）：新增 role（dest/home/cond）与 source_level 字段；CN-DUAL-LIST 依据补为公告2024年第51号并换官方直链；母国出口侧 13 条改为独立母国指数、综合分按 15% 混合；点名实体与品类禁令按条件项封顶 70 计。",
+ "rule_note": "版本 1.19（2026-12-25）：新增 role（dest/home/cond）与 source_level 字段；CN-DUAL-LIST 依据补为公告2024年第51号并换官方直链；母国出口侧 13 条改为独立母国指数、综合分按 15% 混合；点名实体与品类禁令按条件项封顶 70 计。 另：199 条原缺 status 的记录按在效推定，其中 4 条有施行日（status_basis=declared）、195 条无施行日（status_basis=assumed），页面与方法页均标待核。",
  "pack_a": {
   "source": "WorkBuddy 采集 2026-12-20，84 条，82 条入算分",
   "jurisdictions": [
