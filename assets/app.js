@@ -934,13 +934,13 @@ function loDim(a) {
    真正进国家分要等它按生效日编译成规则，所以只标折算、不并进命中数。 */
 const FR_CLS = [
   [/撤销|rescin|revok|withdraw/i, "D5", 20],
-  [/更正|correction/i, "D5", 10],
   [/实体清单|entity list/i, "D3", 60],
   [/出口管理|export administration|外空|EARE/i, "D3", 55],
   [/国防优先|DPAS|关键矿产|critical mineral/i, "D3", 55],
   [/232|关税|tariff|加征/i, "D1", 60],
   [/无线电|ISED|技术标准|认证|qualification|certification/i, "D5", 45],
   [/安全标准|safety standard/i, "D5", 45],
+  [/更正|correction/i, "D5", 10],
 ];
 function frDS(it) {
   const t = (it.title_cn || "") + " " + (it.title || "");
