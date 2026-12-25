@@ -127,6 +127,28 @@ def main():
         else:
             hits_active.append(h)
 
+    # 母国叠加（挂）：出口主体注册在中国，国内法义务与目的地法义务同时成立，
+    # 所以把中国规则额外计入每个非中国关境的评分。BS_NO_HOME=1 可关掉做对照。
+    home_stack = os.environ.get("BS_NO_HOME") != "1"
+    HOME_JUR = "CN"
+    home_hits = []
+    if home_stack:
+        for r in meta["rules"]:
+            if r.get("jur") != HOME_JUR:
+                continue
+            ef = str(r.get("effective_from") or "")[:10]
+            if ef and ef > day:
+                continue
+            home_hits.append({
+                "rule": r["id"], "name": r["name"], "dim": r["dim"],
+                "severity": r["severity"], "action": r.get("action", ""),
+                "kind": r.get("action", ""), "family": r.get("family"),
+                "basis": r.get("basis", ""), "jur": HOME_JUR,
+                "country": r.get("country", "中国"), "home": True,
+                "scope_countries": None, "n_scope": 1,
+                "evidence": [{"url": r.get("source", "")}] if r.get("source") else [],
+            })
+
     hit_by_country = {}
     for h in hits_active:
         if h.get("scope_countries"):
@@ -139,7 +161,9 @@ def main():
     for tier in ("A", "B"):
         for c in countries[tier]:
             name = c["country"]
-            hs = hit_by_country.get(name, [])
+            hs = list(hit_by_country.get(name, []))
+            if home_stack and name != "中国":
+                hs = hs + home_hits
             cv = ind_vals.get(name, {})
             dims, hit_ids = {}, []
             rules_used, inds_used = {}, {}
@@ -175,6 +199,7 @@ def main():
                                 "kind": h.get("kind", ""),
                                 "basis": h.get("basis", ""),
                                 "n_scope": h.get("n_scope", 1),
+                                "home": bool(h.get("home")),
                                 "url": h.get("source") or (h["evidence"][0]["url"] if h["evidence"] else "")})
 
             missing = [d for d in DIMS if dims[d] is None]

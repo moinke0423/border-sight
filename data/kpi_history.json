@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T18:57:23+0800",
+ "updated_at": "2026-12-25T19:10:18+0800",
  "today": "2026-12-25",
  "note": "每条都取自当日快照与法条生效日，没有模拟值",
  "points": [
@@ -39,8 +39,8 @@
    "n_total": 191,
    "coverage": 191,
    "hits": 1002,
-   "complete": 179,
-   "global": 64.6,
+   "complete": 191,
+   "global": 73.4,
    "moves": 9
   }
  ]

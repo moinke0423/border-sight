@@ -17,7 +17,8 @@ def hit_count(snap):
     rows = snap["countries"]
     if isinstance(rows, dict):
         rows = list(rows.values())
-    return sum(len(c.get("hits") or []) for c in rows)
+    # 母国叠加产生的副本不计入命中条目数，只数各关境自身的规则命中
+    return sum(1 for c in rows for h in (c.get("hits") or []) if not h.get("home"))
 
 
 def point(snap, rules, fr_n, is_today):
