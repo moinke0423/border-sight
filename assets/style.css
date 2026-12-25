@@ -1579,3 +1579,148 @@ b, strong { font-weight: 600; }
 .cat-pick { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .pick-tag { padding: 3px 10px; border-radius: 16px; font-size: 11px; font-weight: 600; color: #04231C; background: linear-gradient(135deg, #A8FEEE, #46E0B8); }
 .pick-note { font-size: 10px; color: #8FA9B0; }
+
+/* ── v5.00 新增：四国对照 / 日历页 / 报告页 ── */
+
+/* 四国对照：一行一个国家，综合分 + 六条细条 */
+/* 四国并排对照：四列，每列六条细条 */
+.cmp4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 4px 0 2px; }
+.cmp-c { padding: 2px 20px 6px; border-right: 1px dashed rgba(255, 255, 255, .12); }
+.cmp-c:first-child { padding-left: 0; }
+.cmp-c:last-child, .cmp-c:nth-child(4) { border-right: 0; padding-right: 0; }
+.cmp-ch { display: flex; align-items: baseline; justify-content: flex-start; gap: 9px; }
+.cmp-ch i { display: flex; align-items: center; gap: 6px; }
+.cmp-ch .flag { width: 18px; height: 12px; border-radius: 2px; flex: none; }
+.cmp-ch b { font-size: 12.5px; font-weight: 600; color: var(--txt); white-space: nowrap; }
+.cmp-ch em {
+  margin-left: 2px; font-style: normal; font-family: var(--mono);
+  font-size: 19px; font-weight: 600; letter-spacing: -.5px;
+}
+.cmp-ct { margin: 1px 0 6px; font-size: 9.5px; color: var(--mute); }
+.cmp-b1 { display: grid; grid-template-columns: 20px 1fr 30px; gap: 7px; align-items: center; height: 14px; }
+.cmp-b1 i { font-style: normal; font-size: 9.5px; color: var(--mute); font-family: var(--mono); }
+.cmp-b1 .track {
+  height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .035);
+}
+.cmp-b1 .fill { display: block; height: 100%; border-radius: 2px; box-shadow: 0 0 6px -1px currentColor; }
+.cmp-b1 u { font-family: var(--mono); font-size: 10px; color: var(--dim); text-align: right; text-decoration: none; }
+
+/* 日历页 */
+.cal-q { min-width: 250px; }
+.cal-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0; }
+.cal-kpi > div, .cal-kpi2 > div {
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  padding: 7px 9px;
+  background: rgba(255, 255, 255, .03);
+}
+.cal-kpi u, .cal-kpi2 u { display: block; font-size: 9px; color: var(--mute); text-decoration: none; letter-spacing: .5px; }
+.cal-kpi b { font-family: var(--mono); font-size: 18px; color: var(--cy-hi); }
+.cal-kpi2 b { font-family: var(--mono); font-size: 14px; color: var(--dim); }
+.cal-kpi2 span { font-size: 9px; color: var(--mute); margin-left: 6px; }
+.cal-filter { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.cal-q-in { width: 240px; height: 30px; }
+.cal-wrap { display: grid; grid-template-columns: 330px 1fr; gap: 10px; margin-top: 10px; align-items: start; }
+.cal-fut, .cal-tl { min-height: 320px; }
+.cal-months { max-height: 62vh; overflow: auto; padding-right: 4px; }
+.cal-m { margin-bottom: 10px; }
+.cal-mh { display: flex; align-items: baseline; gap: 8px; padding: 5px 0 4px; border-bottom: 1px solid var(--line-2); }
+.cal-mh b { font-size: 11.5px; color: var(--cy-hi); letter-spacing: .6px; }
+.cal-mh u { font-family: var(--mono); font-size: 9.5px; color: var(--mute); text-decoration: none; }
+.cal-it {
+  display: grid;
+  grid-template-columns: 30px 68px 32px 1fr 34px;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.cal-it:last-child { border-bottom: 0; }
+.cal-d { font-family: var(--mono); font-size: 10px; color: var(--mute); }
+.cal-j { font-size: 10.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-dm { font-family: var(--mono); font-size: 9.5px; color: var(--mute); }
+.cal-n { min-width: 0; }
+.cal-n b { display: block; font-size: 11px; color: var(--txt); font-weight: 500; }
+.cal-n u { display: block; font-size: 9.5px; color: var(--mute); text-decoration: none; line-height: 1.5;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cal-s { font-family: var(--mono); font-size: 11px; text-align: right; }
+.cal-it.fut .cal-d { color: var(--cy); }
+.cal-fut .cal-it { grid-template-columns: 34px 60px 28px 1fr 30px; padding: 7px 0; }
+
+/* 报告页：左章节 + 右纸面 */
+.rep-acts { min-width: 210px; }
+.rep-wrap { display: grid; grid-template-columns: 236px 1fr; gap: 10px; margin-top: 12px; align-items: start; }
+.rep-side { position: sticky; top: 0; }
+.rep-toc { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.rep-toc-i {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 6px 8px; border-radius: 9px; cursor: pointer;
+  border: 1px solid transparent;
+  transition: background var(--t) var(--ease), border-color var(--t) var(--ease);
+}
+.rep-toc-i:hover { background: rgba(140, 243, 220, .07); border-color: rgba(140, 243, 220, .18); }
+.rep-toc-i u { font-family: var(--mono); font-size: 9px; color: var(--mute); text-decoration: none; }
+.rep-toc-i b { font-size: 11.5px; color: var(--txt); font-weight: 500; }
+.rep-paper { padding: 0; overflow: hidden; }
+.rep-paper .card-h { position: relative; z-index: 1; padding: 10px 12px 8px; background: rgba(6, 14, 16, .92);
+  border-bottom: 1px solid var(--line-2); }
+.rep-frame {
+  display: block;
+  width: 100%;
+  height: 74vh;
+  border: 0;
+  background: #EFEFEA;
+  border-radius: 0 0 var(--r-card) var(--r-card);
+}
+
+
+/* ── v5.00 新增：企业属性 ④ 与口径对比 ── */
+.at-wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 14px; align-items: start; }
+.at-l { display: flex; flex-direction: column; gap: 7px; }
+.at-r {
+  display: grid; grid-template-columns: 118px 236px 1fr; gap: 10px; align-items: center;
+  padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, .025);
+}
+.at-r label { font-size: 11px; color: var(--dim); }
+.at-r u, .at-r-tm u { font-size: 9.5px; color: var(--mute); text-decoration: none; }
+.at-r-tm u { grid-column: 1 / -1; }
+.at-r-tm { grid-template-columns: 118px 1fr; align-items: start; }
+.at-in {
+  height: 26px; width: 100%; padding: 0 9px; font-family: var(--mono); font-size: 11.5px;
+  color: var(--txt); background: rgba(6, 14, 16, .7); border: 1px solid var(--line-2); border-radius: 8px;
+}
+.at-in:focus { outline: none; border-color: rgba(124, 253, 230, .38); box-shadow: 0 0 0 2px rgba(70, 224, 184, .10); }
+.at-seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.at-seg .pill { font-size: 10.5px; padding: 4px 9px; }
+.at-tm { display: flex; flex-direction: column; gap: 4px; }
+.tm-row { display: grid; grid-template-columns: 42px repeat(3, 96px); gap: 5px; align-items: center; }
+.tm-row b { font-size: 10px; font-weight: 600; color: var(--dim); white-space: nowrap; }
+.tm-row .pill { font-size: 10px; padding: 3px 6px; text-align: center; }
+.tm-p.on { background: linear-gradient(135deg, rgba(70, 224, 184, .22), rgba(70, 224, 184, .07)); border-color: rgba(124, 253, 230, .42); color: #CBFFF1; }
+
+.at-r2 {
+  border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px;
+  background: linear-gradient(160deg, rgba(70, 224, 184, .05), rgba(6, 14, 16, 0) 68%);
+}
+.dl-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 7px; }
+.dl-h b { font-size: 12px; color: var(--txt); }
+.dl-h span { font-size: 9.5px; color: var(--mute); }
+.dl-k3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.dl-k3 > div {
+  border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; background: rgba(255, 255, 255, .02);
+}
+.dl-k3 u { display: block; font-size: 9px; color: var(--mute); text-decoration: none; line-height: 1.35; }
+.dl-k3 b { font-family: var(--mono); font-size: 17px; font-weight: 600; }
+.dl-df { margin: 7px 0 8px; font-size: 10px; color: var(--dim); }
+.at-tb { font-size: 10px; }
+.at-tb th { font-size: 9.5px; }
+
+.at-chip {
+  display: inline-block; padding: 2px 7px; margin-right: 6px; border-radius: 12px;
+  font-family: var(--mono); font-size: 9.5px; color: #CBFFF1;
+  background: rgba(70, 224, 184, .10); border: 1px solid rgba(124, 253, 230, .26);
+}
+.at-hit { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 10px; }
+.at-hit b { font-size: 10px; color: var(--dim); }

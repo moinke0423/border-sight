@@ -14,6 +14,7 @@ const PAGE = {
   overview: ["总览", "OVERVIEW"], map: ["地图", "WORLD MAP"], country: ["国别", "COUNTRY"],
   enterprise: ["企业", "ENTERPRISE"], trend: ["趋势", "TREND"], search: ["检索", "SEARCH"],
   method: ["方法", "METHOD"], data: ["数据", "DATA"],
+  calendar: ["日历", "CALENDAR"], report: ["报告", "REPORT"],
 };
 
 const S = { snap: null, paths: {}, dots: {}, iso: {}, prod: null, cfg: null, rules: null, health: null, chg: null, flags: {}, measures: {}, evidence: null };
@@ -247,6 +248,8 @@ const RENDERERS = {
   search: () => renderSearch(),
   method: () => renderMethod(),
   data: () => renderDataPage(),
+  calendar: () => renderCalendar(),
+  report: () => renderReport(),
 };
 
 function renderAll() {
@@ -1270,12 +1273,14 @@ function aggJS(sev) {
   for (let i = 1; i < v.length; i += 1) prod *= (1 - v[i] / 100);
   return Math.round((m + 0.30 * (100 - m) * (1 - prod)) * 10) / 10;
 }
-function dimsAt(c, dateStr) {
+function dimsAt(c, dateStr, opt) {
   const date = String(dateStr || "").slice(0, 10);
+  const noHome = !!(opt && opt.noHome);
   const out = {};
   DKEYS.forEach((d) => {
     const fam = {};
     (c.hits || []).forEach((h) => {
+      if (noHome && h.home) return;
       const r = S.ruleMap[h.rule] || {};
       if (r.dim !== d) return;
       const ef = String(r.effective_from || "").slice(0, 10);
@@ -1295,6 +1300,43 @@ function scoreWithDims(dm, w) {
   DKEYS.forEach((k) => { s += w[k] * Math.min(100, Math.max(0, dm[k])); });
   return Math.round(s * 10) / 10;
 }
+/* ── 企业属性调节量 Δ（依据执行书 附录E 三十一项属性的调节矩阵，本平台取 6 项） ──
+   不利档取表值；有利档取相反数的一半向下取整；中间档 0；同维叠加后 clip 到 ±12。 */
+const ATTR_SPEC = {
+  wh:       { label: "电池容量", row: 8,  dims: ["D4"], note: ">100Wh" },
+  wireless: { label: "无线制式", row: 10, dims: ["D1"], note: "蓝牙 + WiFi 双模" },
+  crypto:   { label: "含加密模块", row: 11, dims: ["D3"], note: "是" },
+  usTech:   { label: "美国原产技术占比", row: 13, dims: ["D3"], note: ">0%" },
+  ship:     { label: "出口模式", row: 17, dims: ["D1", "D4"], note: "小包直邮" },
+  tm:       { label: "目标国商标", row: 26, dims: ["D5"], note: "未注册" },
+};
+function attrDelta(mkt) {
+  const A = ((S.ent && S.ent.attrs) || {});
+  const d = { D1: 0, D2: 0, D3: 0, D4: 0, D5: 0, D6: 0 };
+  if (Number(A.wh || 0) > 100) d.D4 += 6;
+  if (A.wireless === "dual") d.D1 += 3;
+  if (A.crypto === "yes") d.D3 += 6;
+  if (Number(A.usTech || 0) > 0) d.D3 += 4;
+  if (A.ship === "mail") { d.D1 += 4; d.D4 += 3; }
+  const tm = ((A.tm || {})[mkt]) || "mid";
+  if (tm === "none") d.D5 += 8;
+  else if (tm === "ok") d.D5 -= 4;
+  DKEYS.forEach((k) => { d[k] = Math.max(-12, Math.min(12, Math.round(d[k] * 10) / 10)); });
+  return d;
+}
+function adjDims(base, mkt) {
+  const d = attrDelta(mkt);
+  const out = {};
+  DKEYS.forEach((k) => {
+    out[k] = base[k] == null ? null : Math.max(0, Math.min(100, Math.round((base[k] + d[k]) * 10) / 10));
+  });
+  return out;
+}
+function dimsAdj(c, date, mkt) { return adjDims(dimsAt(c, date), mkt || c.country); }
+function dimsNoHome(c, date, mkt) {
+  return adjDims(dimsAt(c, date, { noHome: true }), mkt || c.country);
+}
+
 function isoToday() {
   const d = new Date();
   const p = (x) => (x < 10 ? "0" + x : "" + x);
@@ -1409,7 +1451,9 @@ function renderEnterprise() {
   const l1 = nodes.filter((n) => n.level === 1);
   if (!S.ent) {
     S.ent = { name: "", biz: "", markets: ["美国"], w: Object.assign({}, S.cfg.weights),
-      tMode: "day", tDate: isoToday(), tEnd: isoToday() };
+      tMode: "day", tDate: isoToday(), tEnd: isoToday(),
+      attrs: { wh: 74, wireless: "dual", crypto: "yes", usTech: 0, ship: "fob",
+               tm: { } } };
   }
   const E = S.ent;
 
@@ -1468,11 +1512,41 @@ function renderEnterprise() {
         "<u>" + (E.w[k] || 0).toFixed(2) + "</u></div>").join("") + '</div>' +
       '<div class="note" style="margin-top:6px">六条权重默认与方法页公布的设计值一致，调高任一维会按比例压低其余维。</div></div>' +
 
+    /* ── ④ 企业与产品属性：调暴露程度 ── */
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>④ 企业与产品属性</b><span>ATTRIBUTES × Δ</span>' +
+      '<span class="sp"></span><span class="nh">属性不改命中，只调同一组规则下的暴露程度；不利档调节量取自执行书附录 E</span></div>' +
+      '<div class="at-wrap">' +
+        '<div class="at-l">' +
+          '<div class="at-r"><label for="atWh">电池容量（Wh）</label>' +
+            '<input type="number" class="at-in" id="atWh" min="0" max="2000" step="1" value="' + Number((E.attrs || {}).wh || 74) + '">' +
+            '<u>&gt;100Wh 取不利档 ΔD4 +6</u></div>' +
+          '<div class="at-r"><label>无线制式</label><div class="at-seg" id="atWL">' +
+            [["none", "无射频"], ["bt", "蓝牙单模"], ["dual", "蓝牙＋WiFi 双模"]].map((x) =>
+              '<span class="pill' + (((E.attrs || {}).wireless || "bt") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
+            '</div><u>双模取不利档 ΔD1 +3</u></div>' +
+          '<div class="at-r"><label>含加密模块</label><div class="at-seg" id="atCR">' +
+            [["no", "否"], ["yes", "是（含加密算法）"]].map((x) =>
+              '<span class="pill' + (((E.attrs || {}).crypto || "no") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
+            '</div><u>是取不利档 ΔD3 +6</u></div>' +
+          '<div class="at-r"><label for="atUS">美国原产技术占比（%）</label>' +
+            '<input type="number" class="at-in" id="atUS" min="0" max="100" step="1" value="' + Number((E.attrs || {}).usTech || 0) + '">' +
+            '<u>&gt;0% 取不利档 ΔD3 +4</u></div>' +
+          '<div class="at-r"><label>出口模式</label><div class="at-seg" id="atSH">' +
+            [["fob", "整柜 FOB"], ["ddp", "整柜 DDP"], ["mail", "小包直邮"]].map((x) =>
+              '<span class="pill' + (((E.attrs || {}).ship || "fob") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
+            '</div><u>小包直邮取不利档 ΔD1 +4、ΔD4 +3</u></div>' +
+          '<div class="at-r at-r-tm"><label>目标国商标状态</label><div class="at-tm" id="atTm"></div>' +
+            '<u>未注册 ΔD5 +8，已注册有利档 ΔD5 −4，审查中记 0</u></div>' +
+        '</div>' +
+        '<div class="at-r2" id="entDelta"></div>' +
+      '</div></div>' +
+
     /* ── 结果 ── */
     '<div class="ent-grid" style="margin-top:12px"><div class="card" id="entOut"></div>' +
       '<div class="card" id="entRules"></div></div>' +
     '<div class="ent-grid" style="margin-top:10px"><div class="card" id="entCert"></div>' +
       '<div class="card" id="entAll"></div></div>' +
+    '<div class="card" id="entCmp" style="margin-top:10px"></div>' +
     '<div class="card" id="entReport" style="margin-top:10px"></div>';
   $("#v-enterprise").innerHTML = html;
 
@@ -1600,6 +1674,47 @@ function renderEnterprise() {
     drawReport();
   });
 
+  /* ── ④ 属性：商标三态 + 六项属性写入，改一项立刻重算 ── */
+  const TM_S = [["ok", "已注册"], ["mid", "审查中"], ["none", "未注册"]];
+  function paintTm() {
+    const host = $("#atTm");
+    if (!host) return;
+    E.attrs.tm = E.attrs.tm || {};
+    host.innerHTML = E.markets.map((m) => {
+      const v = E.attrs.tm[m] || "mid";
+      return '<div class="tm-row"><b>' + esc(m) + "</b>" +
+        TM_S.map((x) => '<span class="pill tm-p' + (v === x[0] ? " on" : "") + '" data-m="' + esc(m) + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
+        "</div>";
+    }).join("");
+  }
+  if ($("#atTm")) {
+    $("#atTm").addEventListener("click", (e) => {
+      const p = e.target.closest(".tm-p");
+      if (!p) return;
+      E.attrs.tm = E.attrs.tm || {};
+      E.attrs.tm[p.dataset.m] = p.dataset.v;
+      paintTm();
+      drawOut();
+    });
+  }
+  const wireSeg = (id, key, after) => {
+    const host = $("#" + id);
+    if (!host) return;
+    host.addEventListener("click", (e) => {
+      const p = e.target.closest(".pill");
+      if (!p) return;
+      host.querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === p));
+      E.attrs[key] = p.dataset.v;
+      drawOut();
+      if (after) after();
+    });
+  };
+  wireSeg("atWL", "wireless");
+  wireSeg("atCR", "crypto");
+  wireSeg("atSH", "ship");
+  if ($("#atWh")) $("#atWh").addEventListener("input", (e) => { E.attrs.wh = Number(e.target.value || 0); drawOut(); });
+  if ($("#atUS")) $("#atUS").addEventListener("input", (e) => { E.attrs.usTech = Number(e.target.value || 0); drawOut(); });
+
   /* 时间窗口交互：指定日期 / 区间，改完立即重算 */
   $("#entTMode").addEventListener("click", (e) => {
     const p = e.target.closest(".pill");
@@ -1665,6 +1780,49 @@ function renderEnterprise() {
     }
   }
 
+  /* 口径对比 + 属性调节读数：只算目的地 / 母国叠加 / 叠加后 Δ */
+  function paintDelta() {
+    paintTm();
+    const host = $("#entDelta");
+    if (!host) return;
+    const w = weights();
+    const ms = E.markets.slice(0, 6);
+    const rows = ms.map((m) => {
+      const c = S.byName[m];
+      if (!c) return null;
+      const base = scoreWithDims(dimsAt(c, E.tDate), w);
+      const adj = scoreWithDims(dimsAdj(c, E.tDate, m), w);
+      const noh = scoreWithDims(dimsNoHome(c, E.tDate, m), w);
+      return { m: m, base: base, adj: adj, noh: noh, d: attrDelta(m) };
+    }).filter(Boolean);
+    const avg = (k2) => {
+      const v = rows.map((r) => r[k2]).filter((x) => x != null);
+      return v.length ? Math.round((v.reduce((a, b) => a + b, 0) / v.length) * 10) / 10 : null;
+    };
+    const a0 = avg("noh"), a1 = avg("base"), a2 = avg("adj");
+    const dd = a2 != null && a1 != null ? Math.round((a2 - a1) * 10) / 10 : null;
+    const hh = a1 != null && a0 != null ? Math.round((a1 - a0) * 10) / 10 : null;
+    const dAll = rows.length ? rows[0].d : null;
+    host.innerHTML =
+      '<div class="dl-h"><b>口径对比</b><span>只算目的地 / 母国叠加 / 属性调节</span></div>' +
+      '<div class="dl-k3">' +
+        '<div><u>只算目的地规则</u><b style="color:' + (a0 == null ? "var(--mute)" : bandColor(bandOf(a0))) + '">' + (a0 == null ? "—" : num(a0)) + "</b></div>" +
+        '<div><u>母国叠加（现行口径）</u><b style="color:' + (a1 == null ? "var(--mute)" : bandColor(bandOf(a1))) + '">' + (a1 == null ? "—" : num(a1)) + "</b></div>" +
+        '<div><u>叠加后再按属性调节</u><b style="color:' + (a2 == null ? "var(--mute)" : bandColor(bandOf(a2))) + '">' + (a2 == null ? "—" : num(a2)) + "</b></div>" +
+      "</div>" +
+      '<div class="dl-df">母国叠加令综合分 ' + (hh == null ? "—" : (hh > 0 ? "+" + num(hh) : num(hh))) +
+        "；属性调节再 " + (dd == null ? "—" : (dd > 0 ? "+" + num(dd) : num(dd))) + "（" + rows.length + " 个市场均值）</div>" +
+      '<table class="tb at-tb"><thead><tr><th>市场</th><th>只算目的地</th><th>母国叠加</th><th>属性 Δ 后</th><th>Δ 明细</th></tr></thead><tbody>' +
+        rows.map((r) => "<tr><td><b>" + esc(r.m) + "</b></td><td class='mono'>" +
+          (r.noh == null ? "—" : num(r.noh)) + "</td><td class='mono'>" + (r.base == null ? "—" : num(r.base)) +
+          "</td><td class='mono'><b>" + (r.adj == null ? "—" : num(r.adj)) + "</b></td><td class='mono muted'>" +
+          DKEYS.filter((k) => r.d[k]).map((k) => k + " " + (r.d[k] > 0 ? "+" : "") + num(r.d[k])).join(" · ") +
+          (DKEYS.some((k) => r.d[k]) ? "" : "无") + "</td></tr>").join("") +
+      "</tbody></table>" +
+      '<div class="note" style="margin-top:6px">Δ 只加在分值上、不乘权重；同维叠加后限制在 ±12 分。附录 E 第 8 行电池容量、' +
+        "第 10 行无线制式、第 11 行加密模块、第 13 行美国原产技术、第 17 行出口模式、第 26 行目标国商标。</div>";
+  }
+
   function weights() {
     let s = 0;
     DKEYS.forEach((k) => { s += E.w[k] || 0; });
@@ -1693,7 +1851,7 @@ function renderEnterprise() {
       return { rid, name: m.name || rid, dim: m.dim || "—", sev: m.severity, basis: m.basis || "", source: m.source || "",
                on: hitNames.has(rid) };
     });
-    const dm = dimsOf(c, E.tDate);
+    const dm = dimsAdj(c, E.tDate, c.country);
     const sc = scoreWithDims(dm, w);
     const vc = Object.assign({}, c, { score: sc, band: bandOf(sc), dims: dm });
     const onN = bound.filter((b) => b.on).length;
@@ -1716,9 +1874,18 @@ function renderEnterprise() {
           '<div class="dim-b" style="grid-template-columns:24px 1fr 30px"><span>' + k + '</span><span class="track">' +
           '<div class="fill" style="width:' + num(dm[k] || 0) + "%;background:linear-gradient(90deg," + bandColor(bandOf(dm[k])) + ",rgba(255,255,255,.25))" + '"></div></span>' +
           "<u>" + num(dm[k]) + "</u></div>").join("") + "</div></div>" +
+      (function () {
+        const dl = attrDelta(c.country);
+        const seg = DKEYS.filter((k) => dl[k]).map((k) =>
+          '<span class="at-chip">' + k + " " + (dl[k] > 0 ? "+" : "") + num(dl[k]) + "</span>").join("");
+        return '<div class="at-hit"><b>属性调节 Δ</b>' + (seg || '<span class="muted">0 · 当前六项属性均取中间档</span>') +
+          '<span class="muted">已计入上面的六维与综合分</span></div>';
+      })() +
       '<div class="note" style="margin-top:auto;padding:8px 10px;border-radius:10px;background:rgba(70,224,184,.05);border:1px solid rgba(70,224,184,.15)">' +
         "<b>判断</b> " + esc(verdict(vc, onN, pr.length)) + "</div>";
     paintQuick(c, dm, sc);
+    paintDelta();
+    drawCmp();
 
     $("#entRules").innerHTML =
       '<div class="card-h"><b>规则逐条判定</b><span>' + pr.length + " 条</span></div>" +
@@ -1760,6 +1927,39 @@ function renderEnterprise() {
       "</tbody></table>";
   }
 
+  /* 四国并排对照：同一品类、同一评估日、同一权重，只换国家 */
+  function drawCmp() {
+    const host = $("#entCmp");
+    if (!host) return;
+    const w = weights();
+    const ms = E.markets.slice(0, 4);
+    const list = ms.map((m) => {
+      const c = S.byName[m];
+      if (!c) return null;
+      const dm = dimsAdj(c, E.tDate, m);
+      const sc = scoreWithDims(dm, w);
+      let top = null;
+      DKEYS.forEach((k) => { if (dm[k] != null && (!top || dm[k] > dm[top])) top = k; });
+      return { m: m, dm: dm, sc: sc, top: top };
+    }).filter(Boolean);
+    host.innerHTML =
+      '<div class="card-h"><b>四国并排对照</b><span>COMPARE · ' + list.length + " 个市场</span>" +
+        '<span class="sp"></span><span class="nh">同一品类、同一评估日、同一套权重，只换国家</span></div>' +
+      (list.length ? '<div class="cmp4">' + list.map((r) =>
+        '<div class="cmp-c">' +
+          '<div class="cmp-ch"><i>' + flagImg(r.m) + "<b>" + esc(r.m) + "</b></i>" +
+            '<em style="color:' + bandColor(bandOf(r.sc)) + '">' + num(r.sc) + "</em></div>" +
+          '<div class="cmp-ct">' + (r.top ? "最重 " + r.top + " " + esc(DIM_SHORT[r.top]) : "—") + "</div>" +
+          DKEYS.map((k) =>
+            '<div class="cmp-b1"><i>' + k + "</i><span class=\"track\"><span class=\"fill\" style=\"width:" +
+            num(r.dm[k] || 0) + "%;background:" + bandColor(bandOf(r.dm[k])) + '"></span></span><u>' +
+            num(r.dm[k]) + "</u></div>").join("") +
+        "</div>").join("") + "</div>"
+        : '<div class="empty">先选目标市场</div>') +
+      '<div class="note">对照只换国家，不改品类与权重；颜色沿用同一套五档分位，深浅可直接比。' +
+        (E.markets.length > 4 ? "当前选了 " + E.markets.length + " 个市场，这里显示前 4 个。" : "") + "</div>";
+  }
+
   function drawReport() {
     const node = curNode();
     const w = weights();
@@ -1770,9 +1970,9 @@ function renderEnterprise() {
     const rows = E.markets.map((m) => {
       const c = S.byName[m];
       if (!c) return null;
-      const dm0 = dimsOf(c, d0), dm1 = dimsOf(c, d1);
+      const dm0 = dimsAdj(c, d0, m), dm1 = dimsAdj(c, d1, m);
       const s0 = scoreWithDims(dm0, w), s1 = scoreWithDims(dm1, w);
-      const dmA = dimsOf(c, d0);
+      const dmA = dimsAdj(c, d0, m);
       let top = null;
       DKEYS.forEach((k) => { if (dmA[k] != null && (!top || dmA[k] > dmA[top])) top = k; });
       /* 区间内（含区间止）新开始施行的规则 */
@@ -1862,7 +2062,9 @@ function renderEnterprise() {
       a.click();
       a.remove();
     });
-    $("#entPdf").addEventListener("click", () => exportPDF(node, rows, d0, d1, head));
+    S.rptCtx = { node: node, rows: rows, d0: d0, d1: d1, head: head };
+    window.BS_RPT_PRINT = () => exportPDF(S.rptCtx);
+    $("#entPdf").addEventListener("click", () => exportPDF({ node: node, rows: rows, d0: d0, d1: d1, head: head }));
   }
 
   function buildMD(node, rows) {
@@ -1913,7 +2115,7 @@ function renderEnterprise() {
 
   /* 导出 PDF：按执行书 10.1 的八节结构排一份 A4 竖排打印稿（24 页以内），
      浏览器打印对话框里选「另存为 PDF」。不依赖第三方库，离线也能用。 */
-  function exportPDF(node, rows, d0, d1, head) {
+  function buildReportHTML(node, rows, d0, d1, head, mode) {
     const w = weights();
     const dt = new Date();
     const pad2 = (n) => (n < 10 ? "0" + n : "" + n);
@@ -1964,7 +2166,7 @@ function renderEnterprise() {
         '<rect x="0" y="0" width="1000" height="412" fill="#F4F7F6"/>' + g + "</svg>";
     };
 
-    const pg = (inner, opt) => H.push('<section class="pg' + (opt ? " " + opt : "") + '">' + inner + "</section>");
+    const pg = (inner, opt) => H.push('<section class="pg' + (opt ? " " + opt : "") + '" id="sec' + (H.length + 1) + '">' + inner + "</section>");
     const h1 = (t) => '<h1>' + t + "</h1>";
     const h2 = (t, s) => '<h2>' + t + (s ? '<span class="h2s">' + s + "</span>" : "") + "</h2>";
     const kv = (k, v) => '<tr><th>' + k + "</th><td>" + v + "</td></tr>";
@@ -1982,6 +2184,26 @@ function renderEnterprise() {
         "<td class=sm>" + esc(rr.basis || "") + (ef ? "（施行 " + ef + "）" : "") + "</td></tr>";
     }).join("");
 
+    /* ── 企业与产品属性：正文只写读数，口径写清 Δ 从哪来 ── */
+    const A = (E.attrs || {});
+    const WL_N = { none: "无射频", bt: "蓝牙单模", dual: "蓝牙＋WiFi 双模" };
+    const SH_N = { fob: "整柜 FOB", ddp: "整柜 DDP", mail: "小包直邮" };
+    const TM_N = { ok: "已注册", mid: "审查中", none: "未注册" };
+    const tmLine = E.markets.map((m) => m + " " + (TM_N[(A.tm || {})[m] || "mid"])).join("、");
+    const dl0 = attrDelta(E.markets[0]);
+    const dlSeg = DKEYS.filter((k) => dl0[k]).map((k) => k + " " + (dl0[k] > 0 ? "+" : "") + num(dl0[k])).join(" · ") || "全维 0";
+    const c0 = S.byName[E.markets[0]];
+    const avgOf = (fn) => {
+      const v = rows.map((r) => {
+        const c = S.byName[r.m];
+        return c ? scoreWithDims(fn(c, d1, r.m), w) : null;
+      }).filter((x) => x != null);
+      return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length * 10) / 10 : null;
+    };
+    const avgNoh = avgOf(dimsNoHome);
+    const avgBase = avgOf((c, d, m) => dimsAt(c, d));
+    const nm = (k) => (A[k] == null || A[k] === "" ? "未填" : A[k]);
+
     /* ── 第 1 节 封面与摘要 ── */
     pg(
       '<div class="cov-k">BORDER SIGHT · 全球合规风险报告</div>' +
@@ -1994,6 +2216,16 @@ function renderEnterprise() {
         kv("主营品类", esc(node.name) + "（" + esc(node.id) + "）　HTS " + esc(node.hts_us || "待核")) +
         kv("目标市场", E.markets.join("、") + "（首位为主市场，报告按此顺序展开）") +
         kv("出口时间窗口", E.tMode === "range" ? d0 + " 至 " + d1 + "（区间起 / 止各算一次）" : "单日 " + d0) +
+        kv("产品属性", "电池 " + nm("wh") + " Wh　" + (WL_N[A.wireless] || "未填") + "　含加密模块：" +
+          (A.crypto === "yes" ? "是" : "否") + "　美国原产技术占比 " + nm("usTech") + "%　" + (SH_N[A.ship] || "未填")) +
+        kv("目标国商标", esc(tmLine)) +
+        kv("属性调节 Δ", esc(dlSeg) + "（按执行书附录 E 取不利档；只加分值、不乘权重，同维上限 ±12）") +
+        kv("口径对比", "只算目的地规则 " + (avgNoh == null ? "—" : num(avgNoh)) + "　母国叠加 " +
+          (avgBase == null ? "—" : num(avgBase)) + "　叠加后属性调节 " + (avg == null ? "—" : num(avg)) +
+          (avgNoh != null && avgBase != null
+            ? "（母国规则令组合均值 " + (avgBase - avgNoh > 0 ? "+" : "") + num(Math.round((avgBase - avgNoh) * 10) / 10) +
+              "，属性调节再 " + (avg != null && avg - avgBase > 0 ? "+" : "") + num(Math.round(((avg || 0) - avgBase) * 10) / 10) + "）"
+            : "")) +
         kv("口径版本", "规则库 v" + esc(S.snap.meta.rule_version) + "　快照 " + esc(S.snap.meta.snapshot) + "　六维权重 " +
           DKEYS.map((k) => (w[k] || 0).toFixed(2)).join(" / ")) +
         kv("报告编号", esc(repNo) + "　生成 " + stamp) +
@@ -2276,7 +2508,10 @@ function renderEnterprise() {
     const css =
       "@page{size:A4;margin:15mm 14mm}" +
       "body{font-family:'Songti SC','SimSun',serif;color:#1a1a1a;font-size:10.5pt;line-height:1.68;margin:0}" +
-      ".pg{page-break-after:always;min-height:255mm;position:relative}" +
+      (mode === "page"
+        ? ".pg{page-break-after:auto;min-height:0;padding:0 0 9mm;margin:0 0 9mm;border-bottom:1px dashed #d7dedb}"
+        : ".pg{page-break-after:always;min-height:255mm;position:relative}") +
+      ".pg:last-child{border-bottom:0}" +
       ".pg:last-child{page-break-after:auto}" +
       "h1{font-size:20pt;margin:0 0 3mm;letter-spacing:.6px}" +
       "h2{font-size:12pt;margin:7mm 0 2mm;border-left:3px solid #1f7d68;padding-left:7px;display:flex;align-items:baseline;gap:8px}" +
@@ -2309,6 +2544,12 @@ function renderEnterprise() {
       esc(E.name || "未命名企业") + " 出海法律合规风险报告</title><style>" + css + "</style></head><body>" +
       H.join("\n") + "</body></html>";
 
+    return html;
+  }
+
+  /* 打印：把同一份底稿交给新窗口，由用户另存为 PDF */
+  function exportPDF(ctx) {
+    const html = buildReportHTML(ctx.node, ctx.rows, ctx.d0, ctx.d1, ctx.head, "print");
     const win = window.open("", "_blank");
     if (!win) { alert("浏览器拦截了新窗口，允许弹窗后可再导出。"); return; }
     win.document.open();
@@ -2317,6 +2558,13 @@ function renderEnterprise() {
     win.focus();
     setTimeout(() => { try { win.print(); } catch (e) {} }, 600);
   }
+
+  /* 报告页复用同一份构建器：mode=page 去掉分页，改成连续纸面 */
+  window.BS_RPT_BUILD = function (mode) {
+    const ctx = S.rptCtx;
+    if (!ctx) return "";
+    return buildReportHTML(ctx.node, ctx.rows, ctx.d0, ctx.d1, ctx.head, mode || "page");
+  };
 
   paintCat();
   drawOut();
@@ -2533,6 +2781,189 @@ function renderSearch() {
 }
 
 /* ── 方法页 ── */
+/* ── 日历页：所有带施行日的规则按月份排，看哪天有新义务落地 ── */
+function renderCalendar() {
+  const view = $("#v-calendar");
+  const day = String(S.snap.meta.snapshot || "").replace(/\./g, "-").slice(0, 10);
+  const rs = ((S.rules && S.rules.rules) || []).map((r) => ({
+    id: r.id, name: r.name, jur: r.jur || "", dim: r.dim || "—", sev: r.severity,
+    ef: String(r.effective_from || "").slice(0, 10), src: r.source || "", basis: r.basis || "",
+    st: r.status || "",
+  }));
+  const dated = rs.filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.ef)).sort((a, b) => (a.ef < b.ef ? 1 : -1));
+  const future = dated.filter((r) => r.ef > day).sort((a, b) => (a.ef < b.ef ? -1 : 1));
+  const noDate = rs.length - dated.length;
+  if (!S.cal) S.cal = { span: 12, dim: "ALL", q: "" };
+  const C = S.cal;
+
+  view.innerHTML =
+    '<div class="ent-hero"><div class="ent-hero-l">' +
+      '<div class="eh-k">REGULATORY CALENDAR · 法规生效日历</div>' +
+      '<h2 class="eh-t">每条法条的施行日排在一张时间轴上</h2>' +
+      '<p class="eh-p">平台规则库里的每条规则都带施行日。已施行的计入当期分，未到日的挂起来等；' +
+        '管道每天跑，一到日子自动从"待生效"转成"已生效"并计入六维。这里按月份排开，出运、送样与签约可以直接倒排。</p>' +
+    '</div><div class="ent-hero-r cal-q">' +
+      '<div class="q-k">快照日 · ' + esc(day) + '</div>' +
+      '<div class="cal-kpi"><div><u>待生效</u><b>' + future.length + '</b></div>' +
+      '<div><u>近 30 天生效</u><b>' + dated.filter((r) => r.ef <= day && r.ef >= shiftDay(day, -30)).length + '</b></div>' +
+      '<div><u>带施行日</u><b>' + dated.length + '</b></div></div>' +
+      '<div class="cal-kpi2"><div><u>无施行日记录</u><b>' + noDate + '</b><span>按长期有效计分</span></div></div>' +
+    '</div></div>' +
+
+    '<div class="card" style="margin-top:12px"><div class="card-h"><b>筛选</b><span>FILTER</span>' +
+      '<span class="sp"></span><span class="nh">维度与窗口一改就重排</span></div>' +
+      '<div class="cal-filter">' +
+        '<div class="t-seg" id="calDim">' +
+          ['ALL'].concat(DKEYS).map((k) => '<span class="pill' + (C.dim === k ? " on" : "") + '" data-d="' + k + '">' +
+            (k === "ALL" ? "全部维度" : k + " " + DIM_SHORT[k]) + "</span>").join("") +
+        '</div>' +
+        '<div class="t-seg" id="calSpan">' +
+          [[6, "近 6 月"], [12, "近 12 月"], [24, "近 24 月"], [0, "全部"]].map((x) =>
+            '<span class="pill' + (C.span === x[0] ? " on" : "") + '" data-s="' + x[0] + '">' + x[1] + "</span>").join("") +
+        '</div>' +
+        '<input class="search cal-q-in" id="calQ" placeholder="按法域或规则名筛，例如 JP 或 关税" value="' + esc(C.q) + '">' +
+      '</div></div>' +
+
+    '<div class="cal-wrap">' +
+      '<div class="card cal-fut"><div class="card-h"><b>待生效</b><span>NOT YET IN FORCE</span>' +
+        '<span class="sp"></span><span class="nh">' + future.length + " 条</span></div>" +
+        '<div id="calFut"></div></div>' +
+      '<div class="card cal-tl"><div class="card-h"><b>生效时间线</b><span>TIMELINE</span>' +
+        '<span class="sp"></span><span class="nh" id="calN"></span></div>' +
+        '<div class="cal-months" id="calMonths"></div></div>' +
+    '</div>';
+
+  function paintCal() {
+    const q = C.q.trim().toLowerCase();
+    const pass = (r) => (C.dim === "ALL" || r.dim === C.dim) &&
+      (!q || r.jur.toLowerCase() === q || r.name.toLowerCase().indexOf(q) >= 0 ||
+        (S.byName[countryOfJur(r.jur)] || {}).country === q || countryOfJur(r.jur).toLowerCase().indexOf(q) >= 0);
+    const futList = future.filter(pass);
+    $("#calFut").innerHTML = futList.length
+      ? futList.slice(0, 40).map((r) =>
+          '<div class="cal-it fut"><span class="cal-d">' + r.ef.slice(5).replace("-", ".") + "</span>" +
+          '<span class="cal-j">' + esc(countryOfJur(r.jur) || r.jur) + "</span>" +
+          '<span class="cal-dm">' + esc(r.dim) + "</span>" +
+          '<span class="cal-n"><b>' + esc(r.name) + "</b><u>" + esc(r.basis) + "</u></span>" +
+          '<span class="cal-s">' + (r.sev == null ? "—" : r.sev) + "</span></div>").join("")
+      : '<div class="empty">规则库里目前没有未施行条目。新登记的未生效规则一到施行日会自动转为已生效并计入当期。</div>';
+
+    const spanCut = C.span ? shiftDay(day, -C.span * 30) : "0000-01-01";
+    const list = dated.filter((r) => r.ef <= day && r.ef >= spanCut && pass(r));
+    const byMonth = {};
+    list.forEach((r) => { (byMonth[r.ef.slice(0, 7)] = byMonth[r.ef.slice(0, 7)] || []).push(r); });
+    const months = Object.keys(byMonth).sort().reverse();
+    $("#calN").textContent = list.length + " 条 / " + months.length + " 个月";
+    $("#calMonths").innerHTML = months.length ? months.map((m) =>
+      '<div class="cal-m"><div class="cal-mh"><b>' + m.replace("-", " 年 ") + " 月</b>" +
+        "<u>" + byMonth[m].length + " 条</u></div>" +
+        byMonth[m].map((r) =>
+          '<div class="cal-it"><span class="cal-d">' + r.ef.slice(8) + "</span>" +
+          '<span class="cal-j">' + esc(countryOfJur(r.jur) || r.jur) + "</span>" +
+          '<span class="cal-dm">' + esc(r.dim) + "</span>" +
+          '<span class="cal-n"><b>' + esc(r.name) + "</b><u>" + esc(r.basis) + "</u></span>" +
+          '<span class="cal-s" style="color:' + bandColor(bandOf(r.sev)) + '">' + (r.sev == null ? "—" : r.sev) +
+          "</span></div>").join("") + "</div>").join("")
+      : '<div class="empty">这个窗口里没有已生效条目，换个维度或把窗口放宽。</div>';
+  }
+
+  $("#calDim").addEventListener("click", (e) => {
+    const p2 = e.target.closest(".pill");
+    if (!p2) return;
+    C.dim = p2.dataset.d;
+    $("#calDim").querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === p2));
+    paintCal();
+  });
+  $("#calSpan").addEventListener("click", (e) => {
+    const p2 = e.target.closest(".pill");
+    if (!p2) return;
+    C.span = Number(p2.dataset.s);
+    $("#calSpan").querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === p2));
+    paintCal();
+  });
+  $("#calQ").addEventListener("input", (e) => { C.q = e.target.value; paintCal(); });
+  paintCal();
+}
+
+function countryOfJur(jur) {
+  if (!S.jurToCountry) {
+    S.jurToCountry = {};
+    ((S.rules && S.rules.rules) || []).forEach((r) => {
+      if (r.jur && r.country && !S.jurToCountry[r.jur]) S.jurToCountry[r.jur] = r.country;
+    });
+  }
+  return S.jurToCountry[jur] || jur;
+}
+
+function shiftDay(iso, delta) {
+  const d = new Date(iso + "T12:00:00+08:00");
+  d.setDate(d.getDate() + delta);
+  return d.toISOString().slice(0, 10);
+}
+
+/* ── 报告页：左侧章节清单 + 右侧 A4 纸面预览，导出与打印用同一份底稿 ── */
+function renderReport() {
+  ensureRendered("enterprise");
+  const view = $("#v-report");
+  const ctx = S.rptCtx;
+  if (!ctx) {
+    view.innerHTML = '<div class="card"><div class="empty">先到企业页填一次企业与市场信息，报告会自动生成。</div></div>';
+    return;
+  }
+  const E = S.ent;
+  const head = ctx.head || "";
+  view.innerHTML =
+    '<div class="ent-hero"><div class="ent-hero-l">' +
+      '<div class="eh-k">LEGAL REPORT · 法务咨询报告</div>' +
+      '<h2 class="eh-t">' + esc(E.name || "未命名企业") + ' 出海法律合规风险报告</h2>' +
+      '<p class="eh-p">' + esc(head) + "</p>" +
+      '<div class="note">口径：' + esc(E.tMode === "range" ? "区间 " + ctx.d0 + " 至 " + ctx.d1 : "单日 " + ctx.d0) +
+        "　市场：" + esc(E.markets.join("、")) + "　品类：" + esc(ctx.node.name) +
+        "　规则库 v" + esc(S.snap.meta.rule_version) + " / 快照 " + esc(S.snap.meta.snapshot) + "</div>" +
+    '</div><div class="ent-hero-r rep-acts">' +
+      '<div class="q-k">导出</div>' +
+      '<button class="btn btn-primary" id="repPdf" style="width:100%">导出 PDF 报告</button>' +
+      '<button class="btn" id="repGo" style="width:100%;margin-top:8px">回企业页改口径</button>' +
+      '<div class="note" style="margin-top:8px">同一份底稿：打印另存 PDF 是 A4 分页版，右侧预览是连续纸面版。</div>' +
+    '</div></div>' +
+
+    '<div class="rep-wrap">' +
+      '<div class="card rep-side"><div class="card-h"><b>章节</b><span>CONTENTS</span></div>' +
+        '<div class="rep-toc" id="repToc"></div></div>' +
+      '<div class="card rep-paper"><div class="card-h"><b>纸面预览</b><span>PAPER</span>' +
+        '<span class="sp"></span><span class="nh" id="repPages"></span></div>' +
+        '<iframe class="rep-frame" id="repFrame" title="报告预览"></iframe></div>' +
+    '</div>';
+
+  const f = $("#repFrame");
+  f.srcdoc = window.BS_RPT_BUILD("page");
+  f.addEventListener("load", () => {
+    try {
+      const doc = f.contentDocument;
+      const secs = doc.querySelectorAll(".pg");
+      $("#repPages").textContent = secs.length + " 页 · A4 竖排";
+      const toc = [];
+      secs.forEach((sec, i) => {
+        const h = sec.querySelector("h2");
+        if (!h) return;
+        const title = String((h.firstChild ? h.firstChild.textContent : h.textContent) || "").trim();
+        const no = toc.length + 1;
+        toc.push('<div class="rep-toc-i" data-i="' + i + '"><u>' + (no < 10 ? "0" : "") + no +
+          "</u><b>" + esc(title) + "</b></div>");
+      });
+      $("#repToc").innerHTML = toc.join("");
+      $("#repToc").addEventListener("click", (e) => {
+        const it = e.target.closest(".rep-toc-i");
+        if (!it) return;
+        const sec = secs[Number(it.dataset.i)];
+        if (sec) sec.scrollIntoView({ block: "start" });
+      });
+    } catch (err) {}
+  });
+  $("#repPdf").addEventListener("click", () => { if (window.BS_RPT_PRINT) window.BS_RPT_PRINT(); });
+  $("#repGo").addEventListener("click", () => { location.hash = "#enterprise"; });
+}
+
 function renderMethod() {
   const ind = S.cfg.indicators;
   const rules = S.rules.rules;
