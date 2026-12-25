@@ -121,10 +121,12 @@ function bindMapZoom() {
   const pickSvg = (t) => {
     if (!t || !t.closest) return null;
     const s = t.closest("svg.map-svg");
+    if (s && s.closest(".map-wrap") && s.closest(".map-wrap").dataset.fixed) return null;
     if (s) return s;
     /* 地图被拖走以后，鼠标落在露出来的背景上也要能继续拖 */
     const w = t.closest(".map-wrap");
-    return w ? w.querySelector("svg.map-svg") : null;
+    if (!w || w.dataset.fixed) return null;
+    return w.querySelector("svg.map-svg");
   };
 
   /* 滚轮直接缩放：鼠标放在地图上，向上滚放大、向下滚缩小，不必按 Ctrl。
@@ -308,9 +310,12 @@ function radarSVG(vals, size, showLabels) {
   if (showLabels) {
     DKEYS.forEach((k, i) => {
       const p = pt(i, 1.18);
-      g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 3.4).toFixed(1) + '" fill="' + colOf(valsArr[i]) +
+      g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 1.6).toFixed(1) + '" fill="' + colOf(valsArr[i]) +
         '" font-size="10.5" font-weight="700" letter-spacing=".6" text-anchor="middle" ' +
         'style="filter:drop-shadow(0 0 4px ' + colOf(valsArr[i]) + '88)">' + DIM_SHORT[k] + "</text>";
+      /* 每个轴下面再补一个数值，不用来回对着右边图例找 */
+      g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 10.2).toFixed(1) + '" fill="#8FA9B0" ' +
+        'font-size="9.2" font-family="ui-monospace,monospace" text-anchor="middle">' + num(valsArr[i]) + "</text>";
     });
   }
   return '<svg class="radar-svg" viewBox="0 0 ' + R * 2 + " " + R * 2 + '">' + g + "</svg>";
@@ -395,6 +400,9 @@ function shade(hex, t) {
   else { r *= 1 + t; g *= 1 + t; b *= 1 + t; }
   return "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 }
+
+/* 同档色做一段明暗渐变用：往白提亮或往黑压深，保持色相不跑 */
+function lighten(hex, t) { return shade(hex, t); }
 
 /* 把分档色按权重混进一个极暗底，得到只留色相的陆地填充色。
    底色跟着档位走：红档偏红棕、黄档偏黄棕、青档偏青、绿档偏绿，不再全用同一个暗青底。 */
@@ -627,13 +635,15 @@ function mapNote(metric) {
 
 /* 抓取痕迹：让「今天到底跑没跑」在卡片上看得见。
    day / updated_at / counts 全部来自 data/changelog.json，不另造时间。 */
-function effMeta(cnt, chg) {
+function effMeta(cnt, chg, frN) {
   chg = chg || {};
+  frN = frN || 0;
   const day = (chg.day || "").slice(5).replace("-", ".");
   const at = (chg.updated_at || "").slice(11, 16);
   if (!day) return "";
   return '<div class="eff-meta"><span class="ef-dot"></span><span>今日抓取 <b>' + esc(day) + " " + esc(at) +
-    '</b> · 入档 ' + (cnt.today || 0) + ' 条 · 规则新增 ' + (cnt.added || 0) + ' 条</span></div>';
+    '</b> · 入档 ' + (cnt.today || 0) + ' 条 · 规则新增 ' + (cnt.added || 0) + ' 条' +
+    (frN ? ' · 公报线索 <b>' + frN + '</b> 条' : '') + '</span></div>';
 }
 
 /* 联邦公报当日线索：只做展示，明写「未计入算分」 */
@@ -701,42 +711,44 @@ function renderOverview() {
   const effN = effRows.length;
   const effLatest = effN ? effRows.map((r) => String(r.effective_from)).sort().pop().slice(5).replace("-", ".") : "—";
 
-  /* 差值：数字取本卡主色，说明文字统一绿色 */
-  const dl = (d, lab, val) => '<span class="kpi-delta"><b>' + esc(val != null ? val : d.v) +
-    '</b><u>' + esc(lab || d.l) + '</u></span>';
+  /* 差值：写成「较上周 +19」一行，说明文字在前、数字在后，两者同一颜色 */
+  const dl = (d, lab, val) => '<span class="kpi-delta"><u>' + esc(lab || d.l) + '</u><b>' +
+    esc(val != null ? val : d.v) + '</b></span>';
+
+  const SM = '<i class="demo">示意</i>';
 
   const html =
     '<div class="kpis">' +
       '<div class="card kpi"><div class="kpi-lab">覆盖国家 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span>' +
-        '<span class="sp"></span>' + dl(SPARK_DEMO.delta.coverage) + '</div>' +
+        '<span class="sp"></span>' + dl(SPARK_DEMO.delta.coverage) + SM + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + idx.n_total + '</b><i class="u">国</i></div>' +
           '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div></div>' +
-          '<div class="kpi-side">' + sparkline(SPARK_DEMO.coverage, "#3FD9B0") + '<i class="demo">示意</i></div></div>' +
+          '<div class="kpi-side">' + sparkline(SPARK_DEMO.coverage, "#3FD9B0") + '</div></div>' +
         bar("#1F8F6E", "#8CF3DC", "#3FD9B0") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + S.rules.rules.length + ' 条</span>' +
-        '<span class="sp"></span>' + dl(SPARK_DEMO.delta.rules) + '</div>' +
+        '<span class="sp"></span>' + dl(SPARK_DEMO.delta.rules) + SM + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + hits + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d">元规则按法域展开后计入</div></div>' +
-          '<div class="kpi-side">' + sparkline(SPARK_DEMO.rules, "#8FC6FF") + '<i class="demo">示意</i></div></div>' +
+          '<div class="kpi-side">' + sparkline(SPARK_DEMO.rules, "#8FC6FF") + '</div></div>' +
         bar("#2F6FC4", "#8FC6FF", "#8FC6FF") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">六维齐全 <span class="badge b3">' + (idx.n_total - idx.n_scored) + ' 待精算</span>' +
-        '<span class="sp"></span>' + dl(SPARK_DEMO.delta.complete) + '</div>' +
+        '<span class="sp"></span>' + dl(SPARK_DEMO.delta.complete) + SM + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + idx.n_scored + '</b><i class="r">/ ' + idx.n_total + '</i></div>' +
           '<div class="kpi-d">缺维不入综合，单列待精算</div></div>' +
-          '<div class="kpi-side">' + sparkline(SPARK_DEMO.complete, "#C9A6FF") + '<i class="demo">示意</i></div></div>' +
+          '<div class="kpi-side">' + sparkline(SPARK_DEMO.complete, "#C9A6FF") + '</div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
       '<div class="card kpi k4"><div class="kpi-lab">本周异动 <span class="badge b4">' + esc(chgDay) + '</span>' +
-        '<span class="sp"></span>' + dl(null, "较上周", (moveDelta >= 0 ? "+" : "") + moveDelta) + '</div>' +
+        '<span class="sp"></span>' + dl(null, "较上周", (moveDelta >= 0 ? "+" : "") + moveDelta) + SM + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d">新生效 ' + cntW + ' · 公报线索 ' + frN + '</div></div>' +
-          '<div class="kpi-side">' + sparkline(SPARK_DEMO.moves, "#F0A030") + '<i class="demo">示意</i></div></div>' +
+          '<div class="kpi-side">' + sparkline(SPARK_DEMO.moves, "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
       '<div class="kpi-trend">' +
@@ -747,31 +759,35 @@ function renderOverview() {
       "</div>" +
     "</div>" +
 
-    '<div class="ov-1">' +
-      '<div class="card"><div class="card-h"><b>国别风险分级</b><span>EQUAL EARTH · 190 国</span>' +
-        '<span class="sp"></span><span class="nh">悬停看分值 · 拖动平移 · 滚轮缩放 · 双击复位</span></div>' +
-        '<div class="map-wrap" id="ovMap">' + mapHTML({fit: "slice"}) + '</div>' + legendHTML() + '</div>' +
+    '<div class="ov-grid">' +
+      '<div class="ov-main">' +
+        '<div class="ov-1">' +
+          '<div class="card"><div class="card-h"><b>国别风险分级</b><span>EQUAL EARTH · 190 国</span>' +
+            '<span class="sp"></span><span class="nh">悬停看分值 · 拖动平移 · 滚轮缩放 · 双击复位</span></div>' +
+            '<div class="map-wrap" id="ovMap">' + mapHTML({fit: "slice"}) + '</div>' + legendHTML() + '</div>' +
+        '</div>' +
+        '<div class="ov-2">' +
+          '<div class="card"><div class="card-h"><b>六维雷达</b><span>COMPOSITE ' + num(idx.global) + '</span></div>' +
+            '<div class="radar-box">' + radarSVG(dimAvg, 196, true) +
+              '<div class="radar-legend">' + DKEYS.map((k) => {
+                const c = dimHeat(dimAvg[k]);
+                return '<div class="rl-i"><span class="rl-n" style="color:' + c + '">' + esc(DIM_SHORT[k]) + '</span>' +
+                  '<span class="rl-track"><i style="width:' + num(dimAvg[k]) + '%;background:linear-gradient(90deg,' +
+                    c + ',' + lighten(c, .24) + ');color:' + c + ';box-shadow:0 0 10px ' + c + '66,0 0 22px ' +
+                    c + '33"></i></span>' +
+                  '<b style="color:' + c + '">' + num(dimAvg[k]) + '</b></div>';
+              }).join("") + "</div></div>" +
+            '<div class="rd-foot"><span>最强 · ' + hiDim(dimAvg) + '</span><span>最弱 · ' + loDim(dimAvg) + '</span></div></div>' +
+          '<div class="card"><div class="card-h"><b>国家风险排序</b><span>0–100 · 由高到低</span><span class="sp"></span>' +
+            '<span class="nh">共 ' + S.sorted.length + ' 个国家 · 滚轮或拖滚动条</span></div>' +
+            '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
+        '</div>' +
+      '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
-        '<span class="nh">库内最新生效 ' + effLatest + ' · 共 ' + effN + ' 条</span></div>' +
-        effMeta(cnt, chg) +
+        '<span class="nh">共 ' + effN + ' 条 · 公报在前</span></div>' +
+        effMeta(cnt, chg, frN) +
         '<div class="tl" id="effList">' + todayTimeline(0) + '</div>' +
-      "</div>" +
-    "</div>" +
-
-    '<div class="ov-2">' +
-      '<div class="card"><div class="card-h"><b>六维雷达</b><span>COMPOSITE ' + num(idx.global) + '</span></div>' +
-        '<div class="radar-box">' + radarSVG(dimAvg, 196, true) +
-          '<div class="radar-legend">' + DKEYS.map((k) => {
-            const c = dimHeat(dimAvg[k]);
-            return '<div class="rl-i"><span class="rl-n">' + esc(DIM[k].n.replace("出口管制与两用物项", "出口管制").replace("资本与结算", "资本结算")) + '</span>' +
-              '<span class="rl-track"><i style="width:' + num(dimAvg[k]) + '%;background:' + c +
-                ';color:' + c + ';box-shadow:0 0 10px ' + c + ',0 0 22px ' + c + '55"></i></span>' +
-              '<b style="color:' + c + '">' + num(dimAvg[k]) + '</b></div>';
-          }).join("") + "</div></div>" +
-        '<div class="rd-foot"><span>最强 · ' + hiDim(dimAvg) + '</span><span>最弱 · ' + loDim(dimAvg) + '</span></div></div>' +
-      '<div class="card"><div class="card-h"><b>国家风险排序</b><span>0–100 · 由高到低</span><span class="sp"></span>' +
-        '<span class="nh">共 ' + S.sorted.length + ' 个国家 · 滚轮或拖滚动条</span></div>' +
-        '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
+      '</div>' +
     "</div>";
 
   $("#v-overview").innerHTML = html;
@@ -917,37 +933,46 @@ function todayTimeline(limit) {
   const all = S.rules.rules.filter((r) => r.effective_from)
     .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1));
   const rs = limit ? all.slice(0, limit) : all;
-  /* 本轮抓到的联邦公报线索排在库内规则之前：卡片顶部就能看到"今天新进来的东西"，
-     每行右侧标「未入算分」，口径不混。 */
+  /* 本轮抓到的联邦公报线索排在库内规则之前：卡片顶部就能看到"今天新进来的东西"。
+     每条上行中文标题、下行英文原文小字，第二列是法域码（联邦公报都是 US），
+     整行可点开原文；末尾标生效日与「未入算分」，口径不混。 */
   const frw = S.frw;
   let frRows = "";
   if (frw && frw.items && frw.items.length) {
     frRows = frw.items.map((it) => {
-      const d = String(it.published || "").slice(5).replace("-", ".");
-      const ef = it.effective_on ? "生效 " + String(it.effective_on).slice(5).replace("-", ".") : "生效日待定";
+      const d = String(it.published || "").slice(5, 10).replace("-", ".");
+      const ef = it.effective_on ? String(it.effective_on).replace(/-/g, ".") + " 生效" : "生效日待定";
+      const jur = it.jur || "US";
       return '<a class="tl-i tl-fr" href="' + esc(it.url) + '" target="_blank" rel="noopener"><time>' + esc(d) +
-        '</time><em>公报</em><p>' + esc(it.title) + ' <u>' + esc(ef) + " · 未入算分</u></p></a>";
+        "</time><em>" + esc(jur) + '</em><p><b>' + esc(it.title_cn || it.title) + "</b>" +
+        '<span class="en">' + esc(it.title) + "</span>" +
+        '<u class="mt">' + esc(ef) + " · 未入算分</u></p></a>";
     }).join("");
   }
   return frRows + rs.map((r) => {
     const d = String(r.effective_from);
     const t = d.length >= 10 ? d.slice(5, 7) + "." + d.slice(8, 10) : d;
-    return '<div class="tl-i"><time>' + esc(t) + "</time><em>" + esc(r.jur) + "</em><p>" +
-      esc(r.name) + (r.status === "expired" && r.name.indexOf("已期满") < 0 ? "（已期满）" : "") + "</p></div>";
+    const href = r.source ? '<a class="tl-i tl-rl" href="' + esc(r.source) + '" target="_blank" rel="noopener">' : '<div class="tl-i">';
+    const tail = r.source ? "</a>" : "</div>";
+    return href + "<time>" + esc(t) + "</time><em>" + esc(r.jur) + "</em><p>" +
+      esc(r.name) + (r.status === "expired" && r.name.indexOf("已期满") < 0 ? "（已期满）" : "") + "</p>" + tail;
   }).join("");
 }
 
 /* ── 地图页 ── */
+const PILL_COLOR = { score: "#7CFDE6", D1: "#F26050", D2: "#F0A030", D3: "#EFD04E",
+                     D4: "#40E0B0", D5: "#7CB8FF", D6: "#C9A6FF" };
 function renderMapPage() {
   const metrics = [["score", "综合"]].concat(DKEYS.map((k) => [k, k + " " + DIM[k].n]));
   const cardMap =
     '<div class="card"><div class="card-h"><b>190 国家风险分级</b><span>WORLD MAP</span><span class="sp"></span>' +
       '<div class="pills" id="mapPills">' + metrics.map((m, i) =>
-        '<span class="pill' + (i === 0 ? " on" : "") + '" data-m="' + m[0] + '">' + m[1] + "</span>").join("") + "</div></div>" +
-      '<div class="map-wrap" id="bigMap">' + mapHTML({}) + "</div>" +
+        '<span class="pill' + (i === 0 ? " on" : "") + '" data-m="' + m[0] + '" style="--pc:' + PILL_COLOR[m[0]] +
+        ";--dl:" + (-i * 0.8) + 's">' + m[1] + "</span>").join("") + "</div></div>" +
+      '<div class="map-wrap" id="bigMap" data-fixed="1">' + mapHTML({}) + "</div>" +
       '<div id="mapLegend">' + legendHTML("score") + "</div>" +
-      '<div class="note" style="margin-top:8px">分级按当期分位切分，切到单维时按该维自身分值重新算分位。' +
-      "无面几何的城市国家与小岛以圆点标注位置，口径不因几何缺失而改变。</div></div>";
+      '<div class="note" style="margin-top:8px">视图固定不缩放，悬停看分值、点击进国别页。分级按当期分位切分，' +
+      "切到单维时按该维自身分值重新算分位。无面几何的城市国家与小岛以圆点标注位置，口径不因几何缺失而改变。</div></div>";
 
   const cardStat =
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>分档统计</b><span>BY BAND</span>' +

@@ -171,25 +171,11 @@ b, strong { font-weight: 600; }
   will-change: transform, opacity;
 }
 @keyframes lgMer {
-  0%   { transform: scaleX(1);    opacity: .95; }
-  34%  { transform: scaleX(.52); opacity: .62; }
-  50%  { transform: scaleX(.035); opacity: .28; }
-  66%  { transform: scaleX(.52); opacity: .62; }
-  100% { transform: scaleX(1);    opacity: .95; }
-}
-/* 自转方向：地球自西向东转，球面上的东西在地图投影里就是从左往右走，
-   用一条贴着球面的高光从左移到右，让人看出是在转而不是在闪。 */
-.nav-logo .lg-sheen {
-  opacity: 0;
-  animation: lgSheen 9s linear infinite;
-  will-change: transform, opacity;
-}
-@keyframes lgSheen {
-  0%   { transform: translateX(-12.2px); opacity: 0; }
-  8%   { opacity: .42; }
-  50%  { transform: translateX(0); opacity: .5; }
-  92%  { opacity: .42; }
-  100% { transform: translateX(12.2px); opacity: 0; }
+  0%   { transform: scaleX(1);    opacity: .92; }
+  40%  { transform: scaleX(.55);  opacity: .58; }
+  50%  { transform: scaleX(.10);  opacity: .10; }
+  60%  { transform: scaleX(.55);  opacity: .58; }
+  100% { transform: scaleX(1);    opacity: .92; }
 }
 
 .nav-logo .lg-dot {
@@ -664,14 +650,16 @@ b, strong { font-weight: 600; }
 
 /* 首屏地图：完整世界等比放进卡片，不做横向拉伸，避免大陆被边缘切断 */
 
-/* ── 总览网格 ── */
-.ov-1 { display: grid; grid-template-columns: 1fr 428px; gap: 11px; margin-bottom: 11px; }
+/* ── 总览网格 ──
+   右侧「最近生效」独占一整列，从地图卡顶一直拉到底部，
+   左侧地图卡与六维/榜单两行叠在一列里，两列都各自撑满高度。 */
+.ov-grid { display: grid; grid-template-columns: 1fr 428px; gap: 11px; }
+.ov-main { display: flex; flex-direction: column; gap: 11px; min-height: 0; }
+.ov-1 { display: block; margin-bottom: 0; min-height: 0; }
 /* 地图卡：头 / 地图 / 图例 三段，图例压到卡片下边缘 */
-.ov-1 > .card:first-child { display: grid; grid-template-rows: auto 1fr auto; padding-bottom: 9px; }
+.ov-1 > .card:first-child { display: grid; grid-template-rows: auto 1fr auto; padding-bottom: 9px; height: 100%; }
 .ov-1 > .card:first-child .map-wrap { display: flex; align-items: center; }
 .ov-1 > .card:first-child .legend { padding-top: 5px; margin-top: 0; }
-.ov-1 > .card:last-child { display: flex; flex-direction: column; }
-.ov-1 > .card:last-child > .dim-bars { flex: 1; justify-content: space-around; }
 .ov-2 { display: grid; grid-template-columns: 1fr 1.42fr; gap: 11px; }
 
 /* ── 地图 ── */
@@ -734,6 +722,44 @@ b, strong { font-weight: 600; }
   box-shadow: 0 0 16px rgba(70, 224, 184, .38), inset 0 1px 0 rgba(255, 255, 255, .30);
 }
 
+/* 地图页的七个维度按钮：文字与描边按各自维度色，未选中也有淡彩边和一圈绕行的光 */
+.pill[style*="--pc"] {
+  position: relative; overflow: hidden; isolation: isolate;
+  color: color-mix(in srgb, var(--pc) 84%, #E6F2EE);
+  border-color: color-mix(in srgb, var(--pc) 66%, transparent);
+  background: color-mix(in srgb, var(--pc) 14%, rgba(255, 255, 255, .02));
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--pc) 22%, transparent),
+              0 0 14px color-mix(in srgb, var(--pc) 22%, transparent);
+}
+/* 绕行光只在亮的那一侧发光，用滤色叠加避免把文字压暗成土色 */
+.pill[style*="--pc"]::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -44%; width: 44%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--pc) 34%, transparent) 50%, transparent);
+  mix-blend-mode: screen;
+  animation: pillGlow 5.6s linear infinite;
+  animation-delay: var(--dl, 0s);
+  pointer-events: none;
+}
+@keyframes pillGlow {
+  0%   { transform: translateX(0); opacity: 0; }
+  8%   { opacity: .9; }
+  55%  { transform: translateX(360%); opacity: .9; }
+  70%  { transform: translateX(360%); opacity: 0; }
+  100% { transform: translateX(360%); opacity: 0; }
+}
+.pill[style*="--pc"]:hover {
+  color: color-mix(in srgb, var(--pc) 88%, #FFFFFF);
+  border-color: color-mix(in srgb, var(--pc) 70%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--pc) 26%, transparent),
+              inset 0 0 0 1px color-mix(in srgb, var(--pc) 30%, transparent);
+}
+.pill[style*="--pc"].on {
+  color: #061A16;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--pc) 78%, #FFFFFF), var(--pc));
+  border-color: color-mix(in srgb, var(--pc) 60%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--pc) 45%, transparent), inset 0 1px 0 rgba(255, 255, 255, .32);
+}
+
 /* 地图悬浮提示 */
 .tip {
   position: fixed;
@@ -763,13 +789,24 @@ b, strong { font-weight: 600; }
 .tl-i em { font-style: normal; font-size: 10.5px; letter-spacing: .5px; color: var(--cy); text-shadow: 0 0 8px rgba(70, 224, 184, .5); }
 .tl-i p { margin: 0; color: var(--dim); line-height: 1.95; }
 
-/* 联邦公报线索行：混排在「最近生效」里，只加重标记与「未入算分」小注，不抢主列表 */
-.tl-i.tl-fr { text-decoration: none; border-radius: 7px; margin: 0 -6px; padding: 2px 6px; transition: background .16s; }
+/* 联邦公报线索行：混排在「最近生效」里，中文标题一行、英文原文一行、生效日一行 */
+.tl-i.tl-fr { text-decoration: none; border-radius: 7px; padding: 3px 0; transition: background .16s; }
 .tl-i.tl-fr em { color: #7BD2F0; text-shadow: 0 0 8px rgba(123, 210, 240, .45); }
-.tl-i.tl-fr p { color: #C9DEEA; }
-.tl-i.tl-fr p u { text-decoration: none; font-size: 10.5px; color: #8BA3B0; letter-spacing: .2px; }
-.tl-i.tl-fr:hover { background: rgba(123, 210, 240, .07); }
-.tl-i.tl-fr:hover p { color: #EAF6FC; }
+.tl-i.tl-fr p { color: #C9DEEA; line-height: 1.55; }
+.tl-i.tl-fr p b { display: block; font-weight: 600; color: #DCEFF7; }
+.tl-i.tl-fr p .en {
+  display: block; font-size: 10.5px; color: #7E97A3; margin-top: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tl-i.tl-fr p .mt { display: block; text-decoration: none; font-size: 10px; color: #8BA3B0; letter-spacing: .2px; margin-top: 2px; }
+.tl-i:hover { background: rgba(123, 210, 240, .06); }
+.tl-i.tl-fr:hover p b { color: #FFFFFF; }
+/* 库内规则行也做成可点：点开跳原文 */
+.tl-i.tl-rl { text-decoration: none; color: inherit; border-radius: 7px; padding: 2px 0; transition: background .16s; }
+.tl-i.tl-rl:hover { background: rgba(255, 255, 255, .05); }
+.tl-i.tl-rl:hover p { color: #EAF6FC; }
+.tl-i.tl-rl::after { content: "原文 ↗"; font-size: 9px; color: #5A7A76; margin-left: 4px; opacity: 0; transition: opacity .16s; }
+.tl-i.tl-rl:hover::after { opacity: 1; }
 
 /* 维度分布 */
 .dim-bars { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
@@ -782,7 +819,7 @@ b, strong { font-weight: 600; }
 .radar-box { display: grid; grid-template-columns: 208px 1fr; gap: 10px; align-items: center; }
 .radar-svg { display: block; width: 100%; max-width: 198px; height: auto; overflow: visible; }
 .radar-legend { display: flex; flex-direction: column; gap: 9px; font-size: 12px; color: var(--dim); }
-.radar-legend .rl-i { display: grid; grid-template-columns: 68px 1fr 40px; align-items: center; gap: 9px; }
+.radar-legend .rl-i { display: grid; grid-template-columns: 38px 1fr 40px; align-items: center; gap: 8px; }
 .radar-legend .rl-n { white-space: nowrap; color: var(--dim); font-size: 12.5px; }
 .radar-legend b { color: var(--txt); font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 13px; text-align: right; }
 /* 进度条：玻璃管身 + 发光芯 + 顶部高光与左侧倒影，不能只剩一根实心线 */
@@ -801,15 +838,20 @@ b, strong { font-weight: 600; }
 .radar-legend .rl-track i {
   display: block; height: 100%; border-radius: 5px; position: relative;
   transition: width .8s var(--ease);
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .45));
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35));
+  opacity: .92;
+}
+/* 条身本身带一层自下而上的同色渐变与底部倒影，不再是一块实心色板 */
+.radar-legend .rl-track i::before {
+  content: ""; position: absolute; inset: 0; border-radius: 5px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(0, 0, 0, .22) 88%);
 }
 .radar-legend .rl-track i::after {
   content: ""; position: absolute; inset: 0; border-radius: 5px; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, .52) 0%, rgba(255, 255, 255, .10) 30%, rgba(255, 255, 255, 0) 52%,
-      rgba(255, 255, 255, .0) 82%, rgba(255, 255, 255, .18) 100%),
-    radial-gradient(130% 240% at 3% 50%, rgba(255, 255, 255, .30), rgba(255, 255, 255, 0) 52%);
-  mix-blend-mode: screen;
+    linear-gradient(180deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .04) 22%, rgba(255, 255, 255, 0) 46%,
+      rgba(255, 255, 255, .0) 78%, rgba(255, 255, 255, .07) 100%),
+    radial-gradient(110% 200% at 1% 44%, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 42%);
 }
 /* 雷达底部：最强 / 最弱 两端对齐 */
 .rd-foot {
@@ -1140,8 +1182,10 @@ b, strong { font-weight: 600; }
   min-width: 0;
 }
 #v-overview .kpis { flex: 0 0 auto; margin-bottom: 0; }
+#v-overview .ov-grid { flex: 1 1 auto; min-height: 0; }
 #v-overview .ov-1 { flex: 1 1 auto; min-height: 0; margin-bottom: 0; }
 #v-overview .ov-1 > .card { display: flex; flex-direction: column; min-height: 0; }
+#v-overview .ov-side { display: flex; flex-direction: column; min-height: 0; }
 #v-overview .map-wrap { position: relative; flex: 1 1 auto; min-height: 0; }
 #v-overview .map-wrap .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 #v-overview .legend { flex: 0 0 auto; }
@@ -1166,7 +1210,9 @@ b, strong { font-weight: 600; }
   .radar-box { grid-template-columns: 186px 1fr; gap: 9px; }
   .radar-svg { max-width: 176px; }
   .radar-legend { gap: 6px; }
-  .radar-legend .rl-i { grid-template-columns: 60px 1fr 34px; gap: 7px; }
+  .radar-legend .rl-i { grid-template-columns: 1fr 38px; gap: 7px; }
+  /* 窄屏图例不再重复维度名（雷达六轴已有两字标签），把宽度全留给进度条 */
+  .radar-legend .rl-n { display: none; }
   .radar-legend .rl-n { font-size: 11.5px; }
   .radar-legend b { font-size: 12px; }
   /* 时间线在窄屏也只收一点点，不能再压到看不清 */
@@ -1188,7 +1234,7 @@ b, strong { font-weight: 600; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#v-overview .ov-2 { flex: 0 0 196px; margin-bottom: 0; }
+#v-overview .ov-2 { flex: 0 0 208px; margin-bottom: 0; }
 #v-overview .ov-2 > .card { min-height: 0; display: flex; flex-direction: column; }
 #v-overview .rank, #v-overview .health { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 #v-overview .ov-side .tl { flex: 1 1 auto; overflow-y: auto; }
@@ -1208,21 +1254,22 @@ b, strong { font-weight: 600; }
 .kpi-spark { display: block; width: 100%; height: 26px; overflow: visible; }
 /* 右上角差值：数字取本卡主色，下面一行「较上周 / 较昨日」统一绿色 */
 .kpi-delta {
-  display: inline-flex; flex-direction: column; align-items: flex-end; gap: 0;
+  display: inline-flex; flex-direction: row; align-items: baseline; gap: 3px;
   letter-spacing: .3px; font-variant-numeric: tabular-nums; line-height: 1.25;
 }
 .kpi-delta b { font-size: 11.5px; font-weight: 700; color: var(--bar, rgb(var(--tint))); text-shadow: 0 0 10px var(--bar-glow, rgba(var(--tint), .55)); }
-.kpi-delta u { text-decoration: none; font-size: 9.5px; color: #5FE8A6; letter-spacing: .4px; }
+.kpi-delta u { text-decoration: none; font-size: 9.5px; color: var(--bar, #5FE8A6); opacity: .9; letter-spacing: .4px; }
 /* 差值数字直接取本卡底部那条光带的颜色，四卡各不相同 */
 .kpis > .kpi:nth-child(1) { --bar: #3FE0BE; --bar-glow: rgba(63, 224, 190, .55); }
 .kpis > .kpi:nth-child(2) { --bar: #7CB8FF; --bar-glow: rgba(124, 184, 255, .55); }
 .kpis > .kpi:nth-child(3) { --bar: #BE93FF; --bar-glow: rgba(190, 147, 255, .55); }
 .kpis > .kpi:nth-child(4) { --bar: #F5B03C; --bar-glow: rgba(245, 176, 60, .55); }
 .kpi-lab .sp { flex: 1; }
+/* 折线的「示意」角标改挂在本卡顶部差值行，别压在折线上 */
+.kpi-lab .demo { align-self: center; flex: 0 0 auto; margin-left: -2px; }
 .kpi-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
 .kpi-side { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
-.kpi-side .kpi-spark { width: 78px; height: 30px; }
-.kpi-side .demo { font-size: 8px; padding: 0 4px; letter-spacing: .3px; }
+.kpi-side .kpi-spark { width: 78px; height: 34px; }
 
 #ctyDetail .tb th { white-space: nowrap; }
 #ctyDetail .tb td:first-child { width: 44px; }
@@ -1247,10 +1294,9 @@ b, strong { font-weight: 600; }
 }
 
 @media (max-width: 900px) {
-  .ov-1, .ov-2, .cty-grid, .sr-grid, .mt-grid, .ent-grid, .cty-wrap { grid-template-columns: 1fr; }
-  /* 单列时把「地图 / 最近生效」两段按比例分掉整屏高度，
-     最近生效不会再被下边界裁成一截，列表在卡内自己滚 */
-  #v-overview .ov-1 { grid-template-rows: minmax(200px, 1.05fr) minmax(230px, .95fr); }
+  .ov-1, .ov-2, .ov-grid, .cty-grid, .sr-grid, .mt-grid, .ent-grid, .cty-wrap { grid-template-columns: 1fr; }
+  /* 单列时把地图与整个右列上下排开，右列自己给高度，列表在卡内滚 */
+  #v-overview .ov-grid { grid-template-rows: minmax(220px, 1.1fr) minmax(240px, .9fr); }
   #v-overview .ov-1 > .card { overflow: hidden; }
 }
 
@@ -1278,7 +1324,7 @@ b, strong { font-weight: 600; }
   .kpis { grid-template-columns: repeat(4, 1fr) 1.08fr; gap: 9px; }
   .kpi-bar { left: 12px; right: 12px; }
   .legend { font-size: 10px; gap: 8px 11px; }
-  .ov-1 { grid-template-columns: 1fr 358px; gap: 9px; }
+  .ov-grid { grid-template-columns: 1fr 358px; gap: 9px; }
   .ov-2 { grid-template-columns: 1fr 1.34fr; gap: 9px; }
   .top-brand b { font-size: 18px; letter-spacing: 2.6px; }
   .top-brand .sub { font-size: 11px; }
