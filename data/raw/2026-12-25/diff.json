@@ -1,0 +1,15 @@
+{
+  "day": "2026-12-25",
+  "prev_day": "2026-12-24",
+  "first_run": false,
+  "counts": {
+    "today": 427,
+    "prev": 427,
+    "added": 0,
+    "removed": 0,
+    "changed": 0
+  },
+  "added": [],
+  "removed": [],
+  "changed": []
+}

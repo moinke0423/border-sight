@@ -1,9 +1,9 @@
 {
   "meta": {
-    "snapshot": "2026.12.24",
-    "generated_at": "2026-12-24T10:15:34+0800",
+    "snapshot": "2026.12.25",
+    "generated_at": "2026-12-25T10:10:31+0800",
     "rule_version": "1.14",
-    "days_of_pipeline": 4
+    "days_of_pipeline": 5
   },
   "index": {
     "global": 63.7,
@@ -27020,7 +27020,7 @@
     "note": "企业档案与差异矩阵待确认后填，此处不预填数字"
   },
   "changes": {
-    "day": "2026-12-24",
+    "day": "2026-12-25",
     "first_run": false,
     "counts": {
       "today": 427,
