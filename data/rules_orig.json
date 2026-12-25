@@ -1,0 +1,774 @@
+{
+ "AE-TDRA": {
+  "l": "en",
+  "o": "TDRA Type Approval Regime — telecommunications equipment"
+ },
+ "AE-TDRA-REG": {
+  "l": "en",
+  "o": "TDRA registration of telecommunications equipment suppliers"
+ },
+ "AE-TDRA-TS": {
+  "l": "en",
+  "o": "TDRA TRA Technical Specification TS-001 — health and safety"
+ },
+ "AT-BATT": {
+  "l": "de",
+  "o": "Batterienverordnung §22(1) — Registrierung (edm.gv.at)"
+ },
+ "AT-PACK": {
+  "l": "de",
+  "o": "AWG 2002 §13g(5) — Verpackungskoordinierungsstelle (edm.gv.at)"
+ },
+ "AT-WEEE": {
+  "l": "de",
+  "o": "EAG-VO §21(1) — Registrierung von Elektro- und Elektronikgeräten"
+ },
+ "AU-ACL-STD": {
+  "l": "en",
+  "o": "Competition and Consumer Act 2010, Sch 2 (Australian Consumer Law) — mandatory safety standards"
+ },
+ "AU-ACMA": {
+  "l": "en",
+  "o": "Radiocommunications Equipment (General) Rules 2021 (F2021L00661)"
+ },
+ "AU-EESS-QLD": {
+  "l": "en",
+  "o": "Electrical Safety Act 2002 (Qld) — in-scope electrical equipment"
+ },
+ "AU-EMC": {
+  "l": "en",
+  "o": "Radiocommunications (Electromagnetic Compatibility) Standard 2017 — ACMA general equipment rules"
+ },
+ "AU-RCM-MARK": {
+  "l": "en",
+  "o": "AS/NZS 4417 series — Regulatory Compliance Mark (RCM)"
+ },
+ "BR-ANATEL": {
+  "l": "pt",
+  "o": "Resolução ANATEL nº 715/2019 — certificação de produtos de telecomunicações"
+ },
+ "BR-ANATEL-5G": {
+  "l": "pt",
+  "o": "Ato ANATEL nº 3151/2021 — requisitos técnicos de terminal 5G NR"
+ },
+ "BR-ANATEL-RF": {
+  "l": "pt",
+  "o": "Ato ANATEL nº 950/2018 — requisitos técnicos de equipamentos de radiocomunicação"
+ },
+ "BR-INMETRO": {
+  "l": "pt",
+  "o": "Portaria INMETRO nº 371/2009 — certificação compulsória de eletrodomésticos"
+ },
+ "BR-INMETRO-AV": {
+  "l": "pt",
+  "o": "Portaria INMETRO nº 148/2018 — equipamentos de áudio e vídeo (SNI)"
+ },
+ "BR-ROHS": {
+  "l": "pt",
+  "o": "Portaria INMETRO nº 267/2021 — restrição de substâncias perigosas (RoHS)"
+ },
+ "CA-BATT-NB": {
+  "l": "en",
+  "o": "Designated Materials Regulation — New Brunswick (Clean Environment Act)"
+ },
+ "CA-BATT-ON": {
+  "l": "en",
+  "o": "Batteries and Cell Batteries (Producer Responsibility), O. Reg. 30/20 (Ontario)"
+ },
+ "CA-EE-BC": {
+  "l": "en",
+  "o": "Electrical Safety Regulation (B.C. Reg. 19/2016) — Technical Safety BC"
+ },
+ "CA-EE-ON": {
+  "l": "en",
+  "o": "Ontario Electrical Safety Code, O. Reg. 164/99"
+ },
+ "CA-HEALTH-EE": {
+  "l": "en",
+  "o": "Canada Consumer Product Safety Act (S.C. 2010, c. 21) — electrical products guidance"
+ },
+ "CA-ISED": {
+  "l": "en",
+  "o": "Radiocommunication Act (R.S.C., 1985, c. R-2), s.4"
+ },
+ "CA-ISED-TECH": {
+  "l": "en",
+  "o": "Radiocommunication Act (R.S.C., 1985, c. R-2), s.6 — RSS / ICES standards"
+ },
+ "CN-EXP-CTRL": {
+  "l": "zh",
+  "o": "《中华人民共和国出口管制法》《两用物项出口管制条例》"
+ },
+ "DE-BATTDG-OFH": {
+  "l": "de",
+  "o": "BattDG §7"
+ },
+ "DE-BATTDG-REG": {
+  "l": "de",
+  "o": "BattDG §5"
+ },
+ "DE-BATTDG-VERKEHR": {
+  "l": "de",
+  "o": "BattDG §4"
+ },
+ "DE-ELEKTROG-MARK": {
+  "l": "de",
+  "o": "ElektroG §9"
+ },
+ "DE-ELEKTROG-MELD": {
+  "l": "de",
+  "o": "ElektroG §27"
+ },
+ "DE-ELEKTROG-REG": {
+  "l": "de",
+  "o": "ElektroG §6"
+ },
+ "DE-VERPACKDG-DATA": {
+  "l": "de",
+  "o": "VerpackDG §9"
+ },
+ "DE-VERPACKDG-MARK": {
+  "l": "de",
+  "o": "VerpackDG §4"
+ },
+ "DE-VERPACKDG-REG": {
+  "l": "de",
+  "o": "VerpackDG §6"
+ },
+ "DE-VERPACKDG-SYSTEM": {
+  "l": "de",
+  "o": "VerpackDG §7"
+ },
+ "DE-VERPACKDG-VOLL": {
+  "l": "de",
+  "o": "VerpackDG §10"
+ },
+ "ES-BATERIA-RII": {
+  "l": "es",
+  "o": "Real Decreto 106/2008 — pilas y acumuladores, RII-PyA"
+ },
+ "ES-ENVASE-COMERCIAL": {
+  "l": "es",
+  "o": "Real Decreto 1055/2022 — envases comerciales e industriales"
+ },
+ "ES-ENVASE-DECL": {
+  "l": "es",
+  "o": "Real Decreto 1055/2022 — declaración anual de envases"
+ },
+ "ES-ENVASE-RPP": {
+  "l": "es",
+  "o": "Real Decreto 1055/2022 — envases y residuos de envases (RPP)"
+ },
+ "ES-RAEE-NUM": {
+  "l": "es",
+  "o": "Real Decreto 110/2015 — residuos de aparatos eléctricos y electrónicos — número de registro en facturas y documentos"
+ },
+ "ES-RAEE-RAPP": {
+  "l": "es",
+  "o": "Real Decreto 110/2015 — residuos de aparatos eléctricos y electrónicos — declaración trimestral"
+ },
+ "ES-RAEE-RII": {
+  "l": "es",
+  "o": "Real Decreto 110/2015 — residuos de aparatos eléctricos y electrónicos — RII-AEE, registro de productores"
+ },
+ "ES-REP-REPRESENTANTE": {
+  "l": "es",
+  "o": "Real Decreto 1055/2022 — representante autorizado en España"
+ },
+ "EU-AI-ACT": {
+  "l": "en",
+  "o": "Regulation (EU) 2024/1689 — Artificial Intelligence Act"
+ },
+ "EU-BATT-REG": {
+  "l": "en",
+  "o": "Regulation (EU) 2023/1542 — Batteries Regulation"
+ },
+ "EU-CBAM": {
+  "l": "en",
+  "o": "Regulation (EU) 2023/956 — Carbon Border Adjustment Mechanism"
+ },
+ "EU-GDPR": {
+  "l": "en",
+  "o": "Regulation (EU) 2016/679 — General Data Protection Regulation"
+ },
+ "EU-GPSR": {
+  "l": "en",
+  "o": "Regulation (EU) 2023/988 — General Product Safety Regulation"
+ },
+ "EU-PPWR": {
+  "l": "en",
+  "o": "Regulation (EU) 2025/40 — Packaging and Packaging Waste Regulation"
+ },
+ "EU-RED": {
+  "l": "en",
+  "o": "Directive 2014/53/EU — Radio Equipment Directive"
+ },
+ "EU-TARIC": {
+  "l": "en",
+  "o": "Council Regulation (EEC) No 2658/87 — TARIC / Common Customs Tariff"
+ },
+ "FI-BATT": {
+  "l": "fi",
+  "o": "jätelaki 646/2011, §101 ja §48(1)4"
+ },
+ "FI-PACK": {
+  "l": "fi",
+  "o": "jätelaki 646/2011, §101 ja §48(1)6"
+ },
+ "FI-WEEE": {
+  "l": "fi",
+  "o": "jätelaki 646/2011, §101 ja §48(1)3"
+ },
+ "FR-BATTERIE-EPR": {
+  "l": "fr",
+  "o": "Code de l'environnement art. L.541-10-1, 6° — filière batteries et accumulateurs"
+ },
+ "FR-DEEE-EPR": {
+  "l": "fr",
+  "o": "Code de l'environnement art. L.541-10-1, 5° — filière DEEE"
+ },
+ "FR-EMBALLAGE-EPR": {
+  "l": "fr",
+  "o": "Code de l'environnement art. L.541-10-1, 1° — filière emballages ménagers et papiers graphiques"
+ },
+ "FR-EPR-TRANSFER": {
+  "l": "fr",
+  "o": "Code de l'environnement art. L.541-10 — transfert collectif des obligations"
+ },
+ "FR-IDU": {
+  "l": "fr",
+  "o": "Code de l'environnement art. L.541-10-13 — identifiant unique (IDU)"
+ },
+ "FR-IDU-BUYER": {
+  "l": "fr",
+  "o": "Code de l'environnement art. R.541-174 — communication de l'IDU à l'acheteur"
+ },
+ "FR-IDU-DISPLAY": {
+  "l": "fr",
+  "o": "Code de l'environnement art. R.541-173 — mention de l'IDU"
+ },
+ "FR-PLATEFORME": {
+  "l": "fr",
+  "o": "Code de l'environnement art. L.541-10-9 — vérification de l'IDU par les plateformes"
+ },
+ "FR-REP-MANDA": {
+  "l": "fr",
+  "o": "Code de l'environnement art. L.541-10-4 — mandataire d'un producteur étranger"
+ },
+ "FR-TRIMAN": {
+  "l": "fr",
+  "o": "Code de l'environnement art. L.541-9-3 — signalétique Triman et info-tri"
+ },
+ "FR-TRIMAN-DECRET": {
+  "l": "fr",
+  "o": "Décret n° 2021-835 — modalités de la signalétique Triman"
+ },
+ "GB-BATT": {
+  "l": "en",
+  "o": "Batteries and Accumulators (Placing on the Market) Regulations 2008 (SI 2008/2164)"
+ },
+ "GB-BATT-WASTE": {
+  "l": "en",
+  "o": "Waste Batteries and Accumulators Regulations 2009 (SI 2009/890)"
+ },
+ "GB-CE-RECOG": {
+  "l": "en",
+  "o": "Product Regulation and Metrology etc. (Amendment) Regulations 2024 (SI 2024/696) — CE recognition"
+ },
+ "GB-PRMA": {
+  "l": "en",
+  "o": "Product Regulation and Metrology Act 2025"
+ },
+ "GB-REACH": {
+  "l": "en",
+  "o": "REACH etc. (Amendment etc.) (EU Exit) Regulations 2019 (SI 2019/758)"
+ },
+ "GB-UKCA-EE": {
+  "l": "en",
+  "o": "Electrical Equipment (Safety) Regulations 2016 (SI 2016/1101)"
+ },
+ "GB-UKCA-EMC": {
+  "l": "en",
+  "o": "Electromagnetic Compatibility Regulations 2016 (SI 2016/1091)"
+ },
+ "GB-UKCA-RED": {
+  "l": "en",
+  "o": "Radio Equipment Regulations 2017 (SI 2017/1206)"
+ },
+ "GB-WEEE": {
+  "l": "en",
+  "o": "Waste Electrical and Electronic Equipment Regulations 2013 (SI 2013/3113)"
+ },
+ "GLOBAL-INCOTERM": {
+  "l": "en",
+  "o": "ICC Incoterms® 2020"
+ },
+ "GR-PACK": {
+  "l": "el",
+  "o": "Ν. 4819/2021, άρθ. 11 §5 και άρθ. 14 (ΕΜΠΑ)"
+ },
+ "ID-SDPPI": {
+  "l": "id",
+  "o": "Peraturan Menteri Komunikasi dan Informatika — sertifikasi perangkat telekomunikasi"
+ },
+ "ID-SDPPI-RLAN": {
+  "l": "id",
+  "o": "Sertifikasi perangkat WLAN — standar teknis Komdigi"
+ },
+ "ID-SNI-AV": {
+  "l": "id",
+  "o": "SNI wajib perangkat audio video — Permenperin"
+ },
+ "ID-SNI-BATT": {
+  "l": "id",
+  "o": "SNI wajib baterai primer — Permenperin"
+ },
+ "ID-SNI-ESDM": {
+  "l": "id",
+  "o": "SNI wajib produk ketenagalistrikan dan tanda SNI — Kementerian ESDM"
+ },
+ "IE-BATT": {
+  "l": "en",
+  "o": "European Union (Batteries and Accumulators) Regulations 2014 (S.I. No. 283 of 2014), reg. 17"
+ },
+ "IE-PACK": {
+  "l": "en",
+  "o": "European Union (Packaging) Regulations 2014 (S.I. No. 282 of 2014), reg. 13"
+ },
+ "IE-WEEE": {
+  "l": "en",
+  "o": "European Union (Waste Electrical and Electronic Equipment) Regulations 2014 (S.I. No. 149 of 2014), reg. 10(5)"
+ },
+ "IN-BIS": {
+  "l": "en",
+  "o": "Compulsory Registration Scheme (CRS) under the BIS Act 2016 — MeitY electronics order"
+ },
+ "IN-DGFT": {
+  "l": "en",
+  "o": "Foreign Trade (Development and Regulation) Act, 1992 — Foreign Trade Policy and IEC"
+ },
+ "IN-SCOMET": {
+  "l": "en",
+  "o": "SCOMET list — Appendix 3 to Schedule 2 of ITC (HS) Classifications"
+ },
+ "IN-TARIFF": {
+  "l": "en",
+  "o": "Customs Tariff Act, 1975 — basic customs duty and social welfare surcharge"
+ },
+ "IT-BATTERIE-OLD": {
+  "l": "it",
+  "o": "D.Lgs. 188/2008 — registro storico, regime transitorio"
+ },
+ "IT-BATTERIE-REG": {
+  "l": "it",
+  "o": "D.Lgs. 188/2008 — pile e accumulatori (registro produttori)"
+ },
+ "IT-CONAI": {
+  "l": "it",
+  "o": "D.Lgs. 152/2006, art. 224 — adesione al CONAI"
+ },
+ "IT-CONAI-CAC": {
+  "l": "it",
+  "o": "D.Lgs. 152/2006 — contributo ambientale CONAI (CAC)"
+ },
+ "IT-RAEE-DIST": {
+  "l": "it",
+  "o": "D.Lgs. 14 marzo 2014, n. 49 — RAEE — vendita a distanza"
+ },
+ "IT-RAEE-INFO": {
+  "l": "it",
+  "o": "D.Lgs. 14 marzo 2014, n. 49 — RAEE — trasmissione dati al Registro"
+ },
+ "IT-RAEE-REG": {
+  "l": "it",
+  "o": "D.Lgs. 14 marzo 2014, n. 49 — RAEE — Registro nazionale AEE"
+ },
+ "IT-RENAP": {
+  "l": "it",
+  "o": "RENAP — Registro nazionale produttori (D.Lgs. 152/2006 e DM 2023)"
+ },
+ "JP-DENPA": {
+  "l": "ja",
+  "o": "電波法（昭和25年法律第131号） 第38条の2（技術基準適合証明）"
+ },
+ "JP-DENPA-MARK": {
+  "l": "ja",
+  "o": "電波法（昭和25年法律第131号） 第38条の7（技適マークの表示）"
+ },
+ "JP-ENERGY": {
+  "l": "ja",
+  "o": "エネルギーの使用の合理化等に関する法律（昭和54年法律第49号）— トップランナー基準"
+ },
+ "JP-HOMELAND": {
+  "l": "ja",
+  "o": "電波法（昭和25年法律第131号） 第38条の2の2（特定無線設備）"
+ },
+ "JP-PSE": {
+  "l": "ja",
+  "o": "電気用品安全法（昭和36年法律第234号） 第10条（表示）"
+ },
+ "JP-PSE-INSPECT": {
+  "l": "ja",
+  "o": "電気用品安全法（昭和36年法律第234号） 第9条（適合性検査）"
+ },
+ "JP-PSE-SALE": {
+  "l": "ja",
+  "o": "電気用品安全法（昭和36年法律第234号）"
+ },
+ "JP-RADIO-LIC": {
+  "l": "ja",
+  "o": "電波法（昭和25年法律第131号） 第4条・第5条（無線局の免許）"
+ },
+ "JP-RECYCLE": {
+  "l": "ja",
+  "o": "資源の有効な利用の促進に関する法律（平成3年法律第48号）"
+ },
+ "KR-EMC": {
+  "l": "ko",
+  "o": "전파법 제58조의2（전자파 적합성）"
+ },
+ "KR-KC-CERT": {
+  "l": "ko",
+  "o": "전기용품 및 생활용품 안전관리법 제5조（안전인증）"
+ },
+ "KR-KC-MARK": {
+  "l": "ko",
+  "o": "전기용품 및 생활용품 안전관리법 제9조·제10조（안전인증표시 및 표시 없는 제품 판매금지）"
+ },
+ "KR-KC-SAFETY": {
+  "l": "ko",
+  "o": "전기용품 및 생활용품 안전관리법 제15조（안전확인）"
+ },
+ "KR-KC-SDOC": {
+  "l": "ko",
+  "o": "전기용품 및 생활용품 안전관리법（공급자적합성확인）"
+ },
+ "KR-RECYCLE": {
+  "l": "ko",
+  "o": "자원의 절약과 재활용촉진에 관한 법률（생산자책임재활용）"
+ },
+ "KR-RRA": {
+  "l": "ko",
+  "o": "전파법 제58조의2（적합성평가）"
+ },
+ "KR-RRA-REG": {
+  "l": "ko",
+  "o": "전파법（무선설비 등록）"
+ },
+ "MX-IMPORT-REG": {
+  "l": "es",
+  "o": "Padrón de Importadores — Reglamento General de la Ley Aduanera"
+ },
+ "MX-NOM-CELL": {
+  "l": "es",
+  "o": "NOM de telefonía móvil — requisitos de conformidad 2026"
+ },
+ "MX-NOM001": {
+  "l": "es",
+  "o": "NOM-001-SCFI-2018 — Aparatos electrodomésticos, requisitos de seguridad"
+ },
+ "MX-NOM024": {
+  "l": "es",
+  "o": "NOM-024-SCFI-2013 — Información comercial para productos electrónicos"
+ },
+ "NL-BATTERIJ-REG": {
+  "l": "nl",
+  "o": "Regeling batterijen en accu's (BWBR0053099) — art. VIII, Verordening (EU) 2023/1542"
+ },
+ "NL-UPV-INNAME": {
+  "l": "nl",
+  "o": "Besluit UPV (BWBR0044197) — inname- en systeemplicht"
+ },
+ "NL-UPV-MELD": {
+  "l": "nl",
+  "o": "Besluit UPV (BWBR0044197, Uitgebreide Producentenverantwoordelijkheid) — meldplicht"
+ },
+ "NL-VERPAKKING-MELD": {
+  "l": "nl",
+  "o": "Regeling verpakking en verpakkingsafval (BWBR0035711) — meldplicht"
+ },
+ "NL-VERPAKKING-RAPPORT": {
+  "l": "nl",
+  "o": "Regeling verpakking en verpakkingsafval (BWBR0035711) — milieurapportage"
+ },
+ "NL-WEEE-RAPPORT": {
+  "l": "nl",
+  "o": "Regeling afgedankte elektrische en elektronische apparatuur (BWBR0034782) — jaarlijkse rapportage"
+ },
+ "NL-WEEE-REG": {
+  "l": "nl",
+  "o": "Regeling afgedankte elektrische en elektronische apparatuur (BWBR0034782) — registratie bij NWR"
+ },
+ "PL-BATERIE-BDO": {
+  "l": "pl",
+  "o": "ustawa z dnia 14 grudnia 2012 r. o odpadach — BDO dla wprowadzających baterie i akumulatory"
+ },
+ "PL-BDO": {
+  "l": "pl",
+  "o": "ustawa z dnia 14 grudnia 2012 r. o odpadach — BDO (art. 50)"
+ },
+ "PL-BDO-NR": {
+  "l": "pl",
+  "o": "ustawa z dnia 14 grudnia 2012 r. o odpadach — BDO (art. 50)"
+ },
+ "PL-BDO-SPRAWOZDANIE": {
+  "l": "pl",
+  "o": "ustawa z dnia 14 grudnia 2012 r. o odpadach — BDO (art. 50)"
+ },
+ "PL-BDO-ZMIANA": {
+  "l": "pl",
+  "o": "ustawa z dnia 14 grudnia 2012 r. o odpadach — BDO (art. 50)"
+ },
+ "PL-PAKOWANIE-BDO": {
+  "l": "pl",
+  "o": "ustawa z dnia 14 grudnia 2012 r. o odpadach — BDO dla wprowadzających opakowania"
+ },
+ "PL-ZSEE-BDO": {
+  "l": "pl",
+  "o": "ustawa z dnia 14 grudnia 2012 r. o odpadach — BDO dla wprowadzających sprzęt elektryczny i elektroniczny"
+ },
+ "PL-ZSEE-FIN": {
+  "l": "pl",
+  "o": "ustawa o ZSEE — zabezpieczenie finansowe"
+ },
+ "RU-EAC-EMC": {
+  "l": "ru",
+  "o": "ТР ТС 020/2011 — Электромагнитная совместимость технических средств"
+ },
+ "RU-EAC-LVD": {
+  "l": "ru",
+  "o": "ТР ТС 004/2011 — О безопасности низковольтного оборудования"
+ },
+ "RU-EAC-MARK": {
+  "l": "ru",
+  "o": "Решение Комиссии ТС № 711 — знак ЕАС"
+ },
+ "RU-EAC-ROHS": {
+  "l": "ru",
+  "o": "ТР ЕАЭС 037/2016 — Об ограничении применения опасных веществ"
+ },
+ "SA-BATT": {
+  "l": "en",
+  "o": "SASO Technical Regulation — Electrical Batteries"
+ },
+ "SA-LVE": {
+  "l": "en",
+  "o": "SASO Technical Regulation — Low Voltage Electrical Equipment"
+ },
+ "SA-ROHS": {
+  "l": "en",
+  "o": "SASO Technical Regulation — Restriction of Hazardous Substances"
+ },
+ "SA-SABER": {
+  "l": "en",
+  "o": "SABER platform — Product Certificate of Conformity (PCoC) and Shipment CoC"
+ },
+ "SA-TELECOM": {
+  "l": "en",
+  "o": "SASO/CITC Technical Regulation — Telecommunications Equipment"
+ },
+ "SE-BATT": {
+  "l": "sv",
+  "o": "förordning (2025:813) om batterier — 9–11 §"
+ },
+ "SE-PACK": {
+  "l": "sv",
+  "o": "förordning (2018:1463) om producentansvar för förpackningar — 4 kap. 5 §"
+ },
+ "SE-WEEE": {
+  "l": "sv",
+  "o": "förordning (2014:1075) om producentansvar för elutrustning — 28 §"
+ },
+ "SEA-CUSTOMS": {
+  "l": "en",
+  "o": "ASEAN Harmonised Tariff Nomenclature and national customs and conformity regimes"
+ },
+ "TH-TIS-1195": {
+  "l": "th",
+  "o": "มอก. 1195 — เครื่องใช้ไฟฟ้าเสียงและภาพ: ความปลอดภัย"
+ },
+ "TH-TIS-1529": {
+  "l": "th",
+  "o": "มอก. 1529-2561 — เครื่องปรับอากาศ: ความปลอดภัย"
+ },
+ "TH-TIS-60335": {
+  "l": "th",
+  "o": "มอก. 60335 — เครื่องใช้ไฟฟ้าในบ้าน: ความปลอดภัย"
+ },
+ "TH-TIS-ENERGY": {
+  "l": "th",
+  "o": "มอก. 2134-2565 — ประสิทธิภาพพลังงาน เครื่องปรับอากาศและตู้เย็น"
+ },
+ "TH-TISI-LAW": {
+  "l": "th",
+  "o": "พ.ร.บ. มาตรฐานผลิตภัณฑ์อุตสาหกรรม พ.ศ. 2511 (มอก. ภาคบังคับ)"
+ },
+ "TR-CE": {
+  "l": "tr",
+  "o": "CE İşareti Yönetmeliği — ürünlere CE işareti ilişkin usul ve esaslar"
+ },
+ "TR-TAREKS-BATT": {
+  "l": "tr",
+  "o": "TAREKS — Atık Pil ve Akümülatörlerin Kontrolü Yönetmeliği"
+ },
+ "TR-TAREKS-LVD": {
+  "l": "tr",
+  "o": "TAREKS — Elektrikli Ekipman Yönetmeliği (LVD) ve EMC Yönetmeliği"
+ },
+ "TR-TAREKS-RED": {
+  "l": "tr",
+  "o": "TAREKS — Telsiz ve Telekomünikasyon Terminal Ekipmanları Yönetmeliği (RED)"
+ },
+ "US-122-SUR": {
+  "l": "en",
+  "o": "Section 122 of the Trade Act of 1974 (19 U.S.C. §2132)"
+ },
+ "US-232-AUTO": {
+  "l": "en",
+  "o": "Section 232 of the Trade Expansion Act of 1962 (19 U.S.C. §1862) — automobiles and parts, 25%"
+ },
+ "US-232-CHIP": {
+  "l": "en",
+  "o": "Section 232 of the Trade Expansion Act of 1962 (19 U.S.C. §1862) — semiconductors and derivatives, 25%"
+ },
+ "US-232-POLY": {
+  "l": "en",
+  "o": "Section 232 of the Trade Expansion Act of 1962 (19 U.S.C. §1862) — polysilicon and derivatives, 15% plus minimum import price"
+ },
+ "US-232-STEEL": {
+  "l": "en",
+  "o": "Section 232 of the Trade Expansion Act of 1962 (19 U.S.C. §1862) — steel, aluminium, copper and derivatives"
+ },
+ "US-301-EXCL": {
+  "l": "en",
+  "o": "Section 301 of the Trade Act of 1974 (19 U.S.C. §2411) — product exclusions"
+ },
+ "US-301-FL": {
+  "l": "en",
+  "o": "Section 301 of the Trade Act of 1974 (19 U.S.C. §2411) — forced-labour action, 12.5%"
+ },
+ "US-301-L1": {
+  "l": "en",
+  "o": "Section 301 of the Trade Act of 1974 (19 U.S.C. §2411) — List 1, 25%"
+ },
+ "US-301-L2": {
+  "l": "en",
+  "o": "Section 301 of the Trade Act of 1974 (19 U.S.C. §2411) — List 2, 25%"
+ },
+ "US-301-L3": {
+  "l": "en",
+  "o": "Section 301 of the Trade Act of 1974 (19 U.S.C. §2411) — List 3, 25%"
+ },
+ "US-301-L4A": {
+  "l": "en",
+  "o": "Section 301 of the Trade Act of 1974 (19 U.S.C. §2411) — List 4A, 7.5%"
+ },
+ "US-301-OVER": {
+  "l": "en",
+  "o": "Section 301 of the Trade Act of 1974 (19 U.S.C. §2411) — overcapacity investigation"
+ },
+ "US-301-REVIEW": {
+  "l": "en",
+  "o": "Section 301 of the Trade Act of 1974 (19 U.S.C. §2411) — four-year review"
+ },
+ "US-AD-CVD": {
+  "l": "en",
+  "o": "Tariff Act of 1930, Title VII (19 U.S.C. §1671–1677) — anti-dumping and countervailing duty orders"
+ },
+ "US-DG-UN383": {
+  "l": "en",
+  "o": "49 CFR Parts 171–180 — lithium battery transport (UN 38.3)"
+ },
+ "US-EAR-5A002": {
+  "l": "en",
+  "o": "Export Administration Regulations — 15 CFR §742.15 / ECCN 5A002 (encryption items)"
+ },
+ "US-EAR-DEMINIMIS": {
+  "l": "en",
+  "o": "Export Administration Regulations — 15 CFR §734.4 de minimis U.S. content rule"
+ },
+ "US-ENTITY-LIST": {
+  "l": "en",
+  "o": "BIS Entity List — 15 CFR Part 744, Supplement No. 4"
+ },
+ "US-FCC-15": {
+  "l": "en",
+  "o": "47 CFR Part 15 — Radio Frequency Devices (equipment authorisation)"
+ },
+ "US-FCC-COMP": {
+  "l": "en",
+  "o": "47 CFR §2.911 / FCC Covered List — components of covered entities"
+ },
+ "US-FCC-ROUTER-BAN": {
+  "l": "en",
+  "o": "FCC Covered List — ban on foreign-produced consumer routers"
+ },
+ "US-FCC-UAS": {
+  "l": "en",
+  "o": "FCC Covered List — ban on foreign-produced unmanned aircraft systems and critical components"
+ },
+ "US-IOR": {
+  "l": "en",
+  "o": "19 CFR Part 101 / 19 U.S.C. §1484 — importer of record requirements"
+ },
+ "US-IP-337": {
+  "l": "en",
+  "o": "19 U.S.C. §1337 — Section 337 unfair import practices (exclusion orders)"
+ },
+ "US-LOWVALUE": {
+  "l": "en",
+  "o": "19 U.S.C. §1321 — de minimis entry threshold"
+ },
+ "US-NDAA-889": {
+  "l": "en",
+  "o": "John S. McCain National Defense Authorization Act for FY2019, §889 (Pub. L. 115-232)"
+ },
+ "US-OFAC-SDN": {
+  "l": "en",
+  "o": "OFAC Specially Designated Nationals and Blocked Persons List — 31 CFR Chapter V"
+ },
+ "US-PORT-SUR": {
+  "l": "en",
+  "o": "Federal Maritime Commission — carrier surcharges and terminal handling charges"
+ },
+ "US-TAR-MFN": {
+  "l": "en",
+  "o": "Harmonized Tariff Schedule of the United States (HTSUS) — MFN rates"
+ },
+ "US-UFLPA": {
+  "l": "en",
+  "o": "Uyghur Forced Labor Prevention Act (Pub. L. 117-78)"
+ },
+ "VN-ENERGY": {
+  "l": "vi",
+  "o": "Nhãn năng lượng — Nghị định 21/2011/NĐ-CP và Thông tư 36/2016/TT-BCT"
+ },
+ "VN-MIC-SDOC": {
+  "l": "vi",
+  "o": "Thông tư 02/2024/TT-BTTTT — Phụ lục II, công bố hợp quy"
+ },
+ "VN-MIC-TAC": {
+  "l": "vi",
+  "o": "Thông tư 02/2024/TT-BTTTT — Phụ lục I, chứng nhận hợp quy thiết bị"
+ },
+ "VN-QCVN101": {
+  "l": "vi",
+  "o": "QCVN 101:2020/BTTTT — pin lithium cho thiết bị cầm tay"
+ },
+ "VN-QCVN117": {
+  "l": "vi",
+  "o": "QCVN 117:2024/BTTTT — thiết bị đầu cuối và vô tuyến"
+ },
+ "VN-QCVN127": {
+  "l": "vi",
+  "o": "QCVN 127:2021/BTTTT — thiết bị đầu cuối 5G NR"
+ },
+ "VN-QCVN132": {
+  "l": "vi",
+  "o": "QCVN 132:2022/BTTTT — an toàn điện thiết bị công nghệ thông tin"
+ },
+ "VN-QCVN18": {
+  "l": "vi",
+  "o": "QCVN 18:2022/BTTTT — tương thích điện từ thiết bị vô tuyến"
+ }
+}

@@ -81,14 +81,16 @@ async function boot() {
 
   S.ruleMap = {};
   S.rules.rules.forEach((r) => { S.ruleMap[r.id] = r; });
-  const [ind, meas, evd, flg, frw] = await Promise.all([
+  const [ind, meas, evd, flg, frw, orig] = await Promise.all([
     jget("data/indicators.json").catch(() => null),
     jget("data/measures_index.json").catch(() => null),
     jget("data/evidence.json").catch(() => null),
     jget("data/flag_map.json").catch(() => null),
     jget("data/fr_watch.json").catch(() => null),
+    jget("data/rules_orig.json").catch(() => null),
   ]);
   S.frw = frw || null;
+  S.orig = orig || {};
   S.indMeta = (ind && ind.indicators) || {};
   S.indVal = (ind && ind.values) || {};
   S.measures = meas || {};
@@ -169,7 +171,8 @@ function bindMapZoom() {
     const mx = e.clientX - drag.x, my = e.clientY - drag.y;
     if (Math.abs(mx) + Math.abs(my) > 3) drag.moved = true;
     const st = get(drag.svg);
-    st.dx = drag.dx + mx;
+    const wrapW = (drag.svg.closest(".map-wrap") || drag.svg).clientWidth || 1000;
+    st.dx = Math.max(-wrapW, Math.min(wrapW, drag.dx + mx));
     st.dy = drag.dy + my;
     ST.set(drag.svg, st);
     if (!panRaf) {
@@ -461,10 +464,15 @@ function mapHTML(opts) {
     return { f: tintDark(col, w, QBASE[nm]), s: col, so: so, sw: sw, on: true };
   };
 
+  /* 陆地两侧各画一份"素面"副本（只有填充和一圈细描边，去掉三层光晕、不带交互）：
+     把地图往右拖、露出 0 经度以西时，另一端接上来的是太平洋与楚科奇，而不是一刀切直的边。 */
+  let plain = "";
   Object.keys(S.paths).forEach((iso3) => {
     const c = S.byIso[iso3];
     const k = fillOf(c);
     const d = S.paths[iso3];
+    plain += '<path d="' + d + '" fill="' + k.f + '" fill-opacity=".42" stroke="' + k.s + '" stroke-width="' +
+      Math.min(1.3, k.sw) + '" stroke-opacity="' + (k.so * .82).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>';
     if (k.on) {
       // 三层描边模拟霓虹光晕：最外极淡、中间半透、面层清晰
       g += '<path class="gl" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="4.4" stroke-opacity=".085" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>' +
@@ -501,9 +509,10 @@ function mapHTML(opts) {
       '<text x="' + (x + 4.6) + '" y="' + (y + 2.4) + '" fill="#EAFBF6" font-size="6.6" font-weight="700" ' +
       'letter-spacing=".5">' + a3 + "</text></g>";
   });
+  const ghost = (dx) => '<g transform="translate(' + dx + ',0)" pointer-events="none">' + plain + "</g>";
   return bgSVG + '<svg class="map-svg" shape-rendering="geometricPrecision" viewBox="' + vb + '" preserveAspectRatio="' +
     "xMidYMid meet" +
-    '" data-metric="' + metric + '">' + g + "</svg>";
+    '" data-metric="' + metric + '">' + g + ghost(-1000) + ghost(1000) + "</svg>";
 }
 
 function bandOf(v) {
@@ -966,9 +975,11 @@ function todayTimeline(limit) {
       const ef = it.effective_on ? String(it.effective_on).replace(/-/g, ".") + " 生效" : "生效日待定";
       const jur = it.jur || "US";
       const ds = frDS(it);
-      return '<a class="tl-i tl-fr" href="' + esc(it.url) + '" target="_blank" rel="noopener"><time>' + esc(d) +
-        "</time><em>" + esc(jur) + '</em><p><b>' + esc(it.title_cn || it.title) + "</b>" +
-        '<span class="en">' + esc(it.title) + "</span>" +
+      const full = esc(it.title_cn || it.title) + " / " + esc(it.title);
+      return '<a class="tl-i tl-fr" href="' + esc(it.url) + '" target="_blank" rel="noopener" title="' + full +
+        '"><time>' + esc(d) +
+        "</time><em>" + esc(jur) + '</em><p><b title="' + full + '">' + esc(it.title_cn || it.title) + "</b>" +
+        '<span class="en" title="' + full + '">' + esc(it.title) + "</span>" +
         '<u class="mt">' + esc(ef) + " · " + ds.dim + " " + esc(DIM[ds.dim].n) +
         ' · <i class="sc">' + ds.sev + " 分</i></u></p></a>";
     }).join("");
@@ -978,8 +989,13 @@ function todayTimeline(limit) {
     const t = d.length >= 10 ? d.slice(5, 7) + "." + d.slice(8, 10) : d;
     const href = r.source ? '<a class="tl-i tl-rl" href="' + esc(r.source) + '" target="_blank" rel="noopener">' : '<div class="tl-i">';
     const tail = r.source ? "</a>" : "</div>";
-    return href + "<time>" + esc(t) + "</time><em>" + esc(r.jur) + "</em><p>" +
-      esc(r.name) + (r.status === "expired" && r.name.indexOf("已期满") < 0 ? "（已期满）" : "") + "</p>" + tail;
+    const o = S.orig && S.orig[r.id];
+    const nm = r.name + (r.status === "expired" && r.name.indexOf("已期满") < 0 ? "（已期满）" : "");
+    const tip = esc(nm) + (o ? " / " + esc(o.o) : "");
+    const sub = o ? '<span class="og">' + esc(o.o) + "</span>" : "";
+    return href.replace('class="tl-i tl-rl"', 'class="tl-i tl-rl" title="' + tip + '"') +
+      "<time>" + esc(t) + "</time><em>" + esc(r.jur) + "</em><p>" +
+      '<b title="' + tip + '">' + esc(nm) + "</b>" + sub + "</p>" + tail;
   }).join("");
 }
 

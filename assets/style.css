@@ -813,6 +813,15 @@ b, strong { font-weight: 600; }
 /* 库内规则行也做成可点：点开跳原文 */
 .tl-i.tl-rl { text-decoration: none; color: inherit; border-radius: 7px; padding: 2px 0; transition: background .16s; }
 .tl-i.tl-rl:hover { background: rgba(255, 255, 255, .05); }
+.tl-i.tl-rl p { line-height: 1.42; min-width: 0; overflow: hidden; }
+.tl-i.tl-rl p b {
+  display: block; font-weight: 400; font-size: 12.6px; color: #D5E8F2; letter-spacing: .1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tl-i.tl-rl p .og {
+  display: block; font-size: 9.7px; color: #78909C; letter-spacing: .2px; margin-top: 1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 .tl-i.tl-rl:hover p { color: #EAF6FC; }
 .tl-i.tl-rl::after { content: "原文 ↗"; font-size: 9px; color: #5A7A76; margin-left: 4px; opacity: 0; transition: opacity .16s; }
 .tl-i.tl-rl:hover::after { opacity: 1; }
