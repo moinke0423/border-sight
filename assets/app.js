@@ -440,14 +440,14 @@ function mapHTML(opts) {
      投影与陆地一致（W1000 × H500，y=(90-lat)/180*H），所以网格和海岸线是对齐的。
      网格向四周多画 3 倍范围，配合 .map-svg{overflow:visible}：
      把地图拖出边界时，露出来的地方仍然是有经纬线的空海，不会变成一块死黑。 */
-  const STEP = 1000 / 24;
+  const STEP = 1000 / 36;
   for (let x = -1000; x <= 3000; x += STEP) {
     g += '<line x1="' + x.toFixed(1) + '" y1="-800" x2="' + x.toFixed(1) + '" y2="1300" stroke="#7CFDE6" stroke-opacity="' +
-      (Math.abs(x - 500) < 0.6 ? ".30" : ".135") + '" stroke-width=".7" pointer-events="none"/>';
+      (Math.abs(x - 500) < 0.6 ? ".34" : ".15") + '" stroke-width=".7" pointer-events="none"/>';
   }
   for (let y = -500; y <= 1000; y += STEP) {
     g += '<line x1="-1000" y1="' + y.toFixed(1) + '" x2="3000" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity="' +
-      (Math.abs(y - 250) < 0.6 ? ".30" : ".135") + '" stroke-width=".7" pointer-events="none"/>';
+      (Math.abs(y - 250) < 0.6 ? ".34" : ".15") + '" stroke-width=".7" pointer-events="none"/>';
   }
 
   // 陆地：暗填充保色相，亮描边加三层光晕，让轮廓在深底上散出淡淡的光
