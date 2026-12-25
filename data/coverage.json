@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T18:37:59+0800",
+  "generated_at": "2026-12-25T18:57:24+0800",
   "day": "2026-12-25",
   "sources": [
     {
@@ -142,13 +142,13 @@
   "totals": {
     "countries": 191,
     "daily_and_pack": 8,
-    "pack_only": 35,
+    "pack_only": 59,
     "daily_only": 0,
-    "none": 148,
+    "none": 124,
     "daily_sources": 13,
     "global_sources": 4,
-    "rules": 236,
-    "jurisdictions_with_rules": 31
+    "rules": 404,
+    "jurisdictions_with_rules": 55
   },
   "rows": [
     {
@@ -497,9 +497,225 @@
       "mode": "仅法包"
     },
     {
+      "country": "中国香港",
+      "tier": "A",
+      "jur": "HK",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "乌克兰",
+      "tier": "B",
+      "jur": "UA",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "乌兹别克斯坦",
+      "tier": "A",
+      "jur": "UZ",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "以色列",
+      "tier": "A",
+      "jur": "IL",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
       "country": "加拿大",
       "tier": "A",
       "jur": "CA",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "加纳",
+      "tier": "A",
+      "jur": "GH",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "南非",
+      "tier": "A",
+      "jur": "ZA",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "卡塔尔",
+      "tier": "A",
+      "jur": "QA",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "哈萨克斯坦",
+      "tier": "A",
+      "jur": "KZ",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "哥伦比亚",
+      "tier": "A",
+      "jur": "CO",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "坦桑尼亚",
+      "tier": "A",
+      "jur": "TZ",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "埃及",
+      "tier": "A",
+      "jur": "EG",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "塞尔维亚",
+      "tier": "A",
+      "jur": "RS",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "孟加拉国",
+      "tier": "A",
+      "jur": "BD",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "尼日利亚",
+      "tier": "A",
+      "jur": "NG",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "巴基斯坦",
+      "tier": "A",
+      "jur": "PK",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "摩洛哥",
+      "tier": "A",
+      "jur": "MA",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "斯里兰卡",
+      "tier": "A",
+      "jur": "LK",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "新加坡",
+      "tier": "A",
+      "jur": "SG",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "智利",
+      "tier": "A",
+      "jur": "CL",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "柬埔寨",
+      "tier": "A",
+      "jur": "KH",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "秘鲁",
+      "tier": "A",
+      "jur": "PE",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "缅甸",
+      "tier": "A",
+      "jur": "MM",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "肯尼亚",
+      "tier": "A",
+      "jur": "KE",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包"
+    },
+    {
+      "country": "马来西亚",
+      "tier": "A",
+      "jur": "MY",
       "daily": [],
       "daily_last": null,
       "rules": 7,
@@ -578,36 +794,9 @@
       "mode": "空缺"
     },
     {
-      "country": "中国香港",
-      "tier": "A",
-      "jur": "HK",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "中非",
       "tier": "B",
       "jur": "",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "乌克兰",
-      "tier": "B",
-      "jur": "UA",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "乌兹别克斯坦",
-      "tier": "A",
-      "jur": "UZ",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -653,15 +842,6 @@
       "country": "亚美尼亚",
       "tier": "B",
       "jur": "AM",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "以色列",
-      "tier": "A",
-      "jur": "IL",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -785,15 +965,6 @@
       "mode": "空缺"
     },
     {
-      "country": "加纳",
-      "tier": "A",
-      "jur": "GH",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "加蓬",
       "tier": "B",
       "jur": "GA",
@@ -821,27 +992,9 @@
       "mode": "空缺"
     },
     {
-      "country": "南非",
-      "tier": "A",
-      "jur": "ZA",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "博茨瓦纳",
       "tier": "B",
       "jur": "BW",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "卡塔尔",
-      "tier": "A",
-      "jur": "QA",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -914,24 +1067,6 @@
       "country": "吉布提",
       "tier": "B",
       "jur": "DJ",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "哈萨克斯坦",
-      "tier": "A",
-      "jur": "KZ",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "哥伦比亚",
-      "tier": "A",
-      "jur": "CO",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -1028,24 +1163,6 @@
       "mode": "空缺"
     },
     {
-      "country": "坦桑尼亚",
-      "tier": "A",
-      "jur": "TZ",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "埃及",
-      "tier": "A",
-      "jur": "EG",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "埃塞俄比亚",
       "tier": "A",
       "jur": "ET",
@@ -1076,15 +1193,6 @@
       "country": "塞内加尔",
       "tier": "B",
       "jur": "SN",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "塞尔维亚",
-      "tier": "A",
-      "jur": "RS",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -1145,15 +1253,6 @@
       "mode": "空缺"
     },
     {
-      "country": "孟加拉国",
-      "tier": "A",
-      "jur": "BD",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "安哥拉",
       "tier": "A",
       "jur": "AO",
@@ -1190,15 +1289,6 @@
       "mode": "空缺"
     },
     {
-      "country": "尼日利亚",
-      "tier": "A",
-      "jur": "NG",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "尼日尔",
       "tier": "B",
       "jur": "NE",
@@ -1229,15 +1319,6 @@
       "country": "巴哈马",
       "tier": "B",
       "jur": "BS",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "巴基斯坦",
-      "tier": "A",
-      "jur": "PK",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -1343,15 +1424,6 @@
       "mode": "空缺"
     },
     {
-      "country": "摩洛哥",
-      "tier": "A",
-      "jur": "MA",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "摩纳哥",
       "tier": "B",
       "jur": "",
@@ -1379,24 +1451,6 @@
       "mode": "空缺"
     },
     {
-      "country": "斯里兰卡",
-      "tier": "A",
-      "jur": "LK",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "新加坡",
-      "tier": "A",
-      "jur": "SG",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "新西兰",
       "tier": "A",
       "jur": "NZ",
@@ -1406,27 +1460,9 @@
       "mode": "空缺"
     },
     {
-      "country": "智利",
-      "tier": "A",
-      "jur": "CL",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "朝鲜",
       "tier": "B",
       "jur": "",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "柬埔寨",
-      "tier": "A",
-      "jur": "KH",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -1613,15 +1649,6 @@
       "mode": "空缺"
     },
     {
-      "country": "秘鲁",
-      "tier": "A",
-      "jur": "PE",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "突尼斯",
       "tier": "B",
       "jur": "TN",
@@ -1658,27 +1685,9 @@
       "mode": "空缺"
     },
     {
-      "country": "缅甸",
-      "tier": "A",
-      "jur": "MM",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
       "country": "老挝",
       "tier": "A",
       "jur": "LA",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "肯尼亚",
-      "tier": "A",
-      "jur": "KE",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -1841,15 +1850,6 @@
       "country": "马拉维",
       "tier": "B",
       "jur": "MW",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺"
-    },
-    {
-      "country": "马来西亚",
-      "tier": "A",
-      "jur": "MY",
       "daily": [],
       "daily_last": null,
       "rules": 0,

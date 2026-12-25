@@ -1494,3 +1494,4 @@ b, strong { font-weight: 600; }
 .cov-wrap { max-height: 316px; overflow-y: auto; margin-top: 8px; border-radius: 10px;
   scrollbar-width: thin; scrollbar-color: rgba(124,253,230,.4) rgba(255,255,255,.05); }
 .cov-wrap .tb { margin-top: 0; }
+.cty-tail { padding: 10px 8px 4px; font-size: 10px; color: var(--mute); letter-spacing: .4px; text-align: center; }

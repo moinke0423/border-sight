@@ -1078,35 +1078,25 @@ function renderCountryPage() {
   $("#ctySearch").addEventListener("input", (e) => drawCtyList(e.target.value.trim()));
 }
 
-let ctySeq = 0;
 function drawCtyList(q) {
-  const seq = ++ctySeq;
   const box = $("#ctyList");
   if (!box) return;
+  /* 一次画完：190 行同步落表，不靠逐帧补行，避免列表画到一半停住、
+     下面留一大片空白。榜单整体可滚，滚到底还有一截余量，看得出后面还有。 */
   const list = S.snap.countries
     .slice()
     .sort((a, b) => (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score));
-  const filt = list.filter((c) => !q || c.country.includes(q) || (S.iso[c.country] || "").toLowerCase().includes(q.toLowerCase()));
-  box.innerHTML = "";
-  /* 流式：每帧补 45 行，190 个国家分四帧落完，输入搜索时不阻塞键盘 */
-  let i = 0;
-  const step = () => {
-    if (seq !== ctySeq) return;
-    const end = Math.min(i + 45, filt.length);
-    let s = "";
-    for (; i < end; i++) {
-      const c = filt[i];
-      s += '<div class="cty-i" data-c="' + esc(c.country) + '"><span class="nm">' + flagImg(c.country) + "<b>" + esc(c.country) +
-        "</b><small>" + esc(S.iso[c.country] || "") + "</small></span>" +
-        '<span class="sc" style="color:' + bandColor(c.band) + '">' + num(c.score) + "</span></div>";
-    }
-    box.insertAdjacentHTML("beforeend", s);
-    if (i < filt.length) requestAnimationFrame(step);
-    else if (curCty) {
-      box.querySelectorAll(".cty-i").forEach((el) => el.classList.toggle("on", el.dataset.c === curCty));
-    }
-  };
-  step();
+  const ql = q.toLowerCase();
+  const filt = list.filter((c) => !q || c.country.includes(q) || (S.iso[c.country] || "").toLowerCase().includes(ql));
+  let h = "";
+  filt.forEach((c, idx) => {
+    h += '<div class="cty-i' + (curCty === c.country ? " on" : "") + '" data-c="' + esc(c.country) + '">' +
+      '<span class="nm">' + flagImg(c.country) + "<b>" + esc(c.country) +
+      "</b><small>" + esc(S.iso[c.country] || "") + "</small></span>" +
+      '<span class="sc" style="color:' + bandColor(c.band) + '">' + num(c.score) + "</span></div>";
+  });
+  box.innerHTML = h + '<div class="cty-tail">' + filt.length + " / " + S.snap.countries.length +
+    " 关境 · 按综合分从高到低，缺维的不入榜</div>";
 }
 
 let curCty = null;
