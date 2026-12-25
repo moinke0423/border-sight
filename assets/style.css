@@ -411,7 +411,7 @@ b, strong { font-weight: 600; }
 
 /* 卡片各自主色：描边色对 + 卡内渐变光色对 */
 .ov-1 > .card:first-child { --tint: 0, 255, 163; --tint2: 0, 198, 255; --ti: .16;
-  --ea: rgba(255, 106, 0, .54); --eb: rgba(0, 255, 163, .42); --eg: rgba(255, 140, 60, .13); }
+  --ea: rgba(0, 255, 163, .62); --eb: rgba(0, 198, 255, .34); --eg: rgba(0, 255, 163, .16); }
 .ov-side { --tint: 0, 198, 255; --tint2: 255, 210, 74; --ti: .16;
   --ea: rgba(0, 198, 255, .40); --eb: rgba(255, 210, 74, .22); --eg: rgba(0, 198, 255, .12); }
 .ov-2 > .card:nth-child(1) { --tint: 255, 179, 71; --tint2: 255, 210, 74; --ti: .30;
@@ -725,6 +725,7 @@ b, strong { font-weight: 600; }
 /* 地图页的七个维度按钮：文字与描边按各自维度色，未选中也有淡彩边和一圈绕行的光 */
 .pill[style*="--pc"] {
   position: relative; overflow: hidden; isolation: isolate;
+  transition: transform .18s var(--ease), box-shadow .2s, background .2s, color .2s, border-color .2s;
   color: color-mix(in srgb, var(--pc) 84%, #E6F2EE);
   border-color: color-mix(in srgb, var(--pc) 66%, transparent);
   background: color-mix(in srgb, var(--pc) 14%, rgba(255, 255, 255, .02));
@@ -748,10 +749,14 @@ b, strong { font-weight: 600; }
   100% { transform: translateX(360%); opacity: 0; }
 }
 .pill[style*="--pc"]:hover {
-  color: color-mix(in srgb, var(--pc) 88%, #FFFFFF);
-  border-color: color-mix(in srgb, var(--pc) 70%, transparent);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--pc) 26%, transparent),
-              inset 0 0 0 1px color-mix(in srgb, var(--pc) 30%, transparent);
+  color: color-mix(in srgb, var(--pc) 96%, #FFFFFF);
+  border-color: color-mix(in srgb, var(--pc) 82%, transparent);
+  background: color-mix(in srgb, var(--pc) 22%, rgba(255, 255, 255, .03));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--pc) 40%, transparent),
+              0 0 34px color-mix(in srgb, var(--pc) 20%, transparent),
+              inset 0 0 0 1.5px color-mix(in srgb, var(--pc) 40%, transparent);
+  transform: scale(1.05) translateY(-.5px);
+  z-index: 3;
 }
 .pill[style*="--pc"].on {
   color: #061A16;
@@ -793,7 +798,7 @@ b, strong { font-weight: 600; }
 .tl-i.tl-fr { text-decoration: none; border-radius: 7px; padding: 3px 0; transition: background .16s; }
 .tl-i.tl-fr em { color: #7BD2F0; text-shadow: 0 0 8px rgba(123, 210, 240, .45); }
 .tl-i.tl-fr p { color: #C9DEEA; line-height: 1.55; }
-.tl-i.tl-fr p b { display: block; font-weight: 600; color: #DCEFF7; }
+.tl-i.tl-fr p b { display: block; font-weight: 400; font-size: 12.6px; letter-spacing: 0; color: #D5E8F2; }
 .tl-i.tl-fr p .en {
   display: block; font-size: 10.5px; color: #7E97A3; margin-top: 1px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -838,8 +843,19 @@ b, strong { font-weight: 600; }
 .radar-legend .rl-track i {
   display: block; height: 100%; border-radius: 5px; position: relative;
   transition: width .8s var(--ease);
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .35));
-  opacity: .92;
+  /* 三层：横向从深到亮、竖向顶部高光与底部倒影，外面再罩一圈同色光晕 */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .40) 0%, rgba(255, 255, 255, .06) 26%, rgba(0, 0, 0, .38) 96%),
+    linear-gradient(90deg, color-mix(in srgb, var(--c) 62%, #05100E) 0%, var(--c) 62%, color-mix(in srgb, var(--c) 92%, #FFFFFF) 100%);
+  box-shadow:
+    0 0 10px color-mix(in srgb, var(--c) 52%, transparent),
+    0 0 22px color-mix(in srgb, var(--c) 30%, transparent),
+    inset 0 -1px 2px rgba(0, 0, 0, .45),
+    inset 0 1px 0 rgba(255, 255, 255, .30);
+}
+.radar-legend .rl-track i::before {
+  content: ""; position: absolute; inset: 0; border-radius: 5px; pointer-events: none;
+  box-shadow: inset 0 0 8px color-mix(in srgb, var(--c) 40%, transparent);
 }
 /* 条身本身带一层自下而上的同色渐变与底部倒影，不再是一块实心色板 */
 .radar-legend .rl-track i::before {
@@ -849,9 +865,41 @@ b, strong { font-weight: 600; }
 .radar-legend .rl-track i::after {
   content: ""; position: absolute; inset: 0; border-radius: 5px; pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .04) 22%, rgba(255, 255, 255, 0) 46%,
-      rgba(255, 255, 255, .0) 78%, rgba(255, 255, 255, .07) 100%),
-    radial-gradient(110% 200% at 1% 44%, rgba(255, 255, 255, .13), rgba(255, 255, 255, 0) 42%);
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .02) 20%, rgba(255, 255, 255, 0) 44%,
+      rgba(255, 255, 255, .0) 76%, rgba(255, 255, 255, .06) 100%),
+    radial-gradient(90% 180% at 2% 40%, rgba(255, 255, 255, .10), rgba(255, 255, 255, 0) 38%);
+}
+/* 国家页「风险画像」：雷达右侧摘要 + 本国与全球均值六行对照 */
+.prof-wrap { display: grid; grid-template-columns: 204px 1fr; gap: 14px; align-items: center; }
+.prof-radar { min-width: 0; }
+.prof-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.prof-big { display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+.prof-big b { font-size: 28px; font-weight: 800; line-height: 1; letter-spacing: -.5px; }
+.prof-big span { font-size: 10.5px; color: var(--mute); letter-spacing: .5px; }
+.prof-kv {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  font-size: 10.5px; color: var(--mute); padding-bottom: 4px;
+  border-bottom: 1px dashed rgba(255, 255, 255, .07);
+}
+.prof-kv b { font-size: 11.5px; color: #E7F6FA; font-family: var(--mono); white-space: nowrap; }
+.prof-cmp {
+  margin-top: 12px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .07);
+  display: flex; flex-direction: column; gap: 7px;
+}
+.pc-h { display: grid; grid-template-columns: 34px 1fr 42px 40px; gap: 8px; font-size: 9.5px; color: #6E8A8C; letter-spacing: .3px; }
+.pc-row { display: grid; grid-template-columns: 34px 1fr 42px 40px; gap: 8px; align-items: center; font-size: 11px; }
+.pc-l { color: var(--mute); }
+.pc-track { position: relative; height: 15px; border-radius: 4px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); }
+.pc-track i { position: absolute; left: 0; top: 2px; height: 6px; border-radius: 3px; box-shadow: 0 0 8px rgba(124, 253, 230, .16); }
+.pc-track u {
+  position: absolute; left: 0; bottom: 2px; height: 4px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .22) 0 3px, rgba(255, 255, 255, .10) 3px 6px);
+}
+.pc-row b { text-align: right; font-family: var(--mono); font-size: 11.5px; color: #E7F6FA; }
+.pc-row em { text-align: right; font-style: normal; font-family: var(--mono); font-size: 10.5px; }
+.prof-foot {
+  display: flex; justify-content: space-between; gap: 8px; margin-top: 9px; padding-top: 7px;
+  font-size: 10.5px; color: var(--mute); border-top: 1px dashed rgba(255, 255, 255, .06);
 }
 /* 雷达底部：最强 / 最弱 两端对齐 */
 .rd-foot {

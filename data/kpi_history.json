@@ -1,0 +1,47 @@
+{
+ "updated_at": "2026-12-25T10:10:31+0800",
+ "today": "2026-12-25",
+ "note": "每条都取自当日快照与法条生效日，没有模拟值",
+ "points": [
+  {
+   "date": "2026-12-19",
+   "ver": "1.2",
+   "n_total": 190,
+   "coverage": 190,
+   "hits": 612,
+   "complete": 178,
+   "global": 63.5,
+   "moves": 1
+  },
+  {
+   "date": "2026-12-20",
+   "ver": "1.14",
+   "n_total": 190,
+   "coverage": 190,
+   "hits": 789,
+   "complete": 178,
+   "global": 63.8,
+   "moves": 1
+  },
+  {
+   "date": "2026-12-23",
+   "ver": "1.14",
+   "n_total": 190,
+   "coverage": 190,
+   "hits": 789,
+   "complete": 178,
+   "global": 63.8,
+   "moves": 1
+  },
+  {
+   "date": "2026-12-25",
+   "ver": "1.14",
+   "n_total": 190,
+   "coverage": 190,
+   "hits": 785,
+   "complete": 178,
+   "global": 63.7,
+   "moves": 9
+  }
+ ]
+}

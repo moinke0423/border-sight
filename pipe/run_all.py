@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""总调度：抓取、解析、比对、编译、重算、发布，依次跑六步。
+"""总调度：抓取、解析、比对、编译、重算、发布、公报、KPI 历史，依次跑八步。
 
 返回码
   0  六步全过，可以提交
@@ -27,6 +27,7 @@ STEPS = [
     ("score", "重算"),
     ("publish", "发布"),
     ("watch_fr", "联邦公报"),
+    ("build_kpi", "KPI 历史"),
 ]
 
 
@@ -43,7 +44,7 @@ def main():
             print("停在【%s】第 %s 步，返回码 %s，不提交" % (name, mod, rc))
             return rc
         print("  第 %s 步 %s 完成，%ss" % (STEPS.index((mod, name)) + 1, name, used))
-    print("七步全过，用时 %ss" % round(time.time() - started, 1))
+    print("%s 步全过，用时 %ss" % (len(STEPS), round(time.time() - started, 1)))
     print("=" * 46)
     return 0
 

@@ -46,7 +46,7 @@ document.addEventListener("error", function (e) {
 }, true);
 
 /* ── 数据载入 ── */
-const DATA_V = "2.0";
+const DATA_V = "2.1";
 async function jget(p) {
   const u = p + (p.indexOf("?") >= 0 ? "&" : "?") + "v=" + DATA_V;
   const r = await fetch(u, { cache: "force-cache" });
@@ -56,12 +56,13 @@ async function jget(p) {
 
 async function boot() {
   try {
-    const [snap, paths, dots, iso, prod, cfg, rules, health, chg] = await Promise.all([
+    const [snap, paths, dots, iso, prod, cfg, rules, health, chg, hist] = await Promise.all([
       jget("data/snapshot.json"), jget("data/world_paths.json"), jget("data/world_dots.json"),
       jget("data/iso_map.json"), jget("data/products.json"), jget("data/scoring_config.json"),
       jget("data/rules_meta.json"), jget("data/health.json"), jget("data/changelog.json"),
+      jget("data/kpi_history.json").catch(() => ({ points: [] })),
     ]);
-    Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg });
+    Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg, hist });
   } catch (e) {
     document.querySelector(".views").innerHTML =
       '<div class="card"><div class="empty">数据文件未能载入：' + esc(e.message) +
@@ -326,9 +327,11 @@ function sparkSVG(vals, color) {
   const w = 220, h = 34, pad = 3;
   const min = Math.min(...vals), max = Math.max(...vals);
   const span = max - min || 1;
+  /* 全平序列（比如覆盖国家连续几天都是 190）画在中间高度，不然会贴在底边上像一条误画的线 */
+  const flat = max === min;
   const pts = vals.map((v, i) => [
     pad + (i * (w - pad * 2)) / (vals.length - 1),
-    h - pad - ((v - min) / span) * (h - pad * 2),
+    flat ? h / 2 : h - pad - ((v - min) / span) * (h - pad * 2),
   ]);
   const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
   const area = d + "L" + (w - pad) + " " + h + "L" + pad + " " + h + "Z";
@@ -337,29 +340,17 @@ function sparkSVG(vals, color) {
     '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="' + color + '" stop-opacity=".42"/>' +
     '<stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
-    '<path d="' + area + '" fill="url(#' + id + ')"/>' +
+    (flat ? "" : '<path d="' + area + '" fill="url(#' + id + ')"/>') +
     '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.7" stroke-linejoin="round"/></svg>';
 }
 
 /* ── 折线 ──
-   SPARK_DEMO 是界面示意用的固定模拟序列，不是采集值。
-   页面上凡引用它的组件都必须带「示意」角标，真实快照积累后只替换数据、不改组件。 */
-const SPARK_DEMO = {
-  coverage: [186, 186, 187, 187, 188, 188, 189, 189, 190, 190, 190, 190],
-  rules: [560, 588, 612, 634, 655, 671, 690, 703, 716, 728, 739, 747],
-  complete: [164, 166, 168, 169, 171, 172, 174, 175, 176, 177, 178, 178],
-  global12: [62.6, 62.4, 62.8, 62.7, 63.0, 62.9, 63.1, 63.0, 63.3, 63.2, 63.5, 63.8],
-  delta: {
-    coverage: { l: "较上周", v: "+4" },
-    rules: { l: "较上周", v: "+19" },
-    complete: { l: "较上周", v: "+14" },
-    global: { l: "较上周", v: "+4" },
-  },
-  global30: [61.2, 61.0, 61.4, 61.3, 61.6, 61.5, 61.8, 62.0, 61.7, 62.1,
-             62.3, 62.0, 62.4, 62.2, 62.6, 62.5, 62.8, 62.7, 63.0, 62.9,
-             63.1, 63.0, 63.3, 63.2, 63.5, 63.4, 63.6, 63.5, 63.7, 63.8],
-  moves: [3, 6, 4, 9, 5, 8, 7],
-};
+   迷你折线与第五张趋势卡都直接吃 data/kpi_history.json 的真实快照序列，不再有模拟数组。 */
+function shiftDay(iso, n) {
+  const d = new Date(iso + "T00:00:00");
+  d.setDate(d.getDate() + n);
+  return d.toISOString().slice(0, 10);
+}
 
 function sparkline(values, color) {
   return sparkSVG(values, color);
@@ -711,51 +702,63 @@ function renderOverview() {
   const effN = effRows.length;
   const effLatest = effN ? effRows.map((r) => String(r.effective_from)).sort().pop().slice(5).replace("-", ".") : "—";
 
-  /* 差值：写成「较上周 +19」一行，说明文字在前、数字在后，两者同一颜色 */
-  const dl = (d, lab, val) => '<span class="kpi-delta"><u>' + esc(lab || d.l) + '</u><b>' +
-    esc(val != null ? val : d.v) + '</b></span>';
-
-  const SM = '<i class="demo">示意</i>';
+  /* 差值：一律取 kpi_history.json 里的真实快照，对比「今天往前推 7 天」那一档；
+     没有正好 7 天前的快照时用现有最早的一条，并在悬停提示里写出对比日期。 */
+  const H = (S.hist && S.hist.points) || [];
+  const nowP = H.length ? H[H.length - 1] : null;
+  const baseP = H.length ? ([...H].reverse().find((p) => p.date <= shiftDay(nowP.date, -7)) || H[0]) : null;
+  const sgn = (v) => (v === 0 ? "±0" : (v > 0 ? "+" : "") + v);
+  const ser = (k) => H.map((p) => p[k]);
+  const dl = (lab, val, tip) => '<span class="kpi-delta"' + (tip ? ' title="对比 ' + esc(tip) + ' 快照"' : "") +
+    '><u>' + esc(lab) + '</u><b>' + esc(val) + '</b></span>';
+  const dlt = (k) => (nowP && baseP ? sgn(nowP[k] - baseP[k]) : "—");
+  const dTip = baseP ? baseP.date : "";
+  const hasSeries = (k) => H.length > 1 && !ser(k).every((v) => v === ser(k)[0]);
 
   const html =
     '<div class="kpis">' +
       '<div class="card kpi"><div class="kpi-lab">覆盖国家 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span>' +
-        '<span class="sp"></span>' + dl(SPARK_DEMO.delta.coverage) + SM + '</div>' +
+        '<span class="sp"></span>' + dl("较上周", dlt("coverage"), dTip) + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + idx.n_total + '</b><i class="u">国</i></div>' +
           '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div></div>' +
-          '<div class="kpi-side">' + sparkline(SPARK_DEMO.coverage, "#3FD9B0") + '</div></div>' +
+          '<div class="kpi-side">' + sparkline(hasSeries("coverage") ? ser("coverage") : [idx.n_total, idx.n_total], "#3FD9B0") + '</div></div>' +
         bar("#1F8F6E", "#8CF3DC", "#3FD9B0") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + S.rules.rules.length + ' 条</span>' +
-        '<span class="sp"></span>' + dl(SPARK_DEMO.delta.rules) + SM + '</div>' +
+        '<span class="sp"></span>' + dl("较上周", dlt("hits"), dTip) + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + hits + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d">元规则按法域展开后计入</div></div>' +
-          '<div class="kpi-side">' + sparkline(SPARK_DEMO.rules, "#8FC6FF") + '</div></div>' +
+          '<div class="kpi-side">' + sparkline(hasSeries("hits") ? ser("hits") : [hits, hits], "#8FC6FF") + '</div></div>' +
         bar("#2F6FC4", "#8FC6FF", "#8FC6FF") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">六维齐全 <span class="badge b3">' + (idx.n_total - idx.n_scored) + ' 待精算</span>' +
-        '<span class="sp"></span>' + dl(SPARK_DEMO.delta.complete) + SM + '</div>' +
+        '<span class="sp"></span>' + dl("较上周", dlt("complete"), dTip) + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + idx.n_scored + '</b><i class="r">/ ' + idx.n_total + '</i></div>' +
           '<div class="kpi-d">缺维不入综合，单列待精算</div></div>' +
-          '<div class="kpi-side">' + sparkline(SPARK_DEMO.complete, "#C9A6FF") + '</div></div>' +
+          '<div class="kpi-side">' + sparkline(hasSeries("complete") ? ser("complete") : [idx.n_scored, idx.n_scored], "#C9A6FF") + '</div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
       '<div class="card kpi k4"><div class="kpi-lab">本周异动 <span class="badge b4">' + esc(chgDay) + '</span>' +
-        '<span class="sp"></span>' + dl(null, "较上周", (moveDelta >= 0 ? "+" : "") + moveDelta) + SM + '</div>' +
+        '<span class="sp"></span>' + dl("较上周", dlt("moves"), dTip) + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d">新生效 ' + cntW + ' · 公报线索 ' + frN + '</div></div>' +
-          '<div class="kpi-side">' + sparkline(SPARK_DEMO.moves, "#F0A030") + '</div></div>' +
+          '<div class="kpi-side">' + sparkline(hasSeries("moves") ? ser("moves") : [moves, moves], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
       '<div class="kpi-trend">' +
-        '<div class="kt-h"><span>近 30 日综合风险指数</span><u class="demo">示意</u></div>' +
-        '<div class="kt-v"><b>' + num(idx.global) + '</b><i>▲ 2.6</i><span>较 11.21 起点</span></div>' +
-        '<div class="kt-curve">' + curveSVG(SPARK_DEMO.global30, "#3FD9B0") + '</div>' +
-        '<div class="kt-foot"><span>11.21</span><span>12.05</span><span>12.20</span></div>' +
+        '<div class="kt-h"><span>综合风险指数 · 按日快照</span></div>' +
+        '<div class="kt-v"><b>' + num(idx.global) + '</b><i>' + (nowP && baseP ?
+          "▲ " + Math.abs(nowP.global - baseP.global).toFixed(1) : "") + '</i><span>' + (baseP ?
+          "较 " + baseP.date.slice(5).replace("-", ".") : "") + '</span></div>' +
+        '<div class="kt-curve">' + curveSVG(hasSeries("global") ? ser("global") : [idx.global, idx.global],
+          "#3FD9B0") + '</div>' +
+        '<div class="kt-foot"><span>' + (H.length ? H[0].date.slice(5).replace("-", ".") : "") + '</span><span>' +
+          (H.length > 2 ? H[1].date.slice(5).replace("-", ".") : "") + '</span><span>' +
+          (H.length ? nowP.date.slice(5).replace("-", ".") : "") + '</span></div>' +
       "</div>" +
     "</div>" +
 
@@ -772,9 +775,7 @@ function renderOverview() {
               '<div class="radar-legend">' + DKEYS.map((k) => {
                 const c = dimHeat(dimAvg[k]);
                 return '<div class="rl-i"><span class="rl-n" style="color:' + c + '">' + esc(DIM_SHORT[k]) + '</span>' +
-                  '<span class="rl-track"><i style="width:' + num(dimAvg[k]) + '%;background:linear-gradient(90deg,' +
-                    c + ',' + lighten(c, .24) + ');color:' + c + ';box-shadow:0 0 10px ' + c + '66,0 0 22px ' +
-                    c + '33"></i></span>' +
+                  '<span class="rl-track"><i style="width:' + num(dimAvg[k]) + '%;--c:' + c + '"></i></span>' +
                   '<b style="color:' + c + '">' + num(dimAvg[k]) + '</b></div>';
               }).join("") + "</div></div>" +
             '<div class="rd-foot"><span>最强 · ' + hiDim(dimAvg) + '</span><span>最弱 · ' + loDim(dimAvg) + '</span></div></div>' +
@@ -1114,12 +1115,70 @@ function selectCountry(name) {
           "<td>" + (h.url ? '<a href="' + esc(h.url) + '" target="_blank" rel="noopener">原文</a>' : "<span class='muted'>—</span>") + "</td></tr>").join("") +
         "</tbody></table></div>" +
       "</div>" +
-      '<div><div class="card" style="margin-bottom:10px"><div class="card-h"><b>风险画像</b><span>PROFILE</span></div>' +
-        radarSVG(c.dims, 220, true) + "</div>" +
+      '<div><div class="card" style="margin-bottom:10px"><div class="card-h"><b>风险画像</b><span>PROFILE</span>' +
+        '<span class="sp"></span><span class="nh">' + esc(c.band.name) + ' · 0–100</span></div>' +
+        profHTML(c) + "</div>" +
         '<div class="card"><div class="card-h"><b>该国家的指标观测</b><span>INDICATORS</span></div>' +
         '<div class="note scroll-y" style="max-height:392px;padding-right:4px">' + indList(c) + "</div></div></div>" +
       "</div></div>";
   $("#ctyDetail").innerHTML = html;
+}
+
+/* 全球各维均值：算一次挂住，供概览雷达与国家画像对比复用 */
+let GLO_DIM = null;
+function gloDim(k) {
+  if (!GLO_DIM) {
+    GLO_DIM = {};
+    DKEYS.forEach((d) => {
+      const vs = S.snap.countries.map((c) => c.dims[d]).filter((v) => v != null);
+      GLO_DIM[d] = vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null;
+    });
+  }
+  return GLO_DIM[k];
+}
+
+/* 国家画像卡：左边雷达，右边给出排名/命中/覆盖，再往下是「该国 vs 全球均值」的六行对照条 */
+function profHTML(c) {
+  const dims = c.dims || {};
+  const keys = DKEYS.filter((k) => dims[k] != null);
+  const rank = S.sorted.findIndex((x) => x.country === c.country) + 1;
+  const n = S.sorted.length;
+  const hi = keys.slice().sort((a, b) => dims[b] - dims[a])[0];
+  const lo = keys.slice().sort((a, b) => dims[a] - dims[b])[0];
+  const obsN = Object.values(c.indicators_used || {}).reduce((a, arr) => a + (arr || []).length, 0);
+
+  const side =
+    '<div class="prof-big"><b style="color:' + bandColor(c.band) + '">' + num(c.score) + "</b>" +
+      "<span>" + esc(c.band.name) + "</span></div>" +
+    '<div class="prof-kv"><span>全球排名</span><b>' + (rank ? "第 " + rank + " / " + n : "—") + "</b></div>" +
+    '<div class="prof-kv"><span>命中规则</span><b>' + (c.hits || []).length + " 条</b></div>" +
+    '<div class="prof-kv"><span>观测指标</span><b>' + obsN + " 项</b></div>" +
+    '<div class="prof-kv"><span>覆盖维度</span><b>' + keys.length + " / 6</b></div>";
+
+  const rows = DKEYS.map((k) => {
+    const v = dims[k];
+    const g = gloDim(k);
+    const delta = v != null && g != null ? v - g : null;
+    const col = v != null ? bandColor(bandOf(v)) : "#4A5F62";
+    return '<div class="pc-row"><span class="pc-l">' + DIM_SHORT[k] + "</span>" +
+      '<span class="pc-track"><i style="width:' + num(v || 0) + "%;background:" + col + '"></i>' +
+        '<u style="width:' + num(g || 0) + '%"></u></span>' +
+      "<b>" + num(v) + "</b>" +
+      '<em style="color:' + (delta > 0 ? "#FF9A6E" : delta < 0 ? "#7CFDE6" : "#8FA9B0") + '">' +
+        (delta == null ? "—" : dsign(delta)) + "</em></div>";
+  }).join("");
+
+  return '<div class="prof-wrap"><div class="prof-radar">' + radarSVG(c.dims, 196, true) + "</div>" +
+    '<div class="prof-side">' + side + "</div></div>" +
+    '<div class="prof-cmp"><div class="pc-h"><span>维度</span><span>本国实心 / 全球均值空心</span>' +
+      '<span>本国</span><span>差</span></div>' + rows + "</div>" +
+    '<div class="prof-foot"><span>最强 · ' + hi + " " + esc(DIM[hi].n) + " " + num(dims[hi]) + "</span>" +
+      "<span>最弱 · " + lo + " " + esc(DIM[lo].n) + " " + num(dims[lo]) + "</span></div>";
+}
+
+function dsign(v) {
+  const s = v > 0 ? "+" : "";
+  return s + (Math.round(v * 10) / 10).toFixed(1);
 }
 
 function indList(c) {
@@ -1541,10 +1600,11 @@ function renderTrend() {
       esc(S.snap.meta.rule_version) + "</b>，已运行 <b>" + S.snap.meta.days_of_pipeline +
       "</b> 个自然日。历史快照保存在 data/snapshot/ 目录，按日期一份。</div>" +
       '<div class="formula">E_c = Σ w_d · clip( m_d,c × ( S_d,c + Δ_d ), 0, 100 )</div>' +
-      '<table class="tb" style="margin-top:8px"><thead><tr><th>日期</th><th>全球综合</th><th>已评分</th><th>规则版本</th><th>说明</th></tr></thead><tbody>' +
-      '<tr><td class="mono">' + esc(S.snap.meta.snapshot) + "</td><td class='mono'>" + num(S.snap.index.global) +
-      "</td><td class='mono'>" + S.snap.index.n_scored + " / " + S.snap.index.n_total + "</td><td class='mono'>v" +
-      esc(S.snap.meta.rule_version) + "</td><td>规则按法域展开，六维补齐后重算</td></tr>" +
+      '<table class="tb" style="margin-top:8px"><thead><tr><th>日期</th><th>全球综合</th><th>已评分</th><th>命中规则</th><th>规则版本</th></tr></thead><tbody>' +
+      ((S.hist && S.hist.points) || []).slice().reverse().map((p) =>
+        '<tr><td class="mono">' + esc(p.date.replace(/-/g, ".")) + "</td><td class='mono'>" + num(p.global) +
+        "</td><td class='mono'>" + p.complete + " / " + p.n_total + "</td><td class='mono'>" + p.hits +
+        "</td><td class='mono'>v" + esc(p.ver) + "</td></tr>").join("") +
       "</tbody></table>" +
       '<div class="note" style="margin-top:10px">历史深度不足时不做跨期折线，避免用两点连线冒充趋势。' +
       "管道连续运行后，此页改为按日序列的区间带图与分维走势。</div></div>" +
