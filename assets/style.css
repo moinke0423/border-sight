@@ -459,6 +459,9 @@ b, strong { font-weight: 600; }
   overflow-y: auto; overflow-x: hidden; padding-right: 6px;
   scrollbar-width: thin; scrollbar-color: rgba(124, 253, 230, .55) rgba(255, 255, 255, .05);
   overscroll-behavior: contain;
+  /* 底边淡出，让「下面还有」这件事看得出来，不是被一刀切断 */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 16px), rgba(0, 0, 0, .35) 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 calc(100% - 16px), rgba(0, 0, 0, .35) 100%);
 }
 .ov-side .tl::-webkit-scrollbar { width: 6px; }
 .ov-side .tl::-webkit-scrollbar-track { background: rgba(255, 255, 255, .05); border-radius: 4px; }
@@ -1135,6 +1138,12 @@ b, strong { font-weight: 600; }
   .tl-i p { line-height: 1.82; }
   .tl-i time { font-size: 11.5px; }
   .fr-i p { font-size: 11px; }
+  /* 窄屏这块卡高有限：联邦公报条只留两条，把高度让给「最近生效」的正文 */
+  .fr-strip { padding: 6px 9px 4px; margin-bottom: 8px; }
+  .fr-strip .fr-i:nth-child(n+3) { display: none; }
+  .fr-h b { font-size: 10px; }
+  .eff-meta { margin: -1px 0 6px; font-size: 10px; }
+  .ov-side .tl-i { padding: 7px 0; }
 }
 #v-overview .ov-1 > .card:first-child > .legend .map-note {
   flex: 0 1 auto;
@@ -1245,6 +1254,8 @@ b, strong { font-weight: 600; }
   #v-overview .radar-box { flex: 0 0 auto; }
   .ov-side .tl { flex: 1 1 auto; gap: 0; }
   /* 矮屏不再把时间线压成 10.5px/1.45：宁可少显示两行，也要看得清 */
-  .ov-side .tl-i { padding: 5px 0; }
+  .ov-side .tl-i { padding: 6px 0; }
   .ov-side .tl-i p { -webkit-line-clamp: 2; line-height: 1.72; }
+  .fr-strip .fr-i:nth-child(n+3) { display: none; }
+  .fr-strip { padding: 6px 9px 4px; margin-bottom: 8px; }
 }
