@@ -789,21 +789,25 @@ b, strong { font-weight: 600; }
 
 /* ── 今日变动时间线 ── */
 .tl { display: flex; flex-direction: column; gap: 8px; }
-.tl-i { display: grid; grid-template-columns: 46px 32px 1fr; gap: 10px; font-size: 13.5px; align-items: baseline; }
+.tl-i { display: grid; grid-template-columns: 46px 32px minmax(0, 1fr); gap: 10px; font-size: 13.5px; align-items: baseline; }
 .tl-i time { color: var(--mute); font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 12.5px; }
 .tl-i em { font-style: normal; font-size: 10.5px; letter-spacing: .5px; color: var(--cy); text-shadow: 0 0 8px rgba(70, 224, 184, .5); }
 .tl-i p { margin: 0; color: var(--dim); line-height: 1.95; }
 
-/* 联邦公报线索行：混排在「最近生效」里，中文标题一行、英文原文一行、生效日一行 */
+/* 联邦公报线索行：三行固定——中文标题（单行缩略）、英文原文（单行缩略）、生效日与分值 */
 .tl-i.tl-fr { text-decoration: none; border-radius: 7px; padding: 3px 0; transition: background .16s; }
 .tl-i.tl-fr em { color: #7BD2F0; text-shadow: 0 0 8px rgba(123, 210, 240, .45); }
-.tl-i.tl-fr p { color: #C9DEEA; line-height: 1.55; }
-.tl-i.tl-fr p b { display: block; font-weight: 400; font-size: 12.6px; letter-spacing: 0; color: #D5E8F2; }
-.tl-i.tl-fr p .en {
-  display: block; font-size: 10.5px; color: #7E97A3; margin-top: 1px;
+.tl-i.tl-fr p { color: #C9DEEA; line-height: 1.45; display: block; -webkit-line-clamp: none; overflow: hidden; min-width: 0; }
+.tl-i.tl-fr p b {
+  display: block; font-weight: 400; font-size: 11.7px; letter-spacing: 0; color: #D5E8F2;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.tl-i.tl-fr p .mt { display: block; text-decoration: none; font-size: 10px; color: #8BA3B0; letter-spacing: .2px; margin-top: 2px; }
+.tl-i.tl-fr p .en {
+  display: block; font-size: 9.7px; color: #78909C; margin-top: 1px; letter-spacing: .1px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tl-i.tl-fr p .mt { display: block; text-decoration: none; font-size: 9.4px; color: #8BA3B0; letter-spacing: .2px; margin-top: 3px; }
+.tl-i.tl-fr p .mt .sc { font-style: normal; color: #E9C55B; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tl-i:hover { background: rgba(123, 210, 240, .06); }
 .tl-i.tl-fr:hover p b { color: #FFFFFF; }
 /* 库内规则行也做成可点：点开跳原文 */
@@ -1267,7 +1271,7 @@ b, strong { font-weight: 600; }
   .radar-legend b { font-size: 12px; }
   /* 时间线在窄屏也只收一点点，不能再压到看不清 */
   .ov-side .tl-i { padding: 6px 0; }
-  .tl-i { font-size: 12.5px; grid-template-columns: 42px 30px 1fr; gap: 8px; }
+  .tl-i { font-size: 12.5px; grid-template-columns: 42px 30px minmax(0, 1fr); gap: 8px; }
   .tl-i p { line-height: 1.82; }
   .tl-i time { font-size: 11.5px; }
   .fr-i p { font-size: 11px; }

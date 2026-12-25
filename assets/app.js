@@ -467,11 +467,11 @@ function mapHTML(opts) {
     const d = S.paths[iso3];
     if (k.on) {
       // 三层描边模拟霓虹光晕：最外极淡、中间半透、面层清晰
-      g += '<path class="gl" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="6.2" stroke-opacity=".10" pointer-events="none"/>' +
-           '<path class="gl" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="3.4" stroke-opacity=".26" pointer-events="none"/>';
+      g += '<path class="gl" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="4.4" stroke-opacity=".085" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>' +
+           '<path class="gl" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-width="2.5" stroke-opacity=".22" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>';
     }
     g += '<path d="' + d + '" fill="' + k.f + '" fill-opacity=".42" stroke="' + k.s +
-      '" stroke-width="' + k.sw + '" stroke-opacity="' + k.so + '" stroke-linejoin="round" data-iso="' + iso3 + '"' +
+      '" stroke-width="' + k.sw + '" stroke-opacity="' + k.so + '" stroke-linecap="round" stroke-linejoin="round" data-iso="' + iso3 + '"' +
       (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
   g += '<rect x="0" y="0" width="1000" height="404" fill="none" pointer-events="none"/>';
@@ -501,7 +501,7 @@ function mapHTML(opts) {
       '<text x="' + (x + 4.6) + '" y="' + (y + 2.4) + '" fill="#EAFBF6" font-size="6.6" font-weight="700" ' +
       'letter-spacing=".5">' + a3 + "</text></g>";
   });
-  return bgSVG + '<svg class="map-svg" viewBox="' + vb + '" preserveAspectRatio="' +
+  return bgSVG + '<svg class="map-svg" shape-rendering="geometricPrecision" viewBox="' + vb + '" preserveAspectRatio="' +
     "xMidYMid meet" +
     '" data-metric="' + metric + '">' + g + "</svg>";
 }
@@ -626,15 +626,15 @@ function mapNote(metric) {
 
 /* 抓取痕迹：让「今天到底跑没跑」在卡片上看得见。
    day / updated_at / counts 全部来自 data/changelog.json，不另造时间。 */
-function effMeta(cnt, chg, frN) {
+function effMeta(cnt, chg, frN, frM) {
   chg = chg || {};
   frN = frN || 0;
   const day = (chg.day || "").slice(5).replace("-", ".");
   const at = (chg.updated_at || "").slice(11, 16);
   if (!day) return "";
-  return '<div class="eff-meta"><span class="ef-dot"></span><span>今日抓取 <b>' + esc(day) + " " + esc(at) +
-    '</b> · 入档 ' + (cnt.today || 0) + ' 条 · 规则新增 ' + (cnt.added || 0) + ' 条' +
-    (frN ? ' · 公报线索 <b>' + frN + '</b> 条' : '') + '</span></div>';
+  return '<div class="eff-meta"><span class="ef-dot"></span><span>抓取 <b>' + esc(day) + " " + esc(at) +
+    '</b> · 入档 ' + (cnt.today || 0) + ' · 新增 ' + (cnt.added || 0) +
+    (frN ? ' · 公报 <b>' + frN + '</b> 条' : '') + (frM ? ' · 折算 <b>' + frM + '</b> 分' : '') + '</span></div>';
 }
 
 /* 联邦公报当日线索：只做展示，明写「未计入算分」 */
@@ -786,7 +786,7 @@ function renderOverview() {
       '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
         '<span class="nh">共 ' + effN + ' 条 · 公报在前</span></div>' +
-        effMeta(cnt, chg, frN) +
+        effMeta(cnt, chg, frN, frTotal()) +
         '<div class="tl" id="effList">' + todayTimeline(0) + '</div>' +
       '</div>' +
     "</div>";
@@ -930,6 +930,27 @@ function loDim(a) {
   return k ? k + " " + DIM[k].n + " " + num(a[k]) : "—";
 }
 
+/* 联邦公报线索的维度与分值：套用库内规则同一套 severity 口径做折算，
+   真正进国家分要等它按生效日编译成规则，所以只标折算、不并进命中数。 */
+const FR_CLS = [
+  [/撤销|rescin|revok|withdraw/i, "D5", 20],
+  [/更正|correction/i, "D5", 10],
+  [/实体清单|entity list/i, "D3", 60],
+  [/出口管理|export administration|外空|EARE/i, "D3", 55],
+  [/国防优先|DPAS|关键矿产|critical mineral/i, "D3", 55],
+  [/232|关税|tariff|加征/i, "D1", 60],
+  [/无线电|ISED|技术标准|认证|qualification|certification/i, "D5", 45],
+  [/安全标准|safety standard/i, "D5", 45],
+];
+function frDS(it) {
+  const t = (it.title_cn || "") + " " + (it.title || "");
+  for (let i = 0; i < FR_CLS.length; i++) if (FR_CLS[i][0].test(t)) return { dim: FR_CLS[i][1], sev: FR_CLS[i][2] };
+  return { dim: "D5", sev: 40 };
+}
+function frTotal() {
+  return ((S.frw && S.frw.items) || []).reduce((a, it) => a + frDS(it).sev, 0);
+}
+
 function todayTimeline(limit) {
   const all = S.rules.rules.filter((r) => r.effective_from)
     .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1));
@@ -944,10 +965,12 @@ function todayTimeline(limit) {
       const d = String(it.published || "").slice(5, 10).replace("-", ".");
       const ef = it.effective_on ? String(it.effective_on).replace(/-/g, ".") + " 生效" : "生效日待定";
       const jur = it.jur || "US";
+      const ds = frDS(it);
       return '<a class="tl-i tl-fr" href="' + esc(it.url) + '" target="_blank" rel="noopener"><time>' + esc(d) +
         "</time><em>" + esc(jur) + '</em><p><b>' + esc(it.title_cn || it.title) + "</b>" +
         '<span class="en">' + esc(it.title) + "</span>" +
-        '<u class="mt">' + esc(ef) + " · 未入算分</u></p></a>";
+        '<u class="mt">' + esc(ef) + " · " + ds.dim + " " + esc(DIM[ds.dim].n) +
+        ' · <i class="sc">' + ds.sev + " 分</i></u></p></a>";
     }).join("");
   }
   return frRows + rs.map((r) => {
