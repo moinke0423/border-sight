@@ -154,40 +154,15 @@ b, strong { font-weight: 600; }
   filter: drop-shadow(0 0 7px rgba(63, 217, 176, .55));
 }
 
-/* 地球自转：经纬网绕球心转，球体与轨道环不动 */
-.nav-logo .lg-spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: lgSpin 13s linear infinite;
-  will-change: transform;
-}
-@keyframes lgSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-/* 地球自转：经线在球面上由宽变窄再变宽，转到边缘时压成一条细线 */
-.nav-logo .lg-mer {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: lgMer 14s linear infinite;
-  will-change: transform, opacity;
-}
-/* 实心球经线：只在前半球右弧上做横向压缩，1 → -1 → 1，任何时刻都不出现背面线条 */
-@keyframes lgMer {
-  0%   { transform: scaleX(1);    opacity: .95; }
-  25%  { transform: scaleX(.35);  opacity: .72; }
-  50%  { transform: scaleX(-1);   opacity: .95; }
-  75%  { transform: scaleX(-.35); opacity: .72; }
-  100% { transform: scaleX(1);    opacity: .92; }
-}
-
+/* 地球静止版：不自转、经线不伸缩、光点不呼吸，球体与轨道环保持原样 */
+.nav-logo .lg-spin,
+.nav-logo .lg-mer,
 .nav-logo .lg-dot {
   transform-box: fill-box;
   transform-origin: center;
-  animation: lgPulse 3.6s ease-in-out infinite;
+  animation: none !important;
 }
-@keyframes lgPulse {
-  0%, 100% { opacity: .95; transform: scale(1); }
-  50% { opacity: .45; transform: scale(.68); }
-}
+.nav-logo .lg-dot { opacity: .95; }
 
 .nav-item {
   position: relative;
