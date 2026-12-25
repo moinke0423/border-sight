@@ -2296,7 +2296,12 @@ function renderEnterprise() {
           kv("本品类生效规则", r.on.length + " / " + (node.rules || []).length + " 条" + (r.born.length ? "，区间内新生效 " + r.born.length + " 条" : "")) +
           kv("观测指标", obs + " 项（世界银行 WGI 与 LPI，见第六节指标表）") +
         "</tbody></table>" +
-        h2("六维分解", "D1–D6，加权后合成综合") + dimTable(r.dm1) +
+        h2("六维分解", "D1–D6，加权后合成综合") +
+        (function () {
+          const dl = attrDelta(r.m);
+          const seg = DKEYS.filter((k) => dl[k]).map((k) => k + " " + (dl[k] > 0 ? "+" : "") + num(dl[k])).join(" · ");
+          return '<div class="sm" style="margin:-1.5mm 0 2mm">本页六维已含属性调节 Δ：' + (seg || "全维 0（六项属性均取中间档）") + "</div>";
+        })() + dimTable(r.dm1) +
         h2("命中规则逐条", "分值可回溯到法条原文") +
         '<table class="tb sm9"><thead><tr><th>规则</th><th>维</th><th>分</th><th>义务与依据</th></tr></thead><tbody>' +
         (r.on.length
