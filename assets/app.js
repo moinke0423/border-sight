@@ -874,33 +874,35 @@ function renderOverview() {
               }).join("") + "</div></div>" +
             '<div class="rd-foot"><span>风险最高 · ' + hiDim(dimAvg) + '</span><span>风险最低 · ' + loDim(dimAvg) + '</span></div></div>' +
           '<div class="card"><div class="card-h"><b>国家风险排序</b><span>0–100 · 由高到低</span><span class="sp"></span>' +
-            '<span class="nh">共 ' + S.sorted.length + ' 个国家 · 滚轮或拖滚动条</span></div>' +
+            '<span class="nh" id="rankMeta">已加载 ' + RANK_BATCH + ' / ' + S.sorted.length + ' · 继续下滑加载</span></div>' +
             '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
         '</div>' +
       '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
         '<span class="nh">点击条目跳转法条原文</span></div>' +
         effMeta(cnt, chg) +
-        '<div class="tl" id="effList">' + todayTimeline(0) + '</div>' +
+        '<div class="tl" id="effList"></div>' +
       '</div>' +
     "</div>";
 
   $("#v-overview").innerHTML = html;
   bindMap($("#ovMap"));
   mountRank($("#rankList"), S.sorted);
+  mountEff();
   $("#v-overview").querySelectorAll(".rank-i").forEach((el) => {
     el.addEventListener("click", () => { location.hash = "#country/" + encodeURIComponent(el.dataset.c); });
   });
 }
 
 /* 排名榜：全部国家可滚，只渲染视口内的行，滚动时增量换行文本，节点复用不重建 */
-const RANK_ROW = 25;
+const RANK_ROW = 25, RANK_BATCH = 20;
 function mountRank(box, list) {
   if (!box) return;
   box.innerHTML = "";
+  let loaded = Math.min(RANK_BATCH, list.length);
   const ph = document.createElement("div");
   ph.className = "rank-ph";
-  ph.style.height = (list.length * RANK_ROW) + "px";
+  ph.style.height = (loaded * RANK_ROW) + "px";
   box.appendChild(ph);
 
   const nodes = [];
@@ -938,14 +940,37 @@ function mountRank(box, list) {
     lastA = a;
     nodes.forEach((n, k) => {
       const i = a + k;
-      if (i >= list.length) { n.style.display = "none"; return; }
+      if (i >= loaded) { n.style.display = "none"; return; }
       n.style.display = "";
       n.style.top = (i * RANK_ROW) + "px";
       build(n, list[i], i);
     });
   };
 
-  box.addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  /* 流式加载：滚到已加载区尾部就补下一批；占位高度变长，自绘滚动条拇指比例同步前进 */
+  const meta = $("#rankMeta");
+  const updMeta = () => {
+    if (!meta) return;
+    meta.textContent = loaded >= list.length
+      ? "已全部加载 · 共 " + list.length + " 个国家"
+      : "已加载 " + loaded + " / " + list.length + " · 继续下滑加载";
+  };
+  const grow = () => {
+    if (loaded >= list.length) return;
+    loaded = Math.min(list.length, loaded + RANK_BATCH);
+    ph.style.height = (loaded * RANK_ROW) + "px";
+    lastA = -1;
+    updMeta();
+    paint();
+    const bar = box.parentElement && box.parentElement.querySelector(".rank-bar");
+    if (bar && bar._sync) bar._sync();
+  };
+  updMeta();
+
+  box.addEventListener("scroll", () => {
+    if (!raf) raf = requestAnimationFrame(paint);
+    if (box.scrollTop + box.clientHeight >= loaded * RANK_ROW - 70) grow();
+  }, { passive: true });
   box.addEventListener("click", (e) => {
     const el = e.target.closest(".rank-i");
     if (el && el.dataset.c) location.hash = "#country/" + encodeURIComponent(el.dataset.c);
@@ -975,6 +1000,7 @@ function attachScrollbar(box) {
     thumb.style.top = ((box.scrollTop / (sh - ch)) * (ch - h)).toFixed(1) + "px";
   };
 
+  bar._sync = sync;
   let on = false, y0 = 0, t0 = 0;
   thumb.addEventListener("pointerdown", (e) => {
     on = true; y0 = e.clientY; t0 = parseFloat(thumb.style.top) || 0;
@@ -1054,7 +1080,8 @@ function frTotal() {
   return ((S.frw && S.frw.items) || []).reduce((a, it) => a + frDS(it).sev, 0);
 }
 
-function todayTimeline() {
+let EFF_LIST = [], EFF_ROW = null;
+function todayTimeline(limit) {
   /* 一条时间轴，按事件日由新到旧（今天往前推），不分段、不混口径：
        事件日   一律取官方公布日：公报与通报条目取 distributed（联邦公报发布日／WTO 分发日），
                 以后补到 published_at 的取它；只有确实查不到公布日的旧规则，才退回生效日；
@@ -1073,7 +1100,7 @@ function todayTimeline() {
     return a.k < b.k ? 1 : a.k > b.k ? -1 : 0;
   });
 
-  return rows.map((it) => {
+  const row = (it, d) => {
     const r = it.r;
     const eif = String(r.effective_from || "").slice(0, 10);
     const dist = String(r.distributed || "").slice(0, 10);
@@ -1113,9 +1140,42 @@ function todayTimeline() {
       ? '<a class="tl-i tl-rl" href="' + esc(r.source) + '" target="_blank" rel="noopener" title="' + tip + '">'
       : '<div class="tl-i tl-rl" title="' + tip + '">';
     const tail = r.source ? "</a>" : "</div>";
-    return head + '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(r.jur || "") + "</em></span><p>" +
+    const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
+    return head.replace(" class=", ad ? ad + " class=" : " class=") + '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(r.jur || "") + "</em></span><p>" +
       '<b title="' + tip + '">' + esc(nm) + "</b>" + (r.source ? '<i class="rl-tag">原文 ↗</i>' : "") + sub + meta + "</p>" + tail;
-  }).join("");
+  };
+  EFF_LIST = rows;
+  EFF_ROW = row;
+  const n = (typeof limit === "number" && limit > 0) ? limit : rows.length;
+  return rows.slice(0, n).map((it, i) => row(it, i * 26)).join("");
+}
+
+/* 最近生效：首屏先给一批，滚到底再流式补齐，尾部提示已加载多少 */
+const EFF_BATCH = 14;
+function mountEff() {
+  const box = $("#effList");
+  if (!box) return;
+  todayTimeline(1);
+  const list = EFF_LIST, row = EFF_ROW;
+  if (!list || !list.length || !row) return;
+  let loaded = Math.min(EFF_BATCH, list.length);
+  const moreText = () => loaded >= list.length
+    ? "已全部加载 · 共 " + list.length + " 条"
+    : "已加载 " + loaded + " / " + list.length + " · 继续下滑加载";
+  box.innerHTML = list.slice(0, loaded).map((it, i) => row(it, i * 26)).join("") +
+    '<div class="tl-more">' + moreText() + "</div>";
+
+  box.addEventListener("scroll", () => {
+    if (loaded >= list.length) return;
+    if (box.scrollTop + box.clientHeight < box.scrollHeight - 90) return;
+    const add = Math.max(EFF_BATCH, Math.round(loaded * 0.7));
+    const nx = list.slice(loaded, loaded + add);
+    loaded += nx.length;
+    const m = box.querySelector(".tl-more");
+    if (!m) return;
+    m.insertAdjacentHTML("beforebegin", nx.map((it, i) => row(it, i * 26)).join(""));
+    m.textContent = moreText();
+  }, { passive: true });
 }
 
 /* ── 地图页 ── */

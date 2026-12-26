@@ -1810,3 +1810,8 @@ b, strong { font-weight: 600; }
 /* 时间线里的分值标签不折行，窄栏下保持一行 */
 .tl-i .mt .sc{white-space:nowrap}
 
+
+/* 两个长列表的流式加载：新增行淡入上浮，尾部给出加载进度 */
+.tl-more { margin: 12px 0 4px; text-align: center; font-family: var(--mono); font-size: 10px; letter-spacing: .5px; color: #6F8894; }
+.tl-i { animation: tlIn .4s cubic-bezier(.2,.7,.3,1) both; animation-delay: var(--ad, 0ms); }
+@keyframes tlIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
