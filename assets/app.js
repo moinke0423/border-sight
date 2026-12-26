@@ -82,7 +82,7 @@ async function boot() {
 
   S.ruleMap = {};
   S.rules.rules.forEach((r) => { S.ruleMap[r.id] = r; });
-  const [ind, meas, evd, flg, frw, orig, cov] = await Promise.all([
+  const [ind, meas, evd, flg, frw, orig, cov, eping] = await Promise.all([
     jget("data/indicators.json").catch(() => null),
     jget("data/measures_index.json").catch(() => null),
     jget("data/evidence.json").catch(() => null),
@@ -90,8 +90,19 @@ async function boot() {
     jget("data/fr_watch.json").catch(() => null),
     jget("data/rules_orig.json").catch(() => null),
     jget("data/coverage.json").catch(() => null),
+    jget("data/eping_rules.json").catch(() => null),
   ]);
   S.cov = cov || null;
+  /* WTO 通报规则（每日自动累积）：并入规则列表展示与时间线，
+     带 auto 标记，来源是通报原文；通报期条目用通报日顶日期列，避免误读成生效日。 */
+  S.eping = eping || null;
+  const epRules = ((eping && eping.rules) || []).map((r) => Object.assign({}, r, {
+    auto: true, effective_from: r.effective_from || r.distributed || "",
+  }));
+  if (epRules.length) {
+    S.rules.rules = S.rules.rules.concat(epRules);
+    epRules.forEach((r) => { S.ruleMap[r.id] = r; });
+  }
   S.frw = frw || null;
   S.orig = orig || {};
   S.indMeta = (ind && ind.indicators) || {};
@@ -704,18 +715,21 @@ function renderOverview() {
   const shift = (n) => { const d = new Date(day0); d.setDate(d.getDate() + n); return d; };
   const dOf = (s) => new Date(String(s).slice(0, 10) + "T00:00:00+08:00");
   const wnA = shift(-6), wnB = day0, pvA = shift(-13), pvB = shift(-7);
-  const effRowsAll = S.rules.rules.filter((r) => r.effective_from);
+  const effRowsAll = S.rules.rules.filter((r) => r.effective_from && !r.auto);
   const cntW = effRowsAll.filter((r) => dOf(r.effective_from) >= wnA && dOf(r.effective_from) <= wnB).length;
   const cntP = effRowsAll.filter((r) => dOf(r.effective_from) >= pvA && dOf(r.effective_from) <= pvB).length;
+  /* WTO 通报单列：通报日是「分发日」，不是生效日，不能混进「新生效」那一格 */
+  const epRows = S.rules.rules.filter((r) => r.auto);
+  const cntN = epRows.filter((r) => dOf(r.distributed) >= wnA && dOf(r.distributed) <= wnB).length;
   const frN = (S.frw && S.frw.count) || 0;
-  const moves = cntW + frN;
+  const moves = cntW + frN + cntN;
   const moveDelta = moves - cntP;
   const chgDay = "近7日";
   const srcOk = (S.health && S.health.ok) || 0;
   const srcAll = (S.health && S.health.total) || 0;
 
   /* 最近生效：库内最新生效日单独拎出来，避免把「生效日」误读成「抓取日」 */
-  const effRows = S.rules.rules.filter((r) => r.effective_from);
+  const effRows = S.rules.rules.filter((r) => r.effective_from && !r.auto);
   const effN = effRows.length;
   const effLatest = effN ? effRows.map((r) => String(r.effective_from)).sort().pop().slice(5).replace("-", ".") : "—";
 
@@ -762,7 +776,7 @@ function renderOverview() {
         '<span class="sp"></span>' + dl("较上周", dlt("moves"), dTip) + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d">新生效 ' + cntW + ' · 公报线索 ' + frN + '</div></div>' +
+          '<div class="kpi-d">新生效 ' + cntW + ' · 通报 ' + cntN + ' · 公报线索 ' + frN + '</div></div>' +
           '<div class="kpi-side">' + sparkline(hasSeries("moves") ? ser("moves") : [moves, moves], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
@@ -1019,14 +1033,17 @@ function todayTimeline(limit) {
     const tip = esc(nm) + (o ? " / " + esc(o.o) : "");
     const sub = o ? '<span class="og">' + esc(o.o) + "</span>" : "";
     const isFut = fut(r.effective_from);
-    const efTxt = d.length >= 10
-      ? String(r.effective_from).replace(/-/g, ".") + (isFut ? "" : " 生效")
-      : "生效日待核";
+    const isNotice = r.status === "通报期";
+    const efTxt = isNotice
+      ? (d.length >= 10 ? String(d).replace(/-/g, ".") + " 通报" : "通报日待核")
+      : (d.length >= 10
+        ? String(r.effective_from).replace(/-/g, ".") + (isFut ? "" : " 生效")
+        : "生效日待核");
     const dk = r.dim || "";
     const meta = '<u class="mt"><span class="m0">' + esc(efTxt) + '</span><span class="sep">·</span>' +
       '<span class="m1">' + esc(dk) + " " + esc((DIM[dk] || {}).n || "") + '</span><span class="sep">·</span>' +
       '<span class="m2"><i class="sc">' + (r.severity != null ? r.severity : "—") + " 分</i>" +
-      (isFut ? '<i class="pend">待生效</i>' : "") + "</span></u>";
+      (isNotice ? '<i class="pend">通报期</i>' : (isFut ? '<i class="pend">待生效</i>' : "")) + "</span></u>";
     return href.replace('class="tl-i tl-rl"', 'class="tl-i tl-rl" title="' + tip + '"') +
       '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(r.jur) + "</em></span><p>" +
       '<b title="' + tip + '">' + esc(nm) + "</b>" + sub + meta + "</p>" + tail;
@@ -3120,6 +3137,11 @@ function renderMethod() {
       "<li><b>点名实体与品类禁令按条件项</b>：SDN、实体清单、FCC 路由器与无人机禁令、NDAA §889 共 6 条，未指定企业时按机制存在封顶 " +
         num((S.snap.index || {}).cond_cap) + " 计，企业页勾选命中后按法定后果顶格。</li>" +
       "<li><b>分值连续</b>：规则与维度都是 0–100 连续取值，五档锚点 20 / 40 / 60 / 78 / 90 只用于指标折算与分档参考，不限制规则分值只能取这五个数。</li>" +
+      "<li><b>WTO 通报怎么折分</b>：每日自动抓世界贸易组织 TBT／SPS 通报，与 3C 有关的按四要素折成 D1 分值——" +
+        "已通报但未给生效安排记 30（监管在动，尚未执行）；已给拟生效日的基数 40；含合格评定 +10、涉无线电／电池／能效／EMC／网络安全 +10、含禁止或限值 +10，封顶 70。" +
+        "同一关境同类通报只取最高一条，条数不叠乘；拟生效日未到的先标「待生效」，到日当天转正计分。与 3C 无关的通报只进证据、不改分；成员不在 191 关境内的进待建池。</li>" +
+      "<li><b>通报规则是自动规则</b>：手工核校规则 " + num(rules.filter((r) => !r.auto).length) + " 条，" +
+        "通报累积规则 " + num(rules.filter((r) => r.auto).length) + " 条，两者在同一条算分链上，前者可逐条读到法条原文，后者可逐条读到通报编号与折分依据。</li>" +
       "</ul></div></div>" +
       '<div class="card-h" style="margin-top:10px"><b>维度权重</b><span>WEIGHTS</span></div>' +
       '<table class="tb"><thead><tr><th>维</th><th>名称</th><th>权重</th><th>说明</th></tr></thead><tbody>' +
@@ -3220,29 +3242,43 @@ function renderDataPage() {
     fcc_covered: "FCC 涵盖清单，逐日核对；官网对本地出口拒绝时读年度留档",
   };
   const cov = S.cov;
+  const t = (cov && cov.totals) || {};
+  const epStateCls = (s) => (s === "今日有新增" ? "hl" : s === "已检查·无新增" ? "ok2" : "muted");
   const covCard = cov ? (
     '<div class="card">' +
-      '<div class="card-h"><b>采集覆盖 · 关境对表</b><span>' + cov.totals.countries + " 关境</span><span class='sp'></span>" +
+      '<div class="card-h"><b>采集覆盖 · 关境日检对表</b><span>' + t.countries + " 关境</span><span class='sp'></span>" +
         '<span class="nh">编排时间 ' + esc((cov.generated_at || "").slice(0, 16).replace("T", " ")) + "</span></div>" +
       '<div class="cov-kpis">' +
-        '<div class="cov-k"><b>' + cov.totals.daily_and_pack + "</b><span>日更源 + 法包</span></div>" +
-        '<div class="cov-k"><b>' + cov.totals.pack_only + "</b><span>仅本地法包</span></div>" +
-        '<div class="cov-k"><b>' + cov.totals.daily_only + "</b><span>仅日更源</span></div>" +
-        '<div class="cov-k warn"><b>' + cov.totals.none + "</b><span>两者皆缺</span></div>" +
-        '<div class="cov-k"><b>' + cov.totals.daily_sources + "</b><span>日更源条数</span></div>" +
-        '<div class="cov-k"><b>' + cov.totals.rules + "</b><span>规则条数</span></div>" +
+        '<div class="cov-k"><b>' + (t.eping_members || 0) + "</b><span>有 WTO 通报源</span></div>" +
+        '<div class="cov-k hl2"><b>' + (t.eping_new_today || 0) + "</b><span>今日新增通报</span></div>" +
+        '<div class="cov-k"><b>' + (t.eping_scored || 0) + "</b><span>今日入分</span></div>" +
+        '<div class="cov-k"><b>' + (t.eping_pending || 0) + "</b><span>待生效</span></div>" +
+        '<div class="cov-k"><b>' + (t.eping_evidence || 0) + "</b><span>仅作证据</span></div>" +
+        '<div class="cov-k"><b>' + t.rules + "+" + (t.eping_rules_store || 0) + "</b><span>手工+通报规则</span></div>" +
       "</div>" +
-      '<div class="cov-wrap"><table class="tb"><thead><tr><th>关境</th><th>法域</th><th>日更源</th><th>规则</th><th>最近抓取</th><th>覆盖</th></tr></thead><tbody>' +
-      cov.rows.filter((r) => r.mode !== "空缺").map((r) =>
+      '<div class="cov-wrap"><table class="tb"><thead><tr><th>关境</th><th>法域</th><th>通报日检</th><th>今日</th><th>本地法包</th><th>日更源</th><th>覆盖态</th></tr></thead><tbody>' +
+      cov.rows.map((r) =>
         "<tr><td><b>" + esc(r.country) + "</b></td><td class='mono'>" + esc(r.jur || "—") + "</td>" +
-        "<td class='muted'>" + (r.daily.length ? r.daily.length + " 个" : "—") + "</td>" +
+        "<td class='" + epStateCls(r.eping_state) + "'>" + esc(r.eping_state) + "</td>" +
+        "<td class='mono" + (r.eping_today ? " hl" : "") + "'>" + (r.eping_today ? "+" + r.eping_today : "—") + "</td>" +
         "<td class='mono'>" + (r.rules || "—") + "</td>" +
-        "<td class='mono muted'>" + esc((r.daily_last || "").slice(5, 16)) + "</td>" +
-        "<td>" + (r.mode === "日更+法包" ? "<span class='hl'>日更+法包</span>" : "<span class='muted'>仅法包</span>") + "</td></tr>").join("") +
+        "<td class='muted'>" + (r.daily.length ? r.daily.length + " 个" : "—") + "</td>" +
+        "<td>" + (r.mode === "日更+法包" ? "<span class='hl'>日更+法包</span>" :
+          r.mode === "仅法包" ? "<span class='muted'>仅法包</span>" :
+          r.mode === "仅日更" ? "<span class='muted'>仅日更</span>" : "<span class='muted'>空缺</span>") + "</td></tr>").join("") +
       "</tbody></table></div>" +
-      '<div class="note" style="margin-top:8px">两类都缺的 ' + cov.totals.none + " 个关境以非洲、中亚、小岛屿经济体为主，" +
-        "其规则尚未建包、也无稳定的官方日更源：六维只能由 WGI / LPI 指标观测折算，页面上标「基准口径 · 无本地法包」；" +
-        "其中观测也缺的进待精算，不补零、不推估，留作下一轮建包清单。</div></div>"
+      '<div class="note" style="margin-top:8px">' +
+        "每个关境每天都查同一件事：世界贸易组织通报系统（ePing）里，该成员今天有没有新的 TBT／SPS 通报。窗口回看 10 天，按通报编号去重，" +
+        "最新分发日一般滞后三到四天，所以「今日新增」是相对上一份快照的新编号，不是按日历日硬切。" +
+        "全库 191 个关境里，" + (t.eping_members || 0) + " 个可查到通报，其余 " + (t.countries - (t.eping_members || 0)) + " 个不是世贸成员或不在成员名单，标「无此源」，不冒充已检查。" +
+        "</div>" +
+      '<div class="note" style="margin-top:6px">三档落地，口径不混：① 与 3C 有关的通报折算成 D1 风险规则入分，' +
+        "通报期 30 分、已给拟生效日基数 40 分，合格评定 +10、涉无线电／电池／能效／EMC／网络安全 +10、含禁止或限值 +10，封顶 70；" +
+        "拟生效日未到的标「待生效」，到期当天自动转正计分。② 与 3C 无关的通报只进证据，不改分。③ 成员不在 191 关境内的进待建池。" +
+        "同一关境同类通报只取最高一条计分，条数不叠乘。</div>" +
+      '<div class="note" style="margin-top:6px">本地法包与专项日更源（美国 301／OFAC／FCC、中国政策、德国立法、澳洲立法等）仍然照抓，' +
+        "规则库里 " + t.rules + " 条为手工核校规则、" + (t.eping_rules_store || 0) + " 条为通报自动累积规则；" +
+        "两者都缺的 " + t.none + " 个关境仍在六维上只吃指标观测，进待精算时不补零、不推估。</div></div>"
   ) : "";
 
   const html =
@@ -3255,8 +3291,11 @@ function renderDataPage() {
         "</td><td class='mono'>" + (it.bytes || 0).toLocaleString() + "</td><td class='mono muted'>" + esc((it.fetched_at || "").slice(5, 16)) +
         "</td><td>" + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">打开</a>' : "—") + "</td></tr>").join("") +
       "</tbody></table>" +
-      '<div class="note" style="margin-top:8px">日更源 13 条，覆盖中国、美国、德国、澳大利亚、印度、土耳其、俄罗斯、越南八个法域，另有 2 条全球源。' +
-      "FCC 与印度 DGFT 两个站点对境外地址不稳：FCC 长期 403 且零字节，改走一次性人工核对导入的本地表；" +
+      '<div class="note" style="margin-top:8px">' +
+      "这是按站点逐条抓取的十五个专项源，覆盖中国、美国、德国、澳大利亚、印度、土耳其、俄罗斯、越南八个法域，另有 2 条全球源。" +
+      "此外还有第十六路：世界贸易组织通报接口（ePing），覆盖 " + ((S.cov && S.cov.totals.eping_members) || 0) + " 个关境，由「通报抓取」单独一步跑，" +
+      "结果在上方覆盖卡与总览「最近生效」里。" +
+      "FCC 与印度 DGFT 两个站点对境外地址不稳：FCC 长期 403 且零字节，改读年度留档清单（已入库随仓库走）；" +
       "DGFT 今日连接被重置，按退避重试后失败则沿用上一次成功原文，并在「陈旧小时数」里记明，不写零、不推估。</div></div>" +
 
     '<div class="mt-grid" style="margin-top:10px">' +

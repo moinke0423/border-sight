@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "url": "https://eping.wto.org/api/v1/azureSearch/getAll",
+  "fetched_at": "2026-12-26T14:06:07+0800",
+  "window": [
+    "2026-12-16",
+    "2026-12-26"
+  ],
+  "items": 84,
+  "pages": 1,
+  "new_ids": 84,
+  "store_items": 84,
+  "store_total": 84,
+  "members": 28,
+  "by_day": {
+    "2026-12-16": 31,
+    "2026-12-17": 5,
+    "2026-12-22": 48
+  },
+  "latest_distributed": "2026-12-22",
+  "error_log": [],
+  "note": "TBT/SPS 通报，按分发日回溯 10 天抓全；拟生效日用于「待生效」门控；新增按 id 与滚动库存差集判定"
+}

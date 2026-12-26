@@ -134,6 +134,14 @@ def main():
     # 管道每天跑，一到施行日自动转为有效并开始计分。
     meta = load(ROOT / "data" / "rules_meta.json")
     rules_meta = {r["id"]: r for r in meta["rules"]}
+    # WTO 通报规则（compile_eping 产出）并入手工规则库：命中、生效日门控、待生效展示走同一套逻辑。
+    # 通报不是平台手写的规则，规则对象带 severity_rubric 与 from_rule，逐条可回溯到通报原文。
+    ep = RAW / day / "eping_compiled.json"
+    if ep.exists():
+        e = load(ep)
+        for r in e.get("rules", []):
+            rules_meta[r["id"]] = r
+        comp["hits"] = list(comp.get("hits", [])) + list(e.get("hits", []))
     hits_active, hits_future = [], []
     for h in comp["hits"]:
         r = rules_meta.get(h["rule"]) or {}

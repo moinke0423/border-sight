@@ -1492,6 +1492,9 @@ b, strong { font-weight: 600; }
 .cov-k span { font-size: 10px; color: var(--mute); letter-spacing: .6px; }
 .cov-k.warn { border-color: rgba(239, 208, 78, .26); background: rgba(239, 208, 78, .05); }
 .cov-k.warn b { color: #EFD04E; }
+.cov-k.hl2 { border-color: rgba(239, 208, 78, .38); background: rgba(239, 208, 78, .08); }
+.cov-k.hl2 b { color: #FFD75E; text-shadow: 0 0 12px rgba(239, 208, 78, .35); }
+.ok2 { color: #6FE9C8; }
 .cov-wrap { max-height: 316px; overflow-y: auto; margin-top: 8px; border-radius: 10px;
   scrollbar-width: thin; scrollbar-color: rgba(124,253,230,.4) rgba(255,255,255,.05); }
 .cov-wrap .tb { margin-top: 0; }

@@ -107,6 +107,39 @@ def main():
     for r in meta["rules"]:
         rule_n[r.get("jur")] = rule_n.get(r.get("jur"), 0) + 1
 
+    # WTO 通报（ePing）：这是唯一覆盖全体成员的日更源，单独统计，
+    # 用于回答「每个关境每天到底有没有被检查、当天有没有新通报」。
+    ep_items, ep_new, ep_meta = [], set(), {}
+    if day:
+        p = RAW / day / "eping.json"
+        if p.exists():
+            b = json.loads(p.read_text(encoding="utf-8"))
+            ep_items, ep_new = b.get("items", []), set(b.get("new_ids", []))
+        m = RAW / day / "eping.meta.json"
+        if m.exists():
+            try:
+                ep_meta = json.loads(m.read_text(encoding="utf-8"))
+            except Exception:
+                ep_meta = {}
+    members = load(DATA / "eping_members.json")["members"]
+    ep_by_country = {}
+    # 先把「有这个源」按成员名单铺满：没通报不等于没检查，只等于今天没新增
+    for m in members:
+        for cn in (m.get("countries") or ([m.get("zh")] if m.get("zh") else [])):
+            ep_by_country[cn] = {"member": m.get("en"), "code": m.get("code"),
+                                 "recent": 0, "today": 0, "last": None}
+    for it in ep_items:
+        row = next((m for m in members if (m.get("code") or "") == (it.get("member_code") or "")), None)
+        if not row:
+            continue
+        for cn in (row.get("countries") or ([row.get("zh")] if row.get("zh") else [])):
+            d = ep_by_country[cn]
+            d["recent"] += 1
+            if it.get("id") in ep_new:
+                d["today"] += 1
+            if (it.get("distributed") or "") > (d["last"] or ""):
+                d["last"] = it.get("distributed")
+
     rows = []
     for name, base in by_name.items():
         NAME_FIX = {"中国": "CN", "中国香港": "HK", "中国澳门": "MO", "中国台湾": "TW"}
@@ -120,6 +153,7 @@ def main():
         mode = ("日更+法包" if dsrc and rnum else
                 "仅日更" if dsrc else
                 "仅法包" if rnum else "空缺")
+        ep = ep_by_country.get(name)
         rows.append({
             "country": name,
             "tier": base["tier"],
@@ -128,7 +162,22 @@ def main():
             "daily_last": newest,
             "rules": rnum,
             "mode": mode,
+            "eping_member": (ep or {}).get("member") or "",
+            "eping_code": (ep or {}).get("code") or "",
+            "eping_today": (ep or {}).get("today", 0),
+            "eping_recent": (ep or {}).get("recent", 0),
+            "eping_last": (ep or {}).get("last"),
+            "eping_state": ("今日有新增" if (ep or {}).get("today") else
+                            "已检查·无新增" if ep else
+                            "非 WTO 成员·无此源"),
         })
+
+    ep_stats = {}
+    if day and (RAW / day / "eping_compiled.json").exists():
+        try:
+            ep_stats = json.loads((RAW / day / "eping_compiled.json").read_text(encoding="utf-8")).get("stats", {})
+        except Exception:
+            ep_stats = {}
 
     rows.sort(key=lambda r: ({"日更+法包": 0, "仅法包": 1, "仅日更": 2, "空缺": 3}[r["mode"]], -r["rules"], r["country"]))
     tot = {
@@ -141,6 +190,17 @@ def main():
         "global_sources": len(glob),
         "rules": len(meta["rules"]),
         "jurisdictions_with_rules": len(rule_n),
+        "eping_members": len(ep_by_country),
+        "eping_new_today": len(ep_new),
+        "eping_items_window": len(ep_items),
+        "eping_latest_distributed": ep_meta.get("latest_distributed"),
+        "eping_checked_at": ep_meta.get("fetched_at"),
+        "eping_relevant": ep_stats.get("relevant", 0),
+        "eping_scored": ep_stats.get("scored", 0),
+        "eping_pending": ep_stats.get("pending", 0),
+        "eping_evidence": ep_stats.get("evidence", 0),
+        "eping_held": ep_stats.get("held", 0),
+        "eping_rules_store": ep_stats.get("store_rules", 0),
     }
     out = {
         "generated_at": datetime.now(CST).strftime("%Y-%m-%dT%H:%M:%S%z"),

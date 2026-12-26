@@ -211,6 +211,73 @@ def parse_fcc(day_dir):
     return items, [], note
 
 
+def prev_items(src, day, days):
+    """源当日原文缺失（抓取失败、或原文未入库）时，沿用最近一次解析出的同源条目。
+
+    抓不到不等于被撤销：条目带上 reused_from 标记，比对层据此不判删除。
+    找不到任何历史解析结果时返回 (None, None)。
+    """
+    for d in reversed(days):
+        if d.name == day.name:
+            continue
+        p = d / "parsed.json"
+        if not p.exists():
+            continue
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        got = [x for x in data.get("items", []) if x.get("src") == src]
+        if got:
+            return got, d.name
+    return None, None
+
+
+def parse_eping(day):
+    """WTO ePing 通报 → 统一条目。抓取层已把长正文剪掉，这里只做字段归一。
+
+    uid 用通报号（G/TBT/N/JPN/927），跨天稳定，修正版 Rev.N 视为新条目；
+    日期取「拟生效日」，没有就退回「拟通过日」，都没有留空——不猜。
+    """
+    p = day / "eping.json"
+    if not p.exists():
+        return [], {}, {"from": "当日无文件"}
+    blob = json.loads(p.read_text(encoding="utf-8"))
+    members = json.loads((ROOT / "data" / "eping_members.json").read_text(encoding="utf-8"))["members"]
+    mmap = {(m.get("code") or "").strip(): m for m in members}
+    mmap_en = {(m.get("en") or "").strip().lower(): m for m in members}
+    new_ids = set(blob.get("new_ids", []))
+    out = []
+    for it in blob.get("items", []):
+        sym = (it.get("symbol") or "").strip()
+        if not sym:
+            continue
+        m = mmap.get((it.get("member_code") or "").strip()) or mmap_en.get((it.get("member") or "").strip().lower())
+        countries = (m or {}).get("countries") or ([(m or {}).get("zh")] if (m or {}).get("zh") else [])
+        t = re.sub(r"<[^>]+>", " ", it.get("title") or "")
+        t = re.sub(r"\s+", " ", t).strip()
+        date = it.get("eif_proposed") or it.get("adopt_proposed") or ""
+        out.append({
+            "uid": "eping:" + re.sub(r"\s+", "", sym),
+            "src": "eping",
+            "title": t[:300],
+            "url": "https://eping.wto.org/en/Notification/Details/%s" % (it.get("id") or ""),
+            "countries": countries,
+            "kind": "技术法规通报" if it.get("area") == "TBT" else "卫生与植物卫生通报",
+            "date": date,
+            "hash": hashlib.sha1(("%s|%s|%s" % (sym, t, date)).encode("utf-8")).hexdigest()[:16],
+            "symbol": sym,
+            "member": it.get("member"),
+            "area": it.get("area"),
+            "type": it.get("type"),
+            "distributed": it.get("distributed"),
+            "comment_deadline": it.get("comment_deadline"),
+            "is_new": it.get("id") in new_ids,
+            "mapped": bool(countries),
+        })
+    return out, {}, {"from": "ePing 通报接口", "items": len(out), "new": len(new_ids)}
+
+
 def main():
     days = sorted([p for p in RAW.iterdir() if p.is_dir()])
     if not days:
@@ -229,8 +296,17 @@ def main():
         stats["ustr301"] = len(it)
         print("  ustr301  条目 %d" % len(it))
     else:
-        stats["ustr301"] = 0
-        print("  ustr301  原文缺失")
+        it, from_day = prev_items("ustr301", day, days)
+        if it:
+            for x in it:
+                x["reused_from"] = from_day
+            items += it
+            stats["ustr301"] = len(it)
+            stats["ustr301_reused_from"] = from_day
+            print("  ustr301  原文缺失，沿用 %s 的 %d 条" % (from_day, len(it)))
+        else:
+            stats["ustr301"] = 0
+            print("  ustr301  原文缺失且无历史解析")
 
     p = day / "ofac_sdn.csv"
     if p.exists():
@@ -241,11 +317,28 @@ def main():
         stats["ofac_sdn"] = len(it)
         print("  ofac_sdn 全量 %d，相关 %d" % (total, len(it)))
     else:
-        stats["ofac_sdn_total"] = 0
-        stats["ofac_sdn"] = 0
-        print("  ofac_sdn 原文缺失")
+        it, from_day = prev_items("ofac_sdn", day, days)
+        if it:
+            for x in it:
+                x["reused_from"] = from_day
+            items += it
+            stats["ofac_sdn_total"] = None
+            stats["ofac_sdn"] = len(it)
+            stats["ofac_sdn_reused_from"] = from_day
+            print("  ofac_sdn 原文缺失，沿用 %s 的 %d 条（全量数未知，不写零）" % (from_day, len(it)))
+        else:
+            stats["ofac_sdn_total"] = None
+            stats["ofac_sdn"] = 0
+            print("  ofac_sdn 原文缺失且无历史解析")
 
     it, bad, fcc_note = parse_fcc(day)
+    if not it:
+        fb, from_day = prev_items("fcc_covered", day, days)
+        if fb:
+            for x in fb:
+                x["reused_from"] = from_day
+            it = fb
+            fcc_note = {"from": "历史解析沿用", "from_day": from_day, "row_count": len(it)}
     items += it
     review += bad
     stats["fcc_covered"] = len(it)
@@ -253,8 +346,21 @@ def main():
     if fcc_note.get("from") == "兜底清单":
         print("  fcc      条目 %d（当日页面被拒，用兜底清单，页面末次更新 %s）" % (
             len(it), fcc_note.get("page_last_updated")))
+    elif fcc_note.get("from") == "历史解析沿用":
+        print("  fcc      条目 %d（兜底清单也缺失，沿用 %s 的解析结果）" % (
+            len(it), fcc_note.get("from_day")))
     else:
         print("  fcc      条目 %d（%s）" % (len(it), fcc_note.get("from", "无数据")))
+
+    it, bad, eeping_note = parse_eping(day)
+    items += it
+    review += bad
+    stats["eping"] = len(it)
+    stats["eping_note"] = eeping_note
+    if it:
+        print("  eping    通报 %d 条（今日新增 %d）" % (len(it), eeping_note.get("new", 0)))
+    else:
+        print("  eping    无条目（%s）" % eeping_note.get("from", "无数据"))
 
     out = {"day": day.name, "items": items, "review": review, "stats": stats}
     (day / "parsed.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")

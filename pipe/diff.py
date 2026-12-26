@@ -40,8 +40,18 @@ def main():
     cur = {x["uid"]: x for x in today["items"]}
     old = {x["uid"]: x for x in prev["items"]} if prev else {}
 
+    # 取不到 ≠ 被撤销：当日该源是“沿用上次解析”或抓取失败，就不许把它的条目记成删除。
+    # （执行书口径：撤销须连续多日稳定取到、且条目确实不在列表里才成立）
+    stale_src = {x.get("src") for x in today["items"] if x.get("reused_from")}
+    stale_src |= {k[:-len("_reused_from")] for k in today.get("stats", {}) if k.endswith("_reused_from")}
+    note = today.get("stats", {}).get("fcc_note", {}) or {}
+    if note.get("from") == "历史解析沿用":
+        stale_src.add("fcc_covered")
+
     added = [cur[u] for u in cur.keys() - old.keys()]
-    removed = [old[u] for u in old.keys() - cur.keys()]
+    removed_all = [old[u] for u in old.keys() - cur.keys()]
+    removed = [x for x in removed_all if x["src"] not in stale_src]
+    stale_kept = [x for x in removed_all if x["src"] in stale_src]
     changed = [cur[u] for u in cur.keys() & old.keys() if cur[u]["hash"] != old[u]["hash"]]
 
     log = {
@@ -54,16 +64,19 @@ def main():
             "added": len(added),
             "removed": len(removed),
             "changed": len(changed),
+            "stale": len(stale_kept),
         },
+        "stale_src": sorted(stale_src),
         "added": [brief(x) for x in sorted(added, key=lambda y: y["uid"])],
         "removed": [brief(x) for x in sorted(removed, key=lambda y: y["uid"])],
+        "stale": [brief(x) for x in sorted(stale_kept, key=lambda y: y["uid"])],
         "changed": [brief(x) for x in sorted(changed, key=lambda y: y["uid"])],
     }
     (RAW / day / "diff.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
 
     c = log["counts"]
-    print("比对 %s 对 %s：今日 %d，新增 %d，删除 %d，改动 %d" % (
-        day, prev_day or "（无上一份，首跑）", c["today"], c["added"], c["removed"], c["changed"]))
+    print("比对 %s 对 %s：今日 %d，新增 %d，删除 %d，改动 %d，未取到暂存 %d" % (
+        day, prev_day or "（无上一份，首跑）", c["today"], c["added"], c["removed"], c["changed"], c["stale"]))
     return 0
 
 

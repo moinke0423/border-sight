@@ -1,4 +1,3 @@
-data/annual/
 data/snapshot.json.bak
 __pycache__/
 *.pyc
@@ -13,3 +12,16 @@ data/raw/**
 !data/raw/*/parsed.json
 !data/raw/*/diff.json
 !data/raw/*/fetch_report.json
+# WTO 通报抓取结果入库：条数少（约 30KB/天）、可回溯，次日去重与「新增」判定要用
+!data/raw/*/eping.json
+!data/raw/*/eping.meta.json
+
+# 年度底稿只留 FCC 涵盖清单（FCC 官网对境外地址 403，Actions 机上要靠这份）；
+# 其余年报、原始 CSV 与压缩包太大，走一次性导入，不入库
+data/annual/**
+!data/annual/fcc_covered_list.json
+
+# 本机临时脚本
+temp_*.py
+temp_*.json
+

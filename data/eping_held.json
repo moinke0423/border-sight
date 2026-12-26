@@ -1,0 +1,35 @@
+{
+  "updated_at": "2026-12-26",
+  "count": 1,
+  "items": [
+    {
+      "uid": "eping:G/SPS/N/THA/823",
+      "symbol": "G/SPS/N/THA/823",
+      "area": "SPS",
+      "member": "Thailand",
+      "member_code": "C764",
+      "countries": [
+        "泰国"
+      ],
+      "jur": "TH",
+      "title": "Notification of the Ministry of Public Health (No. …) B.E. ... Issued by the virtue of the Food Act B.E. 2522 (1979) Title: Production Processes, Equipment/ Ute",
+      "distributed": "2026-12-22",
+      "eif": null,
+      "comment_deadline": "2027-02-20",
+      "url": "https://eping.wto.org/en/Notification/Details/122418",
+      "is_new": true,
+      "relevant_3c": true,
+      "evidence_keys": {
+        "hs": [],
+        "ics": [],
+        "kw": [
+          "cell"
+        ]
+      },
+      "reason": "通报未给出拟生效日，暂不判分",
+      "rule": null,
+      "first_seen": "2026-12-26",
+      "last_seen": "2026-12-26"
+    }
+  ]
+}

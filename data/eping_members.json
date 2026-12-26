@@ -1,0 +1,634 @@
+{
+ "note": "WTO ePing 通报成员 → 平台关境名映射。zh 为空表示该成员不在平台 191 个关境内（通报仍会记录在待建池，不丢）。jur 用于把通报挂到既有规则族；EU 为多国一次生效，故单列 countries。",
+ "updated_at": "2026-12-26",
+ "members": [
+  {
+   "code": "C008",
+   "en": "Albania",
+   "zh": "阿尔巴尼亚",
+   "jur": null
+  },
+  {
+   "code": "C032",
+   "en": "Argentina",
+   "zh": "阿根廷",
+   "jur": null
+  },
+  {
+   "code": "C051",
+   "en": "Armenia",
+   "zh": "亚美尼亚",
+   "jur": null
+  },
+  {
+   "code": "C036",
+   "en": "Australia",
+   "zh": "澳大利亚",
+   "jur": "AU"
+  },
+  {
+   "code": "C040",
+   "en": "Austria",
+   "zh": "奥地利",
+   "jur": "AT"
+  },
+  {
+   "code": "C048",
+   "en": "Bahrain, Kingdom of",
+   "zh": "巴林",
+   "jur": null
+  },
+  {
+   "code": "C050",
+   "en": "Bangladesh",
+   "zh": "孟加拉国",
+   "jur": "BD"
+  },
+  {
+   "code": "C084",
+   "en": "Belize",
+   "zh": "伯利兹",
+   "jur": null
+  },
+  {
+   "code": "C068",
+   "en": "Bolivia, Plurinational State of",
+   "zh": "玻利维亚",
+   "jur": null
+  },
+  {
+   "code": "C072",
+   "en": "Botswana",
+   "zh": "博茨瓦纳",
+   "jur": null
+  },
+  {
+   "code": "C076",
+   "en": "Brazil",
+   "zh": "巴西",
+   "jur": "BR"
+  },
+  {
+   "code": "C108",
+   "en": "Burundi",
+   "zh": "布隆迪",
+   "jur": null
+  },
+  {
+   "code": "C116",
+   "en": "Cambodia",
+   "zh": "柬埔寨",
+   "jur": "KH"
+  },
+  {
+   "code": "C124",
+   "en": "Canada",
+   "zh": "加拿大",
+   "jur": "CA"
+  },
+  {
+   "code": "C152",
+   "en": "Chile",
+   "zh": "智利",
+   "jur": "CL"
+  },
+  {
+   "code": "C156",
+   "en": "China",
+   "zh": "中国",
+   "jur": "CN"
+  },
+  {
+   "code": "C158",
+   "en": "Chinese Taipei",
+   "zh": null,
+   "jur": null
+  },
+  {
+   "code": "C170",
+   "en": "Colombia",
+   "zh": "哥伦比亚",
+   "jur": "CO"
+  },
+  {
+   "code": "C174",
+   "en": "Comoros",
+   "zh": null,
+   "jur": null
+  },
+  {
+   "code": "C188",
+   "en": "Costa Rica",
+   "zh": "哥斯达黎加",
+   "jur": null
+  },
+  {
+   "code": "C203",
+   "en": "Czech Republic",
+   "zh": "捷克",
+   "jur": null
+  },
+  {
+   "code": "C208",
+   "en": "Denmark",
+   "zh": "丹麦",
+   "jur": null
+  },
+  {
+   "code": "C212",
+   "en": "Dominica",
+   "zh": "多米尼克",
+   "jur": null
+  },
+  {
+   "code": "C214",
+   "en": "Dominican Republic",
+   "zh": "多米尼加",
+   "jur": null
+  },
+  {
+   "code": "C218",
+   "en": "Ecuador",
+   "zh": "厄瓜多尔",
+   "jur": null
+  },
+  {
+   "code": "C818",
+   "en": "Egypt",
+   "zh": "埃及",
+   "jur": "EG"
+  },
+  {
+   "code": "C222",
+   "en": "El Salvador",
+   "zh": "萨尔瓦多",
+   "jur": null
+  },
+  {
+   "code": "C748",
+   "en": "Eswatini",
+   "zh": null,
+   "jur": null
+  },
+  {
+   "code": "U918",
+   "en": "European Union",
+   "zh": null,
+   "jur": "EU",
+   "countries": [
+    "奥地利",
+    "比利时",
+    "保加利亚",
+    "克罗地亚",
+    "捷克",
+    "丹麦",
+    "爱沙尼亚",
+    "芬兰",
+    "法国",
+    "德国",
+    "希腊",
+    "匈牙利",
+    "爱尔兰",
+    "意大利",
+    "拉脱维亚",
+    "立陶宛",
+    "卢森堡",
+    "马耳他",
+    "荷兰",
+    "波兰",
+    "葡萄牙",
+    "罗马尼亚",
+    "斯洛伐克",
+    "斯洛文尼亚",
+    "西班牙",
+    "瑞典"
+   ]
+  },
+  {
+   "code": "C246",
+   "en": "Finland",
+   "zh": "芬兰",
+   "jur": "FI"
+  },
+  {
+   "code": "C250",
+   "en": "France",
+   "zh": "法国",
+   "jur": "FR"
+  },
+  {
+   "code": "C268",
+   "en": "Georgia",
+   "zh": "格鲁吉亚",
+   "jur": null
+  },
+  {
+   "code": "C276",
+   "en": "Germany",
+   "zh": "德国",
+   "jur": "DE"
+  },
+  {
+   "code": "C288",
+   "en": "Ghana",
+   "zh": "加纳",
+   "jur": "GH"
+  },
+  {
+   "code": "C308",
+   "en": "Grenada",
+   "zh": "格林纳达",
+   "jur": null
+  },
+  {
+   "code": "C320",
+   "en": "Guatemala",
+   "zh": "危地马拉",
+   "jur": null
+  },
+  {
+   "code": "C328",
+   "en": "Guyana",
+   "zh": "圭亚那",
+   "jur": null
+  },
+  {
+   "code": "C340",
+   "en": "Honduras",
+   "zh": "洪都拉斯",
+   "jur": null
+  },
+  {
+   "code": "C344",
+   "en": "Hong Kong, China",
+   "zh": "中国香港",
+   "jur": "HK"
+  },
+  {
+   "code": "C356",
+   "en": "India",
+   "zh": "印度",
+   "jur": "IN"
+  },
+  {
+   "code": "C360",
+   "en": "Indonesia",
+   "zh": "印度尼西亚",
+   "jur": "ID"
+  },
+  {
+   "code": "C376",
+   "en": "Israel",
+   "zh": "以色列",
+   "jur": "IL"
+  },
+  {
+   "code": "C380",
+   "en": "Italy",
+   "zh": "意大利",
+   "jur": "IT"
+  },
+  {
+   "code": "C388",
+   "en": "Jamaica",
+   "zh": "牙买加",
+   "jur": null
+  },
+  {
+   "code": "C392",
+   "en": "Japan",
+   "zh": "日本",
+   "jur": "JP"
+  },
+  {
+   "code": "C400",
+   "en": "Jordan",
+   "zh": "约旦",
+   "jur": null
+  },
+  {
+   "code": "C398",
+   "en": "Kazakhstan",
+   "zh": "哈萨克斯坦",
+   "jur": "KZ"
+  },
+  {
+   "code": "C404",
+   "en": "Kenya",
+   "zh": "肯尼亚",
+   "jur": "KE"
+  },
+  {
+   "code": "C410",
+   "en": "Korea, Republic of",
+   "zh": "韩国",
+   "jur": "KR"
+  },
+  {
+   "code": "C414",
+   "en": "Kuwait, the State of",
+   "zh": "科威特",
+   "jur": null
+  },
+  {
+   "code": "C417",
+   "en": "Kyrgyz Republic",
+   "zh": "吉尔吉斯斯坦",
+   "jur": null
+  },
+  {
+   "code": "C426",
+   "en": "Lesotho",
+   "zh": "莱索托",
+   "jur": null
+  },
+  {
+   "code": "C440",
+   "en": "Lithuania",
+   "zh": "立陶宛",
+   "jur": null
+  },
+  {
+   "code": "C446",
+   "en": "Macao, China",
+   "zh": null,
+   "jur": null
+  },
+  {
+   "code": "C454",
+   "en": "Malawi",
+   "zh": "马拉维",
+   "jur": null
+  },
+  {
+   "code": "C458",
+   "en": "Malaysia",
+   "zh": "马来西亚",
+   "jur": "MY"
+  },
+  {
+   "code": "C484",
+   "en": "Mexico",
+   "zh": "墨西哥",
+   "jur": "MX"
+  },
+  {
+   "code": "C498",
+   "en": "Moldova, Republic of",
+   "zh": "摩尔多瓦",
+   "jur": null
+  },
+  {
+   "code": "C496",
+   "en": "Mongolia",
+   "zh": "蒙古",
+   "jur": null
+  },
+  {
+   "code": "C504",
+   "en": "Morocco",
+   "zh": "摩洛哥",
+   "jur": "MA"
+  },
+  {
+   "code": "C104",
+   "en": "Myanmar",
+   "zh": "缅甸",
+   "jur": "MM"
+  },
+  {
+   "code": "C516",
+   "en": "Namibia",
+   "zh": "纳米比亚",
+   "jur": null
+  },
+  {
+   "code": "C524",
+   "en": "Nepal",
+   "zh": "尼泊尔",
+   "jur": null
+  },
+  {
+   "code": "C554",
+   "en": "New Zealand",
+   "zh": "新西兰",
+   "jur": null
+  },
+  {
+   "code": "C558",
+   "en": "Nicaragua",
+   "zh": "尼加拉瓜",
+   "jur": null
+  },
+  {
+   "code": "C566",
+   "en": "Nigeria",
+   "zh": "尼日利亚",
+   "jur": "NG"
+  },
+  {
+   "code": "C578",
+   "en": "Norway",
+   "zh": "挪威",
+   "jur": null
+  },
+  {
+   "code": "C512",
+   "en": "Oman",
+   "zh": "阿曼",
+   "jur": null
+  },
+  {
+   "code": "C586",
+   "en": "Pakistan",
+   "zh": "巴基斯坦",
+   "jur": "PK"
+  },
+  {
+   "code": "C591",
+   "en": "Panama",
+   "zh": "巴拿马",
+   "jur": null
+  },
+  {
+   "code": "C600",
+   "en": "Paraguay",
+   "zh": "巴拉圭",
+   "jur": null
+  },
+  {
+   "code": "C604",
+   "en": "Peru",
+   "zh": "秘鲁",
+   "jur": "PE"
+  },
+  {
+   "code": "C608",
+   "en": "Philippines",
+   "zh": null,
+   "jur": null
+  },
+  {
+   "code": "C616",
+   "en": "Poland",
+   "zh": "波兰",
+   "jur": "PL"
+  },
+  {
+   "code": "C634",
+   "en": "Qatar",
+   "zh": "卡塔尔",
+   "jur": "QA"
+  },
+  {
+   "code": "C643",
+   "en": "Russian Federation",
+   "zh": "俄罗斯",
+   "jur": "RU"
+  },
+  {
+   "code": "C646",
+   "en": "Rwanda",
+   "zh": "卢旺达",
+   "jur": null
+  },
+  {
+   "code": "C682",
+   "en": "Saudi Arabia, Kingdom of",
+   "zh": "沙特阿拉伯",
+   "jur": "SA"
+  },
+  {
+   "code": "C686",
+   "en": "Senegal",
+   "zh": "塞内加尔",
+   "jur": null
+  },
+  {
+   "code": "C702",
+   "en": "Singapore",
+   "zh": "新加坡",
+   "jur": "SG"
+  },
+  {
+   "code": "C705",
+   "en": "Slovenia",
+   "zh": "斯洛文尼亚",
+   "jur": null
+  },
+  {
+   "code": "C710",
+   "en": "South Africa",
+   "zh": "南非",
+   "jur": "ZA"
+  },
+  {
+   "code": "C724",
+   "en": "Spain",
+   "zh": "西班牙",
+   "jur": "ES"
+  },
+  {
+   "code": "C144",
+   "en": "Sri Lanka",
+   "zh": "斯里兰卡",
+   "jur": "LK"
+  },
+  {
+   "code": "C752",
+   "en": "Sweden",
+   "zh": "瑞典",
+   "jur": null
+  },
+  {
+   "code": "C756",
+   "en": "Switzerland",
+   "zh": "瑞士",
+   "jur": null
+  },
+  {
+   "code": "C834",
+   "en": "Tanzania",
+   "zh": "坦桑尼亚",
+   "jur": "TZ"
+  },
+  {
+   "code": "C764",
+   "en": "Thailand",
+   "zh": "泰国",
+   "jur": "TH"
+  },
+  {
+   "code": "C780",
+   "en": "Trinidad and Tobago",
+   "zh": "特立尼达和多巴哥",
+   "jur": null
+  },
+  {
+   "code": "C792",
+   "en": "Türkiye",
+   "zh": "土耳其",
+   "jur": "TR"
+  },
+  {
+   "code": "C800",
+   "en": "Uganda",
+   "zh": "乌干达",
+   "jur": null
+  },
+  {
+   "code": "C804",
+   "en": "Ukraine",
+   "zh": "乌克兰",
+   "jur": "UA"
+  },
+  {
+   "code": "C784",
+   "en": "United Arab Emirates",
+   "zh": "阿联酋",
+   "jur": "AE"
+  },
+  {
+   "code": "C826",
+   "en": "United Kingdom",
+   "zh": "英国",
+   "jur": "GB"
+  },
+  {
+   "code": "C840",
+   "en": "United States of America",
+   "zh": "美国",
+   "jur": "US"
+  },
+  {
+   "code": "C858",
+   "en": "Uruguay",
+   "zh": "乌拉圭",
+   "jur": null
+  },
+  {
+   "code": "C704",
+   "en": "Viet Nam",
+   "zh": "越南",
+   "jur": "VN"
+  },
+  {
+   "code": "C887",
+   "en": "Yemen",
+   "zh": "也门",
+   "jur": null
+  },
+  {
+   "code": "C894",
+   "en": "Zambia",
+   "zh": "赞比亚",
+   "jur": null
+  },
+  {
+   "code": "C716",
+   "en": "Zimbabwe",
+   "zh": "津巴布韦",
+   "jur": null
+  }
+ ]
+}

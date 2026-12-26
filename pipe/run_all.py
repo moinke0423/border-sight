@@ -21,9 +21,11 @@ sys.path.insert(0, str(ROOT / "pipe"))
 CST = timezone(timedelta(hours=8))
 STEPS = [
     ("fetch", "抓取"),
+    ("fetch_eping", "通报抓取"),
     ("parse", "解析"),
     ("diff", "比对"),
     ("compile", "编译"),
+    ("compile_eping", "通报编译"),
     ("score", "重算"),
     ("publish", "发布"),
     ("watch_fr", "联邦公报"),
