@@ -569,15 +569,11 @@ function mapHTML(opts) {
      1/z 的补偿又只能把它缩到 0.42 下限、还是糊；换成 HTML 胶囊后字形始终由浏览器重排，
      放大 6 倍也锐利。位置只跟地图坐标系走，所以缩放拖拽都要重算一次。
      只挂贸易体量大的国家，小国不挂，免得标签糊成一片。 */
-  const LAB = [["USA", 225, 140], ["CAN", 216, 89], ["MEX", 215, 184], ["BRA", 352, 280],
-               ["ARG", 330, 338], ["CHL", 290, 358],
-               ["GBR", 490, 98], ["FRA", 500, 126], ["DEU", 538, 92], ["ITA", 548, 138],
-               ["ESP", 476, 148], ["TUR", 612, 140], ["RUS", 777, 79],
-               ["ISR", 590, 162], ["SAU", 632, 188], ["ARE", 664, 214], ["EGY", 576, 192],
+  const LAB = [["USA", 225, 140], ["MEX", 215, 184],
+               ["GBR", 490, 98], ["FRA", 500, 126], ["DEU", 538, 92], ["RUS", 777, 79],
                ["CHN", 800, 152], ["JPN", 914, 140], ["KOR", 858, 140], ["IND", 721, 186],
-               ["VNM", 796, 204], ["THA", 768, 232], ["SGP", 782, 262], ["MYS", 818, 238],
-               ["IDN", 842, 262], ["TWN", 840, 178],
-               ["ZAF", 570, 331], ["NGA", 522, 223], ["AUS", 843, 285], ["NZL", 946, 354]];
+               ["VNM", 796, 204], ["MYS", 818, 238], ["SGP", 782, 262], ["IDN", 842, 262],
+               ["AUS", 843, 285]];
   let lbls = "";
   LAB.forEach(([a3, x, y]) => {
     if (!S.byIso[a3]) return;
@@ -1133,8 +1129,10 @@ function todayTimeline(limit) {
       '<span class="m1">' + esc(dk) + " " + esc((DIM[dk] || {}).n || "") + '</span><span class="sep">·</span>' +
       '<span class="m2">' + m2 + "</span></u>";
     /* 左列事件日一律带年份（YY.MM.DD）：只写月日的话，跨年条目会被误读成今年 1 月 */
-    const t = it.k
-      ? it.k.slice(2, 4) + "." + it.k.slice(5, 7) + "." + it.k.slice(8, 10)
+    /* 左列日期：已生效的写生效日当天（与右侧「X 生效」对齐）；未生效或没有生效日的仍写发布/通报日 */
+    const tk = (eif && !eifFut) ? eif : it.k;
+    const t = tk
+      ? tk.slice(2, 4) + "." + tk.slice(5, 7) + "." + tk.slice(8, 10)
       : "";
     const head = r.source
       ? '<a class="tl-i tl-rl" href="' + esc(r.source) + '" target="_blank" rel="noopener" title="' + tip + '">'
