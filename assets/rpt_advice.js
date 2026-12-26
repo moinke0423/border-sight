@@ -139,7 +139,7 @@
       return {
         label: p + (p === "P0" ? " 先做" : p === "P1" ? " 并行" : " 收口"),
         items: list.map((c, i) => ({ s: span[0] + step * i, e: span[0] + step * (i + 1) + 3, n: String(c.card.title).replace(/^应对 ?/, "").replace(/[：:].*$/, "").slice(0, 14),
-          c: p === "P0" ? "#c8402f" : p === "P1" ? "#b8730f" : "#1f7d68" }))
+          c: p === "P0" ? "#c95a45" : p === "P1" ? "#cf9333" : "#2f9a80" }))
       };
     });
     const phased = [
