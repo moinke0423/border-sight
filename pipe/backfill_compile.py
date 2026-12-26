@@ -53,8 +53,8 @@ def main():
                 ensure_ascii=False, indent=1), encoding="utf-8")
         print("顺手补齐成员表法域码 %d 条" % fixed)
 
-    rules, held, stats = {}, {}, {"items": len(items), "relevant": 0, "scored": 0, "pending": 0,
-                                 "held": 0, "no_eif": 0, "eif": 0}
+    rules, held, stats = [], {}, {"items": len(items), "relevant": 0, "scored": 0, "pending": 0,
+                                 "held": 0, "no_eif": 0, "eif": 0, "merged_files": 0}
     for it in items:
         if not relevance(it)[3]:
             continue
@@ -69,45 +69,71 @@ def main():
             held[norm(sym)] = {"symbol": sym, "member": it.get("member"),
                                "distributed": it.get("distributed"), "title": it.get("title")}
             continue
-        jur = (next((zh2jur[c] for c in countries if zh2jur.get(c)), "")
-               or (m or {}).get("jur") or "")
+        jur = ((m or {}).get("jur") or ""
+               or next((zh2jur[c] for c in countries if zh2jur.get(c)), ""))
         eif = it.get("eif_proposed") or ""
-        title = clean(it.get("title"))[:160]
+        full = clean(it.get("title"))
+        title = full[:160]
         txt = (title + " " + (it.get("products") or "")).lower()
         sev, _why = severity_of(txt, bool(eif))
         area = it.get("area") or "TBT"
-        name = zh_title((m or {}).get("zh"), it)
-        rid = "EPING-%s" % re.sub(r"[^A-Za-z0-9]", "-", sym).strip("-")
-        status = "待生效" if (eif and eif > today) else "已生效"
+        name = zh_title((m or {}).get("zh"), dict(it, title=full[:400]))
         if eif:
             stats["eif"] += 1
         else:
             stats["no_eif"] += 1
-        stats["pending" if status == "待生效" else "scored"] += 1
-        rules[rid] = {
-            "id": rid, "name": name, "title_en": title, "symbol": sym, "jur": jur, "dim": "D1",
+        rules.append({
+            "name": name, "title_en": title, "symbol": sym, "jur": jur, "dim": "D1",
             "action": "tech_reg", "severity": sev, "family": "EPING-%s-%s" % (jur or "XX", area),
             "basis": "%s｜%s｜%s｜折分依据：%s" % (sym, area, title[:120], _why),
             "source": "https://eping.wto.org/en/Notification/Details/%s" % (it.get("id") or ""),
-            "effective_from": eif, "distributed": it.get("distributed"), "status": status,
+            "effective_from": eif, "distributed": it.get("distributed"),
             "role": "dest", "source_level": "direct", "scope_countries": countries,
             "uid": norm(sym), "area": area, "auto": True,
-        }
+        })
+
+    # 同一份文件被拆成多个通报号时归并成一条（口径与 compile_eping 相同）
+    merged, seen = [], {}
+    for r in rules:
+        k = (r["jur"], r["title_en"][:60].lower(), r["distributed"], r["area"])
+        if k in seen:
+            keep = seen[k]
+            keep["n_pieces"] = keep.get("n_pieces", 1) + 1
+            if r["severity"] > keep["severity"]:
+                keep["severity"] = r["severity"]
+            keep.setdefault("more_symbols", []).append(r["symbol"])
+            if r["effective_from"] and (not keep["effective_from"] or r["effective_from"] < keep["effective_from"]):
+                keep["effective_from"] = r["effective_from"]
+            stats["merged_files"] += 1
+            continue
+        seen[k] = r
+        merged.append(r)
+    rules = []
+    for r in merged:
+        n = r.pop("n_pieces", 1)
+        more = r.pop("more_symbols", [])
+        if n > 1:
+            r["symbol"] = "%s 等 %d 件" % (r["symbol"], n)
+            r["basis"] = "%s｜同文件另有 %d 件：%s" % (r.get("basis", ""), n - 1, "、".join(more))
+        r["id"] = "EPING-%s" % re.sub(r"[^A-Za-z0-9]", "-", r["uid"].split(":", 1)[-1]).strip("-")
+        r["status"] = "待生效" if (r.get("effective_from") and r["effective_from"] > today) else "已生效"
+        stats["pending" if r["status"] == "待生效" else "scored"] += 1
+        rules.append(r)
     print(json.dumps(stats, ensure_ascii=False))
     # 法域分布
     from collections import Counter
-    rv = list(rules.values())
+    rv = rules
     print("法域覆盖 %d 个：" % len({r["jur"] for r in rv}), Counter(r["jur"] for r in rv).most_common(12))
     print("分发日 %d 个：" % len({r["distributed"] for r in rv}),
           sorted({r["distributed"] for r in rv}))
-    print("无拟生效日 %d 条（按用户口径写 N 分、不标日期）" % stats["no_eif"])
+    print("无拟生效日 %d 条（按用户口径写 N 分 + 生效日待公布）" % stats["no_eif"])
     if not write:
         print("（dry run，未写盘）")
         return
     store_p = DATA / "eping_rules.json"
     # 重建而不是合并：与 3C 无关的旧条目必须清掉，不能因为历史上入过库就永久留在表里
-    store_p.write_text(json.dumps({"rule_version": "1.21", "built_at": datetime.now(CST).isoformat(timespec="seconds"),
-                                   "count": len(rules), "rules": list(rules.values())},
+    store_p.write_text(json.dumps({"rule_version": "1.22", "built_at": datetime.now(CST).isoformat(timespec="seconds"),
+                                   "count": len(rules), "rules": rules},
                                   ensure_ascii=False, indent=2), encoding="utf-8")
     (DATA / "eping_held.json").write_text(json.dumps({"count": len(held), "items": list(held.values())},
                                                      ensure_ascii=False, indent=2), encoding="utf-8")

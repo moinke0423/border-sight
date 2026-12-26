@@ -17,7 +17,7 @@ CST = timezone(timedelta(hours=8))
 API = "https://eping.wto.org/api/v1/azureSearch/getAll"
 UA = "border-sight/0.1 (+https://moinke0423.github.io/border-sight/; course project)"
 PAGE_SIZE = 100
-MAX_PAGES = 40
+MAX_PAGES = 130
 
 import sys
 sys.path.insert(0, str(ROOT / "pipe"))
@@ -78,7 +78,7 @@ def slim(it):
 
 def main():
     to_s = datetime.now(CST).strftime("%Y-%m-%d")
-    from_s = "2026-12-01"
+    from_s = "2026-09-01"
     print("回溯窗口 %s ~ %s" % (from_s, to_s))
     raw, pages = fetch(from_s, to_s)
     items = [slim(x) for x in raw]

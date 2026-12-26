@@ -1022,15 +1022,22 @@ function todayTimeline() {
     const symRaw = r.symbol || (r.uid && String(r.uid).indexOf("eping:") === 0 ? String(r.uid).slice(6) : "");
     const symN = symRaw ? symRaw.split(/[,，]/).filter((x) => x.trim()).length : 0;
     const sym = symRaw && symN > 1 ? symRaw.split(/[,，]/)[0].trim() + " 等 " + symN + " 件" : symRaw;
+    /* 通报类型（TBT/SPS）与通报号一起贴在英文行末：标题只留“管什么”，类型不占标题位 */
+    const symTxt = sym ? (((r.area || "").toUpperCase() + " " + sym).trim()) : "";
     const nm = r.name + (r.status === "expired" && r.name.indexOf("已期满") < 0 ? "（已期满）" : "");
-    const tip = esc(nm) + (titleEn ? " / " + esc(titleEn) : "") + (sym ? " / " + esc(sym) : "");
+    const tip = esc(nm) + (titleEn ? " / " + esc(titleEn) : "") + (symTxt ? " / " + esc(symTxt) : "");
     const sub = titleEn
-      ? '<span class="en">' + esc(titleEn) + (sym ? '<span class="sym">' + esc(sym) + "</span>" : "") + "</span>"
-      : (sym ? '<span class="en"><span class="sym">' + esc(sym) + "</span></span>" : "");
+      ? '<span class="en">' + esc(titleEn) + (symTxt ? '<span class="sym">' + esc(symTxt) + "</span>" : "") + "</span>"
+      : (symTxt ? '<span class="en"><span class="sym">' + esc(symTxt) + "</span></span>" : "");
     const dk = r.dim || "";
     const sev = r.severity != null ? r.severity : "—";
     /* 日期行：有生效日就写生效日；没有生效日但有通报日就写通报日；都没有就空着 */
-    const m0 = eif ? dd(eif) + (eifFut ? "" : " 生效") : (dist ? "通报 " + dd(dist) : "");
+    /* 日期行三态：知道生效日就写「YYYY.MM.DD 生效」；只有公布日就写
+       「YYYY.MM.DD 公布 · 生效日待公布」；两个都没有就写「生效日待公布」。
+       一律照原文写，不拿分发日冒充生效日。 */
+    const m0 = eif
+      ? dd(eif) + " 生效"
+      : (dist ? dd(dist) + " 公布 · 生效日待公布" : "生效日待公布");
     const m2 = '<i class="sc">' + sev + " 分</i>" + (eifFut ? ' <i class="pend">待生效</i>' : "");
     const meta = '<u class="mt">' + (m0 ? '<span class="m0">' + esc(m0) + '</span><span class="sep">·</span>' : "") +
       '<span class="m1">' + esc(dk) + " " + esc((DIM[dk] || {}).n || "") + '</span><span class="sep">·</span>' +

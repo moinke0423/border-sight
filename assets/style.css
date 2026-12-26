@@ -809,9 +809,9 @@ b, strong { font-weight: 600; }
 .tl-i > p .mt .sep { flex: 0 0 auto; opacity: .55; }
 .tl-i > p .mt .m1 { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .tl-i > p .mt .sc { font-style: normal; color: #E9C55B; font-weight: 600; font-variant-numeric: tabular-nums; }
-/* 待生效：已定分值、尚未落地，用同色但降权的小字挂在分值后面 */
+/* 待生效：已定分值、尚未落地。按口径只作状态说明，用灰色小字，不与分值抢颜色 */
 .tl-i > p .mt .pend {
-  font-style: normal; font-weight: 400; color: #E9C55B; opacity: .82;
+  font-style: normal; font-weight: 400; color: #93A9B4; opacity: 1;
   margin-left: 3px; letter-spacing: .3px;
 }
 

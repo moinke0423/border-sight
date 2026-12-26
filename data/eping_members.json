@@ -99,7 +99,7 @@
   {
    "code": "C158",
    "en": "Chinese Taipei",
-   "zh": null,
+   "zh": "中国台北",
    "jur": null
   },
   {
@@ -111,7 +111,7 @@
   {
    "code": "C174",
    "en": "Comoros",
-   "zh": null,
+   "zh": "科摩罗",
    "jur": null
   },
   {
@@ -165,13 +165,13 @@
   {
    "code": "C748",
    "en": "Eswatini",
-   "zh": null,
+   "zh": "埃斯瓦蒂尼",
    "jur": null
   },
   {
    "code": "U918",
    "en": "European Union",
-   "zh": null,
+   "zh": "欧盟",
    "jur": "EU",
    "countries": [
     "奥地利",
@@ -349,7 +349,7 @@
   {
    "code": "C446",
    "en": "Macao, China",
-   "zh": null,
+   "zh": "中国澳门",
    "jur": null
   },
   {
@@ -463,7 +463,7 @@
   {
    "code": "C608",
    "en": "Philippines",
-   "zh": null,
+   "zh": "菲律宾",
    "jur": null
   },
   {

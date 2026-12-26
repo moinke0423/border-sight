@@ -106,11 +106,103 @@ KW_STRONG = [
 ]
 
 
+# 原文具体短语 → 中文：优先于 HS/ICS 泛类，因为原文写了什么就译什么，比按编号归类更贴题
+PHRASE_ZH = [
+    ("safety technical requirements", "安全技术要求"),
+    ("household and similar electrical appliances", "家用及类似用途电器"),
+    ("particular requirements for", ""),
+    ("electric iron", "电熨斗"), ("vacuum cleaner", "真空吸尘器"),
+    ("floor treatment", "地板处理机"), ("wet scrubbing", "湿式擦洗机"),
+    ("water heater", "电热水器"), ("air conditioner", "空调"),
+    ("lighting product", "照明产品"), ("lamp", "灯具"), ("luminaire", "灯具"),
+    ("switchgear and controlgear", "开关设备与控制设备"), ("switchgear", "开关设备"),
+    ("optical network terminal", "光网络终端"), ("access terminal station", "接入终端站"),
+    ("hearing aid", "助听器"), ("mobile phone", "手机"),
+    ("electric cable", "电缆"), ("cable", "电缆"), ("cord", "软线"),
+    ("electric wiring", "电气布线"), ("wiring", "布线"),
+    ("secondary lithium", "二次锂电池"), ("lithium", "锂电池"), ("battery", "电池"),
+    ("charger", "充电器"), ("adapter", "适配器"), ("power supply", "电源"),
+    ("photovoltaic", "光伏"), ("inverter", "逆变器"),
+    ("refrigerator", "冰箱"), ("washing machine", "洗衣机"), ("microwave", "微波炉"),
+    ("cooking product", "烹饪器具"), ("television", "电视"), ("monitor", "显示器"),
+    ("display", "显示器件"), ("computer", "计算机"), ("laptop", "笔记本"),
+    ("router", "路由器"), ("telecommunication", "电信设备"), ("telecom", "电信设备"),
+    ("radio", "无线电设备"), ("wireless", "无线设备"),
+    ("audio", "音频设备"), ("video", "视频设备"),
+    ("semiconductor", "半导体器件"), ("light-emitting diode", "LED"),
+    ("energy efficiency", "能效"), ("energy conservation", "节能"),
+    ("energy label", "能效标签"), ("labelling", "标签"),
+    ("electromagnetic compatibility", "电磁兼容"),
+    ("traceability", "追溯"), ("cybersecurity", "网络安全"),
+    ("sunlamp", "太阳灯"),
+]
+
+STD_RE = re.compile(r"\b(IEC|EN|ISO|SANS|DEAS|EAS|RS|SS|MS|IS|AS|BOS|RSS|GB/T|GB)\s*"
+                    r"([0-9]{3,5}(?:[.-][0-9]+)*(?::[0-9]{4})?)", re.I)
+
+
+def std_tag(title):
+    """抽标准号：原文写了 IEC 60335-2-3 这类编号，就把它带进中文标题，便于按号核对。"""
+    m = STD_RE.search(clean(title))
+    if not m:
+        return ""
+    pre, num = m.group(1).upper(), m.group(2)
+    return ("%s %s" % (pre, num)).strip()
+
+
+def zh_phrase(title):
+    """从原文标题取最具体的那一个品类词，指标词（能效/标签/安全）只在前者缺位时补。
+    标题写成「能效、冰箱」读着别扭，写成「冰箱、能效」才是人话。"""
+    tl = clean(title).lower()
+    prod, meta = [], []
+    for k, z in sorted(PHRASE_ZH, key=lambda x: -len(x[0])):
+        if not z or k not in tl:
+            continue
+        (meta if z in META_ZH else prod).append(z)
+    out = []
+    for z in prod:
+        if z not in out:
+            out.append(z)
+        if len(out) >= 2:
+            break
+    if not out:
+        out = meta[:1]
+    elif len(out) == 1 and meta:
+        out.append(meta[0])
+    return out
+
+
+def sub_title(title):
+    """原文属「成文法/部令/征求意见/草案」这类文件时，按文件类型命名，不硬套产品品类。"""
+    t, tl = clean(title), clean(title).lower()
+    m = re.search(r"(?:draft )?(?:law|decree|regulation)\s*(?:no\.?)?\s*(\d+)\s*"
+                  r"(?:for\s*(?:the\s*)?year\s*)?(?:of\s*)?(\d{4})?", tl)
+    if "law" in tl and m and m.group(1):
+        tail = "修正" if "amend" in tl else ""
+        return "第 %s 号法律%s%s" % (m.group(1), ("（%s 年）" % m.group(2)) if m.group(2) else "", tail)
+    m = re.search(r"ordinance\s*(?:no\.?)?\s*(\d+)", tl)
+    if m:
+        return "第 %s 号部令" % m.group(1)
+    m = re.search(r"public consultation\s*(\d+)\s*/\s*(\d{4})", tl)
+    if m:
+        return "征求意见 %s/%s" % (m.group(1), m.group(2))
+    m = re.search(r"draft (?:law|regulation|decree)[^\"“]*[on ]\s*[“\"']?([^”\"']{4,90})", t, re.I)
+    if m:
+        return "「%s」草案" % clean(m.group(1))[:60]
+    m = re.search(r"circular on ([^,.;]{4,90})", t, re.I)
+    if m:
+        return "%s通告" % clean(m.group(1))[:70]
+    return ""
+
+
 def zh_products(it):
-    """中文品类名：先看 HS 四位、再看 ICS 六位，最后才用产品文本里的词。
-    HS/ICS 是编号体系，落到品类最稳；文本词只作兜底，且要求词边界——不猜、不越界。"""
-    hs_codes = uniq([c.strip() for c in str(it.get("hs") or "").split(";") if c.strip()])
-    ics_codes = uniq([c.strip() for c in str(it.get("ics") or "").split(";") if c.strip()])
+    """中文品类名：原文具体短语 → HS 四位 → ICS 六位 → 专有名词强词。
+    编号体系比自由文本可靠，但原文写了什么就译什么更贴题，所以原文短语排第一。"""
+    ph = zh_phrase(it.get("title") or "")
+    if ph:
+        return ph
+    hs_codes = code_list(it.get("hs"))
+    ics_codes = code_list(it.get("ics"))
     out = []
     for c in hs_codes:
         z = HS4ZH.get(c[:4])
@@ -125,11 +217,9 @@ def zh_products(it):
         if len(out) >= 2:
             return out
     if out:
-        # 无线电/无线 同义，只留一个，避免标题出现「无线电、无线」
         if "无线电" in out and "无线" in out:
             out.remove("无线")
         return out
-    # 编号体系都对不上时，只允许「强词」兜底：专有名词不会撞到别的行业；弱词一律不用
     txt = clean(it.get("products")).lower() + " " + clean(it.get("title")).lower()
     for k, z in KW_STRONG:
         if re.search(r"\b" + re.escape(k) + r"s?\b", txt) and z not in out:
@@ -139,12 +229,33 @@ def zh_products(it):
     return out
 
 
+TITLES = {}
+try:
+    TITLES = json.loads((DATA / "eping_titles.json").read_text(encoding="utf-8")).get("by_uid", {})
+except Exception:
+    TITLES = {}
+
+
 def zh_title(member_zh, it):
-    """中文标题：成员 + 品类 + 文书类型。品类取不到时退回「技术法规」，不编造具体品类。"""
-    area = "TBT" if (it.get("area") or "TBT") == "TBT" else "SPS"
+    """中文标题：成员 + 具体主题。标题不出“（TBT 通报）”这类后缀——栏宽只够一行，
+    标题要留给“管什么”，类型（TBT/SPS）与通报号一起放到英文行末的小字里。
+    首选人工标题表（逐条核过原文）；否则按原文文件类型/具体短语 + 标准号组装；
+    两者都取不到才写「技术法规」，并把该条记进待补清单——不猜。"""
+    member = member_zh or it.get("member") or "未知成员"
+    uid = norm(it.get("symbol"))
+    z = TITLES.get(uid, "")
+    if z:
+        return "%s · %s" % (member, z)
+    sub = sub_title(it.get("title") or "")
+    tag = std_tag(it.get("title") or "")
     prod = zh_products(it)
-    return "%s · %s（%s 通报）" % (member_zh or it.get("member") or "未知成员",
-                                  "、".join(prod) or "技术法规", area)
+    if sub:
+        body = sub + (("（%s）" % tag) if tag else "")
+    elif prod:
+        body = "、".join(prod) + (("（%s）" % tag) if tag else "")
+    else:
+        body = "技术法规" + (("（%s）" % tag) if tag else "")
+    return "%s · %s" % (member, body)
 
 RUBRIC_TEXT = ("通报期 30；已给拟生效日基数 40；合格评定 +10；"
                "涉无线电/电池/能效/EMC/网络安全 +10；含禁止或限值 +10；封顶 70")
@@ -173,27 +284,69 @@ def hits_of(text, words):
     return [w for w in words if w in text]
 
 
+# 明确不属于 3C 出海的：文具、炊具、卫星与航天、5G 核心网网元、工业机器人、电动两轮车、
+# 家具、纸制品、农林食品医药。命中即拒，不论 ICS 是否落在电气类——ICS 只说明"这条法规
+# 被编在哪个类目"，不说明"管的是不是 3C"。
+KW_EXCLUDE = [
+    "whiteboard", "slate", "blackboard", "cooking pot", "cookware", "metal pot",
+    "satellite", "spacecraft", "earth station", "space stuff", "inter-satellite",
+    "5g network", "network slice", "binding support function", "charging function",
+    "short message service function", "unified data repository", "unstructured data storage",
+    "industrial robot", "electric motorcycle", "electric moped", "e-bike", "electric bicycle",
+    "mattress", "wood", "timber", "paper bag", "animal feed", "fertilizer", "pesticide",
+    "pharmaceutical", "medical device", "food", "tobacco", "textile", "furniture",
+    "fire protection", "fire fighting", "rescue equipment", "fire extinguisher",
+    "train control", "railway signalling", "rail signal",
+]
+
+META_ZH = ["能效", "节能", "能效标签", "标签", "安全", "电磁兼容", "追溯", "网络安全", "技术要求"]
+
+
 def ics_3c(c):
-    """ICS 大类是 31 电子 / 33 电信 / 35 信息技术；家电视为 97.03、97.04 两小类。
-    不能把 "97" 整体当家电——97.140 是家具、97.130 是商用制冷，床垫就被误算进来了。"""
+    """ICS 小类收窄：31 电子、33 电信（且必须是五位数小类，裸 "33" 是 5G 网元这类泛标）、
+    35 只认信息技术 35.020/35.240（35.260 是办公机械，白板就从这儿混进来）、
+    97 只认家电 97.03/97.06/97.08（97.040.60 是炊具，金属锅靠它混进来）。"""
     c = c.strip()
     if not c:
         return False
-    return c[:2] in ("31", "33", "35") or c[:5] in ("97.03", "97.04")
+    if c[:2] == "31":
+        return True
+    if c[:2] == "33":
+        return len(c) >= 5
+    if c[:6] in ("35.020", "35.240"):
+        return True
+    return c[:5] in ("97.03", "97.06", "97.08")
+
+
+def code_list(v):
+    """HS / ICS 代码串归一：接口原值是 [{id,code,name},…]，旧版抓取会把它 str() 成一串
+    "{'id': …,'code': '854449'}；新版抓取已抽成 "854449;854460"。两种都吃，
+    否则前两位比较会对上 "{'" 这种噪声，全部判定失效。"""
+    s_ = "" if v is None else str(v)
+    hit = re.findall(r"['\"]?code['\"]?\s*[:=]\s*['\"]([^'\"]+)['\"]", s_)
+    if not hit:
+        hit = [c.strip() for c in s_.split(";")]
+    return uniq([c.strip() for c in hit if c and c.strip()])
 
 
 def relevance(it):
-    """3C 判定：HS 章码 / ICS 小类 / 产品文本关键词，三者任一命中。
-    代码串先按分号切开、去重，再逐段比前两位，不再对整串正则——否则 "721049" 这类长码会误命中；
-    自由文本关键词加词边界并容忍复数，避免 "chip" 命中 "chipped"、把木材当成芯片。"""
-    hs_codes = uniq([c.strip() for c in str(it.get("hs") or "").split(";") if c.strip()])
+    """3C 判定，顺序是硬的：
+    ① 文本命中排除词 → 直接不算（这条最优先，防止 ICS 把无关条目救回来）；
+    ② HS 有值 → 只看 HS。白名单命中才算，非白名单一律不算——工业机器人 847950、
+       电动摩托车 871410、金属锅 7323、白板 9610 都是在这一步被挡掉的；
+    ③ HS 为空 → 才看 ICS 小类与专有名词强词。
+    代码串先按分号切开去重，自由文本加词边界并容忍复数。"""
+    hs_codes = code_list(it.get("hs"))
     hs_hit = [c for c in hs_codes if c[:2] in HS_3C or c[:4] in HS_3C_84]
-    ics_codes = uniq([c.strip() for c in str(it.get("ics") or "").split(";") if c.strip()])
+    ics_codes = code_list(it.get("ics"))
     ics_hit = [c for c in ics_codes if ics_3c(c)]
     txt = (clean(it.get("title")) + " " + clean(it.get("products"))).lower()
-    # 文本只认强词：energy / electronic / appliance 这类宽词会把食品、医疗器械条带进来
+    if any(re.search(r"\b" + re.escape(k) + r"s?\b", txt) for k in KW_EXCLUDE):
+        return hs_hit, ics_hit, [], False
+    if hs_codes:
+        return hs_hit, ics_hit, [], bool(hs_hit)
     kw_hit = [k for k, _ in KW_STRONG if re.search(r"\b" + re.escape(k) + r"s?\b", txt)]
-    return hs_hit, ics_hit, kw_hit, bool(hs_hit or ics_hit or kw_hit)
+    return [], ics_hit, kw_hit, bool(ics_hit or kw_hit)
 
 
 def severity_of(text, has_eif):
@@ -302,6 +455,34 @@ def main():
             stats["scored"] += 1
         held_all.pop(uid, None)
 
+    # 同一份文件的多条补遗（例如巴西第 715 号部令一次修订好几条既有法规）会被 WTO 拆成
+    # 多个通报号。逐号列示时标题一模一样、看着像重复，条数也虚高。按「法域 + 原文标题 +
+    # 分发日 + 类型」归并成一条：取最高分，通报号写首个并注明件数，id 仍由 uid 生成、跨日稳定。
+    merged, seen_map = [], {}
+    for r in rules:
+        k = (r["jur"], r["title_en"][:60].lower(), r["distributed"], r["area"])
+        if k in seen_map:
+            keep = seen_map[k]
+            keep["n_pieces"] = keep.get("n_pieces", 1) + 1
+            if r["severity"] > keep["severity"]:
+                keep["severity"] = r["severity"]
+            keep.setdefault("more_symbols", []).append(r["symbol"])
+            if r["effective_from"] and (not keep["effective_from"] or r["effective_from"] < keep["effective_from"]):
+                keep["effective_from"] = r["effective_from"]
+            continue
+        seen_map[k] = r
+        merged.append(r)
+    rules = []
+    for r in merged:
+        n = r.pop("n_pieces", 1)
+        more = r.pop("more_symbols", [])
+        if n > 1:
+            r["symbol"] = "%s 等 %d 件" % (r["symbol"], n)
+            r["basis"] = "%s｜同文件另有 %d 件：%s" % (r.get("basis", ""), n - 1, "、".join(more))
+        r["id"] = "EPING-%s" % re.sub(r"[^A-Za-z0-9]", "-", r["uid"].split(":", 1)[-1]).strip("-")
+        r["status"] = ("待生效" if (r.get("effective_from") and r["effective_from"] > day_name) else "已生效")
+        rules.append(r)
+
     # 通报规则跨日累积：抓取窗口只保留最近十天，若只按当日窗口出规则，
     # 十天后分数会自己掉回来。因此规则进累积库，命中由累积库统一生成。
     store_p = DATA / "eping_rules.json"
@@ -316,6 +497,14 @@ def main():
     cutoff = (today - timedelta(days=730)).isoformat()
     store = {k: v for k, v in store.items()
              if (v.get("effective_from") or v.get("distributed") or "0000") >= cutoff}
+    # 同一 uid 只留一条：合并口径调整后 id 形式可能变，按 uid 去重防同一条占两行
+    by_uid = {}
+    for v in store.values():
+        u = v.get("uid") or v["id"]
+        prev = by_uid.get(u)
+        if prev is None or (v.get("distributed") or "") >= (prev.get("distributed") or ""):
+            by_uid[u] = v
+    store = {v["id"]: v for v in by_uid.values()}
 
     for r in store.values():
         countries = r.get("scope_countries") or []

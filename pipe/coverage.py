@@ -107,6 +107,21 @@ def main():
     for r in meta["rules"]:
         rule_n[r.get("jur")] = rule_n.get(r.get("jur"), 0) + 1
 
+    # ePing 通报规则同样是规则、同样按关境计分。数据页若只数手写规则，
+    # 「规则 404 条」就会和首页「最近生效」列表里的条数对不上，所以一并计入。
+    ep_rules_n = 0
+    ep_p = DATA / "eping_rules.json"
+    if ep_p.exists():
+        try:
+            ep_r = json.loads(ep_p.read_text(encoding="utf-8")).get("rules", [])
+        except Exception:
+            ep_r = []
+        ep_rules_n = len(ep_r)
+        for r in ep_r:
+            j = r.get("jur")
+            if j:
+                rule_n[j] = rule_n.get(j, 0) + 1
+
     # WTO 通报（ePing）：这是唯一覆盖全体成员的日更源，单独统计，
     # 用于回答「每个关境每天到底有没有被检查、当天有没有新通报」。
     ep_items, ep_new, ep_meta = [], set(), {}
@@ -188,7 +203,7 @@ def main():
         "none": sum(1 for r in rows if r["mode"] == "空缺"),
         "daily_sources": len(daily),
         "global_sources": len(glob),
-        "rules": len(meta["rules"]),
+        "rules": len(meta["rules"]) + ep_rules_n,
         "jurisdictions_with_rules": len(rule_n),
         "eping_members": len(ep_by_country),
         "eping_new_today": len(ep_new),
