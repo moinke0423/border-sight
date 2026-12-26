@@ -1697,7 +1697,9 @@ b, strong { font-weight: 600; }
 .rep-acts { min-width: 210px; }
 .rep-wrap { display: grid; grid-template-columns: 236px 1fr; gap: 10px; margin-top: 12px; align-items: start; }
 .rep-side { position: sticky; top: 0; }
-.rep-toc { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.rep-toc { display: flex; flex-direction: column; gap: 2px; margin-top: 6px; max-height: 72vh; overflow-y: auto; padding-right: 2px; }
+.rep-toc::-webkit-scrollbar { width: 6px; }
+.rep-toc::-webkit-scrollbar-thumb { background: rgba(140, 243, 220, .22); border-radius: 6px; }
 .rep-toc-i {
   display: flex; align-items: baseline; gap: 8px;
   padding: 6px 8px; border-radius: 9px; cursor: pointer;
@@ -1705,17 +1707,23 @@ b, strong { font-weight: 600; }
   transition: background var(--t) var(--ease), border-color var(--t) var(--ease);
 }
 .rep-toc-i:hover { background: rgba(140, 243, 220, .07); border-color: rgba(140, 243, 220, .18); }
-.rep-toc-i u { font-family: var(--mono); font-size: 9px; color: var(--mute); text-decoration: none; }
+.rep-toc-i u { font-family: var(--mono); font-size: 9px; color: var(--mute); text-decoration: none; min-width: 26px; flex: 0 0 26px; white-space: nowrap; }
 .rep-toc-i b { font-size: 11.5px; color: var(--txt); font-weight: 500; }
+.rep-toc-i.lv0 u { opacity: .45; }
+.rep-toc-i.lv0 b { font-size: 10.5px; color: var(--mute); font-weight: 400; }
+.rep-toc-i.lv2 { padding-left: 20px; }
+.rep-toc-i.lv2 u { font-size: 8.5px; }
+.rep-toc-i.lv2 b { font-size: 10.5px; color: rgba(207, 239, 230, .78); font-weight: 400; }
+.rep-toc-i.on { background: rgba(140, 243, 220, .10); border-color: rgba(140, 243, 220, .24); }
 .rep-paper { padding: 0; overflow: hidden; }
 .rep-paper .card-h { position: relative; z-index: 1; padding: 10px 12px 8px; background: rgba(6, 14, 16, .92);
   border-bottom: 1px solid var(--line-2); }
 .rep-frame {
   display: block;
   width: 100%;
-  height: 74vh;
+  height: 76vh;
   border: 0;
-  background: #EFEFEA;
+  background: #fff;
   border-radius: 0 0 var(--r-card) var(--r-card);
 }
 

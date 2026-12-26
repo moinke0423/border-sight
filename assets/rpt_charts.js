@@ -1,0 +1,196 @@
+/* 报告图表引擎 v2：以毫米为绘图单位（1 用户单位 = 1mm），纸面字体 2.0–2.5mm，横向图宽 182mm */
+(function () {
+  const BAND = (v) => (v == null ? "#8a9490" : v >= 80 ? "#c8402f" : v >= 60 ? "#b8730f" : v >= 40 ? "#8a7a12" : "#1f7d68");
+  const DIMN = { D1: "贸易合规", D2: "地缘政治", D3: "出口管制", D4: "物流航运", D5: "合同法务", D6: "资本结算" };
+  const INK = "#1a1a1a", MUTE = "#63747b", LINE = "#c3ccc9", SOFT = "#eef3f1";
+  const F = "font-family:'Songti SC','SimSun',serif";
+
+  /* 1) 六维雷达 */
+  function radar(dm, opt) {
+    opt = opt || {};
+    const keys = ["D1", "D2", "D3", "D4", "D5", "D6"];
+    const W = 88, H = 80, cx = 44, cy = 39, R = 23;
+    const ang = (i) => (-Math.PI / 2) + i * Math.PI / 3;
+    const pt = (i, r) => [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))];
+    let g = "";
+    [0.33, 0.66, 1].forEach((k) => {
+      const p = keys.map((_, i) => { const q = pt(i, R * k); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
+      g += '<polygon points="' + p + '" fill="none" stroke="' + LINE + '" stroke-width=".25"/>';
+    });
+    keys.forEach((_, i) => {
+      const q = pt(i, R);
+      g += '<line x1="' + cx + '" y1="' + cy + '" x2="' + q[0].toFixed(1) + '" y2="' + q[1].toFixed(1) + '" stroke="' + LINE + '" stroke-width=".25"/>';
+    });
+    const vals = keys.map((k) => (dm[k] == null ? 0 : Math.max(0, Math.min(100, dm[k]))));
+    const poly = vals.map((v, i) => { const q = pt(i, R * v / 100); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" ");
+    g += '<polygon points="' + poly + '" fill="rgba(31,125,104,.20)" stroke="#1f7d68" stroke-width=".4"/>';
+    vals.forEach((v, i) => {
+      const q = pt(i, R * v / 100);
+      g += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r=".55" fill="' + BAND(v) + '"/>';
+    });
+    keys.forEach((k, i) => {
+      const q = pt(i, R + 6.5);
+      const anchor = Math.abs(q[0] - cx) < 2 ? "middle" : q[0] > cx ? "start" : "end";
+      const dy = q[1] < cy - 12 ? -2.2 : q[1] > cy + 12 ? 4.2 : 1.2;
+      g += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + dy).toFixed(1) + '" font-size="2.05" fill="' + INK + '" text-anchor="' + anchor + '" ' + F + '>' +
+        k + " " + DIMN[k] + "</text>" +
+        '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + dy + 2.9).toFixed(1) + '" font-size="2.5" font-weight="700" fill="' + BAND(vals[i]) +
+        '" text-anchor="' + anchor + '" ' + F + ">" + (dm[k] == null ? "—" : Math.round(dm[k])) + "</text>";
+    });
+    if (opt.title) g += '<text x="1" y="4" font-size="2" fill="' + MUTE + '" ' + F + ">" + opt.title + "</text>";
+    const wm = parseFloat(opt.w || "68");
+    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" style="width:' + wm + "mm;height:" +
+      (wm * H / W).toFixed(1) + 'mm">' + g + "</svg>";
+  }
+
+  /* 2) 横向条形（市场对比） */
+  function hbar(items) {
+    const rowH = 4.9, top = 1, lw = 42, bw = 118, nw = 16;
+    const W = lw + bw + nw + 6;
+    let g = "";
+    items.forEach((it, i) => {
+      const y = top + i * rowH;
+      const v = it.val == null ? 0 : Math.max(0, Math.min(100, it.val));
+      const w = bw * v / 100;
+      g += '<text x="' + (lw - 2) + '" y="' + (y + 3.4).toFixed(1) + '" font-size="2.4" fill="' + INK + '" text-anchor="end" ' + F + ">" + it.label + "</text>";
+      g += '<rect x="' + lw + '" y="' + y + '" width="' + bw + '" height="2.6" fill="' + SOFT + '" rx=".7"/>';
+      if (w > 0) g += '<rect x="' + lw + '" y="' + y + '" width="' + w.toFixed(1) + '" height="2.6" fill="' + BAND(v) + '" rx=".7"/>';
+      g += '<text x="' + (lw + bw + 1.5) + '" y="' + (y + 3.4).toFixed(1) + '" font-size="2.5" font-weight="700" fill="' + BAND(v) + '" ' + F + ">" +
+        (it.val == null ? "—" : it.val) + "</text>";
+    });
+    const h = top + items.length * rowH + 1.5;
+    return '<svg viewBox="0 0 ' + W + " " + h + '" preserveAspectRatio="none" style="width:100%;height:' + h + 'mm">' + g + "</svg>";
+  }
+
+  /* 3) 六维热力矩阵 */
+  function heat(rows) {
+    const cw = 21, rh = 6.2, lw = 40, top = 5.4;
+    const W = lw + cw * 6, H = top + rows.length * rh + 1;
+    let g = "";
+    ["D1", "D2", "D3", "D4", "D5", "D6"].forEach((k, i) => {
+      g += '<text x="' + (lw + cw * i + cw / 2) + '" y="' + (top - 1.6) + '" font-size="2.15" fill="' + MUTE + '" text-anchor="middle" ' + F + ">" + k + " " + DIMN[k] + "</text>";
+    });
+    rows.forEach((r, i) => {
+      const y = top + i * rh;
+      g += '<text x="' + (lw - 2) + '" y="' + (y + 3.9).toFixed(1) + '" font-size="2.3" fill="' + INK + '" text-anchor="end" ' + F + ">" + r.label + "</text>";
+      ["D1", "D2", "D3", "D4", "D5", "D6"].forEach((k, j) => {
+        const v = r.dm[k];
+        const x = lw + cw * j;
+        g += '<rect x="' + (x + .3) + '" y="' + (y + .3) + '" width="' + (cw - .8) + '" height="' + (rh - .8) + '" fill="' + (v == null ? "#f2f5f4" : BAND(v)) +
+          '" fill-opacity="' + (v == null ? "1" : (v >= 80 ? ".84" : v >= 60 ? ".7" : v >= 40 ? ".56" : ".44")) + '" rx=".5"/>';
+        g += '<text x="' + (x + cw / 2) + '" y="' + (y + 3.9).toFixed(1) + '" font-size="2.3" fill="' + (v == null ? MUTE : (v >= 60 ? "#fff" : INK)) +
+          '" text-anchor="middle" font-weight="600" ' + F + ">" + (v == null ? "—" : Math.round(v)) + "</text>";
+      });
+    });
+    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" style="width:100%;height:' + H + 'mm">' + g + "</svg>";
+  }
+
+  /* 4) 分档构成条 */
+  function stack(items) {
+    const rh = 5.2, top = 1.2, lw = 40, bw = 136;
+    const W = lw + bw + 2;
+    let g = "";
+    items.forEach((it, i) => {
+      const y = top + i * rh;
+      g += '<text x="' + (lw - 2) + '" y="' + (y + 3.7).toFixed(1) + '" font-size="2.3" fill="' + INK + '" text-anchor="end" ' + F + ">" + it.label + "</text>";
+      let x = lw;
+      const segs = it.segs.filter((s) => s.n > 0);
+      const tot = segs.reduce((a, b) => a + b.n, 0) || 1;
+      segs.forEach((s) => {
+        const w = bw * s.n / tot;
+        g += '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="2.8" fill="' + s.c + '"/>';
+        if (w > 9) g += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y + 2.5).toFixed(1) + '" font-size="2.3" fill="#fff" text-anchor="middle" ' + F + ">" + s.n + "</text>";
+        x += w;
+      });
+      if (!segs.length) g += '<rect x="' + lw + '" y="' + y + '" width="' + bw + '" height="2.8" fill="' + SOFT + '"/>';
+    });
+    const h = top + items.length * rh + 1;
+    return '<svg viewBox="0 0 ' + W + " " + h + '" preserveAspectRatio="none" style="width:100%;height:' + h + 'mm">' + g + "</svg>";
+  }
+
+  /* 5) 优先级矩阵 */
+  function scatter(points, opt) {
+    opt = opt || {};
+    const W = 90, H = 62, l = 9, r = 2, t = 3, b = 8;
+    const pw = W - l - r, phh = H - t - b;
+    const cx = (v) => l + pw * Math.max(0, Math.min(100, v)) / 100;
+    const cyv = (v) => t + phh - phh * Math.max(0, Math.min(30, v)) / 30;
+    let g = '<rect x="' + l + '" y="' + t + '" width="' + pw + '" height="' + phh + '" fill="#fbfdfc" stroke="' + LINE + '" stroke-width=".25"/>';
+    [0, 25, 50, 75, 100].forEach((v) => {
+      g += '<line x1="' + cx(v).toFixed(1) + '" y1="' + t + '" x2="' + cx(v).toFixed(1) + '" y2="' + (t + phh) + '" stroke="' + LINE + '" stroke-width=".2" stroke-dasharray=".8,.8"/>';
+      g += '<text x="' + cx(v).toFixed(1) + '" y="' + (t + phh + 3.6) + '" font-size="2.1" fill="' + MUTE + '" text-anchor="middle" ' + F + ">" + v + "</text>";
+    });
+    [0, 10, 20, 30].forEach((v) => {
+      g += '<line x1="' + l + '" y1="' + cyv(v).toFixed(1) + '" x2="' + (l + pw) + '" y2="' + cyv(v).toFixed(1) + '" stroke="' + LINE + '" stroke-width=".2" stroke-dasharray=".8,.8"/>';
+      g += '<text x="' + (l - 1.2) + '" y="' + (cyv(v) + 1) + '" font-size="2.1" fill="' + MUTE + '" text-anchor="end" ' + F + ">" + v + "</text>";
+    });
+    g += '<text x="' + (l + pw / 2) + '" y="' + (H - 1.4) + '" font-size="2.15" fill="' + MUTE + '" text-anchor="middle" ' + F + ">规则基准分 severity →</text>";
+    g += '<text x="2.2" y="' + (t + phh / 2) + '" font-size="2.15" fill="' + MUTE + '" text-anchor="middle" ' + F + ' transform="rotate(-90,2.2,' + (t + phh / 2) + ')">降分上限 →</text>';
+    const C = { P0: "#c8402f", P1: "#b8730f", P2: "#1f7d68" };
+    points.forEach((p) => {
+      g += '<circle cx="' + cx(p.sev).toFixed(1) + '" cy="' + cyv(p.cut).toFixed(1) + '" r=".85" fill="' + (C[p.pri] || MUTE) + '" fill-opacity=".85"/>';
+    });
+    const wm = parseFloat(opt.w || "92");
+    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" style="width:' + wm + "mm;height:" +
+      (wm * H / W).toFixed(1) + 'mm">' + g + "</svg>";
+  }
+
+  /* 6) 90 天路线 */
+  function gantt(groups) {
+    const W = 182, l = 26, r = 2, t = 2, rowH = 5.2, b = 7;
+    const pw = W - l - r;
+    const rows = groups.reduce((a, gr) => a + gr.items.length + 1, 0);
+    const H = t + rows * rowH + b;
+    let g = "";
+    [0, 30, 60, 90].forEach((d) => {
+      const x = l + pw * d / 90;
+      g += '<line x1="' + x.toFixed(1) + '" y1="' + t + '" x2="' + x.toFixed(1) + '" y2="' + (H - b) + '" stroke="' + LINE + '" stroke-width=".2" stroke-dasharray=".8,.8"/>';
+      const an = d === 90 ? "end" : d === 0 ? "start" : "middle";
+      g += '<text x="' + x.toFixed(1) + '" y="' + (H - b + 3.8) + '" font-size="2.1" fill="' + MUTE + '" text-anchor="' + an + '" ' + F + ">D+" + d + "</text>";
+    });
+    let y = t;
+    groups.forEach((gr) => {
+      if (!gr.items.length) return;
+      g += '<text x="' + (l - 2).toFixed(1) + '" y="' + (y + 3.4).toFixed(1) + '" font-size="2.2" font-weight="700" fill="' + INK + '" text-anchor="end" ' + F + ">" + gr.label + "</text>";
+      y += rowH;
+      gr.items.forEach((it) => {
+        const x0 = l + pw * Math.max(0, Math.min(90, it.s)) / 90;
+        const x1 = l + pw * Math.max(0, Math.min(90, it.e)) / 90;
+        const w = Math.max(1.2, x1 - x0);
+        const c = it.c || "#1f7d68";
+        const tw = String(it.n).length * 1.85 + 2.8;
+        const inside = w > tw || (x1 + tw > W - 1);
+        g += '<rect x="' + x0.toFixed(1) + '" y="' + (y + .9).toFixed(1) + '" width="' + w.toFixed(1) + '" height="2.5" fill="' + c + '" fill-opacity=".92" rx=".7"/>';
+        g += '<text x="' + (inside ? (x0 + 1.2) : (x1 + 1.6)).toFixed(1) + '" y="' + (y + 2.85).toFixed(1) + '" font-size="1.9" fill="' + (inside ? "#fff" : INK) + '" ' + F + ">" + it.n + "</text>";
+        y += rowH;
+      });
+    });
+    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" style="width:100%;height:' + H + 'mm">' + g + "</svg>";
+  }
+
+  /* 7) 权重环 */
+  function donut(parts, opt) {
+    opt = opt || {};
+    const W = 44, H = 44, cx = 22, cy = 22, R = 16, r0 = 9;
+    let a0 = -Math.PI / 2, g = "";
+    const COLS = ["#1f7d68", "#2f6fc4", "#8a7a12", "#b8730f", "#c8402f", "#63747b"];
+    parts.forEach((p, i) => {
+      const a1 = a0 + Math.PI * 2 * (p.v || 0);
+      const path = "M" + (cx + R * Math.cos(a0)).toFixed(2) + "," + (cy + R * Math.sin(a0)).toFixed(2) +
+        " A" + R + "," + R + " 0 " + (a1 - a0 > Math.PI ? 1 : 0) + " 1 " + (cx + R * Math.cos(a1)).toFixed(2) + "," + (cy + R * Math.sin(a1)).toFixed(2) +
+        " L" + (cx + r0 * Math.cos(a1)).toFixed(2) + "," + (cy + r0 * Math.sin(a1)).toFixed(2) +
+        " A" + r0 + "," + r0 + " 0 " + (a1 - a0 > Math.PI ? 1 : 0) + " 0 " + (cx + r0 * Math.cos(a0)).toFixed(2) + "," + (cy + r0 * Math.sin(a0)).toFixed(2) + " Z";
+      g += '<path d="' + path + '" fill="' + COLS[i % 6] + '" fill-opacity=".88"/>';
+      if ((a1 - a0) > 0.45) {
+        const am = (a0 + a1) / 2, rr = (R + r0) / 2;
+        g += '<text x="' + (cx + rr * Math.cos(am)).toFixed(1) + '" y="' + (cy + rr * Math.sin(am) + .9).toFixed(1) + '" font-size="2.2" fill="#fff" text-anchor="middle" ' + F + ">" +
+          (p.v * 100).toFixed(0) + "%</text>";
+      }
+      a0 = a1;
+    });
+    const wm = parseFloat(opt.w || "40");
+    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" style="width:' + wm + "mm;height:" + wm + 'mm">' + g + "</svg>";
+  }
+
+  window.BSCharts = { radar: radar, hbar: hbar, heat: heat, stack: stack, scatter: scatter, gantt: gantt, donut: donut, BAND: BAND, DIMN: DIMN };
+})();
