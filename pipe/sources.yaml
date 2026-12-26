@@ -23,11 +23,11 @@ sources:
     license: 美国财政部公开发布，非商业研究与教学使用
     family: 清单
   - id: fcc_covered
-    name: FCC 涵盖清单
+    name: FCC 涵盖清单（官网 CDN 拦非浏览器请求，改一次性核对，日常由联邦公报同族条目覆盖）
     kind: 清单类
     ext: html
     url: https://www.fcc.gov/supplychain/coveredlist
-    frequency: daily
+    frequency: once
     jur: US
     license: 美国联邦通信委员会公开信息，再发布条款待核
     family: 清单
@@ -134,10 +134,10 @@ sources:
     license: 俄罗斯政府公开信息
     family: 官方公告
   - id: vn_legal
-    name: 越南法律文书库
+    name: 越南政府法律文书门户
     kind: 法规原文
     ext: html
-    url: https://thuvienphapluat.vn/
+    url: https://vanban.chinhphu.vn/
     frequency: daily
     jur: VN
     license: 越南公开法规汇编，教学研究引用
@@ -159,4 +159,90 @@ sources:
     frequency: daily
     jur: GLOBAL
     license: WCO 公开信息，引用须注明
+    family: 官方公告
+
+  # ── 2026-12-26 扩容第二轮：补 A 档主要关境的官方公报/法规库官方入口 ──
+  # 逐条实测：用本管道固定 UA 直连返回 200 且正文非空（403/连接失败的不写入，避免假"取自官方"）
+  # 说明：这些源逐日留档并计入引擎健康与覆盖表；除美国联邦公报与 WTO 通报外，
+  #       其余官报暂只做原文留档与日期锚定，条目化仍需人工或后续解析器接入
+  - id: kr_law
+    name: 韩国法制处 国家法令信息中心
+    kind: 法规原文
+    ext: html
+    url: https://www.law.go.kr/main.html
+    frequency: daily
+    jur: KR
+    license: 韩国政府公开信息
+    family: 官方公告
+  - id: sg_gov
+    name: 新加坡政府网 政府公报与政策发布
+    kind: 官方公告
+    ext: html
+    url: https://www.gov.sg/
+    frequency: daily
+    jur: SG
+    license: 新加坡政府公开信息
+    family: 官方公告
+  - id: sa_uqn
+    name: 沙特官方公报 乌姆库拉
+    kind: 法规原文
+    ext: html
+    url: https://www.uqn.gov.sa/
+    frequency: daily
+    jur: SA
+    license: 沙特政府公开信息
+    family: 官方公告
+  - id: nl_wetten
+    name: 荷兰现行法规数据库
+    kind: 法规原文
+    ext: html
+    url: https://wetten.overheid.nl/
+    frequency: daily
+    jur: NL
+    license: 荷兰政府公开信息
+    family: 官方公告
+  - id: it_gazzetta
+    name: 意大利共和国官方公报
+    kind: 法规原文
+    ext: html
+    url: https://www.gazzettaufficiale.it/
+    frequency: daily
+    jur: IT
+    license: 意大利政府公开信息
+    family: 官方公告
+  - id: es_boe
+    name: 西班牙国家官方公报
+    kind: 法规原文
+    ext: html
+    url: https://www.boe.es/
+    frequency: daily
+    jur: ES
+    license: 西班牙政府公开信息
+    family: 官方公告
+  - id: ch_fedlex
+    name: 瑞士联邦法律汇编
+    kind: 法规原文
+    ext: html
+    url: https://www.fedlex.admin.ch/
+    frequency: daily
+    jur: CH
+    license: 瑞士联邦政府公开信息
+    family: 官方公告
+  - id: za_gov
+    name: 南非政府网 政府公报
+    kind: 官方公告
+    ext: html
+    url: https://www.gov.za/
+    frequency: daily
+    jur: ZA
+    license: 南非政府公开信息
+    family: 官方公告
+  - id: my_mof
+    name: 马来西亚财政部 政策与通告
+    kind: 官方公告
+    ext: html
+    url: https://www.mof.gov.my/
+    frequency: daily
+    jur: MY
+    license: 马来西亚政府公开信息
     family: 官方公告
