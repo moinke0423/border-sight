@@ -1,19 +1,22 @@
 name: daily-update
 
-# 每天北京时间 06:00（UTC 22:00 前一天）抓一次，抓完重编译、重算分、发布快照。
-# 09:00（UTC 01:00）再补一次：GitHub 的定时队列经常延迟几小时，
-# 主跑被推后时这一趟兜底，保证当天一定有一份成功快照。
-# 手动跑：仓库 Actions 页 → daily-update → Run workflow。
+# 每天三趟，全自动，不需要人工点：
+#   北京 06:00（UTC 22:00）主跑 —— 抓前一交易日到当日凌晨的官方发布
+#   北京 09:00（UTC 01:00）兜底 —— 主跑被 GitHub 定时队列推迟时补一份
+#   北京 22:30（UTC 14:30）晚间跑 —— 专抓美国联邦公报当天美东上午发布的文件
+#                                    与欧洲当天上班时间发布的公报，让「最近更新」当天就有内容
+# 手动补跑：仓库 Actions 页 → daily-update → Run workflow。
 on:
   schedule:
     - cron: "0 22 * * *"
     - cron: "0 1 * * *"
+    - cron: "30 14 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
-# 不让两次运行叠在一起抢同一个 ref
+# 不让几趟运行叠在一起抢同一个 ref
 concurrency:
   group: daily-update
   cancel-in-progress: false
@@ -21,7 +24,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,7 +34,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install requests lxml pdfplumber
+      - run: pip install --retries 5 --timeout 60 requests lxml pdfplumber
 
       # 单源失败不算整轮失败（fetch 会沿用上次成功值），只有全源都取不到才返回非零
       - name: 跑管道（抓取→解析→比对→编译→重算→发布）
@@ -43,11 +46,35 @@ jobs:
           git config user.email bot@users.noreply.github.com
           git add data
           if git diff --staged --quiet; then
-            echo "今天没有变化，不提交"
-          else
-            git commit -m "data: daily snapshot $(TZ=Asia/Shanghai date +%F)"
-            git push
+            echo "这一趟没有变化，不提交"
+            exit 0
           fi
+          git commit -m "data: daily snapshot $(TZ=Asia/Shanghai date +%F) $(TZ=Asia/Shanghai date +%H:%M)"
+          # 网页端或本地也可能同时改过 data，直接 push 会被拒；先对齐远端再重试
+          for i in 1 2 3 4 5; do
+            if git push; then echo "推送成功（第 $i 次）"; exit 0; fi
+            echo "推送被拒，先对齐远端再试（第 $i 次）"
+            git fetch origin main
+            git rebase origin/main || { echo "rebase 冲突，放弃本次提交，等下一趟"; git rebase --abort; exit 1; }
+            sleep 5
+          done
+          echo "五次推送都失败"; exit 1
+
+      # 每趟结束都核对：产出的快照必须是今天（北京）。不是就整轮标红，一眼看得出
+      - name: 核对当天快照是否为今日
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          from datetime import datetime, timedelta, timezone
+          today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y.%m.%d")
+          p = "data/snapshot.json"
+          if not os.path.exists(p):
+              print("没有 snapshot.json"); sys.exit(1)
+          snap = json.load(open(p, encoding="utf-8"))["meta"]["snapshot"]
+          print("今天（北京）%s，快照 %s" % (today, snap))
+          sys.exit(0 if snap == today else 1)
+          PY
 
       - uses: actions/upload-artifact@v4
         if: always()
