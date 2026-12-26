@@ -1056,13 +1056,15 @@ function frTotal() {
 
 function todayTimeline() {
   /* 一条时间轴，按事件日由新到旧（今天往前推），不分段、不混口径：
-       事件日   WTO 通报取分发日；手写规则取生效日；两者都没有的不标日期、沉到最后
+       事件日   一律取官方公布日：公报与通报条目取 distributed（联邦公报发布日／WTO 分发日），
+                以后补到 published_at 的取它；只有确实查不到公布日的旧规则，才退回生效日；
+                两者都没有的不标日期、沉到最后
        分值     只有两种写法 —— N 分（已生效）／N 分 待生效（生效日明确且还没到）
        日期     知道生效日就在标题下写「X 生效」；只知道通报日就写「通报 X」；都没有就留空 */
   const TODAY = new Date().toLocaleDateString("sv-SE");
   const fut = (d) => !!d && String(d).slice(0, 10) > TODAY;
   const rows = S.rules.rules.map((r) => ({
-    r: r, k: String((r.auto ? r.distributed : r.effective_from) || "").slice(0, 10),
+    r: r, k: String(r.distributed || r.published_at || r.effective_from || "").slice(0, 10),
   }));
   rows.sort((a, b) => {
     if (!a.k && !b.k) return 0;

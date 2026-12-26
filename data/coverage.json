@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T17:37:39+0800",
+  "generated_at": "2026-12-26T18:01:48+0800",
   "day": "2026-12-26",
   "sources": [
     {
@@ -147,7 +147,7 @@
     "none": 114,
     "daily_sources": 13,
     "global_sources": 4,
-    "rules": 630,
+    "rules": 629,
     "jurisdictions_with_rules": 65,
     "eping_members": 113,
     "eping_new_today": 84,
@@ -174,7 +174,7 @@
         "us_bis_reg"
       ],
       "daily_last": null,
-      "rules": 98,
+      "rules": 97,
       "mode": "日更+法包",
       "eping_member": "United States of America",
       "eping_code": "C840",

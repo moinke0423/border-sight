@@ -1,6 +1,6 @@
 {
- "version": "1.21",
- "meta_rule_count": 499,
+ "version": "1.22",
+ "meta_rule_count": 498,
  "instantiation": {
   "method": "(法域 × 目的国 × HS8 × 措施类型) 展开",
   "estimated_instances": 2400
@@ -112,7 +112,8 @@
     "note": "逐条可引，覆盖特定税则号或实体，不按全品类展开计分"
    },
    "role": "dest",
-   "source_level": "direct"
+   "source_level": "direct",
+   "published_at": "2026-07-28"
   },
   {
    "id": "US-301-EXCL",
@@ -246,7 +247,8 @@
     "note": "逐条可引，覆盖特定税则号或实体，不按全品类展开计分"
    },
    "role": "dest",
-   "source_level": "direct"
+   "source_level": "direct",
+   "published_at": "2026-01-15"
   },
   {
    "id": "US-TAR-MFN",
@@ -293,7 +295,8 @@
     "note": "逐条可引，覆盖特定税则号或实体，不按全品类展开计分"
    },
    "role": "dest",
-   "source_level": "direct"
+   "source_level": "direct",
+   "published_at": "2026-08-17"
   },
   {
    "id": "US-FCC-15",
@@ -329,7 +332,8 @@
    "role": "cond",
    "source_level": "direct",
    "status": "in-force",
-   "status_basis": "declared"
+   "status_basis": "declared",
+   "published_at": "2026-09-11"
   },
   {
    "id": "US-FCC-ROUTER-BAN",
@@ -11961,7 +11965,8 @@
    "source_level": "direct",
    "pack": "A",
    "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
+   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）",
+   "published_at": "2025-08-19"
   },
   {
    "id": "US-CPSC-BUTTON-2027",
@@ -11981,7 +11986,8 @@
    "source_level": "direct",
    "pack": "A",
    "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
+   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）",
+   "published_at": "2026-11-18"
   },
   {
    "id": "US-DOJ-DATA-COC",
@@ -12001,7 +12007,8 @@
    "source_level": "direct",
    "pack": "A",
    "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
+   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）",
+   "published_at": "2025-01-08"
   },
   {
    "id": "US-FCC-310B-FOREIGN",
@@ -12021,7 +12028,8 @@
    "source_level": "direct",
    "pack": "A",
    "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
+   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）",
+   "published_at": "2026-04-09"
   },
   {
    "id": "US-BIS-QUANTUM-CCL",
@@ -12041,7 +12049,8 @@
    "source_level": "direct",
    "pack": "A",
    "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
+   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）",
+   "published_at": "2026-12-15"
   },
   {
    "id": "US-BIS-REMOTE-COMPUTE",
@@ -12061,7 +12070,8 @@
    "source_level": "direct",
    "pack": "A",
    "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
+   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）",
+   "published_at": "2026-11-19"
   },
   {
    "id": "US-BIS-ENTITY-202612",
@@ -12081,27 +12091,8 @@
    "source_level": "direct",
    "pack": "A",
    "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
-  },
-  {
-   "id": "US-PHMSA-HMR-INTL-2027",
-   "name": "美国危险品运输规则与国际标准对齐",
-   "jur": "US",
-   "dim": "D4",
-   "action": "logistics",
-   "severity": 40,
-   "source_family": "US-HMR-INTL",
-   "review_days": 30,
-   "basis": "PHMSA修订HMR以对齐最新国际标准，更新正式运输名称、危险类别、包装等级、特殊规定、包装授权、航空运输数量限制与船舶积载要求（FR 2026-26340，2027-01-27生效）。",
-   "source": "https://www.federalregister.gov/documents/2026/12/28/2026-26340/hazardous-materials-harmonization-with-international-standards",
-   "effective_from": "2027-01-27",
-   "status": "not-yet",
-   "role": "dest",
-   "cond": false,
-   "source_level": "direct",
-   "pack": "A",
-   "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
+   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）",
+   "published_at": "2026-12-22"
   },
   {
    "id": "US-PHMSA-MOT-LITHIUM",
@@ -12121,7 +12112,8 @@
    "source_level": "direct",
    "pack": "A",
    "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
+   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）",
+   "published_at": "2026-08-04"
   },
   {
    "id": "US-FTC-COPPA-2025",
@@ -12141,7 +12133,8 @@
    "source_level": "direct",
    "pack": "A",
    "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
+   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）",
+   "published_at": "2025-04-22"
   },
   {
    "id": "US-IRS-BACKUP-1099K",
@@ -12161,7 +12154,8 @@
    "source_level": "direct",
    "pack": "A",
    "date_basis": "legal",
-   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）"
+   "pack_note": "v499 第1批余下12国（WorkBuddy 交付 2026-12-26，已逐条核验）",
+   "published_at": "2026-08-10"
   },
   {
    "id": "VN-DECREE69-LIC",
