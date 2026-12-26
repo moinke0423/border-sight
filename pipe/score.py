@@ -147,6 +147,9 @@ def main():
     fr = ROOT / "data" / "fedreg_rules.json"
     if fr.exists():
         f = load(fr)
+        sup = {r["supersedes"] for r in f.get("rules", []) if r.get("supersedes")}
+        if sup:
+            comp["hits"] = [h for h in comp["hits"] if h["rule"] not in sup]
         for r in f.get("rules", []):
             rules_meta[r["id"]] = r
             comp["hits"].append({

@@ -97,7 +97,12 @@ async function boot() {
   /* WTO 通报规则（每日自动累积）：并入规则列表与时间线，带 auto 标记。
      注意 effective_from 只放真正的生效日，绝不再拿分发日顶上——分发日只用来排序。 */
   S.eping = eping || null;
-  const epRules = ((eping && eping.rules) || []).map((r) => Object.assign({}, r, { auto: true }));
+  /* 跨源去重：公报条目 supersedes 指向同一条法规的通报条目，通报那条不再显示，
+     否则同一部法规会出现「通报 D1」与「公报 D2」两条，看上去像重复记录。 */
+  const fdSup = new Set(((fed && fed.rules) || []).map((r) => r.supersedes || "").filter(Boolean));
+  const epRules = ((eping && eping.rules) || [])
+    .filter((r) => !fdSup.has(r.id))
+    .map((r) => Object.assign({}, r, { auto: true }));
   if (epRules.length) {
     S.rules.rules = S.rules.rules.concat(epRules);
     epRules.forEach((r) => { S.ruleMap[r.id] = r; });

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T16:33:29+0800",
+ "generated_at": "2026-12-26T16:40:28+0800",
  "from": "2026-09-01",
  "agencies": {
   "industry-and-security-bureau": {
@@ -397,7 +397,8 @@
    "auto": true,
    "agencies": "DOE",
    "n_pieces": 1,
-   "dim_basis": "机构默认"
+   "dim_basis": "机构默认",
+   "supersedes": "EPING-G-TBT-N-USA-998-Rev-1-Add-4"
   },
   {
    "id": "FR-2026-25027",
@@ -593,7 +594,8 @@
    "auto": true,
    "agencies": "FCC",
    "n_pieces": 1,
-   "dim_basis": "原文含 cybersecurity"
+   "dim_basis": "原文含 cybersecurity",
+   "supersedes": "EPING-G-TBT-N-USA-2331"
   },
   {
    "id": "FR-2026-23529",
@@ -817,7 +819,8 @@
    "auto": true,
    "agencies": "FCC",
    "n_pieces": 1,
-   "dim_basis": "机构默认"
+   "dim_basis": "机构默认",
+   "supersedes": "EPING-G-TBT-N-USA-2326"
   },
   {
    "id": "FR-2026-21755",
@@ -1209,7 +1212,8 @@
    "auto": true,
    "agencies": "FCC",
    "n_pieces": 1,
-   "dim_basis": "原文含 national security"
+   "dim_basis": "原文含 national security",
+   "supersedes": "EPING-G-TBT-N-USA-1771-Rev-3-Add-1"
   },
   {
    "id": "FR-2026-18282",

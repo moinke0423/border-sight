@@ -1,7 +1,7 @@
 {
   "meta": {
     "snapshot": "2026.12.26",
-    "generated_at": "2026-12-26T16:33:29+0800",
+    "generated_at": "2026-12-26T16:40:40+0800",
     "rule_version": "1.20",
     "days_of_pipeline": 5
   },
@@ -8232,19 +8232,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/121894"
         },
         {
-          "rule": "EPING-G-TBT-N-USA-2326",
-          "name": "美国 · 超宽带设备非许可使用",
-          "severity": 40,
-          "action": "tech_reg",
-          "kind": "trade_notice",
-          "basis": "G/TBT/N/USA/2326｜TBT｜Unleashing the Power of Unlicensed Ultra-Wideband Devices; Petition of Robert Bosch LLC for Amendment of the Part 15 Sub｜折分依据：未给生效日 30（已通报、未给生效安排）；涉 3C 强制项 +10",
-          "n_scope": 1,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/121106"
-        },
-        {
           "rule": "EPING-G-TBT-N-USA-1056-Add-1",
           "name": "美国 · 太阳灯产品性能标准修订",
           "severity": 30,
@@ -8271,19 +8258,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/122283"
         },
         {
-          "rule": "EPING-G-TBT-N-USA-1771-Rev-3-Add-1",
-          "name": "美国 · 通信供应链设备授权（国家安全）",
-          "severity": 40,
-          "action": "tech_reg",
-          "kind": "trade_notice",
-          "basis": "G/TBT/N/USA/1771/Rev.3/Add.1｜TBT｜Protecting Against National Security Threats to the Communications Supply Chain through the Equipment Authorization Prog｜折分依据：未给生效日 30（已通报、未给生效安排）；涉 3C 强制项 +10；维度分流 D2（原文含 national security）",
-          "n_scope": 1,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/119927"
-        },
-        {
           "rule": "EPING-G-TBT-N-USA-2323",
           "name": "美国 · 车辆照明标准适配自动驾驶",
           "severity": 30,
@@ -8295,19 +8269,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120933"
-        },
-        {
-          "rule": "EPING-G-TBT-N-USA-998-Rev-1-Add-4",
-          "name": "美国 · 家用烹饪产品节能标准",
-          "severity": 40,
-          "action": "tech_reg",
-          "kind": "trade_notice",
-          "basis": "G/TBT/N/USA/998/Rev.1/Add.4｜TBT｜Energy Conservation Program: Energy Conservation Standards for Consumer Conventional Cooking Products｜折分依据：未给生效日 30（已通报、未给生效安排）；涉 3C 强制项 +10",
-          "n_scope": 1,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/122341"
         },
         {
           "rule": "EPING-G-TBT-N-USA-2252-Add-3",
@@ -8373,19 +8334,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/119785"
-        },
-        {
-          "rule": "EPING-G-TBT-N-USA-2331",
-          "name": "美国 · 物联网网络安全标签",
-          "severity": 50,
-          "action": "tech_reg",
-          "kind": "trade_notice",
-          "basis": "G/TBT/N/USA/2331｜TBT｜Cybersecurity Labeling for Internet of Things｜折分依据：未给生效日 30（已通报、未给生效安排）；合格评定 +10（labeling）；涉 3C 强制项 +10",
-          "n_scope": 1,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/121597"
         },
         {
           "rule": "FR-2026-26009",
@@ -9076,17 +9024,14 @@
           "US-TAR-MFN",
           "EPING-G-TBT-N-USA-2252-Add-2",
           "EPING-G-TBT-N-USA-2323-Add-1",
-          "EPING-G-TBT-N-USA-2326",
           "EPING-G-TBT-N-USA-1056-Add-1",
           "EPING-G-TBT-N-USA-2336",
           "EPING-G-TBT-N-USA-2323",
-          "EPING-G-TBT-N-USA-998-Rev-1-Add-4",
           "EPING-G-TBT-N-USA-2252-Add-3",
           "EPING-G-TBT-N-USA-1029-Add-6",
           "EPING-G-TBT-N-USA-1058-Rev-1-Add-5",
           "EPING-G-TBT-N-USA-2252-Add-4",
           "EPING-G-TBT-N-USA-2235-Add-1",
-          "EPING-G-TBT-N-USA-2331",
           "FR-2026-25973",
           "FR-2026-25558",
           "FR-2026-25249",
@@ -9108,7 +9053,6 @@
           "US-FCC-UAS",
           "US-FCC-COMP",
           "US-NDAA-889",
-          "EPING-G-TBT-N-USA-1771-Rev-3-Add-1",
           "FR-2026-25552",
           "FR-2026-25491",
           "FR-2026-23812",
@@ -9206,7 +9150,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 70,
+      "local_rules": 66,
       "coverage": {
         "target": 22,
         "actual": 6,

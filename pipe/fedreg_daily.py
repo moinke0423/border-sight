@@ -338,6 +338,31 @@ def main():
             "dim_basis": m["dim_basis"],
         })
 
+    # 跨源去重：ePing 通报与本源常常是同一部法规的两个入口
+    #（通报是通知，公报是定稿）。英文原题完全相同、发布日期相差不超过 5 天的，
+    # 只保留公报这条（有生效日、维度准），给通报那条记 supersedes，各端跳过不重复显示。
+    ep_path = os.path.join(ROOT, "data", "eping_rules.json")
+    ep_rows = []
+    if os.path.exists(ep_path):
+        try:
+            ep_rows = json.load(open(ep_path, encoding="utf-8")).get("rules", [])
+        except Exception:
+            ep_rows = []
+    for r in out:
+        key = re.sub(r"[^a-z0-9]+", " ", (r["title_en"] or "").lower()).strip()[:70]
+        if not key:
+            continue
+        for e in ep_rows:
+            ek = re.sub(r"[^a-z0-9]+", " ", (e.get("title_en") or "").lower()).strip()[:70]
+            if ek != key:
+                continue
+            d1 = r["distributed"]
+            d2 = str(e.get("distributed") or "")[:10]
+            if d1 and d2 and abs((int(d1[:4]) - int(d2[:4])) * 372 + (int(d1[5:7]) - int(d2[5:7])) * 31) > 5:
+                continue
+            r["supersedes"] = e.get("id")
+            break
+
     out.sort(key=lambda r: (r["distributed"], r["uid"]), reverse=True)
     bydim = {}
     for r in out:
