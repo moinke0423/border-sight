@@ -471,6 +471,8 @@ b, strong { font-weight: 600; }
   margin: -3px 0 9px; font-size: 10.5px; letter-spacing: .3px; color: var(--mute);
 }
 .eff-meta b { color: #EFD04E; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* 每日新增的数字单独提亮，一眼能看到今天进了几条 */
+.eff-meta .ef-num { color: #FFD84A; font-size: 12px; text-shadow: 0 0 10px rgba(255, 216, 74, .5); }
 .eff-meta .ef-dot {
   width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto;
   background: #40E0B0; box-shadow: 0 0 9px #40E0B0;
@@ -790,11 +792,21 @@ b, strong { font-weight: 600; }
   display: block; font-size: 10px; color: #78909C; letter-spacing: .1px; margin-top: 1px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* 生效meta行做成三段定宽：日期/维度可缩，分值+待生效永远不截断 */
 .tl-i > p .mt {
-  display: block; text-decoration: none; font-size: 10.5px; color: #8BA3B0; letter-spacing: .2px; margin-top: 3px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  display: flex; align-items: baseline; gap: 3px; text-decoration: none;
+  font-size: 10.5px; color: #8BA3B0; letter-spacing: 0; margin-top: 3px;
+  white-space: nowrap; overflow: hidden;
 }
+.tl-i > p .mt .m0, .tl-i > p .mt .m2 { flex: 0 0 auto; }
+.tl-i > p .mt .sep { flex: 0 0 auto; opacity: .55; }
+.tl-i > p .mt .m1 { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .tl-i > p .mt .sc { font-style: normal; color: #E9C55B; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* 待生效：已定分值、尚未落地，用同色但降权的小字挂在分值后面 */
+.tl-i > p .mt .pend {
+  font-style: normal; font-weight: 400; color: #E9C55B; opacity: .82;
+  margin-left: 3px; letter-spacing: .3px;
+}
 
 /* 联邦公报线索行 */
 .tl-i.tl-fr { text-decoration: none; border-radius: 7px; padding: 3px 0; transition: background .16s; }

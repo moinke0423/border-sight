@@ -641,16 +641,16 @@ function mapNote(metric) {
 /* ── 总览 ── */
 
 /* 抓取痕迹：让「今天到底跑没跑」在卡片上看得见。
-   day / updated_at / counts 全部来自 data/changelog.json，不另造时间。 */
-function effMeta(cnt, chg, frN, frM) {
+   day / updated_at / counts 全部来自 data/changelog.json，不另造时间。
+   每日新增单列并标黄（数字用 .ef-num 强调），公报条数不再写在抓取行里：
+   公报线索本身就在下面的列表里，写在这里只是噪音。 */
+function effMeta(cnt, chg) {
   chg = chg || {};
-  frN = frN || 0;
   const day = (chg.day || "").slice(5).replace("-", ".");
   const at = (chg.updated_at || "").slice(11, 16);
   if (!day) return "";
   return '<div class="eff-meta"><span class="ef-dot"></span><span>抓取 <b>' + esc(day) + " " + esc(at) +
-    '</b> · 入档 ' + (cnt.today || 0) + ' · 新增 ' + (cnt.added || 0) +
-    (frN ? ' · 公报 <b>' + frN + '</b> 条' : '') + (' · 公报线索只列不入分') + '</span></div>';
+    '</b> · 入档 ' + (cnt.today || 0) + ' · 每日新增 <b class="ef-num">' + (cnt.added || 0) + "</b></span></div>";
 }
 
 /* 联邦公报当日线索：只做展示，明写「未计入算分」 */
@@ -802,8 +802,8 @@ function renderOverview() {
         '</div>' +
       '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
-        '<span class="nh">共 ' + effN + ' 条 · 公报在前</span></div>' +
-        effMeta(cnt, chg, frN, frTotal()) +
+        '<span class="nh">点击条目跳转法条原文</span></div>' +
+        effMeta(cnt, chg) +
         '<div class="tl" id="effList">' + todayTimeline(0) + '</div>' +
       '</div>' +
     "</div>";
@@ -978,6 +978,9 @@ function frTotal() {
 }
 
 function todayTimeline(limit) {
+  /* 待生效：生效日晚于今天（本地时区）的条目，分值先亮出来但不进当期风险，标“待生效” */
+  const TODAY = new Date().toLocaleDateString("sv-SE");
+  const fut = (d) => !!d && String(d).slice(0, 10) > TODAY;
   const all = S.rules.rules.filter((r) => r.effective_from)
     .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1));
   const rs = limit ? all.slice(0, limit) : all;
@@ -989,16 +992,21 @@ function todayTimeline(limit) {
   if (frw && frw.items && frw.items.length) {
     frRows = frw.items.filter(frRelevant).slice(0, 24).map((it) => {
       const d = String(it.published || "").slice(5, 10).replace("-", ".");
-      const ef = it.effective_on ? String(it.effective_on).replace(/-/g, ".") + " 生效" : "生效日待定";
+      const isFut = fut(it.effective_on);
+      const ef = it.effective_on ? String(it.effective_on).replace(/-/g, ".") + (isFut ? "" : " 生效") : "生效日待定";
       const jur = it.jur || "US";
       const ds = frDS(it);
       const full = esc(it.title_cn || it.title) + " / " + esc(it.title);
+      const fm = isFut
+        ? '<i class="sc">' + ds.sev + ' 分</i><i class="pend">待生效</i>'
+        : '<i class="sc">未计分</i>';
       return '<a class="tl-i tl-fr" href="' + esc(it.url) + '" target="_blank" rel="noopener" title="' + full +
         '"><span class="tl-l"><time>' + esc(d) +
         "</time><em>" + esc(jur) + '</em></span><p><b title="' + full + '">' + esc(it.title_cn || it.title) + "</b>" +
         '<span class="en" title="' + full + '">' + esc(it.title) + "</span>" +
-        '<u class="mt">' + esc(ef) + " · " + ds.dim + " " + esc(DIM[ds.dim].n) +
-        ' · <i class="sc">未计分</i></u></p></a>';
+        '<u class="mt"><span class="m0">' + esc(ef) + '</span>' +
+        '<span class="sep">·</span><span class="m1">' + ds.dim + " " + esc(DIM[ds.dim].n) +
+        '</span><span class="sep">·</span><span class="m2">' + fm + "</span></u></p></a>";
     }).join("");
   }
   return frRows + rs.map((r) => {
@@ -1010,10 +1018,15 @@ function todayTimeline(limit) {
     const nm = r.name + (r.status === "expired" && r.name.indexOf("已期满") < 0 ? "（已期满）" : "");
     const tip = esc(nm) + (o ? " / " + esc(o.o) : "");
     const sub = o ? '<span class="og">' + esc(o.o) + "</span>" : "";
-    const efTxt = d.length >= 10 ? String(r.effective_from).replace(/-/g, ".") + " 生效" : "生效日待核";
+    const isFut = fut(r.effective_from);
+    const efTxt = d.length >= 10
+      ? String(r.effective_from).replace(/-/g, ".") + (isFut ? "" : " 生效")
+      : "生效日待核";
     const dk = r.dim || "";
-    const meta = '<u class="mt">' + esc(efTxt) + " · " + esc(dk) + " " + esc((DIM[dk] || {}).n || "") +
-      ' · <i class="sc">' + (r.severity != null ? r.severity : "—") + " 分</i></u>";
+    const meta = '<u class="mt"><span class="m0">' + esc(efTxt) + '</span><span class="sep">·</span>' +
+      '<span class="m1">' + esc(dk) + " " + esc((DIM[dk] || {}).n || "") + '</span><span class="sep">·</span>' +
+      '<span class="m2"><i class="sc">' + (r.severity != null ? r.severity : "—") + " 分</i>" +
+      (isFut ? '<i class="pend">待生效</i>' : "") + "</span></u>";
     return href.replace('class="tl-i tl-rl"', 'class="tl-i tl-rl" title="' + tip + '"') +
       '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(r.jur) + "</em></span><p>" +
       '<b title="' + tip + '">' + esc(nm) + "</b>" + sub + meta + "</p>" + tail;
