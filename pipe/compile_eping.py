@@ -351,7 +351,7 @@ def relevance(it):
 
 def severity_of(text, has_eif):
     s = 40 if has_eif else 30
-    reasons = ["%s %d（%s）" % ("基数" if has_eif else "通报期", s,
+    reasons = ["%s %d（%s）" % ("基数" if has_eif else "未给生效日", s,
                               "已给拟生效日的技术法规通报" if has_eif else "已通报、未给生效安排")]
     ca, hard = hits_of(text, KW_CA), hits_of(text, KW_HARD)
     if ca:
