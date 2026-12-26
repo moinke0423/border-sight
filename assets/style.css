@@ -769,6 +769,13 @@ b, strong { font-weight: 600; }
 
 /* ── 今日变动时间线 ── */
 .tl { display: flex; flex-direction: column; gap: 8px; }
+/* 分段标题：已施行 / 待施行 / 已通报·施行日未定 / 同期新增证据，一行说明一句 */
+.tl-sec { display: flex; align-items: baseline; gap: 7px; margin: 10px 0 1px; padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, .07); }
+.tl-sec:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.tl-sec-t { font-size: 11px; letter-spacing: .8px; color: #9BE8D4; }
+.tl-sec-h { font-size: 9.5px; color: #6F8894; letter-spacing: .2px; }
+.tl-sec-n { margin-left: auto; font-family: var(--mono); font-size: 9.5px; color: #6F8894; }
 /* 每行两栏：左栏日期在上、法域码在下；右栏标题吃满剩下的宽度 */
 .tl-i {
   position: relative;

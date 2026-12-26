@@ -47,10 +47,10 @@ document.addEventListener("error", function (e) {
 }, true);
 
 /* ── 数据载入 ── */
-const DATA_V = "2.1";
+const DATA_V = new Date().toISOString().slice(0, 10).replace(/-/g, "");
 async function jget(p) {
   const u = p + (p.indexOf("?") >= 0 ? "&" : "?") + "v=" + DATA_V;
-  const r = await fetch(u, { cache: "force-cache" });
+  const r = await fetch(u, { cache: "no-cache" });
   if (!r.ok) throw new Error(p + " " + r.status);
   return r.json();
 }
@@ -992,62 +992,92 @@ function frTotal() {
 }
 
 function todayTimeline(limit) {
-  /* 待生效：生效日晚于今天（本地时区）的条目，分值先亮出来但不进当期风险，标“待生效” */
+  /* 三种状态各说一句话，避免同一张卡里混着「分值 + 标签」两套说法：
+     已施行 —— 生效日已到，分已进当期
+     待施行 —— 生效日未到，分先亮、当期不计，到日自动计入
+     已通报·施行日未定 —— 只有通报日、通报本身没给拟生效日，按通报期 30 分暂计 */
   const TODAY = new Date().toLocaleDateString("sv-SE");
   const fut = (d) => !!d && String(d).slice(0, 10) > TODAY;
-  const all = S.rules.rules.filter((r) => r.effective_from)
+  const manual = S.rules.rules.filter((r) => r.effective_from && !r.auto);
+  const auto = S.rules.rules.filter((r) => r.auto);
+  const toEff = auto.filter((r) => r.effective_from && r.status !== "通报期");
+  const live = manual.concat(toEff).filter((r) => !fut(r.effective_from))
     .sort((a, b) => (a.effective_from < b.effective_from ? 1 : -1));
-  const rs = limit ? all.slice(0, limit) : all;
-  /* 本轮抓到的联邦公报线索排在库内规则之前：卡片顶部就能看到"今天新进来的东西"。
-     每条上行中文标题、下行英文原文小字，第二列是法域码（联邦公报都是 US），
-     整行可点开原文；末尾标生效日与「未入算分」，口径不混。 */
-  const frw = S.frw;
-  let frRows = "";
-  if (frw && frw.items && frw.items.length) {
-    frRows = frw.items.filter(frRelevant).slice(0, 24).map((it) => {
-      const d = String(it.published || "").slice(5, 10).replace("-", ".");
-      const isFut = fut(it.effective_on);
-      const ef = it.effective_on ? String(it.effective_on).replace(/-/g, ".") + (isFut ? "" : " 生效") : "生效日待定";
-      const jur = it.jur || "US";
-      const ds = frDS(it);
-      const full = esc(it.title_cn || it.title) + " / " + esc(it.title);
-      const fm = isFut
-        ? '<i class="sc">' + ds.sev + ' 分</i><i class="pend">待生效</i>'
-        : '<i class="sc">未计分</i>';
-      return '<a class="tl-i tl-fr" href="' + esc(it.url) + '" target="_blank" rel="noopener" title="' + full +
-        '"><span class="tl-l"><time>' + esc(d) +
-        "</time><em>" + esc(jur) + '</em></span><p><b title="' + full + '">' + esc(it.title_cn || it.title) + "</b>" +
-        '<span class="en" title="' + full + '">' + esc(it.title) + "</span>" +
-        '<u class="mt"><span class="m0">' + esc(ef) + '</span>' +
-        '<span class="sep">·</span><span class="m1">' + ds.dim + " " + esc(DIM[ds.dim].n) +
-        '</span><span class="sep">·</span><span class="m2">' + fm + "</span></u></p></a>";
-    }).join("");
-  }
-  return frRows + rs.map((r) => {
-    const d = String(r.effective_from);
-    const t = d.length >= 10 ? d.slice(5, 7) + "." + d.slice(8, 10) : d;
+  const soon = manual.concat(toEff).filter((r) => fut(r.effective_from))
+    .sort((a, b) => (a.effective_from > b.effective_from ? 1 : -1));
+  const notice = auto.filter((r) => r.status === "通报期")
+    .sort((a, b) => ((a.distributed || "") < (b.distributed || "") ? 1 : -1));
+  const cap = (arr) => (limit ? arr.slice(0, limit) : arr);
+
+  const row = (r, state) => {
+    const raw = state === "notice" ? String(r.distributed || "") : String(r.effective_from || "");
+    const t = raw.length >= 10 ? raw.slice(5, 7) + "." + raw.slice(8, 10) : raw.slice(5) || "—";
+    const full = raw.length >= 10 ? raw.replace(/-/g, ".") : raw || "日期待核";
+    const o = S.orig && S.orig[r.id];
+    /* 通报类条目用通报号（G/TBT/N/CHN/2401）当标题：一句话就能搜到原文，比截断的英文标题好认 */
+    const sym = r.uid && String(r.uid).indexOf("eping:") === 0 ? String(r.uid).slice(6) : "";
+    const nm = r.name + (r.status === "expired" && r.name.indexOf("已期满") < 0 ? "（已期满）" : "");
+    const title = sym ? r.name.replace(/^WTO 通报：/, "") : nm;
+    const tip = esc(sym || nm) + (sym ? " / " + esc(title) : "") + (o ? " / " + esc(o.o) : "");
+    const sub = sym ? '<span class="en">' + esc(title) + "</span>"
+      : (o ? '<span class="og">' + esc(o.o) + "</span>" : "");
+    const dk = r.dim || "";
+    const sev = r.severity != null ? r.severity : "—";
+    const m0 = state === "notice"
+      ? (r.area === "SPS" ? "SPS" : "TBT") + " 通报 · 施行日未定"
+      : state === "soon" ? "拟 " + full + " 施行"
+      : "已施行 " + full;
+    const m2 = '<i class="sc">' + sev + " 分</i>" +
+      (state === "notice" ? '<i class="pend">暂计</i>' : "");
     const href = r.source ? '<a class="tl-i tl-rl" href="' + esc(r.source) + '" target="_blank" rel="noopener">' : '<div class="tl-i">';
     const tail = r.source ? "</a>" : "</div>";
-    const o = S.orig && S.orig[r.id];
-    const nm = r.name + (r.status === "expired" && r.name.indexOf("已期满") < 0 ? "（已期满）" : "");
-    const tip = esc(nm) + (o ? " / " + esc(o.o) : "");
-    const sub = o ? '<span class="og">' + esc(o.o) + "</span>" : "";
-    const isFut = fut(r.effective_from);
-    const isNotice = r.status === "通报期";
-    const efTxt = isNotice
-      ? (d.length >= 10 ? String(d).replace(/-/g, ".") + " 通报" : "通报日待核")
-      : (d.length >= 10
-        ? String(r.effective_from).replace(/-/g, ".") + (isFut ? "" : " 生效")
-        : "生效日待核");
-    const dk = r.dim || "";
-    const meta = '<u class="mt"><span class="m0">' + esc(efTxt) + '</span><span class="sep">·</span>' +
+    const meta = '<u class="mt"><span class="m0">' + esc(m0) + '</span><span class="sep">·</span>' +
       '<span class="m1">' + esc(dk) + " " + esc((DIM[dk] || {}).n || "") + '</span><span class="sep">·</span>' +
-      '<span class="m2"><i class="sc">' + (r.severity != null ? r.severity : "—") + " 分</i>" +
-      (isNotice ? '<i class="pend">通报期</i>' : (isFut ? '<i class="pend">待生效</i>' : "")) + "</span></u>";
+      '<span class="m2">' + m2 + "</span></u>";
     return href.replace('class="tl-i tl-rl"', 'class="tl-i tl-rl" title="' + tip + '"') +
       '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(r.jur) + "</em></span><p>" +
-      '<b title="' + tip + '">' + esc(nm) + "</b>" + sub + meta + "</p>" + tail;
+      '<b title="' + tip + '">' + esc(sym || nm) + "</b>" + sub + meta + "</p>" + tail;
+  };
+
+  const sec = (label, rows, total) => rows && rows.length
+    ? '<div class="tl-sec"><span class="tl-sec-t">' + label + "</span>" +
+      '<span class="tl-sec-n">' + (total && total > rows.length ? rows.length + " / " + total : rows.length) + " 条</span></div>" +
+      rows.map((x) => row(x[0], x[1])).join("")
+    : "";
+
+  /* 联邦公报线索与「新增证据」放最后：它们不进算分，不能跟已施行的规则排在一起。
+     全部列出，不相关的标「未涉3C」，让「每天扫到了什么」看得见，而不是被过滤成空 */
+  const frw = S.frw;
+  const frAll = frw && frw.items ? frw.items : [];
+  const evRows = frAll.slice(0, 16).map((it) => {
+    const d = String(it.published || "").slice(5, 10).replace("-", ".");
+    const ef = it.effective_on ? "拟 " + String(it.effective_on).replace(/-/g, ".") + " 生效"
+      : "施行日未定";
+    const jur = it.jur || "US";
+    const rel = frRelevant(it);
+    const ds = rel ? frDS(it) : null;
+    const full = esc(it.title_cn || it.title) + " / " + esc(it.title);
+    const m1 = ds ? '<span class="m1">' + ds.dim + " " + esc(DIM[ds.dim].n) + "</span>"
+      : '<span class="m1">未涉 3C</span>';
+    return '<a class="tl-i tl-fr" href="' + esc(it.url) + '" target="_blank" rel="noopener" title="' + full +
+      '"><span class="tl-l"><time>' + esc(d) + "</time><em>" + esc(jur) + '</em></span><p><b title="' + full +
+      '">' + esc(it.title_cn || it.title) + "</b>" +
+      '<span class="en" title="' + full + '">' + esc(it.title) + "</span>" +
+      '<u class="mt"><span class="m0">' + esc(ef) + '</span><span class="sep">·</span>' + m1 +
+      '<span class="sep">·</span><span class="m2"><i class="pend">仅证据·不入分</i></span></u></p></a>';
   }).join("");
+
+  /* 顺序按「今天新进来的」优先：先看通报与待施行，再看近 120 天内已施行的；
+     更早的存量不进这张卡（那是规则库，不是「最近生效」），否则一屏全是几年旧法 */
+  const WIN = 120;
+  const from = new Date(Date.now() - WIN * 864e5).toLocaleDateString("sv-SE");
+  const liveRecent = live.filter((r) => String(r.effective_from).slice(0, 10) >= from);
+  const liveCap = limit || 40;
+  return sec("已通报 · 施行日未定", cap(notice).map((r) => [r, "notice"]), notice.length) +
+    sec("待施行", cap(soon).map((r) => [r, "soon"]), soon.length) +
+    sec("已施行 · 近 " + WIN + " 天", liveRecent.slice(0, liveCap).map((r) => [r, "live"]), liveRecent.length) +
+    (evRows ? '<div class="tl-sec"><span class="tl-sec-t">同期新增证据</span>' +
+      '<span class="tl-sec-n">' + frAll.length + " 条</span></div>" + evRows : "");
 }
 
 /* ── 地图页 ── */
