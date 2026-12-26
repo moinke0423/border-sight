@@ -141,8 +141,10 @@ b, strong { font-weight: 600; }
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: radial-gradient(circle at 50% 40%, rgba(20, 46, 44, .90), rgba(7, 16, 17, .92) 72%);
-  border: 1px solid rgba(140, 243, 220, .16);
+  background:
+    radial-gradient(circle at 50% 42%, rgba(52, 214, 180, .22), rgba(52, 214, 180, 0) 64%),
+    radial-gradient(circle at 50% 40%, rgba(20, 46, 44, .90), rgba(7, 16, 17, .92) 72%);
+  border: 1px solid rgba(140, 243, 220, .22);
   box-shadow:
     0 0 20px rgba(63, 217, 176, .26),
     0 0 52px rgba(63, 217, 176, .10),
@@ -150,8 +152,8 @@ b, strong { font-weight: 600; }
 }
 
 .nav-logo svg {
-  width: 42px; height: 42px;
-  filter: drop-shadow(0 0 7px rgba(63, 217, 176, .55));
+  width: 46px; height: 46px;
+  filter: drop-shadow(0 0 8px rgba(63, 217, 176, .62));
 }
 
 /* 地球静止版：不自转、经线不伸缩、光点不呼吸，球体与轨道环保持原样 */
@@ -309,7 +311,7 @@ b, strong { font-weight: 600; }
 @keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: .34; } }
 
 /* ── 视图容器 ── */
-.views { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px 14px; }
+.views { flex: 1; min-height: 0; overflow: auto; padding: 6px 14px 6px; }
 .views::-webkit-scrollbar { width: 8px; height: 8px; }
 .views::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .10); border-radius: 4px; }
 .views::-webkit-scrollbar-thumb:hover { background: rgba(124, 253, 230, .28); }
@@ -414,7 +416,7 @@ b, strong { font-weight: 600; }
 .card-h .nh { font-size: 10.5px; color: var(--mute); letter-spacing: .3px; }
 
 /* ── 数字卡 ── */
-.kpis { display: grid; grid-template-columns: repeat(4, 1fr) 1.22fr; gap: 11px; margin-bottom: 11px; grid-auto-rows: minmax(96px, auto); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr) 1.22fr; gap: 11px; margin-bottom: 11px; grid-auto-rows: minmax(90px, auto); }
 
 .kpis > .kpi:nth-child(1) { --tint: 0, 255, 163; --tint2: 0, 143, 122; --ti: .30;
   --ea: rgba(0, 255, 163, .50); --eb: rgba(0, 143, 122, .30); --eg: rgba(0, 255, 163, .14); }
@@ -1215,9 +1217,9 @@ b, strong { font-weight: 600; }
 #v-overview.on {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 8px;
   height: 100%;
-  min-height: 720px;
+  min-height: 640px;
   min-width: 0;
 }
 #v-overview .kpis { flex: 0 0 auto; margin-bottom: 0; }
@@ -1375,6 +1377,10 @@ b, strong { font-weight: 600; }
   #v-overview.on { min-height: auto; }
   #v-overview .ov-1 > .card:first-child { grid-template-rows: auto 214px auto; }
   #v-overview .ov-2 { flex: 0 0 228px; min-height: 0; }
+  /* 矮屏把 KPI 卡收薄一点，收出来的高度全部给地图 */
+  .kpis { grid-auto-rows: minmax(86px, auto); }
+  .kpis > .kpi { padding: 6px 14px 9px; }
+  .kpi-spark { height: 22px; margin-top: 0; }
   #v-overview .legend { margin-top: 0; padding-top: 4px; font-size: 10.5px; gap: 13px; }
   #v-overview .rank { gap: 2px; }
   #v-overview .rank-i { padding: 2px 5px; }
