@@ -1078,7 +1078,7 @@ function frTotal() {
 
 let EFF_LIST = [], EFF_ROW = null;
 function todayTimeline(limit) {
-  /* 一条时间轴，按事件日由新到旧（今天往前推），不分段、不混口径：
+  /* 一条时间轴，按左列日期（已生效取生效日、未生效取发布/通报日）由新到旧，不分段、不混口径：
        事件日   一律取官方公布日：公报与通报条目取 distributed（联邦公报发布日／WTO 分发日），
                 以后补到 published_at 的取它；只有确实查不到公布日的旧规则，才退回生效日；
                 两者都没有的不标日期、沉到最后
@@ -1086,14 +1086,18 @@ function todayTimeline(limit) {
        日期     知道生效日就在标题下写「X 生效」；只知道通报日就写「通报 X」；都没有就留空 */
   const TODAY = new Date().toLocaleDateString("sv-SE");
   const fut = (d) => !!d && String(d).slice(0, 10) > TODAY;
-  const rows = S.rules.rules.map((r) => ({
-    r: r, k: String(r.distributed || r.published_at || r.effective_from || "").slice(0, 10),
-  }));
+  const rows = S.rules.rules.map((r) => {
+    const k = String(r.distributed || r.published_at || r.effective_from || "").slice(0, 10);
+    const eif0 = String(r.effective_from || "").slice(0, 10);
+    /* 排序键与左列日期一致：已生效取生效日，未生效或待公布取发布/通报日 */
+    const sk = (eif0 && !fut(eif0)) ? eif0 : k;
+    return { r: r, k: k, sk: sk };
+  });
   rows.sort((a, b) => {
-    if (!a.k && !b.k) return 0;
-    if (!a.k) return 1;
-    if (!b.k) return -1;
-    return a.k < b.k ? 1 : a.k > b.k ? -1 : 0;
+    if (!a.sk && !b.sk) return 0;
+    if (!a.sk) return 1;
+    if (!b.sk) return -1;
+    return a.sk < b.sk ? 1 : a.sk > b.sk ? -1 : 0;
   });
 
   const row = (it, d) => {
@@ -1128,11 +1132,11 @@ function todayTimeline(limit) {
     const meta = '<u class="mt">' + (m0 ? '<span class="m0">' + esc(m0) + '</span><span class="sep">·</span>' : "") +
       '<span class="m1">' + esc(dk) + " " + esc((DIM[dk] || {}).n || "") + '</span><span class="sep">·</span>' +
       '<span class="m2">' + m2 + "</span></u>";
-    /* 左列事件日一律带年份（YY.MM.DD）：只写月日的话，跨年条目会被误读成今年 1 月 */
     /* 左列日期：已生效的写生效日当天（与右侧「X 生效」对齐）；未生效或没有生效日的仍写发布/通报日 */
     const tk = (eif && !eifFut) ? eif : it.k;
+    /* 只写月日（MM.DD），不再带年份 */
     const t = tk
-      ? tk.slice(2, 4) + "." + tk.slice(5, 7) + "." + tk.slice(8, 10)
+      ? tk.slice(5, 7) + "." + tk.slice(8, 10)
       : "";
     const head = r.source
       ? '<a class="tl-i tl-rl" href="' + esc(r.source) + '" target="_blank" rel="noopener" title="' + tip + '">'
