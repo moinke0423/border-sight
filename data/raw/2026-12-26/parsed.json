@@ -5978,7 +5978,9 @@
       "src": "eping",
       "title": "The implementation of the \"Quarantine Requirements for the Importation of Plants or Plant Products\"",
       "url": "https://eping.wto.org/en/Notification/Details/122270",
-      "countries": [],
+      "countries": [
+        "中国台北"
+      ],
       "kind": "卫生与植物卫生通报",
       "date": "",
       "hash": "b9e60ab145aa8f46",
@@ -5989,7 +5991,7 @@
       "distributed": "2026-12-22",
       "comment_deadline": null,
       "is_new": false,
-      "mapped": false
+      "mapped": true
     },
     {
       "uid": "eping:G/SPS/N/THA/823",
@@ -6076,7 +6078,9 @@
       "src": "eping",
       "title": "Those foods, food additives, food utensils, food containers or packaging classified under 5 specific CCC codes",
       "url": "https://eping.wto.org/en/Notification/Details/119169",
-      "countries": [],
+      "countries": [
+        "中国台北"
+      ],
       "kind": "卫生与植物卫生通报",
       "date": "",
       "hash": "58363dc66cdd777b",
@@ -6087,7 +6091,7 @@
       "distributed": "2026-12-16",
       "comment_deadline": "2027-02-14",
       "is_new": false,
-      "mapped": false
+      "mapped": true
     },
     {
       "uid": "eping:G/TBT/N/KOR/1391",
@@ -6349,7 +6353,9 @@
       "src": "eping",
       "title": "Notification on the postponement on the Implementation of Bai Memorandum Circular&nbsp;(Mc)&nbsp;No.&nbsp;60, Series of 2026 (Implementation Guide on the Updated Regulations on the Importation of Dogs and Cats into the Philippines)",
       "url": "https://eping.wto.org/en/Notification/Details/122377",
-      "countries": [],
+      "countries": [
+        "菲律宾"
+      ],
       "kind": "卫生与植物卫生通报",
       "date": "",
       "hash": "49b2eaf51eb0e7ab",
@@ -6360,7 +6366,7 @@
       "distributed": "2026-12-16",
       "comment_deadline": "2026-11-26",
       "is_new": false,
-      "mapped": false
+      "mapped": true
     },
     {
       "uid": "eping:G/TBT/N/JOR/114",
@@ -6387,7 +6393,9 @@
       "src": "eping",
       "title": "Proposal for Legal Inspection Requirements for Hot-dip Zinc-coated Steel Coils and Related Products",
       "url": "https://eping.wto.org/en/Notification/Details/121800",
-      "countries": [],
+      "countries": [
+        "中国台北"
+      ],
       "kind": "技术法规通报",
       "date": "2028-07-01",
       "hash": "6f1c0bb81f01611f",
@@ -6398,7 +6406,7 @@
       "distributed": "2026-12-22",
       "comment_deadline": "2027-02-20",
       "is_new": false,
-      "mapped": false
+      "mapped": true
     },
     {
       "uid": "eping:G/TBT/N/CHN/2398",
@@ -6840,7 +6848,9 @@
       "src": "eping",
       "title": "Draft Sanitation Standards for Contaminants and Toxins in Foods",
       "url": "https://eping.wto.org/en/Notification/Details/119468",
-      "countries": [],
+      "countries": [
+        "中国台北"
+      ],
       "kind": "卫生与植物卫生通报",
       "date": "",
       "hash": "e0a8643d91df5e80",
@@ -6851,7 +6861,7 @@
       "distributed": "2026-12-22",
       "comment_deadline": null,
       "is_new": false,
-      "mapped": false
+      "mapped": true
     },
     {
       "uid": "eping:G/SPS/N/EU/1/Add.2",
