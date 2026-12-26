@@ -1,24 +1,22 @@
 {
- "note": "WTO ePing 通报成员 → 平台关境名映射。zh 为空表示该成员不在平台 191 个关境内（通报仍会记录在待建池，不丢）。jur 用于把通报挂到既有规则族；EU 为多国一次生效，故单列 countries。",
- "updated_at": "2026-12-26",
  "members": [
   {
    "code": "C008",
    "en": "Albania",
    "zh": "阿尔巴尼亚",
-   "jur": null
+   "jur": "AL"
   },
   {
    "code": "C032",
    "en": "Argentina",
    "zh": "阿根廷",
-   "jur": null
+   "jur": "AR"
   },
   {
    "code": "C051",
    "en": "Armenia",
    "zh": "亚美尼亚",
-   "jur": null
+   "jur": "AM"
   },
   {
    "code": "C036",
@@ -36,7 +34,7 @@
    "code": "C048",
    "en": "Bahrain, Kingdom of",
    "zh": "巴林",
-   "jur": null
+   "jur": "BH"
   },
   {
    "code": "C050",
@@ -48,19 +46,19 @@
    "code": "C084",
    "en": "Belize",
    "zh": "伯利兹",
-   "jur": null
+   "jur": "BZ"
   },
   {
    "code": "C068",
    "en": "Bolivia, Plurinational State of",
    "zh": "玻利维亚",
-   "jur": null
+   "jur": "BO"
   },
   {
    "code": "C072",
    "en": "Botswana",
    "zh": "博茨瓦纳",
-   "jur": null
+   "jur": "BW"
   },
   {
    "code": "C076",
@@ -72,7 +70,7 @@
    "code": "C108",
    "en": "Burundi",
    "zh": "布隆迪",
-   "jur": null
+   "jur": "BI"
   },
   {
    "code": "C116",
@@ -120,37 +118,37 @@
    "code": "C188",
    "en": "Costa Rica",
    "zh": "哥斯达黎加",
-   "jur": null
+   "jur": "CR"
   },
   {
    "code": "C203",
    "en": "Czech Republic",
    "zh": "捷克",
-   "jur": null
+   "jur": "CZ"
   },
   {
    "code": "C208",
    "en": "Denmark",
    "zh": "丹麦",
-   "jur": null
+   "jur": "DK"
   },
   {
    "code": "C212",
    "en": "Dominica",
    "zh": "多米尼克",
-   "jur": null
+   "jur": "DM"
   },
   {
    "code": "C214",
    "en": "Dominican Republic",
    "zh": "多米尼加",
-   "jur": null
+   "jur": "DO"
   },
   {
    "code": "C218",
    "en": "Ecuador",
    "zh": "厄瓜多尔",
-   "jur": null
+   "jur": "EC"
   },
   {
    "code": "C818",
@@ -162,7 +160,7 @@
    "code": "C222",
    "en": "El Salvador",
    "zh": "萨尔瓦多",
-   "jur": null
+   "jur": "SV"
   },
   {
    "code": "C748",
@@ -220,7 +218,7 @@
    "code": "C268",
    "en": "Georgia",
    "zh": "格鲁吉亚",
-   "jur": null
+   "jur": "GE"
   },
   {
    "code": "C276",
@@ -238,25 +236,25 @@
    "code": "C308",
    "en": "Grenada",
    "zh": "格林纳达",
-   "jur": null
+   "jur": "GD"
   },
   {
    "code": "C320",
    "en": "Guatemala",
    "zh": "危地马拉",
-   "jur": null
+   "jur": "GT"
   },
   {
    "code": "C328",
    "en": "Guyana",
    "zh": "圭亚那",
-   "jur": null
+   "jur": "GY"
   },
   {
    "code": "C340",
    "en": "Honduras",
    "zh": "洪都拉斯",
-   "jur": null
+   "jur": "HN"
   },
   {
    "code": "C344",
@@ -292,7 +290,7 @@
    "code": "C388",
    "en": "Jamaica",
    "zh": "牙买加",
-   "jur": null
+   "jur": "JM"
   },
   {
    "code": "C392",
@@ -304,7 +302,7 @@
    "code": "C400",
    "en": "Jordan",
    "zh": "约旦",
-   "jur": null
+   "jur": "JO"
   },
   {
    "code": "C398",
@@ -328,25 +326,25 @@
    "code": "C414",
    "en": "Kuwait, the State of",
    "zh": "科威特",
-   "jur": null
+   "jur": "KW"
   },
   {
    "code": "C417",
    "en": "Kyrgyz Republic",
    "zh": "吉尔吉斯斯坦",
-   "jur": null
+   "jur": "KG"
   },
   {
    "code": "C426",
    "en": "Lesotho",
    "zh": "莱索托",
-   "jur": null
+   "jur": "LS"
   },
   {
    "code": "C440",
    "en": "Lithuania",
    "zh": "立陶宛",
-   "jur": null
+   "jur": "LT"
   },
   {
    "code": "C446",
@@ -358,7 +356,7 @@
    "code": "C454",
    "en": "Malawi",
    "zh": "马拉维",
-   "jur": null
+   "jur": "MW"
   },
   {
    "code": "C458",
@@ -376,13 +374,13 @@
    "code": "C498",
    "en": "Moldova, Republic of",
    "zh": "摩尔多瓦",
-   "jur": null
+   "jur": "MD"
   },
   {
    "code": "C496",
    "en": "Mongolia",
    "zh": "蒙古",
-   "jur": null
+   "jur": "MN"
   },
   {
    "code": "C504",
@@ -400,25 +398,25 @@
    "code": "C516",
    "en": "Namibia",
    "zh": "纳米比亚",
-   "jur": null
+   "jur": "NA"
   },
   {
    "code": "C524",
    "en": "Nepal",
    "zh": "尼泊尔",
-   "jur": null
+   "jur": "NP"
   },
   {
    "code": "C554",
    "en": "New Zealand",
    "zh": "新西兰",
-   "jur": null
+   "jur": "NZ"
   },
   {
    "code": "C558",
    "en": "Nicaragua",
    "zh": "尼加拉瓜",
-   "jur": null
+   "jur": "NI"
   },
   {
    "code": "C566",
@@ -430,13 +428,13 @@
    "code": "C578",
    "en": "Norway",
    "zh": "挪威",
-   "jur": null
+   "jur": "NO"
   },
   {
    "code": "C512",
    "en": "Oman",
    "zh": "阿曼",
-   "jur": null
+   "jur": "OM"
   },
   {
    "code": "C586",
@@ -448,13 +446,13 @@
    "code": "C591",
    "en": "Panama",
    "zh": "巴拿马",
-   "jur": null
+   "jur": "PA"
   },
   {
    "code": "C600",
    "en": "Paraguay",
    "zh": "巴拉圭",
-   "jur": null
+   "jur": "PY"
   },
   {
    "code": "C604",
@@ -490,7 +488,7 @@
    "code": "C646",
    "en": "Rwanda",
    "zh": "卢旺达",
-   "jur": null
+   "jur": "RW"
   },
   {
    "code": "C682",
@@ -502,7 +500,7 @@
    "code": "C686",
    "en": "Senegal",
    "zh": "塞内加尔",
-   "jur": null
+   "jur": "SN"
   },
   {
    "code": "C702",
@@ -514,7 +512,7 @@
    "code": "C705",
    "en": "Slovenia",
    "zh": "斯洛文尼亚",
-   "jur": null
+   "jur": "SI"
   },
   {
    "code": "C710",
@@ -538,13 +536,13 @@
    "code": "C752",
    "en": "Sweden",
    "zh": "瑞典",
-   "jur": null
+   "jur": "SE"
   },
   {
    "code": "C756",
    "en": "Switzerland",
    "zh": "瑞士",
-   "jur": null
+   "jur": "CH"
   },
   {
    "code": "C834",
@@ -562,7 +560,7 @@
    "code": "C780",
    "en": "Trinidad and Tobago",
    "zh": "特立尼达和多巴哥",
-   "jur": null
+   "jur": "TT"
   },
   {
    "code": "C792",
@@ -574,7 +572,7 @@
    "code": "C800",
    "en": "Uganda",
    "zh": "乌干达",
-   "jur": null
+   "jur": "UG"
   },
   {
    "code": "C804",
@@ -604,7 +602,7 @@
    "code": "C858",
    "en": "Uruguay",
    "zh": "乌拉圭",
-   "jur": null
+   "jur": "UY"
   },
   {
    "code": "C704",
@@ -616,19 +614,19 @@
    "code": "C887",
    "en": "Yemen",
    "zh": "也门",
-   "jur": null
+   "jur": "YE"
   },
   {
    "code": "C894",
    "en": "Zambia",
    "zh": "赞比亚",
-   "jur": null
+   "jur": "ZM"
   },
   {
    "code": "C716",
    "en": "Zimbabwe",
    "zh": "津巴布韦",
-   "jur": null
+   "jur": "ZW"
   }
  ]
 }

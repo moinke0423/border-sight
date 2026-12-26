@@ -1,12 +1,12 @@
 {
   "meta": {
     "snapshot": "2026.12.26",
-    "generated_at": "2026-12-26T14:51:48+0800",
+    "generated_at": "2026-12-26T15:12:36+0800",
     "rule_version": "1.20",
-    "days_of_pipeline": 6
+    "days_of_pipeline": 5
   },
   "index": {
-    "global": 63.2,
+    "global": 63.3,
     "n_scored": 179,
     "n_total": 191,
     "method": "等权，出口额权重待导入后替换",
@@ -628,7 +628,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-CHN-2398",
-          "name": "WTO 通报：National Standard of the P.R.C., Secondary lithium batteries used in electrical （G/TBT/N/CHN/2398）",
+          "name": "中国 · 电池（TBT 通报）",
           "severity": 40,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -641,7 +641,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-CHN-2399",
-          "name": "WTO 通报：National Standard of the P.R.C., Coding rules of lithium ion batteries（G/TBT/N/CHN/2399）",
+          "name": "中国 · 电池（TBT 通报）",
           "severity": 40,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -654,7 +654,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-CHN-2397",
-          "name": "WTO 通报：National Standard of the P.R.C., Evaluation specification for safety grading of （G/TBT/N/CHN/2397）",
+          "name": "中国 · 电池（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -664,6 +664,32 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/122396"
+        },
+        {
+          "rule": "EPING-G-TBT-N-CHN-2392",
+          "name": "中国 · 技术法规（TBT 通报）",
+          "severity": 40,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/CHN/2392｜TBT｜National Standard of the P.R.C., Industrial robots—Electromagnetic compatibility—Immunity tests｜折分依据：通报期 30（已通报、未给生效安排）；涉 3C 强制项 +10",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121773"
+        },
+        {
+          "rule": "EPING-G-TBT-N-CHN-2393",
+          "name": "中国 · 技术法规（TBT 通报）",
+          "severity": 40,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/CHN/2393｜TBT｜National Standard of the P.R.C., Industrial robot—Electromagnetic compatibility—Emission method of measurement and limit｜折分依据：通报期 30（已通报、未给生效安排）；涉 3C 强制项 +10",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121774"
         }
       ],
       "rules_used": {
@@ -681,7 +707,9 @@
           "CN-PRODUCT-QUAL",
           "EPING-G-TBT-N-CHN-2398",
           "EPING-G-TBT-N-CHN-2399",
-          "EPING-G-TBT-N-CHN-2397"
+          "EPING-G-TBT-N-CHN-2397",
+          "EPING-G-TBT-N-CHN-2392",
+          "EPING-G-TBT-N-CHN-2393"
         ],
         "D2": [
           "CN-ANTI-SANCTION",
@@ -737,7 +765,7 @@
         "D6": []
       },
       "basis_scope": "local",
-      "local_rules": 47,
+      "local_rules": 49,
       "coverage": {
         "target": 6,
         "actual": 6,
@@ -839,7 +867,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-IND-445",
-          "name": "WTO 通报：Notification for Test Guide for \"NSACF\" (Draft Generic Test Cases for Network Sl（G/TBT/N/IND/445）",
+          "name": "印度 · 技术法规（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -852,7 +880,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-IND-450",
-          "name": "WTO 通报：Notification for Test Guide for \"CHF\" (Draft Generic Test Cases for Charging Fun（G/TBT/N/IND/450）",
+          "name": "印度 · 技术法规（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -865,7 +893,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-IND-448",
-          "name": "WTO 通报：Notification for Test Guide for \"BSF\" (Draft Generic Test Cases for Binding Supp（G/TBT/N/IND/448）",
+          "name": "印度 · 技术法规（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -878,7 +906,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-IND-446",
-          "name": "WTO 通报：Notification for Test Guide for \"UDSF\" (Draft Generic Test Cases for Unstructure（G/TBT/N/IND/446）",
+          "name": "印度 · 技术法规（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -891,7 +919,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-IND-447",
-          "name": "WTO 通报：Notification for Test Guide for \"SMSF\" (Draft Generic Test Cases for Short Messa（G/TBT/N/IND/447）",
+          "name": "印度 · 技术法规（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -904,7 +932,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-IND-449",
-          "name": "WTO 通报：Notification for Test Guide for \"UDR\" (Draft Generic Test Cases for Unified Data（G/TBT/N/IND/449）",
+          "name": "印度 · 技术法规（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -2081,7 +2109,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-VNM-469",
-          "name": "WTO 通报：Circular on Traceability and the Roadmap for Mandatory Application to High-Risk （G/TBT/N/VNM/469）",
+          "name": "越南 · 技术法规（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -5722,7 +5750,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-EGY-605",
-          "name": "WTO 通报：Law No. 164 for year 2026 Amending some provisions of the Egyptian Electricity L（G/TBT/N/EGY/605）",
+          "name": "埃及 · 家用电器（TBT 通报）",
           "severity": 50,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -5732,32 +5760,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/122448"
-        },
-        {
-          "rule": "EPING-G-TBT-N-EGY-607",
-          "name": "WTO 通报：The draft of the Egyptian Standard ES “Medical electrical equipment –Particular （G/TBT/N/EGY/607）",
-          "severity": 30,
-          "action": "tech_reg",
-          "kind": "trade_notice",
-          "basis": "G/TBT/N/EGY/607｜TBT｜The draft of the Egyptian Standard ES “Medical electrical equipment –Particular requirements for the basic safety and es｜折分依据：通报期 30（已通报、未给生效安排）",
-          "n_scope": 1,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/122452"
-        },
-        {
-          "rule": "EPING-G-TBT-N-EGY-606",
-          "name": "WTO 通报：The draft of the Egyptian Standard ES \"Medical electrical equipment –Particular （G/TBT/N/EGY/606）",
-          "severity": 30,
-          "action": "tech_reg",
-          "kind": "trade_notice",
-          "basis": "G/TBT/N/EGY/606｜TBT｜The draft of the Egyptian Standard ES \"Medical electrical equipment –Particular requirements for the basic safety and es｜折分依据：通报期 30（已通报、未给生效安排）",
-          "n_scope": 1,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/122451"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -5933,9 +5935,7 @@
         "D1": [
           "EG-CUS",
           "EG-GOEIC",
-          "EPING-G-TBT-N-EGY-605",
-          "EPING-G-TBT-N-EGY-607",
-          "EPING-G-TBT-N-EGY-606"
+          "EPING-G-TBT-N-EGY-605"
         ],
         "D2": [
           "EG-SANCT"
@@ -6011,7 +6011,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 10,
+      "local_rules": 8,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -6061,7 +6061,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-ECU-33-Rev-1",
-          "name": "WTO 通报：Proyecto de cuarta revisión del Reglamento Técnico Ecuatoriano RTE INEN 021 \"Cab（G/TBT/N/ECU/33/Rev.1）",
+          "name": "厄瓜多尔 · 线缆（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -6074,7 +6074,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-ECU-484-Rev-2-Add-1",
-          "name": "WTO 通报：Primera Revisión del REGLAMENTO TÉCNICO ECUATORIANO RTE INEN 247 (1R) “Seguridad（G/TBT/N/ECU/484/Rev.2/Add.1）",
+          "name": "厄瓜多尔 · 电热器具（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -6087,7 +6087,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-ECU-428-Rev-2-Add-1",
-          "name": "WTO 通报：Primera Revisión del Reglamento Técnico Ecuatoriano RTE INEN 110 (1R) \"Eficienci（G/TBT/N/ECU/428/Rev.2/Add.1）",
+          "name": "厄瓜多尔 · 电热器具（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -7509,15 +7509,15 @@
       "country": "南非",
       "tier": "A",
       "dims": {
-        "D1": 68.7,
+        "D1": 69.7,
         "D2": 65.4,
         "D3": 65.4,
         "D4": 67.7,
         "D5": 67.0,
         "D6": 65.4
       },
-      "score": 66.2,
-      "score_dest": 66.5,
+      "score": 66.3,
+      "score_dest": 66.7,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -7629,6 +7629,45 @@
           "cond": false,
           "severity_full": null,
           "url": "https://www.resbank.co.za/"
+        },
+        {
+          "rule": "EPING-G-TBT-N-ZAF-277",
+          "name": "南非 · 线缆（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/ZAF/277｜TBT｜THE PROPOSED AMENDMENT OF THE COMPULSORY SPECIFICATION FOR SAFETY OF ELECTRIC CABLES WITH EXTRUDED SOLID DIELECTRIC INSU｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121785"
+        },
+        {
+          "rule": "EPING-G-TBT-N-ZAF-278",
+          "name": "南非 · 线缆（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/ZAF/278｜TBT｜THE PROPOSED AMENDMENT OF THE COMPULSORY SPECIFICATION FOR FLEXIBLE CORDS FOR ELECTICAL APPLIANCES (VC 8006)｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121788"
+        },
+        {
+          "rule": "EPING-G-TBT-N-ZAF-279",
+          "name": "南非 · 线缆（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/ZAF/279｜TBT｜THE PROPOSED AMENDMENT OF THE COMPULSORY SPECIFICATION FOR SAFETY OF MEDIUM-VOLTAGE ELECTRIC CABLES (VC 8077)｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121786"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -7803,7 +7842,10 @@
       "rules_used": {
         "D1": [
           "ZA-CUS",
-          "ZA-NRCS"
+          "ZA-NRCS",
+          "EPING-G-TBT-N-ZAF-277",
+          "EPING-G-TBT-N-ZAF-278",
+          "EPING-G-TBT-N-ZAF-279"
         ],
         "D2": [
           "ZA-ITA"
@@ -7879,7 +7921,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 7,
+      "local_rules": 10,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -8136,43 +8178,82 @@
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
         },
         {
-          "rule": "EPING-G-TBT-N-USA-1531-Rev-1",
-          "name": "WTO 通报：Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can（G/TBT/N/USA/1531/Rev.1）",
+          "rule": "EPING-G-TBT-N-USA-1490-Rev-1",
+          "name": "美国 · 信息技术、汽车电子（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
-          "basis": "G/TBT/N/USA/1531/Rev.1｜TBT｜Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Ac｜折分依据：通报期 30（已通报、未给生效安排）",
+          "basis": "G/TBT/N/USA/1490/Rev.1｜TBT｜Electric Vehicle Charger Minimum Payment Methods, Notice of Proposed Action (11 page(s), in English); Express Terms (5 p｜折分依据：通报期 30（已通报、未给生效安排）",
           "n_scope": 1,
           "home": false,
           "cond": false,
           "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/122364"
+          "url": "https://eping.wto.org/en/Notification/Details/121894"
         },
         {
-          "rule": "EPING-G-TBT-N-USA-1744-Rev-4",
-          "name": "WTO 通报：Incorporation by Reference; North American Standard Out-of-Service Criteria; Haz（G/TBT/N/USA/1744/Rev.4）",
+          "rule": "EPING-G-TBT-N-USA-1056-Add-1",
+          "name": "美国 · 技术法规（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/USA/1056/Add.1｜TBT｜Sunlamp Products; Amendment to Performance Standard｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121946"
+        },
+        {
+          "rule": "EPING-G-TBT-N-USA-2336",
+          "name": "美国 · 计算机、通信设备（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/USA/2336｜TBT｜Eliminating Accessibility Barriers｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/122283"
+        },
+        {
+          "rule": "EPING-G-TBT-N-USA-998-Rev-1-Add-4",
+          "name": "美国 · 家用电器（TBT 通报）",
           "severity": 40,
           "action": "tech_reg",
           "kind": "trade_notice",
-          "basis": "G/TBT/N/USA/1744/Rev.4｜TBT｜Incorporation by Reference; North American Standard Out-of-Service Criteria; Hazardous Materials Safety Permits (2026)｜折分依据：通报期 30（已通报、未给生效安排）；涉 3C 强制项 +10",
+          "basis": "G/TBT/N/USA/998/Rev.1/Add.4｜TBT｜Energy Conservation Program: Energy Conservation Standards for Consumer Conventional Cooking Products｜折分依据：通报期 30（已通报、未给生效安排）；涉 3C 强制项 +10",
           "n_scope": 1,
           "home": false,
           "cond": false,
           "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/122365"
+          "url": "https://eping.wto.org/en/Notification/Details/122341"
         },
         {
-          "rule": "EPING-G-TBT-N-USA-564-Add-15",
-          "name": "WTO 通报：Notification of Availability and Request for Comment: Revision to the Voluntary （G/TBT/N/USA/564/Add.15）",
+          "rule": "EPING-G-TBT-N-USA-1058-Rev-1-Add-5",
+          "name": "美国 · 通信设备（TBT 通报）",
           "severity": 30,
           "action": "tech_reg",
           "kind": "trade_notice",
-          "basis": "G/TBT/N/USA/564/Add.15｜TBT｜Notification of Availability and Request for Comment: Revision to the Voluntary Standard for Non-Full-Size Baby Cribs an｜折分依据：通报期 30（已通报、未给生效安排）",
+          "basis": "G/TBT/N/USA/1058/Rev.1/Add.5｜TBT｜Hearing Aid Compatibility; Access to Telecommunications Equipment and Services by Persons with Disabilities; Section 68.｜折分依据：通报期 30（已通报、未给生效安排）",
           "n_scope": 1,
           "home": false,
           "cond": false,
           "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/122359"
+          "url": "https://eping.wto.org/en/Notification/Details/121893"
+        },
+        {
+          "rule": "EPING-G-TBT-N-USA-2335",
+          "name": "美国 · 通信设备、摄像设备（TBT 通报）",
+          "severity": 40,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/USA/2335｜TBT｜Satellite Spectrum Abundance; Spectrum Abundance for Weird Space Stuff｜折分依据：通报期 30（已通报、未给生效安排）；涉 3C 强制项 +10",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/122267"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -8354,9 +8435,12 @@
           "US-FCC-15",
           "US-LOWVALUE",
           "US-TAR-MFN",
-          "EPING-G-TBT-N-USA-1531-Rev-1",
-          "EPING-G-TBT-N-USA-1744-Rev-4",
-          "EPING-G-TBT-N-USA-564-Add-15"
+          "EPING-G-TBT-N-USA-1490-Rev-1",
+          "EPING-G-TBT-N-USA-1056-Add-1",
+          "EPING-G-TBT-N-USA-2336",
+          "EPING-G-TBT-N-USA-998-Rev-1-Add-4",
+          "EPING-G-TBT-N-USA-1058-Rev-1-Add-5",
+          "EPING-G-TBT-N-USA-2335"
         ],
         "D2": [
           "US-OFAC-SDN",
@@ -8434,7 +8518,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 19,
+      "local_rules": 22,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -9228,15 +9312,15 @@
       "country": "巴西",
       "tier": "A",
       "dims": {
-        "D1": 83.2,
+        "D1": 83.8,
         "D2": 60.0,
         "D3": 60.0,
         "D4": 64.8,
         "D5": 63.6,
         "D6": 60.0
       },
-      "score": 65.0,
-      "score_dest": 65.2,
+      "score": 65.1,
+      "score_dest": 65.3,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -9335,6 +9419,97 @@
           "cond": false,
           "severity_full": null,
           "url": "https://www.gov.br/inmetro/"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BRA-458-Add-4",
+          "name": "巴西 · 电池（TBT 通报）",
+          "severity": 40,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BRA/458/Add.4｜TBT｜Ordinance NO. 715, 8 December 2026｜折分依据：通报期 30（已通报、未给生效安排）；涉 3C 强制项 +10",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/122142"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BRA-458-Add-5",
+          "name": "巴西 · 电池（TBT 通报）",
+          "severity": 40,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BRA/458/Add.5｜TBT｜Ordinance NO. 715, 8 December 2026｜折分依据：通报期 30（已通报、未给生效安排）；涉 3C 强制项 +10",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/122143"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BRA-1652",
+          "name": "巴西 · 通信设备（TBT 通报）",
+          "severity": 40,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BRA/1652｜TBT｜Public Consultation 54/2026: Update to the Technical Requirements for the Conformity Assessment of Access Terminal Stati｜折分依据：通报期 30（已通报、未给生效安排）；合格评定 +10（conformity assessment）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/122277"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BRA-1651",
+          "name": "巴西 · 通信设备、线缆（TBT 通报）",
+          "severity": 40,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BRA/1651｜TBT｜Public Consultation 56/2026: Technical requirements for the conformity assessment of Optical Network Terminal (ONT), Opt｜折分依据：通报期 30（已通报、未给生效安排）；合格评定 +10（conformity assessment）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121967"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BRA-494-Rev-1-Add-3",
+          "name": "巴西 · 线缆（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BRA/494/Rev.1/Add.3｜TBT｜Ordinance NO. 715, 8 December 2026｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/122140"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BRA-609-Add-8",
+          "name": "巴西 · 技术法规（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BRA/609/Add.8｜TBT｜Ordinance NO. 715, 8 December 2026｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/122138"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BRA-497-Add-8",
+          "name": "巴西 · 家用电器（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BRA/497/Add.8｜TBT｜Ordinance NO. 715, 8 December 2026｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/122139"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -9513,7 +9688,14 @@
           "BR-ANATEL-5G",
           "BR-INMETRO",
           "BR-INMETRO-AV",
-          "BR-ROHS"
+          "BR-ROHS",
+          "EPING-G-TBT-N-BRA-458-Add-4",
+          "EPING-G-TBT-N-BRA-458-Add-5",
+          "EPING-G-TBT-N-BRA-1652",
+          "EPING-G-TBT-N-BRA-1651",
+          "EPING-G-TBT-N-BRA-494-Rev-1-Add-3",
+          "EPING-G-TBT-N-BRA-609-Add-8",
+          "EPING-G-TBT-N-BRA-497-Add-8"
         ],
         "D2": [],
         "D3": [],
@@ -9580,7 +9762,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 6,
+      "local_rules": 13,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -9980,7 +10162,7 @@
       "country": "泰国",
       "tier": "A",
       "dims": {
-        "D1": 71.4,
+        "D1": 71.1,
         "D2": 60.0,
         "D3": 60.0,
         "D4": 47.2,
@@ -9988,7 +10170,7 @@
         "D6": 78.0
       },
       "score": 64.5,
-      "score_dest": 64.6,
+      "score_dest": 64.5,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -10087,19 +10269,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://service.tisi.go.th/fulltext/TIS2134-2565.pdf"
-        },
-        {
-          "rule": "EPING-G-TBT-N-THA-772-Add-2",
-          "name": "WTO 通报：Notification of the Committee on Labels, RE: Determination of Vehicles and Elect（G/TBT/N/THA/772/Add.2）",
-          "severity": 30,
-          "action": "tech_reg",
-          "kind": "trade_notice",
-          "basis": "G/TBT/N/THA/772/Add.2｜TBT｜Notification of the Committee on Labels, RE: Determination of Vehicles and Electric Vehicles as Label-Controlled Product｜折分依据：通报期 30（已通报、未给生效安排）",
-          "n_scope": 1,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/122431"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -10278,8 +10447,7 @@
           "TH-TIS-1529",
           "TH-TIS-60335",
           "TH-TIS-1195",
-          "TH-TIS-ENERGY",
-          "EPING-G-TBT-N-THA-772-Add-2"
+          "TH-TIS-ENERGY"
         ],
         "D2": [],
         "D3": [],
@@ -10352,7 +10520,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 6,
+      "local_rules": 5,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -12218,15 +12386,15 @@
       "country": "智利",
       "tier": "A",
       "dims": {
-        "D1": 60.4,
+        "D1": 58.4,
         "D2": 51.6,
         "D3": 65.4,
         "D4": 69.1,
         "D5": 50.4,
         "D6": 43.6
       },
-      "score": 57.7,
-      "score_dest": 56.6,
+      "score": 57.5,
+      "score_dest": 56.3,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -12338,19 +12506,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://www.bcentral.cl/"
-        },
-        {
-          "rule": "EPING-G-SPS-N-CHL-891-Add-1",
-          "name": "WTO 通报：Resolución Exenta N° 11.753/2026 que \"Establece exigencias sanitarias para la im（G/SPS/N/CHL/891/Add.1）",
-          "severity": 30,
-          "action": "tech_reg",
-          "kind": "trade_notice",
-          "basis": "G/SPS/N/CHL/891/Add.1｜SPS｜Resolución Exenta N° 11.753/2026 que \"Establece exigencias sanitarias para la importación a Chile de carne de porcino, r｜折分依据：通报期 30（已通报、未给生效安排）",
-          "n_scope": 1,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://eping.wto.org/en/Notification/Details/122394"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -12525,8 +12680,7 @@
       "rules_used": {
         "D1": [
           "CL-CUS",
-          "CL-SUBTEL",
-          "EPING-G-SPS-N-CHL-891-Add-1"
+          "CL-SUBTEL"
         ],
         "D2": [
           "CL-SANCT"
@@ -12602,7 +12756,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 8,
+      "local_rules": 7,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -16128,7 +16282,7 @@
         },
         {
           "rule": "EPING-G-TBT-N-JPN-925",
-          "name": "WTO 通报：Partial Amendment of the Regulation for Enforcement of the Radio Act, etc.（G/TBT/N/JPN/925）",
+          "name": "日本 · 无线电、无线（TBT 通报）",
           "severity": 40,
           "action": "tech_reg",
           "kind": "trade_notice",
@@ -26412,15 +26566,15 @@
       "country": "阿曼",
       "tier": "A",
       "dims": {
-        "D1": 40.0,
+        "D1": 56.0,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 47.2,
         "D5": 45.4,
         "D6": 40.0
       },
-      "score": 49.1,
-      "score_dest": 46.4,
+      "score": 51.5,
+      "score_dest": 49.3,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -26441,6 +26595,19 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "EPING-G-TBT-N-OMN-622",
+          "name": "阿曼 · LED 灯具（TBT 通报）",
+          "severity": 50,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/OMN/622｜TBT｜Title: Energy Efficiency, Functionality and Labelling Requirements for Lighting Products. Document Reference: Draft Oman｜折分依据：通报期 30（已通报、未给生效安排）；合格评定 +10（labelling）；涉 3C 强制项 +10",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121919"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -26613,7 +26780,9 @@
         }
       ],
       "rules_used": {
-        "D1": [],
+        "D1": [
+          "EPING-G-TBT-N-OMN-622"
+        ],
         "D2": [],
         "D3": [],
         "D4": [],
@@ -26678,8 +26847,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 1,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -35392,15 +35561,15 @@
       "country": "博茨瓦纳",
       "tier": "B",
       "dims": {
-        "D1": 60.0,
+        "D1": 63.6,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 60.0,
         "D5": 45.4,
         "D6": 40.0
       },
-      "score": 50.9,
-      "score_dest": 48.5,
+      "score": 51.4,
+      "score_dest": 49.1,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -35421,6 +35590,71 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BWA-222",
+          "name": "博茨瓦纳 · 信息技术（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BWA/222｜TBT｜BOS IEC 62368-1:2023 Audio/video, information and communication technology equipment - Part 1: Safety requirements｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121626"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BWA-213",
+          "name": "博茨瓦纳 · 电热器具（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BWA/213｜TBT｜BOS IEC 60335-2-3:2022 Household and similar electrical appliances - Safety - Part 2-3: Particular requirements for elec｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121638"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BWA-224",
+          "name": "博茨瓦纳 · 家电（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BWA/224｜TBT｜BOS IEC 60335-2-2:2019 Household and similar electrical appliances - Safety - Part 2-2: Particular requirements for vacu｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121631"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BWA-223",
+          "name": "博茨瓦纳 · 技术法规（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BWA/223｜TBT｜BOS IEC 61439-2:2020 Low-voltage switchgear and controlgear assemblies - Part 2: Power switchgear and controlgear assemb｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121629"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BWA-212",
+          "name": "博茨瓦纳 · 家电（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BWA/212｜TBT｜BOS IEC 60335-2-10:2021 Household and similar electrical appliances - Safety - Part 2-10: Particular requirements for fl｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121639"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -35593,7 +35827,13 @@
         }
       ],
       "rules_used": {
-        "D1": [],
+        "D1": [
+          "EPING-G-TBT-N-BWA-222",
+          "EPING-G-TBT-N-BWA-213",
+          "EPING-G-TBT-N-BWA-224",
+          "EPING-G-TBT-N-BWA-223",
+          "EPING-G-TBT-N-BWA-212"
+        ],
         "D2": [],
         "D3": [],
         "D4": [],
@@ -35652,8 +35892,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 5,
       "coverage": {
         "target": 14,
         "actual": 6,
@@ -37921,15 +38161,15 @@
       "country": "哥斯达黎加",
       "tier": "B",
       "dims": {
-        "D1": 20.0,
+        "D1": 34.2,
         "D2": 20.0,
         "D3": 60.0,
         "D4": 82.0,
         "D5": 45.4,
         "D6": 40.0
       },
-      "score": 46.6,
-      "score_dest": 43.5,
+      "score": 48.7,
+      "score_dest": 46.0,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -37950,6 +38190,19 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "EPING-G-TBT-N-CRI-189-Add-45",
+          "name": "哥斯达黎加 · 空调（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/CRI/189/Add.45｜TBT｜Central American Technical Regulation (RTCA) No. 23.01.78:00: Electrical products. Inverter split-type, free air dischar｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121828"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -38122,7 +38375,9 @@
         }
       ],
       "rules_used": {
-        "D1": [],
+        "D1": [
+          "EPING-G-TBT-N-CRI-189-Add-45"
+        ],
         "D2": [],
         "D3": [],
         "D4": [],
@@ -38187,8 +38442,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 1,
       "coverage": {
         "target": 16,
         "actual": 6,
@@ -53694,15 +53949,15 @@
       "country": "卢旺达",
       "tier": "B",
       "dims": {
-        "D1": 78.0,
+        "D1": 80.0,
         "D2": 40.0,
         "D3": 60.0,
         "D4": 60.0,
         "D5": 45.4,
         "D6": 40.0
       },
-      "score": 56.0,
-      "score_dest": 54.5,
+      "score": 56.3,
+      "score_dest": 54.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -53723,6 +53978,19 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "EPING-G-TBT-N-RWA-1518",
+          "name": "卢旺达 · 开关插座（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/RWA/1518｜TBT｜RS 116-1: 2026, Electrical wiring of premises — Part 1: Low voltage installations｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/121782"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -53895,7 +54163,9 @@
         }
       ],
       "rules_used": {
-        "D1": [],
+        "D1": [
+          "EPING-G-TBT-N-RWA-1518"
+        ],
         "D2": [],
         "D3": [],
         "D4": [],
@@ -53954,8 +54224,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 1,
       "coverage": {
         "target": 16,
         "actual": 6,
@@ -60807,15 +61077,15 @@
       "country": "乌干达",
       "tier": "B",
       "dims": {
-        "D1": 90.0,
+        "D1": 90.9,
         "D2": 78.0,
         "D3": 60.0,
         "D4": 78.0,
         "D5": 63.6,
         "D6": 90.0
       },
-      "score": 74.0,
-      "score_dest": 75.7,
+      "score": 74.1,
+      "score_dest": 75.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -60836,6 +61106,19 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "EPING-G-TBT-N-BDI-759-Add-1--G-TBT-N-KEN-2049-Add-1--G-TBT-N-RWA-1415-Add-1--G-TBT-N-TZA-1594-Add-1--G-TBT-N-UGA-2364-Add-1",
+          "name": "乌干达 · 技术法规（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/BDI/759/Add.1, G/TBT/N/KEN/2049/Add.1, G/TBT/N/RWA/1415/Add.1, G/TBT/N/TZA/1594/Add.1, G/TBT/N/UGA/2364/Add.1｜TBT｜DEAS 1347:2026, Whiteboard — Specification, First Edition｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/122291"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -61008,7 +61291,9 @@
         }
       ],
       "rules_used": {
-        "D1": [],
+        "D1": [
+          "EPING-G-TBT-N-BDI-759-Add-1--G-TBT-N-KEN-2049-Add-1--G-TBT-N-RWA-1415-Add-1--G-TBT-N-TZA-1594-Add-1--G-TBT-N-UGA-2364-Add-1"
+        ],
         "D2": [],
         "D3": [],
         "D4": [],
@@ -61067,8 +61352,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 1,
       "coverage": {
         "target": 14,
         "actual": 6,
@@ -61086,15 +61371,15 @@
       "country": "乌克兰",
       "tier": "B",
       "dims": {
-        "D1": 58.4,
+        "D1": 60.4,
         "D2": 66.6,
         "D3": 65.4,
         "D4": 69.1,
         "D5": 67.0,
         "D6": 81.0
       },
-      "score": 67.2,
-      "score_dest": 67.7,
+      "score": 67.5,
+      "score_dest": 68.1,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -61206,6 +61491,19 @@
           "cond": false,
           "severity_full": null,
           "url": "https://bank.gov.ua/"
+        },
+        {
+          "rule": "EPING-G-TBT-N-UKR-405-Rev-1",
+          "name": "乌克兰 · 技术法规（TBT 通报）",
+          "severity": 30,
+          "action": "tech_reg",
+          "kind": "trade_notice",
+          "basis": "G/TBT/N/UKR/405/Rev.1｜TBT｜Draft Law of Ukraine “On Waste Electrical and Electronic Equipment Management”｜折分依据：通报期 30（已通报、未给生效安排）",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://eping.wto.org/en/Notification/Details/122276"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -61380,7 +61678,8 @@
       "rules_used": {
         "D1": [
           "UA-CUS",
-          "UA-TR"
+          "UA-TR",
+          "EPING-G-TBT-N-UKR-405-Rev-1"
         ],
         "D2": [
           "UA-EXP"
@@ -61456,7 +61755,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 7,
+      "local_rules": 8,
       "coverage": {
         "target": 16,
         "actual": 6,

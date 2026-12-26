@@ -815,6 +815,12 @@ b, strong { font-weight: 600; }
   margin-left: 3px; letter-spacing: .3px;
 }
 
+/* 通报号：贴在英文原题后面，小字、低权重，只用于回官网核对，不占标题位 */
+.tl-i > p .sym {
+  display: inline; font-size: 9px; color: #5E7683; font-family: var(--mono);
+  letter-spacing: .2px; margin-left: 6px;
+}
+
 /* 联邦公报线索行 */
 .tl-i.tl-fr { text-decoration: none; border-radius: 7px; padding: 3px 0; transition: background .16s; }
 .tl-i.tl-fr > p { color: #C9DEEA; display: block; -webkit-line-clamp: none; }

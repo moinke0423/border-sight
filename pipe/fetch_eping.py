@@ -39,6 +39,16 @@ def now():
     return datetime.now(CST)
 
 
+def codes(v):
+    """ICS/HS 在接口里是 [{code,name}] 列表，必须抽成代码串；直接 str(dict) 会让后面对不上。"""
+    if isinstance(v, (list, tuple)):
+        out = []
+        for x in v:
+            out.append((x.get("code") if isinstance(x, dict) else str(x)) or "")
+        return ";".join([c for c in out if c])
+    return (v or "").strip() if isinstance(v, str) else ("" if v is None else str(v))
+
+
 def slim(it):
     """只留判定与展示需要的字段；长正文（description）丢弃，避免每天几 MB 入库。"""
     def s(v):
@@ -59,8 +69,8 @@ def slim(it):
         "comment_deadline": (s(it.get("commentDeadlineDate")) or "")[:10] or None,
         "title": s(it.get("title"))[:400],
         "products": s(it.get("productsFreeText"))[:300],
-        "ics": s(it.get("icsCodes") or it.get("ics"))[:200] or None,
-        "hs": s(it.get("hsCodes") or it.get("hs"))[:200] or None,
+        "ics": codes(it.get("icsCodes") or it.get("ics"))[:200] or None,
+        "hs": codes(it.get("hsCodes") or it.get("hs"))[:200] or None,
     }
 
 
