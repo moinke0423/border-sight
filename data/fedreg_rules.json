@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T16:40:28+0800",
+ "generated_at": "2026-12-26T16:44:53+0800",
  "from": "2026-09-01",
  "agencies": {
   "industry-and-security-bureau": {
@@ -33,92 +33,8 @@
    "dim": "D1"
   }
  },
- "count": 45,
+ "count": 42,
  "rules": [
-  {
-   "id": "FR-2026-26380",
-   "uid": "FR-2026-26380",
-   "name": "美国 · 监狱违禁无线设备",
-   "title_en": "Promoting Technological Solutions To Combat Contraband Wireless Device Use in Correctional Facilities",
-   "symbol": "91 FR 86120",
-   "jur": "US",
-   "dim": "D1",
-   "action": "tech_reg",
-   "severity": 50,
-   "family": "FEDREG-US-D1",
-   "basis": "91 FR 86120｜FCC｜征求意见稿｜折分依据：已给生效日 40；3C 强制项 +10",
-   "source": "https://www.federalregister.gov/documents/2026/12/28/2026-26380/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional",
-   "effective_from": "2027-02-26",
-   "distributed": "2026-12-28",
-   "status": "待生效",
-   "role": "dest",
-   "source_level": "direct",
-   "severity_rubric": "按日更公告计：只发布、未给生效安排 30 分；已给生效日 40 分（替代 30）；含合格评定、认证、标签 +10；含 3C 强制项（无线电、电池、能效、EMC、网络安全）+10；含禁止、限值或处罚 +10；封顶 70。同族只取最高一条。",
-   "scope_countries": [
-    "美国"
-   ],
-   "area": "",
-   "auto": true,
-   "agencies": "FCC",
-   "n_pieces": 1,
-   "dim_basis": "机构默认"
-  },
-  {
-   "id": "FR-2026-26331",
-   "uid": "FR-2026-26331",
-   "name": "美国 · 设备授权供应链安全",
-   "title_en": "Promoting the Integrity and Security of Telecommunications Certification Bodies, Measurement Facilities, and the Equipment Authorization Program",
-   "symbol": "91 FR 86069",
-   "jur": "US",
-   "dim": "D2",
-   "action": "tech_reg",
-   "severity": 70,
-   "family": "FEDREG-US-D2",
-   "basis": "91 FR 86069｜FCC｜最终规则｜折分依据：已给生效日 40；合格评定 +10；3C 强制项 +10；禁止或限值 +10",
-   "source": "https://www.federalregister.gov/documents/2026/12/28/2026-26331/promoting-the-integrity-and-security-of-telecommunications-certification-bodies-measurement",
-   "effective_from": "2027-02-26",
-   "distributed": "2026-12-28",
-   "status": "待生效",
-   "role": "dest",
-   "source_level": "direct",
-   "severity_rubric": "按日更公告计：只发布、未给生效安排 30 分；已给生效日 40 分（替代 30）；含合格评定、认证、标签 +10；含 3C 强制项（无线电、电池、能效、EMC、网络安全）+10；含禁止、限值或处罚 +10；封顶 70。同族只取最高一条。",
-   "scope_countries": [
-    "美国"
-   ],
-   "area": "",
-   "auto": true,
-   "agencies": "FCC",
-   "n_pieces": 1,
-   "dim_basis": "原文含 national security"
-  },
-  {
-   "id": "FR-2026-26304",
-   "uid": "FR-2026-26304",
-   "name": "美国 · 消费品安全法命令",
-   "title_en": "Order Under Consumer Product Safety Act Section 15(c)(1), 15 U.S.C. 2064(c)(1)",
-   "symbol": "91 FR 86171",
-   "jur": "US",
-   "dim": "D5",
-   "action": "tech_reg",
-   "severity": 40,
-   "family": "FEDREG-US-D5",
-   "basis": "91 FR 86171｜CPSC｜公告｜折分依据：已给生效日 40",
-   "source": "https://www.federalregister.gov/documents/2026/12/28/2026-26304/order-under-consumer-product-safety-act-section-15c1-15-usc-2064c1",
-   "effective_from": "2026-12-31",
-   "distributed": "2026-12-28",
-   "status": "待生效",
-   "role": "dest",
-   "source_level": "direct",
-   "severity_rubric": "按日更公告计：只发布、未给生效安排 30 分；已给生效日 40 分（替代 30）；含合格评定、认证、标签 +10；含 3C 强制项（无线电、电池、能效、EMC、网络安全）+10；含禁止、限值或处罚 +10；封顶 70。同族只取最高一条。",
-   "scope_countries": [
-    "美国"
-   ],
-   "area": "",
-   "auto": true,
-   "agencies": "CPSC",
-   "n_pieces": 1,
-   "dim_basis": "原文含 consumer product safety act"
-  },
   {
    "id": "FR-2026-26073",
    "uid": "FR-2026-26073",

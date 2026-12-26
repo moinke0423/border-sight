@@ -284,6 +284,10 @@ def main():
                 continue
             d, dh = dim_of(it, dflt)
             sev, sw = severity_of(it)
+            # 联邦公报会提前两天把「预定发布」的文件放上接口。日期尚未到达的条目不进时间轴，
+            # 免得「最近生效」里出现 12.28 这种未来日期；到期当天管道再抓，自然补上。
+            if (it.get("publication_date") or "")[:10] > time.strftime("%Y-%m-%d"):
+                continue
             rows.append({
                 "document_number": it.get("document_number") or "",
                 "title": (it.get("title") or "").strip(),
