@@ -138,6 +138,31 @@ async function boot() {
   window.addEventListener("hashchange", route);
 }
 
+/* 地图标签（页面层 HTML 胶囊）跟着 svg 的平移缩放重算屏幕坐标。
+   用 getScreenCTM 把地图坐标系直接映射到视口：preserveAspectRatio 留下的信箱边、
+   缩放锚点、拖动位移全都自动算进去，不用自己猜缩放倍数。
+   标签本身不参与缩放，字号固定，所以放大到 6 倍仍然是清晰的一行小字。 */
+function placeMapLabels(svg) {
+  const wrap = svg && svg.closest && svg.closest(".map-wrap");
+  if (!wrap) return;
+  const els = wrap.querySelectorAll(".mlbl");
+  if (!els.length) return;
+  const m = svg.getScreenCTM();
+  if (!m) return;
+  const wr = wrap.getBoundingClientRect();
+  for (let i = 0; i < els.length; i += 1) {
+    const el = els[i];
+    const x = +el.dataset.x;
+    const y = +el.dataset.y;
+    const sx = m.a * x + m.c * y + m.e - wr.left;
+    const sy = m.b * x + m.d * y + m.f - wr.top;
+    el.style.transform = "translate(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px) translate(-50%,-50%)";
+  }
+}
+function refreshMapLabels() {
+  document.querySelectorAll("svg.map-svg").forEach((s) => placeMapLabels(s));
+}
+
 /* 地图缩放与拖拽：Ctrl + 滚轮以光标为锚点缩放（1–4 倍），放大后可按住拖动平移 */
 function bindMapZoom() {
   const ST = new WeakMap();
@@ -148,7 +173,12 @@ function bindMapZoom() {
       : "";
     const k = st.z > 1.002 ? Math.max(1 / st.z, 0.42) : 1;
     svg.style.setProperty("--swz", String(k.toFixed(3)));
-    svg.querySelectorAll(".lbl-in").forEach((n) => n.setAttribute("transform", "scale(" + k.toFixed(3) + ")"));
+    /* 标签在 svg 外面，不能靠 svg 的 transform 跟着走，必须按新位移自己重算一次；
+       svg 的 transform 有 120ms 过渡，所以过渡结束后再补一次，避免标签停在旧位置。 */
+    placeMapLabels(svg);
+    requestAnimationFrame(() => placeMapLabels(svg));
+    clearTimeout(svg.__lblT);
+    svg.__lblT = setTimeout(() => placeMapLabels(svg), 160);
     const wrap = svg.closest(".map-wrap");
     if (wrap) wrap.classList.toggle("zoomed", st.z > 1.002);
   };
@@ -241,6 +271,13 @@ function bindMapZoom() {
     paint(svg, { z: 1, dx: 0, dy: 0 });
     setTimeout(() => { svg.style.transition = ""; }, 260);
   });
+
+  /* 窗口尺寸变了，地图的绘制框跟着变，标签要重算一次落点 */
+  let rsz = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(rsz);
+    rsz = requestAnimationFrame(refreshMapLabels);
+  });
 }
 
 function bindNav() {
@@ -258,6 +295,8 @@ function route() {
   $("#pageEn").textContent = PAGE[p][1];
   ensureRendered(p);
   document.querySelector(".views").scrollTop = 0;
+  /* 刚显示出来的视图里，地图的绘制框到这一帧才有真实尺寸，标签要在这之后再落位 */
+  requestAnimationFrame(refreshMapLabels);
   if (p === "country") {
     let second = "";
     try { second = decodeURIComponent(location.hash.slice(1).split("/")[1] || ""); } catch (e) { second = ""; }
@@ -525,24 +564,29 @@ function mapHTML(opts) {
     g += '<circle cx="' + x + '" cy="' + y + '" r="2.6" fill="' + k.s + '" fill-opacity=".62" stroke="' + k.s + '" stroke-width=".75" stroke-opacity="' + k.so + '"' +
       ' data-iso="' + iso3 + '"' + (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
-  // 主要国家标注：深色胶囊 + 细边 + 亮心 + 代码
-  const LAB = [["USA", 222, 137], ["MEX", 217, 188], ["BRA", 356, 278], ["DEU", 529, 104],
-               ["RUS", 764, 80], ["IND", 717, 192], ["JPN", 890, 150], ["AUS", 872, 322],
-               ["ZAF", 569, 331], ["VNM", 796, 208], ["ARE", 650, 184], ["NGA", 522, 226]];
+  /* 主要国家标注：搬到 svg 外面的页面层，逐帧按坐标重算屏幕位置。
+     svg 整块靠 CSS transform 缩放，文字夹在 svg 里会跟着位图一起放大发糊，
+     1/z 的补偿又只能把它缩到 0.42 下限、还是糊；换成 HTML 胶囊后字形始终由浏览器重排，
+     放大 6 倍也锐利。位置只跟地图坐标系走，所以缩放拖拽都要重算一次。
+     只挂贸易体量大的国家，小国不挂，免得标签糊成一片。 */
+  const LAB = [["USA", 225, 140], ["CAN", 216, 89], ["MEX", 215, 184], ["BRA", 352, 280],
+               ["ARG", 330, 338], ["CHL", 290, 358],
+               ["GBR", 490, 98], ["FRA", 500, 126], ["DEU", 538, 92], ["ITA", 548, 138],
+               ["ESP", 476, 148], ["TUR", 612, 140], ["RUS", 777, 79],
+               ["ISR", 590, 162], ["SAU", 632, 188], ["ARE", 664, 214], ["EGY", 576, 192],
+               ["CHN", 800, 152], ["JPN", 914, 140], ["KOR", 858, 140], ["IND", 721, 186],
+               ["VNM", 796, 204], ["THA", 768, 232], ["SGP", 782, 262], ["MYS", 818, 238],
+               ["IDN", 842, 262], ["TWN", 840, 178],
+               ["ZAF", 570, 331], ["NGA", 522, 223], ["AUS", 843, 285], ["NZL", 946, 354]];
+  let lbls = "";
   LAB.forEach(([a3, x, y]) => {
     if (!S.byIso[a3]) return;
-    const w = 15 + a3.length * 5.2;
-    g += '<g class="lbl" pointer-events="none" transform="translate(' + x + ' ' + y + ')"><g class="lbl-in">' +
-      '<rect x="-7.5" y="-7" width="' + w + '" height="14" rx="7" ' +
-        'fill="#08120F" fill-opacity=".88" stroke="#9EEBDA" stroke-opacity=".28" stroke-width=".6"/>' +
-      '<circle cx="-.5" cy="0" r="2.1" fill="#B8FFF0"/>' +
-      '<circle cx="-.5" cy="0" r="3.7" fill="none" stroke="#B8FFF0" stroke-opacity=".38" stroke-width=".7"/>' +
-      '<text x="4.6" y="2.4" fill="#EAFBF6" font-size="6.6" font-weight="700" ' +
-      'letter-spacing=".5">' + a3 + "</text></g></g>";
+    lbls += '<span class="mlbl" data-x="' + x + '" data-y="' + y + '">' + a3 + "</span>";
   });
+  const lblBox = lbls ? '<div class="map-lbls">' + lbls + "</div>" : "";
   return bgSVG + '<svg class="map-svg" shape-rendering="geometricPrecision" viewBox="' + vb + '" preserveAspectRatio="' +
     "xMidYMid meet" +
-    '" data-metric="' + metric + '">' + g + "</svg>";
+    '" data-metric="' + metric + '">' + g + "</svg>" + lblBox;
 }
 
 function bandOf(v) {
