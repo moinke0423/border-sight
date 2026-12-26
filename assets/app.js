@@ -994,8 +994,8 @@ function todayTimeline(limit) {
       const ds = frDS(it);
       const full = esc(it.title_cn || it.title) + " / " + esc(it.title);
       return '<a class="tl-i tl-fr" href="' + esc(it.url) + '" target="_blank" rel="noopener" title="' + full +
-        '"><time>' + esc(d) +
-        "</time><em>" + esc(jur) + '</em><p><b title="' + full + '">' + esc(it.title_cn || it.title) + "</b>" +
+        '"><span class="tl-l"><time>' + esc(d) +
+        "</time><em>" + esc(jur) + '</em></span><p><b title="' + full + '">' + esc(it.title_cn || it.title) + "</b>" +
         '<span class="en" title="' + full + '">' + esc(it.title) + "</span>" +
         '<u class="mt">' + esc(ef) + " · " + ds.dim + " " + esc(DIM[ds.dim].n) +
         ' · <i class="sc">未计分</i></u></p></a>';
@@ -1015,7 +1015,7 @@ function todayTimeline(limit) {
     const meta = '<u class="mt">' + esc(efTxt) + " · " + esc(dk) + " " + esc((DIM[dk] || {}).n || "") +
       ' · <i class="sc">' + (r.severity != null ? r.severity : "—") + " 分</i></u>";
     return href.replace('class="tl-i tl-rl"', 'class="tl-i tl-rl" title="' + tip + '"') +
-      "<time>" + esc(t) + "</time><em>" + esc(r.jur) + "</em><p>" +
+      '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(r.jur) + "</em></span><p>" +
       '<b title="' + tip + '">' + esc(nm) + "</b>" + sub + meta + "</p>" + tail;
   }).join("");
 }
