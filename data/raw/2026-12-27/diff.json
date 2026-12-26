@@ -1,0 +1,157 @@
+{
+  "day": "2026-12-27",
+  "prev_day": "2026-12-26",
+  "first_run": false,
+  "counts": {
+    "today": 498,
+    "prev": 521,
+    "added": 0,
+    "removed": 23,
+    "changed": 0,
+    "stale": 0
+  },
+  "stale_src": [],
+  "added": [],
+  "removed": [
+    {
+      "uid": "eping:G/SPS/N/CHL/904",
+      "title": "Establece requisitos fitosanitarios de importación para ramillas yemeras de manzano (Malus domestica), procedentes de los Estados miembros de la Unión Europea, y modifica Resolución No. 7.243 de 2012 (Phytosanitary import requirements for apple tree (Malus domestica) scions from European Union membe",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122378"
+    },
+    {
+      "uid": "eping:G/SPS/N/EU/1/Add.2",
+      "title": "Regulation on monacolins from red yeast rice&nbsp;",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122358"
+    },
+    {
+      "uid": "eping:G/SPS/N/EU/930/Add.1",
+      "title": "Maximum levels of mineral oil aromatic hydrocarbons in food",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122360"
+    },
+    {
+      "uid": "eping:G/SPS/N/IDN/158",
+      "title": "Regulation of the Indonesian Quarantine Authority No. 9 of 2026 on Food Safety Control of Food of Plant Origin Imported into and Exported from the Territory of the Republic of Indonesia at the Designated Points of Entry and Exit",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122296"
+    },
+    {
+      "uid": "eping:G/SPS/N/IND/361",
+      "title": "Food Safety and Standards (Packaging) Amendment Regulations, 2026",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122093"
+    },
+    {
+      "uid": "eping:G/SPS/N/PHL/548/Add.1",
+      "title": "Notification on the postponement on the Implementation of Bai Memorandum Circular&nbsp;(Mc)&nbsp;No.&nbsp;60, Series of 2026 (Implementation Guide on the Updated Regulations on the Importation of Dogs and Cats into the Philippines)",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122377"
+    },
+    {
+      "uid": "eping:G/SPS/N/TPKM/660",
+      "title": "Those foods, food additives, food utensils, food containers or packaging classified under 5 specific CCC codes",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/119169"
+    },
+    {
+      "uid": "eping:G/TBT/N/AUS/207",
+      "title": "Exposure Draft of Greenhouse and Energy Minimum Standards (Swimming Pool Pump-units) Determination 2026 , 35 Pages, in English. The proposed determination would revoke and replace the Greenhouse and Energy Minimum Standards (Swimming Pool Pump-units) Determination 2021 (the existing 2021 Determinati",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122368"
+    },
+    {
+      "uid": "eping:G/TBT/N/BDI/858,G/TBT/N/KEN/2178,G/TBT/N/RWA/1545,G/TBT/N/TZA/1729,G/TBT/N/UGA/2481",
+      "title": "DEAS 1363: 2026, Chlorinated lime (bleaching powder) for water treatment — Specification, First Edition",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122371"
+    },
+    {
+      "uid": "eping:G/TBT/N/BDI/859,G/TBT/N/KEN/2179,G/TBT/N/RWA/1546,G/TBT/N/TZA/1730,G/TBT/N/UGA/2482",
+      "title": "DEAS 1364: 2026, Sodium sulphate, anhydrous — Specification, First Edition",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122374"
+    },
+    {
+      "uid": "eping:G/TBT/N/BRA/1484/Add.4",
+      "title": "SDA/MAPA Ordinance No. 1.717, de 30 November 2026",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122379"
+    },
+    {
+      "uid": "eping:G/TBT/N/ECU/33/Rev.1",
+      "title": "Proyecto de cuarta revisión del Reglamento Técnico Ecuatoriano RTE INEN 021 \"Cables y conductores aislados para uso eléctrico\"",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122363"
+    },
+    {
+      "uid": "eping:G/TBT/N/EU/1260",
+      "title": "Draft Commission Delegated Regulation amending Delegated Regulation (EU) 2019/934 supplementing Regulation (EU) No 1308/2013 of the European Parliament and of the Council as regards authorised oenological practices",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122275"
+    },
+    {
+      "uid": "eping:G/TBT/N/IND/445",
+      "title": "Notification for Test Guide for \"NSACF\" (Draft Generic Test Cases for Network Slice Admission Control Function (NSACF) of a 5G Network)",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122380"
+    },
+    {
+      "uid": "eping:G/TBT/N/IND/446",
+      "title": "Notification for Test Guide for \"UDSF\" (Draft Generic Test Cases for Unstructured Data Storage Function (UDSF) of a 5G Network),&nbsp;",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122381"
+    },
+    {
+      "uid": "eping:G/TBT/N/IND/447",
+      "title": "Notification for Test Guide for \"SMSF\" (Draft Generic Test Cases for Short Message Service Function (SMSF) of a 5G Network)",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122382"
+    },
+    {
+      "uid": "eping:G/TBT/N/IND/448",
+      "title": "Notification for Test Guide for \"BSF\" (Draft Generic Test Cases for Binding Support Function (BSF) of a 5G Network)",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122383"
+    },
+    {
+      "uid": "eping:G/TBT/N/IND/449",
+      "title": "Notification for Test Guide for \"UDR\" (Draft Generic Test Cases for Unified Data Repository (UDR) of a 5G Network)",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122384"
+    },
+    {
+      "uid": "eping:G/TBT/N/IND/450",
+      "title": "Notification for Test Guide for \"CHF\" (Draft Generic Test Cases for Charging Function (CHF) of a 5G Network)",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122385"
+    },
+    {
+      "uid": "eping:G/TBT/N/KOR/1391",
+      "title": "Proposed amendments to the “Regulation on Medical Device Group and Class by Group”",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122366"
+    },
+    {
+      "uid": "eping:G/TBT/N/USA/1531/Rev.1",
+      "title": "Amendments to the Final Rule Regarding the List of Bulk Drug Substances That Can Be Used To Compound Drug Products in Accordance With Section 503A of the Federal Food, Drug, and Cosmetic Act",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122364"
+    },
+    {
+      "uid": "eping:G/TBT/N/USA/1744/Rev.4",
+      "title": "Incorporation by Reference; North American Standard Out-of-Service Criteria; Hazardous Materials Safety Permits (2026)",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122365"
+    },
+    {
+      "uid": "eping:G/TBT/N/USA/564/Add.15",
+      "title": "Notification of Availability and Request for Comment: Revision to the Voluntary Standard for Non-Full-Size Baby Cribs and Play Yards",
+      "src": "eping",
+      "url": "https://eping.wto.org/en/Notification/Details/122359"
+    }
+  ],
+  "stale": [],
+  "changed": []
+}
