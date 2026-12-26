@@ -1,12 +1,12 @@
 {
   "meta": {
     "snapshot": "2026.12.26",
-    "generated_at": "2026-12-26T16:44:54+0800",
-    "rule_version": "1.20",
+    "generated_at": "2026-12-26T17:37:36+0800",
+    "rule_version": "1.21",
     "days_of_pipeline": 5
   },
   "index": {
-    "global": 63.4,
+    "global": 63.7,
     "n_scored": 179,
     "n_total": 191,
     "method": "等权，出口额权重待导入后替换",
@@ -811,15 +811,15 @@
       "country": "印度",
       "tier": "A",
       "dims": {
-        "D1": 84.1,
-        "D2": 60.0,
-        "D3": 75.4,
+        "D1": 84.2,
+        "D2": 70.1,
+        "D3": 77.6,
         "D4": 47.2,
-        "D5": 63.6,
-        "D6": 60.0
+        "D5": 66.1,
+        "D6": 64.8
       },
-      "score": 66.8,
-      "score_dest": 67.3,
+      "score": 69.6,
+      "score_dest": 70.6,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -892,6 +892,84 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "IN-CBIC-45-2025-BCD",
+          "name": "印度2025年海关豁免通知 锂电池与3C零部件优惠基本关税",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "CBIC Notification No. 45/2025-Customs（2025-10-24）：税号8507 60 00用于电池/电池组制造的锂离子电芯适用5%优惠BCD，移动电源适用10%，锂电池制造用零部件2.5%（多数条目有效至2026-03-31）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.cbic.gov.in/resources/htdocs-cbec/cst_45_2025_3.pdf"
+        },
+        {
+          "rule": "IN-FDI-PN3-2020",
+          "name": "印度陆路接壤国家实体投资须政府审批（FDI政策3.1.1）",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "DPIIT Press Note 3 (2020 Series) 修订FDI政策第3.1.1段：与印度陆地接壤国家的实体或其最终受益所有人投资印度，以及导致受益所有权落入该范围的股权转移，仅可走政府审批路径；由2020-04-22 FEMA非债务工具修订规则施行。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.dpiit.gov.in/static/uploads/2025/07/d3eba631ca6adc594b95d76ff9645521.pdf"
+        },
+        {
+          "rule": "IN-FDI-PN2-2026",
+          "name": "印度2026年陆路接壤国家投资审查复核与报告义务",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；DPIIT Press Note No. 2 (2026 Series)（2026-03-15）复核FDI政策3.1.1段，规定具有接壤国家直接或间接所有权但不需政府事前审批的投资，须按DPIIT SOP格式履行报告义务，并自FEMA通知之日起生效。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.dpiit.gov.in/static/uploads/2026/03/b9da5830b052c2f2d788593e97d07c63.pdf"
+        },
+        {
+          "rule": "IN-SCOMET-31-2025",
+          "name": "印度SCOMET两用物项清单2025年修订（附录3）",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "DGFT Notification No. 31/2025-26（2025-09-23）：依FTDR法第3、5、14A条修订ITC(HS) 2022出口政策附录3 SCOMET清单，与多边出口管制机制对齐，自通知发布30日后（2025-10-23）生效。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://content.dgft.gov.in/Website/dgftprod/66297819-5587-417b-a780-d8fa2ba326fe/Notification%2031%202025-2026%20updation%20in%20scomet%20list.pdf"
+        },
+        {
+          "rule": "IN-DPDP-RULES-2025",
+          "name": "印度数字个人数据保护规则2025（同意与数据受托人义务）",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；MeitY于2025-11-14公布Digital Personal Data Protection Rules, 2025（含数据受托人通知、同意管理器注册与安全保护措施），配套2023年DPDP法实施。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa?pageTitle=Digital-Personal-Data-Protection-Rules-2025"
+        },
+        {
+          "rule": "IN-TDS-TCS-2025",
+          "name": "印度2025-26联邦预算 TDS/TCS 与非居民付款预提规则调整",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；印度财政部PIB新闻稿（2025-02-01）：LRS跨境汇款的TCS起征阈值提高至10万卢比，TDS/TCS门槛与申报规则调整，影响非居民服务与特许权使用费付款的源泉扣缴合规。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2098362"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -1067,17 +1145,25 @@
         "D1": [
           "IN-BIS",
           "IN-DGFT",
-          "IN-TARIFF"
+          "IN-TARIFF",
+          "IN-CBIC-45-2025-BCD"
         ],
-        "D2": [],
+        "D2": [
+          "IN-FDI-PN3-2020",
+          "IN-FDI-PN2-2026"
+        ],
         "D3": [
-          "IN-SCOMET"
+          "IN-SCOMET",
+          "IN-SCOMET-31-2025"
         ],
         "D4": [],
         "D5": [
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "IN-DPDP-RULES-2025"
         ],
-        "D6": []
+        "D6": [
+          "IN-TDS-TCS-2025"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -1136,7 +1222,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 4,
+      "local_rules": 10,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -1904,15 +1990,15 @@
       "country": "越南",
       "tier": "A",
       "dims": {
-        "D1": 71.4,
-        "D2": 40.0,
-        "D3": 80.0,
-        "D4": 47.9,
-        "D5": 63.6,
-        "D6": 60.0
+        "D1": 71.7,
+        "D2": 64.8,
+        "D3": 83.6,
+        "D4": 53.1,
+        "D5": 66.1,
+        "D6": 64.8
       },
-      "score": 63.5,
-      "score_dest": 63.4,
+      "score": 68.8,
+      "score_dest": 69.6,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -2050,6 +2136,97 @@
           "cond": false,
           "severity_full": null,
           "url": "https://vntr.moit.gov.vn/"
+        },
+        {
+          "rule": "VN-DECREE69-LIC",
+          "name": "越南进出口许可申请与审批程序（第69/2018/ND-CP号法令第9条）",
+          "severity": 55,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "越南政府第69/2018/ND-CP号法令第9条：属于许可管理清单的进出口货物，经营者须向主管部委提交许可申请（申请表正本1份、投资/营业执照副本1份及其他法定材料），未取得许可不得进出口；第3条规定一般经营者可自由进出口，但受禁止/许可/条件清单及临时暂停限制。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://vntr.moit.gov.vn/storage/doc/file/1641349834%20_%2069_2018_ND-CP.pdf"
+        },
+        {
+          "rule": "VN-FTML-2017-ADMIN",
+          "name": "越南《对外贸易管理法》行政管制措施（第05/2017/QH14号法）",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "越南政府门户（VGP）对2017-06-12国会第05/2017/QH14号《对外贸易管理法》的说明：该法设立禁止进出口、暂停进出口、限制进出口、许可管理、进出口条件、原产地证书与自由流通证书等行政措施，并规定违反禁止/许可/条件及虚假申报原产地或数量的法律责任；法律自2018-01-01施行。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://news.chinhphu.vn/print/management-of-foreign-trade-operations-11130527.htm"
+        },
+        {
+          "rule": "VN-STRATEGIC-259-2025",
+          "name": "越南《战略贸易管制法令》两用物项许可与兜底条款",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "越南政府第259/2025/ND-CP号《战略贸易管制法令》（2025-10-10颁布并同日生效）第4条第2、3款：出口、暂准进口复出口、边境口岸转运、中转与过境第7条第3款所列两用物项须持许可证（国防安全用途除外）；有迹象表明货物可能用于大规模杀伤性武器或最终用户列入指定实体名单的，即使未列名也须申领许可。附录I将≥5 GFLOPS/32位ALU处理器、抗辐射集成电路、SiC/GaN/AlN衬底及续航≥1小时无人机等列入许可清单。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://vntr.moit.gov.vn/legal-documents/498"
+        },
+        {
+          "rule": "VN-CUSTOMS-DOSSIER-39",
+          "name": "越南进出口海关档案强制单证（第39/2018/TT-BTC号通知）",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "越南财政部第39/2018/TT-BTC号通知（修订第38/2015/TT-BTC号通知，2018-04-20生效）：申报人留存的海关档案须包含报关单、主管机关签发的进出口许可证或书面许可、专业检验申请与检验证书、购销合同（含加工/外包/租赁合同及补充协议）或等价单证、原产地证明文件及海关估价资料。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://vntr.moit.gov.vn/legal-documents/562"
+        },
+        {
+          "rule": "VN-TEMP-IMPORT-60",
+          "name": "越南暂准进口复出口货物60日境内停留上限",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "越南政府第69/2018/ND-CP号法令：暂准进口复出口的货物自完成暂准进口海关手续之日起在越南境内停留不得超过60日；涉及受许可管理或指定经营者管理货物的，须先取得工贸部暂准进口复出口经营许可。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://vntr.moit.gov.vn/storage/doc/file/1641349834%20_%2069_2018_ND-CP.pdf"
+        },
+        {
+          "rule": "VN-OEM-CONTRACT",
+          "name": "越南外商委托加工合同法定必备条款",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "越南政府第69/2018/ND-CP号法令：越南经营者为境外商人加工合法货物须签订书面或具同等法律效力的加工合同，合同至少载明双方名称地址与直接加工方、加工产品名称数量、加工价格、付款条件与方式、进口及国产料件清单与耗用/废料定额、租赁或借用机器设备清单、废料与次品处理原则、多余料件与设备处置、交货地点时间、商标与原产地、合同有效期等条款。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://vntr.moit.gov.vn/storage/doc/file/1641349834%20_%2069_2018_ND-CP.pdf"
+        },
+        {
+          "rule": "VN-VAT-48-2024",
+          "name": "越南2024年《增值税法》进口环节纳税与跨境数字服务代扣代缴",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "越南国会第48/2024/QH15号《增值税法》（2024-11-26通过，2025-07-01生效）：进口应税货物的组织与个人为增值税纳税人；在越南无常设机构的外国电商/数字平台供应商向越南主体提供服务时，由适用抵扣法的越南购买方或平台代扣代缴；第9条对未列0%或5%的商品与服务适用10%标准税率。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/11/43576/53720-1-20241527-152848-2024-qh15.pdf"
         },
         {
           "rule": "EPING-G-TBT-N-VNM-469",
@@ -2258,17 +2435,27 @@
           "VN-QCVN101",
           "VN-QCVN18",
           "VN-ENERGY",
+          "VN-DECREE69-LIC",
           "EPING-G-TBT-N-VNM-458"
         ],
-        "D2": [],
-        "D3": [],
+        "D2": [
+          "VN-FTML-2017-ADMIN"
+        ],
+        "D3": [
+          "VN-STRATEGIC-259-2025"
+        ],
         "D4": [
+          "VN-CUSTOMS-DOSSIER-39",
+          "VN-TEMP-IMPORT-60",
           "EPING-G-TBT-N-VNM-469"
         ],
         "D5": [
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "VN-OEM-CONTRACT"
         ],
-        "D6": []
+        "D6": [
+          "VN-VAT-48-2024"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -2333,7 +2520,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 10,
+      "local_rules": 17,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -3800,15 +3987,15 @@
       "country": "墨西哥",
       "tier": "A",
       "dims": {
-        "D1": 52.0,
-        "D2": 60.0,
-        "D3": 60.0,
-        "D4": 64.8,
-        "D5": 80.0,
+        "D1": 55.1,
+        "D2": 75.4,
+        "D3": 67.2,
+        "D4": 67.0,
+        "D5": 81.4,
         "D6": 90.0
       },
-      "score": 67.1,
-      "score_dest": 67.6,
+      "score": 71.3,
+      "score_dest": 72.5,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -3881,6 +4068,84 @@
           "cond": false,
           "severity_full": null,
           "url": "https://www.snice.gob.mx/"
+        },
+        {
+          "rule": "MX-LIGIE-8517-TARIFF",
+          "name": "墨西哥统一税则LIGIE 智能手机税号8517.13.01零关税",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；墨西哥经济部《进出口税法统一税则》(LIGIE第7次协调制度修订版，参考文本2025-07-28)第1033页税则表：税号8517.13.01（智能手机，Teléfonos inteligentes）进口关税CUOTA(ARANCEL)为Ex.（免税，0%），进口税亦为Ex.，并列适用PS4、CE、NOM、EMB等非关税措施；同页8517.11.01耳机电话则征15%。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.snice.gob.mx/~oracle/SNICE_DOCS/LIGIE-UNIFICADA-LIGIE_20250728-20250728.pdf"
+        },
+        {
+          "rule": "MX-SE-ANEXO241-NOM",
+          "name": "墨西哥经济部Anexo 2.4.1入境环节NOM强制合规",
+          "severity": 40,
+          "action": "准入",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；墨西哥经济部《对外贸易通用规则与准则》(2022-05-09刊载、2026-04-02最新修订参考文本)第2.4章及Anexo 2.4.1：列明须在货物入境及出境环节证明符合墨西哥官方标准(NOM)的LIGIE税则号列；进口商须凭认可机构签发的合格证书或合规声明在报关单(pedimento)上申报对应标识。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.snice.gob.mx/~oracle/SNICE_DOCS/ACUERDO-REGLAS-SE-02ABRIL2026-BIBLIOTECA_20260520-20260520.pdf"
+        },
+        {
+          "rule": "MX-SE-EMBARGO-UN",
+          "name": "墨西哥对联合国制裁国家/实体与人员的进出口禁运",
+          "severity": 70,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "墨西哥经济部与外交部《对若干国家、实体及人员实施货物禁运的协定》(2020-12-28生效，参考文本2022-10-11)第一至第四条：依联合国安理会第1267、1333、1390、1452、2140、2216、2511等决议，对ISIS(Daesh)、基地组织、塔利班及相关关联个人、团体、企业，以及指定国家，禁止或限制附件所列税则号货物的进口与出口。",
+          "n_scope": 1,
+          "home": false,
+          "cond": true,
+          "severity_full": 90,
+          "url": "https://www.snice.gob.mx/~oracle/SNICE_DOCS/EMBARGO7MAENMIENDA-11-10-2022-BIBLIOTECA_20230227-20230227.10.2022.pdf"
+        },
+        {
+          "rule": "MX-SE-DUALUSE-PERMISO",
+          "name": "墨西哥两用物项、软件与技术出口事前许可及最终用户声明",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "墨西哥经济部《受经济部管制的两用物项、软件与技术协定》(2020-12-28生效，参考文本2026-07-03，纳入瓦森纳、NSG、澳大利亚集团、MTCR清单)第三条及第十至十三条：附件I–V所列税则号物项以永久或临时出口为目的时，须通过VUCEM申领经济部出口事前许可，并提交最终用途与最终用户声明(MUF)；经济部于10个工作日内答复，许可有效期最长1年。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.snice.gob.mx/~oracle/SNICE_DOCS/CONTROL-EXPORTACIONES-BIBLIOTECA_20260720-20260720.pdf"
+        },
+        {
+          "rule": "MX-LA-36A-PEDIMENTO",
+          "name": "墨西哥海关法第36-A条报关单电子附单强制项",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "墨西哥《海关法》第36-A条（2018-06-25官方公报修订）：报关行、代理及进出口人须以电子/数字文件作为报关单(pedimento)附件，传输商业发票或等价凭证中的价格与交易数据、提单/装箱单/运输单据信息、以及证明履行非关税措施的文件与电子回执，并按海关系统要求留存相关单证。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.snice.gob.mx/~oracle/SNICE_DOCS/Decreto_LeyAduanera-Ley-aduanera-reforman-adici%C3%B3n_20190123-20180625.pdf"
+        },
+        {
+          "rule": "MX-LFCE-53-54",
+          "name": "墨西哥联邦经济竞争法对经销与排他合同条款的限制",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "墨西哥联邦经济竞争委员会(COFECE)官方《联邦经济竞争法》英译本（原法刊载DOF 2014-05-23）：第53条将竞争者间固定价格、限制产销数量、划分市场、串通投标及交换信息列为绝对垄断行为，合同无效并可处罚；第54条规制具有实质市场力量的经营者通过合同、协议实施排他交易、搭售等相对垄断行为，影响经销与代理合同设计。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.cofece.mx/cofece/images/Documentos_Micrositios/Federal_Economic_Competition_Law.pdf"
         },
         {
           "rule": "EPING-G-TBT-N-MEX-581",
@@ -4071,13 +4336,22 @@
           "MX-NOM024",
           "MX-NOM-CELL",
           "MX-IMPORT-REG",
+          "MX-LIGIE-8517-TARIFF",
+          "MX-SE-ANEXO241-NOM",
           "EPING-G-TBT-N-MEX-581"
         ],
-        "D2": [],
-        "D3": [],
-        "D4": [],
+        "D2": [
+          "MX-SE-EMBARGO-UN"
+        ],
+        "D3": [
+          "MX-SE-DUALUSE-PERMISO"
+        ],
+        "D4": [
+          "MX-LA-36A-PEDIMENTO"
+        ],
         "D5": [
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "MX-LFCE-53-54"
         ],
         "D6": []
       },
@@ -4138,7 +4412,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 5,
+      "local_rules": 11,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -6774,15 +7048,15 @@
       "country": "印度尼西亚",
       "tier": "A",
       "dims": {
-        "D1": 70.8,
-        "D2": 60.0,
-        "D3": 60.0,
-        "D4": 67.2,
-        "D5": 63.6,
-        "D6": 78.0
+        "D1": 71.2,
+        "D2": 67.2,
+        "D3": 67.2,
+        "D4": 71.0,
+        "D5": 66.1,
+        "D6": 80.6
       },
-      "score": 66.2,
-      "score_dest": 66.5,
+      "score": 69.6,
+      "score_dest": 70.5,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -6881,6 +7155,110 @@
           "cond": false,
           "severity_full": null,
           "url": "https://www.esdm.go.id/"
+        },
+        {
+          "rule": "ID-BTKI-2022-TARIFF",
+          "name": "印尼海关关税税则 BTKI 2022（HS归类与MFN/FTA税率）",
+          "severity": 30,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；印尼海关总署(DJBC)官方说明：BTKI 2022依据PMK 26/PMK.010/2022自2022-04-01施行，按WCO协调制度与AHTN编排税则，用于确定进出口归类、最惠国税率、FTA优惠税率、反倾销/保障措施税及进口环节税与lartas许可校验；",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://beacukai.go.id/btki-dan-tarif"
+        },
+        {
+          "rule": "ID-PERPRES-10-2021-FDI",
+          "name": "印尼总统条例 Perpres 10/2021 外商与内商投资经营领域清单",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "总统条例 Perpres No. 10/2021（依据UU 11/2020创造就业法第77、185(b)条）按KBLI分类规定投资经营领域，取代Perpres 44/2016与76/2007，后经Perpres 49修订；条例规定自2021-02-02公布之日起满30日施行。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://jdih-storage.bkpm.go.id/jdih/userfiles/documents/2021/9/PERPRES_NO_10_2021.pdf"
+        },
+        {
+          "rule": "ID-PERMENDAG-8-2022-EXPORT",
+          "name": "印尼贸易部长条例 Permendag 8/2022 出口政策与出口许可管制",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；贸易部长条例 Permendag No. 8/2022 对 Permendag 19/2021《出口政策与调控》作第二次修订；DJBC法规目录载明制定日2022-02-08、生效日2022-02-16，规范受限制/禁止出口商品与出口批准文件要求。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://peraturan.beacukai.go.id/index.html?page=detail/tahun/2022/1130/peraturan-menteri-perdagangan/mdag-08-tahun-2022/perubahan-kedua-atas-peraturan-menteri-perdagangan-nomor-19-tahun-2021-tentang-kebijakan-dan-pengaturan-ekspor.html"
+        },
+        {
+          "rule": "ID-UU-17-2006-CUSTOMS",
+          "name": "印尼《海关法》UU 17/2006 第13(2)条与进口报关(PIB)制度",
+          "severity": 40,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；UU No. 17/2006 修订 UU No. 10/1995《海关法》，规范进口货物报关(PIB)、海关监管、关税计征及打击走私；DJBC法规目录载明施行日2006-11-15，第13(2)条为进口关税适用及优惠关税的法定授权依据。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://peraturan.beacukai.go.id/index.html?page=detail/jenis/1/12/undang-undang/uu-17-2006/perubahan-undang-undang-nomor-10-tahun-1995-tentang-kepabeanan.html"
+        },
+        {
+          "rule": "ID-PM-16-2021-PORT-DG",
+          "name": "印尼交通部长条例 PM 16/2021 港口危险品装卸与运输（IMDG）",
+          "severity": 40,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；JDIH基础设施部2021-12-01刊载：PM 16/2021依据PP 20/2010第190条制定；第1(1)条将危险品定义为IMDG Code所列可能危害健康、安全、财产与环境的物质/物品，第13(2)条要求每件危险品包装加贴清晰且海水浸泡后仍可读的标识与标签，港口经营人须设专用堆场与处置程序。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://jdih.kemenkoinfra.go.id/en/tata-cara-penanganan-dan-pengangkutan-barang-berbahaya-di-pelabuhan"
+        },
+        {
+          "rule": "ID-CASR-PART92-AIR-DG",
+          "name": "印尼航空危险品安全运输 CASR Part 92（PM 90/2013及PM 32/2022）",
+          "severity": 40,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；印尼民航总局危险品法规门户列明 PM 90/2013《航空危险品运输安全》（2019-03-13修订版）、KP 571/2015《航空危险品运输许可》及 CASR Part 92《The Safe Transport of Dangerous Goods by Air》（PM 32/2022，2022-10-12），要求危险品空运许可与人员资质。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://imsis-djpu.kemenhub.go.id/PortalDKPPU/ReadRegulation.php?id=YWFiMzIzODkyMmJjYzI1YTZmNjA2ZWI1MjVmZmRjNTY="
+        },
+        {
+          "rule": "ID-UU-8-1999-CONSUMER",
+          "name": "印尼《消费者保护法》UU 8/1999 第8/62/63条与印尼文说明及保修卡要求",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；印尼贸易部《上市商品监管政策》官方材料援引 UU 8/1999 第8(1)条（禁止不符合标准、与标签不符、未附印尼文使用说明的商品）、第62条（最高5年监禁/20亿IDR罚款）与第63条（召回、停产、吊销许可），及 Permendag 19/M-DAG/PER/5/2009（使用说明书与售后保修卡登记）、Permendag 18/2018（进口产品NPB号标注）；材料日期2018-01-29。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://gatrik.esdm.go.id/assets/uploads/download_index/files/05bce-paparan-kementerian-perdagangan.pdf"
+        },
+        {
+          "rule": "ID-PP-44-2022-PPN",
+          "name": "印尼政府条例 PP 44/2022 增值税(PPN)税率与发票过渡规则",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "政府条例 PP No. 44/2022 依 UU 7/2021《税收法规协调法》规范增值税11%税率、计算、抵扣与发票开具过渡安排；第33条规定自公布之日施行，文末载明2022-12-02于雅加达公布（LN 2022 No.217）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://peraturan.bpk.go.id/Home/Download/277124/PP%20Nomor%2044%20Tahun%202022.pdf"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -7059,15 +7437,27 @@
           "ID-SDPPI-RLAN",
           "ID-SNI-AV",
           "ID-SNI-BATT",
-          "ID-SNI-ESDM"
+          "ID-SNI-ESDM",
+          "ID-BTKI-2022-TARIFF"
         ],
-        "D2": [],
-        "D3": [],
-        "D4": [],
+        "D2": [
+          "ID-PERPRES-10-2021-FDI"
+        ],
+        "D3": [
+          "ID-PERMENDAG-8-2022-EXPORT"
+        ],
+        "D4": [
+          "ID-UU-17-2006-CUSTOMS",
+          "ID-PM-16-2021-PORT-DG",
+          "ID-CASR-PART92-AIR-DG"
+        ],
         "D5": [
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "ID-UU-8-1999-CONSUMER"
         ],
-        "D6": []
+        "D6": [
+          "ID-PP-44-2022-PPN"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -7132,7 +7522,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 5,
+      "local_rules": 13,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -7954,15 +8344,15 @@
       "country": "美国",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 84.6,
         "D2": 79.0,
-        "D3": 66.0,
-        "D4": 63.3,
-        "D5": 80.9,
-        "D6": 52.7
+        "D3": 78.7,
+        "D4": 65.4,
+        "D5": 81.4,
+        "D6": 54.8
       },
-      "score": 69.0,
-      "score_dest": 69.9,
+      "score": 73.0,
+      "score_dest": 74.6,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -8191,6 +8581,123 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "US-232-DERIV-407",
+          "name": "美国232条款钢铝衍生品清单扩围（407个HTSUS税号）",
+          "severity": 78,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "BIS依据1962年贸易扩张法第232条将407个HTSUS税号纳入钢铝衍生品清单，按钢铝含量征收232关税；非钢铝含量仍适用对等及其他关税（FR 2025-15819，2025-08-18生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.federalregister.gov/documents/2025/08/19/2025-15819/adoption-and-procedures-of-the-section-232-steel-and-aluminum-tariff-inclusions-process"
+        },
+        {
+          "rule": "US-DOJ-DATA-COC",
+          "name": "美国司法部关注国家敏感个人数据交易限制",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "DOJ依第14117号行政令发布最终规则，禁止或限制与关注国家或受覆盖人士进行批量敏感个人数据及美国政府相关数据交易（FR 2024-31486，2025-04-08生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.federalregister.gov/documents/2025/01/08/2024-31486/preventing-access-to-us-sensitive-personal-data-and-government-related-data-by-countries-of-concern"
+        },
+        {
+          "rule": "US-FCC-310B-FOREIGN",
+          "name": "美国FCC外资持股审查程序（通信法§310(b)）",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "FCC修订共同载波与广播持牌人外资所有权审查规则，明确美国控制母公司认定、信托与受托人识别、救济请愿内容及美国居所要求（FR 2026-06866，2026-05-11生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.federalregister.gov/documents/2026/04/09/2026-06866/review-of-foreign-ownership-policies-for-broadcast-common-carrier-and-aeronautical-radio-licensees"
+        },
+        {
+          "rule": "US-BIS-QUANTUM-CCL",
+          "name": "美国BIS关键量子与半导体技术全球许可要求",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "BIS临时最终规则对大型氦制冷系统、低温电子设计自动化(Cryo-ECAD)软件、超稳谐振腔及背面供电(BSPD)软件与技术实施全球许可要求，新增4个ECCN并修订4个（FR 2026-25447，2026-12-15生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies"
+        },
+        {
+          "rule": "US-BIS-REMOTE-COMPUTE",
+          "name": "美国BIS先进半导体远程访问管制",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "BIS临时最终规则限制向为D:5组国家/地区或中国澳门总部企业提供大规模算力服务的海外数据中心出口、再出口或境内转移，并要求数据中心、代工厂及芯片出口商对客户所有权与控制权开展尽职调查（FR 2026-23529，2026-11-19生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors"
+        },
+        {
+          "rule": "US-BIS-ENTITY-202612",
+          "name": "美国BIS实体清单新增47家实体",
+          "severity": 70,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "BIS依EAR将47家实体列入实体清单，涉及巴西、中国、法国、印尼、日本、马来西亚、巴基斯坦、新加坡、韩国、中国台湾、泰国与阿联酋，并修改3条既有条目（FR 2026-26009，2026-12-18生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": true,
+          "severity_full": 90,
+          "url": "https://www.federalregister.gov/documents/2026/12/22/2026-26009/additions-and-revisions-to-the-entity-list"
+        },
+        {
+          "rule": "US-PHMSA-MOT-LITHIUM",
+          "name": "美国贸易物资(MOT)锂电池运输数量放宽",
+          "severity": 40,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "PHMSA最终规则修订HMR中Materials of Trade例外，提高可作为MOT运输的锂电池最大允许数量（FR 2026-15823，2026-09-03生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.federalregister.gov/documents/2026/08/04/2026-15823/hazardous-materials-reducing-burdens-on-domestic-companies-using-battery-powered-equipment-in-trades"
+        },
+        {
+          "rule": "US-FTC-COPPA-2025",
+          "name": "美国FTC儿童在线隐私保护规则修订",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "FTC依COPPA法修订儿童在线隐私保护规则，新增定义并更新个人数据收集告知、同意与保护措施以回应技术变化（FR 2025-05904，2025-06-23生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule"
+        },
+        {
+          "rule": "US-IRS-BACKUP-1099K",
+          "name": "美国第三方网络交易备用预提税最终规章",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "IRS发布最终规章，规范第三方结算组织就第三方网络交易应报告付款的备用预提税要求（FR 2026-16269，2026-08-10生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.federalregister.gov/documents/2026/08/10/2026-16269/backup-withholding-on-third-party-network-transactions"
         },
         {
           "rule": "EPING-G-TBT-N-USA-2252-Add-2",
@@ -9022,6 +9529,7 @@
           "US-FCC-15",
           "US-LOWVALUE",
           "US-TAR-MFN",
+          "US-232-DERIV-407",
           "EPING-G-TBT-N-USA-2252-Add-2",
           "EPING-G-TBT-N-USA-2323-Add-1",
           "EPING-G-TBT-N-USA-1056-Add-1",
@@ -9053,6 +9561,8 @@
           "US-FCC-UAS",
           "US-FCC-COMP",
           "US-NDAA-889",
+          "US-DOJ-DATA-COC",
+          "US-FCC-310B-FOREIGN",
           "FR-2026-25552",
           "FR-2026-25491",
           "FR-2026-23812",
@@ -9060,6 +9570,9 @@
           "FR-2026-18535"
         ],
         "D3": [
+          "US-BIS-QUANTUM-CCL",
+          "US-BIS-REMOTE-COMPUTE",
+          "US-BIS-ENTITY-202612",
           "FR-2026-26009",
           "FR-2026-25447",
           "FR-2026-25027",
@@ -9072,6 +9585,7 @@
         ],
         "D4": [
           "US-DG-UN383",
+          "US-PHMSA-MOT-LITHIUM",
           "FR-2026-22867",
           "FR-C1-2026-19414",
           "FR-2026-21755",
@@ -9083,11 +9597,13 @@
         "D5": [
           "US-IP-337",
           "GLOBAL-INCOTERM",
+          "US-FTC-COPPA-2025",
           "FR-2026-20296",
           "FR-2026-18103"
         ],
         "D6": [
           "US-IOR",
+          "US-IRS-BACKUP-1099K",
           "EPING-G-TBT-N-USA-1490-Rev-1",
           "FR-2026-25815",
           "FR-2026-19292"
@@ -9150,7 +9666,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 66,
+      "local_rules": 75,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -9959,14 +10475,14 @@
       "tier": "A",
       "dims": {
         "D1": 83.9,
-        "D2": 60.0,
-        "D3": 60.0,
-        "D4": 64.8,
-        "D5": 63.6,
-        "D6": 60.0
+        "D2": 75.4,
+        "D3": 70.1,
+        "D4": 67.7,
+        "D5": 67.9,
+        "D6": 67.7
       },
-      "score": 65.2,
-      "score_dest": 65.4,
+      "score": 71.1,
+      "score_dest": 72.3,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -10065,6 +10581,110 @@
           "cond": false,
           "severity_full": null,
           "url": "https://www.gov.br/inmetro/"
+        },
+        {
+          "rule": "BR-LEI-13810",
+          "name": "巴西联合国制裁决议执行与资产冻结法",
+          "severity": 70,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "Lei nº 13.810/2019 art.1：执行联合国安理会决议所施加的制裁，包括自然人、法人及实体的资产冻结(indisponibilidade de ativos)，并可对涉恐及融资调查对象作本国指定。",
+          "n_scope": 1,
+          "home": false,
+          "cond": true,
+          "severity_full": 90,
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/L13810.htm"
+        },
+        {
+          "rule": "BR-LEI-9112",
+          "name": "巴西敏感物项与两用物项出口管制法",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "Lei nº 9.112/1995 art.1：规范敏感物项及直接相关服务的出口，敏感物项包括军用物项、两用物项(bens de uso duplo)及核、化、生物领域物项，须经主管机关许可。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l9112.htm"
+        },
+        {
+          "rule": "BR-SECEX-DEF-EXPORT",
+          "name": "巴西国防部出口行政管制清单（含8518.30/8525.89）",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；SECEX/Siscomex出口通告029/2021：自2021-07-28起，NCM 8518 30 00（军用骨导耳机）、8525 89 13（FLIR/LWR/MAWS）等须通过LPCO办理国防部出口许可(TA E0084)，其他列明货物适用事后通知(TA E0187)。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/comunicados/exportacao-no-2021-029"
+        },
+        {
+          "rule": "BR-ANTT-5998",
+          "name": "巴西危险品公路运输规则更新（ANTT第5.998号决议）",
+          "severity": 40,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "Resolução ANTT nº 5.998/2022 art.1、48：更新全国公路危险品运输规则及补充指令，按联合国橙皮书更新危险品清单与包装说明，自2023-06-01生效。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://anttlegis.antt.gov.br/action/UrlPublicasAction.php?acao=abrirAtoPublico&cod_menu=5408&cod_modulo=161&num_ato=00005998&seq_ato=000&sgl_orgao=DG/ANTT/MI&sgl_tipo=RES&vlr_ano=2022"
+        },
+        {
+          "rule": "BR-CDC-49",
+          "name": "巴西消费者保护法 远程与上门销售7日撤回权",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "Lei nº 8.078/1990 (CDC) art.49：在营业场所以外（电话、上门等）订立的产品或服务合同，消费者自签约或收货之日起7日内可撤回，已付款项须全额返还。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l8078.htm"
+        },
+        {
+          "rule": "BR-LGPD-7",
+          "name": "巴西通用个人数据保护法 处理合法性基础",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "Lei nº 13.709/2018 (LGPD) art.7：个人数据处理仅在取得数据主体同意、履行法定义务、合同履行等法定情形下方可进行；该法自2020-09-18生效。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/L13709.htm"
+        },
+        {
+          "rule": "BR-LEI-14596",
+          "name": "巴西转让定价新规（关联交易独立交易原则）",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "Lei nº 14.596/2023 art.1及art.46：规范巴西居民企业与境外关联方受控交易的转让定价规则，用于IRPJ与CSLL税基计算，新规则自2024-01-01起适用并废止旧法相关条款。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/L14596.htm"
+        },
+        {
+          "rule": "BR-LEI-9430-70",
+          "name": "巴西所得税法 源泉扣缴15%条款",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "Lei nº 9.430/1996 art.70：因合同解除而向受益人支付或贷记的违约金或其他利益，须由付款法人按15%税率源泉扣缴所得税(IRRF)。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.planalto.gov.br/ccivil_03/leis/l9430.htm"
         },
         {
           "rule": "EPING-G-TBT-N-BRA-461-Rev-1-Add-7",
@@ -10399,13 +11019,25 @@
           "EPING-G-TBT-N-BRA-1651",
           "EPING-G-TBT-N-BRA-502-Add-2-Corr-1"
         ],
-        "D2": [],
-        "D3": [],
-        "D4": [],
-        "D5": [
-          "GLOBAL-INCOTERM"
+        "D2": [
+          "BR-LEI-13810"
         ],
-        "D6": []
+        "D3": [
+          "BR-LEI-9112",
+          "BR-SECEX-DEF-EXPORT"
+        ],
+        "D4": [
+          "BR-ANTT-5998"
+        ],
+        "D5": [
+          "GLOBAL-INCOTERM",
+          "BR-CDC-49",
+          "BR-LGPD-7"
+        ],
+        "D6": [
+          "BR-LEI-14596",
+          "BR-LEI-9430-70"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -10464,7 +11096,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 17,
+      "local_rules": 25,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -10864,15 +11496,15 @@
       "country": "泰国",
       "tier": "A",
       "dims": {
-        "D1": 71.4,
-        "D2": 60.0,
-        "D3": 60.0,
+        "D1": 71.8,
+        "D2": 67.2,
+        "D3": 67.2,
         "D4": 47.2,
-        "D5": 63.6,
-        "D6": 78.0
+        "D5": 66.1,
+        "D6": 81.8
       },
-      "score": 64.5,
-      "score_dest": 64.6,
+      "score": 67.9,
+      "score_dest": 68.5,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -10971,6 +11603,84 @@
           "cond": false,
           "severity_full": null,
           "url": "https://service.tisi.go.th/fulltext/TIS2134-2565.pdf"
+        },
+        {
+          "rule": "TH-CUSTOMS-ACT-2560-PROHIB",
+          "name": "泰国《海关法》B.E. 2560 第244/246条禁止限制进出口与申报违规罚则",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；泰国政府门户《进出口受限与禁止物品清单》（2023-07-11更新）援引 Customs Act B.E. 2560 (2017)：禁止/限制品不得进出口或过境，商品信息申报错误构成第244、246条项下违法并处罚款；清单列出毒品、伪钞、淫秽物品、国徽图案商品等。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://thailand.go.th/issue-focus-detail/002_014"
+        },
+        {
+          "rule": "TH-FBA-2542-LISTS",
+          "name": "泰国《外商经营法》B.E. 2542 第4/8条外资限制清单（List 1–3）",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "Foreign Business Act, B.E. 2542 (1999) 第2条规定自1999-12-04政府公报公布后90日施行；第4条将外资持股达一半及以上的泰国注册法人认定为外国人；第8条依List One（禁止）、List Two（国家安全/文化等须内阁批准）、List Three（泰人尚未具备竞争力行业须商业发展厅长经委员会批准）限制外资经营。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.boi.go.th/upload/Foreign%20Business%20Act_5dd766122ff27.pdf"
+        },
+        {
+          "rule": "TH-DUI-CAT0-LICENSE",
+          "name": "泰国商务部核相关两用物项(DUI หมวด0)出口与复出口许可",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "泰国商务部对外贸易司 e-TCWMD 2026-07-17公告：依《防止大规模杀伤力武器扩散相关物项管制法》B.E. 2562 (2019)与联合国安理会决议义务，对核相关两用物项第0类(DUI Category 0)的出口与复出口实施许可，自2026-07-30生效，电子许可可自2026-06-30经e-TCWMD预先申请；HS归类命中但技术参数不达标的可用Exempt 99代码通关。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://etcwmd.dft.go.th/api/v1/frontend/news-release/news/detail/002F3F74-C181-F111-B1B3-00505694B40F"
+        },
+        {
+          "rule": "TH-UNSAFE-GOODS-2551",
+          "name": "泰国《不安全商品损害责任法》B.E. 2551 生产者/进口商连带责任",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "Liability for Damage Arising from Unsafe Goods Act, B.E. 2551 (2008) 刊载于2008-02-20皇家公报第125卷第36a部分；第2条规定自公报公布满1年施行；第4条界定“经营者”包含生产者、委托生产者、进口商及无法指明前述主体的销售者，第5条确立不安全商品损害的连带责任，第9条禁止预先免责或限责条款，第12条规定3年/10年时效。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.ocpb.go.th/images/article/article_20250715151316.pdf"
+        },
+        {
+          "rule": "TH-REV-CODE-VAT-7",
+          "name": "泰国《税法典》第4章第80条增值税（法定10%，皇家法令减征至7%）",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；泰国税务局英文《税法典第4章增值税》第80条规定货物销售、服务与进口增值税法定税率10.00%，可由皇家法令调减；《AEC Tax Rate Thailand》税率表列示现行增值税7%、企业所得税20%；税率页最后更新2014-04-11。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.rd.go.th/english/52471.html"
+        },
+        {
+          "rule": "TH-REV-CODE-WHT",
+          "name": "泰国《税法典》服务费预提税（境内公司3%/境外无常设机构5%）",
+          "severity": 30,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；泰国税务局英文《AEC Tax Rate Thailand》税率表列示预提税：服务与专业费支付给泰国公司/常设机构3%，支付给境外无常设机构公司5%；广告费2%、特许权使用费3%、利息1%、股息10%；页面最后更新2014-04-11。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.rd.go.th/english/52471.html"
         },
         {
           "rule": "EPING-G-TBT-N-THA-826",
@@ -11163,15 +11873,24 @@
           "TH-TIS-60335",
           "TH-TIS-1195",
           "TH-TIS-ENERGY",
+          "TH-CUSTOMS-ACT-2560-PROHIB",
           "EPING-G-TBT-N-THA-826"
         ],
-        "D2": [],
-        "D3": [],
+        "D2": [
+          "TH-FBA-2542-LISTS"
+        ],
+        "D3": [
+          "TH-DUI-CAT0-LICENSE"
+        ],
         "D4": [],
         "D5": [
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "TH-UNSAFE-GOODS-2551"
         ],
-        "D6": []
+        "D6": [
+          "TH-REV-CODE-VAT-7",
+          "TH-REV-CODE-WHT"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -11236,7 +11955,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 6,
+      "local_rules": 12,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -12059,20 +12778,20 @@
       "tier": "A",
       "dims": {
         "D1": 59.0,
-        "D2": 40.0,
-        "D3": 60.0,
-        "D4": 47.2,
-        "D5": 45.4,
-        "D6": 40.0
+        "D2": 70.7,
+        "D3": 69.8,
+        "D4": 53.5,
+        "D5": 51.8,
+        "D6": 47.2
       },
-      "score": 52.0,
-      "score_dest": 49.8,
+      "score": 60.1,
+      "score_dest": 59.4,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [
         {
@@ -12152,6 +12871,136 @@
           "cond": false,
           "severity_full": null,
           "url": "https://saso.gov.sa/en/Laws-And-Regulations/Technical_regulations/Pages/saso009.aspx"
+        },
+        {
+          "rule": "SA-MISA-EXCLUDED-ACT",
+          "name": "沙特《投资法》第8条外资排除活动清单与事前批准",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；投资法（Royal Decree M/19，16/01/1446H）第8条规定主管机关发布并更新外资排除活动清单，外国投资者拟进入清单内活动须先向投资部申请并转主管机关批准；实施条例第1(2)(f)(g)条区分禁止与限制活动；第16条规定自官方公报公布后180日施行。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://misa.gov.sa/app/uploads/2025/06/THE-INVESTMENT-LAW-IMPLEMENTING-REGULATIONS.pdf"
+        },
+        {
+          "rule": "SA-MISA-NS-SUSPEND",
+          "name": "沙特《投资法》第9条国家安全中止外资",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；投资法（Royal Decree M/19）第9条授权投资部基于客观、明确标准并依实施条例程序，为保护国家安全中止任何外国投资，且须符合沙特缔结的国际协定；第16条规定自官方公报公布后180日施行。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://misa.gov.sa/?p=2515/"
+        },
+        {
+          "rule": "SA-MISA-REG-ART7",
+          "name": "沙特《投资法》第7条投资者国家登记与许可前置",
+          "severity": 55,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；投资法（Royal Decree M/19）第7条要求投资者在国家投资者登记册登记，并在开展投资活动前取得主管机关签发的必要许可或批准；投资部负责协调并核验法定条件；第11条对违规可处最高30万SAR罚款或注销登记。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://misa.gov.sa/?p=2515/"
+        },
+        {
+          "rule": "SA-NRRC-LIC-M82",
+          "name": "沙特核与放射控制法第14(1)条进出口许可",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "《核与放射控制法》Royal Decree No. (M/82)（2018-04-11，25/07/1439AH）第14(1)条规定，未经许可不得进出口核材料、相关物项、放射性材料、设施部件或任何其他材料；NRRC-R-18-SR01 Rev.01(2025)列明受控物项，限制其进出口、再出口、转运与转让。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://nrrc.gov.sa/media/c4if4ozv/national-nuclear-regulatory-controlled-items-2.pdf"
+        },
+        {
+          "rule": "SA-NRRC-EUC-ENDUSE",
+          "name": "沙特NRRC受控物项出口最终用户/最终用途证明(EUC)",
+          "severity": 55,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "NRRC官方管制页规定：出口国家核管制受控清单(NRRC-R-18-SR01)所列物项须提交最终用户/最终用途证明(EUC)，载明最终用户、物项名称数量与最终用途；进出口或过境核及非核两用物项须在ZATCA通知NRRC后取得NRRC许可。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://nrrc.gov.sa/en/our-work/exports-and-imports-control/"
+        },
+        {
+          "rule": "SA-HIGHWAY-HAZMAT",
+          "name": "沙特公路规范危险品运输标准（专用容器/警示标识/驾驶员许可）",
+          "severity": 40,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；道路总局2025-02-14公布《沙特公路规范》危险品道路输运基本标准，要求驾驶员安全处置培训、专用容器、警示标识、特殊驾驶许可及无犯罪记录。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.spa.gov.sa/N2262004"
+        },
+        {
+          "rule": "SA-SAIP-ZATCA-BORDER",
+          "name": "沙特SAIP与ZATCA商标边境执法合作与假冒商品查扣",
+          "severity": 30,
+          "action": "ip",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；沙特知识产权局(SAIP)与ZATCA于2024-12-29签署合作备忘录，强化口岸进口商标执法、电子信息交换与现场查验机制，保护消费者免受假冒商品侵害。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.saip.gov.sa/en/media-center/media-library/media-center/2016"
+        },
+        {
+          "rule": "SA-CONSUMER-LAW-2026",
+          "name": "沙特首部《消费者保护法》（最高800万SAR罚款/2年监禁）",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；商务部2026-11-11公布部长会议批准的首部综合《消费者保护法》，禁止误导与假冒商品、规范场外与电商合同保障，违者可处最高800万SAR罚款、2年监禁、暂停营业与扣押商品；正文规定自官方公报公布后180日施行并取代反商业欺诈法等三部法律。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://mc.gov.sa/en/mediacenter/News/Pages/11-10-26-03.aspx"
+        },
+        {
+          "rule": "SA-ZATCA-CUSTOMS-FEE",
+          "name": "沙特ZATCA进口报关服务费 0.15%（最低15/最高500 SAR）",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "ZATCA董事会《海关服务费规则》自2024-10-06实施：进口报关处理费按到货价值（含保险运费）0.15%计收，最低15 SAR、最高500 SAR，免税货物上限130 SAR；出口全部海关服务费豁免。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.spa.gov.sa/en/N2166839"
+        },
+        {
+          "rule": "SA-VAT-15-ROYAL-A638",
+          "name": "沙特增值税税率由5%上调至15%（Royal Order A/638）",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "Royal Order No. (A/638)修订增值税条例第II条将税率由5%提高至15%，自2020-07-01起对全部应税货物与服务生效，纳税人须在发票载明税号与税额。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.spa.gov.sa/2104130"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -12331,13 +13180,27 @@
           "SA-ROHS",
           "SA-TELECOM"
         ],
-        "D2": [],
-        "D3": [],
-        "D4": [],
-        "D5": [
-          "GLOBAL-INCOTERM"
+        "D2": [
+          "SA-MISA-EXCLUDED-ACT",
+          "SA-MISA-NS-SUSPEND",
+          "SA-MISA-REG-ART7"
         ],
-        "D6": []
+        "D3": [
+          "SA-NRRC-LIC-M82",
+          "SA-NRRC-EUC-ENDUSE"
+        ],
+        "D4": [
+          "SA-HIGHWAY-HAZMAT",
+          "SA-ZATCA-CUSTOMS-FEE"
+        ],
+        "D5": [
+          "GLOBAL-INCOTERM",
+          "SA-SAIP-ZATCA-BORDER",
+          "SA-CONSUMER-LAW-2026"
+        ],
+        "D6": [
+          "SA-VAT-15-ROYAL-A638"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -12396,7 +13259,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 5,
+      "local_rules": 15,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -12414,15 +13277,15 @@
       "country": "阿联酋",
       "tier": "A",
       "dims": {
-        "D1": 51.6,
-        "D2": 20.0,
-        "D3": 60.0,
-        "D4": 24.8,
-        "D5": 45.4,
-        "D6": 20.0
+        "D1": 57.3,
+        "D2": 71.8,
+        "D3": 67.2,
+        "D4": 46.5,
+        "D5": 49.2,
+        "D6": 49.4
       },
-      "score": 43.5,
-      "score_dest": 39.8,
+      "score": 58.8,
+      "score_dest": 57.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -12482,6 +13345,110 @@
           "cond": false,
           "severity_full": null,
           "url": "https://tdra.gov.ae/"
+        },
+        {
+          "rule": "AE-CUSTOMS-TARIFF-5",
+          "name": "阿联酋统一海关关税 0–5%（GCC共同对外关税）",
+          "severity": 30,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；阿联酋政府门户《关税与税率》(更新日2026-10-28)：采用WCO协调制度编码，政府关税区间为0–5%；迪拜对CIF完税价格一般征5%（酒类50%、香烟100%），沙迦对非GCC转口货物同样征5%，GCC原产货物按本地货物待遇。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/clearing-the-customs-and-paying-customs-duty"
+        },
+        {
+          "rule": "AE-CUSTOMS-GCC-ORIGIN",
+          "name": "GCC原产地待遇与40%原料成分判定标准",
+          "severity": 40,
+          "action": "准入",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；阿联酋政府门户《关税与税率》(更新日2026-10-28)：沙迦海关口径下，GCC成员国原产货物视同阿联酋本地货物，条件是制造所用原材料中至少40%源自GCC；HS编码前6位国际统一，国家/GCC层面可加列本国子目。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/clearing-the-customs-and-paying-customs-duty"
+        },
+        {
+          "rule": "AE-EOCN-TFS-74",
+          "name": "阿联酋定向金融制裁名单与24小时内资产冻结义务",
+          "severity": 70,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "阿联酋管制与非扩散执行办公室（EOCN）定向金融制裁实施页：依2020年第74号内阁决议（2020-10-29生效）及安理会决议，报告机构须持续筛查联合国综合名单与本国恐怖分子名单，命中确认后须不迟延（最迟24小时）冻结指定个人/实体所有资金或资产，禁止提供资金、资产或服务，并在5个工作日内通过goAML提交确认匹配报告。",
+          "n_scope": 1,
+          "home": false,
+          "cond": true,
+          "severity_full": 90,
+          "url": "https://www.uaeiec.gov.ae/en-us/un-page?p=1"
+        },
+        {
+          "rule": "AE-EOCN-NONPROLIF-43",
+          "name": "阿联酋防扩散管制货物法（2021年第43号联邦法令）",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "EOCN官方简介：依据2021年第43号《关于受防扩散管制货物的联邦法令》（2022-01-02生效，取代2007年第13号联邦法），EOCN负责管制清单所列战略物项与两用物项、技术及软件的进口、出口、转口、过境与经纪活动许可，防止大规模杀伤性武器及其运载工具扩散；EOCN另在线办理战略物资、两用化学品及装甲车辆许可。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.uaeiec.gov.ae/en-us/about-us"
+        },
+        {
+          "rule": "AE-GCAA-DG-AIR",
+          "name": "阿联酋航空危险品运输规章（CAR Part VI Rev 1.5）",
+          "severity": 40,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "阿联酋民航总局（GCAA）《航空危险品运输规章》CAR Part VI Rev 1.5（修订记录载明2024-09-16生效）：全程适用ICAO附件18及技术细则，阿联酋始发危险品货物仅可由GCAA危险品认证实体交运与承运；§3.5指向锂电池运输条款§3.1(k)，§3.7要求相关运输单证自运输月份起至少保存36个月。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gcaa.gov.ae/en/epublication/EPublications/Civil%20Aviation%20Regulations%20(CARs)/CAR%20VI%20-%20TRANSPORT%20OF%20DANGEROUS%20GOODS%20BY%20AIR/CAR%20Part%20VI%20Rev%201.5.pdf"
+        },
+        {
+          "rule": "AE-CONSUMER-15-2020",
+          "name": "阿联酋消费者保护法与不公平合同条款无效规则",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "阿联酋政府门户《消费者保护》：2023年第5号联邦法令修订2020年第15号《消费者保护法》，覆盖本土、自贸区及阿联酋注册电商平台；供应商须提供阿拉伯语注明日期的发票、真实商品信息与质保，损害消费者或免除供应商法定义务的合同条款无效；未明示标签、虚假价格或拒不免费维修/更换瑕疵商品可处最高200万迪拉姆罚款及最高2年监禁。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection"
+        },
+        {
+          "rule": "AE-CT-47-2022",
+          "name": "阿联酋企业所得税9%税率与起征门槛",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "阿联酋政府门户《企业所得税》(页面更新日2026-10-28)：依2022年第47号联邦法令，应税所得不超过37.5万迪拉姆适用0%，超过部分适用9%；符合OECD支柱二标准的大型跨国企业另定税率；自2023-06-01起开始的第一个财政年度适用，由联邦税务局（FTA）征管。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax?hideHeader=true"
+        },
+        {
+          "rule": "AE-VAT-8-2017",
+          "name": "阿联酋5%增值税与强制登记门槛",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "阿联酋政府门户《增值税登记》：2017年第8号联邦法令自2018-01-01起实施5%增值税，对货物与服务供应及进口征收；应税供应与进口年额超过37.5万迪拉姆须强制登记，超过18.75万迪拉姆可自愿登记；指定自贸区适用特殊增值税规则。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -12657,15 +13624,27 @@
         "D1": [
           "AE-TDRA",
           "AE-TDRA-TS",
-          "AE-TDRA-REG"
+          "AE-TDRA-REG",
+          "AE-CUSTOMS-TARIFF-5",
+          "AE-CUSTOMS-GCC-ORIGIN"
         ],
-        "D2": [],
-        "D3": [],
-        "D4": [],
+        "D2": [
+          "AE-EOCN-TFS-74"
+        ],
+        "D3": [
+          "AE-EOCN-NONPROLIF-43"
+        ],
+        "D4": [
+          "AE-GCAA-DG-AIR"
+        ],
         "D5": [
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "AE-CONSUMER-15-2020"
         ],
-        "D6": []
+        "D6": [
+          "AE-CT-47-2022",
+          "AE-VAT-8-2017"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -12724,7 +13703,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 3,
+      "local_rules": 11,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -19417,21 +20396,21 @@
       "country": "德国",
       "tier": "A",
       "dims": {
-        "D1": 71.9,
-        "D2": 72.7,
-        "D3": 60.0,
-        "D4": 66.2,
-        "D5": 47.9,
-        "D6": 20.0
+        "D1": 72.0,
+        "D2": 75.0,
+        "D3": 70.1,
+        "D4": 69.6,
+        "D5": 53.1,
+        "D6": 49.4
       },
-      "score": 56.7,
-      "score_dest": 55.4,
+      "score": 64.5,
+      "score_dest": 64.6,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [
         {
@@ -19695,6 +20674,162 @@
           "url": "https://www.gesetze-im-internet.de/elektrog_2015/__27.html"
         },
         {
+          "rule": "DE-PRODSG-3",
+          "name": "德国产品安全法 市场投放一般合规要求",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "ProdSG §3(1)：受§8(1)特别法规约束的产品，只有满足该法规要求且按预定用途使用不危及人身安全健康时方可在市场提供（官方成文法文本版本自2021-07-16生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/prodsg_2021/__3.html"
+        },
+        {
+          "rule": "DE-PRODSG-7",
+          "name": "德国产品安全法 CE标志禁止滥用",
+          "severity": 45,
+          "action": "准入",
+          "kind": "法规存在性",
+          "basis": "ProdSG §7(1)(2)：适用条例(EG) 765/2008第30条CE标志一般原则；若产品未经§8(1)法规规定而加贴CE标志或不符§7(3)-(5)要求，禁止在市场提供（文本版本自2021-07-16生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/prodsg_2021/__7.html"
+        },
+        {
+          "rule": "DE-AWG-5-2",
+          "name": "德国对外经济法 非欧盟投资者并购审查",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "AWG §5(2)：非欧盟收购者取得德国企业或其股份，如可能损害德国或欧盟公共秩序或安全，可按§4(1)Nr.4施加限制或行为义务；依2020年第一次AWG修订法自2020-07-17生效（联邦经济部FAQ确认）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/awg_2013/__5.html"
+        },
+        {
+          "rule": "DE-AWV-55",
+          "name": "德国对外经济条例 跨行业投资审查适用范围",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "AWV §55(1)：联邦经济与气候保护部可审查非欧盟/非EFTA收购者对德国企业的收购是否影响公共秩序或安全；官方文本注记§§55-62a适用自2021-05-01生效版本。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/awv_2013/__55.html"
+        },
+        {
+          "rule": "DE-AWG-4-1",
+          "name": "德国对外经济法 安全保障交易限制授权",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "AWG §4(1)：对外经济往来中可通过法规限制法律行为或施加行为义务，以保障德国本质安全利益、防止武装冲突与对外关系重大扰乱（成文法文本版本自2013-09-01生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/awg_2013/__4.html"
+        },
+        {
+          "rule": "DE-AWV-8",
+          "name": "德国对外经济条例 出口清单许可要求",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "AWV §8(1)：出口属于出口清单(Ausfuhrliste)第I部分A节及B节所列物项须取得许可（成文法文本版本自2013-09-01生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/awv_2013/__8.html"
+        },
+        {
+          "rule": "DE-ZOLLVG-4",
+          "name": "德国海关管理法 货物呈验义务",
+          "severity": 40,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "ZollVG §4(1)：进出口货物须在主管海关办公时间内于海关办公地点或获准地点完成呈验(Gestellung)（成文法文本版本自1994-01-01生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/zollvg/__4.html"
+        },
+        {
+          "rule": "DE-ZOLLVG-5",
+          "name": "德国海关管理法 邮递物品申报与查验",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "ZollVG §5(1)：邮政服务提供者对有充分事实迹象表明存在违规的邮递物品，须至迟于次一工作日向主管海关申报并应要求提交查验（文本版本自1994-01-01生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/zollvg/__5.html"
+        },
+        {
+          "rule": "DE-BGB-312G",
+          "name": "德国民法典 远程销售与场外销售撤回权",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "BGB §312g(1)：消费者在场外缔结合同及远程销售合同中享有§355项下撤回权，第(2)款列明定制货物等例外（成文法文本版本自1980-01-01生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/bgb/__312g.html"
+        },
+        {
+          "rule": "DE-MARKENG-4",
+          "name": "德国商标法 商标注册与使用取得保护",
+          "severity": 30,
+          "action": "ip",
+          "kind": "法规存在性",
+          "basis": "MarkenG §4：商标保护通过在德国专利商标局注册、商业使用中取得市场显著性，或驰名商标等方式产生（成文法文本版本自1995-01-01生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/markeng/__4.html"
+        },
+        {
+          "rule": "DE-ASTG-1",
+          "name": "德国涉外税法 关联交易转让定价独立交易原则",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "AStG §1(1)：纳税人与境外关联方业务往来所得因采用非独立第三方价格而减少的，须按独立交易原则(Fremdvergleichsgrundsatz)调整所得（文本版本自1980-08-29生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/astg/__1.html"
+        },
+        {
+          "rule": "DE-ESTG-43A",
+          "name": "德国所得税法 资本利得预提税率",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "EStG §43a(1)：依§43(1)应源泉扣缴的国内资本所得适用25%资本利得税税率，第7b/7c项情形为15%；有教会税义务时按25%比例减免（文本版本自1981-12-30生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gesetze-im-internet.de/estg/__43a.html"
+        },
+        {
           "rule": "EPING-G-TBT-N-EU-1248",
           "name": "欧盟 · 电池法规实施细则草案",
           "severity": 40,
@@ -19906,23 +21041,37 @@
           "DE-ELEKTROG-REG",
           "DE-ELEKTROG-MARK",
           "DE-ELEKTROG-MELD",
+          "DE-PRODSG-3",
+          "DE-PRODSG-7",
           "EPING-G-TBT-N-EU-1248",
           "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
-          "EU-GDPR"
+          "EU-GDPR",
+          "DE-AWG-5-2",
+          "DE-AWV-55"
         ],
-        "D3": [],
+        "D3": [
+          "DE-AWG-4-1",
+          "DE-AWV-8"
+        ],
         "D4": [
           "EU-BATT-REG",
-          "EU-CBAM"
+          "EU-CBAM",
+          "DE-ZOLLVG-4",
+          "DE-ZOLLVG-5"
         ],
         "D5": [
           "EU-GPSR",
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "DE-BGB-312G",
+          "DE-MARKENG-4"
         ],
-        "D6": []
+        "D6": [
+          "DE-ASTG-1",
+          "DE-ESTG-43A"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -19987,7 +21136,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 11,
+      "local_rules": 23,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -20006,20 +21155,20 @@
       "tier": "A",
       "dims": {
         "D1": 71.9,
-        "D2": 72.7,
-        "D3": 60.0,
-        "D4": 66.2,
-        "D5": 47.9,
-        "D6": 20.0
+        "D2": 75.0,
+        "D3": 67.2,
+        "D4": 69.2,
+        "D5": 50.9,
+        "D6": 43.6
       },
-      "score": 56.7,
-      "score_dest": 55.4,
+      "score": 62.8,
+      "score_dest": 62.5,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [
         {
@@ -20229,6 +21378,97 @@
           "cond": false,
           "severity_full": null,
           "url": "https://wetten.overheid.nl/wet/BWBR0053099"
+        },
+        {
+          "rule": "NL-VIFO-2",
+          "name": "荷兰投资、并购与接管安全审查适用范围",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "Wet veiligheidstoets investeringen, fusies en overnames (Wet Vifo) art.2：对关键供应商、企业园区管理者或敏感技术企业取得控制权、合并、合资或分立须接受国家安全审查；依Stb. 2023,174于2023-06-01生效。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://zoek.officielebekendmakingen.nl/stb-2022-215.html"
+        },
+        {
+          "rule": "NL-VIFO-8",
+          "name": "荷兰Vifo法敏感技术范围（两用物项与军品）",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "Wet Vifo art.8：敏感技术包括依欧盟条例(EU) 2021/821第3(1)条须许可出口的两用物项及Besluit strategische goederen 2012第2条所定义军品；Stb. 2023,174令自2023-06-01生效。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://zoek.officielebekendmakingen.nl/stb-2022-215.html"
+        },
+        {
+          "rule": "NL-STRAT-DIENSTEN-2",
+          "name": "荷兰战略服务法 软件与技术无形转移管制",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "Wet strategische diensten art.2：禁止违反欧盟两用条例428/2009第3(1)、4、20条等规定转让受控软件或技术（无形技术转让），主管部长有权作出许可与禁限决定；自2012-01-01施行。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://zoek.officielebekendmakingen.nl/stb-2011-445.html"
+        },
+        {
+          "rule": "NL-DOUANEWET-37",
+          "name": "荷兰海关法 临时储存货物超期未报关罚则",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "Douanewet art.37(1)(2)：已作简要申报的临时储存货物未在法定期限内完成清关手续，处最高90欧元罚款；若因故意或重大过失产生关税债务且税额高于90欧元，可处最高100%税额罚款（条文自1996-06-01生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://wetten.overheid.nl/wet/BWBR0007632/artikel/37"
+        },
+        {
+          "rule": "NL-DOUANEWET-10A",
+          "name": "荷兰海关法 海关查验身份出示义务",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "Douanewet art.10a：满14周岁人员在海关检查需要时，须应稽查员要求立即出示《身份证明法》第1条所指身份证件（条文自1996-06-01生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://wetten.overheid.nl/wet/BWBR0007632/artikel/10a"
+        },
+        {
+          "rule": "NL-BW6-193F",
+          "name": "荷兰民法典第6编 商业传播与广告必备信息",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "Burgerlijk Wetboek Boek 6 art.193f：商业传播、广告或营销中，第230m(1)及230v等条款所列信息按art.193d(2)属于必备信息，缺失构成误导性商业行为（条文自1992-01-01生效）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://wetten.overheid.nl/wet/BWBR0005289/artikel/193f"
+        },
+        {
+          "rule": "NL-BRONBELASTING-2",
+          "name": "荷兰2021年预提税法 关联方低税地利息与特许权使用费预提税",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "Wet bronbelasting 2021 art.2.1、4.1及8.1：向低税管辖地或滥用安排下的关联实体支付利息、特许权使用费（2024年起含股息）须按企业所得税最高税率（现行25.8%）源泉扣缴；该法自2021-01-01生效。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://zoek.officielebekendmakingen.nl/stb-2019-513.html"
         },
         {
           "rule": "EPING-G-TBT-N-EU-1248",
@@ -20443,18 +21683,27 @@
         ],
         "D2": [
           "EU-AI-ACT",
-          "EU-GDPR"
+          "EU-GDPR",
+          "NL-VIFO-2",
+          "NL-VIFO-8"
         ],
-        "D3": [],
+        "D3": [
+          "NL-STRAT-DIENSTEN-2"
+        ],
         "D4": [
           "EU-BATT-REG",
-          "EU-CBAM"
+          "EU-CBAM",
+          "NL-DOUANEWET-37",
+          "NL-DOUANEWET-10A"
         ],
         "D5": [
           "EU-GPSR",
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "NL-BW6-193F"
         ],
-        "D6": []
+        "D6": [
+          "NL-BRONBELASTING-2"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -20519,7 +21768,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 7,
+      "local_rules": 14,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -22336,14 +23585,14 @@
       "tier": "A",
       "dims": {
         "D1": 72.0,
-        "D2": 73.6,
-        "D3": 60.0,
-        "D4": 66.2,
-        "D5": 50.4,
+        "D2": 74.7,
+        "D3": 67.2,
+        "D4": 68.0,
+        "D5": 52.7,
         "D6": 20.0
       },
-      "score": 57.1,
-      "score_dest": 55.9,
+      "score": 59.3,
+      "score_dest": 58.4,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -22613,6 +23862,84 @@
           "url": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053146974"
         },
         {
+          "rule": "FR-TARIF-SUSP-2026",
+          "name": "法国执行欧盟自主关税暂停与配额（2026周期）",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "法国海关总署（DGDDI）《致进口商通知》：依据欧盟条例 (UE) 2024/3211 与 2024/3213，对部分农工业品适用欧盟共同关税自主暂停（税率降为零或减免），有效期5年可续；年度循环按‘绿色/红色清单’复核，2026周期续期申请须于2025-03-28前提交。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.douane.gouv.fr/sites/default/files/2025-02/27/2025-26%20Avis%20aux%20importateurs%20de%20certains%20produits%20agricoles%20et%20industriels%20admissibles%20au%20b%C3%A9n%C3%A9fice%20de%20SUS%20et%20QUO%20_1.pdf"
+        },
+        {
+          "rule": "FR-EORI-SIREN",
+          "name": "法国 EORI 海关识别号改为单一 SIREN 编号",
+          "severity": 40,
+          "action": "准入",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；法国公共服务企业门户：依《欧盟海关法典》，EORI 号须按企业法律主体（而非经营场所）赋予；自2023-04-05起可申请‘FR+SIREN’格式，2025年底起 FR+SIRET 格式停用，须经 Soprano-EORI 在线服务转换。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://entreprendre.service-public.gouv.fr/actualites/A16547?lang=en&profil=entrepreneur-individuel"
+        },
+        {
+          "rule": "FR-IEF-10PCT-2026",
+          "name": "法国外资审查10%表决权门槛扩展至部分境外上市法企",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；法国商务部所属 Business France 公告：第2026-718号法令（2026-07-30）将外资审查（IEF）10%表决权申报门槛扩大至在伦敦、瑞士SIX、多伦多、新加坡、日本、韩国等境外受监管市场上市的法国公司；非欧盟/欧洲经济区投资者投资敏感活动仍须经济部事前批准，违反可处最高投资额两倍或营业额10%罚款。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://welcome.businessfrance.fr/actualites/focus-ief"
+        },
+        {
+          "rule": "FR-DUAL-USE-GUIDE",
+          "name": "法国两用物项与技术出口许可及兜底条款",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；法国海关总署（DGDDI）《两用物项与技术出口指南》（2015年2月更新）：列于欧盟两用物项清单的物项出口须向主管机关申请出口许可；对未列名物项适用‘兜底条款’（clause attrape-tout），出口商知悉或应知悉存在大规模杀伤性武器或军事最终用途风险时须申报许可，并须核验最终用户与最终用途。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.douane.gouv.fr/sites/default/files/uploads/files/2019-04/2015-fevrier-guide-bdu.pdf"
+        },
+        {
+          "rule": "FR-ENS-IMPORT",
+          "name": "法国非欧盟货物入境摘要申报（ENS）与进口报关单证",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；法国海关总署《进口前10问》：所有自非欧盟国家进口的货物须向欧盟首个入境点提交含安全信息的入境摘要申报（ENS），并办理进口报关、按HS税则归类及按适用税率缴纳关税与进口增值税；Incoterm 决定海关完税价格分摊。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.douane.gouv.fr/sites/default/files/2018-11/10-questions-import-%28en%29.pdf"
+        },
+        {
+          "rule": "FR-RETRACT-14D",
+          "name": "法国远程销售消费者14日无理由撤回权",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "法国《消费法典》第 L221-18 条及第 L221-18 至 L221-28 条：消费者通过互联网、电话或邮购订立远程买卖合同的，享有最少14个日历日撤回期；经营者须在订立合同前明确告知撤回权，未告知的撤回期可延长最多12个月；经营者须在收到撤回通知后14日内退款。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.service-public.fr/particuliers/vosdroits/F10485"
+        },
+        {
           "rule": "EPING-G-TBT-N-EU-1248",
           "name": "欧盟 · 电池法规实施细则草案",
           "severity": 40,
@@ -22824,21 +24151,28 @@
           "FR-EPR-TRANSFER",
           "FR-PLATEFORME",
           "FR-REP-MANDA",
+          "FR-TARIF-SUSP-2026",
+          "FR-EORI-SIREN",
           "EPING-G-TBT-N-EU-1248",
           "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
-          "EU-GDPR"
+          "EU-GDPR",
+          "FR-IEF-10PCT-2026"
         ],
-        "D3": [],
+        "D3": [
+          "FR-DUAL-USE-GUIDE"
+        ],
         "D4": [
           "EU-BATT-REG",
-          "EU-CBAM"
+          "EU-CBAM",
+          "FR-ENS-IMPORT"
         ],
         "D5": [
           "EU-GPSR",
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "FR-RETRACT-14D"
         ],
         "D6": []
       },
@@ -22905,7 +24239,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 11,
+      "local_rules": 17,
       "coverage": {
         "target": 22,
         "actual": 6,

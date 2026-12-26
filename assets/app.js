@@ -1112,7 +1112,7 @@ function todayTimeline() {
       : '<div class="tl-i tl-rl" title="' + tip + '">';
     const tail = r.source ? "</a>" : "</div>";
     return head + '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(r.jur || "") + "</em></span><p>" +
-      '<b title="' + tip + '">' + esc(nm) + "</b>" + sub + meta + "</p>" + tail;
+      '<b title="' + tip + '">' + esc(nm) + "</b>" + (r.source ? '<i class="rl-tag">原文 ↗</i>' : "") + sub + meta + "</p>" + tail;
   }).join("");
 }
 
@@ -3529,3 +3529,4 @@ function evidenceHTML() {
 }
 
 document.addEventListener("DOMContentLoaded", boot);
+

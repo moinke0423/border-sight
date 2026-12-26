@@ -39,7 +39,7 @@ JUR_TO_COUNTRY = {"US": "美国", "EU": "欧盟", "IN": "印度", "CN": "中国"
                   "UZ": "乌兹别克斯坦", "RS": "塞尔维亚"}
 
 # 包 A：单国法域，规则挂在各国本国强制准入上，恒对该国生效
-PACK_A_SINGLE = ["CN", "JP", "KR", "GB", "CA", "AU", "BR", "MX", "VN", "ID", "TH", "SA", "AE", "TR", "RU",
+PACK_A_SINGLE = ["US", "IN", "CN", "JP", "KR", "GB", "CA", "AU", "BR", "MX", "VN", "ID", "TH", "SA", "AE", "TR", "RU",
                    # 包 W：2026-12-25 补的 24 个关境最小法包
                    "SG", "MY", "ZA", "IL", "EG", "NG", "KE", "CL", "PE", "CO", "UA", "KZ",
                    "PK", "BD", "KH", "MM", "QA", "MA", "TZ", "GH", "LK", "HK", "UZ", "RS"]
@@ -242,3 +242,5 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+

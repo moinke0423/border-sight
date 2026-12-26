@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T16:44:55+0800",
+  "generated_at": "2026-12-26T17:37:39+0800",
   "day": "2026-12-26",
   "sources": [
     {
@@ -147,7 +147,7 @@
     "none": 114,
     "daily_sources": 13,
     "global_sources": 4,
-    "rules": 535,
+    "rules": 630,
     "jurisdictions_with_rules": 65,
     "eping_members": 113,
     "eping_new_today": 84,
@@ -174,7 +174,7 @@
         "us_bis_reg"
       ],
       "daily_last": null,
-      "rules": 87,
+      "rules": 98,
       "mode": "日更+法包",
       "eping_member": "United States of America",
       "eping_code": "C840",
@@ -209,7 +209,7 @@
         "de_recht"
       ],
       "daily_last": null,
-      "rules": 21,
+      "rules": 33,
       "mode": "日更+法包",
       "eping_member": "Germany",
       "eping_code": "C276",
@@ -226,13 +226,30 @@
         "vn_legal"
       ],
       "daily_last": null,
-      "rules": 10,
+      "rules": 17,
       "mode": "日更+法包",
       "eping_member": "Viet Nam",
       "eping_code": "C704",
       "eping_today": 1,
       "eping_recent": 1,
       "eping_last": "2026-12-22",
+      "eping_state": "今日有新增"
+    },
+    {
+      "country": "印度",
+      "tier": "A",
+      "jur": "IN",
+      "daily": [
+        "in_dgft"
+      ],
+      "daily_last": null,
+      "rules": 10,
+      "mode": "日更+法包",
+      "eping_member": "India",
+      "eping_code": "C356",
+      "eping_today": 7,
+      "eping_recent": 7,
+      "eping_last": "2026-12-16",
       "eping_state": "今日有新增"
     },
     {
@@ -270,23 +287,6 @@
       "eping_state": "已检查·无新增"
     },
     {
-      "country": "印度",
-      "tier": "A",
-      "jur": "IN",
-      "daily": [
-        "in_dgft"
-      ],
-      "daily_last": null,
-      "rules": 4,
-      "mode": "日更+法包",
-      "eping_member": "India",
-      "eping_code": "C356",
-      "eping_today": 7,
-      "eping_recent": 7,
-      "eping_last": "2026-12-16",
-      "eping_state": "今日有新增"
-    },
-    {
       "country": "土耳其",
       "tier": "A",
       "jur": "TR",
@@ -309,10 +309,40 @@
       "jur": "FR",
       "daily": [],
       "daily_last": null,
-      "rules": 21,
+      "rules": 27,
       "mode": "仅法包",
       "eping_member": "France",
       "eping_code": "C250",
+      "eping_today": 11,
+      "eping_recent": 11,
+      "eping_last": "2026-12-22",
+      "eping_state": "今日有新增"
+    },
+    {
+      "country": "巴西",
+      "tier": "A",
+      "jur": "BR",
+      "daily": [],
+      "daily_last": null,
+      "rules": 25,
+      "mode": "仅法包",
+      "eping_member": "Brazil",
+      "eping_code": "C076",
+      "eping_today": 1,
+      "eping_recent": 1,
+      "eping_last": "2026-12-16",
+      "eping_state": "今日有新增"
+    },
+    {
+      "country": "荷兰",
+      "tier": "A",
+      "jur": "NL",
+      "daily": [],
+      "daily_last": null,
+      "rules": 24,
+      "mode": "仅法包",
+      "eping_member": "European Union",
+      "eping_code": "U918",
       "eping_today": 11,
       "eping_recent": 11,
       "eping_last": "2026-12-22",
@@ -364,36 +394,6 @@
       "eping_state": "今日有新增"
     },
     {
-      "country": "巴西",
-      "tier": "A",
-      "jur": "BR",
-      "daily": [],
-      "daily_last": null,
-      "rules": 17,
-      "mode": "仅法包",
-      "eping_member": "Brazil",
-      "eping_code": "C076",
-      "eping_today": 1,
-      "eping_recent": 1,
-      "eping_last": "2026-12-16",
-      "eping_state": "今日有新增"
-    },
-    {
-      "country": "荷兰",
-      "tier": "A",
-      "jur": "NL",
-      "daily": [],
-      "daily_last": null,
-      "rules": 17,
-      "mode": "仅法包",
-      "eping_member": "European Union",
-      "eping_code": "U918",
-      "eping_today": 11,
-      "eping_recent": 11,
-      "eping_last": "2026-12-22",
-      "eping_state": "今日有新增"
-    },
-    {
       "country": "日本",
       "tier": "A",
       "jur": "JP",
@@ -406,6 +406,36 @@
       "eping_today": 8,
       "eping_recent": 8,
       "eping_last": "2026-12-22",
+      "eping_state": "今日有新增"
+    },
+    {
+      "country": "沙特阿拉伯",
+      "tier": "A",
+      "jur": "SA",
+      "daily": [],
+      "daily_last": null,
+      "rules": 15,
+      "mode": "仅法包",
+      "eping_member": "Saudi Arabia, Kingdom of",
+      "eping_code": "C682",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "印度尼西亚",
+      "tier": "A",
+      "jur": "ID",
+      "daily": [],
+      "daily_last": null,
+      "rules": 13,
+      "mode": "仅法包",
+      "eping_member": "Indonesia",
+      "eping_code": "C360",
+      "eping_today": 1,
+      "eping_recent": 1,
+      "eping_last": "2026-12-16",
       "eping_state": "今日有新增"
     },
     {
@@ -469,6 +499,36 @@
       "eping_state": "今日有新增"
     },
     {
+      "country": "泰国",
+      "tier": "A",
+      "jur": "TH",
+      "daily": [],
+      "daily_last": null,
+      "rules": 12,
+      "mode": "仅法包",
+      "eping_member": "Thailand",
+      "eping_code": "C764",
+      "eping_today": 2,
+      "eping_recent": 2,
+      "eping_last": "2026-12-22",
+      "eping_state": "今日有新增"
+    },
+    {
+      "country": "墨西哥",
+      "tier": "A",
+      "jur": "MX",
+      "daily": [],
+      "daily_last": null,
+      "rules": 11,
+      "mode": "仅法包",
+      "eping_member": "Mexico",
+      "eping_code": "C484",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
       "country": "希腊",
       "tier": "A",
       "jur": "GR",
@@ -482,6 +542,21 @@
       "eping_recent": 11,
       "eping_last": "2026-12-22",
       "eping_state": "今日有新增"
+    },
+    {
+      "country": "阿联酋",
+      "tier": "A",
+      "jur": "AE",
+      "daily": [],
+      "daily_last": null,
+      "rules": 11,
+      "mode": "仅法包",
+      "eping_member": "United Arab Emirates",
+      "eping_code": "C784",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
     },
     {
       "country": "丹麦",
@@ -1129,21 +1204,6 @@
       "eping_state": "今日有新增"
     },
     {
-      "country": "泰国",
-      "tier": "A",
-      "jur": "TH",
-      "daily": [],
-      "daily_last": null,
-      "rules": 6,
-      "mode": "仅法包",
-      "eping_member": "Thailand",
-      "eping_code": "C764",
-      "eping_today": 2,
-      "eping_recent": 2,
-      "eping_last": "2026-12-22",
-      "eping_state": "今日有新增"
-    },
-    {
       "country": "博茨瓦纳",
       "tier": "B",
       "jur": "BW",
@@ -1159,21 +1219,6 @@
       "eping_state": "已检查·无新增"
     },
     {
-      "country": "印度尼西亚",
-      "tier": "A",
-      "jur": "ID",
-      "daily": [],
-      "daily_last": null,
-      "rules": 5,
-      "mode": "仅法包",
-      "eping_member": "Indonesia",
-      "eping_code": "C360",
-      "eping_today": 1,
-      "eping_recent": 1,
-      "eping_last": "2026-12-16",
-      "eping_state": "今日有新增"
-    },
-    {
       "country": "哥斯达黎加",
       "tier": "B",
       "jur": "CR",
@@ -1187,51 +1232,6 @@
       "eping_recent": 3,
       "eping_last": "2026-12-22",
       "eping_state": "今日有新增"
-    },
-    {
-      "country": "墨西哥",
-      "tier": "A",
-      "jur": "MX",
-      "daily": [],
-      "daily_last": null,
-      "rules": 5,
-      "mode": "仅法包",
-      "eping_member": "Mexico",
-      "eping_code": "C484",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
-      "country": "沙特阿拉伯",
-      "tier": "A",
-      "jur": "SA",
-      "daily": [],
-      "daily_last": null,
-      "rules": 5,
-      "mode": "仅法包",
-      "eping_member": "Saudi Arabia, Kingdom of",
-      "eping_code": "C682",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
-      "country": "阿联酋",
-      "tier": "A",
-      "jur": "AE",
-      "daily": [],
-      "daily_last": null,
-      "rules": 3,
-      "mode": "仅法包",
-      "eping_member": "United Arab Emirates",
-      "eping_code": "C784",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
     },
     {
       "country": "瑞士",
