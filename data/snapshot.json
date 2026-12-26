@@ -1,9 +1,9 @@
 {
   "meta": {
     "snapshot": "2026.12.26",
-    "generated_at": "2026-12-26T14:17:45+0800",
+    "generated_at": "2026-12-26T14:51:48+0800",
     "rule_version": "1.20",
-    "days_of_pipeline": 5
+    "days_of_pipeline": 6
   },
   "index": {
     "global": 63.2,

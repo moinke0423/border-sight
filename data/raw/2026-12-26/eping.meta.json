@@ -1,14 +1,14 @@
 {
   "ok": true,
   "url": "https://eping.wto.org/api/v1/azureSearch/getAll",
-  "fetched_at": "2026-12-26T14:06:07+0800",
+  "fetched_at": "2026-12-26T14:51:47+0800",
   "window": [
     "2026-12-16",
     "2026-12-26"
   ],
   "items": 84,
   "pages": 1,
-  "new_ids": 84,
+  "new_ids": 0,
   "store_items": 84,
   "store_total": 84,
   "members": 28,

@@ -10,10 +10,7 @@
     "changed": 0,
     "stale": 0
   },
-  "stale_src": [
-    "ofac_sdn",
-    "ustr301"
-  ],
+  "stale_src": [],
   "added": [
     {
       "uid": "eping:G/SPS/N/CAN/1638/Add.1",
