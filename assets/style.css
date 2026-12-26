@@ -786,7 +786,7 @@ b, strong { font-weight: 600; }
 }
 /* 左栏：日期与法域码上下两行整体居中，法域码对准日期中线，不再往左上角靠 */
 .tl-i > .tl-l { grid-column: 1; display: flex; flex-direction: column; gap: 3px; align-items: center; }
-.tl-i > .tl-l time { color: var(--mute); font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 12px; line-height: 1.15; }
+.tl-i > .tl-l time { color: var(--mute); font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 10px; letter-spacing: 0; line-height: 1.15; white-space: nowrap; }
 .tl-i > .tl-l em { font-style: normal; font-size: 9.5px; letter-spacing: .8px; line-height: 1.15; color: #7BD2F0; text-shadow: 0 0 8px rgba(123, 210, 240, .4); }
 .tl-i > p { grid-column: 2; margin: 0; color: var(--dim); line-height: 1.45; min-width: 0; overflow: hidden; }
 /* 联邦公报线索与库内规则用同一套字号：标题 12、原文 10、生效与分值 10.5 */

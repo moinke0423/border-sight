@@ -122,6 +122,20 @@ def main():
             if j:
                 rule_n[j] = rule_n.get(j, 0) + 1
 
+    # 美国联邦公报多维日更（BIS/FCC/CPSC/CBP/USTR/DOE）：同样是规则、同样计分，一并计入
+    fr_rules_n = 0
+    fr_p = DATA / "fedreg_rules.json"
+    if fr_p.exists():
+        try:
+            fr_r = json.loads(fr_p.read_text(encoding="utf-8")).get("rules", [])
+        except Exception:
+            fr_r = []
+        fr_rules_n = len(fr_r)
+        for r in fr_r:
+            j = r.get("jur")
+            if j:
+                rule_n[j] = rule_n.get(j, 0) + 1
+
     # WTO 通报（ePing）：这是唯一覆盖全体成员的日更源，单独统计，
     # 用于回答「每个关境每天到底有没有被检查、当天有没有新通报」。
     ep_items, ep_new, ep_meta = [], set(), {}
@@ -203,7 +217,7 @@ def main():
         "none": sum(1 for r in rows if r["mode"] == "空缺"),
         "daily_sources": len(daily),
         "global_sources": len(glob),
-        "rules": len(meta["rules"]) + ep_rules_n,
+        "rules": len(meta["rules"]) + ep_rules_n + fr_rules_n,
         "jurisdictions_with_rules": len(rule_n),
         "eping_members": len(ep_by_country),
         "eping_new_today": len(ep_new),

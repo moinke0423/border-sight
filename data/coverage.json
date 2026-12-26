@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T16:17:09+0800",
+  "generated_at": "2026-12-26T16:33:31+0800",
   "day": "2026-12-26",
   "sources": [
     {
@@ -147,7 +147,7 @@
     "none": 114,
     "daily_sources": 13,
     "global_sources": 4,
-    "rules": 493,
+    "rules": 538,
     "jurisdictions_with_rules": 65,
     "eping_members": 113,
     "eping_new_today": 84,
@@ -162,6 +162,27 @@
     "eping_rules_store": 89
   },
   "rows": [
+    {
+      "country": "美国",
+      "tier": "A",
+      "jur": "US",
+      "daily": [
+        "ustr301",
+        "ofac_sdn",
+        "fcc_covered",
+        "us_fedreg",
+        "us_bis_reg"
+      ],
+      "daily_last": null,
+      "rules": 90,
+      "mode": "日更+法包",
+      "eping_member": "United States of America",
+      "eping_code": "C840",
+      "eping_today": 3,
+      "eping_recent": 3,
+      "eping_last": "2026-12-16",
+      "eping_state": "今日有新增"
+    },
     {
       "country": "中国",
       "tier": "A",
@@ -178,27 +199,6 @@
       "eping_today": 8,
       "eping_recent": 8,
       "eping_last": "2026-12-22",
-      "eping_state": "今日有新增"
-    },
-    {
-      "country": "美国",
-      "tier": "A",
-      "jur": "US",
-      "daily": [
-        "ustr301",
-        "ofac_sdn",
-        "fcc_covered",
-        "us_fedreg",
-        "us_bis_reg"
-      ],
-      "daily_last": null,
-      "rules": 45,
-      "mode": "日更+法包",
-      "eping_member": "United States of America",
-      "eping_code": "C840",
-      "eping_today": 3,
-      "eping_recent": 3,
-      "eping_last": "2026-12-16",
       "eping_state": "今日有新增"
     },
     {

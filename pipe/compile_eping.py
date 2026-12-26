@@ -301,6 +301,31 @@ KW_EXCLUDE = [
 
 META_ZH = ["能效", "节能", "能效标签", "标签", "安全", "电磁兼容", "追溯", "网络安全", "技术要求"]
 
+# 维度分流：WTO 通报按定义属「技术法规与合格评定程序」，绝大多数落 D1 贸易合规。
+# 但有些通报管的是出口管制、地缘政治、结算方式、物流追溯，硬塞进 D1 会把风险读到偏的维度上。
+# 只按原文出现的确切词分流，词边界匹配、不猜；命不中就是 D1。
+DIM_RULES = [
+    ("D3", ["export control", "dual-use", "dual use", "export licence", "export license",
+            "export authorisation", "export authorization", "export restriction", "re-export",
+            "reexport", "encryption", "cryptograph", "strategic goods", "end-user", "end user",
+            "catch-all", "wassenaar", "military equipment"]),
+    ("D2", ["sanction", "sanctions", "embargo", "national security", "foreign investment",
+            "supply chain", "geopolitical", "reciprocity"]),
+    ("D6", ["payment method", "payment", "settlement", "currency", "capital requirement"]),
+    ("D4", ["logistics", "shipping", "freight", "customs", "packaging", "traceability"]),
+]
+
+
+def dim_of(txt):
+    """先在原文里找出口管制/地缘政治/结算/物流的确切词，命中哪个挂哪个；都不中就是 D1。
+    返回 (维度码, 命中词)；命中词进 basis，便于逐条复核为什么挂这个维度。"""
+    t = (txt or "").lower()
+    for d, kws in DIM_RULES:
+        for k in kws:
+            if re.search(r"\b" + re.escape(k) + r"\b", t):
+                return d, k
+    return "D1", ""
+
 
 def ics_3c(c):
     """ICS 小类收窄：31 电子、33 电信（且必须是五位数小类，裸 "33" 是 5G 网元这类泛标）、
@@ -434,13 +459,16 @@ def main():
 
         sev, why = severity_of(txt, bool(eif))
         rid = "EPING-%s" % re.sub(r"[^A-Za-z0-9]", "-", sym).strip("-")
-        fam = "EPING-%s-%s" % (jur or "XX", it.get("area") or "")
+        dim, dim_hit = dim_of(txt)
+        fam = "EPING-%s-%s" % (jur or "XX", dim)
+        if dim_hit:
+            why += "；维度分流 %s（原文含 %s）" % (dim, dim_hit)
         # 中文标题只做「成员 + 品类 + 文书类型」的词面组合，英文原题进 title_en，
         # 通报号单列 symbol —— 中外双语都在，标题不再是看不懂的一串编号。
         rules.append({
             "id": rid, "name": zh_title((m or {}).get("zh"), it),
             "title_en": title, "symbol": sym,
-            "jur": jur or "", "dim": "D1", "action": "tech_reg", "severity": sev,
+            "jur": jur or "", "dim": dim, "action": "tech_reg", "severity": sev,
             "family": fam, "basis": "%s｜%s｜%s｜折分依据：%s" % (
                 sym, it.get("area") or "", title[:120], why),
             "source": url, "effective_from": eif or "", "distributed": it.get("distributed"),

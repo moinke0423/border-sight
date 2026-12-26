@@ -142,6 +142,23 @@ def main():
         for r in e.get("rules", []):
             rules_meta[r["id"]] = r
         comp["hits"] = list(comp.get("hits", [])) + list(e.get("hits", []))
+    # 美国联邦公报多维日更（BIS/FCC/CPSC/CBP/USTR/DOE）：同构规则，同样进分。
+    # 只挂美国目的地——这些是美国国内法，只约束进入美国的产品，不往别国叠。
+    fr = ROOT / "data" / "fedreg_rules.json"
+    if fr.exists():
+        f = load(fr)
+        for r in f.get("rules", []):
+            rules_meta[r["id"]] = r
+            comp["hits"].append({
+                "rule": r["id"], "name": r.get("name", ""), "dim": r.get("dim", "D1"),
+                "severity": r.get("severity") or 0,
+                "action": r.get("action", "tech_reg"),
+                "kind": "fedreg", "family": r.get("family"),
+                "basis": r.get("basis", ""),
+                "scope_countries": r.get("scope_countries") or ["美国"],
+                "n_scope": 1, "jur": r.get("jur", "US"), "country": "美国",
+                "source": r.get("source"), "evidence": [],
+            })
     hits_active, hits_future = [], []
     for h in comp["hits"]:
         r = rules_meta.get(h["rule"]) or {}

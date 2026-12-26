@@ -1,0 +1,359 @@
+# -*- coding: utf-8 -*-
+"""美国联邦公报多维日更：BIS / FCC / CPSC / CBP / USTR / DOE 的公告，
+按「与 3C 出海有没有关系」筛，按机构与原文证据分流到 D2–D5，
+生成与 eping_rules 同构的规则（data/fedreg_rules.json）。
+
+为什么必须另开这个源：WTO TBT/SPS 通报按定义只落 D1 贸易合规，
+出口管制、供应链安全、消费者安全、清关物流这些维度的每日新规不在 ePing 里。
+只抓 ePing，「最近生效」永远是清一色 D1。
+
+口径：
+- 只收与 3C 出海有直接关系的（实体清单、半导体/量子管制、电池安全标准、
+  设备认证与供应链、物联网安全标签、小额免税与舱单清关、301 关税）。
+- 制裁名单逐日「增列/移除个人」与 3C 无对应关系，一律不录（只留制裁处罚条例这类规则）。
+- 同一天同一标题的多份文件合并成一条，标「X 等 N 件」。
+- 中文标题按主题词表生成，英文原题进 title_en，通报号进 symbol。
+
+用法：python -u pipe/fedreg_daily.py [--from 2026-09-01] [--write]
+"""
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+BASE = "https://www.federalregister.gov/api/v1/documents.json"
+FIELDS = ["title", "abstract", "publication_date", "effective_on", "html_url",
+          "type", "agencies", "document_number", "citation", "action"]
+
+AGENCIES = {
+    "industry-and-security-bureau": ("US", "D3", "BIS"),
+    "federal-communications-commission": ("US", "D1", "FCC"),
+    "consumer-product-safety-commission": ("US", "D5", "CPSC"),
+    "u-s-customs-and-border-protection": ("US", "D4", "CBP"),
+    "trade-representative-office-of-united-states": ("US", "D1", "USTR"),
+    "energy-department": ("US", "D1", "DOE"),
+}
+
+KW_IN = [
+    "electronic", "electrical", "semiconductor", "chip", "integrated circuit",
+    "battery", "lithium", "button cell", "coin battery", "power bank", "charger",
+    "wireless", "radio frequency", "telecommunication", "router", "antenna",
+    "device", "devices", "equipment", "consumer product", "appliance",
+    "computer", "computing", "laptop", "smartphone", "handset", "tablet",
+    "camera", "sensor", "circuit", "cable", "inverter", "power supply",
+    "drone", "unmanned aircraft", "robot", "robotic", "display", "monitor",
+    "memory", "storage", "server", "data center", "internet of things", "iot",
+    "cybersecurity", "encryption", "export control", "export administration regulations",
+    "entity list", "dual-use", "dual use", "section 232", "section 301",
+    "tariff", "duty", "duties", "de minimis", "manifest", "clearance",
+    "energy efficiency", "energy conservation", "mobility", "e-bike", "scooter",
+    "critical mineral", "quantum", "advanced computing", "artificial intelligence",
+]
+
+KW_OUT = [
+    "sunshine act", "privacy act", "system of records", "equal employment opportunity",
+    "agency information collection", "paperwork reduction", "information collection",
+    "radio broadcasting", "television broadcasting", "fm proposals", "am or fm",
+    "community of license", "petition for reconsideration", "cost catalog", "rebate",
+    "relay service", "closed captioning", "spectrum auction", "auction of",
+    "clearinghouse", "relocation coordinator",
+    "gas storage", "storage company", "transmission and storage", "pumped storage",
+    "solar", "wind", "hydro", "biomass", "nuclear", "bess", "environmental impact",
+    "environmental assessment", "environmental issues", "scoping", "intervention deadline",
+    "staff protest", "procedural schedule",
+    "crib", "play yard", "bassinet", "cradle", "baby", "infant", "bouncer", "toddler", "stroller", "toy",
+    "window covering", "garage door", "mattress", "furniture", "candle", "lighter",
+    "clothing", "textile", "fuel additive", "flammable liquid",
+    "beef", "sugar", "syrup", "binational panel", "roster", "tariff-rate quota",
+    "trade barriers", "traveler", "immigration", "fisheries", "fishery",
+    "agricultural", "pharmaceutical", "vaccine", "medical", "food", "tobacco",
+    "cosmetic", "pesticide", "endangered species", "wildlife", "airworthiness",
+    "vessel", "rail", "pipeline", "mine safety", "workplace safety", "student",
+    "school", "veteran", "tribal", "housing", "mortgage", "bankruptcy",
+    "campaign finance", "patent", "trademark", "copyright",
+    "ofac sanctions action",
+]
+
+# 文本证据覆盖机构默认维度（顺序敏感）
+DIM_OVERRIDE = [
+    ("D3", ["entity list", "export administration regulations", "export control",
+            "dual-use", "dual use", "export license", "export licence",
+            "export authorization", "export authorisation", "encryption",
+            "cryptograph", "end-user", "end user", "re-export", "reexport",
+            "semiconductor", "quantum", "advanced computing", "critical mineral",
+            "polysilicon", "defense production act", "dpas", "remote access"]),
+    ("D2", ["sanction", "embargo", "national security", "foreign investment",
+            "supply chain", "section 232", "reciprocity", "covered list",
+            "certification body", "equipment authorization", "cybersecurity",
+            "internet of things", "submarine cable"]),
+    ("D4", ["de minimis", "manifest", "postal", "low-value shipment", "clearance",
+            "freight", "logistics", "packaging", "traceability", "maritime"]),
+    ("D6", ["interest rate", "refund", "tariff adjustment", "payment", "settlement",
+            "currency", "capital"]),
+    ("D5", ["consumer product safety act", "substantial product hazard", "civil penalt",
+            "recall", "liability", "warranty", "redress", "button cell", "coin battery",
+            "lithium-ion batter", "safety standard"]),
+]
+
+# 中文主题词：长词优先，命中即用；都不中就用文种兜底
+THEME = [
+    ("entity list", "增补实体清单"),
+    ("quantum", "量子与半导体管制"),
+    ("polysilicon", "多晶硅进口限制"),
+    ("critical mineral", "关键矿产国防优先"),
+    ("defense production act", "国防生产法优先令"),
+    ("remote access", "先进半导体远程访问"),
+    ("syria", "叙利亚国别组调整"),
+    ("mexico", "墨西哥产能过剩 301"),
+    ("vietnam", "越南 301 调查延期"),
+    ("shipbuilding", "海事物流造船 301"),
+    ("maritime", "海事物流 301 行动"),
+    ("brazil", "巴西 301 拟议行动"),
+    ("cambodia", "柬埔寨 301 拟议行动"),
+    ("informal entry", "邮包非正式清关"),
+    ("product exclusion", "301 排除清单延期"),
+    ("technology transfer", "中国 301 排除清单"),
+    ("de minimis", "小额免税暂停"),
+    ("postal", "邮政清关流程"),
+    ("manifest", "电子出口舱单"),
+    ("low-value shipment", "低值货物清关"),
+    ("interest rate", "关税利息费率"),
+    ("u.s. content", "美国原产成分认定"),
+    ("cybersecurity labeling", "物联网网络安全标签"),
+    ("internet of things", "物联网安全标签"),
+    ("certification body", "通信认证机构完整性"),
+    ("equipment authorization", "设备授权供应链安全"),
+    ("supply chain", "通信供应链安全"),
+    ("submarine cable", "海底光缆许可规则"),
+    ("ultra-wideband", "超宽带设备规则"),
+    ("direct-to-device", "手机直连卫星频谱"),
+    ("space station", "卫星地球站接入规则"),
+    ("unmanned aircraft", "无人机频谱规则"),
+    ("drone", "无人机规则"),
+    ("rf exposure", "射频暴露限值"),
+    ("contraband wireless device", "监狱违禁无线设备"),
+    ("button cell", "纽扣电池安全标准"),
+    ("coin battery", "纽扣电池安全标准"),
+    ("lithium-ion batter", "锂离子电池安全标准"),
+    ("energy conservation standards", "能效标准"),
+    ("test procedures", "能效测试程序"),
+    ("civil penalt", "民事罚款上限调整"),
+    ("consumer product safety act", "消费品安全法命令"),
+    ("substantial product hazard", "重大产品危害清单"),
+    ("sanctions penalt", "制裁处罚条例"),
+    ("section 232", "232 国家安全调查"),
+    ("harmonized tariff schedule", "税则表调整"),
+    ("technical correction", "税则技术更正"),
+    ("onshoring", "在岸生产关税调整"),
+    ("section 301", "301 调查行动"),
+]
+
+RUBRIC_TEXT = ("按日更公告计：只发布、未给生效安排 30 分；已给生效日 40 分（替代 30）；"
+               "含合格评定、认证、标签 +10；含 3C 强制项（无线电、电池、能效、EMC、网络安全）+10；"
+               "含禁止、限值或处罚 +10；封顶 70。同族只取最高一条。")
+
+
+def get(url, tries=3):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 border-sight"})
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return json.load(r)
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(2)
+
+
+def fetch_agency(slug, dfrom):
+    out, page = [], 1
+    while page <= 5:
+        q = [("per_page", "100"), ("order", "newest"), ("page", str(page)),
+             ("conditions[agencies][]", slug),
+             ("conditions[publication_date][gte]", dfrom)]
+        q += [("fields[]", f) for f in FIELDS]
+        d = get(BASE + "?" + urllib.parse.urlencode(q))
+        rs = d.get("results") or []
+        out += rs
+        if len(rs) < 100 or len(out) >= (d.get("count") or 0):
+            break
+        page += 1
+    return out
+
+
+def txt_of(it):
+    return ((it.get("title") or "") + " \n " + (it.get("abstract") or "")).lower()
+
+
+KW_IN_DOE = ["energy conservation program", "energy conservation standards",
+              "test procedures", "appliance", "external power supply", "battery charger",
+              "electric motor", "lighting"]
+
+
+def relevant(it, ag=""):
+    t = txt_of(it)
+    # DOE 只在「能效标准 / 测试程序」上与我们有关，其余（电力项目、环境评估）一律不收
+    if ag == "DOE" and not any(k in t for k in KW_IN_DOE):
+        return False, "排除：非能效标准"
+    for k in KW_OUT:
+        if k in t:
+            return False, "排除：" + k
+    for k in KW_IN:
+        if k in t:
+            return True, k
+    return False, ""
+
+
+def dim_of(it, dflt):
+    t = txt_of(it)
+    for d, kws in DIM_OVERRIDE:
+        for k in kws:
+            if k in t:
+                return d, k
+    return dflt, ""
+
+
+def severity_of(it):
+    t = txt_of(it)
+    eif = (it.get("effective_on") or "").strip()
+    sev, why = (40, "已给生效日 40") if eif else (30, "只发布、未给生效安排 30")
+    add = []
+    if any(k in t for k in ["certification", "labeling", "labelling", "conformity",
+                            "test procedure", "accreditation"]):
+        sev += 10
+        add.append("合格评定 +10")
+    if any(k in t for k in ["wireless", "radio frequency", "battery", "lithium",
+                            "energy efficiency", "energy conservation", "electromagnetic",
+                            "cybersecurity", "encryption", "device", "equipment"]):
+        sev += 10
+        add.append("3C 强制项 +10")
+    if any(k in t for k in ["prohibit", "prohibition", "limit", "threshold", "penalty",
+                            "embargo", "ban "]):
+        sev += 10
+        add.append("禁止或限值 +10")
+    sev = min(70, sev)
+    return sev, "；".join([why] + add)
+
+
+def kind_zh(it):
+    ty = (it.get("type") or "").lower()
+    act = (it.get("action") or "").lower()
+    if "proposed" in ty or "proposed" in act or "proposal" in act:
+        return "征求意见稿"
+    if "notice" in ty or "notice" in act:
+        return "公告"
+    return "最终规则"
+
+
+def zh_name(it, ag):
+    t = txt_of(it)
+    for k, zh in THEME:
+        if k in t:
+            return "美国 · " + zh
+    return "美国 · " + ag + " " + kind_zh(it)
+
+
+def main():
+    argv = sys.argv[1:]
+    dfrom = "2026-09-01"
+    if "--from" in argv:
+        dfrom = argv[argv.index("--from") + 1]
+    write = "--write" in argv
+
+    raw = {}
+    for slug, (jur, dflt, ag) in AGENCIES.items():
+        try:
+            rs = fetch_agency(slug, dfrom)
+        except Exception as e:
+            print("  ! %-30s 抓取失败：%s" % (slug, e))
+            rs = []
+        raw[slug] = rs
+        kept = sum(1 for it in rs if relevant(it, ag)[0])
+        print("  %-46s 抓 %3d 留 %2d" % (slug, len(rs), kept))
+
+    rows = []
+    for slug, (jur, dflt, ag) in AGENCIES.items():
+        for it in raw[slug]:
+            ok, why = relevant(it, ag)
+            if not ok:
+                continue
+            d, dh = dim_of(it, dflt)
+            sev, sw = severity_of(it)
+            rows.append({
+                "document_number": it.get("document_number") or "",
+                "title": (it.get("title") or "").strip(),
+                "abstract": re.sub(r"\s+", " ", (it.get("abstract") or "")).strip()[:600],
+                "source": it.get("html_url"),
+                "symbol": it.get("citation") or ("FR " + (it.get("document_number") or "")),
+                "agencies": ag, "jur": jur, "dim": d,
+                "dim_basis": ("原文含 " + dh) if dh else "机构默认",
+                "kind": kind_zh(it),
+                "published": (it.get("publication_date") or "")[:10],
+                "effective_from": (it.get("effective_on") or "")[:10],
+                "severity": sev, "sev_why": sw,
+            })
+
+    # 同一天同一标题的多份文件合并成一条
+    merged, order = {}, []
+    for r in rows:
+        k = (r["agencies"], r["title"].lower()[:70], r["published"], r["dim"])
+        if k not in merged:
+            merged[k] = dict(r, n_pieces=1, docs=[r["document_number"]])
+            order.append(k)
+        else:
+            m = merged[k]
+            m["n_pieces"] += 1
+            m["docs"].append(r["document_number"])
+            if r["severity"] > m["severity"]:
+                m["severity"] = r["severity"]
+                m["sev_why"] = r["sev_why"]
+
+    out = []
+    for k in order:
+        m = merged[k]
+        name = zh_name({"title": m["title"], "abstract": m["abstract"]}, m["agencies"])
+        sym = m["symbol"]
+        if m["n_pieces"] > 1:
+            sym = "%s 等 %d 件" % (m["symbol"], m["n_pieces"])
+        uid = "FR-%s" % (m["docs"][0] if m["n_pieces"] == 1 else "P-" + m["docs"][0])
+        out.append({
+            "id": uid, "uid": uid, "name": name,
+            "title_en": m["title"], "symbol": sym,
+            "jur": m["jur"], "dim": m["dim"], "action": "tech_reg",
+            "severity": m["severity"],
+            "family": "FEDREG-%s-%s" % (m["jur"], m["dim"]),
+            "basis": "%s｜%s｜%s｜折分依据：%s" % (
+                sym, m["agencies"], m["kind"], m["sev_why"]),
+            "source": m["source"], "effective_from": m["effective_from"],
+            "distributed": m["published"],
+            "status": ("待生效" if (m["effective_from"] and m["effective_from"] > time.strftime("%Y-%m-%d")) else "已生效"),
+            "role": "dest", "source_level": "direct", "severity_rubric": RUBRIC_TEXT,
+            "scope_countries": ["美国"], "area": "", "auto": True,
+            "agencies": m["agencies"], "n_pieces": m["n_pieces"],
+            "dim_basis": m["dim_basis"],
+        })
+
+    out.sort(key=lambda r: (r["distributed"], r["uid"]), reverse=True)
+    bydim = {}
+    for r in out:
+        bydim[r["dim"]] = bydim.get(r["dim"], 0) + 1
+    print("合计 %d 条（原始 %d 条） 维度：%s" % (len(out), len(rows), bydim))
+    if write:
+        p = os.path.join(ROOT, "data", "fedreg_rules.json")
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump({
+                "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                "from": dfrom,
+                "agencies": {k: {"zh": v[2], "jur": v[0], "dim": v[1]} for k, v in AGENCIES.items()},
+                "count": len(out), "rules": out,
+            }, f, ensure_ascii=False, indent=1)
+        print("已写 %s（%d 条）" % (p, len(out)))
+
+
+if __name__ == "__main__":
+    main()

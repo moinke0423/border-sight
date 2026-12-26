@@ -82,7 +82,7 @@ async function boot() {
 
   S.ruleMap = {};
   S.rules.rules.forEach((r) => { S.ruleMap[r.id] = r; });
-  const [ind, meas, evd, flg, frw, orig, cov, eping] = await Promise.all([
+  const [ind, meas, evd, flg, frw, orig, cov, eping, fed] = await Promise.all([
     jget("data/indicators.json").catch(() => null),
     jget("data/measures_index.json").catch(() => null),
     jget("data/evidence.json").catch(() => null),
@@ -91,6 +91,7 @@ async function boot() {
     jget("data/rules_orig.json").catch(() => null),
     jget("data/coverage.json").catch(() => null),
     jget("data/eping_rules.json").catch(() => null),
+    jget("data/fedreg_rules.json").catch(() => null),
   ]);
   S.cov = cov || null;
   /* WTO 通报规则（每日自动累积）：并入规则列表与时间线，带 auto 标记。
@@ -100,6 +101,14 @@ async function boot() {
   if (epRules.length) {
     S.rules.rules = S.rules.rules.concat(epRules);
     epRules.forEach((r) => { S.ruleMap[r.id] = r; });
+  }
+  /* 美国联邦公报多维日更（BID/OFAC 不录，只收与 3C 出海有关、且能定维度的公告）：
+     与通报规则同构，同样进列表与时间线，供 D2/D3/D4/D5/D6 有实物条目可看。 */
+  S.fed = fed || null;
+  const fdRules = ((fed && fed.rules) || []).map((r) => Object.assign({}, r, { auto: true }));
+  if (fdRules.length) {
+    S.rules.rules = S.rules.rules.concat(fdRules);
+    fdRules.forEach((r) => { S.ruleMap[r.id] = r; });
   }
   S.frw = frw || null;
   S.orig = orig || {};
@@ -653,18 +662,21 @@ function mapNote(metric) {
    day / updated_at / counts 全部来自 data/changelog.json，不另造时间。
    每日新增单列并标黄（数字用 .ef-num 强调），公报条数不再写在抓取行里：
    公报线索本身就在下面的列表里，写在这里只是噪音。 */
-function effMeta(cnt, chg, ep) {
+function effMeta(cnt, chg) {
   chg = chg || {};
   const day = (chg.day || "").slice(5).replace("-", ".");
   const at = (chg.updated_at || "").slice(11, 16);
   if (!day) return "";
-  const ds = (ep || []).map((r) => String(r.distributed || "")).filter(Boolean).sort();
-  const rng = ds.length
-    ? "（分发 " + ds[0].slice(5).replace("-", ".") + "–" + ds[ds.length - 1].slice(5).replace("-", ".") + "）"
-    : "";
+  /* 本周新增 = 最近 7 天里「发布」或「生效」的规则条数：通报按发布日、手写规则按生效日。
+     不写「入档 N」，也不写分发区间与规则总数——那些是抓取过程量，不是用户要看的结果。 */
+  const TODAY = new Date().toLocaleDateString("sv-SE");
+  const from = new Date(Date.now() - 6 * 864e5).toLocaleDateString("sv-SE");
+  const week = ((S.rules && S.rules.rules) || []).filter((r) => {
+    const d = String((r.auto ? r.distributed : (r.effective_from || r.distributed)) || "").slice(0, 10);
+    return d && d >= from && d <= TODAY;
+  }).length;
   return '<div class="eff-meta"><span class="ef-dot"></span><span>抓取 <b>' + esc(day) + " " + esc(at) +
-    '</b> · 入档 ' + (cnt.today || 0) + ' · 新增 <b class="ef-num">' + (cnt.added || 0) + "</b>" +
-    esc(rng) + " · 规则 " + ((S.rules && S.rules.rules.length) || 0) + "</span></div>";
+    '</b> · 本周新增 <b class="ef-num">' + week + "</b></span></div>";
 }
 
 /* 联邦公报当日线索：只做展示，明写「未计入算分」 */
@@ -819,7 +831,7 @@ function renderOverview() {
       '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
         '<span class="nh">点击条目跳转法条原文</span></div>' +
-        effMeta(cnt, chg, S.rules.rules.filter((r) => r.auto)) +
+        effMeta(cnt, chg) +
         '<div class="tl" id="effList">' + todayTimeline(0) + '</div>' +
       '</div>' +
     "</div>";
@@ -1042,7 +1054,10 @@ function todayTimeline() {
     const meta = '<u class="mt">' + (m0 ? '<span class="m0">' + esc(m0) + '</span><span class="sep">·</span>' : "") +
       '<span class="m1">' + esc(dk) + " " + esc((DIM[dk] || {}).n || "") + '</span><span class="sep">·</span>' +
       '<span class="m2">' + m2 + "</span></u>";
-    const t = it.k ? it.k.slice(5, 7) + "." + it.k.slice(8, 10) : "";
+    /* 左列事件日一律带年份（YY.MM.DD）：只写月日的话，跨年条目会被误读成今年 1 月 */
+    const t = it.k
+      ? it.k.slice(2, 4) + "." + it.k.slice(5, 7) + "." + it.k.slice(8, 10)
+      : "";
     const head = r.source
       ? '<a class="tl-i tl-rl" href="' + esc(r.source) + '" target="_blank" rel="noopener" title="' + tip + '">'
       : '<div class="tl-i tl-rl" title="' + tip + '">';
@@ -3277,8 +3292,14 @@ function renderDataPage() {
       '<div class="note" style="margin-top:6px">三档落地，口径不混：① 与 3C 有关的通报折算成 D1 风险规则入分，' +
         "只通报、未给生效安排的 30 分；已给生效日的基数 40 分，合格评定 +10、涉无线电／电池／能效／EMC／网络安全 +10、含禁止或限值 +10，封顶 70；" +
         "拟生效日未到的标「待生效」，到期当天自动转正计分。② 与 3C 无关的通报只进证据，不改分。③ 成员不在 191 关境内的进待建池。" +
-        "同一关境同类通报只取最高一条计分，条数不叠乘。WTO 通报本身就是技术法规与合格评定程序，按定义只落 D1 贸易合规；" +
-        "D2 地缘政治、D3 出口管制、D4 物流航运、D5 合同法务、D6 资本结算不靠通报，来自手写规则库。分值 0–100 是风险强度档，不是扣分。</div>" +
+        "同一关境同类通报只取最高一条计分，条数不叠乘。通报绝大多数是技术法规与合格评定程序，因此默认落 D1 贸易合规；" +
+        "原文出现出口管制词（实体清单、两用物项、出口许可、加密）、地缘政治词（制裁、国家安全、供应链）、结算词、物流词时按证据改挂 D3／D2／D6／D4，逐条在依据里注明命中词。" +
+        "D5 合同法务与其余维度来自手写规则库。分值 0–100 是风险强度档，不是扣分。</div>" +
+      '<div class="note" style="margin-top:6px">多维日更：仅靠 WTO 通报，「最近生效」会清一色 D1。所以另开一路按机构抓美国联邦公报——' +
+        "工业与安全局（出口管制、实体清单、半导体与量子、关键矿产）、联邦通信委员会（设备认证与供应链安全、物联网安全标签、频谱）、" +
+        "消费品安全委员会（电池与儿童产品安全标准、罚款）、海关与边境保护局（舱单、小额免税、清关流程）、贸易代表办公室（301 关税与排除清单）、能源部（能效标准与测试程序）。" +
+        "制裁名单逐日增列个人与 3C 出海无对应关系，一律不录；天然气储运、水电环境评估、广播执照这类程序性文件也一律不录。" +
+        "条目按机构与原文证据分流到 D2–D5，同样计入分、同样进「最近生效」，中国出口侧的通报不受美国国内法约束，这类规则只挂美国目的地。</div>" +
       '<div class="note" style="margin-top:6px">本地法包与专项日更源（美国 301／OFAC／FCC、中国政策、德国立法、澳洲立法等）仍然照抓，' +
         "规则库里 " + t.rules + " 条为手工核校规则、" + (t.eping_rules_store || 0) + " 条为通报自动累积规则；" +
         "两者都缺的 " + t.none + " 个关境仍在六维上只吃指标观测，进待精算时不补零、不推估。</div></div>"

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 CST = timezone(timedelta(hours=8))
 sys.path.insert(0, str(ROOT / "pipe"))
-from compile_eping import relevance, severity_of, norm, clean, zh_title  # noqa: E402
+from compile_eping import relevance, severity_of, norm, clean, zh_title, dim_of  # noqa: E402
 
 
 def main():
@@ -82,9 +82,12 @@ def main():
             stats["eif"] += 1
         else:
             stats["no_eif"] += 1
+        dim, dim_hit = dim_of(txt)
+        if dim_hit:
+            _why += "；维度分流 %s（原文含 %s）" % (dim, dim_hit)
         rules.append({
-            "name": name, "title_en": title, "symbol": sym, "jur": jur, "dim": "D1",
-            "action": "tech_reg", "severity": sev, "family": "EPING-%s-%s" % (jur or "XX", area),
+            "name": name, "title_en": title, "symbol": sym, "jur": jur, "dim": dim,
+            "action": "tech_reg", "severity": sev, "family": "EPING-%s-%s" % (jur or "XX", dim),
             "basis": "%s｜%s｜%s｜折分依据：%s" % (sym, area, title[:120], _why),
             "source": "https://eping.wto.org/en/Notification/Details/%s" % (it.get("id") or ""),
             "effective_from": eif, "distributed": it.get("distributed"),
