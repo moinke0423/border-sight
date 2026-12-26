@@ -3087,6 +3087,8 @@ function renderMethod() {
   const rules = S.rules.rules;
   const byJur = {};
   rules.forEach((r) => (byJur[r.jur] = (byJur[r.jur] || 0) + 1));
+  const lv = { direct: 0, homepage: 0, none: 0 };
+  rules.forEach((r) => (lv[r.source_level || "none"] = (lv[r.source_level || "none"] || 0) + 1));
   const html =
     '<div class="mt-grid"><div class="card"><div class="card-h"><b>合成分规则</b><span>AGGREGATION</span></div>' +
       '<div class="formula">E_c = Σ w_d · clip( m_d,c × ( S_d,c + Δ_d ), 0, 100 )</div>' +
@@ -3130,6 +3132,41 @@ function renderMethod() {
         "</tbody></table>").join("") + "</div></div>" +
     "</div>" +
 
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>维度边界与分值口径</b><span>TAXONOMY</span><span class="sp"></span>' +
+      '<span class="nh">同一部法律只落一个维度</span></div>' +
+      '<div class="note">六维不是六个行业，是六类合规义务。一条规则归哪一维，只看管制发生在哪一端：货物进入目的地市场的前置义务归 D1 与 D2，从母国或第三国出境时的许可归 D3，路上运输归 D4，合同与知识产权归 D5，货款怎么收怎么汇归 D6。同一部法律只落一维，不因它同时带来两种后果就拆成两条。</div>' +
+      '<table class="tb" style="margin-top:8px"><thead><tr><th>维</th><th>计入本维</th><th>不记在本维</th></tr></thead><tbody>' +
+      [["D1", "进口关税与加征、原产地、强制认证与标签、生产者责任登记申报", "出口端许可归 D3，点名清单归 D2"],
+       ["D2", "制裁与实体清单、设备与品类准入禁令、外资与国家安全审查、数据本地化", "单纯税则与税率归 D1"],
+       ["D3", "出口管制法与两用物项清单、技术出口、加密物项、再出口与最低含量规则", "进口关税归 D1，进口准入禁令归 D2"],
+       ["D4", "危险品运输、港口与航线、旺季附加费与码头操作费", "关税率与许可证分别归 D1 与 D3"],
+       ["D5", "合同与仲裁、知识产权边境保护、商标与专利", "罚款金额按被罚的那条义务归维"],
+       ["D6", "外汇与结算、预提税、投资准入与税务", "关税归 D1，不带进本维"]].map((r) =>
+        "<tr><td><b>" + r[0] + "</b> " + esc(DIM[r[0]].n) + "</td><td class='muted'>" + esc(r[1]) +
+        "</td><td class='muted'>" + esc(r[2]) + "</td></tr>").join("") +
+      "</tbody></table>" +
+      '<div class="note" style="margin-top:7px">同一法律工具不拆维度：232 条款下的钢铝铜、汽车、半导体、多晶硅同在 D1；实体清单与含清单实体组件、路由器与无人机类别禁令、§889 清单同在 D2，出口侧的许可留在 D3。</div>' +
+
+      '<div class="card-h" style="margin-top:12px"><b>一条规则的分值怎么定</b><span>SEVERITY</span></div>' +
+      '<div class="note">规则分值是 0 至 100 的粗判，看三件事：法律后果有多硬、触发有多确定、补救成本有多高。不按税率高低排，也不按行业杀伤力排，所以同一条 232 条款下，钢铝铜 75 分与半导体 45 分差在后果与补救，不差在 50% 与 25%。分值只用于维度合成与排序，任一分值都不构成对具体交易的判断，个案触发走企业页的品类、属性与清单开关。</div>' +
+      '<div class="note" style="margin-top:6px">分值五段：90 至 100 为禁止性后果，清单点名与类别禁令；70 至 89 为高额附加成本或强审批；40 至 69 为登记、申报与常规认证；20 至 39 为成本项或已期满措施；20 以下只作记录备查。</div>' +
+      '<table class="tb" style="margin-top:8px"><thead><tr><th>档位</th><th>区间</th><th>对应动作</th></tr></thead><tbody>' +
+      S.cfg.bands.map((b, i) => "<tr><td><b style='color:" + b.color + "'>" + b.name + "</b></td><td class='mono'>" +
+        b.lo + "–" + b.hi + "</td><td class='muted'>" + esc([
+          "变更型号或新增市场前先取得许可，或先落替代供应方案",
+          "申报、认证与合同条款在首单前跑完，不压到出货前",
+          "纳入季度复核，随公报与新规更新",
+          "年度复核一次，随年报口径核对",
+          "留档备查，不进当期行动清单"][i]) + "</td></tr>").join("") +
+      "</tbody></table>" +
+      '<div class="note" style="margin-top:7px">动作建议按综合分所在档位给，不按单一维度；国别页与榜单用绝对区间，地图页按当期分位切档，两套口径只影响配色，不改分数。</div>' +
+
+      '<div class="card-h" style="margin-top:12px"><b>版本与溯源</b><span>PROVENANCE</span></div>' +
+      '<div class="note">规则库 v' + esc(S.rules.version) + "，快照日 " + esc((S.snap.meta || {}).snapshot || "—") +
+      "。快照日是管道运行日，不是逐条复核日；逐条复核按库版本记录在 rule_note，不冒充每条都有当日核验。" +
+      "溯源分三档：<b>" + lv.direct + "</b> 条核到条号并给直链，<b>" + lv.homepage + "</b> 条只到官方法域入口页并在页面标注未核到条号，<b>" +
+      lv.none + "</b> 条无公开链接（港口旺季附加费与码头操作费无统一法定文本）。</div></div>" +
+
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>' + rules.length + ' 条元规则</b><span>RULE BOOK</span>' +
       '<span class="sp"></span><span class="nh">' + Object.keys(byJur).map((k) => k + " " + byJur[k]).join(" · ") + "</span></div>" +
       '<div class="scroll-y" style="max-height:420px"><table class="tb rule-tb"><thead><tr><th>编号</th><th>名称</th><th>法域</th><th>维</th>' +
@@ -3151,7 +3188,7 @@ function renderMethod() {
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>口径与免责</b><span>NOTES</span></div>' +
       '<div class="note"><ul>' +
       "<li>191 关境按 A 层 81 与 B 层 110 分层，含中国大陆；六维只算目的地口径，母国出口侧 13 条规则按 15% 混合进综合分</li>" +
-      "<li>命中条目 1002 条为国家与规则的对应关系条数，不是法规数量；母国规则在每个关境重复出现，统计时只计一次</li>" +
+      "<li>命中条目按国家与规则的对应关系逐条计，不是法规数量；母国规则在每个关境重复出现，统计时只计一次</li>" +
       "<li>指标观测缺值时不上报估算值，该维留空并进待精算清单</li>" +
       "<li>原产地规则统一以 HS 8517.62（路由器）为代表品目，只对核到逐字条款的协定打分</li>" +
       "<li>预提税（F-03）已完成取数但未进综合分：它是成本项不是障碍项，叠加最不利项定底会把发达国家 D6 整体顶高</li>" +
