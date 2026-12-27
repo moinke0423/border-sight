@@ -21,7 +21,19 @@ def hit_count(snap):
     return sum(1 for c in rows for h in (c.get("hits") or []) if not h.get("home"))
 
 
-def point(snap, rules, fr_n, is_today):
+def auto_rows():
+    """自动累积的规则（ePing 通报、联邦公报、官报引擎），与首页 cntN 同源。"""
+    rows = []
+    for fn in ("eping_rules.json", "fedreg_rules.json", "auto_rules.json"):
+        p = os.path.join(DATA, fn)
+        if not os.path.exists(p):
+            continue
+        j = json.load(io.open(p, encoding="utf-8"))
+        rows.extend(j.get("rules") or [] if isinstance(j, dict) else j)
+    return rows
+
+
+def point(snap, rules, autos, is_today):
     """一条日快照 -> 四个 KPI 的真实值。"""
     idx = snap.get("index") or {}
     rows = snap["countries"]
@@ -36,14 +48,21 @@ def point(snap, rules, fr_n, is_today):
     # 六维齐全：index 里记的已评分国家数
     complete = idx.get("n_scored") or 0
 
-    # 本周异动：截至当日往前 7 天内生效的法条 + 当日公报线索（仅当日有抓取）
+    # 本周异动：近 7 日窗口内「新生效的规则 + 新分发的通报」，与首页同一口径。
+    # 以前这里只数手写规则的生效日、还额外把当日联邦公报候选加进来，
+    # 与首页算出来的 10 条对不上，才会出现「本周异动 10 / 本周新增 +0」。
     lo = shift(day, -7)
     fresh = 0
     for r in rules.get("rules", []):
         ef = r.get("effective_from")
-        if ef and lo < str(ef) <= day:
+        if ef and not r.get("auto") and lo < str(ef) <= day:
             fresh += 1
-    moves = fresh + (fr_n if is_today else 0)
+    auto_fresh = 0
+    for r in autos:
+        dt = r.get("distributed") or r.get("published_at") or ""
+        if dt and lo < str(dt)[:10] <= day:
+            auto_fresh += 1
+    moves = fresh + auto_fresh
 
     return {
         "date": day,
@@ -65,18 +84,18 @@ def shift(day, n):
 
 def main():
     rules = json.load(io.open(os.path.join(DATA, "rules_meta.json"), encoding="utf-8"))
+    autos = auto_rows()
     fr = json.load(io.open(os.path.join(DATA, "fr_watch.json"), encoding="utf-8"))
-    fr_n = fr.get("count") or 0
     today = fr.get("day") or ""
 
     pts = {}
     for f in glob.glob(os.path.join(DATA, "snapshot", "*.json")):
         snap = json.load(io.open(f, encoding="utf-8"))
-        p = point(snap, rules, fr_n, snap["meta"]["snapshot"].replace(".", "-") == today)
+        p = point(snap, rules, autos, snap["meta"]["snapshot"].replace(".", "-") == today)
         pts[p["date"]] = p
 
     cur = json.load(io.open(os.path.join(DATA, "snapshot.json"), encoding="utf-8"))
-    p = point(cur, rules, fr_n, True)
+    p = point(cur, rules, autos, True)
     pts[p["date"]] = p
 
     series = [pts[k] for k in sorted(pts)]

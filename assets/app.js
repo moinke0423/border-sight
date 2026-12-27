@@ -950,8 +950,12 @@ function renderOverview() {
           '<div class="kpi-side">' + sparkline(hasSeries("complete") ? ser("complete") : [idx.n_scored, idx.n_scored], "#C9A6FF") + '</div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
+      /* 本周新增就是这张卡本身的窗口值：近 7 日新生效 + 通报入库。
+         以前拿它去和 7 天前的快照相减，可 history 里的 moves 是滚动窗口值（不是累积量），
+         相减没有意义，还会出现「本周异动 10 条、本周新增 +0」的自相矛盾。 */
       '<div class="card kpi k4"><div class="kpi-lab">本周异动 <span class="badge b4">' + esc(chgDay) + '</span>' +
-        '<span class="sp"></span>' + dlPlus("moves") + '</div>' +
+        '<span class="sp"></span><span class="kpi-delta" title="近 7 日窗口内新增：新生效 ' + cntW +
+        ' 条 + 通报入库 ' + cntN + ' 条"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d">新生效 ' + cntW + ' · 通报入库 ' + cntN + '</div></div>' +
