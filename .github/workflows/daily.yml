@@ -34,11 +34,40 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: pip install --retries 5 --timeout 60 requests lxml pdfplumber
+      - run: pip install --retries 5 --timeout 60 requests lxml pdfplumber pypdf
+
+      - name: 自动新增法规条目统计
+        run: |
+          python - <<'PY'
+          import json, os
+          for p in ["data/auto_rules.json", "data/fedreg_rules.json", "data/eping_rules.json"]:
+              if os.path.exists(p):
+                  d = json.load(open(p, encoding="utf-8"))
+                  print("%s: %d 条自动入库规则" % (p, len(d.get("rules", []))))
+              else:
+                  print("%s: 尚未生成" % p)
+          PY
 
       # 单源失败不算整轮失败（fetch 会沿用上次成功值），只有全源都取不到才返回非零
       - name: 跑管道（抓取→解析→比对→编译→重算→发布）
         run: python pipe/run_all.py
+
+      - name: 当日自动新增法规条目核对
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+          day = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d")
+          p = "data/raw/%s/auto_compiled.json" % day
+          if os.path.exists(p):
+              d = json.load(open(p, encoding="utf-8"))
+              print("当日官报自动条目化：候选源统计 %s，新增 %d 条，held %d 条" % (
+                  d.get("stats"), d.get("new_count", 0), d.get("held_today", 0)))
+          snap = json.load(open("data/snapshot.json", encoding="utf-8"))
+          print("自动入库规则总数 %s，分路 %s" % (
+              snap.get("meta", {}).get("auto_rule_count"),
+              snap.get("meta", {}).get("auto_rule_breakdown")))
+          PY
 
       - name: 提交当天快照
         run: |

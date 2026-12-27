@@ -28,6 +28,7 @@ STEPS = [
     ("compile", "编译"),
     ("compile_eping", "通报编译"),
     ("fedreg_daily", "联邦公报多维日更"),
+    ("auto_ingest", "官报自动条目化"),
     ("score", "重算"),
     ("publish", "发布"),
     ("watch_fr", "联邦公报"),

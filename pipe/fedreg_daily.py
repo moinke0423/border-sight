@@ -153,9 +153,18 @@ THEME = [
     ("section 301", "301 调查行动"),
 ]
 
-RUBRIC_TEXT = ("按日更公告计：只发布、未给生效安排 30 分；已给生效日 40 分（替代 30）；"
-               "含合格评定、认证、标签 +10；含 3C 强制项（无线电、电池、能效、EMC、网络安全）+10；"
-               "含禁止、限值或处罚 +10；封顶 70。同族只取最高一条。")
+RUBRIC_TEXT = ("v5.02 锚点自动折分：优惠/豁免/减免 0-20｜基准关税 20｜认证准入 45｜"
+               "许可审批/出口管制 55-60｜投资审查 60｜反倾销与保障措施 70｜制裁禁运 90-100｜"
+               "其他合规义务 30。同族只取最高一条；仅收官方公报原文。")
+
+OBLIGATION_ZH = {
+    "D1": "中国3C企业向美国出口相关产品时，须按该联邦公报措施承担关税、税则归类、原产地或反倾销/保障措施项下的申报与税款义务。",
+    "D2": "中国3C企业进入美国市场或在美设厂时，须遵守该措施下的制裁、投资审查或供应链安全要求，必要时申报并取得批准。",
+    "D3": "中国3C企业向美国出口或再出口受控物项与技术时，须按 EAR 等规定申请出口许可并履行最终用户核查。",
+    "D4": "中国3C企业向美国发货时，须按 CBP 清关、舱单、低值货物或危险品运输要求提交单证并完成交付。",
+    "D5": "中国3C企业在美国销售产品时，须满足 CPSC 产品安全、召回、质保或标签要求并承担相应责任。",
+    "D6": "中国3C企业在美经营或跨境收付款时，须按税务、关税利息或结算规则办理申报与缴纳。",
+}
 
 
 def get(url, tries=3):
@@ -219,25 +228,26 @@ def dim_of(it, dflt):
 
 
 def severity_of(it):
+    """v5.02 锚点驱动：先判减免（不得记高分），再判制裁、贸易救济、许可、认证。"""
     t = txt_of(it)
-    eif = (it.get("effective_on") or "").strip()
-    sev, why = (40, "已给生效日 40") if eif else (30, "只发布、未给生效安排 30")
-    add = []
+    if any(k in t for k in ["exclusion", "exempt", "waiver", "refund", "duty-free",
+                            "product exclusion"]):
+        return "exemption", 10, "优惠/豁免/减免 10"
+    if any(k in t for k in ["entity list", "embargo", "sanction", "ofac"]):
+        return "sanction", 90, "制裁禁运/实体清单 90"
+    if any(k in t for k in ["anti-dumping", "countervailing", "safeguard",
+                            "section 301", "section 232"]):
+        return "tariff", 70, "反倾销/保障/301/232 措施 70"
+    if any(k in t for k in ["foreign investment", "investment review", "cfius"]):
+        return "license", 60, "投资审查 60"
+    if any(k in t for k in [x for _, kws in DIM_OVERRIDE if _ == "D3" for x in kws]):
+        return "license", 58, "出口管制/许可审批 58"
     if any(k in t for k in ["certification", "labeling", "labelling", "conformity",
-                            "test procedure", "accreditation"]):
-        sev += 10
-        add.append("合格评定 +10")
-    if any(k in t for k in ["wireless", "radio frequency", "battery", "lithium",
-                            "energy efficiency", "energy conservation", "electromagnetic",
-                            "cybersecurity", "encryption", "device", "equipment"]):
-        sev += 10
-        add.append("3C 强制项 +10")
-    if any(k in t for k in ["prohibit", "prohibition", "limit", "threshold", "penalty",
-                            "embargo", "ban "]):
-        sev += 10
-        add.append("禁止或限值 +10")
-    sev = min(70, sev)
-    return sev, "；".join([why] + add)
+                            "test procedure", "accreditation", "equipment authorization"]):
+        return "cert", 45, "认证准入/合格评定 45"
+    if any(k in t for k in ["tariff", "duty", "duties", "harmonized tariff"]):
+        return "tariff", 20, "基准关税/税则 20"
+    return "obligation", 30, "其他合规义务 30"
 
 
 def kind_zh(it):
@@ -263,7 +273,9 @@ def main():
     dfrom = "2026-09-01"
     if "--from" in argv:
         dfrom = argv[argv.index("--from") + 1]
-    write = "--write" in argv
+    # 日更默认写回：以前只有显式 --write 才落盘，run_all 直接调 main() 导致
+    # 联邦公报每天抓了却不更新 data/fedreg_rules.json（2026-12-27 修复）
+    write = "--dry" not in argv or "--write" in argv
 
     raw = {}
     for slug, (jur, dflt, ag) in AGENCIES.items():
@@ -283,7 +295,7 @@ def main():
             if not ok:
                 continue
             d, dh = dim_of(it, dflt)
-            sev, sw = severity_of(it)
+            action, sev, sw = severity_of(it)
             # 联邦公报会提前两天把「预定发布」的文件放上接口。日期尚未到达的条目不进时间轴，
             # 免得「最近生效」里出现 12.28 这种未来日期；到期当天管道再抓，自然补上。
             if (it.get("publication_date") or "")[:10] > time.strftime("%Y-%m-%d"):
@@ -294,7 +306,7 @@ def main():
                 "abstract": re.sub(r"\s+", " ", (it.get("abstract") or "")).strip()[:600],
                 "source": it.get("html_url"),
                 "symbol": it.get("citation") or ("FR " + (it.get("document_number") or "")),
-                "agencies": ag, "jur": jur, "dim": d,
+                "agencies": ag, "jur": jur, "dim": d, "action": action,
                 "dim_basis": ("原文含 " + dh) if dh else "机构默认",
                 "kind": kind_zh(it),
                 "published": (it.get("publication_date") or "")[:10],
@@ -316,6 +328,22 @@ def main():
             if r["severity"] > m["severity"]:
                 m["severity"] = r["severity"]
                 m["sev_why"] = r["sev_why"]
+                m["action"] = r["action"]
+
+    # family 对齐库内：同一部法必须复用 rules_meta 的 source_family
+    meta_fams = set()
+    meta_p = os.path.join(ROOT, "data", "rules_meta.json")
+    if os.path.exists(meta_p):
+        try:
+            meta_fams = {r.get("source_family") or r.get("family") for r in
+                         json.load(open(meta_p, encoding="utf-8")).get("rules", [])}
+        except Exception:
+            meta_fams = set()
+    fam_hints = [("entity list", "EAR Supp.4 Part744"), ("export administration", "US-EAR-CCL"),
+                 ("section 301", "USTR 301 List4A"), ("section 232", "Procl. 232"),
+                 ("covered list", "FCC Covered List 2025-12-22（DA 25-1086）"),
+                 ("de minimis", "US-LOWVALUE"), ("button cell", "US-CPSC-BUTTON")]
+    fam_hints = [(k, v) for k, v in fam_hints if v in meta_fams]
 
     out = []
     for k in order:
@@ -325,18 +353,27 @@ def main():
         if m["n_pieces"] > 1:
             sym = "%s 等 %d 件" % (m["symbol"], m["n_pieces"])
         uid = "FR-%s" % (m["docs"][0] if m["n_pieces"] == 1 else "P-" + m["docs"][0])
+        low = (m["title"] + " " + m["abstract"]).lower()
+        fam = next((v for k2, v in fam_hints if k2 in low), "FEDREG-%s-%s" % (m["jur"], m["dim"]))
+        t_blob = (m["title"] + " " + m["abstract"]).lower()
+        cond = any(w in t_blob for w in ("entity list", "covered list", "dual-use", "military",
+                                         "nuclear", "threshold", "specified"))
+        eif = m["effective_from"]
         out.append({
             "id": uid, "uid": uid, "name": name,
             "title_en": m["title"], "symbol": sym,
-            "jur": m["jur"], "dim": m["dim"], "action": "tech_reg",
+            "jur": m["jur"], "dim": m["dim"], "action": m["action"],
             "severity": m["severity"],
-            "family": "FEDREG-%s-%s" % (m["jur"], m["dim"]),
-            "basis": "%s｜%s｜%s｜折分依据：%s" % (
-                sym, m["agencies"], m["kind"], m["sev_why"]),
-            "source": m["source"], "effective_from": m["effective_from"],
+            "family": fam,
+            "obligation": OBLIGATION_ZH.get(m["dim"], ""),
+            "basis": "%s｜%s｜%s｜%s｜折分依据：%s" % (
+                OBLIGATION_ZH.get(m["dim"], ""), sym, m["agencies"], m["kind"], m["sev_why"]),
+            "source": m["source"], "effective_from": eif,
+            "date_basis": "legal" if eif else "official-page",
             "distributed": m["published"],
-            "status": ("待生效" if (m["effective_from"] and m["effective_from"] > time.strftime("%Y-%m-%d")) else "已生效"),
-            "role": "dest", "source_level": "direct", "severity_rubric": RUBRIC_TEXT,
+            "status": ("not-yet" if (eif and eif > time.strftime("%Y-%m-%d")) else "in-force"),
+            "role": "dest", "cond": cond,
+            "source_level": "direct", "severity_rubric": RUBRIC_TEXT,
             "scope_countries": ["美国"], "area": "", "auto": True,
             "agencies": m["agencies"], "n_pieces": m["n_pieces"],
             "dim_basis": m["dim_basis"],

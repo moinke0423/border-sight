@@ -465,16 +465,24 @@ def main():
             why += "；维度分流 %s（原文含 %s）" % (dim, dim_hit)
         # 中文标题只做「成员 + 品类 + 文书类型」的词面组合，英文原题进 title_en，
         # 通报号单列 symbol —— 中外双语都在，标题不再是看不懂的一串编号。
+        cond = any(w in txt for w in ("dual-use", "military", "nuclear", "threshold",
+                                      "specific use", "by product parameters"))
+        obligation_zh = ("中国3C企业向%s出口相关产品时，须满足该通报对应的技术法规、合格评定、"
+                         "标签或产品安全要求并完成相应申报。" % ((m or {}).get("zh") or jur or "目标关境"))
         rules.append({
             "id": rid, "name": zh_title((m or {}).get("zh"), it),
             "title_en": title, "symbol": sym,
             "jur": jur or "", "dim": dim, "action": "tech_reg", "severity": sev,
-            "family": fam, "basis": "%s｜%s｜%s｜折分依据：%s" % (
-                sym, it.get("area") or "", title[:120], why),
-            "source": url, "effective_from": eif or "", "distributed": it.get("distributed"),
+            "family": fam, "obligation": obligation_zh,
+            "basis": "%s｜%s｜%s｜%s｜折分依据：%s" % (
+                obligation_zh, sym, it.get("area") or "", title[:120], why),
+            "source": url, "effective_from": eif or "",
+            "date_basis": "legal" if eif else "official-page",
+            "distributed": it.get("distributed"),
             # 只有「有拟生效日且未到」才叫待生效；其余按已计入当期处理，不再有第三种状态
             "status": ("待生效" if (eif and eif > day_name) else "已生效"),
-            "role": "dest", "source_level": "direct", "severity_rubric": RUBRIC_TEXT,
+            "role": "dest", "cond": cond,
+            "source_level": "direct", "severity_rubric": RUBRIC_TEXT,
             "scope_countries": countries, "uid": uid, "area": it.get("area"),
         })
         if eif and eif > day_name:

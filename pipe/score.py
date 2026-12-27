@@ -136,21 +136,23 @@ def main():
     rules_meta = {r["id"]: r for r in meta["rules"]}
     # WTO 通报规则（compile_eping 产出）并入手工规则库：命中、生效日门控、待生效展示走同一套逻辑。
     # 通报不是平台手写的规则，规则对象带 severity_rubric 与 from_rule，逐条可回溯到通报原文。
+    ep_store_p = ROOT / "data" / "eping_rules.json"
+    ep_store_count = len(load(ep_store_p).get("rules", [])) if ep_store_p.exists() else 0
     ep = RAW / day / "eping_compiled.json"
+    ep_data = load(ep) if ep.exists() else {"rules": [], "hits": []}
     if ep.exists():
-        e = load(ep)
-        for r in e.get("rules", []):
+        for r in ep_data.get("rules", []):
             rules_meta[r["id"]] = r
-        comp["hits"] = list(comp.get("hits", [])) + list(e.get("hits", []))
+        comp["hits"] = list(comp.get("hits", [])) + list(ep_data.get("hits", []))
     # 美国联邦公报多维日更（BIS/FCC/CPSC/CBP/USTR/DOE）：同构规则，同样进分。
     # 只挂美国目的地——这些是美国国内法，只约束进入美国的产品，不往别国叠。
     fr = ROOT / "data" / "fedreg_rules.json"
+    fr_data = load(fr) if fr.exists() else {"rules": []}
     if fr.exists():
-        f = load(fr)
-        sup = {r["supersedes"] for r in f.get("rules", []) if r.get("supersedes")}
+        sup = {r["supersedes"] for r in fr_data.get("rules", []) if r.get("supersedes")}
         if sup:
             comp["hits"] = [h for h in comp["hits"] if h["rule"] not in sup]
-        for r in f.get("rules", []):
+        for r in fr_data.get("rules", []):
             rules_meta[r["id"]] = r
             comp["hits"].append({
                 "rule": r["id"], "name": r.get("name", ""), "dim": r.get("dim", "D1"),
@@ -160,8 +162,21 @@ def main():
                 "basis": r.get("basis", ""),
                 "scope_countries": r.get("scope_countries") or ["美国"],
                 "n_scope": 1, "jur": r.get("jur", "US"), "country": "美国",
-                "source": r.get("source"), "evidence": [],
-            })
+            "source": r.get("source"), "evidence": [],
+        })
+    # 通用官报自动条目化（auto_ingest.py）：跨日累积规则库 + 当日命中，
+    # 与静态 rules_meta 同构，施行日门控与同族去重走同一套逻辑。
+    # 这样各官报新法无需人工成批补录即可自动进入评分数据库。
+    au = ROOT / "data" / "auto_rules.json"
+    auto_rules = []
+    if au.exists():
+        a = load(au)
+        auto_rules = a.get("rules", [])
+        for r in auto_rules:
+            rules_meta[r["id"]] = r
+    ac = RAW / day / "auto_compiled.json"
+    if ac.exists():
+        comp["hits"] = list(comp.get("hits", [])) + list(load(ac).get("hits", []))
     hits_active, hits_future = [], []
     for h in comp["hits"]:
         r = rules_meta.get(h["rule"]) or {}
@@ -342,6 +357,12 @@ def main():
         "home_mix": HOME_MIX,
         "home_rule_count": len(home_hits),
         "cond_cap": COND_CAP,
+        "auto_rule_count": len(auto_rules) + len(fr_data.get("rules", [])) + ep_store_count,
+        "auto_rule_breakdown": {
+            "auto_ingest": len(auto_rules),
+            "fedreg_daily": len(fr_data.get("rules", [])),
+            "eping_daily": ep_store_count,
+        },
         "global": {
             "score": g,
             "method": "等权，出口额权重待导入后替换",

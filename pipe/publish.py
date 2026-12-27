@@ -53,6 +53,8 @@ def main():
             "generated_at": now,
             "rule_version": scores["rule_version"],
             "days_of_pipeline": len(days),
+            "auto_rule_count": scores.get("auto_rule_count", 0),
+            "auto_rule_breakdown": scores.get("auto_rule_breakdown", {}),
         },
         "index": {
             "global": scores["global"]["score"],
