@@ -2430,3 +2430,6 @@ b, strong { font-weight: 600; }
   font-style: normal; font-size: 8px; line-height: 1; margin-left: 1px;
   vertical-align: 1px; color: #7BD2F0; opacity: .8;
 }
+
+/* v5.51 左列确实没有发布日的未生效条目：用一枚灰破折号占位，不拿生效日顶替 */
+.tl-l .tk-none { color: rgba(255, 255, 255, .32); font-weight: 400; }

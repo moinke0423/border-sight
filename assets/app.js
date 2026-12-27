@@ -209,6 +209,8 @@ function patchMovesCard() {
   if (sub) sub.textContent = "新生效 " + cntW + " · 通报入库 " + cntN;
   if (dlt) dlt.textContent = "+" + moves;
   if (tip) tip.setAttribute("title", "近 7 日窗口内新增：新生效 " + cntW + " 条 + 通报入库 " + cntN + " 条");
+  const ew = document.getElementById("effWeek");
+  if (ew) ew.textContent = moves;
 }
 
 /* 数据到齐后只补画缺的部分：首页重填时间线与规则条数，其余页标记待重绘 */
@@ -912,7 +914,7 @@ function mapNote() { return ""; }
    day / updated_at / counts 全部来自 data/changelog.json，不另造时间。
    每日新增单列并标黄（数字用 .ef-num 强调），公报条数不再写在抓取行里：
    公报线索本身就在下面的列表里，写在这里只是噪音。 */
-function effMeta(cnt, chg) {
+function effMeta(cnt, chg, weekN) {
   chg = chg || {};
   const day = (chg.day || "").slice(5).replace("-", ".");
   const at = (chg.updated_at || "").slice(11, 16);
@@ -921,12 +923,14 @@ function effMeta(cnt, chg) {
      不写「入档 N」，也不写分发区间与规则总数——那些是抓取过程量，不是用户要看的结果。 */
   const TODAY = new Date().toLocaleDateString("sv-SE");
   const from = new Date(Date.now() - 6 * 864e5).toLocaleDateString("sv-SE");
-  const week = ((S.rules && S.rules.rules) || []).filter((r) => {
+  /* 与第 4 张 KPI 卡同一口径（近 7 日新生效 + 通报入库），由调用方直接传入，
+     避免这里再算一遍算出 0 与「本周异动 10 条」自相矛盾。 */
+  const week = weekN != null ? weekN : ((S.rules && S.rules.rules) || []).filter((r) => {
     const d = String((r.auto ? r.distributed : (r.effective_from || r.distributed)) || "").slice(0, 10);
     return d && d >= from && d <= TODAY;
   }).length;
   return '<div class="eff-meta"><span class="ef-dot"></span><span>抓取 <b>' + esc(day) + " " + esc(at) +
-    '</b> · 本周新增 <b class="ef-num">' + week + "</b></span></div>";
+    '</b> · 本周新增 <b class="ef-num" id="effWeek">' + week + "</b></span></div>";
 }
 
 /* 联邦公报当日线索：只做展示，明写「未计入算分」 */
@@ -1097,7 +1101,7 @@ function renderOverview() {
       '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
         '<span class="nh">点击跳原文 · 黄字为该条的合规负担强度（10–90 分，越高越严）</span></div>' +
-        effMeta(cnt, chg) +
+        effMeta(cnt, chg, moves) +
         '<div class="tl" id="effList"></div>' +
       '</div>' +
     "</div>";
@@ -1353,17 +1357,16 @@ function todayTimeline(limit) {
     const meta = '<u class="mt">' + (m0 ? '<span class="m0">' + esc(m0) + '</span><span class="sep">·</span>' : "") +
       '<span class="m1">' + esc(dk) + " " + esc((DIM[dk] || {}).n || "") + '</span><span class="sep">·</span>' +
       '<span class="m2">' + m2 + "</span></u>";
-    /* 左列日期统一写「发布日 / 通报日」：这是这一栏的口径，不能拿生效日顶替。
-       规则库确实收不到发布日的（多为只有施行日的旧法条），才退回生效日，
-       并在后面挂一个极小的「生」字标，让读者一眼分清这一格到底是哪一天。 */
-    const hasPub = !!(r.distributed || r.published_at);
-    const tk = hasPub ? it.k : (eif || it.k);
-    const tkEff = !hasPub && !!eif;
+    /* 左列日期口径：已生效的写生效日，还没生效的写发布/通报日。
+       未生效又确实收不到发布日的，留一个破折号，不拿生效日顶替。 */
+    const pub = String(r.distributed || r.published_at || "").slice(0, 10);
+    const tk = (eif && !eifFut) ? eif : pub;
+    const tkEmpty = !tk;
     /* 只写月日（MM.DD），不再带年份 */
     const t = tk
       ? tk.slice(5, 7) + "." + tk.slice(8, 10)
-      : "";
-    const tm = esc(t) + (tkEff ? '<i class="tk-e">生</i>' : "");
+      : "—";
+    const tm = '<span class="' + (tkEmpty ? "tk-none" : "") + '">' + esc(t) + "</span>";
     const head = r.source
       ? '<a class="tl-i tl-rl" href="' + esc(r.source) + '" target="_blank" rel="noopener" title="' + tip + '">'
       : '<div class="tl-i tl-rl" title="' + tip + '">';
