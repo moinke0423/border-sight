@@ -52,7 +52,9 @@ document.addEventListener("error", function (e) {
 const DATA_V = new Date().toISOString().slice(0, 10).replace(/-/g, "");
 async function jget(p) {
   const u = p + (p.indexOf("?") >= 0 ? "&" : "?") + "v=" + DATA_V;
-  const r = await fetch(u, { cache: "no-cache" });
+  /* 不再用 no-cache 强制回源：URL 已经带当天版本号（v=YYYYMMDD），日期一变就是新地址，
+     同一天再打开直接命中浏览器与 CDN 缓存，不会每次都把整份数据重新校验一遍。 */
+  const r = await fetch(u);
   if (!r.ok) throw new Error(p + " " + r.status);
   return r.json();
 }
