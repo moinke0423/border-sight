@@ -12,10 +12,12 @@ const DIM = {
 const DKEYS = ["D1", "D2", "D3", "D4", "D5", "D6"];
 const PAGE = {
   overview: ["总览", "OVERVIEW"], map: ["地图", "WORLD MAP"], country: ["国别", "COUNTRY"],
-  enterprise: ["企业", "ENTERPRISE"], trend: ["趋势", "TREND"], search: ["检索", "SEARCH"],
-  method: ["方法", "METHOD"], data: ["数据", "DATA"],
-  calendar: ["日历", "CALENDAR"], report: ["报告", "REPORT"],
+  enterprise: ["企业", "ENTERPRISE"], time: ["时间", "TIME"], search: ["检索", "SEARCH"],
+  methoddata: ["方法与数据", "METHOD & DATA"], report: ["报告", "REPORT"],
 };
+/* 旧页合并进来的跳转表：趋势与日历并成「时间」，方法与数据并成「方法与数据」。
+   旧链接（#trend / #calendar / #method / #data）一律落到新页，不做 404 式空页。 */
+const PAGE_ALIAS = { trend: "time", calendar: "time", method: "methoddata", data: "methoddata" };
 
 const S = { snap: null, paths: {}, dots: {}, iso: {}, prod: null, cfg: null, rules: null, health: null, chg: null, flags: {}, measures: {}, evidence: null };
 const $ = (s) => document.querySelector(s);
@@ -200,14 +202,18 @@ function bindMapZoom() {
   /* 滚轮直接缩放：鼠标放在地图上，向上滚放大、向下滚缩小，不必按 Ctrl。
      只认纵向滚动，触摸板的横向滑动仍然交还给页面。 */
   document.addEventListener("wheel", (e) => {
+    /* 先判断指针是不是落在地图上：不在就直接交还页面滚动。
+       这里刻意只用最便宜的一次 closest 判断，不取 rect、不读布局——
+       以前每滚动一次都要走一遍 getBoundingClientRect（同步布局），在没有地图的页面上
+       这是纯浪费，页面一滚就卡；而且有时 pickSvg 返回 null 还会在这里抛异常。 */
+    const wrap0 = e.target && e.target.closest ? e.target.closest(".map-wrap") : null;
+    if (!wrap0 || wrap0.dataset.fixed) return;
     const svg = pickSvg(e.target);
-    const wrap = svg.closest(".map-wrap");
-    if (wrap) {
-      wrap.classList.add("zooming");
-      clearTimeout(wrap.__zT);
-      wrap.__zT = setTimeout(() => wrap.classList.remove("zooming"), 260);
-    }
     if (!svg) return;
+    const wrap = wrap0;
+    wrap.classList.add("zooming");
+    clearTimeout(wrap.__zT);
+    wrap.__zT = setTimeout(() => wrap.classList.remove("zooming"), 260);
     if (!e.deltaY) return;
     const st0 = get(svg);
     /* 已经是原始比例还继续往下滚，说明用户想滚页面，交还给浏览器 */
@@ -301,6 +307,7 @@ function bindNav() {
 
 function route() {
   let p = (location.hash || "#overview").slice(1).split("/")[0];
+  if (PAGE_ALIAS[p]) p = PAGE_ALIAS[p];
   if (!PAGE[p]) p = "overview";
   document.querySelectorAll(".nav-item").forEach((a) => a.classList.toggle("active", a.dataset.page === p));
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + p));
@@ -325,11 +332,9 @@ const RENDERERS = {
   map: () => renderMapPage(),
   country: () => renderCountryPage(),
   enterprise: () => renderEnterprise(),
-  trend: () => renderTrend(),
+  time: () => renderTime(),
   search: () => renderSearch(),
-  method: () => renderMethod(),
-  data: () => renderDataPage(),
-  calendar: () => renderCalendar(),
+  methoddata: () => renderMethodData(),
   report: () => renderReport(),
 };
 
@@ -382,11 +387,12 @@ function radarSVG(vals, size, showLabels) {
     '<stop offset="0%" stop-color="#A8F2DE" stop-opacity=".34"/><stop offset="64%" stop-color="#5FD5BE" stop-opacity=".17"/>' +
     '<stop offset="100%" stop-color="#3FD9B0" stop-opacity=".07"/></radialGradient></defs>';
   g += '<polygon points="' + poly + '" fill="url(#rgF)" stroke="none"/>';
-  /* 六条边按两端平均分取档位色，形成多色闭环 */
+  /* 六条边取两端里较严（分更高）那一端的档位色：
+     同一张雷达上不会再出现「顶点标黄、连出去的边是青绿」这种第三种颜色，
+     边色、顶点色、右侧进度条色与地图图例同出一套 BAND_COLOR。 */
   DKEYS.forEach((k, i) => {
     const a = ring[i], b = ring[(i + 1) % n];
-    const mid = (valsArr[i] + valsArr[(i + 1) % n]) / 2;
-    const c = dimHeat(mid);
+    const c = dimHeat(Math.max(valsArr[i], valsArr[(i + 1) % n]));
     g += '<line x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) +
       '" y2="' + b[1].toFixed(1) + '" stroke="' + c + '" stroke-width="1.7" stroke-linecap="round" ' +
       'style="filter:drop-shadow(0 0 5px ' + c + 'cc)"/>';
@@ -496,6 +502,57 @@ function tintDark(hex, w, base) {
     .map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
 }
 
+/* 单国填充色：地图、图例、排序条、雷达共用 bandOf 一套五档，
+   这里只管把档位色落成 fill/stroke 参数，不再和深底做加权混合。 */
+function mapFillOf(c, metric) {
+  const mt = metric || "score";
+  if (!c) return { f: "#0D191D", s: "#3B525C", so: .22, sw: .45, on: false };
+  const v = mt === "score" ? c.score : c.dims[mt];
+  if (v == null) return { f: "#0E1B20", s: "#405864", so: .24, sw: .45, on: false };
+  const bd = bandOf(v);
+  const nm = bd.name, col = bd.color;
+  const so = nm === "极高" ? 1 : nm === "较高" ? .95 : nm === "中等" ? .88 : .90;
+  const sw = nm === "极高" ? 1.3 : nm === "较高" ? 1.2 : 1.1;
+  return { f: col, s: col, so: so, sw: sw, on: true, nm: nm };
+}
+
+/* 换维度时只改属性、不重建 570 条路径：
+   以前每点一次维度就把整幅 svg 的字符串重新拼一遍再塞回 DOM，光解析就要几百毫秒，
+   手感就是「地图页很卡」。属性级更新在同一帧内完成，还能保留缩放与拖动状态。 */
+function repaintMap(svg, metric) {
+  if (!svg) return;
+  const SW = { 0.45: 1, 1.1: 2, 1.2: 3, 1.3: 4 };
+  const gls = svg.querySelectorAll('path[data-gl="1"]');
+  const glBy = {};
+  for (let i = 0; i < gls.length; i += 1) {
+    const iso = gls[i].dataset.iso;
+    (glBy[iso] = glBy[iso] || []).push(gls[i]);
+  }
+  const paths = svg.querySelectorAll("path[data-iso]");
+  for (let i = 0; i < paths.length; i += 1) {
+    const el = paths[i];
+    if (el.dataset.gl === "1") continue;
+    const iso = el.dataset.iso;
+    const k = mapFillOf(S.byIso[iso], metric);
+    el.setAttribute("fill", k.f);
+    el.setAttribute("fill-opacity", ".52");
+    el.setAttribute("stroke", k.s);
+    el.setAttribute("stroke-opacity", String(k.so));
+    el.setAttribute("data-sw", "w" + (SW[k.sw] || 1));
+    const g = glBy[iso];
+    if (g) for (let j = 0; j < g.length; j += 1) g[j].setAttribute("stroke", k.s);
+  }
+  const dots = svg.querySelectorAll("circle[data-iso]");
+  for (let i = 0; i < dots.length; i += 1) {
+    const k = mapFillOf(S.byIso[dots[i].dataset.iso], metric);
+    dots[i].setAttribute("fill", k.s);
+    dots[i].setAttribute("fill-opacity", ".62");
+    dots[i].setAttribute("stroke", k.s);
+    dots[i].setAttribute("stroke-opacity", String(k.so));
+  }
+  svg.dataset.metric = metric || "score";
+}
+
 function mapHTML(opts) {
   opts = opts || {};
   const metric = opts.metric || "score";
@@ -541,17 +598,7 @@ function mapHTML(opts) {
     较低: [7, 22, 22], 极低: [6, 20, 15],
   };
   const SW_CODE = { 0.45: 1, 1.1: 2, 1.2: 3, 1.3: 4 };
-  const fillOf = (c) => {
-    if (!c) return { f: "#0D191D", s: "#3B525C", so: .22, sw: .45, on: false };
-    const v = metric === "score" ? c.score : c.dims[metric];
-    if (v == null) return { f: "#0E1B20", s: "#405864", so: .24, sw: .45, on: false };
-    const bd = qBand(v, metric);
-    const nm = bd.name, col = bd.color;
-    const w = nm === "极高" ? .34 : nm === "较高" ? .28 : nm === "中等" ? .24 : nm === "较低" ? .26 : .26;
-    const so = nm === "极高" ? 1 : nm === "较高" ? .95 : nm === "中等" ? .86 : .90;
-    const sw = nm === "极高" ? 1.30 : nm === "较高" ? 1.20 : 1.10;
-    return { f: tintDark(col, w, QBASE[nm]), s: col, so: so, sw: sw, on: true };
-  };
+  const fillOf = (c) => mapFillOf(c, metric);
 
   /* 两侧重复副本已按批注删除：整幅只画一份世界，拖动到边界外就是空海与经纬线。 */
   Object.keys(S.paths).forEach((iso3) => {
@@ -560,10 +607,10 @@ function mapHTML(opts) {
     const d = S.paths[iso3];
     if (k.on) {
       // 三层描边模拟霓虹光晕：最外极淡、中间半透、面层清晰
-      g += '<path class="gl" data-sw="g1" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-opacity=".085" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>' +
-           '<path class="gl" data-sw="g2" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-opacity=".22" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>';
+      g += '<path class="gl" data-sw="g1" data-gl="1" data-iso="' + iso3 + '" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-opacity=".085" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>' +
+           '<path class="gl" data-sw="g2" data-gl="1" data-iso="' + iso3 + '" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-opacity=".22" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>';
     }
-    g += '<path data-sw="w' + SW_CODE[k.sw] + '" d="' + d + '" fill="' + k.f + '" fill-opacity=".42" stroke="' + k.s +
+    g += '<path data-sw="w' + SW_CODE[k.sw] + '" d="' + d + '" fill="' + k.f + '" fill-opacity=".52" stroke="' + k.s +
       '" stroke-opacity="' + k.so + '" stroke-linecap="round" stroke-linejoin="round" data-iso="' + iso3 + '"' +
       (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
@@ -661,6 +708,22 @@ window.BS_BAND = bandOf;
 window.BS_MAC = BAND_MAC;
 const qBand = (v) => bandOf(v);
 
+/* 地图上没有独立评估数据的陆地：属地、争议区、极小块飞地。
+   悬停时给中文地名，不再显示 ISO 三字码；一句话说清为什么这块没有分。 */
+const ISO_CN = {
+  GRL: "格陵兰岛", PRI: "波多黎各", GUM: "关岛", MNP: "北马里亚纳群岛",
+  ASM: "美属萨摩亚", VIR: "美属维尔京群岛", FRO: "法罗群岛", ESH: "西撒哈拉",
+  NCL: "新喀里多尼亚", PYF: "法属波利尼西亚", GUF: "法属圭亚那", SXM: "荷属圣马丁",
+  ABW: "阿鲁巴", CUW: "库拉索", IMN: "马恩岛", JEY: "泽西岛", GGY: "根西岛",
+  ALA: "奥兰群岛", SJM: "斯瓦尔巴群岛", TKL: "托克劳", WLF: "瓦利斯和富图纳",
+  COK: "库克群岛", NIU: "纽埃", SHN: "圣赫勒拿", MSR: "蒙特塞拉特", AIA: "安圭拉",
+  BMU: "百慕大", CYM: "开曼群岛", TCA: "特克斯和凯科斯群岛", VGB: "英属维尔京群岛",
+  ATG: "安提瓜和巴布达", DMA: "多米尼克", KNA: "圣基茨和尼维斯", VCT: "圣文森特和格林纳丁斯",
+  MAF: "圣马丁（法属）", BLM: "圣巴泰勒米", SPM: "圣皮埃尔和密克隆", FLK: "福克兰群岛",
+  GIB: "直布罗陀", TWN: "中国台湾地区", HKG: "中国香港", MAC: "中国澳门",
+  PSE: "巴勒斯坦", XKX: "科索沃", SOL: "索马里兰", CYN: "北塞浦路斯",
+};
+
 /* 事件委托到 svg 根，一次绑定覆盖全部国家与圆点；
    tooltip 用 transform 移动，避免逐帧触发重排。 */
 function bindMap(root) {
@@ -680,9 +743,11 @@ function bindMap(root) {
     const iso = el.dataset.iso || "";
     const c = S.byName[el.dataset.c];
     if (!c) {
-      /* 没匹配到关境的陆地也要有话说：否则放大后只看到一块不上色的空白（图3 那片） */
+      /* 没匹配到关境的陆地也要有话说：写「这块地方的名字 + 一句为什么没有分」，
+         不再把 ISO 三字码和「未匹配 191 个关境」这种内部口径扔给用户看。 */
       if (cur !== "!" + iso) {
-        tp.innerHTML = "<b>" + esc(iso || "该区域") + "</b><br><span class='tipw'>未匹配 191 个关境，不参与分档与排名。</span>";
+        const nm = ISO_CN[iso] || iso || "该区域";
+        tp.innerHTML = "<b>" + esc(nm) + "</b><br><span class='tipw'>多为属地、争议区、极小块飞地，或只有轮廓没有独立评估数据。</span>";
         cur = "!" + iso;
       }
     } else if (cur !== c.country) {
@@ -842,6 +907,14 @@ function renderOverview() {
   const ser = (k) => H.map((p) => p[k]);
   const dl = (lab, val, tip) => '<span class="kpi-delta"' + (tip ? ' title="对比 ' + esc(tip) + ' 快照"' : "") +
     '><u>' + esc(lab) + '</u><b>' + esc(val) + '</b></span>';
+  /* 本周新增：只算「从零开始本周进了多少」，不再写「较上周 -2」这种负数环比。
+     口径 = 今天快照数与 7 天前快照数相减后取不小于零的部分，
+     没有增量就写 +0，不从上周基数里做减法，避免「本周异动 10 条 / 较上周 -2」自相矛盾。 */
+  const dlPlus = (k) => {
+    const d = nowP && baseP ? (nowP[k] || 0) - (baseP[k] || 0) : 0;
+    return '<span class="kpi-delta"' + (baseP ? ' title="对比 ' + esc(baseP.date) + ' 快照"' : "") +
+      '><u>本周新增</u><b>+' + Math.max(0, Math.round(d)) + '</b></span>';
+  };
   const dlt = (k) => (nowP && baseP ? sgn(nowP[k] - baseP[k]) : "—");
   const dTip = baseP ? baseP.date : "";
   const hasSeries = (k) => H.length > 1 && !ser(k).every((v) => v === ser(k)[0]);
@@ -849,7 +922,7 @@ function renderOverview() {
   const html =
     '<div class="kpis">' +
       '<div class="card kpi"><div class="kpi-lab">覆盖国家 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span>' +
-        '<span class="sp"></span>' + dl("较上周", dlt("coverage"), dTip) + '</div>' +
+        '<span class="sp"></span>' + dlPlus("coverage") + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + idx.n_total + '</b><i class="u">国</i></div>' +
           '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div></div>' +
@@ -857,7 +930,7 @@ function renderOverview() {
         bar("#1F8F6E", "#8CF3DC", "#3FD9B0") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + S.rules.rules.length + ' 条</span>' +
-        '<span class="sp"></span>' + dl("较上周", dlt("hits"), dTip) + '</div>' +
+        '<span class="sp"></span>' + dlPlus("hits") + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + hits + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d">国家×规则命中，母国只计一次 · 增量含新导入法域</div></div>' +
@@ -865,7 +938,7 @@ function renderOverview() {
         bar("#2F6FC4", "#8FC6FF", "#8FC6FF") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">六维齐全 <span class="badge b3">' + (idx.n_total - idx.n_scored) + ' 待精算</span>' +
-        '<span class="sp"></span>' + dl("较上周", dlt("complete"), dTip) + '</div>' +
+        '<span class="sp"></span>' + dlPlus("complete") + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + idx.n_scored + '</b><i class="r">/ ' + idx.n_total + '</i></div>' +
           '<div class="kpi-d">缺维不入综合，单列待精算</div></div>' +
@@ -873,7 +946,7 @@ function renderOverview() {
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
       '<div class="card kpi k4"><div class="kpi-lab">本周异动 <span class="badge b4">' + esc(chgDay) + '</span>' +
-        '<span class="sp"></span>' + dl("较上周", dlt("moves"), dTip) + '</div>' +
+        '<span class="sp"></span>' + dlPlus("moves") + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d">新生效 ' + cntW + ' · 通报入库 ' + cntN + '</div></div>' +
@@ -912,7 +985,6 @@ function renderOverview() {
             '<div class="rd-foot"><span>风险最高 · ' + hiDim(dimAvg) + '</span><span>风险最低 · ' + loDim(dimAvg) + '</span></div></div>' +
           '<div class="card"><div class="card-h"><b>国家风险排序</b><span>0–100 · 由高到低</span><span class="sp"></span>' +
             '<span class="nh" id="rankMeta">已加载 ' + RANK_BATCH + ' / ' + S.sorted.length + ' · 继续下滑加载</span></div>' +
-            bandBar() +
             '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
         '</div>' +
       '</div>' +
@@ -1257,33 +1329,18 @@ function renderMapPage() {
     $("#mapPills").querySelectorAll(".pill").forEach((x) => x.classList.remove("on"));
     p.classList.add("on");
     const m = p.dataset.m;
-    $("#bigMap").innerHTML = mapHTML({ metric: m });
-    bindMap($("#bigMap"));
+    /* 只换颜色不重建：570 条路径的属性更新在一帧内完成，缩放与拖动状态都保留 */
+    repaintMap($("#bigMap").querySelector("svg.map-svg"), m);
     $("#mapLegend").innerHTML = legendHTML(m);
     if ($("#mapStats")) $("#mapStats").innerHTML = bandStats(m);
   });
 }
 
-/* 排序卡的档位分布条：五档各自有多少国家，避免「榜上只有红黄」的观感 */
-function bandBar() {
-  const cnt = [0, 0, 0, 0, 0];
-  S.sorted.forEach((c) => { const i = BAND_NAME.indexOf(c.band && c.band.name); if (i >= 0) cnt[i] += 1; });
-  const tot = S.sorted.length || 1;
-  const segs = BAND_NAME.map((nm, i) => {
-    const p = cnt[i] / tot * 100;
-    if (p <= 0) return "";
-    return '<span class="rb-s" style="width:' + p.toFixed(2) + '%;background:' + BAND_COLOR[nm] +
-      '" title="' + nm + ' ' + cnt[i] + ' 国">' + (p > 9 ? '<b>' + cnt[i] + '</b>' : '') + '</span>';
-  }).join("");
-  const lg = BAND_NAME.slice().reverse().map((nm) => {
-    const i = BAND_NAME.indexOf(nm);
-    return '<span><i style="background:' + BAND_COLOR[nm] + '"></i>' + nm + ' <b>' + cnt[i] + '</b></span>';
-  }).join("");
-  return '<div class="rank-bands"><div class="rb-bar">' + segs + '</div><div class="rb-lg">' + lg + '</div></div>';
-}
+/* 档位分布条已按批注删除：同一组数字在「地图档位统计表」与首页图例里已经出现两次，
+   排序卡再放一条彩条属于第三份重复，且左右方向与图例相反，容易读成矛盾。 */
 function bandStats(metric) {
   const order = ["极高", "较高", "中等", "较低", "极低", "无数据"];
-  const CN = { 极高: "#F26050", 较高: "#F0A030", 中等: "#EFD04E", 较低: "#40E0B0", 极低: "#2FC49B", 无数据: "#33474F" };
+  const CN = Object.assign({}, BAND_COLOR, { 无数据: BAND_MUTE });
   const cnt = {}, list = {};
   S.snap.countries.forEach((c) => {
     const v = metric && metric !== "score" ? c.dims[metric] : c.score;
@@ -1304,7 +1361,7 @@ function bandStats(metric) {
 function renderCountryPage() {
   const html =
     '<div class="cty-wrap"><div class="card"><input class="search" id="ctySearch" placeholder="搜索国家名或 ISO3">' +
-      '<div class="cty-list" id="ctyList"></div></div><div id="ctyDetail"></div></div>';
+      '<div class="cty-list" id="ctyList"></div><div class="cty-meta" id="ctyMeta"></div></div><div id="ctyDetail"></div></div>';
   $("#v-country").innerHTML = html;
   $("#ctyList").addEventListener("click", (e) => {
     const el = e.target.closest(".cty-i");
@@ -1319,22 +1376,20 @@ function renderCountryPage() {
 function drawCtyList(q) {
   const box = $("#ctyList");
   if (!box) return;
-  /* 一次画完：190 行同步落表，不靠逐帧补行，避免列表画到一半停住、
-     下面留一大片空白。榜单整体可滚，滚到底还有一截余量，看得出后面还有。 */
+  /* 179 行也走流式分片：先铺 30 行，往下滚再补 30 行。
+     以前一次同步落 190 行，进入国别页的那一下会有明显停顿。 */
   const list = S.snap.countries
     .slice()
     .sort((a, b) => (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score));
   const ql = q.toLowerCase();
   const filt = list.filter((c) => !q || c.country.includes(q) || (S.iso[c.country] || "").toLowerCase().includes(ql));
-  let h = "";
-  filt.forEach((c, idx) => {
-    h += '<div class="cty-i' + (curCty === c.country ? " on" : "") + '" data-c="' + esc(c.country) + '">' +
-      '<span class="nm">' + flagImg(c.country) + "<b>" + esc(c.country) +
-      "</b><small>" + esc(S.iso[c.country] || "") + "</small></span>" +
-      '<span class="sc" style="color:' + bandColor(c.band) + '">' + num(c.score) + "</span></div>";
-  });
-  box.innerHTML = h + '<div class="cty-tail">' + filt.length + " / " + S.snap.countries.length +
-    " 关境 · 按综合分从高到低，缺维的不入榜</div>";
+  mountStream(box, filt, (c) =>
+    '<div class="cty-i' + (curCty === c.country ? " on" : "") + '" data-c="' + esc(c.country) + '">' +
+    '<span class="nm">' + flagImg(c.country) + "<b>" + esc(c.country) +
+    "</b><small>" + esc(S.iso[c.country] || "") + "</small></span>" +
+    '<span class="sc" style="color:' + bandColor(c.band) + '">' + num(c.score) + "</span></div>",
+    { step: 30, scroller: ".cty-list", meta: "#ctyMeta",
+      empty: '<div class="empty">没有匹配的关境，换个写法再试。</div>' });
 }
 
 let curCty = null;
@@ -1383,20 +1438,10 @@ function selectCountry(name) {
           return "<tr><td style='min-width:92px'><b>" + k + "</b><br><span class='muted' style='white-space:nowrap'>" + dshort + "</span></td><td>" + rt + "</td><td>" + it +
             "</td><td class='mono' style='color:" + bandColor(bandOf(c.dims[k])) + "'>" + num(c.dims[k]) + "</td></tr>";
         }).join("") + "</tbody></table>" +
-        '<div class="card-h" style="margin:14px 0 6px"><b>命中规则</b><span>' + hits.length + " 条</span>" +
+        '<div class="card-h" style="margin:14px 0 6px"><b>命中规则</b><span id="ctyHitsN">' + hits.length + " 条</span>" +
           '<span class="sp"></span><span class="nh">这些是该法域生效中的法规环境强度信号，不等同于逐条触发判定</span></div>' +
-        '<div class="scroll-y"><table class="tb"><thead><tr><th>规则</th><th>维度</th><th>分值</th><th>法条依据</th><th>原文</th></tr></thead><tbody>' +
-        hits.map((h) =>
-          "<tr><td style='min-width:168px'><b>" + esc(h.name) + "</b>" + (h.home ? " <span class='rule-pill hm'>母国</span>" : "") + "<br><span class='muted mono'>" + esc(h.rule) + "</span></td>" +
-          "<td class='nowrap'>" + esc((S.ruleMap[h.rule] || {}).dim || "—") + "</td>" +
-          '<td class="mono" style="color:' + bandColor(bandOf(h.severity)) + '">' + h.severity + "</td>" +
-          "<td>" + esc(h.basis || "—") + "</td>" +
-          "<td>" + (h.url
-            ? '<a href="' + esc(h.url) + '" target="_blank" rel="noopener">' +
-              ((S.ruleMap[h.rule] || {}).source_level === "homepage" ? "入口页" : "原文") + "</a>" +
-              ((S.ruleMap[h.rule] || {}).source_level === "homepage" ? "<br><span class='muted'>未核到条号</span>" : "")
-            : "<span class='muted'>—</span>") + "</td></tr>").join("") +
-        "</tbody></table></div>" +
+        '<div class="cty-hits"><table class="tb"><thead><tr><th>规则</th><th>维度</th><th>分值</th><th>法条依据</th><th>原文</th></tr></thead>' +
+        '<tbody id="ctyHitsBody"></tbody></table></div>' +
         ctyTail(c, hits) +
       "</div>" +
       '<div><div class="card" style="margin-bottom:10px"><div class="card-h"><b>风险画像</b><span>PROFILE</span>' +
@@ -1406,6 +1451,27 @@ function selectCountry(name) {
         '<div class="note scroll-y" style="max-height:392px;padding-right:4px">' + indList(c) + "</div></div></div>" +
       "</div></div>";
   $("#ctyDetail").innerHTML = html;
+  /* 命中规则条目常到 80–100 行，同样流式：先铺 25 行，滑到底再补。
+     这一块以前是 scroll-y 内一次全铺，进国别页就卡一下。 */
+  mountStream($("#ctyHitsBody"), hits, hitRow, {
+    step: 25,
+    meta: "#ctyHitsN",
+    empty: "<tr><td colspan='5'><span class='muted'>该法域当前无生效命中条目</span></td></tr>",
+  });
+}
+
+function hitRow(h) {
+  const meta = S.ruleMap[h.rule] || {};
+  return "<tr><td style='min-width:168px'><b>" + esc(h.name) + "</b>" + (h.home ? " <span class='rule-pill hm'>母国</span>" : "") +
+    "<br><span class='muted mono'>" + esc(h.rule) + "</span></td>" +
+    "<td class='nowrap'>" + esc(meta.dim || "—") + "</td>" +
+    '<td class="mono" style="color:' + bandColor(bandOf(h.severity)) + '">' + h.severity + "</td>" +
+    "<td>" + esc(h.basis || "—") + "</td>" +
+    "<td>" + (h.url
+      ? '<a href="' + esc(h.url) + '" target="_blank" rel="noopener">' +
+        (meta.source_level === "homepage" ? "入口页" : "原文") + "</a>" +
+        (meta.source_level === "homepage" ? "<br><span class='muted'>未核到条号</span>" : "")
+      : "<span class='muted'>—</span>") + "</td></tr>";
 }
 
 /* 国别页中列底部速读：全部来自当前快照的已有读数，不做估算 */
@@ -1762,7 +1828,7 @@ function renderEnterprise() {
   const nodes = S.prod.nodes;
   const l1 = nodes.filter((n) => n.level === 1);
   if (!S.ent) {
-    S.ent = { name: "", biz: "", markets: ["美国"], w: Object.assign({}, S.cfg.weights),
+    S.ent = { name: "", biz: "", markets: ["美国"], w: Object.assign({}, S.cfg.weights), cty: {},
       tMode: "day", tDate: isoToday(), tEnd: isoToday(),
       attrs: { wh: 74, wireless: "dual", crypto: "yes", usTech: 0, ship: "fob",
                tm: { } },
@@ -1805,25 +1871,39 @@ function renderEnterprise() {
 
     /* ── ② 出口时间 ── */
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>② 出口时间窗口</b><span>TIME WINDOW</span>' +
-      '<span class="sp"></span><span class="nh">按施行日判定；年 / 月 / 日可分别调，也可以点日历选</span></div>' +
-      '<div class="ent-time">' +
-        '<div class="t-seg" id="entTMode">' +
-          '<span class="pill' + (E.tMode === "day" ? " on" : "") + '" data-m="day">指定日期</span>' +
-          '<span class="pill' + (E.tMode === "range" ? " on" : "") + '" data-m="range">时间区间</span>' +
+      '<span class="sp"></span><span class="nh">按施行日判定：出口当天的法条状态决定哪些义务已经生效</span></div>' +
+      '<div class="tw">' +
+        '<div class="tw-c tw-m"><span class="tw-k">评估口径</span>' +
+          '<div class="t-seg tw-seg" id="entTMode">' +
+            '<span class="pill' + (E.tMode === "day" ? " on" : "") + '" data-m="day">指定日期</span>' +
+            '<span class="pill' + (E.tMode === "range" ? " on" : "") + '" data-m="range">时间区间</span>' +
+          '</div>' +
+          '<div class="tw-q" id="entTQuick">' +
+            '<span class="pill q" data-q="0">今天</span><span class="pill q" data-q="30">+30 天</span>' +
+            '<span class="pill q" data-q="90">+90 天</span><span class="pill q" data-q="365">+1 年</span>' +
+          '</div>' +
         '</div>' +
-        dpHTML("dpStart", E.tDate, "评估日 / 区间起") +
-        '<div class="dp-w' + (E.tMode === "range" ? "" : " off") + '" id="dpEndWrap">' + dpHTML("dpEnd", E.tEnd, "区间止（区间模式才计）") + '</div>' +
-        '<div class="t-hint" id="entTimeHint"></div>' +
+        '<div class="tw-c tw-d">' + dpHTML("dpStart", E.tDate, "评估日 / 区间起") + '</div>' +
+        '<div class="tw-c tw-d' + (E.tMode === "range" ? "" : " off") + '" id="dpEndWrap">' + dpHTML("dpEnd", E.tEnd, "区间止（区间模式才计）") + '</div>' +
+        '<div class="tw-c tw-sum"><span class="tw-k">窗口判定</span><div class="t-hint" id="entTimeHint"></div></div>' +
       '</div></div>' +
 
-    /* ── ③ 系数 ── */
-    '<div class="card" style="margin-top:10px"><div class="card-h"><b>③ 六维风险系数权重</b><span>COEFFICIENTS</span>' +
-      '<span class="sp"></span><span class="nh">拖动即重算，按相对权重归一</span></div>' +
-      '<div class="wt-grid" id="entW">' + DKEYS.map((k) =>
-        '<div class="wt-row"><span class="wt-k">' + k + " " + esc({ D1: "贸易合规", D2: "地缘政治", D3: "出口管制", D4: "物流航运", D5: "合同法务", D6: "资本结算" }[k]) + "</span>" +
-        '<input type="range" min="4" max="40" step="1" data-k="' + k + '" value="' + Math.round((E.w[k] || 0.18) * 100) + '">' +
-        "<u>" + (E.w[k] || 0).toFixed(2) + "</u></div>").join("") + '</div>' +
-      '<div class="note" style="margin-top:6px">六条权重默认与方法页公布的设计值一致，调高任一维会按比例压低其余维。</div></div>' +
+    /* ── ③ 系数：按维度设权重，按国家设系数 ── */
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>③ 风险系数：按维度设权重 · 按国家设系数</b><span>COEFFICIENTS</span>' +
+      '<span class="sp"></span><span class="nh">两套口径分开：维度权重改六维占比，国家系数改该国整体风险档</span></div>' +
+      '<div class="cf-grid"><div class="cf-l">' +
+        '<div class="cf-h"><b>维度权重</b><span>WEIGHT · 六维合计归一</span></div>' +
+        '<div class="wt-grid" id="entW">' + DKEYS.map((k) =>
+          '<div class="wt-row"><span class="wt-k">' + k + " " + esc({ D1: "贸易合规", D2: "地缘政治", D3: "出口管制", D4: "物流航运", D5: "合同法务", D6: "资本结算" }[k]) + "</span>" +
+          '<input type="range" min="4" max="40" step="1" data-k="' + k + '" value="' + Math.round((E.w[k] || 0.18) * 100) + '">' +
+          "<u>" + (E.w[k] || 0).toFixed(2) + "</u></div>").join("") + '</div>' +
+        '<div class="note" style="margin-top:6px">默认值与方法页公布的设计值一致，调高任一维会按比例压低其余维。</div>' +
+      "</div><div class=\"cf-r\">" +
+        '<div class="cf-h"><b>国家风险系数</b><span>COUNTRY COEFFICIENT · 0.80 – 1.20</span></div>' +
+        '<div class="cty-cf" id="entCty"></div>' +
+        '<div class="note cty-note" style="margin-top:6px">系数乘在该国综合分与六维分上，用于表达客户自己的国别判断（例如已知某国近期加严、或已有本地合规团队可下调）。' +
+          "默认 1.00 表示完全采用平台测算值；改动只影响本次测算与报告，不改动平台主库与首页排名。</div>" +
+      "</div></div></div>" +
 
     /* ── ④ 企业与产品属性：调暴露程度 ── */
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>④ 企业与产品属性</b><span>ATTRIBUTES × Δ</span>' +
@@ -1981,7 +2061,7 @@ function renderEnterprise() {
       E.markets.push(m);
       p.classList.add("on");
     }
-    paintCat(); drawOutSoon();
+    paintCat(); paintCty(); drawOutSoon();
     drawReportSoon();
   });
   $("#entName").addEventListener("input", (e) => { E.name = e.target.value; });
@@ -2010,6 +2090,57 @@ function renderEnterprise() {
     if (!k) return;
     E.w[k] = Number(e.target.value) / 100;
     e.target.parentNode.querySelector("u").textContent = E.w[k].toFixed(2);
+    drawOutSoon();
+    drawReportSoon();
+  });
+
+  /* 国家系数：每个目标市场一行滑杆，0.80–1.20，实时给出「基准分 → 调节后」 */
+  function paintCty() {
+    const host = $("#entCty");
+    if (!host) return;
+    E.cty = E.cty || {};
+    const w = weights();
+    host.innerHTML = E.markets.map((m) => {
+      const c = S.byName[m];
+      if (!c) return "";
+      const base = mixHome(scoreWithDims(dimsAdj(c, E.tDate, m), w), E.tDate, c.country);
+      const cf = ctyCf(m);
+      const adj = clampScore(base * cf);
+      return '<div class="cty-r"><span class="cty-n">' + flagImg(m) + esc(m) + "</span>" +
+        '<input type="range" min="80" max="120" step="1" data-m="' + esc(m) + '" value="' + Math.round(cf * 100) + '">' +
+        "<u>×" + cf.toFixed(2) + "</u>" +
+        "<i>" + num(base) + " → <b style=\"color:" + bandColor(bandOf(adj)) + "\">" + num(adj) + "</b></i></div>";
+    }).join("");
+    /* 系数作用说明：谁被调过就点名，避免用户忘了自己动过哪一国 */
+    paintCtyNote();
+  }
+  function paintCtyNote() {
+    const host = $("#entCty");
+    if (!host || !host.parentNode) return;
+    const moved = E.markets.filter((m) => ctyCf(m) !== 1);
+    const note = host.parentNode.querySelector(".cty-note");
+    if (!note) return;
+    note.textContent = moved.length
+      ? "已调整：" + moved.map((m) => m + " ×" + ctyCf(m).toFixed(2)).join("、")
+      : "当前全部市场按平台测算值 1.00 计算。";
+  }
+  if ($("#entCty")) $("#entCty").addEventListener("input", (e) => {
+    const m = e.target.dataset.m;
+    if (!m) return;
+    E.cty = E.cty || {};
+    E.cty[m] = Number(e.target.value) / 100;
+    /* 拖动时不重建整列：只改当前这一行的「×系数」与「基准 → 调节后」。
+       以前每移动一格就把所有市场行连国旗一起重新拼一遍，拖起来就顿。 */
+    const row = e.target.closest(".cty-r");
+    const c = row ? S.byName[m] : null;
+    if (c) {
+      const base = mixHome(scoreWithDims(dimsAdj(c, E.tDate, m), weights()), E.tDate, c.country);
+      const cf = ctyCf(m), adj = clampScore(base * cf);
+      const u = row.querySelector("u"), i = row.querySelector("i");
+      if (u) u.textContent = "×" + cf.toFixed(2);
+      if (i) i.innerHTML = num(base) + ' → <b style="color:' + bandColor(bandOf(adj)) + '">' + num(adj) + "</b>";
+    }
+    paintCtyNote();
     drawOutSoon();
     drawReportSoon();
   });
@@ -2066,6 +2197,19 @@ function renderEnterprise() {
     drawOutSoon();
     drawReportSoon();
   });
+  /* 快捷日期：今天 / +30 / +90 / +1 年，点一下即改评估日并重算 */
+  if ($("#entTQuick")) $("#entTQuick").addEventListener("click", (e) => {
+    const p = e.target.closest("[data-q]");
+    if (!p) return;
+    const q = Number(p.dataset.q);
+    const v = q ? shiftDay(isoToday(), q) : isoToday();
+    E.tDate = v;
+    if (E.tEnd < E.tDate) { E.tEnd = E.tDate; dpSet("dpEnd", E.tEnd); }
+    dpSet("dpStart", v);
+    $("#entTQuick").querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === p));
+    drawOutSoon();
+    drawReportSoon();
+  });
   /* 出口时间窗口：整块点开月历，选完立即入参并重算 */
   const wireDP = (hostId, getIso, setIso) => {
     const host = $("#" + hostId);
@@ -2119,6 +2263,7 @@ function renderEnterprise() {
   /* 口径对比 + 属性调节读数：只算目的地 / 母国叠加 / 叠加后 Δ */
   function paintDelta() {
     paintTm();
+    paintCty();
     const host = $("#entDelta");
     if (!host) return;
     const w = weights();
@@ -2126,10 +2271,10 @@ function renderEnterprise() {
     const rows = ms.map((m) => {
       const c = S.byName[m];
       if (!c) return null;
-      const dest = scoreDestOf(c, E.tDate, w);
-      const base = mixHome(dest, E.tDate, c.country);
-      const adj = mixHome(scoreWithDims(dimsAdj(c, E.tDate, m), w), E.tDate, c.country);
-      return { m: m, base: base, adj: adj, noh: dest, d: attrDelta(m) };
+      const dest = scoreDestOf(c, E.tDate, w) * ctyCf(c.country);
+      const base = mixHome(scoreDestOf(c, E.tDate, w), E.tDate, c.country) * ctyCf(c.country);
+      const adj = mixHome(scoreWithDims(cfDims(c.country, dimsAdj(c, E.tDate, m)), w), E.tDate, c.country) * ctyCf(c.country);
+      return { m: m, base: clampScore(base), adj: clampScore(adj), noh: clampScore(dest), d: attrDelta(m) };
     }).filter(Boolean);
     const avg = (k2) => {
       const v = rows.map((r) => r[k2]).filter((x) => x != null);
@@ -2167,6 +2312,27 @@ function renderEnterprise() {
     return w;
   }
 
+  /* 国家风险系数：客户对某个目标市场的自主修正，0.80–1.20，默认 1.00。
+     乘在「该国综合分」与「该国六维分」上，六维之间的相对关系不变，
+     所以调完仍可用同一套五档色与同一份报告结构，不会把口径搅乱。 */
+  function ctyCf(m) {
+    const v = (E.cty || {})[m];
+    return v == null ? 1 : Math.max(0.5, Math.min(2, v));
+  }
+  const clampScore = (v) => (v == null ? null : Math.max(0, Math.min(100, v)));
+  function cfDims(m, dm) {
+    const f = ctyCf(m);
+    if (f === 1) return dm;
+    const o = {};
+    DKEYS.forEach((k) => { o[k] = dm[k] == null ? null : clampScore(dm[k] * f); });
+    return o;
+  }
+  function cfScore(m, dm, date) {
+    const base = mixHome(scoreWithDims(dm, w0()), date, (S.byName[m] || {}).country || m);
+    return clampScore(base * ctyCf(m));
+  }
+  function w0() { return weights(); }
+
   function scoreOf(c, w, date) {
     return scoreAt(c, date || E.tDate, w);
   }
@@ -2186,8 +2352,9 @@ function renderEnterprise() {
       return { rid, name: m.name || rid, dim: m.dim || "—", sev: m.severity, basis: m.basis || "", source: m.source || "",
                on: hitNames.has(rid) };
     });
-    const dm = dimsAdj(c, E.tDate, c.country);
-    const sc = mixHome(scoreWithDims(dm, w), E.tDate, c.country);
+    const dm0 = dimsAdj(c, E.tDate, c.country);
+    const dm = cfDims(c.country, dm0);
+    const sc = clampScore(mixHome(scoreWithDims(dm, w), E.tDate, c.country) * ctyCf(c.country));
     const vc = Object.assign({}, c, { score: sc, band: bandOf(sc), dims: dm });
     const onN = bound.filter((b) => b.on).length;
     /* 到评估日为止已经施行的条数 / 还没施行的条数 */
@@ -2272,8 +2439,8 @@ function renderEnterprise() {
     const list = ms.map((m) => {
       const c = S.byName[m];
       if (!c) return null;
-      const dm = dimsAdj(c, E.tDate, m);
-      const sc = mixHome(scoreWithDims(dm, w), E.tDate, c.country);
+      const dm = cfDims(c.country, dimsAdj(c, E.tDate, m));
+      const sc = clampScore(mixHome(scoreWithDims(dm, w), E.tDate, c.country) * ctyCf(c.country));
       let top = null;
       DKEYS.forEach((k) => { if (dm[k] != null && (!top || dm[k] > dm[top])) top = k; });
       return { m: m, dm: dm, sc: sc, top: top };
@@ -2307,10 +2474,10 @@ function renderEnterprise() {
     const rows = E.markets.map((m) => {
       const c = S.byName[m];
       if (!c) return null;
-      const dm0 = dimsAdj(c, d0, m), dm1 = dimsAdj(c, d1, m);
-      const s0 = mixHome(scoreWithDims(dm0, w), d0, c.country);
-      const s1 = mixHome(scoreWithDims(dm1, w), d1, c.country);
-      const dmA = dimsAdj(c, d0, m);
+      const dm0 = cfDims(c.country, dimsAdj(c, d0, m)), dm1 = cfDims(c.country, dimsAdj(c, d1, m));
+      const s0 = clampScore(mixHome(scoreWithDims(dm0, w), d0, c.country) * ctyCf(c.country));
+      const s1 = clampScore(mixHome(scoreWithDims(dm1, w), d1, c.country) * ctyCf(c.country));
+      const dmA = dm0;
       let top = null;
       DKEYS.forEach((k) => { if (dmA[k] != null && (!top || dmA[k] > dmA[top])) top = k; });
       /* 区间内（含区间止）新开始施行的规则 */
@@ -2531,6 +2698,229 @@ function verdict(c, onN, total) {
 }
 
 /* ── 趋势页 ── */
+/* ══ 通用流式列表 ══
+   长列表先铺一批，下滑到底再补一批，节点只追加不重建。
+   首页的排序榜是专用版（要复用行节点），这里给页面上其余所有超过 20 行的表与流水卡用。 */
+function mountStream(box, list, rowFn, opt) {
+  opt = opt || {};
+  if (!box) return null;
+  const step = opt.step || 20;
+  const meta = opt.meta ? $(opt.meta) : null;
+  const total = list.length;
+  let loaded = 0;
+  const done = () => loaded >= total;
+  box.innerHTML = "";
+  if (!total) {
+    box.innerHTML = opt.empty || '<div class="empty">暂无条目</div>';
+    if (meta) meta.textContent = "0 条";
+    return null;
+  }
+  const paint = () => {
+    if (meta) meta.textContent = "已加载 " + loaded + " / " + total + (done() ? " · 已全部" : " · 继续下滑加载");
+  };
+  const add = () => {
+    const end = Math.min(total, loaded + step);
+    let s = "";
+    for (let i = loaded; i < end; i += 1) s += rowFn(list[i], i);
+    if (s) box.insertAdjacentHTML("beforeend", s);
+    loaded = end;
+    paint();
+    if (done()) bindTail(box);
+  };
+  add();
+  const scroller = opt.scroller ? box.closest(opt.scroller)
+    : (box.closest(".scroll-y") || box.closest(".cal-months"));
+  const onScroll = () => {
+    if (done()) return;
+    if (scroller) {
+      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 80) add();
+    } else {
+      const r = box.getBoundingClientRect();
+      if (r.bottom <= window.innerHeight + 120) add();
+    }
+  };
+  const host = scroller || document.querySelector(".views");
+  if (host) host.addEventListener("scroll", onScroll, { passive: true });
+  box.__stream = onScroll;
+  return { add: add, done: done };
+}
+function bindTail() { /* 占位：流式行内的链接无需二次绑定 */ }
+
+/* ── 时间页：趋势与日历合并 ──
+   一条时间轴同时回答两个问题：过去分数怎么变、未来哪一天有新义务落地。
+   左侧是已生效的时间线（按月分组、流式），右侧是待生效清单；
+   下半部是快照序列与分维/敏感性的数值面，不再另开一页看走势。 */
+function timeCurve(vals, color) {
+  const w = 760, h = 132, pad = 14;
+  if (!vals || !vals.length) vals = [0, 0];
+  if (vals.length === 1) vals = [vals[0], vals[0]];
+  const mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+  const span = mx - mn || 1;
+  const pts = vals.map((v, i) => [
+    pad + (i * (w - pad * 2)) / (vals.length - 1),
+    h - pad - ((v - mn) / span) * (h - pad * 2)
+  ]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+  const area = d + "L" + (w - pad) + " " + h + "L" + pad + " " + h + "Z";
+  return '<svg class="time-curve" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none">' +
+    '<defs><linearGradient id="tcG" x1="0" y1="0" x2="0" y2="1">' +
+    '<stop offset="0" stop-color="' + color + '" stop-opacity=".34"/><stop offset="1" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>' +
+    '<path d="' + area + '" fill="url(#tcG)"/>' +
+    '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="2.1" stroke-linejoin="round"/></svg>';
+}
+
+function renderTime() {
+  const day = String((S.snap.meta || {}).snapshot || "").replace(/\./g, "-").slice(0, 10);
+  const rs = ((S.rules && S.rules.rules) || []).map((r) => ({
+    id: r.id, name: r.name, jur: r.jur || "", dim: r.dim || "—", sev: r.severity,
+    ef: String(r.effective_from || "").slice(0, 10), src: r.source || "", basis: r.basis || ""
+  }));
+  const dated = rs.filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.ef)).sort((a, b) => (a.ef < b.ef ? 1 : -1));
+  const future = dated.filter((r) => r.ef > day).sort((a, b) => (a.ef < b.ef ? -1 : 1));
+  const noDate = rs.length - dated.length;
+  if (!S.tim) S.tim = { dim: "ALL", span: 12, q: "" };
+  const T = S.tim;
+  const histP = ((S.hist && S.hist.points) || []).slice();
+  const gSer = histP.length ? histP.map((p) => p.global) : [(S.snap.index || {}).global, (S.snap.index || {}).global];
+
+  $("#v-time").innerHTML =
+    '<div class="ent-hero"><div class="ent-hero-l">' +
+      '<div class="eh-k">REGULATORY TIME · 时间轴</div>' +
+      '<h2 class="eh-t">法条什么时候落地，分数就什么时候变</h2>' +
+      '<p class="eh-p">同一条时间轴回答两件事：左边按月份排出已经生效的规则，右边列出还没到施行日的未生效条目；' +
+        '下方是逐日快照序列，看全球综合分与六维均值怎么走。管道每天跑，一到施行日条目自动从"待生效"转入"生效"并计入六维。</p>' +
+    '</div><div class="ent-hero-r cal-q">' +
+      '<div class="q-k">快照日 · ' + esc(day) + '</div>' +
+      '<div class="cal-kpi"><div><u>待生效</u><b>' + future.length + '</b></div>' +
+      '<div><u>近 30 天生效</u><b>' + dated.filter((r) => r.ef <= day && r.ef >= shiftDay(day, -30)).length + '</b></div>' +
+      '<div><u>带施行日</u><b>' + dated.length + '</b></div></div>' +
+      '<div class="cal-kpi2"><div><u>无施行日</u><b>' + noDate + '</b><span>按长期有效计分</span></div></div>' +
+    '</div></div>' +
+
+    '<div class="card" style="margin-top:12px"><div class="card-h"><b>筛选</b><span>FILTER</span>' +
+      '<span class="sp"></span><span class="nh">维度、窗口与关键词一改就重排，两侧同时生效</span></div>' +
+      '<div class="tm-filter">' +
+        '<div class="t-seg" id="timDim">' + ["ALL"].concat(DKEYS).map((k) =>
+          '<span class="pill' + (T.dim === k ? " on" : "") + '" data-d="' + k + '">' +
+          (k === "ALL" ? "全部维度" : k + " " + DIM_SHORT[k]) + "</span>").join("") + '</div>' +
+        '<div class="t-seg" id="timSpan">' + [[6, "近 6 月"], [12, "近 12 月"], [24, "近 24 月"], [0, "全部"]].map((x) =>
+          '<span class="pill' + (T.span === x[0] ? " on" : "") + '" data-s="' + x[0] + '">' + x[1] + "</span>").join("") + '</div>' +
+        '<input class="search tim-q" id="timQ" placeholder="按法域或规则名筛，例如 JP 或 关税" value="' + esc(T.q) + '">' +
+      '</div></div>' +
+
+    '<div class="tm-grid">' +
+      '<div class="card tm-main"><div class="card-h"><b>生效时间线</b><span>TIMELINE</span><span class="sp"></span>' +
+        '<span class="nh" id="timMeta"></span></div>' +
+        '<div class="cal-months tm-months" id="timMonths"></div></div>' +
+      '<div class="tm-col"><div class="card tm-side"><div class="card-h"><b>待生效</b><span>NOT YET IN FORCE</span><span class="sp"></span>' +
+        '<span class="nh" id="timFutMeta"></span></div>' +
+        '<div class="tm-fut" id="timFut"></div></div>' +
+      '<div class="card tm-side" style="margin-top:10px"><div class="card-h"><b>近 30 天已生效</b><span>LAST 30 DAYS</span>' +
+        '<span class="sp"></span><span class="nh" id="timRecentMeta"></span></div>' +
+        '<div class="tm-fut" id="timRecent"></div></div></div>' +
+    '</div>' +
+
+    '<div class="tm-grid" style="margin-top:10px">' +
+      '<div class="card"><div class="card-h"><b>全球综合分 · 按日快照</b><span>SNAPSHOT SERIES</span><span class="sp"></span>' +
+        '<span class="nh">' + (histP.length ? histP.length + " 个快照日" : "序列待积累") + '</span></div>' +
+        timeCurve(gSer, "#3FD9B0") +
+        '<div class="tm-axis">' + histP.map((p) => "<span>" + esc(p.date.slice(5).replace("-", ".")) + "</span>").join("") + '</div>' +
+        '<table class="tb" style="margin-top:8px"><thead><tr><th>日期</th><th>全球综合</th><th>已评分</th><th>命中规则</th><th>规则版本</th></tr></thead><tbody>' +
+        histP.slice().reverse().map((p) =>
+          '<tr><td class="mono">' + esc(p.date.replace(/-/g, ".")) + "</td><td class='mono'>" + num(p.global) +
+          "</td><td class='mono'>" + p.complete + " / " + p.n_total + "</td><td class='mono'>" + p.hits +
+          "</td><td class='mono'>v" + esc(p.ver) + "</td></tr>").join("") +
+        "</tbody></table>" +
+        '<div class="note" style="margin-top:8px">历史快照按日期一份存于 data/snapshot/。深度不足时只列真实快照，不做两点连线冒充长期趋势。</div></div>' +
+
+      '<div class="card"><div class="card-h"><b>分维走势与敏感性</b><span>BY DIMENSION</span><span class="sp"></span>' +
+        '<span class="nh">单维加权后排序是否翻位</span></div>' +
+        '<table class="tb"><thead><tr><th>维</th><th>名称</th><th>权重</th><th>全球均值</th><th>最高</th><th>最低</th></tr></thead><tbody>' +
+        DKEYS.map((k) => {
+          const vs = S.snap.countries.filter((c) => c.dims[k] != null).sort((a, b) => b.dims[k] - a.dims[k]);
+          const avg = vs.length ? vs.reduce((a, b) => a + b.dims[k], 0) / vs.length : null;
+          return "<tr><td><b style='color:" + bandColor(bandOf(avg)) + "'>" + k + "</b></td><td>" + DIM[k].n +
+            "</td><td class='mono'>" + S.cfg.weights[k].toFixed(2) + "</td><td class='mono'>" + num(avg) +
+            "</td><td>" + (vs[0] ? esc(vs[0].country) + " " + num(vs[0].dims[k]) : "—") +
+            "</td><td>" + (vs.length ? esc(vs[vs.length - 1].country) + " " + num(vs[vs.length - 1].dims[k]) : "—") + "</td></tr>";
+        }).join("") + "</tbody></table></div>" +
+    '</div>' +
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>敏感性</b><span>SENSITIVITY</span><span class="sp"></span>' +
+      '<span class="nh">逐次把某一维权重上调三成、其余按比例缩减后重算，看结论会不会翻</span></div>' +
+      '<div class="tm-sens" id="timSens"></div></div>';
+
+  /* 敏感性：逐次把某一维权重上调三成、其余按比例缩减后重算 */
+  (function () {
+    const host = $("#timSens");
+    if (!host) return;
+    const sets = [{ n: "基准", m: null }, { n: "D1 +30%", m: "D1" }, { n: "D2 +30%", m: "D2" }, { n: "D3 +30%", m: "D3" },
+      { n: "D4 +30%", m: "D4" }, { n: "D5 +30%", m: "D5" }, { n: "D6 +30%", m: "D6" }, { n: "六维等权", m: "EQ" }];
+    host.innerHTML = '<table class="tb"><thead><tr><th>情形</th><th>全球综合</th><th>前三位</th><th>美国</th><th>印度</th><th>德国</th></tr></thead><tbody>' +
+      sets.map((t) => {
+        const r = rescoreW(t.m);
+        return "<tr" + (t.m === null ? " style='background:rgba(70,224,184,.05)'" : "") + "><td>" +
+          (t.m === null ? "<b>基准</b>" : esc(t.n)) + "</td><td class='mono'>" + num(r.global) + "</td><td>" +
+          r.top.map((c) => esc(c.country) + " " + num(c.s)).join("、") + "</td><td class='mono'>" + num(r.us) +
+          "</td><td class='mono'>" + num(r.ind) + "</td><td class='mono'>" + num(r.de) + "</td></tr>";
+      }).join("") + "</tbody></table>" +
+      '<div class="note" style="margin-top:6px">不翻位说明结论由各国观测值支撑、不靠权重凑；一旦翻位，该结论不可当定论用。</div>';
+  })();
+
+  const pass = (r) => (T.dim === "ALL" || r.dim === T.dim) &&
+    (!T.q.trim() || r.jur.toLowerCase() === T.q.trim().toLowerCase() ||
+      r.name.toLowerCase().indexOf(T.q.trim().toLowerCase()) >= 0 ||
+      countryOfJur(r.jur).toLowerCase().indexOf(T.q.trim().toLowerCase()) >= 0);
+
+  const rowHTML = (r, withDay) =>
+    '<div class="cal-it"><span class="cal-d">' + (withDay ? r.ef.slice(8) : r.ef.slice(5).replace("-", ".")) + "</span>" +
+    '<span class="cal-j">' + esc(countryOfJur(r.jur) || r.jur) + "</span>" +
+    '<span class="cal-dm">' + esc(r.dim) + "</span>" +
+    '<span class="cal-n"><b>' + esc(r.name) + "</b><u>" + esc(r.basis) + "</u></span>" +
+    '<span class="cal-s" style="color:' + bandColor(bandOf(r.sev)) + '">' + (r.sev == null ? "—" : r.sev) + "</span></div>";
+
+  function paintTime() {
+    const futList = future.filter(pass);
+    mountStream($("#timFut"), futList, (r) => rowHTML(r, false), {
+      step: 20, meta: "#timFutMeta",
+      empty: '<div class="empty">规则库目前没有落在当前筛选里的未施行条目。</div>'
+    });
+    if (!$("#timFutMeta").textContent) $("#timFutMeta").textContent = futList.length + " 条";
+
+    const recent = dated.filter((r) => r.ef <= day && r.ef >= shiftDay(day, -30) && pass(r));
+    mountStream($("#timRecent"), recent, (r) => rowHTML(r, false), {
+      step: 20, meta: "#timRecentMeta",
+      empty: '<div class="empty">近 30 天没有新施行的条目。</div>'
+    });
+
+    const spanCut = T.span ? shiftDay(day, -T.span * 30) : "0000-01-01";
+    const list = dated.filter((r) => r.ef <= day && r.ef >= spanCut && pass(r));
+    const byMonth = {};
+    list.forEach((r) => { (byMonth[r.ef.slice(0, 7)] = byMonth[r.ef.slice(0, 7)] || []).push(r); });
+    const months = Object.keys(byMonth).sort().reverse();
+    $("#timMeta").textContent = list.length + " 条 · " + months.length + " 个月";
+    const block = (m) => '<div class="cal-m"><div class="cal-mh"><b>' + m.replace("-", " 年 ") + " 月</b>" +
+      "<u>" + byMonth[m].length + " 条</u></div>" + byMonth[m].map((r) => rowHTML(r, true)).join("") + "</div>";
+    mountStream($("#timMonths"), months, block, { step: 4, empty: '<div class="empty">这个窗口里没有已生效条目，换个维度或把窗口放宽。</div>' });
+  }
+
+  $("#timDim").addEventListener("click", (e) => {
+    const p = e.target.closest(".pill");
+    if (!p) return;
+    T.dim = p.dataset.d;
+    $("#timDim").querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === p));
+    paintTime();
+  });
+  $("#timSpan").addEventListener("click", (e) => {
+    const p = e.target.closest(".pill");
+    if (!p) return;
+    T.span = Number(p.dataset.s);
+    $("#timSpan").querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === p));
+    paintTime();
+  });
+  $("#timQ").addEventListener("input", (e) => { T.q = e.target.value; paintTime(); });
+  paintTime();
+}
+
 function renderTrend() {
   const html =
     '<div class="card"><div class="card-h"><b>快照历史</b><span>SNAPSHOT HISTORY</span><span class="sp"></span>' +
@@ -2939,7 +3329,8 @@ function renderReport() {
   $("#repGo").addEventListener("click", () => { location.hash = "#enterprise"; });
 }
 
-function renderMethod() {
+/* ── 方法页正文（由「方法与数据」页调用，不再单独成页） ── */
+function methodBody() {
   const ind = S.cfg.indicators;
   const rules = S.rules.rules;
   const byJur = {};
@@ -2995,11 +3386,7 @@ function renderMethod() {
 
       '<div class="card"><div class="card-h"><b>二十四项二级指标</b><span>INDICATORS</span><span class="sp"></span>' +
         '<span class="nh">六维 · 24 项 · 源与切点详见数据页</span></div>' +
-      '<table class="tb ind1"><thead><tr><th>编号</th><th>指标</th><th>维</th><th>切点</th><th>来源与口径</th></tr></thead><tbody>' +
-      ind.map((i) => "<tr><td class='mono'>" + esc(i.id) + "</td><td><b>" + esc(i.name) +
-        "</b></td><td>" + esc(i.dim) + "</td><td class='muted'>" + esc(i.cut || "—") +
-        "</td><td class='muted'>" + esc(i.src || i.source || "见数据页") + "</td></tr>").join("") +
-      "</tbody></table></div>" +
+      '<table class="tb ind1"><thead><tr><th>编号</th><th>指标</th><th>维</th><th>切点</th><th>来源与口径</th></tr></thead><tbody id="mdIndBody"></tbody></table></div>' +
     "</div>" +
 
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>维度边界与分值口径</b><span>TAXONOMY</span><span class="sp"></span>' +
@@ -3039,19 +3426,8 @@ function renderMethod() {
 
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>' + rules.length + ' 条元规则</b><span>RULE BOOK</span>' +
       '<span class="sp"></span><span class="nh">' + Object.keys(byJur).map((k) => k + " " + byJur[k]).join(" · ") + "</span></div>" +
-      '<div class="scroll-y" style="max-height:420px"><table class="tb rule-tb"><thead><tr><th>编号</th><th>名称</th><th>法域</th><th>维</th>' +
-      "<th>分值</th><th>证据</th><th>法条依据</th><th>原文</th></tr></thead><tbody>" +
-      rules.map((r) => {
-        const ev = (S.measures || {})[r.id];
-        return "<tr><td class='mono'>" + esc(r.id) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.jur) + "</td><td>" +
-          esc(r.dim) + "</td><td class='mono'>" + r.severity + "</td><td class='mono nowrap'>" +
-          (ev ? '<span title="' + esc(ev.values.join(" / ")) + '">' + ev.n + " " + esc(ev.unit) + "</span>" : "<span class='muted'>—</span>") +
-          "</td><td>" + esc(r.basis || "—") + "</td><td>" +
-          (r.source ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">' +
-            (r.source_level === "homepage" ? "入口页" : "原文") + "</a>" +
-            (r.source_level === "homepage" ? "<br><span class='muted'>未核到条号</span>" : "") : "<span class='muted'>—</span>") +
-          "</td></tr>";
-      }).join("") + "</tbody></table></div>" +
+      '<div class="scroll-y" style="max-height:460px"><table class="tb rule-tb"><thead><tr><th>编号</th><th>名称</th><th>法域</th><th>维</th>' +
+      "<th>分值</th><th>证据</th><th>法条依据</th><th>原文</th></tr></thead><tbody id=\"mdRuleBody\"></tbody></table></div>" +
       '<div class="note" style="margin-top:8px">依据与链接逐条实测：先按官方地址请求，返回 4xx 或超时的换替代地址再试，' +
       "只保留实测可达的链接；港口旺季附加费与码头操作费无统一法定文本，该条不填链接。</div></div>" +
 
@@ -3066,11 +3442,90 @@ function renderMethod() {
       "<li>233 条规则缺施行日，按「已在效」参与当期计分并在日历页单列；历史日期倒推时这部分标为日期待核；" +
         "199 条原缺 status 的记录同样按在效推定，无施行日的 195 条标 status_basis=assumed</li>" +
       "</ul>本平台为课程作品，结论用于教学演示，不构成法律意见。任何申报与合规决策应以官方原文与执业意见为准。</div></div>";
-  $("#v-method").innerHTML = html;
+  return html;
 }
 
-/* ── 数据页 ── */
-function renderDataPage() {
+/* ── 方法与数据页：两页合并 ──
+   上半是方法（分数怎么算），下半是数据（数字从哪来）。
+   三个大表（24 项指标 / 706 条元规则 / 191 关境覆盖对表）全部改成流式分片渲染，
+   以前一口气插进 DOM，光 706 行的规则表就能让页面停半秒。 */
+function renderMethodData() {
+  const rules = (S.rules && S.rules.rules) || [];
+  const ind = (S.cfg && S.cfg.indicators) || [];
+  const meta = S.snap.meta || {};
+  const jurSet = {};
+  rules.forEach((r) => { if (r.jur) jurSet[r.jur] = 1; });
+  const jurN = Object.keys(jurSet).length;
+  const autoN = rules.filter((r) => r.auto).length;
+  const hItems = (S.health && S.health.items) || [];
+  const okN = hItems.filter((x) => x.ok).length;
+
+  const chips = [["m1", "合成分规则"], ["d1", "数据与覆盖"]];
+
+  $("#v-methoddata").innerHTML =
+    '<div class="ent-hero"><div class="ent-hero-l">' +
+      '<div class="eh-k">METHOD &amp; DATA · 方法与数据</div>' +
+      '<h2 class="eh-t">先讲分数怎么算，再讲每个数字从哪来</h2>' +
+      '<p class="eh-p">这一页把"方法"与"数据"并在一起：上半部是合成规则、权重、五档与分值口径，' +
+        '下半部是日更源清单、191 个关境的覆盖对表、快照产物与证据库。任何一处结论都能顺着这里回到底层法条与官方链接。</p>' +
+      '<div class="md-kpi"><div><u>元规则</u><b>' + rules.length + '</b><i>手工 ' + (rules.length - autoN) + ' · 自动 ' + autoN + '</i></div>' +
+        '<div><u>法域</u><b>' + jurN + '</b><i>关境 ' + (S.snap.countries || []).length + '</i></div>' +
+        '<div><u>指标</u><b>' + ind.length + '</b><i>六维 · 切点可查</i></div>' +
+        '<div><u>日更源</u><b>' + okN + '<i>/' + hItems.length + '</i></b><i>快照 ' + esc(meta.snapshot || "—") + '</i></div></div>' +
+    '</div><div class="ent-hero-r md-nav">' +
+      '<div class="q-k">页内速达</div>' +
+      '<div class="md-chips">' + chips.map((c) => '<span class="pill" data-to="' + c[0] + '">' + c[1] + "</span>").join("") + "</div>" +
+      '<div class="q-r"><span>规则版本</span><b>v' + esc(meta.rule_version || "—") + '</b></div>' +
+      '<div class="q-r"><span>管道天数</span><b>' + esc(meta.days_of_pipeline || "—") + '</b></div>' +
+      '<div class="q-r"><span>口径</span><b>目的地六维 + 母国 15%</b></div>' +
+    '</div></div>' +
+
+    '<section class="md-sec" id="md-m1"><div class="md-h"><span class="md-n">01</span>' +
+      '<div><b>合成分与口径</b><i>AGGREGATION</i></div>' +
+      '<u>六维怎么合成、母国怎么叠加、自动规则怎么折分</u></div>' + methodBody() + "</section>" +
+
+    '<section class="md-sec" id="md-d1"><div class="md-h"><span class="md-n">02</span>' +
+      '<div><b>数据来源与覆盖</b><i>SOURCES &amp; COVERAGE</i></div>' +
+      '<u>每天抓哪些源、191 个关境各自查到什么、快照怎么落盘</u></div>' + dataBody() + "</section>";
+
+  $("#v-methoddata").querySelectorAll(".md-chips .pill").forEach((p) => {
+    p.addEventListener("click", () => {
+      const el = document.getElementById("md-" + p.dataset.to);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      p.classList.add("on");
+      setTimeout(() => p.classList.remove("on"), 900);
+    });
+  });
+
+  mountStream($("#mdIndBody"), ind, (i) =>
+    "<tr><td class='mono'>" + esc(i.id) + "</td><td><b>" + esc(i.name) + "</b></td><td>" + esc(i.dim) +
+    "</td><td class='muted'>" + esc(i.cut || "—") + "</td><td class='muted'>" +
+    esc(i.src || i.source || "见数据页") + "</td></tr>", { step: 24 });
+
+  mountStream($("#mdRuleBody"), rules, (r) => {
+    const ev = (S.measures || {})[r.id];
+    return "<tr><td class='mono'>" + esc(r.id) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.jur) +
+      "</td><td>" + esc(r.dim) + "</td><td class='mono'>" + r.severity + "</td><td class='mono nowrap'>" +
+      (ev ? '<span title="' + esc(ev.values.join(" / ")) + '">' + ev.n + " " + esc(ev.unit) + "</span>" : "<span class='muted'>—</span>") +
+      "</td><td>" + esc(r.basis || "—") + "</td><td>" +
+      (r.source ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">' +
+        (r.source_level === "homepage" ? "入口页" : "原文") + "</a>" : "<span class='muted'>—</span>") + "</td></tr>";
+  }, { step: 40 });
+
+  if (S.cov && S.cov.rows) {
+    mountStream($("#mdCovBody"), S.cov.rows, (r) =>
+      "<tr><td><b>" + esc(r.country) + "</b></td><td class='mono'>" + esc(r.jur || "—") + "</td>" +
+      "<td class='" + (r.eping_state === "今日有新增" ? "hl" : r.eping_state === "已检查·无新增" ? "ok2" : "muted") + "'>" +
+      esc(r.eping_state) + "</td><td class='mono" + (r.eping_today ? " hl" : "") + "'>" +
+      (r.eping_today ? "+" + r.eping_today : "—") + "</td><td class='mono'>" + (r.rules || "—") +
+      "</td><td class='muted'>" + (r.daily.length ? r.daily.length + " 个" : "—") + "</td><td>" +
+      (r.mode === "日更+法包" ? "<span class='hl'>日更+法包</span>" : r.mode === "仅法包" ? "<span class='muted'>仅法包</span>" :
+        r.mode === "仅日更" ? "<span class='muted'>仅日更</span>" : "<span class='muted'>空缺</span>") + "</td></tr>", { step: 30 });
+  }
+}
+
+/* ── 数据页正文（同上，并入「方法与数据」页） ── */
+function dataBody() {
   const srcNote = {
     ustr301: "USTR Section 301 调查公告，逐日核对更新",
     ofac_sdn: "OFAC 特别指定国民与被封锁人员名单，逐日核对更新",
@@ -3091,17 +3546,7 @@ function renderDataPage() {
         '<div class="cov-k"><b>' + (t.eping_evidence || 0) + "</b><span>仅作证据</span></div>" +
         '<div class="cov-k"><b>' + t.rules + "+" + (t.eping_rules_store || 0) + "</b><span>手工+通报规则</span></div>" +
       "</div>" +
-      '<div class="cov-wrap"><table class="tb"><thead><tr><th>关境</th><th>法域</th><th>通报日检</th><th>今日</th><th>本地法包</th><th>日更源</th><th>覆盖态</th></tr></thead><tbody>' +
-      cov.rows.map((r) =>
-        "<tr><td><b>" + esc(r.country) + "</b></td><td class='mono'>" + esc(r.jur || "—") + "</td>" +
-        "<td class='" + epStateCls(r.eping_state) + "'>" + esc(r.eping_state) + "</td>" +
-        "<td class='mono" + (r.eping_today ? " hl" : "") + "'>" + (r.eping_today ? "+" + r.eping_today : "—") + "</td>" +
-        "<td class='mono'>" + (r.rules || "—") + "</td>" +
-        "<td class='muted'>" + (r.daily.length ? r.daily.length + " 个" : "—") + "</td>" +
-        "<td>" + (r.mode === "日更+法包" ? "<span class='hl'>日更+法包</span>" :
-          r.mode === "仅法包" ? "<span class='muted'>仅法包</span>" :
-          r.mode === "仅日更" ? "<span class='muted'>仅日更</span>" : "<span class='muted'>空缺</span>") + "</td></tr>").join("") +
-      "</tbody></table></div>" +
+      '<div class="cov-wrap"><table class="tb"><thead><tr><th>关境</th><th>法域</th><th>通报日检</th><th>今日</th><th>本地法包</th><th>日更源</th><th>覆盖态</th></tr></thead><tbody id="mdCovBody"></tbody></table></div>' +
       '<div class="note" style="margin-top:8px">' +
         "每个关境每天都查同一件事：世界贸易组织通报系统（ePing）里，该成员今天有没有新的 TBT／SPS 通报。窗口回看 10 天，按通报编号去重，" +
         "最新分发日一般滞后三到四天，所以「今日新增」是相对上一份快照的新编号，不是按日历日硬切。" +
@@ -3227,7 +3672,7 @@ function renderDataPage() {
         "</tbody></table>" +
         '<div class="note" style="margin-top:8px">版权保留的来源只做事实引用与署名，不复制原表、不再分发。' +
         "抓取原文存于本地 raw 目录，不随仓库发布。</div></div></div>";
-  $("#v-data").innerHTML = html + evidenceHTML();
+  return html + evidenceHTML();
 }
 
 /* 跨包证据表：包 B 反倾销、包 F 双用途、包 G 关税。三包都不进算分，
