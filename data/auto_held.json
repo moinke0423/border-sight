@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T22:08:26+0800",
+ "generated_at": "2026-12-28T03:05:13+0800",
  "count": 60,
  "items": [
   {
@@ -186,34 +186,6 @@
   },
   {
    "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-1.htm",
-   "title": "–– Özyeğin Üniversitesi Yabancı Diller Yüksekokulu İngilizce Hazırlık Programı Eğitim ve Öğretim Yönetmeliği",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-2.htm",
-   "title": "–– Sivas Bilim ve Teknoloji Üniversitesi Alaşım Geliştirme ve Eklemeli İmalat Uygulama ve Araştırma Merkezi Yönetmeliği",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
-   "title": "–– Enerji Piyasası Düzenleme Kurulunun 17/12/2026 Tarihli ve 15143 (1-227) Sayılı Kararları",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
-   "title": "–– Enerji Piyasası Düzenleme Kurulunun 24/12/2026 Tarihli ve 15162, 15170, 15174, 15175, 15176, 15177, 15178, 15179, 15180, 15181, 15182, 15186 ve 15187 Sayılı Kararları",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
    "src": "IN_DGFT",
    "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
    "title": "Click Here to View Details",
@@ -242,160 +214,6 @@
   },
   {
    "day": "2026-12-27",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
-   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "CN_MOF",
-   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
-   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
-   "title": "财政部出台指导意见加快推进会计数智化工作",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm",
-   "title": "财政部印发《政府会计准则制度解释第8号》",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "CN_MOF",
-   "url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
-   "title": "财政部、海关总署、税务总局发布公告明确调整消费税征收环节等有关事项",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02015R0063-20270101",
-   "title": "Commission Delegated Regulation (EU) 2015/63 of 21 October 2014 supplementing Directive 2014/59/EU of the European Parliament and of the Council with regard to ex ante contributions to resolution financing arrangements",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
-   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02019R2072-20301202",
-   "title": "Commission Implementing Regulation (EU) 2019/2072 of 28 November 2019 establishing uniform conditions for the implementation of Regulation (EU) 2016/2031 of the European Parliament and the Council, as regards protective ",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
-   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021D1182-20261111",
-   "title": "Commission Implementing Decision (EU) 2021/1182 of 16 July 2021 on the harmonised standards for medical devices drafted in support of Regulation (EU) 2017/745 of the European Parliament and of the Council",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02022D1668-20261110",
-   "title": "Commission Implementing Decision (EU) 2022/1668 of 28 September 2022 on harmonised standards for equipment and protective systems intended for use in potentially explosive atmospheres drafted in support of Directive 2014",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02022R0964-20261006",
-   "title": "Commission Implementing Regulation (EU) 2022/964 of 10 June 2022 granting a Union authorisation for the biocidal product family SOPUROXID (Text with EEA relevance)",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024R0386-20261116",
-   "title": "Council Regulation (EU) 2024/386 of 19 January 2024 establishing restrictive measures against Hamas and Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02025R2643-20251229",
-   "title": "Regulation (EU) 2025/2643 of the European Parliament and of the Council of 16 December 2025 establishing the European Defence Industry Programme and a framework of measures to ensure the timely availability and supply of",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
-   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02008R0429-20261216",
-   "title": "Commission Regulation (EC) No 429/2008 of 25 April 2008 on detailed rules for the implementation of Regulation (EC) No 1831/2003 of the European Parliament and of the Council as regards the preparation and the presentati",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/01999A0204(01)-20260817",
-   "title": "Agreement on mutual recognition between the European Community and the United States of America",
-   "reason": "fetch:HTTP 404"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02013R1308-20300319",
-   "title": "Regulation (EU) No 1308/2013 of the European Parliament and of the Council of 17 December 2013 establishing a common organisation of the markets in agricultural products and repealing Council Regulations (EEC) No 922/72,",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02026XC02593-20261127",
-   "title": "Communication from the Commission Middle East Crisis Temporary State Aid Framework",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26949",
-   "title": "Resolución 3C0/38491/2026, de 15 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Científicos Superiores de la Defensa.",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26862",
-   "title": "Real Decreto 1122/2026, de 21 de diciembre, por el que se concede, a título póstumo, la Gran Cruz de la Orden de San Raimundo de Peñafort a doña María Victoria Cinto Lapuente.",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26889",
-   "title": "Orden HAC/1379/2026, de 15 de diciembre, sobre los índices de precios de la mano de obra y materiales, sobre los índices de precios de los materiales específicos de suministros de fabricación de armamento y equipamiento,",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-27",
    "src": "ES_BOE",
    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26663",
    "title": "Acuerdo de 15 de diciembre de 2026, del Pleno del Consejo General del Poder Judicial, por el que se designan los Magistrados y las Magistradas del Tribunal Supremo que han de integrar en el año 2027 la Sala de Conflictos",
@@ -416,7 +234,189 @@
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
   },
   {
-   "day": "2026-12-27",
+   "day": "2026-12-28",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-1.htm",
+   "title": "–– Özyeğin Üniversitesi Yabancı Diller Yüksekokulu İngilizce Hazırlık Programı Eğitim ve Öğretim Yönetmeliği",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-2.htm",
+   "title": "–– Sivas Bilim ve Teknoloji Üniversitesi Alaşım Geliştirme ve Eklemeli İmalat Uygulama ve Araştırma Merkezi Yönetmeliği",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
+   "title": "–– Enerji Piyasası Düzenleme Kurulunun 17/12/2026 Tarihli ve 15143 (1-227) Sayılı Kararları",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
+   "title": "–– Enerji Piyasası Düzenleme Kurulunun 24/12/2026 Tarihli ve 15162, 15170, 15174, 15175, 15176, 15177, 15178, 15179, 15180, 15181, 15182, 15186 ve 15187 Sayılı Kararları",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
+   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "CN_MOF",
+   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
+   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
+   "title": "财政部出台指导意见加快推进会计数智化工作",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm",
+   "title": "财政部印发《政府会计准则制度解释第8号》",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "CN_MOF",
+   "url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
+   "title": "财政部、海关总署、税务总局发布公告明确调整消费税征收环节等有关事项",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02015R0063-20270101",
+   "title": "Commission Delegated Regulation (EU) 2015/63 of 21 October 2014 supplementing Directive 2014/59/EU of the European Parliament and of the Council with regard to ex ante contributions to resolution financing arrangements",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
+   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02019R2072-20301202",
+   "title": "Commission Implementing Regulation (EU) 2019/2072 of 28 November 2019 establishing uniform conditions for the implementation of Regulation (EU) 2016/2031 of the European Parliament and the Council, as regards protective ",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
+   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021D1182-20261111",
+   "title": "Commission Implementing Decision (EU) 2021/1182 of 16 July 2021 on the harmonised standards for medical devices drafted in support of Regulation (EU) 2017/745 of the European Parliament and of the Council",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02022D1668-20261110",
+   "title": "Commission Implementing Decision (EU) 2022/1668 of 28 September 2022 on harmonised standards for equipment and protective systems intended for use in potentially explosive atmospheres drafted in support of Directive 2014",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02022R0964-20261006",
+   "title": "Commission Implementing Regulation (EU) 2022/964 of 10 June 2022 granting a Union authorisation for the biocidal product family SOPUROXID (Text with EEA relevance)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024R0386-20261116",
+   "title": "Council Regulation (EU) 2024/386 of 19 January 2024 establishing restrictive measures against Hamas and Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025R2643-20251229",
+   "title": "Regulation (EU) 2025/2643 of the European Parliament and of the Council of 16 December 2025 establishing the European Defence Industry Programme and a framework of measures to ensure the timely availability and supply of",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
+   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02008R0429-20261216",
+   "title": "Commission Regulation (EC) No 429/2008 of 25 April 2008 on detailed rules for the implementation of Regulation (EC) No 1831/2003 of the European Parliament and of the Council as regards the preparation and the presentati",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/01999A0204(01)-20260817",
+   "title": "Agreement on mutual recognition between the European Community and the United States of America",
+   "reason": "fetch:HTTP 404"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02013R1308-20300319",
+   "title": "Regulation (EU) No 1308/2013 of the European Parliament and of the Council of 17 December 2013 establishing a common organisation of the markets in agricultural products and repealing Council Regulations (EEC) No 922/72,",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02026XC02593-20261127",
+   "title": "Communication from the Commission Middle East Crisis Temporary State Aid Framework",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26949",
+   "title": "Resolución 3C0/38491/2026, de 15 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Científicos Superiores de la Defensa.",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26862",
+   "title": "Real Decreto 1122/2026, de 21 de diciembre, por el que se concede, a título póstumo, la Gran Cruz de la Orden de San Raimundo de Peñafort a doña María Victoria Cinto Lapuente.",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26889",
+   "title": "Orden HAC/1379/2026, de 15 de diciembre, sobre los índices de precios de la mano de obra y materiales, sobre los índices de precios de los materiales específicos de suministros de fabricación de armamento y equipamiento,",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-28",
    "src": "ZA_GOV",
    "url": "https://www.gov.za/contact-your-government",
    "title": "Contact your government",
