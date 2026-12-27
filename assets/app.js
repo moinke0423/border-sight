@@ -78,6 +78,8 @@ async function boot() {
     const i3 = S.iso[c.country];
     if (i3) S.byIso[i3] = c;
   });
+  /* 每国的档位一律在页面按同一套阈值重算，不再用数据里带的后端绝对五档 */
+  S.snap.countries.forEach((c) => { c.band = bandOf(c.score); });
   S.sorted = S.snap.countries.filter((c) => c.score != null).sort((a, b) => b.score - a.score);
 
   S.ruleMap = {};
@@ -173,12 +175,13 @@ function bindMapZoom() {
       : "";
     const k = st.z > 1.002 ? Math.max(1 / st.z, 0.42) : 1;
     svg.style.setProperty("--swz", String(k.toFixed(3)));
-    /* 标签在 svg 外面，不能靠 svg 的 transform 跟着走，必须按新位移自己重算一次；
-       svg 的 transform 有 120ms 过渡，所以过渡结束后再补一次，避免标签停在旧位置。 */
-    placeMapLabels(svg);
-    requestAnimationFrame(() => placeMapLabels(svg));
-    clearTimeout(svg.__lblT);
-    svg.__lblT = setTimeout(() => placeMapLabels(svg), 160);
+    /* 标签在 svg 外面、不跟着 svg 的 transform 走，必须按新位移自己重算。
+       重算要读 getScreenCTM 与 getBoundingClientRect，都会强制同步布局，所以只排一次 rAF：
+       拖动中干脆不算（拖动每帧都算会把主线程占满，就是原来那股卡顿），松手时统一补一次。 */
+    if (!draggingNow) {
+      if (svg.__lblRaf) cancelAnimationFrame(svg.__lblRaf);
+      svg.__lblRaf = requestAnimationFrame(() => { svg.__lblRaf = 0; placeMapLabels(svg); });
+    }
     const wrap = svg.closest(".map-wrap");
     if (wrap) wrap.classList.toggle("zoomed", st.z > 1.002);
   };
@@ -198,6 +201,12 @@ function bindMapZoom() {
      只认纵向滚动，触摸板的横向滑动仍然交还给页面。 */
   document.addEventListener("wheel", (e) => {
     const svg = pickSvg(e.target);
+    const wrap = svg.closest(".map-wrap");
+    if (wrap) {
+      wrap.classList.add("zooming");
+      clearTimeout(wrap.__zT);
+      wrap.__zT = setTimeout(() => wrap.classList.remove("zooming"), 260);
+    }
     if (!svg) return;
     if (!e.deltaY) return;
     const st0 = get(svg);
@@ -217,6 +226,7 @@ function bindMapZoom() {
   }, { passive: false });
 
   let drag = null;
+  let draggingNow = false;
   let panRaf = 0;
   document.addEventListener("pointerdown", (e) => {
     const svg = pickSvg(e.target);
@@ -224,6 +234,7 @@ function bindMapZoom() {
     const st = get(svg);
     /* 1:1 也能拖：地图可以整块移出视野，露出背后的经纬线底纹 */
     drag = { svg, x: e.clientX, y: e.clientY, dx: st.dx, dy: st.dy, moved: false };
+    draggingNow = true;
     svg.style.transition = "none";
     const wrap = svg.closest(".map-wrap");
     if (wrap) wrap.classList.add("dragging");
@@ -248,6 +259,8 @@ function bindMapZoom() {
   const end = () => {
     if (!drag) return;
     const svg = drag.svg, moved = drag.moved;
+    draggingNow = false;
+    placeMapLabels(svg);
     drag = null;
     svg.style.transition = "";
     const wrap = svg.closest(".map-wrap");
@@ -387,12 +400,14 @@ function radarSVG(vals, size, showLabels) {
   if (showLabels) {
     DKEYS.forEach((k, i) => {
       const p = pt(i, 1.18);
-      g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 1.6).toFixed(1) + '" fill="' + colOf(valsArr[i]) +
+      const c = colOf(valsArr[i]);
+      g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] - 1.6).toFixed(1) + '" fill="' + c +
         '" font-size="10.5" font-weight="700" letter-spacing=".6" text-anchor="middle" ' +
-        'style="filter:drop-shadow(0 0 4px ' + colOf(valsArr[i]) + '88)">' + DIM_SHORT[k] + "</text>";
-      /* 每个轴下面再补一个数值，不用来回对着右边图例找 */
-      g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 10.2).toFixed(1) + '" fill="#8FA9B0" ' +
-        'font-size="9.2" font-family="ui-monospace,monospace" text-anchor="middle">' + num(valsArr[i]) + "</text>";
+        'style="filter:drop-shadow(0 0 4px ' + c + '88)">' + DIM_SHORT[k] + "</text>";
+      /* 轴上的读数与轴名同色，不再是一律灰字 */
+      g += '<text x="' + p[0].toFixed(1) + '" y="' + (p[1] + 10.2).toFixed(1) + '" fill="' + c +
+        '" font-size="9.6" font-weight="600" font-family="ui-monospace,monospace" text-anchor="middle" ' +
+        'style="filter:drop-shadow(0 0 3px ' + c + '66)">' + num(valsArr[i]) + "</text>";
     });
   }
   return '<svg class="radar-svg" viewBox="0 0 ' + R * 2 + " " + R * 2 + '">' + g + "</svg>";
@@ -596,49 +611,55 @@ function mapHTML(opts) {
     '" data-metric="' + metric + '">' + g + "</svg>" + lblBox;
 }
 
-function bandOf(v) {
-  if (v == null) return { name: "无数据", color: "#33474F" };
-  if (v >= 80) return { name: "极高", color: "#F26050" };
-  if (v >= 60) return { name: "较高", color: "#F0A030" };
-  if (v >= 40) return { name: "中等", color: "#EFD04E" };
-  if (v >= 20) return { name: "较低", color: "#40E0B0" };
-  return { name: "极低", color: "#2BB88F" };
-}
+/* ── 风险分档：全站只认这一套阈值 ──
+   地图填色、图例、国家风险排序、雷达六轴与六条进度、国别页、KPI、报告里的每一个
+   0–100 分值（综合分、六维分、规则分值）都走 bandOf(v)：同一分值在任何卡片上都是
+   同一种颜色，不会再出现「排序榜里 57.7 是黄、地图上 57.7 是青绿」这种事。
+   阈值取当期有分关境的综合分位（15 / 20 / 30 / 20 / 15）：极低 ≤ c1、较低 ≤ c2、
+   中等 ≤ c3、较高 ≤ c4、其余极高；分位点重复时单调修复到相邻不同值，避免区间塌成 0。
+   绝对五档 80/60/40/20 在当期数据下所有人都挤在 44–86 之间、图上只剩黄红两种色，
+   已弃用。 */
+const BAND_NAME = ["极低", "较低", "中等", "较高", "极高"];
+const BAND_COLOR = { 极低: "#2FC49B", 较低: "#40E0B0", 中等: "#EFD04E", 较高: "#F0A030", 极高: "#F26050" };
+const BAND_MUTE = "#3A4E5C";
+/* 纸面（报告 A4）用的同色相低饱和版本：网页是深底亮色，纸面是白底马卡龙 */
+const BAND_MAC = { 极低: "#9CD3E8", 较低: "#8FD9BC", 中等: "#EBD37C", 较高: "#F4B183", 极高: "#EF9A9A" };
+let CUTS = null;
 
-/* ── 分位分档 ──
-   绝对五档（80/60/40/20）在当期数据下几乎全落在 60 到 90，图上只剩黄红。
-   地图与图例改按当期实际分值切分位，各档占比 15 / 20 / 30 / 20 / 15，
-   只在有分值的国家里算，无数据与推算层保持灰，不参与切分。 */
-const QBANDS = {};
-function quantileBands(metric) {
-  metric = metric || "score";
-  if (QBANDS[metric]) return QBANDS[metric];
-  const vals = S.snap.countries
-    .map((c) => (metric === "score" ? c.score : c.dims[metric]))
-    .filter((v) => v != null)
-    .sort((a, b) => a - b);
+function cutList() {
+  if (CUTS) return CUTS;
+  const vals = (S.snap ? S.snap.countries : [])
+    .map((c) => c.score).filter((v) => v != null).sort((a, b) => a - b);
   if (!vals.length) return null;
   const n = vals.length;
   const at = (p) => vals[Math.min(n - 1, Math.max(0, Math.round(p * (n - 1))))];
-  const q = { hi: at(.85), m1: at(.65), m2: at(.35), lo: at(.15), min: vals[0], max: vals[n - 1], n: n };
-  QBANDS[metric] = q;
+  const q = { c1: at(.15), c2: at(.35), c3: at(.65), c4: at(.85), min: vals[0], max: vals[n - 1], n: n };
+  const uniq = Array.from(new Set(vals));
+  ["c2", "c3", "c4"].forEach((k, i) => {
+    const prev = i === 0 ? q.c1 : q["c" + (i + 1)];
+    if (q[k] <= prev) {
+      const nx = uniq.find((v) => v > prev);
+      if (nx != null) q[k] = nx;
+    }
+  });
+  CUTS = q;
+  window.BSCUTS = q;
   return q;
 }
 
-const QB_COLOR = { 极高: "#F26050", 较高: "#F0A030", 中等: "#EFD04E", 较低: "#40E0B0", 极低: "#2FC49B" };
-
-function qBand(v, metric) {
-  if (v == null) return { name: "无数据", color: "#3A4E5C" };
-  const q = quantileBands(metric);
-  if (!q) return bandOf(v);
-  let nm;
-  if (v >= q.hi) nm = "极高";
-  else if (v >= q.m1) nm = "较高";
-  else if (v >= q.m2) nm = "中等";
-  else if (v >= q.lo) nm = "较低";
-  else nm = "极低";
-  return { name: nm, color: QB_COLOR[nm] };
+function bandOf(v) {
+  if (v == null) return { name: "无数据", color: BAND_MUTE };
+  const q = cutList();
+  if (!q) return { name: "中等", color: BAND_COLOR["中等"] };
+  const k = v <= q.c1 ? 0 : v <= q.c2 ? 1 : v <= q.c3 ? 2 : v <= q.c4 ? 3 : 4;
+  const nm = BAND_NAME[k];
+  return { name: nm, color: BAND_COLOR[nm] };
 }
+
+/* 旧调用名保留：qBand 以前按指标各算一套阈值，现在与 bandOf 完全同源 */
+window.BS_BAND = bandOf;
+window.BS_MAC = BAND_MAC;
+const qBand = (v) => bandOf(v);
 
 /* 事件委托到 svg 根，一次绑定覆盖全部国家与圆点；
    tooltip 用 transform 移动，避免逐帧触发重排。 */
@@ -651,18 +672,34 @@ function bindMap(root) {
   let raf = 0;
 
   svg.addEventListener("mousemove", (e) => {
-    const el = e.target.closest("[data-c]");
+    const el = e.target.closest("[data-iso]");
     if (!el) {
       if (cur) { tp.classList.remove("on"); cur = ""; }
       return;
     }
+    const iso = el.dataset.iso || "";
     const c = S.byName[el.dataset.c];
-    if (!c) return;
-    if (cur !== c.country) {
-      const bd = qBand(c.score, "score");
-      tp.innerHTML = "<b>" + esc(c.country) + "</b> <span class='r'>" + esc(S.iso[c.country] || "") + "</span><br>" +
-        "综合 " + num(c.score) + " · " + esc(bd.name) + "<br>" +
-        DKEYS.map((k) => k + " " + num(c.dims[k])).join(" · ");
+    if (!c) {
+      /* 没匹配到关境的陆地也要有话说：否则放大后只看到一块不上色的空白（图3 那片） */
+      if (cur !== "!" + iso) {
+        tp.innerHTML = "<b>" + esc(iso || "该区域") + "</b><br><span class='tipw'>这块陆地没有匹配到 191 个关境中的任何一国，" +
+          "所以不参与分档填色与排名：多为属地、争议区、极小块飞地，或只有轮廓没有独立评估数据。</span>";
+        cur = "!" + iso;
+      }
+    } else if (cur !== c.country) {
+      const bd = bandOf(c.score);
+      const miss = DKEYS.filter((k) => c.dims[k] == null);
+      let html = "<b>" + esc(c.country) + "</b> <span class='r'>" + esc(S.iso[c.country] || "") + "</span><br>";
+      if (c.score == null) {
+        html += "<span class='tipw'>六维缺 " + miss.map((k) => DIM_SHORT[k] + "（" + k + "）").join("、") +
+          "，未计入综合排名：该维既无规则命中也无指标观测值，平台不拿区域均值或估计值凑数。</span>";
+      } else {
+        html += "综合 <b style='color:" + bd.color + "'>" + num(c.score) + "</b> · <span style='color:" + bd.color + "'>" +
+          bd.name + "</span><br>" +
+          DKEYS.map((k) => "<i class='tk'>" + DIM_SHORT[k] + " " + k + "</i> <b style='color:" + bandOf(c.dims[k]).color +
+            "'>" + num(c.dims[k]) + "</b>").join(" · ");
+      }
+      tp.innerHTML = html;
       cur = c.country;
     }
     if (!raf) {
@@ -677,40 +714,34 @@ function bindMap(root) {
   svg.addEventListener("mouseleave", () => { tp.classList.remove("on"); cur = ""; });
 
   svg.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-c]");
-    if (el) location.hash = "#country/" + encodeURIComponent(el.dataset.c);
+    const el = e.target.closest("[data-iso]");
+    if (el && el.dataset.c) location.hash = "#country/" + encodeURIComponent(el.dataset.c);
   });
 }
 
-function legendHTML(metric) {
-  metric = metric || "score";
-  const q = quantileBands(metric);
+function legendHTML() {
+  const q = cutList();
   if (!q) return "";
   const f = (v) => v.toFixed(1);
   const b = [
-    ["极高 " + f(q.hi) + "–" + f(q.max), QB_COLOR["极高"]],
-    ["较高 " + f(q.m1) + "–" + f(q.hi), QB_COLOR["较高"]],
-    ["中等 " + f(q.m2) + "–" + f(q.m1), QB_COLOR["中等"]],
-    ["较低 " + f(q.lo) + "–" + f(q.m2), QB_COLOR["较低"]],
-    ["极低 " + f(q.min) + "–" + f(q.lo), QB_COLOR["极低"]],
-    ["无数据", "#3A4E5C"],
+    ["极高 >" + f(q.c4), BAND_COLOR["极高"]],
+    ["较高 " + f(q.c3) + "–" + f(q.c4), BAND_COLOR["较高"]],
+    ["中等 " + f(q.c2) + "–" + f(q.c3), BAND_COLOR["中等"]],
+    ["较低 " + f(q.c1) + "–" + f(q.c2), BAND_COLOR["较低"]],
+    ["极低 <" + f(q.c1), BAND_COLOR["极低"]],
+    ["无数据", BAND_MUTE],
   ];
-  return '<div class="legend">' + b.map((x) =>
-    '<span><i style="background:' + x[1] + ";color:" + x[1] + '"></i>' + x[0] + "</span>").join("") +
-    mapNote(metric) + "</div>";
+  const note = window.innerWidth <= 1520
+    ? '<span class="map-note">全站统一五档 · ' + q.n + ' 个有分关境切分位</span>'
+    : '<span class="map-note">全站统一五档：按当期 ' + q.n +
+      ' 个有分关境的综合分切分位（15/20/30/20/15），地图、排序榜、雷达、报告同一套阈值。</span>';
+  return '<div class="legend">' +
+    b.map((x) => '<span><i style="background:' + x[1] + ";color:" + x[1] + '"></i>' + x[0] + "</span>").join("") +
+    note + "</div>";
 }
 
-/* 图例说明：与图例同行右对齐，浮在地图卡右下角，字号与卡片右上角提示一致 */
-function mapNote(metric) {
-  const q = quantileBands(metric || "score");
-  if (!q) return "";
-  /* 窄屏用极短版，保证与图例同处一行不被折下去 */
-  if (window.innerWidth <= 1520) {
-    return '<span class="map-note">按 ' + q.n + " 个有分国家切分位，无数据不参与。</span>";
-  }
-  return '<span class="map-note">按当期 ' + q.n +
-    " 个有分国家的实测分值切分位，各档 15/20/30/20/15；无数据不参与切分。</span>";
-}
+/* 图例说明已并进 legendHTML，这里保留空实现兼容旧调用 */
+function mapNote() { return ""; }
 
 /* ── 总览 ── */
 
@@ -882,6 +913,7 @@ function renderOverview() {
             '<div class="rd-foot"><span>风险最高 · ' + hiDim(dimAvg) + '</span><span>风险最低 · ' + loDim(dimAvg) + '</span></div></div>' +
           '<div class="card"><div class="card-h"><b>国家风险排序</b><span>0–100 · 由高到低</span><span class="sp"></span>' +
             '<span class="nh" id="rankMeta">已加载 ' + RANK_BATCH + ' / ' + S.sorted.length + ' · 继续下滑加载</span></div>' +
+            bandBar() +
             '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
         '</div>' +
       '</div>' +
@@ -1233,6 +1265,23 @@ function renderMapPage() {
   });
 }
 
+/* 排序卡的档位分布条：五档各自有多少国家，避免「榜上只有红黄」的观感 */
+function bandBar() {
+  const cnt = [0, 0, 0, 0, 0];
+  S.sorted.forEach((c) => { const i = BAND_NAME.indexOf(c.band && c.band.name); if (i >= 0) cnt[i] += 1; });
+  const tot = S.sorted.length || 1;
+  const segs = BAND_NAME.map((nm, i) => {
+    const p = cnt[i] / tot * 100;
+    if (p <= 0) return "";
+    return '<span class="rb-s" style="width:' + p.toFixed(2) + '%;background:' + BAND_COLOR[nm] +
+      '" title="' + nm + ' ' + cnt[i] + ' 国">' + (p > 9 ? '<b>' + cnt[i] + '</b>' : '') + '</span>';
+  }).join("");
+  const lg = BAND_NAME.slice().reverse().map((nm) => {
+    const i = BAND_NAME.indexOf(nm);
+    return '<span><i style="background:' + BAND_COLOR[nm] + '"></i>' + nm + ' <b>' + cnt[i] + '</b></span>';
+  }).join("");
+  return '<div class="rank-bands"><div class="rb-bar">' + segs + '</div><div class="rb-lg">' + lg + '</div></div>';
+}
 function bandStats(metric) {
   const order = ["极高", "较高", "中等", "较低", "极低", "无数据"];
   const CN = { 极高: "#F26050", 较高: "#F0A030", 中等: "#EFD04E", 较低: "#40E0B0", 极低: "#2FC49B", 无数据: "#33474F" };
@@ -1349,6 +1398,7 @@ function selectCountry(name) {
               ((S.ruleMap[h.rule] || {}).source_level === "homepage" ? "<br><span class='muted'>未核到条号</span>" : "")
             : "<span class='muted'>—</span>") + "</td></tr>").join("") +
         "</tbody></table></div>" +
+        ctyTail(c, hits) +
       "</div>" +
       '<div><div class="card" style="margin-bottom:10px"><div class="card-h"><b>风险画像</b><span>PROFILE</span>' +
         '<span class="sp"></span><span class="nh">' + esc(c.band.name) + ' · 0–100</span></div>' +
@@ -1359,6 +1409,36 @@ function selectCountry(name) {
   $("#ctyDetail").innerHTML = html;
 }
 
+/* 国别页中列底部速读：全部来自当前快照的已有读数，不做估算 */
+function ctyTail(c, hits) {
+  const N = S.sorted.length;
+  const idx = S.sorted.findIndex((x) => x.country === c.country);
+  const rank = idx >= 0 ? idx + 1 : 0;
+  let hiK = null, loK = null;
+  DKEYS.forEach((k) => {
+    const v = c.dims[k];
+    if (v == null) return;
+    if (!hiK || v > c.dims[hiK]) hiK = k;
+    if (!loK || v < c.dims[loK]) loK = k;
+  });
+  const nHits = hits.length, nHome = hits.filter((h) => h.home).length;
+  let ind = 0, proxy = 0;
+  DKEYS.forEach((k) => ((c.indicators_used || {})[k] || []).forEach((i) => { ind += 1; if (i.proxy) proxy += 1; }));
+  const cell = (k, v) => '<div class="tail-r"><u>' + k + '</u><b>' + v + '</b></div>';
+  return '<div class="card-h" style="margin:16px 0 7px"><b>该市场速读</b><span>READOUT</span><span class="sp"></span>' +
+    '<span class="nh">按当前快照自动汇总，逐项可在上方回查</span></div>' +
+    '<div class="tail-g">' +
+    cell("综合排名", rank ? rank + " / " + N : "—") +
+    cell("最重维度", hiK ? hiK + " " + DIM[hiK].n + " " + num(c.dims[hiK]) : "—") +
+    cell("最轻维度", loK ? loK + " " + DIM[loK].n + " " + num(c.dims[loK]) : "—") +
+    cell("命中规则", nHits + " 条" + (nHome ? "（母国 " + nHome + "）" : "")) +
+    cell("指标补位", ind + " 项" + (proxy ? "（代理 " + proxy + "）" : "")) +
+    cell("六维覆盖", c.coverage ? c.coverage.actual + " / " + c.coverage.target : "—") +
+    '</div>' +
+    '<p class="note">' + (c.score == null ? "六维不全，暂不出综合系数。" :
+      "该市场综合 " + num(c.score) + " 分（" + esc(c.band.name) + "），负担主要集中在 " + (hiK || "—") +
+      "；命中规则 " + nHits + " 条、指标补位 " + ind + " 项，均已在上方逐条列出。") + '</p>';
+}
 /* 全球各维均值：算一次挂住，供概览雷达与国家画像对比复用 */
 let GLO_DIM = null;
 function gloDim(k) {
@@ -1590,55 +1670,41 @@ function isoToday() {
   return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
 }
 
+/* 企业页重算节流：连续输入时只跑最后一帧，报告再延后重排，避免每敲一个字就重建 iframe */
+let _dOutT = 0, _dRepT = 0, _dOutFn = null, _dRepFn = null;
+function drawOutSoon() { clearTimeout(_dOutT); _dOutT = setTimeout(function () { if (_dOutFn) _dOutFn(); }, 90); }
+function drawReportSoon() { clearTimeout(_dRepT); _dRepT = setTimeout(function () { if (_dRepFn) _dRepFn(); }, 460); }
+
 /* ── 年月日三段选择 + 月历弹层（企业页出口时间窗口用） ── */
 function dpDays(y, m) { return new Date(y, m, 0).getDate(); }
 function dpISO(y, m, d) { return y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
 function dpHTML(id, iso, lab) {
   const p = String(iso || isoToday()).split("-").map(Number);
-  const y = p[0] || 2026, m = p[1] || 12, d = p[2] || 25;
-  let ys = "";
-  for (let i = 2022; i <= 2034; i++) ys += "<option" + (i === y ? " selected" : "") + ">" + i + "</option>";
-  let ms = "";
-  for (let i = 1; i <= 12; i++) ms += '<option value="' + i + '"' + (i === m ? " selected" : "") + ">" + i + " 月</option>";
-  const dn = dpDays(y, m);
-  let ds = "";
-  for (let i = 1; i <= dn; i++) ds += '<option value="' + i + '"' + (i === Math.min(d, dn) ? " selected" : "") + ">" + i + " 日</option>";
-  return '<div class="dp" id="' + id + '"><span class="dp-lab">' + lab + "</span>" +
-    '<div class="dp-box"><select data-p="y">' + ys + "</select><i>年</i>" +
-    '<select data-p="m">' + ms + '</select><select data-p="d">' + ds + "</select>" +
-    '<button class="dp-cal" type="button" title="打开月历选日期">' +
-    '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.6"/><path d="M3.5 10.2h17M8.2 3.4v3.2M15.8 3.4v3.2"/></svg></button></div></div>';
+  const y = p[0] || 2026, m = p[1] || 12;
+  const d = Math.min(p[2] || 25, dpDays(y, m));
+  return '<div class="dp" id="' + id + '"><span class="dp-lab">' + lab + '</span>' +
+    '<button class="dp-one" type="button" data-iso="' + dpISO(y, m, d) + '" title="点开月历改日期">' +
+    "<b>" + y + "</b><i>年</i><b>" + m + "</b><i>月</i><b>" + d + "</b><i>日</i>" +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.6"/>' +
+    '<path d="M3.5 10.2h17M8.2 3.4v3.2M15.8 3.4v3.2"/></svg></button></div>';
+}
+function dpPaint(btn, iso) {
+  const p = String(iso).split("-").map(Number);
+  const svg = btn.querySelector("svg");
+  btn.dataset.iso = dpISO(p[0], p[1], p[2]);
+  btn.innerHTML = "<b>" + p[0] + "</b><i>年</i><b>" + p[1] + "</b><i>月</i><b>" + p[2] + "</b><i>日</i>" + (svg ? svg.outerHTML : "");
 }
 function dpRead(host) {
-  const y = +host.querySelector('[data-p="y"]').value;
-  const m = +host.querySelector('[data-p="m"]').value;
-  let d = +host.querySelector('[data-p="d"]').value;
-  const dn = dpDays(y, m);
-  if (d > dn) d = dn;
-  return dpISO(y, m, d);
+  const b = host.querySelector(".dp-one");
+  return b ? String(b.dataset.iso) : "";
 }
 function dpSet(hostId, iso) {
   const host = $("#" + hostId);
   if (!host) return;
-  const p = String(iso).split("-").map(Number);
-  const y = p[0], m = p[1], d = p[2];
-  host.querySelector('[data-p="y"]').value = String(y);
-  host.querySelector('[data-p="m"]').value = String(m);
-  const dn = dpDays(y, m);
-  const dsel = host.querySelector('[data-p="d"]');
-  let ds = "";
-  for (let i = 1; i <= dn; i++) ds += '<option value="' + i + '"' + (i === Math.min(d, dn) ? " selected" : "") + ">" + i + " 日</option>";
-  dsel.innerHTML = ds;
+  const b = host.querySelector(".dp-one");
+  if (b) dpPaint(b, iso);
 }
-function dpDaysRefresh(host, keep) {
-  const y = +host.querySelector('[data-p="y"]').value;
-  const m = +host.querySelector('[data-p="m"]').value;
-  const dn = dpDays(y, m);
-  const dsel = host.querySelector('[data-p="d"]');
-  let ds = "";
-  for (let i = 1; i <= dn; i++) ds += '<option value="' + i + '"' + (i === Math.min(keep, dn) ? " selected" : "") + ">" + i + " 日</option>";
-  dsel.innerHTML = ds;
-}
+function dpDaysRefresh() { /* 单按钮版不再维护日列表 */ }
 let CAL_CB = null;
 function closeCal() { const p = document.getElementById("calPop"); if (p) p.classList.remove("on"); CAL_CB = null; }
 function openCal(anchor, iso, cb) {
@@ -1878,7 +1944,7 @@ function renderEnterprise() {
     trigHost.querySelectorAll('[data-tg="' + it.dataset.tg + '"]').forEach((x) => {
       x.classList.toggle("on", x.dataset.v === it.dataset.v);
     });
-    drawOut(); drawReport();
+    drawOutSoon(); drawReportSoon();
   });
 
   $("#catL1").addEventListener("click", (e) => {
@@ -1888,20 +1954,20 @@ function renderEnterprise() {
     const c2 = nodes.filter((n) => n.level === 2 && n.parent === E.l1);
     E.l2 = (c2[0] || {}).id;
     E.pick = (l3under(E.l2)[0] || {}).id;
-    paintCat(); drawOut(); drawReport();
+    paintCat(); drawOutSoon(); drawReportSoon();
   });
   $("#catL2").addEventListener("click", (e) => {
     const it = e.target.closest("[data-l2]");
     if (!it) return;
     E.l2 = it.dataset.l2;
     E.pick = (l3under(E.l2)[0] || {}).id;
-    paintCat(); drawOut(); drawReport();
+    paintCat(); drawOutSoon(); drawReportSoon();
   });
   $("#catL3").addEventListener("click", (e) => {
     const it = e.target.closest("[data-l3]");
     if (!it) return;
     E.pick = it.dataset.l3;
-    paintCat(); drawOut(); drawReport();
+    paintCat(); drawOutSoon(); drawReportSoon();
   });
   $("#entMK").addEventListener("click", (e) => {
     const p = e.target.closest(".pill");
@@ -1916,8 +1982,8 @@ function renderEnterprise() {
       E.markets.push(m);
       p.classList.add("on");
     }
-    paintCat(); drawOut();
-    drawReport();
+    paintCat(); drawOutSoon();
+    drawReportSoon();
   });
   $("#entName").addEventListener("input", (e) => { E.name = e.target.value; });
   $("#entBiz").addEventListener("input", (e) => { E.biz = e.target.value; });
@@ -1936,8 +2002,8 @@ function renderEnterprise() {
       E.l2 = m2.id;
       E.pick = (l3under(m2.id)[0] || {}).id;
       paintCat();
-      drawOut();
-      drawReport();
+      drawOutSoon();
+      drawReportSoon();
     }
   });
   $("#entW").addEventListener("input", (e) => {
@@ -1945,8 +2011,8 @@ function renderEnterprise() {
     if (!k) return;
     E.w[k] = Number(e.target.value) / 100;
     e.target.parentNode.querySelector("u").textContent = E.w[k].toFixed(2);
-    drawOut();
-    drawReport();
+    drawOutSoon();
+    drawReportSoon();
   });
 
   /* ── ④ 属性：商标三态 + 六项属性写入，改一项立刻重算 ── */
@@ -1969,7 +2035,7 @@ function renderEnterprise() {
       E.attrs.tm = E.attrs.tm || {};
       E.attrs.tm[p.dataset.m] = p.dataset.v;
       paintTm();
-      drawOut();
+      drawOutSoon();
     });
   }
   const wireSeg = (id, key, after) => {
@@ -1980,15 +2046,15 @@ function renderEnterprise() {
       if (!p) return;
       host.querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === p));
       E.attrs[key] = p.dataset.v;
-      drawOut();
+      drawOutSoon();
       if (after) after();
     });
   };
   wireSeg("atWL", "wireless");
   wireSeg("atCR", "crypto");
   wireSeg("atSH", "ship");
-  if ($("#atWh")) $("#atWh").addEventListener("input", (e) => { E.attrs.wh = Number(e.target.value || 0); drawOut(); });
-  if ($("#atUS")) $("#atUS").addEventListener("input", (e) => { E.attrs.usTech = Number(e.target.value || 0); drawOut(); });
+  if ($("#atWh")) $("#atWh").addEventListener("input", (e) => { E.attrs.wh = Number(e.target.value || 0); drawOutSoon(); });
+  if ($("#atUS")) $("#atUS").addEventListener("input", (e) => { E.attrs.usTech = Number(e.target.value || 0); drawOutSoon(); });
 
   /* 时间窗口交互：指定日期 / 区间，改完立即重算 */
   $("#entTMode").addEventListener("click", (e) => {
@@ -1998,23 +2064,18 @@ function renderEnterprise() {
     $("#entTMode").querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === p));
     const wrap = $("#dpEndWrap");
     if (wrap) wrap.classList.toggle("off", E.tMode !== "range");
-    drawOut();
-    drawReport();
+    drawOutSoon();
+    drawReportSoon();
   });
-  /* 年 / 月 / 日 三段选择：任何一段改了都立刻重算，日超出当月天数时自动收到月末 */
+  /* 出口时间窗口：整块点开月历，选完立即入参并重算 */
   const wireDP = (hostId, getIso, setIso) => {
     const host = $("#" + hostId);
     if (!host) return;
-    host.addEventListener("change", (e) => {
-      if (!e.target.dataset.p) return;
-      dpDaysRefresh(host, +host.querySelector('[data-p="d"]').value);
-      setIso(dpRead(host));
-      drawOut(); drawReport();
-    });
-    const btn = host.querySelector(".dp-cal");
-    if (btn) btn.addEventListener("click", (ev) => {
+    const btn = host.querySelector(".dp-one");
+    if (!btn) return;
+    btn.addEventListener("click", (ev) => {
       ev.stopPropagation();
-      openCal(btn, getIso(), (v) => { setIso(v); dpSet(hostId, v); drawOut(); drawReport(); });
+      openCal(btn, getIso(), (v) => { setIso(v); dpSet(hostId, v); drawOutSoon(); drawReportSoon(); });
     });
   };
   wireDP("dpStart", () => E.tDate, (v) => {
@@ -2236,6 +2297,7 @@ function renderEnterprise() {
         (E.markets.length > 4 ? "当前选了 " + E.markets.length + " 个市场，这里显示前 4 个。" : "") + "</div>";
   }
 
+  _dOutFn = drawOut; _dRepFn = drawReport;
   function drawReport() {
     const node = curNode();
     const w = weights();

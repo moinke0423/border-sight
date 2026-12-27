@@ -667,6 +667,10 @@ b, strong { font-weight: 600; }
 .map-wrap.dragging .map-svg { transition: none; }
 /* 拖动期间关掉两层描边光晕：少画近 400 条路径，帧率立刻回来 */
 .map-wrap.dragging .map-svg path.gl { display: none; }
+/* 滚轮缩放时同样进入轻量态：隐藏光晕层、关掉过渡与精细描边，滚完 260ms 自动恢复。
+   原来每滚一下都带着 120ms 过渡 + 三层描边 + 光晕重绘，连滚就卡。 */
+.map-wrap.zooming .map-svg { transition: none; shape-rendering: optimizeSpeed; will-change: transform; }
+.map-wrap.zooming .map-svg path.gl { display: none; }
 .map-wrap.dragging .map-svg { shape-rendering: optimizeSpeed; }
 .map-wrap.dragging .map-svg path,
 .map-wrap.dragging .map-svg circle[data-c] { cursor: grabbing; }
@@ -788,6 +792,9 @@ b, strong { font-weight: 600; }
 .tip.on { opacity: 1; }
 .tip b { color: #A8FEEE; }
 .tip .r { color: var(--mute); }
+/* 六维读数的中文简称：字母码旁边补汉字，悬停时不必再回忆 D1–D6 各是什么 */
+.tip .tk { font-style: normal; color: #9DBBC2; font-size: 10px; letter-spacing: .2px; }
+.tip .tipw { color: #93AEB6; font-size: 10px; line-height: 1.55; display: inline-block; max-width: 268px; }
 
 /* ── 今日变动时间线 ── */
 .tl { display: flex; flex-direction: column; gap: 8px; }
@@ -881,7 +888,7 @@ b, strong { font-weight: 600; }
    质感按预览图：胶囊不用实色，本体是带 alpha 的横向渐变（左端淡入 - 中段最实 - 右端回透），
    上面压一层竖向白色柔光与底部暗边，光晕靠同色半透明 box-shadow 与管口模糊光溢出管外。 */
 .radar-legend .rl-track {
-  flex: 1 1 auto; height: 9px; border-radius: 999px; position: relative; overflow: visible;
+  flex: 1 1 auto; height: 6px; border-radius: 999px; position: relative; overflow: visible;
   background: linear-gradient(180deg, #1E2427, #14191B 60%, #0E1316);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), inset 0 -1px 1px rgba(0, 0, 0, .55),
     0 0 0 1px rgba(255, 255, 255, .045);
@@ -904,7 +911,7 @@ b, strong { font-weight: 600; }
       color-mix(in srgb, var(--c) 58%, transparent) 100%);
   filter: drop-shadow(0 0 4px color-mix(in srgb, var(--c) 46%, transparent))
     drop-shadow(0 0 11px color-mix(in srgb, var(--c) 30%, transparent));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18);
 }
 /* 头端高光核：整条最亮的一点落在起点，往右逐渐铺开 */
 .radar-legend .rl-track i::before {
@@ -913,10 +920,10 @@ b, strong { font-weight: 600; }
 }
 /* 管口末端的模糊光晕，让胶囊收尾与暗管之间过渡不硬 */
 .radar-legend .rl-track i::after {
-  content: ""; position: absolute; top: -2px; bottom: -2px; right: -4px; width: 18px; pointer-events: none;
+  content: ""; position: absolute; top: -1px; bottom: -1px; right: -3px; width: 14px; pointer-events: none;
   border-radius: 999px;
-  background: radial-gradient(72% 96% at 0% 50%, color-mix(in srgb, var(--c) 66%, transparent), transparent 76%);
-  filter: blur(4px);
+  background: radial-gradient(72% 96% at 0% 50%, color-mix(in srgb, var(--c) 58%, transparent), transparent 76%);
+  filter: blur(3px);
 }
 /* 读数加粗并按档配色，与胶囊同色 */
 .radar-legend b { font-size: 14px; font-weight: 700; letter-spacing: .01em; }
@@ -964,6 +971,15 @@ b, strong { font-weight: 600; }
 .rd-foot span:last-child { color: #40E0B0; }
 
 /* ── 排行榜：容器滚动，行绝对定位，只渲染视口内的行 ── */
+/* 排序卡的五档分布条 */
+.rank-bands { margin: 2px 0 7px; }
+.rb-bar { display: flex; height: 7px; border-radius: 4px; overflow: hidden; background: rgba(255, 255, 255, .05); }
+.rb-s { display: block; height: 100%; position: relative; }
+.rb-s b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 8.5px;
+  font-weight: 700; color: rgba(6, 18, 22, .78); letter-spacing: 0; }
+.rb-lg { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 5px; font-size: 9.5px; color: var(--dim); }
+.rb-lg i { display: inline-block; width: 7px; height: 7px; border-radius: 2px; margin-right: 3px; vertical-align: 1px; }
+.rb-lg b { font-weight: 600; color: #DFF6EF; font-variant-numeric: tabular-nums; }
 .rank-wrap { position: relative; display: flex; flex: 1 1 auto; min-height: 0; }
 .rank { position: relative; display: block; flex: 1 1 auto; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-right: 12px; overscroll-behavior: contain; scrollbar-width: none; }
 .rank::-webkit-scrollbar { width: 0; height: 0; }
@@ -1048,8 +1064,15 @@ b, strong { font-weight: 600; }
 
 /* ── 国别页 ── */
 .cty-wrap { display: grid; grid-template-columns: 256px 1fr; gap: 11px; }
+.tail-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.tail-r { background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .075); border-radius: 10px; padding: 9px 11px; }
+.tail-r u { display: block; font-size: 9.5px; letter-spacing: .5px; color: var(--mute); text-decoration: none; }
+.tail-r b { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: #DFF6EF; line-height: 1.45; }
 
-.cty-list { max-height: calc(100vh - 168px); overflow: auto; padding-right: 4px; }
+
+.cty-list { flex: 1 1 auto; min-height: 0; overflow: auto; padding-right: 4px; }
+.cty-wrap > .card:first-child { position: sticky; top: 8px; max-height: calc(100vh - 92px);
+  display: flex; flex-direction: column; align-self: start; }
 .cty-list::-webkit-scrollbar { width: 6px; }
 .cty-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .11); border-radius: 3px; }
 
@@ -1180,10 +1203,17 @@ b, strong { font-weight: 600; }
 .rule-tb th:nth-child(8) { text-align: right; }
 
 /* ── 企业页 ── */
-.ent-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 11px; align-items: start; }
+.ent-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 11px; align-items: stretch; }
 .ent-grid > .card { display: flex; flex-direction: column; }
 .ent-grid > .card > .card-h { flex: 0 0 auto; }
 .ent-grid > .card > table { flex: 0 0 auto; }
+/* 长清单卡内部滚动：一行两卡等高，空白不再摊在页面上 */
+#entAll { max-height: 420px; overflow-y: auto; overflow-x: hidden; }
+#entAll::-webkit-scrollbar { width: 6px; }
+#entAll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); border-radius: 3px; }
+#entCert { align-self: stretch; }
+#entCmp .empty { padding: 26px 14px; }
+.ent-grid > .card > .empty { flex: 1 1 auto; display: grid; place-items: center; }
 .sel-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
 
 /* 企业档案表单 */
@@ -1526,7 +1556,7 @@ b, strong { font-weight: 600; }
 .adv-h b { font-size: 12px; color: #EAF9FD; }
 .adv-h .mono { font-size: 15px; font-weight: 700; }
 .adv p { margin: 3px 0 0; font-size: 11px; line-height: 1.75; color: #B7D6D0; }
-.ent-grid { align-items: start; }
+.ent-grid { align-items: stretch; }
 /* 采集覆盖卡 */
 .cov-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
 .cov-k { padding: 9px 11px; border-radius: 11px; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .07); }
@@ -1568,6 +1598,19 @@ b, strong { font-weight: 600; }
 }
 .dp-cal svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .dp-cal:hover { background: rgba(63, 217, 176, .22); box-shadow: 0 0 12px rgba(63, 217, 176, .30); }
+/* 出口时间：整块日期按钮，点开月历弹层；不再用原生 select 竖排 */
+.dp-one {
+  display: flex; align-items: center; gap: 1px; padding: 7px 10px 7px 11px; border-radius: 11px;
+  background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .11);
+  color: #EAF9FD; font-family: var(--mono); font-size: 11.5px; letter-spacing: .3px;
+  cursor: pointer; transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.dp-one:hover { border-color: rgba(140, 243, 220, .34); background: rgba(63, 217, 176, .09);
+  box-shadow: 0 0 0 1px rgba(63, 217, 176, .10), 0 0 14px -6px rgba(63, 217, 176, .35); }
+.dp-one:focus-visible { outline: 0; border-color: rgba(140, 243, 220, .48); box-shadow: 0 0 0 2px rgba(63, 217, 176, .18); }
+.dp-one b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.dp-one i { font-style: normal; font-size: 10px; color: var(--mute); margin: 0 5px 0 1px; }
+.dp-one svg { width: 14px; height: 14px; margin-left: 8px; fill: none; stroke: #BFF7E9; stroke-width: 1.6; opacity: .92; }
 .dp-w.off { opacity: .32; pointer-events: none; }
 .calpop {
   position: fixed; z-index: 70; width: 254px; padding: 10px 12px 12px; border-radius: 14px;
@@ -1629,7 +1672,7 @@ b, strong { font-weight: 600; }
 
 /* 四国对照：一行一个国家，综合分 + 六条细条 */
 /* 四国并排对照：四列，每列六条细条 */
-.cmp4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 4px 0 2px; }
+.cmp4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; margin: 4px 0 2px; }
 .cmp-c { padding: 2px 20px 6px; border-right: 1px dashed rgba(255, 255, 255, .12); }
 .cmp-c:first-child { padding-left: 0; }
 .cmp-c:last-child, .cmp-c:nth-child(4) { border-right: 0; padding-right: 0; }

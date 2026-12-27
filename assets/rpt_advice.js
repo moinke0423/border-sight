@@ -46,7 +46,14 @@
     const strat = A.strategy(avg);
 
     const sec = [];
-    const h2 = (t, s) => '<h2>' + t + (s ? '<span class="h2s">' + s + "</span>" : "") + "</h2>";
+    const h2 = (t, s) => {
+      const t2 = String(t);
+      const mc = t2.match(/^(\d{2})\u3000(.+)$/);
+      if (mc) return '<h2><span class="chn">' + mc[1] + '</span>' + mc[2] + (s ? '<span class="h2s">' + s + '</span>' : '') + '</h2>';
+      const ms = t2.match(/^(\d+(?:\.\d+)+)\u3000(.+)$/);
+      if (ms) return '<h3><span class="shn">' + ms[1] + '</span>' + ms[2] + (s ? '<span class="h3s">' + s + '</span>' : '') + '</h3>';
+      return '<h2>' + t2 + (s ? '<span class="h2s">' + s + '</span>' : '') + '</h2>';
+    };
 
     /* 2) 总策略 */
     const priLine = (p, label, memo) => {
@@ -55,9 +62,9 @@
         "<td class='nc'><b>" + n + "</b></td><td class='nc mono'>" + (c || "—") + "</td><td class='sm'>" + memo + "</td></tr>";
     };
     sec.push({
-      lv: 1, no: "五", title: "企业应对方案",
+      lv: 1, no: "06", title: "企业应对方案",
       sub: "按风险形态生成动作，不是泛泛而谈的建议",
-      html: h2("五、企业应对方案", "共 " + cards.length + " 类动作 · P0 " + nOf("P0") + " / P1 " + nOf("P1") + " / P2 " + nOf("P2")) +
+      html: h2("06\u3000企业应对方案", "共 " + cards.length + " 类动作 · P0 " + nOf("P0") + " / P1 " + nOf("P1") + " / P2 " + nOf("P2")) +
         '<p class="lead"><b>' + strat.k + "　" + strat.t + "</b>　" + strat.d + "</p>" +
         (nOf("P0") === 0 ? '<p class="sm"><b>本次没有 P0。</b>所选市场未触发禁限与清单类硬门槛，也没有 90 天内生效且分值 60 以上的规则，' +
           "动作集中在 P1 与 P2：属“守规”阶段，不必按止血节奏压缩排期。</p>" : "") +
@@ -73,16 +80,16 @@
     /* 3) 优先级矩阵 + 分档构成 */
     const pts = cards.map((c) => ({ sev: c.sevMax, cut: c.cutMax, pri: c.pri }));
     sec.push({
-      lv: 2, no: "五.1", title: "优先级矩阵与动作分布",
+      lv: 2, no: "6.1", title: "优先级矩阵与动作分布",
       sub: "横轴规则基准分，纵轴降分上限",
-      html: h2("五.1  优先级矩阵：先做哪些", "点越靠右上，越该先做") +
+      html: h2("6.1\u3000优先级矩阵：先做哪些", "点越靠右上，越该先做") +
         '<div class="two-col"><div>' + C.scatter(pts, { w: "112mm" }) + "</div>" +
         "<div><p>横轴是该类动作里最高一条规则的基准分（severity），纵轴是消除它对综合分的降分上限。" +
         "红点为 P0：分值高、或 90 天内就要生效，错过窗口会直接卡住出货；橙点为 P1，属常规准入与许可，可与首批并行；" +
         "青点为 P2，属程序与记录类，随体系建设一起落地即可。</p>" +
         "<p>落在右上角的动作同时具备「分值高」与「降分多」两个特征，是这份报告里性价比最高的投入；" +
         "落在左下角的动作分值不高，但条数多、跨市场重复，适合做成标准件一次配置、多国复用。</p></div></div>" +
-        h2("五.1.2  各市场动作构成", "按档位看动作集中在哪一层") +
+        h2("6.1.1\u3000各市场动作构成", "按档位看动作集中在哪一层") +
         C.stack(rows.map((r) => {
           const list = cards.filter((c) => c.mars.indexOf(r.m) > -1);
           const g = { P0: 0, P1: 0, P2: 0 };
@@ -113,9 +120,9 @@
         "</tbody></table></div>";
     };
     sec.push({
-      lv: 2, no: "五.2", title: "优先动作手册",
+      lv: 2, no: "6.2", title: "优先动作手册",
       sub: "逐张卡片可直接落到责任人与交付物",
-      html: h2("五.2  优先动作手册：P0 与 P1", "每一张卡都对应到规则编号，可回溯到条文") +
+      html: h2("6.2\u3000优先动作手册：P0 与 P1", "每一张卡都对应到规则编号，可回溯到条文") +
         '<p class="sm">卡片按「先 P0、再按降分」排列；同一类义务在多国重复出现时合并为一张卡，避免逐国重抄。' +
         "每张卡的步骤按「先判定、再落地、后留证」的顺序写，可直接作为内部作业指导。</p>" +
         main.map(cardHTML).join("")
@@ -149,9 +156,9 @@
       { d: "第 90 天后", t: "复核", p: "按季度重跑本报告；规则库每日更新，生效日一到分数自动变化，复核时只看变化项。" }
     ];
     sec.push({
-      lv: 2, no: "五.3", title: "其余事项与 90 天落地路线",
+      lv: 2, no: "6.3", title: "其余事项与 90 天落地路线",
       sub: "先收尾 P2，再排四段路线",
-      html: h2("五.3  其余事项与 90 天落地路线", "三档并行推进，不排队等前一项做完") +
+      html: h2("6.3\u3000其余事项与 90 天落地路线", "三档并行推进，不排队等前一项做完") +
         restHTML +
         '<p class="sec-lead" style="margin-top:3mm"><b>90 天路线　</b>把上面的动作排到日历上：P0 冻结在头 30 天，P1 与之并行，P2 在后 45 天固化，第 90 天后进入季度复核。</p>' +
         C.gantt(groups) +
@@ -171,9 +178,9 @@
       ["物流", "运输条目、包装标记、承运人确认", "出货前检查", "关务、品质"]
     ];
     sec.push({
-      lv: 2, no: "五.4", title: "角色与分工",
+      lv: 2, no: "6.4", title: "角色与分工",
       sub: "七类角色，一人可兼多岗，但每项动作要有唯一主办",
-      html: h2("五.4  谁来做：七类角色的分工", "每项动作只有一个主办，避免集体负责等于无人负责") +
+      html: h2("6.4\u3000谁来做：七类角色的分工", "每项动作只有一个主办，避免集体负责等于无人负责") +
         '<table class="tb sm9"><thead><tr><th>角色</th><th>主责范围</th><th>本报告里承接什么</th><th>需要配合</th></tr></thead><tbody>' +
         roles.map((r) => "<tr><td><b>" + r[0] + "</b></td><td class='sm'>" + r[1] + "</td><td class='sm'>" + r[2] + "</td><td class='sm'>" + r[3] + "</td></tr>").join("") +
         "</tbody></table>" +

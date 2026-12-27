@@ -1,9 +1,11 @@
 /* 报告图表引擎 v2：以毫米为绘图单位（1 用户单位 = 1mm），纸面字体 2.0–2.5mm，横向图宽 182mm */
 (function () {
-  const BAND = (v) => (v == null ? "#9aa4a0" : v >= 80 ? "#c95a45" : v >= 60 ? "#cf9333" : v >= 40 ? "#ab9d42" : "#2f9a80");
+  const MAC = (window.BS_MAC || { 极低: "#9CD3E8", 较低: "#8FD9BC", 中等: "#EBD37C", 较高: "#F4B183", 极高: "#EF9A9A" });
+  /* 与网页同一套阈值（window.BS_BAND = 平台 bandOf），只是换成白底可读的马卡龙色 */
+  const BAND = (v) => (v == null ? "#9aa4a0" : (window.BS_BAND && MAC[window.BS_BAND(v).name]) ? MAC[window.BS_BAND(v).name] : "#9aa4a0");
   const DIMN = { D1: "贸易合规", D2: "地缘政治", D3: "出口管制", D4: "物流航运", D5: "合同法务", D6: "资本结算" };
   const INK = "#1a1a1a", MUTE = "#63747b", LINE = "#c3ccc9", SOFT = "#eef3f1";
-  const F = "font-family:'Songti SC','SimSun',serif";
+  const F = "font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',system-ui,sans-serif";
 
   /* 1) 六维雷达 */
   function radar(dm, opt) {
@@ -78,7 +80,7 @@
         const x = lw + cw * j;
         g += '<rect x="' + (x + .3) + '" y="' + (y + .3) + '" width="' + (cw - .8) + '" height="' + (rh - .8) + '" fill="' + (v == null ? "#f2f5f4" : BAND(v)) +
           '" fill-opacity="' + (v == null ? "1" : (v >= 80 ? ".84" : v >= 60 ? ".7" : v >= 40 ? ".56" : ".44")) + '" rx=".5"/>';
-        g += '<text x="' + (x + cw / 2) + '" y="' + (y + 3.9).toFixed(1) + '" font-size="2.6" fill="' + (v == null ? MUTE : (v >= 70 ? "#fff" : INK)) +
+        g += '<text x="' + (x + cw / 2) + '" y="' + (y + 3.9).toFixed(1) + '" font-size="2.6" fill="' + (v == null ? MUTE : "#22312e") +
           '" text-anchor="middle" font-weight="600" ' + F + ">" + (v == null ? "—" : Math.round(v)) + "</text>";
       });
     });
@@ -161,7 +163,7 @@
         const tw = String(it.n).length * 1.85 + 2.8;
         const inside = w > tw || (x1 + tw > W - 1);
         g += '<rect x="' + x0.toFixed(1) + '" y="' + (y + .9).toFixed(1) + '" width="' + w.toFixed(1) + '" height="2.5" fill="' + c + '" fill-opacity=".92" rx=".7"/>';
-        g += '<text x="' + (inside ? (x0 + 1.2) : (x1 + 1.6)).toFixed(1) + '" y="' + (y + 2.85).toFixed(1) + '" font-size="2.2" fill="' + (inside ? "#fff" : INK) + '" ' + F + ">" + it.n + "</text>";
+        g += '<text x="' + (inside ? (x0 + 1.2) : (x1 + 1.6)).toFixed(1) + '" y="' + (y + 2.85).toFixed(1) + '" font-size="2.2" fill="' + "#22312e" + '" ' + F + ">" + it.n + "</text>";
         y += rowH;
       });
     });
