@@ -2405,3 +2405,28 @@ b, strong { font-weight: 600; }
 .tl-i > .tl-l { padding-top: 0; }
 .tl-i > .tl-l time { line-height: 15px; }
 .tl-i > p > b { line-height: 15px; }
+
+
+/* ═══ v5.50 ═══
+   1) 首页底部：六维雷达卡加宽、国家风险排序卡收窄，图例字号下调、进度条留出保底宽度；
+   2) 最近生效：左列日期字号下调并上移，法域码与日期在同一中线居中；日期后「生」标用于区分生效日。 */
+/* 桌面档才动：雷达卡加宽、排序卡收窄，雷达图让出一段给图例与进度条 */
+@media (min-width: 861px) {
+  .ov-2 { grid-template-columns: 1.34fr 1fr; }
+  .radar-box { grid-template-columns: 190px 1fr; }
+}
+@media (min-width: 861px) and (max-width: 1500px) {
+  .ov-2 { grid-template-columns: 1.28fr 1fr; }
+  .radar-box { grid-template-columns: 172px 1fr; }
+}
+.radar-legend .rl-i { grid-template-columns: 74px minmax(62px, 1fr) 34px; column-gap: 7px; }
+.radar-legend .rl-n { font-size: 10.5px; line-height: 1.15; }
+.radar-legend b { font-size: 12.5px; }
+.radar-legend .rl-track { min-width: 62px; }
+
+.tl-i > .tl-l { align-items: center; padding-top: 0; gap: 2px; }
+.tl-i > .tl-l time { font-size: 11.5px; line-height: 14px; margin-top: -3px; }
+.tl-i > .tl-l time .tk-e {
+  font-style: normal; font-size: 8px; line-height: 1; margin-left: 1px;
+  vertical-align: 1px; color: #7BD2F0; opacity: .8;
+}

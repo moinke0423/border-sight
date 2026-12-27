@@ -158,8 +158,8 @@
 
     /* ═══ 一、评估结论与风险画像 ═══ */
     add({
-      lv: 1, no: "一", title: "先说结论：风险有多高",
-      html: h2("一\u3000先说结论：风险有多高", "六维合成 · " + rows.length + " 个目标市场") +
+      lv: 1, no: "一", title: "风险总评",
+      html: h2("一\u3000风险总评", "六维合成 · " + rows.length + " 个目标市场") +
         '<div class="two-col"><div class="fx" style="width:76mm">' + C.radar(dimAvg, { w: "72mm", title: "本次组合的六维均值" }) + "</div>" +
         "<div><p>六个维度按权重合成综合系数：<b>综合 = Σ 维度分 × 维度权重</b>（本次权重 " +
         DKEYS.map((k) => (w[k] || 0).toFixed(2)).join(" / ") + "）。" +
@@ -182,8 +182,8 @@
 
     /* ═══ 二、全球风险格局 ═══ */
     add({
-      lv: 1, no: "二", title: "全球排位与本次市场的位置",
-      html: h2("二\u3000全球排位与本次市场的位置", "全球 · 六维合成") + mapSVG(rows) +
+      lv: 1, no: "二", title: "全球位次与目标市场定位",
+      html: h2("二\u3000全球位次与目标市场定位", "全球 · 六维合成") + mapSVG(rows) +
         lgFive('<span><i class="ring"></i>本次所选市场</span>') +
         '<p class="sm">全球综合指数 ' + num(S.snap.index.global) + "（" + S.snap.index.n_scored + "/" + S.snap.index.n_total +
         " 个关境六维齐全）。填色为各国综合系数，深绿描边为本次评估的目标市场。</p>" +
@@ -204,10 +204,10 @@
     });
 
     /* ═══ 三、逐市场评估 ═══ */
-    add({ lv: 1, no: "三", title: "逐市场评估",
-      html: h2("三\u3000逐市场评估", "每个目标市场一页，顺序与第一章的排名一致")
+    add({ lv: 1, no: "三", title: "分市场风险评估",
+      html: h2("三\u3000分市场风险评估", "逐市场单页呈现，排序与第二章一致")
         + "<p>下面按综合系数从高到低逐个市场展开："
-        + "先给系数与最重维度，再给命中的具体法条，最后给这一市场先做什么。</p>" });
+        + "先给系数与最重维度，再给命中的具体法条，最后给该市场的主要应对动作。</p>" });
 
     rows.forEach((r, idx) => {
       const c = r.c;
@@ -277,7 +277,7 @@
 
     add({
       lv: 1, no: "四", title: "关税、认证与市场准入",
-      html: h2("四\u3000关税、认证与市场准入", "第三章按市场看分，本章按议题看义务") +
+      html: h2("四\u3000关税、认证与市场准入", "分市场计分与分议题义务的对应关系") +
         '<p class="sm">同一类义务在多国重复出现时合并成一条处置线，避免逐国重做；具体步骤、责任人与验收标准见第六章对应卡片。</p>' +
         blk("（一）", "关税与原产地", "D1 贸易合规 · 关税型义务",
           "<p>3C 产品的到岸成本由三层叠加：最惠国基础税率、301 与 232 等附加税、以及自贸协定或排除清单带来的减免。" +
@@ -301,7 +301,7 @@
 
     add({
       lv: 1, no: "五", title: "运输、知识产权与资金结算",
-      html: h2("五\u3000运输、知识产权与资金结算", "D4 / D5 / D6 三个维度") +
+      html: h2("五\u3000运输、知识产权与资金结算", "D4、D5、D6 三个维度") +
         blk("（一）", "危险品与运输", "D4 物流航运",
           "<p>带锂电池的 3C 产品按 UN38.3 与运输规则分类：随设备的小容量电芯与单独运输的电池包待遇不同，空运与海运的申报单证也不同。" +
           "运单、MSDS、UN38.3 报告三件套不齐，承运人有权拒收，港口也会扣货。体积能量密度与荷电状态（SoC）是常被忽略的两个申报参数。</p>",
@@ -338,15 +338,15 @@
         adv.sections.forEach((s) => add({ lv: s.lv, no: s.no, title: s.title, html: s.html }));
       }
     } catch (e) {
-      add({ lv: 1, no: "六", title: "企业应对方案", html: h2("六\u3000企业应对方案") + "<p>应对方案引擎未加载，请刷新页面重试。</p>" });
+      add({ lv: 1, no: "六", title: "合规应对策略", html: h2("六\u3000合规应对策略") + "<p>应对方案引擎未加载，请刷新页面重试。</p>" });
     }
 
     /* ═══ 六、合规日历 ═══ */
     const p0Soon = rows.flatMap((r) => (r.on || []).map((rid) => S.ruleMap[rid]).filter((rr) => rr && rr.effective_from &&
       String(rr.effective_from).slice(0, 10) > d0 && String(rr.effective_from).slice(0, 10) <= d1));
     add({
-      lv: 1, no: "七", title: "未来 12 个月要办的事",
-      html: h2("七\u3000未来 12 个月要办的事", "按施行日排序，来源为规则库") +
+      lv: 1, no: "七", title: "未来十二个月监管日程",
+      html: h2("七\u3000未来十二个月监管日程", "按施行日排序，来源为规则库") +
         (horizon.length
           ? '<table class="tb sm9"><thead><tr><th class="nc">施行日</th><th>规则</th><th class="nc">维</th><th class="nc">分</th><th class="nc">法域</th></tr></thead><tbody>' +
             horizon.slice(0, 40).map((r) => '<tr><td class="nc">' + String(r.effective_from).replace(/-/g, ".") + "</td><td>" + esc(r.name) +
@@ -365,8 +365,8 @@
     rows.forEach((r) => DKEYS.forEach((k) => ((r.c.indicators_used || {})[k] || []).forEach((i) =>
       indAll.push({ m: r.m, k: k, id: i.id, raw: i.raw, sc: i.score, proxy: i.proxy }))));
     add({
-      lv: 1, no: "八", title: "打分用的原始数据",
-      html: h2("八\u3000打分用的原始数据", "规则层之外由指标补位") +
+      lv: 1, no: "八", title: "评分依据与原始数据",
+      html: h2("八\u3000评分依据与原始数据", "规则层之外由指标补位") +
         "<p>指标与规则分轨：规则层没覆盖到的维度，用世界银行 WGI（治理）与 LPI（物流绩效）折算补位，" +
         "原始值、折算分、来源三列留痕，可逐行复核。代理使用（proxy）表示该项借用相邻指标而非原生统计。</p>" +
         '<table class="tb sm9"><thead><tr><th class="nc">市场</th><th class="nc">维</th><th>指标</th><th class="nc">原始值</th><th class="nc">折算</th><th>来源</th></tr></thead><tbody>' +
@@ -380,8 +380,8 @@
 
     /* ═══ 八、方法与依据 ═══ */
     add({
-      lv: 1, no: "九", title: "怎么算的、依据在哪",
-      html: h2("九\u3000怎么算的、依据在哪", "从条文到数字的四步") +
+      lv: 1, no: "九", title: "评估方法与数据来源",
+      html: h2("九\u3000评估方法与数据来源", "由条文到分值的四步流程") +
         "<p><b>第一步 归一化。</b>每条规则带一个 0–100 的基准分（severity），由措施形态决定：禁止与列入清单最高，" +
         "许可与认证次之，申报与罚则再次。指标类先按五档锚点折算成同一量纲：20 / 40 / 60 / 78 / 90。</p>" +
         "<p><b>第二步 族内去重。</b>同一部法律拆出的申报、检验、登记、罚则视为一族，只取族内最高一条进入计算，" +

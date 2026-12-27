@@ -12,8 +12,8 @@ const DIM = {
 const DKEYS = ["D1", "D2", "D3", "D4", "D5", "D6"];
 const PAGE = {
   overview: ["总览", "OVERVIEW"], map: ["地图", "WORLD MAP"], country: ["国别", "COUNTRY"],
-  enterprise: ["企业", "ENTERPRISE"], time: ["时间", "TIME"], search: ["检索", "SEARCH"],
-  methoddata: ["方法与数据", "METHOD & DATA"], report: ["报告", "REPORT"],
+  enterprise: ["企业", "ENTERPRISE"], time: ["法条日历", "RULE CALENDAR"], search: ["检索", "SEARCH"],
+  methoddata: ["数据与方法", "DATA & METHOD"], report: ["报告", "REPORT"],
 };
 /* 旧页合并进来的跳转表：趋势与日历并成「时间」，方法与数据并成「方法与数据」。
    旧链接（#trend / #calendar / #method / #data）一律落到新页，不做 404 式空页。 */
@@ -1353,18 +1353,23 @@ function todayTimeline(limit) {
     const meta = '<u class="mt">' + (m0 ? '<span class="m0">' + esc(m0) + '</span><span class="sep">·</span>' : "") +
       '<span class="m1">' + esc(dk) + " " + esc((DIM[dk] || {}).n || "") + '</span><span class="sep">·</span>' +
       '<span class="m2">' + m2 + "</span></u>";
-    /* 左列日期：已生效的写生效日当天（与右侧「X 生效」对齐）；未生效或没有生效日的仍写发布/通报日 */
-    const tk = (eif && !eifFut) ? eif : it.k;
+    /* 左列日期统一写「发布日 / 通报日」：这是这一栏的口径，不能拿生效日顶替。
+       规则库确实收不到发布日的（多为只有施行日的旧法条），才退回生效日，
+       并在后面挂一个极小的「生」字标，让读者一眼分清这一格到底是哪一天。 */
+    const hasPub = !!(r.distributed || r.published_at);
+    const tk = hasPub ? it.k : (eif || it.k);
+    const tkEff = !hasPub && !!eif;
     /* 只写月日（MM.DD），不再带年份 */
     const t = tk
       ? tk.slice(5, 7) + "." + tk.slice(8, 10)
       : "";
+    const tm = esc(t) + (tkEff ? '<i class="tk-e">生</i>' : "");
     const head = r.source
       ? '<a class="tl-i tl-rl" href="' + esc(r.source) + '" target="_blank" rel="noopener" title="' + tip + '">'
       : '<div class="tl-i tl-rl" title="' + tip + '">';
     const tail = r.source ? "</a>" : "</div>";
     const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
-    return head.replace(" class=", ad ? ad + " class=" : " class=") + '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(r.jur || "") + "</em></span><p>" +
+    return head.replace(" class=", ad ? ad + " class=" : " class=") + '<span class="tl-l"><time>' + tm + "</time><em>" + esc(r.jur || "") + "</em></span><p>" +
       '<b title="' + tip + '">' + esc(nm) + "</b>" + (r.source ? '<i class="rl-tag">原文 ↗</i>' : "") + sub + meta + "</p>" + tail;
   };
   EFF_LIST = rows;
@@ -1964,7 +1969,7 @@ function renderEnterprise() {
     '<div class="ent-hero">' +
       '<div class="ent-hero-l">' +
         '<div class="eh-k">ENTERPRISE RISK BRIEF · 企业出海合规测算</div>' +
-        '<h2 class="eh-t">输入企业与出口计划，出六维风险系数与法务报告</h2>' +
+        '<h2 class="eh-t">输入企业与出口计划，生成六维风险系数与法务报告</h2>' +
         '<p class="eh-p">填企业名称与经营范围，选 3C 品类与目标市场，再定出口日期或时间区间。' +
           '平台按"出口那天法条是否已生效"逐条判定，给出贸易、地缘、出口管制、物流、合同、资本六维系数。' +
           '未施行或已废止的规则不计入当期，报告里会单列。</p>' +
@@ -2909,9 +2914,9 @@ function renderTime() {
   $("#v-time").innerHTML =
     '<div class="ent-hero"><div class="ent-hero-l">' +
       '<div class="eh-k">REGULATORY TIME · 时间轴</div>' +
-      '<h2 class="eh-t">法条什么时候落地，分数就什么时候变</h2>' +
-      '<p class="eh-p">同一条时间轴回答两件事：左边按月份排出已经生效的规则，右边列出还没到施行日的未生效条目；' +
-        '下方是逐日快照序列，看全球综合分与六维均值怎么走。管道每天跑，一到施行日条目自动从"待生效"转入"生效"并计入六维。</p>' +
+      '<h2 class="eh-t">法规生效时点与综合评分的联动</h2>' +
+      '<p class="eh-p">左侧按月份列出已生效规则，右侧列出尚未到施行日的未生效条目，' +
+        '下方为逐日快照序列，呈现全球综合评分与六维均值的变化轨迹。管道逐日运行，条目到达施行日即由“待生效”转入“生效”并计入六维。</p>' +
     '</div><div class="ent-hero-r cal-q">' +
       '<div class="q-k">快照日 · ' + esc(day) + '</div>' +
       '<div class="cal-kpi"><div><u>待生效</u><b>' + future.length + '</b></div>' +
@@ -3234,9 +3239,9 @@ function renderCalendar() {
   view.innerHTML =
     '<div class="ent-hero"><div class="ent-hero-l">' +
       '<div class="eh-k">REGULATORY CALENDAR · 法规生效日历</div>' +
-      '<h2 class="eh-t">每条法条的施行日排在一张时间轴上</h2>' +
-      '<p class="eh-p">平台规则库里的每条规则都带施行日。已施行的计入当期分，未到日的挂起来等；' +
-        '管道每天跑，一到日子自动从"待生效"转成"已生效"并计入六维。这里按月份排开，出运、送样与签约可以直接倒排。</p>' +
+      '<h2 class="eh-t">法规施行日期的月度排布</h2>' +
+      '<p class="eh-p">规则库中的每条规则均标注施行日：已施行的计入当期评分，未到施行日的列为待生效；' +
+        '管道逐日运行，到达施行日即由“待生效”转为“已生效”并计入六维。本页按月排布，供出运、送样与签约倒排工期使用。</p>' +
     '</div><div class="ent-hero-r cal-q">' +
       '<div class="q-k">快照日 · ' + esc(day) + '</div>' +
       '<div class="cal-kpi"><div><u>待生效</u><b>' + future.length + '</b></div>' +
@@ -3587,10 +3592,10 @@ function renderMethodData() {
 
   $("#v-methoddata").innerHTML =
     '<div class="ent-hero"><div class="ent-hero-l">' +
-      '<div class="eh-k">METHOD &amp; DATA · 方法与数据</div>' +
-      '<h2 class="eh-t">先讲分数怎么算，再讲每个数字从哪来</h2>' +
-      '<p class="eh-p">这一页把"方法"与"数据"并在一起：上半部是合成规则、权重、五档与分值口径，' +
-        '下半部是日更源清单、191 个关境的覆盖对表、快照产物与证据库。任何一处结论都能顺着这里回到底层法条与官方链接。</p>' +
+      '<div class="eh-k">METHOD &amp; DATA · 数据与方法</div>' +
+      '<h2 class="eh-t">评分口径与数据来源的一体说明</h2>' +
+      '<p class="eh-p">本页合并方法与数据两部分：上半部为合成规则、维度权重、五档分值与打分口径，' +
+        '下半部为日更源清单、191 个关境的覆盖对表、快照产物与证据库。任一处结论均可由此回溯至底层法条与官方链接。</p>' +
       '<div class="md-kpi"><div><u>元规则</u><b>' + rules.length + '</b><i>手工 ' + (rules.length - autoN) + ' · 自动 ' + autoN + '</i></div>' +
         '<div><u>法域</u><b>' + jurN + '</b><i>关境 ' + (S.snap.countries || []).length + '</i></div>' +
         '<div><u>指标</u><b>' + ind.length + '</b><i>六维 · 切点可查</i></div>' +
