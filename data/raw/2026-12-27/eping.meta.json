@@ -1,7 +1,7 @@
 {
   "ok": true,
   "url": "https://eping.wto.org/api/v1/azureSearch/getAll",
-  "fetched_at": "2026-12-27T18:06:30+0800",
+  "fetched_at": "2026-12-27T18:32:30+0800",
   "window": [
     "2026-12-17",
     "2026-12-27"

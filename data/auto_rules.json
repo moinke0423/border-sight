@@ -1,5 +1,35 @@
 {
- "generated_at": "2026-12-27T18:06:51+0800",
- "count": 0,
- "rules": []
+ "generated_at": "2026-12-27T18:38:59+0800",
+ "count": 1,
+ "rules": [
+  {
+   "id": "AUTO-EU-45D3B94F3E",
+   "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
+   "jur": "EU",
+   "country": "欧盟",
+   "dim": "D1",
+   "action": "tariff",
+   "severity": 70,
+   "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
+   "obligation": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。",
+   "source": "https://publications.europa.eu/resource/celex/02025R1919-20250927",
+   "source_level": "direct",
+   "effective_from": "2025-09-27",
+   "status": "in-force",
+   "review_days": 30,
+   "family": "欧盟法规",
+   "date_basis": "legal",
+   "role": "dest",
+   "cond": false,
+   "symbol": "02025R1919-20250927",
+   "published": "2026-12-23",
+   "title_orig": "Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports of certain hot-rolled flat products of iron, non-alloy or other alloy steel originating in Egypt, Japan and Vietnam, and ",
+   "dim_basis": "原文证据 anti-dumping",
+   "hit_3c": "led",
+   "hit_duty": "duty",
+   "severity_rubric": "v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
+   "auto": true,
+   "from_engine": "auto_ingest-v1"
+  }
+ ]
 }
