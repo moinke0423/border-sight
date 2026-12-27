@@ -1,7 +1,7 @@
 {
   "meta": {
     "snapshot": "2026.12.27",
-    "generated_at": "2026-12-27T19:37:14+0800",
+    "generated_at": "2026-12-27T19:45:58+0800",
     "rule_version": "1.23",
     "days_of_pipeline": 7,
     "auto_rule_count": 132,
@@ -12,7 +12,7 @@
     }
   },
   "index": {
-    "global": 64.4,
+    "global": 64.2,
     "n_scored": 179,
     "n_total": 191,
     "method": "等权，出口额权重待导入后替换",
@@ -14523,15 +14523,15 @@
       "country": "匈牙利",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 66.6,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.3,
-      "score_dest": 64.3,
+      "score": 63.1,
+      "score_dest": 62.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -14682,19 +14682,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -14872,8 +14859,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -15819,15 +15805,15 @@
       "country": "罗马尼亚",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 69.8,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.5,
-      "score_dest": 64.6,
+      "score": 63.4,
+      "score_dest": 63.3,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -15978,19 +15964,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -16168,8 +16141,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -16267,15 +16239,15 @@
       "country": "意大利",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 71.9,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 67.7,
         "D5": 50.4,
         "D6": 40.0
       },
-      "score": 61.3,
-      "score_dest": 60.8,
+      "score": 60.3,
+      "score_dest": 59.6,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -16532,19 +16504,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -16728,8 +16687,7 @@
           "IT-CONAI-CAC",
           "IT-RENAP",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -17215,15 +17173,15 @@
       "country": "波兰",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 71.9,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 68.8,
         "D5": 50.4,
         "D6": 40.0
       },
-      "score": 61.4,
-      "score_dest": 60.9,
+      "score": 60.4,
+      "score_dest": 59.7,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -17480,19 +17438,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -17676,8 +17621,7 @@
           "PL-ZSEE-FIN",
           "PL-BATERIE-BDO",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -17775,15 +17719,15 @@
       "country": "希腊",
       "tier": "A",
       "dims": {
-        "D1": 78.9,
+        "D1": 71.6,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 68.8,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.5,
-      "score_dest": 64.5,
+      "score": 63.4,
+      "score_dest": 63.2,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -17947,19 +17891,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -18138,8 +18069,7 @@
           "EU-TARIC",
           "GR-PACK",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -18739,21 +18669,21 @@
       "country": "捷克",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 66.6,
         "D5": 47.9,
         "D6": 40.0
       },
-      "score": 60.7,
-      "score_dest": 60.1,
+      "score": 59.6,
+      "score_dest": 58.8,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
       "band": {
-        "name": "较高",
-        "color": "#FFA23C"
+        "name": "中等",
+        "color": "#FFDD24"
       },
       "hits": [
         {
@@ -18898,19 +18828,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -19088,8 +19005,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -19181,15 +19097,15 @@
       "country": "西班牙",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 71.9,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 66.2,
         "D5": 50.4,
         "D6": 40.0
       },
-      "score": 61.2,
-      "score_dest": 60.7,
+      "score": 60.1,
+      "score_dest": 59.4,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -19459,19 +19375,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -19656,8 +19559,7 @@
           "ES-ENVASE-COMERCIAL",
           "EPING-G-TBT-N-ESP-62",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -19755,15 +19657,15 @@
       "country": "葡萄牙",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 68.8,
         "D5": 47.9,
         "D6": 40.0
       },
-      "score": 61.1,
-      "score_dest": 60.5,
+      "score": 60.0,
+      "score_dest": 59.2,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -19916,19 +19818,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -20104,8 +19993,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -20203,15 +20091,15 @@
       "country": "比利时",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 66.2,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 57.7,
-      "score_dest": 56.6,
+      "score": 56.6,
+      "score_dest": 55.3,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -20364,19 +20252,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -20552,8 +20427,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -20651,15 +20525,15 @@
       "country": "德国",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 72.0,
         "D2": 75.0,
         "D3": 70.1,
         "D4": 69.6,
         "D5": 53.1,
         "D6": 49.4
       },
-      "score": 65.6,
-      "score_dest": 65.9,
+      "score": 64.5,
+      "score_dest": 64.6,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -21111,19 +20985,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -21312,8 +21173,7 @@
           "DE-PRODSG-3",
           "DE-PRODSG-7",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -21423,15 +21283,15 @@
       "country": "荷兰",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 71.9,
         "D2": 75.0,
         "D3": 67.2,
         "D4": 69.2,
         "D5": 50.9,
         "D6": 43.6
       },
-      "score": 63.9,
-      "score_dest": 63.8,
+      "score": 62.8,
+      "score_dest": 62.5,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -21766,19 +21626,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -21961,8 +21808,7 @@
           "NL-UPV-INNAME",
           "NL-BATTERIJ-REG",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -22495,15 +22341,15 @@
       "country": "奥地利",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 71.8,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 64.8,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 57.7,
-      "score_dest": 56.5,
+      "score": 56.6,
+      "score_dest": 55.2,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -22695,19 +22541,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -22886,8 +22719,7 @@
           "AT-WEEE",
           "AT-BATT",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -23405,15 +23237,15 @@
       "country": "爱尔兰",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 71.8,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 83.4,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 59.3,
-      "score_dest": 58.4,
+      "score": 58.2,
+      "score_dest": 57.1,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -23605,19 +23437,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -23796,8 +23615,7 @@
           "IE-WEEE",
           "IE-BATT",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -23895,15 +23713,15 @@
       "country": "法国",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 72.0,
         "D2": 74.7,
         "D3": 67.2,
         "D4": 68.0,
         "D5": 52.7,
         "D6": 34.2
       },
-      "score": 62.5,
-      "score_dest": 62.2,
+      "score": 61.4,
+      "score_dest": 60.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -24290,19 +24108,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -24491,8 +24296,7 @@
           "FR-TARIF-SUSP-2026",
           "FR-EORI-SIREN",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -24959,15 +24763,15 @@
       "country": "瑞典",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 71.8,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 67.7,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 57.8,
-      "score_dest": 56.7,
+      "score": 56.7,
+      "score_dest": 55.4,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -25159,19 +24963,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -25350,8 +25141,7 @@
           "SE-WEEE",
           "SE-BATT",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -25449,15 +25239,15 @@
       "country": "芬兰",
       "tier": "A",
       "dims": {
-        "D1": 79.0,
+        "D1": 71.8,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 83.0,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 59.1,
-      "score_dest": 58.2,
+      "score": 58.0,
+      "score_dest": 56.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -25649,19 +25439,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -25840,8 +25617,7 @@
           "FI-WEEE",
           "FI-BATT",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -26757,15 +26533,15 @@
       "country": "丹麦",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 67.7,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 57.9,
-      "score_dest": 56.8,
+      "score": 56.7,
+      "score_dest": 55.4,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -26916,19 +26692,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -27106,8 +26869,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -27585,15 +27347,15 @@
       "country": "挪威",
       "tier": "A",
       "dims": {
-        "D1": 78.4,
+        "D1": 66.4,
         "D2": 74.0,
         "D3": 67.2,
         "D4": 83.8,
         "D5": 53.1,
         "D6": 43.6
       },
-      "score": 65.1,
-      "score_dest": 65.3,
+      "score": 63.4,
+      "score_dest": 63.2,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -27811,19 +27573,6 @@
           "url": "https://www.toll.no/no/netthandel/utregning-mva"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -27998,8 +27747,7 @@
           "EU-RED",
           "EU-PPWR",
           "EU-TARIC",
-          "NO-D1-DIGITOLL-NOTIFICATION",
-          "AUTO-EU-45D3B94F3E"
+          "NO-D1-DIGITOLL-NOTIFICATION"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -31787,15 +31535,15 @@
       "country": "保加利亚",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 92.5,
         "D5": 67.0,
         "D6": 60.0
       },
-      "score": 68.7,
-      "score_dest": 69.5,
+      "score": 67.6,
+      "score_dest": 68.2,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -31946,19 +31694,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -32136,8 +31871,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -32235,15 +31969,15 @@
       "country": "克罗地亚",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 69.8,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.5,
-      "score_dest": 64.6,
+      "score": 63.4,
+      "score_dest": 63.3,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -32394,19 +32128,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -32584,8 +32305,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -32683,15 +32403,15 @@
       "country": "立陶宛",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 83.4,
         "D5": 47.9,
         "D6": 40.0
       },
-      "score": 62.2,
-      "score_dest": 61.8,
+      "score": 61.1,
+      "score_dest": 60.5,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -32842,19 +32562,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -33032,8 +32739,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -33131,15 +32837,15 @@
       "country": "爱沙尼亚",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 83.4,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 59.1,
-      "score_dest": 58.2,
+      "score": 58.0,
+      "score_dest": 56.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -33292,19 +32998,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -33480,8 +33173,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -33579,15 +33271,15 @@
       "country": "斯洛文尼亚",
       "tier": "A",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 69.8,
         "D5": 50.4,
         "D6": 40.0
       },
-      "score": 61.4,
-      "score_dest": 60.9,
+      "score": 60.2,
+      "score_dest": 59.5,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -33740,19 +33432,6 @@
           "url": "https://eping.wto.org/en/Notification/Details/120498"
         },
         {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
-        },
-        {
           "rule": "CN-EXP-CTRL",
           "name": "中国出口管制与两用物项",
           "severity": 60,
@@ -33928,8 +33607,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -47387,15 +47065,15 @@
       "country": "冰岛",
       "tier": "B",
       "dims": {
-        "D1": 78.1,
+        "D1": 65.5,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 92.5,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 59.8,
-      "score_dest": 59.0,
+      "score": 57.8,
+      "score_dest": 56.7,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -47520,19 +47198,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -47708,8 +47373,7 @@
         "D1": [
           "EU-RED",
           "EU-PPWR",
-          "EU-TARIC",
-          "AUTO-EU-45D3B94F3E"
+          "EU-TARIC"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -49492,15 +49156,15 @@
       "country": "拉脱维亚",
       "tier": "B",
       "dims": {
-        "D1": 78.5,
+        "D1": 66.7,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 83.4,
         "D5": 47.9,
         "D6": 40.0
       },
-      "score": 62.2,
-      "score_dest": 61.8,
+      "score": 60.3,
+      "score_dest": 59.6,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -49651,19 +49315,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -49841,8 +49492,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -51068,15 +50718,15 @@
       "country": "列支敦士登",
       "tier": "B",
       "dims": {
-        "D1": 77.9,
+        "D1": 64.8,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 63.0,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 57.2,
-      "score_dest": 56.0,
+      "score": 55.3,
+      "score_dest": 53.7,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -51201,19 +50851,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -51389,8 +51026,7 @@
         "D1": [
           "EU-RED",
           "EU-PPWR",
-          "EU-TARIC",
-          "AUTO-EU-45D3B94F3E"
+          "EU-TARIC"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -51462,15 +51098,15 @@
       "country": "卢森堡",
       "tier": "B",
       "dims": {
-        "D1": 78.7,
+        "D1": 71.1,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 66.6,
         "D5": 47.9,
         "D6": 20.0
       },
-      "score": 57.7,
-      "score_dest": 56.5,
+      "score": 56.6,
+      "score_dest": 55.2,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -51621,19 +51257,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -51811,8 +51434,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -53026,15 +52648,15 @@
       "country": "马耳他",
       "tier": "B",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 71.7,
         "D3": 60.0,
         "D4": 68.8,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.4,
-      "score_dest": 64.4,
+      "score": 63.2,
+      "score_dest": 63.0,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -53185,19 +52807,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -53375,8 +52984,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",
@@ -61308,15 +60916,15 @@
       "country": "斯洛伐克",
       "tier": "B",
       "dims": {
-        "D1": 78.8,
+        "D1": 71.3,
         "D2": 72.7,
         "D3": 60.0,
         "D4": 66.6,
         "D5": 50.4,
         "D6": 60.0
       },
-      "score": 64.3,
-      "score_dest": 64.3,
+      "score": 63.1,
+      "score_dest": 62.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -61467,19 +61075,6 @@
           "cond": false,
           "severity_full": null,
           "url": "https://eping.wto.org/en/Notification/Details/120498"
-        },
-        {
-          "rule": "AUTO-EU-45D3B94F3E",
-          "name": "欧盟 · Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definiti",
-          "severity": 70,
-          "action": "tariff",
-          "kind": "auto-ingest",
-          "basis": "中国3C企业向欧盟出口相关产品时，须按该公告适用进口关税、税则归类、原产地或反倾销/保障措施规则并承担相应申报与税款义务。｜文号：02025R1919-20250927｜发布日：2026-12-23｜施行日：2025-09-27（立法正文）｜原文证据：Commission Implementing Regulation (EU) 2025/1919 of 25 September 2025 imposing a definitive anti-dumping duty and definitively collecting the provisional duty imposed on imports o｜v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 20，认证准入 45，许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；同族只取最高一条计分；仅收官方原文可核验条目。",
-          "n_scope": 29,
-          "home": false,
-          "cond": false,
-          "severity_full": null,
-          "url": "https://publications.europa.eu/resource/celex/02025R1919-20250927"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -61657,8 +61252,7 @@
           "EU-PPWR",
           "EU-TARIC",
           "EPING-G-TBT-N-EU-1248",
-          "EPING-G-TBT-N-EU-1242",
-          "AUTO-EU-45D3B94F3E"
+          "EPING-G-TBT-N-EU-1242"
         ],
         "D2": [
           "EU-AI-ACT",

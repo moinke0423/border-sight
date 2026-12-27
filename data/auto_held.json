@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T19:37:14+0800",
+ "generated_at": "2026-12-27T19:45:58+0800",
  "count": 60,
  "items": [
   {
@@ -53,34 +53,6 @@
   },
   {
    "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-1.htm",
-   "title": "–– Özyeğin Üniversitesi Yabancı Diller Yüksekokulu İngilizce Hazırlık Programı Eğitim ve Öğretim Yönetmeliği",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-2.htm",
-   "title": "–– Sivas Bilim ve Teknoloji Üniversitesi Alaşım Geliştirme ve Eklemeli İmalat Uygulama ve Araştırma Merkezi Yönetmeliği",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
-   "title": "–– Enerji Piyasası Düzenleme Kurulunun 17/12/2026 Tarihli ve 15143 (1-227) Sayılı Kararları",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
-   "title": "–– Enerji Piyasası Düzenleme Kurulunun 24/12/2026 Tarihli ve 15162, 15170, 15174, 15175, 15176, 15177, 15178, 15179, 15180, 15181, 15182, 15186 ve 15187 Sayılı Kararları",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
    "src": "IN_DGFT",
    "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
    "title": "Click Here to View Details",
@@ -106,41 +78,6 @@
    "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
    "title": "Import of Pets",
    "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
-   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "CN_MOF",
-   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
-   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
-   "title": "财政部出台指导意见加快推进会计数智化工作",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm",
-   "title": "财政部印发《政府会计准则制度解释第8号》",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "CN_MOF",
-   "url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
-   "title": "财政部、海关总署、税务总局发布公告明确调整消费税征收环节等有关事项",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
   },
   {
    "day": "2026-12-27",
@@ -264,9 +201,79 @@
   {
    "day": "2026-12-27",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
-   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
+   "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
+   "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02008R1333-20270427",
+   "title": "Regulation (EC) No 1333/2008 of the European Parliament and of the Council of 16 December 2008 on food additives (Text with EEA relevance)",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-1.htm",
+   "title": "–– Özyeğin Üniversitesi Yabancı Diller Yüksekokulu İngilizce Hazırlık Programı Eğitim ve Öğretim Yönetmeliği",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-2.htm",
+   "title": "–– Sivas Bilim ve Teknoloji Üniversitesi Alaşım Geliştirme ve Eklemeli İmalat Uygulama ve Araştırma Merkezi Yönetmeliği",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
+   "title": "–– Enerji Piyasası Düzenleme Kurulunun 17/12/2026 Tarihli ve 15143 (1-227) Sayılı Kararları",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
+   "title": "–– Enerji Piyasası Düzenleme Kurulunun 24/12/2026 Tarihli ve 15162, 15170, 15174, 15175, 15176, 15177, 15178, 15179, 15180, 15181, 15182, 15186 ve 15187 Sayılı Kararları",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
+   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "CN_MOF",
+   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
+   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
+   "title": "财政部出台指导意见加快推进会计数智化工作",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm",
+   "title": "财政部印发《政府会计准则制度解释第8号》",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "CN_MOF",
+   "url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
+   "title": "财政部、海关总署、税务总局发布公告明确调整消费税征收环节等有关事项",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
   },
   {
    "day": "2026-12-27",
@@ -278,8 +285,8 @@
   {
    "day": "2026-12-27",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
-   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
+   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
+   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
@@ -292,9 +299,9 @@
   {
    "day": "2026-12-27",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
-   "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
-   "reason": "out_of_scope:命中硬排除题材"
+   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
+   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
    "day": "2026-12-27",
@@ -320,13 +327,6 @@
   {
    "day": "2026-12-27",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
-   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02024R0386-20261116",
    "title": "Council Regulation (EU) 2024/386 of 19 January 2024 establishing restrictive measures against Hamas and Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
@@ -341,6 +341,13 @@
   {
    "day": "2026-12-27",
    "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
+   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02008R0429-20261216",
    "title": "Commission Regulation (EC) No 429/2008 of 25 April 2008 on detailed rules for the implementation of Regulation (EC) No 1831/2003 of the European Parliament and of the Council as regards the preparation and the presentati",
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
@@ -351,13 +358,6 @@
    "url": "https://publications.europa.eu/resource/celex/01999A0204(01)-20260817",
    "title": "Agreement on mutual recognition between the European Community and the United States of America",
    "reason": "fetch:HTTP 404"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02008R1333-20270427",
-   "title": "Regulation (EC) No 1333/2008 of the European Parliament and of the Council of 16 December 2008 on food additives (Text with EEA relevance)",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
   },
   {
    "day": "2026-12-27",
