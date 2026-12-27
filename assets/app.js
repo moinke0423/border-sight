@@ -61,12 +61,26 @@ async function jget(p) {
 
 async function boot() {
   try {
-    const [snap, paths, dots, iso, prod, cfg, rules, health, chg, hist] = await Promise.all([
-      jget("data/snapshot.json"), jget("data/world_paths.json"), jget("data/world_dots.json"),
-      jget("data/iso_map.json"), jget("data/products.json"), jget("data/scoring_config.json"),
-      jget("data/rules_meta.json"), jget("data/health.json"), jget("data/changelog.json"),
-      jget("data/kpi_history.json").catch(() => ({ points: [] })),
+    /* 首屏只发三个请求：合并包（快照+iso+点阵+品类+口径+健康+异动+历史）、地图几何、规则库。
+       国内直连 GitHub Pages 的瓶颈是每个请求固定几百毫秒起步的等待，而不是文件体积，
+       原来拆成十个文件要排队走两批连接，光排队就三四秒。合并包由管道每日重新生成，
+       取不到时自动退回逐个文件的老路径。 */
+    const [doc, rules] = await Promise.all([
+      jget("data/boot.json").catch(() => null),
+      jget("data/rules_meta.json"),
     ]);
+    const paths = null;
+    let snap, dots, iso, prod, cfg, health, chg, hist;
+    if (doc && doc.snap) {
+      snap = doc.snap; dots = doc.dots || {}; iso = doc.iso || {}; prod = doc.prod || {};
+      cfg = doc.cfg || {}; health = doc.health || {}; chg = doc.chg || {}; hist = doc.hist || { points: [] };
+    } else {
+      [snap, dots, iso, prod, cfg, health, chg, hist] = await Promise.all([
+        jget("data/snapshot.json"), jget("data/world_dots.json"), jget("data/iso_map.json"),
+        jget("data/products.json"), jget("data/scoring_config.json"), jget("data/health.json"),
+        jget("data/changelog.json"), jget("data/kpi_history.json").catch(() => ({ points: [] })),
+      ]);
+    }
     Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg, hist });
   } catch (e) {
     document.querySelector(".views").innerHTML =
@@ -109,6 +123,8 @@ async function boot() {
   bindMapZoom();
   renderAll();
   route();
+  /* 几何请求在首屏画完之后立刻发出去，到了就补图，不等它 */
+  ensurePaths();
   document.body.dataset.boot = String(Math.round(performance.now()));
   window.addEventListener("hashchange", route);
 }
@@ -234,34 +250,77 @@ function reflowExtras() {
   }
 }
 
-/* 地图标签（页面层 HTML 胶囊）跟着 svg 的平移缩放重算屏幕坐标。
-   用 getScreenCTM 把地图坐标系直接映射到视口：preserveAspectRatio 留下的信箱边、
-   缩放锚点、拖动位移全都自动算进去，不用自己猜缩放倍数。
-   标签本身不参与缩放，字号固定，所以放大到 6 倍仍然是清晰的一行小字。 */
-function placeMapLabels(svg) {
+/* 地图标签（页面层 HTML 胶囊）跟着 svg 的平移缩放走。
+   拖动时每一帧都调 svg.getScreenCTM() 会强制刷新样式与布局（这张 svg 有两百多条国界路径），
+   一帧超标就掉帧，肉眼看到的就是「地图走了、标签还停在原地」。
+   这里只在校准时读一次 CTM，把每个标签在「未变换地图」上的屏幕坐标缓存下来；
+   之后每帧按 O + z·(p0 − O) + d 直接算，纯算术、不读布局，标签与地图在同一帧落位。 */
+const MAPST = new WeakMap();
+const LBLK = new WeakMap();
+
+function calibrateLabels(svg, st) {
+  const wrap = svg && svg.closest && svg.closest(".map-wrap");
+  if (!wrap) return null;
+  const els = wrap.querySelectorAll(".mlbl");
+  if (!els.length) return null;
+  const m = svg.getScreenCTM();
+  if (!m) return null;
+  const wr = wrap.getBoundingClientRect();
+  if (!wr.width || !wr.height) return null;
+  const z = st && st.z > 1.002 ? st.z : 1;
+  const dx = st ? st.dx : 0, dy = st ? st.dy : 0;
+  const ox = wr.width * ((st && st.ox != null ? st.ox : 50) / 100);
+  const oy = wr.height * ((st && st.oy != null ? st.oy : 50) / 100);
+  const px = [], py = [];
+  for (let i = 0; i < els.length; i += 1) {
+    const x = +els[i].dataset.x;
+    const y = +els[i].dataset.y;
+    const sx = m.a * x + m.c * y + m.e - wr.left;
+    const sy = m.b * x + m.d * y + m.f - wr.top;
+    /* 从当前（可能已缩放/平移）屏幕位置逆推出未变换时的基准坐标 */
+    px.push(ox + (sx - dx - ox) / z);
+    py.push(oy + (sy - dy - oy) / z);
+  }
+  const c = { n: els.length, w: wr.width, h: wr.height, px: px, py: py };
+  LBLK.set(svg, c);
+  return c;
+}
+
+function placeMapLabels(svg, st) {
   const wrap = svg && svg.closest && svg.closest(".map-wrap");
   if (!wrap) return;
   const els = wrap.querySelectorAll(".mlbl");
   if (!els.length) return;
-  const m = svg.getScreenCTM();
-  if (!m) return;
-  const wr = wrap.getBoundingClientRect();
+  const s0 = st || MAPST.get(svg) || { z: 1, dx: 0, dy: 0 };
+  let c = LBLK.get(svg);
+  if (!c || c.n !== els.length) {
+    c = calibrateLabels(svg, s0);
+    if (!c) return;
+  }
+  const z = s0.z > 1.002 ? s0.z : 1;
+  const kx = c.w > 1 ? wrap.clientWidth / c.w : 1;
+  const ky = c.h > 1 ? wrap.clientHeight / c.h : 1;
+  const vw = c.w * kx, vh = c.h * ky;
+  const ox = vw * ((s0.ox != null ? s0.ox : 50) / 100);
+  const oy = vh * ((s0.oy != null ? s0.oy : 50) / 100);
   for (let i = 0; i < els.length; i += 1) {
-    const el = els[i];
-    const x = +el.dataset.x;
-    const y = +el.dataset.y;
-    const sx = m.a * x + m.c * y + m.e - wr.left;
-    const sy = m.b * x + m.d * y + m.f - wr.top;
-    el.style.transform = "translate(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px) translate(-50%,-50%)";
+    const p0x = c.px[i] * kx, p0y = c.py[i] * ky;
+    const sx = ox + z * (p0x - ox) + s0.dx;
+    const sy = oy + z * (p0y - oy) + s0.dy;
+    els[i].style.transform = "translate(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px) translate(-50%,-50%)";
   }
 }
+/* 首屏、换页、改窗口尺寸：缓存作废，按当时的真实变换重校一次 */
 function refreshMapLabels() {
-  document.querySelectorAll("svg.map-svg").forEach((s) => placeMapLabels(s));
+  document.querySelectorAll("svg.map-svg").forEach((s) => {
+    LBLK.delete(s);
+    placeMapLabels(s, MAPST.get(s) || { z: 1, dx: 0, dy: 0 });
+  });
 }
 
 /* 地图缩放与拖拽：Ctrl + 滚轮以光标为锚点缩放（1–4 倍），放大后可按住拖动平移 */
 function bindMapZoom() {
-  const ST = new WeakMap();
+  const ST = MAPST;
   const get = (svg) => ST.get(svg) || { z: 1, dx: 0, dy: 0 };
   const paint = (svg, st, sync) => {
     svg.style.transform = st.z > 1.002 || st.dx || st.dy
@@ -274,8 +333,8 @@ function bindMapZoom() {
        快速拖动时肉眼就是「标签停了一下才跟上」。拖动与滚轮缩放一律同步算，
        20 个标签只取一次 CTM，开销可忽略；批量场景（首屏、换页、复位动画）仍走 rAF。 */
     if (svg.__lblRaf) { cancelAnimationFrame(svg.__lblRaf); svg.__lblRaf = 0; }
-    if (sync) placeMapLabels(svg);
-    else svg.__lblRaf = requestAnimationFrame(() => { svg.__lblRaf = 0; placeMapLabels(svg); });
+    if (sync) placeMapLabels(svg, st);
+    else svg.__lblRaf = requestAnimationFrame(() => { svg.__lblRaf = 0; placeMapLabels(svg, st); });
     const wrap = svg.closest(".map-wrap");
     if (wrap) wrap.classList.toggle("zoomed", st.z > 1.002);
   };
@@ -319,6 +378,9 @@ function bindMapZoom() {
     st.z = Math.min(6, Math.max(1, st.z * step));
     if (st.z <= 1.002) { st.z = 1; st.dx = 0; st.dy = 0; }
     ST.set(svg, st);
+    st.ox = mx;
+    st.oy = my;
+    ST.set(svg, st);
     svg.style.transformOrigin = mx.toFixed(1) + "% " + my.toFixed(1) + "%";
     paint(svg, st, true);
   }, { passive: false });
@@ -358,7 +420,7 @@ function bindMapZoom() {
     if (!drag) return;
     const svg = drag.svg, moved = drag.moved;
     draggingNow = false;
-    placeMapLabels(svg);
+    placeMapLabels(svg, get(svg));
     drag = null;
     svg.style.transition = "";
     const wrap = svg.closest(".map-wrap");
@@ -376,7 +438,7 @@ function bindMapZoom() {
   document.addEventListener("dblclick", (e) => {
     const svg = pickSvg(e.target);
     if (!svg) return;
-    ST.set(svg, { z: 1, dx: 0, dy: 0 });
+    ST.set(svg, { z: 1, dx: 0, dy: 0, ox: 50, oy: 50 });
     svg.style.transformOrigin = "50% 50%";
     /* 复位一步到位：以前用 0.22s 过渡，标签追不上浏览器补间，看上去就是地图回去了、
        标签还停在原地慢慢飘。这里直接瞬时归位，标签与地图同一帧落定。 */
@@ -407,6 +469,7 @@ function route() {
   $("#pageName").textContent = PAGE[p][0];
   $("#pageEn").textContent = PAGE[p][1];
   ensureRendered(p);
+  if (p === "map" || p === "country" || p === "report") ensurePaths();
   document.querySelector(".views").scrollTop = 0;
   /* 刚显示出来的视图里，地图的绘制框到这一帧才有真实尺寸，标签要在这之后再落位 */
   requestAnimationFrame(refreshMapLabels);
@@ -657,6 +720,33 @@ function repaintMap(svg, metric) {
   svg.dataset.metric = metric || "score";
 }
 
+/* world_paths 压缩后仍有七十多 KB，国内直连往往要三四秒才下完。
+   首屏不等它：经纬网、KPI、榜单、雷达、时间线先出，几何到位再把陆地填回去。
+   地图卡在整个过程中都是可缩放拖动的（网格层本来就在），不会白屏。 */
+let PATHS_LOADING = null;
+function ensurePaths() {
+  if (S.paths) return Promise.resolve();
+  if (PATHS_LOADING) return PATHS_LOADING;
+  PATHS_LOADING = jget("data/world_paths.json").then((ps) => {
+    S.paths = ps;
+    PATHS_LOADING = null;
+    fillPaths();
+  }).catch(() => { PATHS_LOADING = null; });
+  return PATHS_LOADING;
+}
+function fillPaths() {
+  document.querySelectorAll(".map-wrap").forEach((w) => {
+    const old = w.querySelector("svg.map-svg");
+    if (!old || old.dataset.geo === "1") return;
+    const metric = old.dataset.metric || "score";
+    w.innerHTML = mapHTML({ metric: metric });
+    const ns = w.querySelector("svg.map-svg");
+    if (ns) ns.dataset.geo = "1";
+    MAPST.delete(old);
+  });
+  refreshMapLabels();
+}
+
 function mapHTML(opts) {
   opts = opts || {};
   const metric = opts.metric || "score";
@@ -701,7 +791,7 @@ function mapHTML(opts) {
   const fillOf = (c) => mapFillOf(c, metric);
 
   /* 两侧重复副本已按批注删除：整幅只画一份世界，拖动到边界外就是空海与经纬线。 */
-  Object.keys(S.paths).forEach((iso3) => {
+  Object.keys(S.paths || {}).forEach((iso3) => {
     const c = S.byIso[iso3];
     const k = fillOf(c);
     const d = S.paths[iso3];
@@ -748,7 +838,7 @@ function mapHTML(opts) {
   const LAB_MOB = { USA: 1, BRA: 1, RUS: 1, CHN: 1, IND: 1, AUS: 1, ZAF: 1, DEU: 1 };
   let lbls = "";
   LAB.forEach(([a3, x, y]) => {
-    if (!S.byIso[a3]) return;
+    if (!S.byIso[a3] || !S.paths) return;
     lbls += '<span class="mlbl" data-x="' + x + '" data-y="' + y + '" data-k="' +
       (LAB_MOB[a3] ? 1 : 2) + '">' + a3 + "</span>";
   });
@@ -1089,7 +1179,7 @@ function renderOverview() {
             '<div class="radar-box">' + radarSVG(dimAvg, 196, true) +
               '<div class="radar-legend">' + DKEYS.map((k) => {
                 const c = dimHeat(dimAvg[k]);
-                return '<div class="rl-i"><span class="rl-n" style="color:' + c + '">' + esc(DIM[k].n) + '</span>' +
+                return '<div class="rl-i"><span class="rl-n" style="color:' + c + '">' + esc(DIM[k].n.replace("出口管制与两用物项", "出口管制")) + '</span>' +
                   '<span class="rl-track"><i style="width:' + num(dimAvg[k]) + '%;--c:' + c + '"></i></span>' +
                   '<b style="color:' + c + '">' + num(dimAvg[k]) + '</b></div>';
               }).join("") + "</div></div>" +
@@ -1138,7 +1228,7 @@ function mountRank(box, list) {
       "<span>" + esc(c.country) + "</span>" +
       '<span class="bar"><div style="width:' + num(c.score) + "%;background:linear-gradient(90deg," +
       bandColor(c.band) + ",rgba(255,255,255,.32));color:" + bandColor(c.band) + '"></div></span>' +
-      "<u>" + num(c.score) + "</u>";
+      '<u style="color:' + bandColor(c.band) + '">' + num(c.score) + "</u>";
   };
 
   const ensure = (k) => {

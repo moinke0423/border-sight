@@ -210,6 +210,18 @@ def main():
         ],
     })
 
+    # 首屏合并包：把首屏要用的几个小组件并成一个请求（前端取不到时仍可退回逐文件读取）
+    boot = {"snap": snapshot}
+    for fname, key in [("iso_map.json", "iso"), ("world_dots.json", "dots"), ("products.json", "prod"),
+                       ("scoring_config.json", "cfg"), ("kpi_history.json", "hist")]:
+        fp = DATA / fname
+        boot[key] = json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else None
+    for fname, key in [("changelog.json", "chg"), ("health.json", "health")]:
+        fp = DATA / fname
+        if fp.exists():
+            boot[key] = json.loads(fp.read_text(encoding="utf-8"))
+    dump(DATA / "boot.json", boot)
+
     print("发布：快照 %s，关境 %d，条目 %d，历史留 %d 份" % (
         snap_no, len(snapshot["countries"]), len(parsed["items"]), len(list(HIST.glob('*.json')))))
     print("  综合指数 %s（%d/%d 关境六维齐全）" % (

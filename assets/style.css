@@ -2412,13 +2412,14 @@ b, strong { font-weight: 600; }
    2) 最近生效：左列日期字号下调并上移，法域码与日期在同一中线居中；日期后「生」标用于区分生效日。 */
 /* 桌面档才动：雷达卡加宽、排序卡收窄，雷达图让出一段给图例与进度条 */
 @media (min-width: 861px) {
-  .ov-2 { grid-template-columns: 1.34fr 1fr; }
+  .ov-2 { grid-template-columns: 1fr 1fr; }
   .radar-box { grid-template-columns: 190px 1fr; }
 }
 @media (min-width: 861px) and (max-width: 1500px) {
-  .ov-2 { grid-template-columns: 1.28fr 1fr; }
   .radar-box { grid-template-columns: 172px 1fr; }
 }
+/* v5.52 顶部平台名：行内副标题放大一档，与左侧主标同高 */
+.top-brand .sub { font-size: 16px; letter-spacing: .5px; }
 .radar-legend .rl-i { grid-template-columns: 74px minmax(62px, 1fr) 34px; column-gap: 7px; }
 .radar-legend .rl-n { font-size: 10.5px; line-height: 1.15; }
 .radar-legend b { font-size: 12.5px; }
