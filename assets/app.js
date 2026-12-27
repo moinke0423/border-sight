@@ -983,7 +983,7 @@ function renderOverview() {
             '<div class="radar-box">' + radarSVG(dimAvg, 196, true) +
               '<div class="radar-legend">' + DKEYS.map((k) => {
                 const c = dimHeat(dimAvg[k]);
-                return '<div class="rl-i"><span class="rl-n" style="color:' + c + '">' + esc(DIM_SHORT[k]) + '</span>' +
+                return '<div class="rl-i"><span class="rl-n" style="color:' + c + '">' + esc(DIM[k].n) + '</span>' +
                   '<span class="rl-track"><i style="width:' + num(dimAvg[k]) + '%;--c:' + c + '"></i></span>' +
                   '<b style="color:' + c + '">' + num(dimAvg[k]) + '</b></div>';
               }).join("") + "</div></div>" +
@@ -994,7 +994,7 @@ function renderOverview() {
         '</div>' +
       '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
-        '<span class="nh">点击条目跳转法条原文</span></div>' +
+        '<span class="nh">点击跳原文 · 黄字为该条的合规负担强度（10–90 分，越高越严）</span></div>' +
         effMeta(cnt, chg) +
         '<div class="tl" id="effList"></div>' +
       '</div>' +

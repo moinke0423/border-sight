@@ -43,6 +43,8 @@
         .sort((a, b) => (a.effective_from < b.effective_from ? -1 : 1));
     })();
 
+    const CN_NUM = "一二三四五六七八九十";
+    const sub_cn = (i) => "（" + (CN_NUM[i] || i + 1) + "）";
     const SEC = [];
     let curNo = 0;
     const add = (o) => { curNo += 1; o.i = curNo; SEC.push(o); };
@@ -50,6 +52,8 @@
       const t2 = String(t);
       const mc = t2.match(/^([一二三四五六七八九十]+)\u3000(.+)$/);
       if (mc) return '<h2><span class="chn">' + mc[1] + '</span>' + mc[2] + (s ? '<span class="h2s">' + s + '</span>' : '') + '</h2>';
+      const mz = t2.match(/^（([一二三四五六七八九十]+)）\u3000(.+)$/);
+      if (mz) return '<h3><span class="shn">（' + mz[1] + '）</span>' + mz[2] + (s ? '<span class="h3s">' + s + '</span>' : '') + '</h3>';
       const ms = t2.match(/^(\d+(?:\.\d+)+)\u3000(.+)$/);
       if (ms) return '<h3><span class="shn">' + ms[1] + '</span>' + ms[2] + (s ? '<span class="h3s">' + s + '</span>' : '') + '</h3>';
       return '<h2>' + t2 + (s ? '<span class="h2s">' + s + '</span>' : '') + '</h2>';
@@ -154,8 +158,8 @@
 
     /* ═══ 一、评估结论与风险画像 ═══ */
     add({
-      lv: 1, no: "一", title: "评估结论与风险画像",
-      html: h2("一\u3000评估结论与风险画像", "六维合成 · " + rows.length + " 个目标市场") +
+      lv: 1, no: "一", title: "先说结论：风险有多高",
+      html: h2("一\u3000先说结论：风险有多高", "六维合成 · " + rows.length + " 个目标市场") +
         '<div class="two-col"><div class="fx" style="width:76mm">' + C.radar(dimAvg, { w: "72mm", title: "本次组合的六维均值" }) + "</div>" +
         "<div><p>六个维度按权重合成综合系数：<b>综合 = Σ 维度分 × 维度权重</b>（本次权重 " +
         DKEYS.map((k) => (w[k] || 0).toFixed(2)).join(" / ") + "）。" +
@@ -168,9 +172,9 @@
           return lw ? lw + " " + dimName[lw] + "（" + num(dimAvg[lw]) + "）" : "—";
         })() + "，可维持常规投入。</p>" +
         "<p class='sm'>分数反映“按公开规则应当承担的合规负担”，不等于违法概率；档位只用于横向比较与排序，不作为对赌依据。</p></div></div>" +
-        h2("1.1\u3000分市场横向对比", "柱长即系数，色为档位") +
+        h2("（一）\u3000分市场横向对比", "柱长即系数，色为档位") +
         C.hbar(rows.map((r) => ({ label: r.m, val: r.s1 })), { max: 100 }) +
-        h2("1.2\u3000六维热力矩阵", "行是市场，列是维度，看负担集中在哪一列") +
+        h2("（二）\u3000六维热力矩阵", "行是市场，列是维度，看负担集中在哪一列") +
         C.heat(rows.map((r) => ({ label: r.m, dm: r.dm1 })), {}) +
         lgFive('<span><i style="background:#f2f5f4"></i>该维未出分</span>') +
         '<p class="sm">同一行里最深的那一格，就是该市场的"主负担维度"；同一列普遍偏深，说明这一维度是本次组合的共性成本，适合做成标准件一次配置、多国复用。</p>'
@@ -178,12 +182,12 @@
 
     /* ═══ 二、全球风险格局 ═══ */
     add({
-      lv: 1, no: "二", title: "全球风险格局与本次市场定位",
-      html: h2("二\u3000全球风险格局与本次市场定位", "全球 · 六维合成") + mapSVG(rows) +
+      lv: 1, no: "二", title: "全球排位与本次市场的位置",
+      html: h2("二\u3000全球排位与本次市场的位置", "全球 · 六维合成") + mapSVG(rows) +
         lgFive('<span><i class="ring"></i>本次所选市场</span>') +
         '<p class="sm">全球综合指数 ' + num(S.snap.index.global) + "（" + S.snap.index.n_scored + "/" + S.snap.index.n_total +
         " 个关境六维齐全）。填色为各国综合系数，深绿描边为本次评估的目标市场。</p>" +
-        h2("2.1\u3000课程五维与平台六维的对应", "同一张表，报告与演示统一使用") +
+        h2("（一）\u3000课程五维与平台六维的对应", "同一张表，报告与演示统一使用") +
         '<table class="tb"><thead><tr><th>课程风险维度</th><th>平台维度</th><th>关系</th></tr></thead><tbody>' +
         "<tr><td>贸易合规风险</td><td>D1 贸易合规</td><td>一一对应：关税、原产地、认证准入</td></tr>" +
         "<tr><td>地缘政治合规风险</td><td>D2 地缘政治</td><td>一一对应：制裁与清单、投资审查</td></tr>" +
@@ -192,7 +196,7 @@
         "<tr><td>合同法务风险</td><td>D5 合同法务</td><td>一一对应：适用法律、知识产权、经销协议</td></tr>" +
         "<tr><td>资本流动及结算风险</td><td>D6 资本与结算</td><td>一一对应：外汇、跨境支付、税务</td></tr>" +
         "</tbody></table>" +
-        h2("2.2\u3000口径：目的地为主体，母国按 15% 混合", "本报告的综合系数怎么来的") +
+        h2("（二）\u3000口径：目的地为主体，母国按 15% 混合", "本报告的综合系数怎么来的") +
         "<p>六维系数<b>只由目的地法域</b>的规则与该国指标构成；中国对本国出口商的义务（出口管制、两用物项、数据出境等 13 条）" +
         "单独合成<b>母国出口侧指数</b>，再按 15% 混入综合分：<b>综合 = 目的地加权 × 85% + 母国指数 × 15%</b>。</p>" +
         '<p class="sm">这样既不丢国产化率与出口许可的成本，也不会把中国的市场准入条件误算进目的国风险；点名实体与品类禁令按个案触发，未命中时封顶 70 计。' +
@@ -200,6 +204,11 @@
     });
 
     /* ═══ 三、逐市场评估 ═══ */
+    add({ lv: 1, no: "三", title: "逐市场评估",
+      html: h2("三\u3000逐市场评估", "每个目标市场一页，顺序与第一章的排名一致")
+        + "<p>下面按综合系数从高到低逐个市场展开："
+        + "先给系数与最重维度，再给命中的具体法条，最后给这一市场先做什么。</p>" });
+
     rows.forEach((r, idx) => {
       const c = r.c;
       const obs = Object.values(c.indicators_used || {}).reduce((a, arr) => a + (arr || []).length, 0);
@@ -207,8 +216,8 @@
       const seg = DKEYS.filter((k) => dl[k]).map((k) => k + " " + (dl[k] > 0 ? "+" : "") + num(dl[k])).join(" · ");
       const rlist = (r.on || []).slice().sort((a, b) => ((S.ruleMap[b] || {}).severity || 0) - ((S.ruleMap[a] || {}).severity || 0));
       add({
-        lv: 2, no: "3." + (idx + 1), title: r.m + " · " + num(r.s1) + " 分",
-        html: h2("3." + (idx + 1) + "\u3000" + esc(r.m) + " · 综合 " + num(r.s1) + " 分（" + esc(bandOf(r.s1).name) + "）",
+        lv: 2, no: sub_cn(idx), title: r.m + " · " + num(r.s1) + " 分",
+        html: h2(sub_cn(idx) + "\u3000" + esc(r.m) + " · 综合 " + num(r.s1) + " 分（" + esc(bandOf(r.s1).name) + "）",
           E.tMode === "range" ? d0 + " → " + d1 : d0) +
           '<div class="two-col"><div class="fx" style="width:82mm">' + C.radar(r.dm1, { w: "80mm" }) + "</div>" +
           "<div><table class='kv'><tbody>" +
@@ -258,7 +267,7 @@
     };
     const blk = (no, title, sub, body, bullets, dim, kw) => {
       const list = uniq(topicRule(dim, kw));
-      return h2(no + "　" + title, sub) + body +
+      return h2(no + "\u3000" + title, sub) + body +
         '<ul class="acts">' + bullets.map((x) => "<li>" + x + "</li>").join("") + "</ul>" +
         '<table class="tb sm9"><thead><tr><th>规则</th><th class="nc">维</th><th class="nc">分</th><th>义务与依据</th></tr></thead><tbody>' +
         (list.length ? list.slice(0, 6).map((x) => ruleRows([x.rid], x.mar)).join("")
@@ -267,10 +276,10 @@
     };
 
     add({
-      lv: 1, no: "四", title: "专题风险（一）关税、认证与准入",
-      html: h2("四\u3000专题风险（一）关税、认证与准入", "第三章按市场看分，本章按议题看义务") +
+      lv: 1, no: "四", title: "关税、认证与市场准入",
+      html: h2("四\u3000关税、认证与市场准入", "第三章按市场看分，本章按议题看义务") +
         '<p class="sm">同一类义务在多国重复出现时合并成一条处置线，避免逐国重做；具体步骤、责任人与验收标准见第六章对应卡片。</p>' +
-        blk("4.1\u3000", "关税与原产地", "D1 贸易合规 · 关税型义务",
+        blk("（一）", "关税与原产地", "D1 贸易合规 · 关税型义务",
           "<p>3C 产品的到岸成本由三层叠加：最惠国基础税率、301 与 232 等附加税、以及自贸协定或排除清单带来的减免。" +
           "同一台设备换一个原产地判定，税负可以差十几个百分点；换一个申报归类，可能直接触发查验。" +
           "实务上先固定 HTS 十位与原料来源，再逐项核附加税清单，最后确认原产地证能否主张优惠。</p>",
@@ -279,7 +288,7 @@
            "原产地按实质改变判定，保留原料发票与工序记录以备追溯。",
            "首次进口备好 bond、ISF 与合理注意义务文件包，避免清关中断。"],
           "D1", /301|232|关税|tariff|MFN|原产/i) +
-        blk("4.2\u3000", "认证与准入", "D1 准入型义务 + 品类认证清单",
+        blk("（二）", "认证与准入", "D1 准入型义务 + 品类认证清单",
           "<p>认证是投放市场的门票，不通过则整批货上不了架。品类树给认证清单（" +
           esc((node.certs || []).join("、") || "该品类暂无标注") + "），规则层给各国对该品类的强制性义务；两者都要在出运前完成。" +
           "认证周期通常长于生产周期，排期要倒推。</p>",
@@ -291,16 +300,16 @@
     });
 
     add({
-      lv: 1, no: "五", title: "专题风险（二）运输、知产与结算",
-      html: h2("五\u3000专题风险（二）运输、知产与结算", "D4 / D5 / D6 三个维度") +
-        blk("5.1\u3000", "危险品与运输", "D4 物流航运",
+      lv: 1, no: "五", title: "运输、知识产权与资金结算",
+      html: h2("五\u3000运输、知识产权与资金结算", "D4 / D5 / D6 三个维度") +
+        blk("（一）", "危险品与运输", "D4 物流航运",
           "<p>带锂电池的 3C 产品按 UN38.3 与运输规则分类：随设备的小容量电芯与单独运输的电池包待遇不同，空运与海运的申报单证也不同。" +
           "运单、MSDS、UN38.3 报告三件套不齐，承运人有权拒收，港口也会扣货。体积能量密度与荷电状态（SoC）是常被忽略的两个申报参数。</p>",
           ["锂电池三件套备齐：UN38.3 报告、MSDS、1.2 米跌落测试记录。",
            "区分设备内含电池、与设备包装在一起、单独电池三种运输条目。",
            "空运核瓦时数与荷电状态，海运核 IMDG 类号与隔离要求。"],
           "D4", null) +
-        blk("5.2\u3000", "知识产权与合同", "D5 合同法务",
+        blk("（二）", "知识产权与合同", "D5 合同法务",
           "<p>商标、专利与外观在目标市场未注册，就没有排他权，也无法用边境扣押或平台投诉下架仿品；" +
           "337 调查、临时排除令这类程序一旦落到自己头上，代价远高于注册成本。" +
           "经销与代工合同要写清 IP 归属、责任方、适用法律与争议解决地，否则纠纷发生时连在哪打都定不下来。</p>",
@@ -308,7 +317,7 @@
            "ODM 与 OEM 合同写清模具、固件、设计的权属与转移条件。",
            "经销协议约定侵权责任分摊与平台投诉配合义务，必要时做海关备案。"],
           "D5", null) +
-        blk("5.3\u3000", "进口商记录人与结算", "D6 资本与结算",
+        blk("（三）", "进口商记录人与结算", "D6 资本与结算",
           "<p>谁做进口商记录人（IOR）决定了谁承担清关责任与合规风险。用平台或第三方做 IOR，短期省事，" +
           "但一旦被追溯，责任会沿链条回到出口方；用自己实体做 IOR，需要当地注册、税号与银行账户。" +
           "结算侧要看外汇管制、收汇时限与汇率敞口，跨境收款路径本身也是合规设计的一部分。</p>",
@@ -326,7 +335,7 @@
       }) : null;
       if (adv && adv.sections && adv.sections.length) {
         advStats = adv.stats;
-        adv.sections.forEach((s) => add({ lv: s.lv, no: s.no, title: (s.no ? s.no + "  " : "") + s.title, html: s.html }));
+        adv.sections.forEach((s) => add({ lv: s.lv, no: s.no, title: s.title, html: s.html }));
       }
     } catch (e) {
       add({ lv: 1, no: "六", title: "企业应对方案", html: h2("六\u3000企业应对方案") + "<p>应对方案引擎未加载，请刷新页面重试。</p>" });
@@ -336,8 +345,8 @@
     const p0Soon = rows.flatMap((r) => (r.on || []).map((rid) => S.ruleMap[rid]).filter((rr) => rr && rr.effective_from &&
       String(rr.effective_from).slice(0, 10) > d0 && String(rr.effective_from).slice(0, 10) <= d1));
     add({
-      lv: 1, no: "七", title: "合规日历",
-      html: h2("七\u3000合规日历 · 未来 12 个月", "按施行日排序，来源为规则库") +
+      lv: 1, no: "七", title: "未来 12 个月要办的事",
+      html: h2("七\u3000未来 12 个月要办的事", "按施行日排序，来源为规则库") +
         (horizon.length
           ? '<table class="tb sm9"><thead><tr><th class="nc">施行日</th><th>规则</th><th class="nc">维</th><th class="nc">分</th><th class="nc">法域</th></tr></thead><tbody>' +
             horizon.slice(0, 40).map((r) => '<tr><td class="nc">' + String(r.effective_from).replace(/-/g, ".") + "</td><td>" + esc(r.name) +
@@ -356,8 +365,8 @@
     rows.forEach((r) => DKEYS.forEach((k) => ((r.c.indicators_used || {})[k] || []).forEach((i) =>
       indAll.push({ m: r.m, k: k, id: i.id, raw: i.raw, sc: i.score, proxy: i.proxy }))));
     add({
-      lv: 1, no: "八", title: "指标观测明细",
-      html: h2("八\u3000指标观测明细", "规则层之外由指标补位") +
+      lv: 1, no: "八", title: "打分用的原始数据",
+      html: h2("八\u3000打分用的原始数据", "规则层之外由指标补位") +
         "<p>指标与规则分轨：规则层没覆盖到的维度，用世界银行 WGI（治理）与 LPI（物流绩效）折算补位，" +
         "原始值、折算分、来源三列留痕，可逐行复核。代理使用（proxy）表示该项借用相邻指标而非原生统计。</p>" +
         '<table class="tb sm9"><thead><tr><th class="nc">市场</th><th class="nc">维</th><th>指标</th><th class="nc">原始值</th><th class="nc">折算</th><th>来源</th></tr></thead><tbody>' +
@@ -371,8 +380,8 @@
 
     /* ═══ 八、方法与依据 ═══ */
     add({
-      lv: 1, no: "九", title: "方法与依据",
-      html: h2("九\u3000方法与依据", "从条文到数字的四步") +
+      lv: 1, no: "九", title: "怎么算的、依据在哪",
+      html: h2("九\u3000怎么算的、依据在哪", "从条文到数字的四步") +
         "<p><b>第一步 归一化。</b>每条规则带一个 0–100 的基准分（severity），由措施形态决定：禁止与列入清单最高，" +
         "许可与认证次之，申报与罚则再次。指标类先按五档锚点折算成同一量纲：20 / 40 / 60 / 78 / 90。</p>" +
         "<p><b>第二步 族内去重。</b>同一部法律拆出的申报、检验、登记、罚则视为一族，只取族内最高一条进入计算，" +
@@ -383,7 +392,7 @@
         "60 + 0.30×40×0.45 ≈ 65.4，不会两条一叠就翻倍。</p>" +
         "<p><b>第四步 六维合成。</b>六维齐全才出综合分，缺一维不出分并单列：</p>" +
         '<div class="formula">E = Σ w<sub>d</sub> × S<sub>d</sub>　　w = ' + DKEYS.map((k) => (w[k] || 0).toFixed(2)).join(" / ") + "</div>" +
-        h2("9.1\u3000口径边界与可复算", "五个必须写清的边界") +
+        h2("（一）\u3000口径边界与可复算", "五个必须写清的边界") +
         "<p>1）施行日门控：规则带 effective_from，评估日之前未施行的不计入当期；区间模式下起点与终点各算一次并给差值。" +
         "2）母国混合：中国出口侧 13 条规则合成母国指数，按 15% 计入综合分，不进六维；标记「母国」的条目即这部分。" +
         "3）指标与规则分轨：WGI 与 LPI 只补规则层覆盖不到的维度，原始值与折算分都留痕。" +
@@ -406,14 +415,14 @@
         "分数反映的是「按公开规则应当承担的合规负担」，不等于违法概率，也不能直接换算成罚款金额。" +
         "规则库对条文的收录有覆盖边界：未被收录的法域与地方性规定、判例法与执法口径差异，都可能改变实际结论。" +
         "出运、签约、投资前请以目标市场现行官方文本与专业意见为准。</p>" +
-        h2("10.1\u3000附录 A　来源清单", "按市场分组，逐条可回溯") +
+        h2("（一）\u3000附录 A　来源清单", "按市场分组，逐条可回溯") +
         rows.map((r) => '<p class="sm"><b>' + esc(r.m) + "</b>：" + (r.on.length
           ? r.on.map((rid) => {
               const rr = S.ruleMap[rid] || {};
               const u = rr.source || "";
               return esc(rr.name || rid) + (u ? "（" + esc(u.replace(/^https?:\/\//, "").slice(0, 44)) + "）" : "");
             }).join("；") : "本品类在该市场无绑定规则命中") + "。</p>").join("") +
-        h2("10.2\u3000附录 B　数据与口径", "可核对的字段") +
+        h2("（二）\u3000附录 B　数据与口径", "可核对的字段") +
         '<table class="kv"><tbody>' +
         kv("数据来源", "各国官方公报与法规库、OFAC SDN、BIS 实体清单、USTR 301 公告、FCC 清单、世界银行 WGI 与 LPI") +
         kv("规则版本", "v" + esc(S.snap.meta.rule_version) + "　快照 " + esc(snapNo)) +
