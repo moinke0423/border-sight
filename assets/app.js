@@ -507,7 +507,8 @@ function tintDark(hex, w, base) {
 function mapFillOf(c, metric) {
   const mt = metric || "score";
   if (!c) return { f: "#0D191D", s: "#3B525C", so: .22, sw: .45, on: false };
-  const v = mt === "score" ? c.score : c.dims[mt];
+  const dims = c.dims || {};
+  const v = mt === "score" ? c.score : dims[mt];
   if (v == null) return { f: "#0E1B20", s: "#405864", so: .24, sw: .45, on: false };
   const bd = bandOf(v);
   const nm = bd.name, col = bd.color;
@@ -1329,8 +1330,15 @@ function renderMapPage() {
     $("#mapPills").querySelectorAll(".pill").forEach((x) => x.classList.remove("on"));
     p.classList.add("on");
     const m = p.dataset.m;
-    /* 只换颜色不重建：570 条路径的属性更新在一帧内完成，缩放与拖动状态都保留 */
-    repaintMap($("#bigMap").querySelector("svg.map-svg"), m);
+    /* 只换颜色不重建：570 条路径的属性更新在一帧内完成，缩放与拖动状态都保留。
+       万一 svg 没取到（例如上一帧被替换过），退回整图重建，保证点击一定有色差。 */
+    const svg = $("#bigMap").querySelector("svg.map-svg");
+    if (svg) {
+      repaintMap(svg, m);
+    } else {
+      $("#bigMap").innerHTML = mapHTML({ metric: m });
+      bindMap($("#bigMap"));
+    }
     $("#mapLegend").innerHTML = legendHTML(m);
     if ($("#mapStats")) $("#mapStats").innerHTML = bandStats(m);
   });
