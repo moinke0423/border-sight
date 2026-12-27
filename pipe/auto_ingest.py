@@ -231,6 +231,19 @@ DOC_TITLE_KW = [
     "seguridad de los productos", "consumidores", "etiquetado",
 ]
 
+# 「品类强制义务」类法规题名：这类文件标题里通常不写 tariff/customs 这种贸易词，
+# 但整部法规就是给某类产品定义强制义务（电池法、WEEE、RoHS、ESPR、能效标签、RED、MRA），
+# 属于 3C 出海最硬的一类义务，不能因为「标题没有 trade 字样」被 non_trade 误杀。
+CATEGORY_MANDATE_KW = [
+    "batteries", "waste battery", "waste batteries", "waste electrical", "weee",
+    "restriction of hazardous substances", "rohs", "eco-design", "ecodesign",
+    "energy labelling", "energy label", "radio equipment",
+    "electromagnetic compatibility", "mutual recognition",
+    "harmonised standard", "harmonized standard",
+    "电池", "废弃电器", "废旧电器", "有害物质", "生态设计", "能效标签",
+    "无线电设备", "电磁兼容", "合格评定", "互认",
+]
+
 # 中国出口侧（home）必须命中的词：只收与 3C 出口直接相关的母国义务
 HOME_TITLE_KW = [
     "出口", "跨境电商", "外贸", "加工贸易", "退（免）税", "退税", "免抵退",
@@ -655,11 +668,13 @@ def compile_rule(cand, body, src, known, fam_set):
     k3 = k3_title or has(head[:1200], KW_3C)
     if not k3:
         return None, "non_3c:标题与正文首段均未命中3C具体产品词表"
-    biz = has(title, DOC_TITLE_KW) or has(head[:1200], DOC_TITLE_KW)
+    biz = (has(title, DOC_TITLE_KW) or has(head[:1200], DOC_TITLE_KW)
+           or has(title, CATEGORY_MANDATE_KW))
     if not biz:
         return None, "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-    # 标题主判：无具体 3C 产品词时，标题必须是强贸易/管制法规，且正文首段有 3C 产品证据
-    if not k3_title and not (has(title, STRONG_TITLE_KW) and has(head[:1200], KW_3C)):
+    # 标题主判：无具体 3C 产品词时，标题必须是强贸易/管制法规，或是品类强制义务法规，且正文首段有 3C 产品证据
+    if not k3_title and not ((has(title, STRONG_TITLE_KW) or has(title, CATEGORY_MANDATE_KW))
+                             and has(head[:1200], KW_3C)):
         return None, "weak_title:标题无3C具体产品词且非强贸易/管制法规"
 
     role = src.get("role", "dest")

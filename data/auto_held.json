@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T19:45:58+0800",
+ "generated_at": "2026-12-27T22:08:26+0800",
  "count": 60,
  "items": [
   {
@@ -50,34 +50,6 @@
    "url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
    "title": "财政部、海关总署、税务总局发布公告明确调整消费税征收环节等有关事项",
    "reason": "out_of_scope:命中非出海题材或个案排除词"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
-   "title": "Click Here to View Details",
-   "reason": "no_title:标题为泛链接或空标题"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/Advertisement_Hyd.pdf",
-   "title": "Click Here to View Details",
-   "reason": "empty_body:6"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/dgftprod/35cb697b-1e6f-4f20-a1dd-6dbe0b90758f/Trade%20Notice%2007%20PAN%20Validation%20Services.pdf",
-   "title": "Click here to view the Trade Notice.",
-   "reason": "no_title:标题为泛链接或空标题"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
-   "title": "Import of Pets",
-   "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
    "day": "2026-12-27",
@@ -239,6 +211,34 @@
    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
    "title": "–– Enerji Piyasası Düzenleme Kurulunun 24/12/2026 Tarihli ve 15162, 15170, 15174, 15175, 15176, 15177, 15178, 15179, 15180, 15181, 15182, 15186 ve 15187 Sayılı Kararları",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
+   "title": "Click Here to View Details",
+   "reason": "no_title:标题为泛链接或空标题"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/Advertisement_Hyd.pdf",
+   "title": "Click Here to View Details",
+   "reason": "empty_body:6"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/dgftprod/35cb697b-1e6f-4f20-a1dd-6dbe0b90758f/Trade%20Notice%2007%20PAN%20Validation%20Services.pdf",
+   "title": "Click here to view the Trade Notice.",
+   "reason": "no_title:标题为泛链接或空标题"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
+   "title": "Import of Pets",
+   "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
    "day": "2026-12-27",
