@@ -178,12 +178,11 @@ function bindMapZoom() {
     const k = st.z > 1.002 ? Math.max(1 / st.z, 0.42) : 1;
     svg.style.setProperty("--swz", String(k.toFixed(3)));
     /* 标签在 svg 外面、不跟着 svg 的 transform 走，必须按新位移自己重算。
-       重算要读 getScreenCTM 与 getBoundingClientRect，都会强制同步布局，所以只排一次 rAF：
-       拖动中干脆不算（拖动每帧都算会把主线程占满，就是原来那股卡顿），松手时统一补一次。 */
-    if (!draggingNow) {
-      if (svg.__lblRaf) cancelAnimationFrame(svg.__lblRaf);
-      svg.__lblRaf = requestAnimationFrame(() => { svg.__lblRaf = 0; placeMapLabels(svg); });
-    }
+       拖动中也要算：以前为了省性能只在松手时补一次，结果拖动时大陆在走、标签停在原地，
+       看着就是「标签和地图错位」。现在每帧最多算一次（__lblRaf 去重、只有 20 个标签、
+       CTM 只取一次），成本可以忽略，位置始终跟着地图。 */
+    if (svg.__lblRaf) cancelAnimationFrame(svg.__lblRaf);
+    svg.__lblRaf = requestAnimationFrame(() => { svg.__lblRaf = 0; placeMapLabels(svg); });
     const wrap = svg.closest(".map-wrap");
     if (wrap) wrap.classList.toggle("zoomed", st.z > 1.002);
   };
@@ -544,7 +543,7 @@ function repaintMap(svg, metric) {
     const iso = el.dataset.iso;
     const k = mapFillOf(S.byIso[iso], metric);
     el.setAttribute("fill", k.f);
-    el.setAttribute("fill-opacity", ".66");
+    el.setAttribute("fill-opacity", ".42");
     el.setAttribute("stroke", k.s);
     el.setAttribute("stroke-opacity", String(k.so));
     el.setAttribute("data-sw", "w" + (SW[k.sw] || 1));
@@ -615,7 +614,7 @@ function mapHTML(opts) {
       g += '<path class="gl" data-sw="g1" data-gl="1" data-iso="' + iso3 + '" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-opacity=".085" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>' +
            '<path class="gl" data-sw="g2" data-gl="1" data-iso="' + iso3 + '" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-opacity=".22" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>';
     }
-    g += '<path data-sw="w' + SW_CODE[k.sw] + '" d="' + d + '" fill="' + k.f + '" fill-opacity=".66" stroke="' + k.s +
+    g += '<path data-sw="w' + SW_CODE[k.sw] + '" d="' + d + '" fill="' + k.f + '" fill-opacity=".42" stroke="' + k.s +
       '" stroke-opacity="' + k.so + '" stroke-linecap="round" stroke-linejoin="round" data-iso="' + iso3 + '"' +
       (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
@@ -674,8 +673,9 @@ function mapHTML(opts) {
 const BAND_NAME = ["极低", "较低", "中等", "较高", "极高"];
 const BAND_COLOR = { 极低: "#2FC49B", 较低: "#40E0B0", 中等: "#EFD04E", 较高: "#F0A030", 极高: "#F26050" };
 const BAND_MUTE = "#3A4E5C";
-/* 纸面（报告 A4）用的同色相低饱和版本：网页是深底亮色，纸面是白底马卡龙 */
-const BAND_MAC = { 极低: "#A3BFD0", 较低: "#93BFAF", 中等: "#D6C48A", 较高: "#DFA478", 极高: "#C9808A" };
+/* 纸面（报告 A4）用的白底五档：比屏幕色降饱和但不降明度，
+   白纸上要一眼分得开、不糊成灰片。只用于报告与纸面，首页仍走 BAND_COLOR。 */
+const BAND_MAC = { 极低: "#8FC1DC", 较低: "#86C9A8", 中等: "#E8C463", 较高: "#E39A5C", 极高: "#D46A72" };
 let CUTS = null;
 
 function cutList() {

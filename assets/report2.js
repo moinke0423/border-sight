@@ -440,34 +440,34 @@
       ".h2s{font-size:9.2pt;color:#5c716c;font-weight:400;letter-spacing:.3px}" +
       "p{margin:0 0 2.6mm;text-align:justify}ol,ul{margin:0 0 3mm 5mm;padding:0}li{margin:0 0 1.4mm}" +
       "table{width:100%;border-collapse:collapse;font-size:9.6pt;margin:1.6mm 0 3.4mm}" +
-      ".sm9 th,.sm9 td{font-size:8.7pt;padding:2px 5px;line-height:1.42}" +
+      ".sm9 th,.sm9 td{font-size:9.6pt;padding:2px 5px;line-height:1.42}" +
       "th,td{border:1px solid #c3ccc9;padding:2.6px 5px;vertical-align:top;text-align:left}" +
       "th{background:#eff3f2;font-weight:600}.nc{text-align:center;white-space:nowrap;min-width:9mm}" +
-      ".sm{font-size:8.9pt;color:#666;line-height:1.5}.tag{font-size:7.9pt;color:#2f6fc4;border:1px solid #bcd3ef;border-radius:3px;padding:0 3px}" +
+      ".sm{font-size:8.9pt;color:#666;line-height:1.5}.tag{font-size:8.9pt;color:#2f6fc4;border:1px solid #bcd3ef;border-radius:3px;padding:0 3px}" +
       ".kv th{width:30mm;background:#f5f7f6;font-weight:400;color:#555}" +
-      ".cov-k{font-size:8.7pt;letter-spacing:2.6px;color:#2f9a80;margin-bottom:2mm}" +
+      ".cov-k{font-size:9.6pt;letter-spacing:2.6px;color:#2f9a80;margin-bottom:2mm}" +
       ".cov-sub{font-size:9.7pt;color:#555;margin-bottom:5mm}" +
       ".cov-line{height:2px;background:linear-gradient(90deg,#2f9a80,#d6eae4,transparent);margin:0 0 4mm}" +
       ".cov-nums{display:flex;margin:4mm 0;border-top:1px solid #c3ccc9;border-bottom:1px solid #c3ccc9}" +
       ".cn-i{flex:1;padding:2.4mm 2.6mm;border-right:1px solid #e1e7e5}.cn-i:last-child{border-right:0}" +
-      ".cn-i u{display:block;text-decoration:none;font-size:8.3pt;color:#666;margin-bottom:.8mm}" +
+      ".cn-i u{display:block;text-decoration:none;font-size:9.2pt;color:#666;margin-bottom:.8mm}" +
       ".cn-i b{display:block;font-size:13.4pt;line-height:1.2}.cn-i i{font-style:normal;font-size:7.7pt;color:#888}" +
-      ".concl{margin-left:5mm}.cov-foot{margin-top:5mm;font-size:8.1pt;color:#777}" +
+      ".concl{margin-left:5mm}.cov-foot{margin-top:5mm;font-size:9.1pt;color:#777}" +
       ".bar th,.bar td{border:0;border-bottom:1px solid #e6ebe9;padding:1.6px 4px}" +
       ".bar{table-layout:fixed}.bl{width:36mm;font-size:9.5pt;white-space:nowrap}.bb{width:auto}" +
       ".bt{height:5px;background:#e9eeec;border-radius:3px;overflow:hidden}.bf{height:100%;border-radius:3px}" +
       ".bn{width:13mm;text-align:right;font-weight:600;font-size:9.9pt;white-space:nowrap}" +
-      ".lg{display:flex;flex-wrap:wrap;gap:3.4mm;font-size:8.3pt;color:#444;margin:.6mm 0 2.6mm}" +
+      ".lg{display:flex;flex-wrap:wrap;gap:3.4mm;font-size:9.2pt;color:#444;margin:.6mm 0 2.6mm}" +
       ".lg i{display:inline-block;width:8px;height:8px;margin-right:3px;border-radius:2px}.lg i.ring{background:transparent;border:2px solid #2f9a80}" +
       ".formula{margin:2.6mm 0;padding:2.6mm 4mm;background:#f5f8f7;border-left:3px solid #2f9a80;font-size:10.6pt}" +
       ".two-col{display:flex;gap:5mm;align-items:flex-start}.two-col>div{flex:1;min-width:0}.two-col>div.fx{flex:0 0 auto}" +
-      ".cap{font-size:7.9pt;color:#777;text-align:center;margin-top:.6mm}" +
+      ".cap{font-size:8.9pt;color:#777;text-align:center;margin-top:.6mm}" +
       ".lead{background:#f5f8f7;border-left:3px solid #1f7d68;padding:2.4mm 3.4mm;font-size:10pt;line-height:1.62}" +
-      ".prix{display:inline-block;font-size:8.3pt;font-weight:700;color:#fff;border-radius:3px;padding:.6px 4px;margin-right:5px}" +
+      ".prix{display:inline-block;font-size:9.2pt;font-weight:700;color:#fff;border-radius:3px;padding:.6px 4px;margin-right:5px}" +
       ".prix.P0{background:#c95a45}.prix.P1{background:#cf9333}.prix.P2{background:#2f9a80}" +
       ".adv-card{border:1px solid #d3dcda;border-radius:3mm;padding:2.6mm 3.2mm;margin:0 0 3.4mm;background:#fcfdfd;page-break-inside:avoid}" +
       ".adv-ch{display:flex;align-items:baseline;gap:4px;margin-bottom:1.6mm;flex-wrap:wrap}" +
-      ".adv-t{font-size:10.6pt}.adv-ch i{font-style:normal;font-size:8.1pt;color:#777;margin-left:auto}" +
+      ".adv-t{font-size:10.6pt}.adv-ch i{font-style:normal;font-size:9.1pt;color:#777;margin-left:auto}" +
       ".adv-why{font-size:9.5pt;margin:0 0 1.6mm;color:#333}" +
       ".adv-now{font-size:8.5pt;color:#666;margin:0 0 1.6mm}" +
       ".adv-steps{font-size:9.3pt;margin:0 0 1.8mm 4.6mm;line-height:1.55}" +
