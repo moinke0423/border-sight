@@ -1815,3 +1815,327 @@ b, strong { font-weight: 600; }
 .tl-more { margin: 12px 0 4px; text-align: center; font-family: var(--mono); font-size: 10px; letter-spacing: .5px; color: #6F8894; }
 .tl-i { animation: tlIn .4s cubic-bezier(.2,.7,.3,1) both; animation-delay: var(--ad, 0ms); }
 @keyframes tlIn { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+
+/* ═══════════════════ 移动端（≤760px）───────────────────────────────
+   只在这一档生效：PC 端（1200 以上）与平板档的排版一行不动。
+   手机上把「左侧竖导航 + 大屏固定网格」改成「顶部横滑导航 + 单列长页」，
+   卡片一律铺满屏宽、高度交给内容，不再按桌面视口切死高度。 */
+
+@media (max-width: 860px) {
+  /* ── 外壳：贴满整屏，去掉桌面那圈 12/24px 的玻璃边 ── */
+  :root { --w-nav: 0px; --r-win: 0px; --r-card: 14px; }
+  html, body { height: 100%; overflow: hidden; }
+  .app {
+    display: flex; flex-direction: column;
+    height: 100vh; height: 100dvh;
+    margin: 0; border: 0; border-radius: 0;
+    box-shadow: none;
+  }
+  .main { display: flex; flex-direction: column; flex: 1; min-height: 0; height: auto; }
+
+  /* ── 导航：竖列改成顶部一条可横滑的图标条 ── */
+  .nav {
+    flex: 0 0 auto;
+    flex-direction: row; align-items: center; justify-content: flex-start;
+    gap: 1px; padding: 7px 8px 6px;
+    height: auto; min-height: 54px;
+    overflow-x: auto; overflow-y: hidden;
+    border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, .07);
+    background: linear-gradient(180deg, rgba(10, 24, 24, .96), rgba(7, 15, 17, .90));
+    backdrop-filter: blur(16px);
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-logo { display: none; }
+  .nav-item {
+    flex: 0 0 auto; width: auto; min-width: 56px;
+    padding: 5px 6px 4px; gap: 3px; border-radius: 10px;
+  }
+  .nav-item span { font-size: 10px; letter-spacing: .1px; }
+  .nav-item svg { width: 17px; height: 17px; }
+  .nav-item.active::before {
+    left: 50%; right: auto; top: auto; bottom: -4px;
+    width: 18px; height: 2px; transform: translateX(-50%);
+  }
+
+  /* ── 顶栏：只留页面名 + 快照状态，品牌长句收掉 ── */
+  .top {
+    flex: 0 0 42px; height: 42px;
+    padding: 0 12px; gap: 10px;
+  }
+  .top-brand { display: none; }
+  .top-page { flex: 1; min-width: 0; gap: 7px; }
+  .top-page b { font-size: 14.5px; letter-spacing: 1px; }
+  .top-page span { font-size: 9.5px; letter-spacing: 1.3px; }
+  .top-meta { font-size: 9.5px; gap: 5px; }
+  .top-meta #topTime { display: none; }
+
+  .views { flex: 1; min-height: 0; padding: 9px 11px 26px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .view { padding-bottom: 4px; }
+
+  /* ── 通用：卡片铺满、任何固定宽度一律让位 ── */
+  .card { padding: 12px 13px; border-radius: 14px; min-width: 0; }
+  .card-h { margin-bottom: 9px; gap: 6px; }
+  .card-h b { font-size: 12px; letter-spacing: .6px; }
+  .card-h span { font-size: 9.5px; letter-spacing: .6px; }
+  .card-h .nh { font-size: 9.5px; }
+  .note, .formula { font-size: 10.5px; line-height: 1.75; }
+  .card > .tb, .card table, .cov-wrap { max-width: 100%; }
+  .card:has(.tb) { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tb { font-size: 10px; }
+  .tb th, .tb td { padding: 5px 6px; white-space: normal; }
+
+  /* ── 一、总览：KPI 2×2 + 曲线独占一行，地图 / 雷达 / 榜单 / 时间线全部单列 ── */
+  .kpis {
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: auto; gap: 8px; margin-bottom: 9px;
+  }
+  .kpis > .kpi:nth-child(5) { grid-column: 1 / -1; }
+  .kpi { min-height: 96px; padding: 9px 12px 13px; }
+  .kpi-lab { font-size: 10px; letter-spacing: .3px; }
+  .kpi-num b { font-size: 27px; }
+  .kpi-d { font-size: 9.5px; }
+  .kpi-trend { padding: 2px 2px 2px 2px; }
+  .kt-h { font-size: 10px; }
+  .kt-v b { font-size: 22px; }
+  .kt-curve { flex: 0 0 26px; height: 26px; }
+  .kt-foot { font-size: 8.5px; }
+
+  #v-overview .ov-grid { display: block; flex: none; }
+  #v-overview .ov-1 { display: block; flex: none; }
+  #v-overview .ov-1 > .card { margin-bottom: 9px; overflow: visible; }
+  #v-overview .map-wrap { position: relative; height: 196px; flex: none; }
+  #v-overview .ov-2 { display: grid; grid-template-columns: 1fr; gap: 9px; flex: none; margin-bottom: 9px; }
+  #v-overview .ov-2 > .card { min-height: 232px; }
+  .radar-box { min-height: 210px; }
+  .radar-box svg, .radar-box canvas { max-width: 100%; height: auto; }
+  #v-overview .rank-wrap { height: 300px; }
+  #v-overview .rank { max-height: none; }
+  .ov-side { height: 372px; min-height: 0; }
+  .ov-side .tl { min-height: 0; }
+  .legend { font-size: 9.5px; gap: 5px 10px; padding-top: 7px; }
+  .map-note { display: none; }
+
+  /* ── 二、地图页：说明与图例上下排，地图给足高度 ── */
+  #v-map .card:first-child { overflow: visible; }
+  #v-map .card-h { flex-wrap: wrap; }
+  .pills { display: flex; flex-wrap: nowrap; gap: 6px; margin-right: -10px; padding: 2px 2px 6px; overflow-x: auto; scrollbar-width: none; }
+  .pills::-webkit-scrollbar { display: none; }
+  .pill { flex: 0 0 auto; font-size: 10.5px; padding: 4px 9px; }
+  #bigMap, .map-wrap[data-fixed] { height: 196px !important; }
+  #mapLegend { margin-top: 4px; }
+  .legend { flex-wrap: wrap; }
+  .map-note { display: block; margin-left: 0; font-size: 10px; line-height: 1.7; }
+
+  /* ── 三、国别页：列表在上（限高滚动），详情在下 ── */
+  .cty-wrap { display: block; }
+  .cty-wrap > .card, #ctyDetail, #ctyDetail > .card { width: auto; max-width: none; }
+  .cty-list, #ctyList { max-height: 44vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  #ctyDetail { margin-top: 9px; }
+
+  /* ── 四、企业页：页首、表单、类目树全部单列 ── */
+  .ent-hero { grid-template-columns: 1fr; padding: 14px 13px 12px; gap: 10px; }
+  .ent-hero-l { width: auto; min-width: 0; }
+  .eh-t { font-size: 17px !important; }
+  .ent-form2 { grid-template-columns: 1fr; }
+  .ent-time { grid-template-columns: 1fr; gap: 8px; }
+  .ent-hero-r { width: auto; }
+  .ent-grid, .ent-form, .cty-grid { grid-template-columns: 1fr !important; }
+  .cat { grid-template-columns: 1fr; gap: 8px; }
+  .cat-c { width: auto; min-width: 0; }
+
+  /* ── 五、检索页 / 数据页：统计块降到 2 列，表头允许换行 ── */
+  .sr-cov { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sr-cov-i { min-height: 92px; padding: 11px 12px; }
+  .sr-cov-i b { font-size: 30px !important; }
+  .cov-kpis { grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+  .cov-k b { font-size: 16px; }
+  .cov-k span { font-size: 9px; }
+  .cov-wrap { max-height: 46vh; }
+
+  /* ── 六、方法 / 趋势页：双列并作单列 ── */
+  .mt-grid, .dt-grid { grid-template-columns: 1fr !important; }
+
+  /* ── 七、日历页：月历格子尺寸收到拇指友好 ── */
+  .cal-g, .cal-w { font-size: 9px; }
+  .cal-e { height: 30px; }
+
+  /* ── 八、报告页：章节清单收成横向条，A4 预览整体缩放进屏宽 ── */
+  .rep-side { position: static; }
+  .rep-toc { max-height: 30vh; }
+  .rep-frame {
+    width: calc(100% / var(--rep-s, .46));
+    height: calc(74vh / var(--rep-s, .46));
+    transform: scale(var(--rep-s, .46));
+    transform-origin: top left;
+  }
+
+  /* ── 九、浮层与提示不压出屏 ── */
+  #tip { max-width: calc(100vw - 26px); }
+  .dp-pop, .cal-pop { max-width: calc(100vw - 22px); }
+}
+
+/* ═══════════════════ 移动端 · 第二轮精修（≤760px） ═══════════════════
+   第一轮把大屏网格压成单列后暴露的细节：表头竖排、卡片内文字贴边、
+   日历左右分栏压成竖条、A4 预览缩不进屏、企业属性三列硬塞。
+   这一轮全部按「屏宽 = 390」重算，PC 段一行不改。 */
+
+@media (max-width: 860px) {
+  /* ── 表格：表头与短列不换行，长内容由卡片横向滚动兜住 ── */
+  .tb { font-size: 10px; width: max-content; min-width: 100%; }
+  .tb th { white-space: nowrap; padding: 6px 7px; font-size: 9.5px; letter-spacing: .2px; }
+  .tb td { padding: 6px 7px; }
+  .card:has(.tb) { overflow-x: auto; }
+  .cov-wrap { overflow-x: auto; }
+  #ctyDetail .tb td:first-child { width: auto; }
+
+  /* ── KPI：给够两行文字的高度，长描述不再顶到边框 ── */
+  .kpi { min-height: 106px; padding: 9px 11px 14px; }
+  .kpi-lab { font-size: 9.5px; letter-spacing: .2px; }
+  .kpi-num b { font-size: 26px; }
+  .kpi-num i { font-size: 10px; }
+  .kpi-d { font-size: 9px; line-height: 1.5; letter-spacing: 0; }
+  .kpi-spark { display: none; }
+
+  /* ── 地图标签：只留 8 个洲级锚点，其余隐藏（PC 不受影响） ── */
+  .map-lbls .mlbl[data-k="2"] { display: none; }
+  .map-lbls .mlbl[data-k="1"] { font-size: 9.5px; padding: 1.5px 6px 1.5px 9px; }
+  .map-lbls .mlbl[data-k="1"]::before { left: 3.6px; width: 2.6px; height: 2.6px; }
+
+  /* ── 首页：雷达段与图例留白收紧 ── */
+  #v-overview .radar-box { min-height: 0; }
+  .radar-box svg { width: 100%; height: auto; }
+  #v-overview .rd-foot { display: block; font-size: 9.5px; }
+
+  /* ── 国别页：详情卡被撑宽到 392 的根因是内层 min-content，一律放开 ── */
+  .cty-wrap { display: block; gap: 0; }
+  #ctyDetail, #ctyDetail > .card { width: 100%; min-width: 0; max-width: 100%; }
+  #ctyDetail .card { padding: 12px 13px; }
+  #ctyDetail .dim-list, #ctyDetail .dim-row { min-width: 0; width: auto; }
+  #ctyDetail .tb td { white-space: normal; }
+
+  /* ── 企业页：属性块三列 → 每行「标签 + 控件」 ── */
+  .at-wrap { grid-template-columns: 1fr !important; gap: 10px; }
+  .at-l, .at-r { width: 100%; min-width: 0; }
+  .at-r { grid-template-columns: 1fr; gap: 5px; padding: 8px 10px; }
+  .at-r label { font-size: 10.5px; }
+  .at-r-tm { grid-template-columns: 1fr; }
+  .at-in { width: 100%; min-width: 0; }
+  .at-seg .pill { font-size: 10px; padding: 3px 8px; }
+  .t-seg { flex-wrap: wrap; }
+  .ent-time { grid-template-columns: 1fr; }
+  .dp-pop, .cal-pop { left: 0 !important; right: 0 !important; width: auto; }
+
+  /* ── 日历页：330px + 1fr 的左右分栏 → 上下排，时间线不再压成竖条 ── */
+  .cal-wrap { display: block; }
+  .cal-wrap > * { width: 100%; margin-bottom: 9px; }
+  .cal-wrap .t-seg { flex-wrap: wrap; }
+  .cal-jump { flex-wrap: wrap; }
+  .cal-e { height: 32px; font-size: 10px; }
+
+  /* ── 检索页：常用词胶囊去掉负外边距，首项不再被切掉 ── */
+  .sr-idle { margin-right: 0; }
+  .sr-cov { grid-template-columns: 1fr 1fr; }
+  .sr-cov-i b { font-size: 34px !important; }
+  .sr-cov-i u { font-size: 9px; }
+
+  /* ── 报告页：章节清单与纸面预览上下排；A4 底稿等比缩进屏宽 ── */
+  .rep-wrap { display: block; }
+  .rep-side { position: static; width: 100%; margin-bottom: 9px; }
+  .rep-toc { max-height: 34vh; }
+  .rep-paper { width: 100%; }
+  :root { --rep-s: .462; --rep-h: 72vh; }
+  .rep-frame {
+    width: calc(100% / var(--rep-s));
+    height: calc(var(--rep-h) / var(--rep-s));
+    transform: scale(var(--rep-s));
+    transform-origin: top left;
+    margin-bottom: calc(-1 * (var(--rep-h) / var(--rep-s)) * (1 - var(--rep-s)));
+  }
+  .rep-meta { font-size: 9.5px; gap: 4px 12px; }
+
+  /* ── 底板与提示：触屏不显示桌面专用的悬停操作说明 ── */
+  .map-note { display: none; }
+  #v-map .map-note { display: block; font-size: 9.5px; }
+}
+
+/* ═══════════════════ 移动端 · 第三轮（盒模型与卡头收口） ═══════════════════ */
+@media (max-width: 860px) {
+  /* 桌面样式沿用 content-box 的宽度写法，手机端统一按 border-box 算，
+     否则任何写了 width:100% 的卡片都会多出左右 padding 的宽度而顶出屏外 */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  /* 卡头：标题不许断字，长说明自动掉到下一行 */
+  .card-h { flex-wrap: wrap; row-gap: 3px; }
+  .card-h b { white-space: nowrap; }
+  .card-h span { white-space: nowrap; }
+  .card-h .nh { flex-basis: auto; margin-left: auto; text-align: right; }
+  #v-overview .ov-1 .card-h .nh { display: none; }   /* 「悬停看分值·滚轮缩放」是桌面操作提示 */
+
+  /* 卡片一律按父容器宽度收，不靠 width:100% 手动撑 */
+  .card { width: auto; max-width: 100%; }
+  #ctyDetail > .card, .cty-wrap > .card { width: auto; }
+  .ent-hero { width: auto; }
+  .ent-hero-l, .ent-hero-r { min-width: 0; }
+
+  /* 数字与进度条：允许在极窄列里压缩，不硬撑出边界 */
+  .dim-row b, .dim-row u, .mono { min-width: 0; }
+  .dim-list { width: auto; }
+}
+
+/* ═══════════════════ 移动端 · 第四轮（国别详情行宽与徽章换行） ═══════════════════ */
+@media (max-width: 860px) {
+  .cty-head { flex-wrap: wrap; gap: 6px 10px; }
+  .cty-head .big, .cty-head .score { font-size: 34px; }
+  .cty-grid { grid-template-columns: 1fr !important; gap: 10px; }
+  .dim-row { grid-template-columns: 86px minmax(0, 1fr) 44px; gap: 8px; }
+  .dim-row > *, .dim-row .track, .dim-row .bar { min-width: 0; }
+  .dim-row .track { width: 100%; }
+  .dim-row .lab { font-size: 10px; }
+  .cty-grid .card-h { margin-bottom: 7px; }
+}
+
+/* ═══════════════════ 移动端 · 第五轮（维度行改两行、地图画幅收紧） ═══════════════════ */
+@media (max-width: 860px) {
+  /* 维度行：标签独占一行（不再省略号截断），进度条铺满第二行，分值靠右 */
+  .dim-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "lab val" "trk trk";
+    row-gap: 5px; column-gap: 8px; align-items: baseline;
+  }
+  .dim-row .lab {
+    grid-area: lab; white-space: normal; overflow: visible; text-overflow: clip;
+    font-size: 10.5px; line-height: 1.4;
+  }
+  .dim-row .lab i { font-size: 9.5px; }
+  .dim-row > b { grid-area: val; font-size: 13px; }
+  .dim-row .track { grid-area: trk; }
+  .dim-row + .dim-row { margin-top: 2px; }
+
+  #bigMap, .map-wrap[data-fixed] { height: 186px !important; }
+  #v-overview .map-wrap { height: 186px; }
+}
+
+/* ═══════════════════ 移动端 · 第六轮（grid 列可压缩，治详情卡横向溢出根） ═══════════════════ */
+@media (max-width: 860px) {
+  .cty-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .cty-grid > * { min-width: 0; }
+  #ctyDetail .dim-list { width: 100% !important; }
+  #ctyDetail .dim-row { width: 100% !important; }
+  #ctyDetail .dim-row .track { width: 100%; }
+}
+
+/* ═══════════════════ 移动端 · 第七轮（商标三态等分、报告纸面加高） ═══════════════════ */
+@media (max-width: 860px) {
+  .tm-row { grid-template-columns: 34px repeat(3, minmax(0, 1fr)); gap: 4px; }
+  .tm-row .pill { padding: 3px 2px; font-size: 9.5px; }
+  .rep-frame { height: 76vh; }
+}
+
+/* ═══════════════════ 移动端 · 第八轮（权重滑杆改单列） ═══════════════════ */
+@media (max-width: 860px) {
+  .wt-grid { grid-template-columns: minmax(0, 1fr); gap: 9px 0; }
+  .wt-row { grid-template-columns: 84px minmax(0, 1fr) 36px; gap: 8px; }
+  .wt-k { font-size: 10.5px; }
+  .wt-row u { font-size: 11px; }
+}

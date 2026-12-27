@@ -582,10 +582,13 @@ function mapHTML(opts) {
                ["CHN", 800, 154], ["JPN", 906, 148],
                ["IDN", 838, 266],
                ["AUS", 843, 288]];
+  /* 手机上画幅只有三百来像素，20 个标签必挤成一团：只留 8 个洲级锚点，其余隐藏 */
+  const LAB_MOB = { USA: 1, BRA: 1, RUS: 1, CHN: 1, IND: 1, AUS: 1, ZAF: 1, DEU: 1 };
   let lbls = "";
   LAB.forEach(([a3, x, y]) => {
     if (!S.byIso[a3]) return;
-    lbls += '<span class="mlbl" data-x="' + x + '" data-y="' + y + '">' + a3 + "</span>";
+    lbls += '<span class="mlbl" data-x="' + x + '" data-y="' + y + '" data-k="' +
+      (LAB_MOB[a3] ? 1 : 2) + '">' + a3 + "</span>";
   });
   const lblBox = lbls ? '<div class="map-lbls">' + lbls + "</div>" : "";
   return bgSVG + '<svg class="map-svg" shape-rendering="geometricPrecision" viewBox="' + vb + '" preserveAspectRatio="' +
