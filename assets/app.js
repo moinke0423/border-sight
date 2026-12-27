@@ -1231,8 +1231,8 @@ function renderOverview() {
             '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
         '</div>' +
       '</div>' +
-      '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
-        '<span class="nh">点击跳原文 · 黄字为该条的合规负担强度（10–90 分，越高越严）</span></div>' +
+      '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span></div>' +
+        '<div class="eff-note">黄色分数为该法条的合规负担强度，越高越严</div>' +
         effMeta(cnt, chg, moves) +
         '<div class="tl" id="effList"></div>' +
       '</div>' +

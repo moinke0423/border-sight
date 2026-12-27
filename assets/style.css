@@ -2434,3 +2434,9 @@ b, strong { font-weight: 600; }
 
 /* v5.51 左列确实没有发布日的未生效条目：用一枚灰破折号占位，不拿生效日顶替 */
 .tl-l .tk-none { color: rgba(255, 255, 255, .32); font-weight: 400; }
+
+/* 最近生效卡副标题：一句灰色说明，去掉操作提示 */
+.card-h .nh .nh-g { font-style: normal; color: #8f9fae; letter-spacing: .2px; }
+
+/* 最近生效：分值口径说明，单独一行灰字，不挤标题行 */
+.eff-note { font-size: 10.5px; color: #8f9fae; letter-spacing: .2px; margin: -2px 0 8px; }
