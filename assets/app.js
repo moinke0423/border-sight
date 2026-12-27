@@ -2824,6 +2824,49 @@ function shiftDay(iso, delta) {
   return d.toISOString().slice(0, 10);
 }
 
+/* 报告纸面适配：手机屏窄，A4 底稿按内容宽等比整幅缩放贴屏（不再用 CSS 固定系数 + 负边距，
+   那套写法在不同屏宽下高度算不准，会把卡片压成一条缝）；桌面端保持原始宽度、框内滚动。 */
+const REP_W = 794;          /* A4 纵向内容宽（96dpi ≈ 210mm）*/
+function fitRep() {
+  const box = $("#repBox"), f = $("#repFrame");
+  if (!box || !f) return;
+  const mobile = window.matchMedia("(max-width: 860px)").matches;
+  f.style.transform = "";
+  box.style.height = "";
+  box.style.overflow = "";
+  if (!mobile) {                            /* 桌面：撑满框、底稿在框内自己滚 */
+    f.style.width = "100%";
+    f.style.height = "100%";
+    $("#repZoom") && ($("#repZoom").style.display = "none");
+    return;
+  }
+  $("#repZoom") && ($("#repZoom").style.display = "");
+  let doc = null;
+  try { doc = f.contentDocument; } catch (err) { doc = null; }
+  if (!doc || !doc.documentElement) return;
+  const actual = !!S.repActual;             /* 原尺寸：不缩放，横向可拖，字可读 */
+  f.style.width = REP_W + "px";
+  f.style.height = "1123px";
+  let h = Math.max(
+    1123,
+    doc.documentElement.scrollHeight || 0,
+    doc.body ? doc.body.scrollHeight : 0,
+    doc.documentElement.offsetHeight || 0
+  );
+  f.style.height = h + "px";
+  h = Math.max(h, doc.documentElement.scrollHeight || 0, doc.body ? doc.body.scrollHeight : 0);
+  const cw = box.clientWidth || 360;
+  const s = actual ? 1 : Math.max(0.2, Math.min(1, cw / REP_W));
+  f.style.height = h + "px";
+  f.style.transformOrigin = "top left";
+  f.style.transform = s === 1 ? "" : "scale(" + s + ")";
+  box.style.height = Math.round(h * s) + "px";
+  box.style.overflow = "hidden";
+  box.style.overflowX = actual ? "auto" : "hidden";
+  const btn = $("#repZoom");
+  if (btn) btn.textContent = actual ? "适应屏宽" : "原尺寸";
+}
+
 /* ── 报告页：左侧章节清单 + 右侧 A4 纸面预览，导出与打印用同一份底稿 ── */
 function renderReport() {
   ensureRendered("enterprise");
@@ -2854,8 +2897,9 @@ function renderReport() {
       '<div class="card rep-side"><div class="card-h"><b>章节</b><span>CONTENTS</span></div>' +
         '<div class="rep-toc" id="repToc"></div></div>' +
       '<div class="card rep-paper"><div class="card-h"><b>纸面预览</b><span>PAPER</span>' +
-        '<span class="sp"></span><span class="nh" id="repPages"></span></div>' +
-        '<iframe class="rep-frame" id="repFrame" title="报告预览"></iframe></div>' +
+        '<span class="sp"></span><button class="rep-zoom" id="repZoom" type="button">原尺寸</button>' +
+        '<span class="nh" id="repPages"></span></div>' +
+        '<div class="rep-box" id="repBox"><iframe class="rep-frame" id="repFrame" title="报告预览"></iframe></div></div>' +
     '</div>';
 
   const f = $("#repFrame");
@@ -2882,7 +2926,16 @@ function renderReport() {
         if (sec) sec.scrollIntoView({ block: "start" });
       });
     } catch (err) {}
+    fitRep();
   });
+  const zm = $("#repZoom");
+  if (zm) zm.addEventListener("click", () => { S.repActual = !S.repActual; fitRep(); });
+  if (!window.__repFitBound) {
+    window.__repFitBound = 1;
+    let t = 0;
+    window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(fitRep, 160); });
+    window.addEventListener("orientationchange", () => { setTimeout(fitRep, 320); });
+  }
   $("#repPdf").addEventListener("click", () => { if (window.BS_RPT_PRINT) window.BS_RPT_PRINT(); });
   $("#repGo").addEventListener("click", () => { location.hash = "#enterprise"; });
 }
