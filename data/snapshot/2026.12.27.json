@@ -1,12 +1,12 @@
 {
   "meta": {
     "snapshot": "2026.12.27",
-    "generated_at": "2026-12-27T14:43:55+0800",
-    "rule_version": "1.22",
+    "generated_at": "2026-12-27T14:47:46+0800",
+    "rule_version": "1.23",
     "days_of_pipeline": 7
   },
   "index": {
-    "global": 63.7,
+    "global": 64.2,
     "n_scored": 179,
     "n_total": 191,
     "method": "等权，出口额权重待导入后替换",
@@ -814,12 +814,12 @@
         "D1": 84.2,
         "D2": 70.1,
         "D3": 77.6,
-        "D4": 47.2,
+        "D4": 50.4,
         "D5": 66.1,
         "D6": 64.8
       },
-      "score": 69.6,
-      "score_dest": 70.6,
+      "score": 69.9,
+      "score_dest": 70.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -970,6 +970,19 @@
           "cond": false,
           "severity_full": null,
           "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2098362"
+        },
+        {
+          "rule": "IN-CUSTOMS-S46-ADVANCE-BE",
+          "name": "印度《1962年海关法》第46条进口报关单（Bill of Entry）抵港前预申报",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "中国3C企业出口印度的货物须由印度进口商依《1962年海关法》第46条（2021年财政法修订）、CBIC第08/2021-Customs号通告及第34/2021-Customs(N.T.)号通知，在海运抵港前一日、空运/陆路/内陆集装箱站抵港当日结束前通过ICEGATE电子提交进口报关单(Bill of Entry)，逾期按规定计收滞报金；提前申报时可用HBL替代尚未取得的MBL。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.jawaharcustoms.gov.in/pdf/PN-2021/PN-29-2021.pdf"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -1156,7 +1169,9 @@
           "IN-SCOMET",
           "IN-SCOMET-31-2025"
         ],
-        "D4": [],
+        "D4": [
+          "IN-CUSTOMS-S46-ADVANCE-BE"
+        ],
         "D5": [
           "GLOBAL-INCOTERM",
           "IN-DPDP-RULES-2025"
@@ -1222,7 +1237,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 10,
+      "local_rules": 11,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -4430,15 +4445,15 @@
       "country": "老挝",
       "tier": "A",
       "dims": {
-        "D1": 66.7,
-        "D2": 40.0,
-        "D3": 60.0,
-        "D4": 78.0,
-        "D5": 63.6,
-        "D6": 90.0
+        "D1": 67.8,
+        "D2": 64.8,
+        "D3": 67.2,
+        "D4": 80.0,
+        "D5": 67.0,
+        "D6": 90.9
       },
-      "score": 65.9,
-      "score_dest": 66.2,
+      "score": 71.3,
+      "score_dest": 72.5,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -4472,6 +4487,84 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "LA-D1-NORMAL-TARIFF-5",
+          "name": "老挝 9030.33.10 电子测量仪器正常关税5%、ACFTA项下0%",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "老挝贸易门户商品税则 9030331000（电子电路板测量仪器）：自2025-01-01起正常税率/MFN 5%，ACFTA 中国—东盟自贸协定项下优惠税率0%；中国3C企业出口该类产品至老挝须按HS归类申报并申领原产地证以适用0%优惠税率。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.laotradeportal.gov.la/en-gb/site/commodity/9030331000"
+        },
+        {
+          "rule": "LA-D2-INVESTMENT-CONTROLLED-LIST",
+          "name": "老挝《投资促进法》第14/NA号 管控类业务投资许可",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "《投资促进法》（修订）No.14/NA（2016-11-17颁布，2017-04-19生效）第77条：中央投资促进与监督委员会审查批准管控类业务清单、特许经营与经济特区项目；中国3C企业赴老挝设厂涉及管控类业务须申请投资许可/投资审查。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.laotradeportal.gov.la/en-gb/site/display/1195"
+        },
+        {
+          "rule": "LA-D3-DANGEROUS-CHEMICALS-PERMIT",
+          "name": "老挝《化学品法》第07/NA号 第2、3类危险化学品进出口许可",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "《化学品法》No.07/NA（2016-11-10）与工贸部决定 No.1204/MOIC.DIH（2020-12-24）：第2、3类危险化学品进出口须取得工贸部许可并完成进出口商登记，且须满足包装与标签要求；中国3C企业在老挝设厂使用锂电池电解液等受控化学品须持证并登记。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.laotradeportal.gov.la/en-gb/site/commodity/2933399000"
+        },
+        {
+          "rule": "LA-D4-IMPORT-DECLARATION-2095",
+          "name": "老挝财政部第2095/MOF号决定 进口报关单与估价表",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "财政部决定 No.2095/MOF（2011-09-26签署即生效，依据《海关法》No.05/NA）：应税进口货物须提交GATT/CD-01至CD-06系列进口关税申报表及明细单，一式三份（进口商1份、海关2份）；中国3C企业出口老挝须由进口方按成交价格法申报并提交发票、提单。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.laotradeportal.gov.la/en-gb/site/display/194"
+        },
+        {
+          "rule": "LA-D5-IP-LAW-IC-LAYOUT",
+          "name": "老挝《知识产权法》第01/NA号 集成电路布图设计与商标保护",
+          "severity": 40,
+          "action": "ip",
+          "kind": "法规存在性",
+          "basis": "《知识产权法》（修订）No.01/NA（2011-12-20）第5.2、16、17条：工业产权在老挝须依法注册方受保护，含集成电路布图设计证书与商标证书；中国3C企业进入老挝市场须提前注册品牌商标与布图设计，防止被抢注并应对边境侵权查验。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.laotradeportal.gov.la/en-gb/site/display/460"
+        },
+        {
+          "rule": "LA-D6-IMPORT-VAT",
+          "name": "老挝进口环节增值税（No.60/NA、003/POL、1939/MOF）",
+          "severity": 30,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "老挝贸易门户措施“Value Added Tax payable on Imports”：依据《增值税法》修订 No.60/NA（2024-06-28）、增值税税率条例 No.003/POL（2024-03-19）与实施说明 No.1939/MOF（2021-04-12），除第12条列明项目外所有进口货物均征增值税，自2018-08-06持续有效；中国3C企业出口老挝须计入进口增值税成本。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.laotradeportal.gov.la/en-gb/search-measure/view/304"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -4645,15 +4738,25 @@
       ],
       "rules_used": {
         "D1": [
-          "SEA-CUSTOMS"
+          "SEA-CUSTOMS",
+          "LA-D1-NORMAL-TARIFF-5"
         ],
-        "D2": [],
-        "D3": [],
-        "D4": [],
+        "D2": [
+          "LA-D2-INVESTMENT-CONTROLLED-LIST"
+        ],
+        "D3": [
+          "LA-D3-DANGEROUS-CHEMICALS-PERMIT"
+        ],
+        "D4": [
+          "LA-D4-IMPORT-DECLARATION-2095"
+        ],
         "D5": [
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "LA-D5-IP-LAW-IC-LAYOUT"
         ],
-        "D6": []
+        "D6": [
+          "LA-D6-IMPORT-VAT"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -4711,8 +4814,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 6,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -11499,12 +11602,12 @@
         "D1": 71.8,
         "D2": 67.2,
         "D3": 67.2,
-        "D4": 47.2,
+        "D4": 50.4,
         "D5": 66.1,
         "D6": 81.8
       },
-      "score": 67.9,
-      "score_dest": 68.5,
+      "score": 68.1,
+      "score_dest": 68.8,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -11681,6 +11784,19 @@
           "cond": false,
           "severity_full": null,
           "url": "https://www.rd.go.th/english/52471.html"
+        },
+        {
+          "rule": "TH-IMPORT-DECL-DOCS",
+          "name": "泰国进口清关最低单证（Import Declaration、提单/空运单、发票、装箱单及许可证）",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；中国3C企业出口泰国的货物未办结进口清关前不得放行，进口商/报关行须经泰国海关电子系统(e-Customs)提交进口报关单(Import Declaration)，红通道最低随附单证为提单或空运单、商业发票、装箱单、受管制货物的进口许可证、适用优惠税率时的原产地证及产品目录/成分说明；依据泰国海关总署《Import Procedures》指南，官方文件最后更新2021-05-14。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://onestopservice.ditp.go.th/download/file/2.%20Import%20Procedures.pdf"
         },
         {
           "rule": "EPING-G-TBT-N-THA-826",
@@ -11882,7 +11998,9 @@
         "D3": [
           "TH-DUI-CAT0-LICENSE"
         ],
-        "D4": [],
+        "D4": [
+          "TH-IMPORT-DECL-DOCS"
+        ],
         "D5": [
           "GLOBAL-INCOTERM",
           "TH-UNSAFE-GOODS-2551"
@@ -11955,7 +12073,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 12,
+      "local_rules": 13,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -16759,21 +16877,21 @@
       "country": "乌拉圭",
       "tier": "A",
       "dims": {
-        "D1": 60.0,
-        "D2": 20.0,
-        "D3": 60.0,
-        "D4": 67.2,
-        "D5": 45.4,
-        "D6": 20.0
+        "D1": 65.4,
+        "D2": 62.4,
+        "D3": 67.2,
+        "D4": 68.6,
+        "D5": 49.2,
+        "D6": 47.9
       },
-      "score": 48.4,
-      "score_dest": 45.6,
+      "score": 60.6,
+      "score_dest": 60.0,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [
         {
@@ -16788,6 +16906,97 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "UY-D1-URSEC-RADIO-AUTH",
+          "name": "乌拉圭 URSEC 无线电设备入境前授权（VUCE 强制）",
+          "severity": 45,
+          "action": "cert",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；VUCE（乌拉圭外贸单一窗口）《Equipos controlados por URSEC》（页面更新 2021-08-18）：使用无线电频谱的设备（含 Wi-Fi、蓝牙、手机、无线摄像头、无线路由器、卫星终端、无人机等）入境时，国家海关总署 DNA 要求事前取得 URSEC 授权；申请人须在 VUCE 注册并在线申报，否则货物将被海关扣留；中国3C企业出口手机、无线路由器、蓝牙音箱等至乌拉圭须由进口商办妥 URSEC 授权。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://vuce.gub.uy?p=4806/"
+        },
+        {
+          "rule": "UY-D2-FREE-ZONE-INVESTMENT-AUTHORIZATION",
+          "name": "乌拉圭《自贸区法》第15.921号及第19.566号修订 自贸区投资项目政府审批",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "Law No. 15,921 of December 17, 1987（经 Law No. 19,566 于 2017-12 修订，配套 Decree 454/988）自贸区制度，据 Uruguay XXI《Exports of Goods with Free Zones》2023年7月 第4节：在乌拉圭设立自贸区须政府决定载明授权期限、占地、最低投资与费用；拟在自贸区经营活动的主体须向行政权提交授权申请及投资项目，证明经济与财务可行性及对国家收益，由经济财政部自贸区司监督；中国3C企业在乌拉圭自贸区设组装或物流中心须通过投资项目审批并取得运营授权。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.uruguayxxi.gub.uy/en/information-center/article/export-of-goods-with-free-zones-2023/?download=en"
+        },
+        {
+          "rule": "UY-D3-LEY-19056-RADIATION-IMPORT-EXPORT",
+          "name": "乌拉圭《电离辐射防护法》第19.056号 放射源与辐射发生设备进出口许可",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "Ley N° 19.056（2013-01-04 颁布，D.O. 2013-01-17 第28639号）第1、4条：适用于在乌拉圭境内开展的电离辐射源与辐射发生器的持有、使用、生产、销售、运输、进口与出口活动；国家辐射防护监管机构（MIEM）依第4条 D 款授权放射性源、放射性同位素或电离辐射发生设备的进口、出口与运输，并制定核材料与核燃料保障监督登记与管制规范；中国3C企业在乌拉圭设厂或再出口含电离辐射发生组件的特殊电子检测设备时须履行该进出口许可与保障监督义务。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.parlamento.gub.uy/en/actividad-parlamentaria/documentos/leyes-promulgadas/19056"
+        },
+        {
+          "rule": "UY-D4-URSEC-RES275-POSTAL-EXEMPTION",
+          "name": "乌拉圭 URSEC 第275/2021号决议 国际邮政包裹无线电设备入境单证豁免边界",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；VUCE《Comunicado Nº 2021_10》（2021-12-13）通告 URSEC 第275/2021号决议：对通过国际邮政包裹入境的特定无线电通信设备免于 URSEC 事前介入，其余入境货物仍须按 VUCE 流程在线提交产品描述、技术规格并取得授权后方可通关；中国3C企业经邮政小包向乌拉圭发运含蜂窝/专用无线电链路设备时须核验是否落入豁免清单，否则须备齐单证并经 VUCE 申报以免扣关。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://vuce.gub.uy?p=8372/"
+        },
+        {
+          "rule": "UY-D5-CONSUMER-PROTECTION-DECREE-167",
+          "name": "乌拉圭《消费者保护法》第17.250号与第167/021号电商法令 信息披露与处罚",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；乌拉圭经济财政部消费者保护司（UDECO）《Patrones Oscuros en el Comercio Electrónico Uruguayo》（2025-12）第5节：依据 Ley N° 17.250、Decreto N° 167/021（Mercosur 电商消费者保护决议第37/19号内部化）及 Ley N° 20.212 对第50条修订，供应商须披露企业名称、RUT、产品基本特征、分项价格与要约条款；2024-10 至 2025-08 期间 UDECO 按 Ley 17.250 开具 100 份检查笔录、按 Decreto 167/021 开具 221 份；第47条规定警告、罚款、没收、最长90日停业及暂停供应商登记等处罚；中国3C企业在乌拉圭线上销售电子产品须满足西语信息披露与售后义务。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.gub.uy/ministerio-economia-finanzas/sites/ministerio-economia-finanzas/files/documentos/noticias/PUBLICACION%20Patrones%20Oscuros%20informe_dp_v42.pdf"
+        },
+        {
+          "rule": "UY-D6-VAT-22-IMPORT",
+          "name": "乌拉圭增值税 22% 基准税率与进口货物征收",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Uruguay XXI《Investor's Guide - Tax System》：乌拉圭增值税（IVA）对境内货物与服务供应及货物进口征收，基准税率 22%，最低税率 10% 仅适用基本生活品与药品，出口适用 0% 并可抵扣退税；中国3C企业向乌拉圭出口消费电子由进口商按 22% 基准税率承担进口环节增值税，本地设厂主体亦须按该税率申报。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.uruguayxxi.gub.uy/en/invest/investors-guide/tax-system"
+        },
+        {
+          "rule": "UY-D6-IRNR-NONRESIDENT-3-12",
+          "name": "乌拉圭非居民所得税（IRNR）3%–12% 比例税率与境内来源所得",
+          "severity": 30,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Uruguay XXI《Investor's Guide - Tax System》：无常设机构的非居民自然人或法人取得乌拉圭来源所得须缴纳非居民所得税（IRNR），按所得类型适用 3% 至 12% 比例税率；本地企业经营活动所得适用企业所得税（IRAE）25%；中国3C企业向乌拉圭客户收取特许权使用费、技术服务费或在乌设厂分配利润时须按对应 IRNR/IRAE 税率核算预提与申报。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.uruguayxxi.gub.uy/en/invest/investors-guide/tax-system"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -16960,14 +17169,26 @@
         }
       ],
       "rules_used": {
-        "D1": [],
-        "D2": [],
-        "D3": [],
-        "D4": [],
-        "D5": [
-          "GLOBAL-INCOTERM"
+        "D1": [
+          "UY-D1-URSEC-RADIO-AUTH"
         ],
-        "D6": []
+        "D2": [
+          "UY-D2-FREE-ZONE-INVESTMENT-AUTHORIZATION"
+        ],
+        "D3": [
+          "UY-D3-LEY-19056-RADIATION-IMPORT-EXPORT"
+        ],
+        "D4": [
+          "UY-D4-URSEC-RES275-POSTAL-EXEMPTION"
+        ],
+        "D5": [
+          "GLOBAL-INCOTERM",
+          "UY-D5-CONSUMER-PROTECTION-DECREE-167"
+        ],
+        "D6": [
+          "UY-D6-VAT-22-IMPORT",
+          "UY-D6-IRNR-NONRESIDENT-3-12"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -17025,8 +17246,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 7,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -23589,16 +23810,16 @@
         "D3": 67.2,
         "D4": 68.0,
         "D5": 52.7,
-        "D6": 20.0
+        "D6": 34.2
       },
-      "score": 59.3,
-      "score_dest": 58.4,
+      "score": 61.4,
+      "score_dest": 60.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [
         {
@@ -23940,6 +24161,19 @@
           "url": "https://www.service-public.fr/particuliers/vosdroits/F10485"
         },
         {
+          "rule": "FR-CGI-293A-IMPORT-VAT",
+          "name": "法国《一般税法典》第293 A条进口增值税由实际收货人于清关时向海关缴纳",
+          "severity": 30,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "中国3C企业出口至法国的货物在入境清关时须缴纳进口增值税，依《一般税法典》(CGI)第293 A条及海关总署D.A n°99-188号行政决定（BOD n°6388，经D.A n°02-013号/BOD n°6546修订，自2004-01-01起适用），该税由进口报关单指定的实际收货人缴纳，间接代理报关人承担连带责任；DDP条款下由卖方实际负担该笔清关税费。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.douane.gouv.fr/sites/default/files/dana/files/F1_04-005.doc"
+        },
+        {
           "rule": "EPING-G-TBT-N-EU-1248",
           "name": "欧盟 · 电池法规实施细则草案",
           "severity": 40,
@@ -24174,7 +24408,9 @@
           "GLOBAL-INCOTERM",
           "FR-RETRACT-14D"
         ],
-        "D6": []
+        "D6": [
+          "FR-CGI-293A-IMPORT-VAT"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -24239,7 +24475,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 17,
+      "local_rules": 18,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -25571,15 +25807,15 @@
       "country": "瑞士",
       "tier": "A",
       "dims": {
-        "D1": 56.0,
-        "D2": 20.0,
-        "D3": 60.0,
-        "D4": 20.0,
-        "D5": 34.2,
-        "D6": 20.0
+        "D1": 61.0,
+        "D2": 62.4,
+        "D3": 67.2,
+        "D4": 34.2,
+        "D5": 39.2,
+        "D6": 43.6
       },
-      "score": 42.3,
-      "score_dest": 38.4,
+      "score": 55.0,
+      "score_dest": 53.4,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -25600,6 +25836,97 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "CH-D1-INDUSTRIAL-TARIFF-ZERO",
+          "name": "瑞士工业品进口关税归零（HS 第25–97章）",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "关税税法修订 BBl 2021 2330；自2024-01-01起HS第25–97章工业品进口关税一律零关税，不论原产地与运输路径；中国3C企业出口手机/电脑/家电至瑞士免缴基准关税，但仍须提交进口报关单并缴纳进口增值税。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.seco.admin.ch/en/industrial-tariffs-abolition"
+        },
+        {
+          "rule": "CH-D1-MRA-CE-CONFORMITY",
+          "name": "瑞士—欧盟合格评定互认与产品合规义务",
+          "severity": 45,
+          "action": "cert",
+          "kind": "法规存在性",
+          "basis": "瑞士—欧盟 MRA（2002-06-01生效）覆盖电气设备、机械等20类工业品；瑞士不强制CE标志，但符合瑞士行业法规时可用CE合格评定替代瑞士标志，中国3C企业放置产品于瑞士市场须完成符合性评定并备妥技术文档（进口商承担合规责任）。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.seco.admin.ch/en/mra-switzerland-eu"
+        },
+        {
+          "rule": "CH-D2-SANCTIONS-RU-BY-2026",
+          "name": "瑞士实施欧盟第21轮对俄白制裁名单与行业限制",
+          "severity": 60,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "瑞士联邦委员会2026-11-04决定采纳欧盟第21轮制裁：新增254名个人/实体资产冻结与禁止提供经济资源、41家第三国企业加强出口管制及交易禁令；名单于2026-11-04 23:00、行业措施于2026-11-05生效；中国3C企业对瑞发货、收款与转口前须筛查制裁名单与最终用户。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.seco.admin.ch/en/newnsb/KsmEWk4E-bHM"
+        },
+        {
+          "rule": "CH-D3-DUALUSE-GCO-LICENCE",
+          "name": "瑞士两用物项出口许可与报关标注（SECO-ESIG）",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "《两用物项管制法》SR 946.202 与《物项管制条例》SR 946.202.1 附件2：列管两用物项（含第3类电子材料、第5类电信与信息安全）出口须取得SECO许可，报关须填“Licence requirement: SECO-ESIG”及许可证号；中国3C企业从瑞士采购或经瑞士转运受控芯片/加密设备时须核验许可并如实申报。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.bazg.admin.ch/dam/en/sd-web/gxOYWh3Opvti/seco-dual-use-goods-en.pdf"
+        },
+        {
+          "rule": "CH-D4-DG-CONSIGNOR-DECL",
+          "name": "瑞士危险品托运人一次性备案与锂电池空运批准",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；FOCA 依 ICAO 附件18技术细则第5章第4部分与《联邦航空运输条例》第16条起：自2023-04-01起危险货物运输单所列托运人须在首次交货前一次性向FOCA申报；以瑞士为原产国空运需批准的锂电池须提前四周提交FOCA Form DG；中国3C企业经瑞士空运含锂电池产品须完成备案与批准。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.bazl.admin.ch/en/dangerous-goods"
+        },
+        {
+          "rule": "CH-D5-IP-BORDER-DESTRUCTION",
+          "name": "瑞士边境假冒商品海关协助与简易销毁程序",
+          "severity": 30,
+          "action": "ip",
+          "kind": "法规存在性",
+          "basis": "《关于知识产权法中小包裹简易销毁程序的联邦法》及2025-05-14联邦委员会条例，2025-07-01生效；权利人可向联邦海关与边境安全局FOCBS申请海关协助，对≤3件且≤5kg的疑似假冒小包裹适用简易销毁；中国3C企业出口瑞士须确保商标/外观不侵权并应对边境扣押。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.bazg.admin.ch/en/newnsb/rSEKg8MysFSSld3CqL7MU"
+        },
+        {
+          "rule": "CH-D6-IMPORT-VAT-8.1",
+          "name": "瑞士进口增值税 8.1%（MWSTG 第51、55、56条）",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "《增值税法》MWSTG 第51、55、56条：进口税由瑞士海关征收，自2024-01-01起标准税率8.1%（特定食品等2.6%），纳税义务人为关税债务人且于关税债务产生时发生；中国3C企业出货至瑞士须按发票价计缴进口增值税并办理抵扣登记。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.estv.admin.ch/dam/de/sd-web/sc4WgPZIIElS/21019-mwstg-mit-aenderungen-de.pdf"
         },
         {
           "rule": "EPING-G-TBT-N-CHE-306",
@@ -25799,16 +26126,27 @@
       ],
       "rules_used": {
         "D1": [
+          "CH-D1-INDUSTRIAL-TARIFF-ZERO",
+          "CH-D1-MRA-CE-CONFORMITY",
           "EPING-G-TBT-N-CHE-306",
           "EPING-G-TBT-N-CHE-303"
         ],
-        "D2": [],
-        "D3": [],
-        "D4": [],
-        "D5": [
-          "GLOBAL-INCOTERM"
+        "D2": [
+          "CH-D2-SANCTIONS-RU-BY-2026"
         ],
-        "D6": []
+        "D3": [
+          "CH-D3-DUALUSE-GCO-LICENCE"
+        ],
+        "D4": [
+          "CH-D4-DG-CONSIGNOR-DECL"
+        ],
+        "D5": [
+          "GLOBAL-INCOTERM",
+          "CH-D5-IP-BORDER-DESTRUCTION"
+        ],
+        "D6": [
+          "CH-D6-IMPORT-VAT-8.1"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -25861,7 +26199,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 2,
+      "local_rules": 9,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -26721,15 +27059,15 @@
       "country": "新西兰",
       "tier": "A",
       "dims": {
-        "D1": 62.4,
-        "D2": 20.0,
-        "D3": 60.0,
-        "D4": 64.8,
-        "D5": 34.2,
-        "D6": 20.0
+        "D1": 64.3,
+        "D2": 43.6,
+        "D3": 67.2,
+        "D4": 67.0,
+        "D5": 39.2,
+        "D6": 43.6
       },
-      "score": 47.0,
-      "score_dest": 44.0,
+      "score": 56.0,
+      "score_dest": 54.6,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -26750,6 +27088,84 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "NZ-D1-WORKING-TARIFF-2026",
+          "name": "新西兰 2026工作税则与NZ$1000以下关税豁免",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "《关税法》1988 与《海关与消费税法》2018；2026-01-01生效《新西兰工作税则》确定HS归类与适用税率，NZ$1000及以下进口货物海关不征收关税（豁免），超过NZ$1000按工作税则及FTA优惠税率计征；中国3C企业出口新西兰须准确归类并申领原产地证。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.govt.nz/media/it3lql10/introduction.pdf"
+        },
+        {
+          "rule": "NZ-D2-RUSSIA-SANCTIONS-14A",
+          "name": "新西兰《俄罗斯制裁条例》第14A条 俄产个人消费电子进口禁令",
+          "severity": 40,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "《俄罗斯制裁条例》SL 2022/74 第14A(2)、(2A)条及2023-04-14修订：禁止进口俄产奢侈品，其中服装、鞋类及个人消费电子产品适用单件超过NZ$1000门槛的禁令（不论经何国转运）；中国3C企业须核验原产地与转口链路，避免采购/转口受禁俄产电子件进入新西兰。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.mfat.govt.nz/en/countries-and-regions/europe/ukraine/russian-invasion-of-ukraine/sanctions/latest-updates"
+        },
+        {
+          "rule": "NZ-D3-NZSGL-STRATEGIC-GOODS",
+          "name": "新西兰战略物项清单 NZSGL（2026-07-31生效）出口许可",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "《海关与消费税法》2018 第96条与《海关出口禁止（战略物项）令》2021；外交贸易部2026-07-31生效的新西兰战略物项清单新增材料与电子产品国家管制，列管两用物项（含第3类电子、第5类电信与信息安全）未经外交贸易部许可不得出口；中国3C企业自新西兰采购或经新转运受控芯片/加密设备须核验许可与最终用途。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.mfat.govt.nz/en/media-and-resources/update-to-the-new-zealand-strategic-goods-list-july-2026"
+        },
+        {
+          "rule": "NZ-D4-IMPORT-ENTRY-TSW",
+          "name": "新西兰电子报关（TSW）与20日进口申报期限",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "《海关与消费税法》2018 要求进出口货物放行前须以规定方式申报；新西兰海关指引要求需要清关的进口货物在抵达后20日内完成 Import Entry，NZ$1000及以上须申请 Customs Number 并经 TSW Online/EDI 电子申报；中国3C企业出口新西兰须提前备妥商业发票、提单并委托报关行。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.govt.nz/sending-and-receiving/receive-items-from-overseas"
+        },
+        {
+          "rule": "NZ-D5-FAIR-TRADING-CGA",
+          "name": "新西兰《公平交易法》与《消费者保障法》线上销售义务",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；新西兰商业委员会 2021年11月《Buying and selling online》指引：《公平交易法》适用于所有向新西兰消费者线上销售的经营者（含境外卖家），须披露经营者身份、不得误导并符合产品安全标准；《消费者保障法》要求商品与描述相符、无未披露瑕疵、安全耐用；中国3C企业自营或经分销面向新西兰消费者须履行上述义务。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.comcom.govt.nz/assets/pdf_file/0021/272433/Buying-and-selling-online-Fact-sheet-November-2021.pdf"
+        },
+        {
+          "rule": "NZ-D6-IMPORT-GST-15",
+          "name": "新西兰进口商品 15% GST 与海关计征基数",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "新西兰海关《Duty and allowances》：进口货物按15%征收商品服务税（GST），计征基数为货价+国际运费/保险+进口关税，海关在清关前收取（NZ$1000及以下由境外供应商代收）；中国3C企业出口新西兰须在报价与清关单据中准确申报货值以完成GST计缴。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.govt.nz/sending-and-receiving/duty-and-gst/duty-and-allowances"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -26922,14 +27338,25 @@
         }
       ],
       "rules_used": {
-        "D1": [],
-        "D2": [],
-        "D3": [],
-        "D4": [],
-        "D5": [
-          "GLOBAL-INCOTERM"
+        "D1": [
+          "NZ-D1-WORKING-TARIFF-2026"
         ],
-        "D6": []
+        "D2": [
+          "NZ-D2-RUSSIA-SANCTIONS-14A"
+        ],
+        "D3": [
+          "NZ-D3-NZSGL-STRATEGIC-GOODS"
+        ],
+        "D4": [
+          "NZ-D4-IMPORT-ENTRY-TSW"
+        ],
+        "D5": [
+          "GLOBAL-INCOTERM",
+          "NZ-D5-FAIR-TRADING-CGA"
+        ],
+        "D6": [
+          "NZ-D6-IMPORT-GST-15"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -26993,8 +27420,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 6,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -27012,21 +27439,21 @@
       "country": "挪威",
       "tier": "A",
       "dims": {
-        "D1": 65.5,
-        "D2": 71.7,
-        "D3": 60.0,
-        "D4": 83.4,
-        "D5": 47.9,
-        "D6": 20.0
+        "D1": 66.4,
+        "D2": 74.0,
+        "D3": 67.2,
+        "D4": 83.8,
+        "D5": 53.1,
+        "D6": 43.6
       },
-      "score": 57.1,
-      "score_dest": 55.8,
+      "score": 63.4,
+      "score_dest": 63.2,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [
         {
@@ -27145,6 +27572,97 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "NO-D1-DIGITOLL-NOTIFICATION",
+          "name": "挪威 Digitoll 抵达前信息与披露义务",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "挪威海关 Digitoll 新规：自2026-09-15起所有进入挪威的货物须在越境前或最迟越境时数字提交抵达通知、主运单与分运单信息；中国3C企业出口挪威须与承运人/报关行提前共享货物数据，否则货物无法放行。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.toll.no/files/ed7de3750f13d3d4e3353615cfebe9e6f5cf86b9.pdf"
+        },
+        {
+          "rule": "NO-D2-UKRAINE-SANCTIONS-17I",
+          "name": "挪威乌克兰制裁规章 §3 资产冻结与 §17i 工业能力出口禁令",
+          "severity": 60,
+          "action": "sanctions",
+          "kind": "法规存在性",
+          "basis": "《乌克兰制裁规章》FOR-2014-08-15-1076（最近修订 FOR-2026-10-19-2106，2026-10-21生效）§3 冻结指定主体资产并禁止提供资金，§17i 禁止出口可提升俄罗斯工业能力的列管货物（附件XXIII含电子项）；中国3C企业经挪威转口或对俄相关链条供货须筛查制裁名单与最终用途。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://lovdata.no/dokument/SF/forskrift/2014-08-15-1076"
+        },
+        {
+          "rule": "NO-D3-EXPORTCONTROL-ACT-LICENCE",
+          "name": "挪威《出口管制法》§1 与 FOR-2013-06-19-718 §3 许可要求",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "《出口管制法》LOV-1987-12-18-93 §1 规定涉军事用途或提升军事能力的货物与技术未经特别许可不得自挪威关税区出口；《出口管制条例》FOR-2013-06-19-718 §3 要求列管防务/两用物项取得出口管制与制裁局许可；中国3C企业从挪威采购或经挪威转运受控电子/加密技术须核验许可与最终用户声明。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://lovdata.no/forskrift/2013-06-19-718/%C2%A73"
+        },
+        {
+          "rule": "NO-D4-LANDTRANSPORT-DG-ADR",
+          "name": "挪威危险品陆运规章 FOR-2009-04-01-384（ADR/RID）",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "《危险品陆运规章》FOR-2009-04-01-384（2009-07-01生效，最近修订 FOR-2025-06-27-1356）§2、§4：ADR/RID 构成本规章组成部分，规范含锂电池等危险品陆运的包装、标记、单证与安全顾问要求；中国3C企业经挪威陆路分拨含锂电池产品须按ADR分类申报并随附运输单证。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://lovdata.no/dokument/SF/forskrift/2009-04-01-384"
+        },
+        {
+          "rule": "NO-D5-CONSUMER-PURCHASE-DEFECT",
+          "name": "挪威《消费者购买法》§16 瑕疵与售后责任",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "《消费者购买法》LOV-2002-06-21-34 §16：商品不符合§15要求、未按销售方宣传信息交付或未履行告知义务即构成瑕疵；中国3C企业经分销商向挪威消费者销售须承担法定保修、退换与合规标签义务。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://lovdata.no/dokument/NL/lov/2002-06-21-34"
+        },
+        {
+          "rule": "NO-D5-MARKETING-ACT-MISLEADING",
+          "name": "挪威《营销控制法》第7、8条 误导性行为与遗漏",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "《营销控制法》LOV-2009-01-09-2 第7条禁止误导性作为、第8条禁止误导性遗漏、第22条禁止不公平合同条款；中国3C企业在挪威宣传认证、能效与电池参数时须保证陈述真实完整，否则面临市场监管处罚与合同无效风险。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://lovdata.no/dokument/NLE/lov/2009-01-09-2/%C2%A737"
+        },
+        {
+          "rule": "NO-D6-IMPORT-VAT-25",
+          "name": "挪威进口增值税 25% 与计征基数（MVA §3-1、§4-11、§11-1）",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "《增值税法》LOV-2009-06-19-58 §3-1、§4-11 与挪威海关计征规则：进口增值税通常税率25%，以货价加关税、运费、保险等为基数，由进口商或增值税登记企业向海关计缴；中国3C企业出口挪威须在报价中计入25%进口增值税并由挪威进口方完成清关缴纳。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.toll.no/no/netthandel/utregning-mva"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -27320,22 +27838,31 @@
         "D1": [
           "EU-RED",
           "EU-PPWR",
-          "EU-TARIC"
+          "EU-TARIC",
+          "NO-D1-DIGITOLL-NOTIFICATION"
         ],
         "D2": [
           "EU-AI-ACT",
-          "EU-GDPR"
+          "EU-GDPR",
+          "NO-D2-UKRAINE-SANCTIONS-17I"
         ],
-        "D3": [],
+        "D3": [
+          "NO-D3-EXPORTCONTROL-ACT-LICENCE"
+        ],
         "D4": [
           "EU-BATT-REG",
-          "EU-CBAM"
+          "EU-CBAM",
+          "NO-D4-LANDTRANSPORT-DG-ADR"
         ],
         "D5": [
           "EU-GPSR",
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "NO-D5-CONSUMER-PURCHASE-DEFECT",
+          "NO-D5-MARKETING-ACT-MISLEADING"
         ],
-        "D6": []
+        "D6": [
+          "NO-D6-IMPORT-VAT-25"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -27393,8 +27920,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 7,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -28182,15 +28709,15 @@
       "country": "蒙古",
       "tier": "A",
       "dims": {
-        "D1": 40.0,
-        "D2": 40.0,
-        "D3": 60.0,
-        "D4": 78.0,
-        "D5": 63.6,
-        "D6": 78.0
+        "D1": 45.4,
+        "D2": 64.8,
+        "D3": 67.2,
+        "D4": 80.0,
+        "D5": 66.1,
+        "D6": 81.8
       },
-      "score": 60.0,
-      "score_dest": 59.2,
+      "score": 66.3,
+      "score_dest": 66.7,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -28211,6 +28738,97 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "MN-D1-CUSTOMS-DECLARATION",
+          "name": "蒙古《海关法》第55、57、58、59条 进口报关与预申报",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "《海关法》（2008-05-20修订版）第55.1、57.2、58.1、59.1条：报关人须依法申报过境货物、保证申报数据准确并缴纳税费，可用蒙文填报并在抵达前预申报；中国3C企业出口蒙古须由报关人提交完整报关单及随附单证。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://legalinfo.mn/en/edtl/16147365525871"
+        },
+        {
+          "rule": "MN-D2-FDI-STATE-ENTITY-PERMIT",
+          "name": "蒙古《投资法》第4.3、21.1条 外国国有实体投资许可",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "《投资法》（2013-10-03）第4.3、21.1条：外国国有法人（外国政府直接或间接持股50%及以上）在蒙古投资须取得主管部门许可；中国3C企业若含国有资本背景在蒙古设厂或并购须先申请外资投资审查许可。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://legalinfo.mn/en/edtl/16532311213281"
+        },
+        {
+          "rule": "MN-D3-STATE-CONTROLLED-GOODS-LICENCE",
+          "name": "蒙古政府第219号决议 受控货物进出口许可清单",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "《海关法》第5条及政府第219号决议（2002-10-25生效）：铀、铁矿石、有毒化学品、爆炸物、军品及军民两用受控物项进出口须取得主管机关许可证；中国3C企业经蒙古转运或自蒙采购受控电子/化工材料须核验许可并如实申报。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.mongoliatradeportal.org/index.php?id=16&r=searchMeasures/view"
+        },
+        {
+          "rule": "MN-D4-ADVANCE-DECLARATION",
+          "name": "蒙古《海关法》第59条 抵达前预申报与查验程序",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "《海关法》第59.1、59.2条：外国货物自启运国发运后可于抵达蒙古关税区前预申报；第58.2条要求货物处于海关查验区或临时仓库时申报；中国3C企业经中蒙口岸发运须提前与报关行完成预申报与单证准备。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://legalinfo.mn/en/edtl/16147365525871"
+        },
+        {
+          "rule": "MN-D5-CONSUMER-WARRANTY",
+          "name": "蒙古《消费者权益保护法》第5条 质量安全与六个月法定保修",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "《消费者权益保护法》（2003-12-26）第5.1、5.2、5.3、5.6条：商品须符合安全质量标准，耐用消费品未约定保修期时自购买日起享有六个月法定保修，消费者可索取许可与合格证明；中国3C企业经分销在蒙销售须满足保修与标签义务。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://legalinfo.mn/en/edtl/16760167471541"
+        },
+        {
+          "rule": "MN-D6-IMPORT-VAT-10",
+          "name": "蒙古《增值税法》第7、9、10.5、11条 进口环节10%增值税",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "《增值税法》（2015-07-09修订版）第7.1.2、9.1.1、10.5、11.1条：进口货物须征10%增值税，计税基础为海关完税价格加关税、消费税等，纳税时点为向海关申报之日；中国3C企业出口蒙古须由进口方在清关时计缴增值税。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://legalinfo.mn/en/edtl/16758728323701"
+        },
+        {
+          "rule": "MN-D6-FX-TRANSFER",
+          "name": "蒙古《投资法》第6.7、7.2.4条 利润与特许权使用费跨境汇出",
+          "severity": 30,
+          "action": "fx",
+          "kind": "法规存在性",
+          "basis": "《投资法》第6.7、7.2.4条：投资者在履行蒙古纳税义务后可自由汇出经营利润、股息、知识产权许可费与境外贷款本息，并按国际会计标准独立记账、按税务机关要求提供资料；中国3C企业在蒙设厂须完成税务清算与合规账务方可汇回收益。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://legalinfo.mn/en/edtl/16532311213281"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -28383,14 +29001,26 @@
         }
       ],
       "rules_used": {
-        "D1": [],
-        "D2": [],
-        "D3": [],
-        "D4": [],
-        "D5": [
-          "GLOBAL-INCOTERM"
+        "D1": [
+          "MN-D1-CUSTOMS-DECLARATION"
         ],
-        "D6": []
+        "D2": [
+          "MN-D2-FDI-STATE-ENTITY-PERMIT"
+        ],
+        "D3": [
+          "MN-D3-STATE-CONTROLLED-GOODS-LICENCE"
+        ],
+        "D4": [
+          "MN-D4-ADVANCE-DECLARATION"
+        ],
+        "D5": [
+          "GLOBAL-INCOTERM",
+          "MN-D5-CONSUMER-WARRANTY"
+        ],
+        "D6": [
+          "MN-D6-IMPORT-VAT-10",
+          "MN-D6-FX-TRANSFER"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -28442,8 +29072,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 7,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -28740,21 +29370,21 @@
       "country": "文莱",
       "tier": "A",
       "dims": {
-        "D1": 66.7,
-        "D2": 20.0,
-        "D3": 60.0,
-        "D4": 91.8,
-        "D5": 45.4,
-        "D6": 40.0
+        "D1": 70.1,
+        "D2": 57.7,
+        "D3": 66.6,
+        "D4": 92.6,
+        "D5": 52.7,
+        "D6": 47.2
       },
-      "score": 54.6,
-      "score_dest": 52.9,
+      "score": 63.1,
+      "score_dest": 62.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [
         {
@@ -28782,6 +29412,136 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "BN-D1-ELECTRICAL-DUTY-NIL",
+          "name": "文莱电气货物进口关税 Nil 与消费税 5%",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Customs Import Duties (Amendment) Order 2023 与 Excise Duties (Amendment) Order 2023；Royal Customs and Excise Department《Guide to Customs Import and Excise Duties》第5节列表载明 Electrical goods 进口关税 Nil、消费税 5%；中国3C企业出口手机、电脑、家电至文莱不缴进口关税，但仍须报关并缴纳5%消费税。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.gov.bn/ref-rced-customs-taxes/"
+        },
+        {
+          "rule": "BN-D1-ACFTA-PREFERENTIAL-CO",
+          "name": "文莱—中国自贸协定（ACFTA）优惠原产地证书申报",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Royal Customs and Excise Department《Claiming Preferential Tariff Treatment》：依据 ACFTA（ASEAN-China Free Trade Agreement）等自贸协定，进口商须随报关单提交由本国签发机关背书的 Preferential Certificate of Origin 或经主管机关注册的出/进口商自我声明；中国3C企业出口至文莱主张协定优惠税率时须备妥原产地证明。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.gov.bn/cptt"
+        },
+        {
+          "rule": "BN-D1-AITI-TYPE-APPROVAL",
+          "name": "文莱 AITI 电信与无线电设备型式批准（Dealer Type Approval）及进口许可",
+          "severity": 45,
+          "action": "cert",
+          "kind": "法规存在性",
+          "basis": "Telecommunications Order, 2001 第9(1)条及第2附表第12段；AITI《Advisory Guidelines on Equipment Importation & Type Approval》（生效日 2019-12-13）第3.1、4.6条：电信/无线电设备用于商业转售进口须先取得 Dealer Type Approval，再申请 Dealer Import Permit；Level 2/3 设备须提交 ETSI/IMDA/SIRIM QAS 认可符合性证书；中国3C企业出口手机、蓝牙/无线设备至文莱须按品牌型号完成型式批准，仅蓝牙设备免型式批准费但仍须登记。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.aiti.gov.bn/media/4mmlj5mc/agonequipmentimportationtypeapproval_final.pdf"
+        },
+        {
+          "rule": "BN-D2-PIONEER-CERTIFICATE",
+          "name": "文莱《投资激励令 2001》先驱企业证书审批与附加材料",
+          "severity": 55,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "Investment Incentives Order, 2001 (S 48/2001) 第1(1)、4、5条及第22(2)(5)条；财政部 OCP《Income Tax Form Guide for YOA 2022 onwards》第3.13、3.14节：投资优惠资质由初级资源与旅游部（MPRT）审批签发，申报优惠所得或 post-pioneer 优惠税率须随所得税申报表附送 MPRT 签发的证书；中国3C企业在文莱设厂并主张所得税优惠须先取得该审批证书，非国家安全审查。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://ocp.mofe.gov.bn/downloads/taxFormGuides/OCP%20Income%20Tax%20Form%20Guide%20for%20YOA%202022%20onwards_v1.0.pdf"
+        },
+        {
+          "rule": "BN-D3-HFC-EXPORT-RESTRICTION",
+          "name": "文莱《海关（禁止与限制进出口）令 1955》第四附表氢氟碳化物限制出口",
+          "severity": 55,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "Customs (Prohibition and Restriction on Imports and Exports) Order, 1955 及其修订（Amendment Order 2005）第四附表 Restricted Export：氢氟碳化物（Hydrofluorocarbons，无论纯物质或混合物）未取得海关总监许可不得出口；中国3C企业在文莱设厂组装空调、冰箱等制冷产品并出口含 HFCs 制冷剂整机或制冷剂时须申领出口许可。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.gov.bn/wp-content/uploads/2026/03/Customs-Prohibition-and-Restriction-on-Imports-and-Exports.pdf"
+        },
+        {
+          "rule": "BN-D4-CUSTOMS-DECL-FORM5C17",
+          "name": "文莱进口商报关单 Form No. 5/C.17 与随附单证",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Royal Customs and Excise Department《Guide to Customs Import and Excise Duties》第3节：应税货物进口商须向海关申报，提交发票、提单等支持文件，并在要求时提交 Customs Dutiable Imports Declaration Form No. 5/C.17；中国3C企业经文莱进口或由本地进口商清关电子产品须确保上述单证齐备。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.gov.bn/ref-rced-customs-taxes/"
+        },
+        {
+          "rule": "BN-D4-CONTROLLED-IMPORTS-OGA",
+          "name": "文莱受控进口货物主管机构许可（化学品/放射性材料与通信设备）",
+          "severity": 55,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Customs Order, 2006 (S 39/2006) 第31条；RCED《Prohibited, Restricted & Controlled Items》受控物品与 OGA 清单：Chemical and Radioactive materials 须经 SHENA 许可，Radio Transmitter and Receiver、Telephone、Walkie-Talkie 等通信设备须经 AITI 许可；中国3C企业向文莱出口含锂电池/危险化学品部件或无线通信产品须先取得相应机构许可方可放行。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.gov.bn/?p=2047"
+        },
+        {
+          "rule": "BN-D5-CPFTA-UNFAIR-PRACTICES",
+          "name": "文莱《消费者保护（公平交易）法》不公平交易民事救济",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Consumer Protection (Fair Trading) Act (CPFTA) 第6、7、9条；Department of Consumer Affairs 官方说明：禁止误导、虚假陈述与利用消费者弱势等不公平行为，消费者可就 B2C 交易提起民事诉讼，小额索赔法庭受理上限 BND 10,000；中国3C企业在文莱通过本地经销商或直接面向消费者销售时须避免虚假参数宣传与隐藏费用。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.deps.gov.bn/?p=2448"
+        },
+        {
+          "rule": "BN-D5-TRADEMARK-REGISTRATION",
+          "name": "文莱商标注册的官方分类与官费",
+          "severity": 40,
+          "action": "ip",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Brunei Intellectual Property Office《Trademark Forms》：TM1 商标注册申请官费 BND 150/类，TM7 续展 BND 200/件，TM25 许可备案 BND 50；中国3C企业进入文莱市场应通过 TM1 按尼斯分类注册品牌商标并办理经销许可备案。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.bruipo.gov.bn/?p=3771"
+        },
+        {
+          "rule": "BN-D6-WHT-PR04-2017",
+          "name": "文莱非居民付款预扣税（PR No. 04/2017）10% 与 14 日汇缴",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "Income Tax Act (Cap. 35) 第9(4)、37条；MoFE Income Tax Public Ruling No. 04/2017（生效日 2017-04-01）第4.1、4.3、5.0、7.1条：本地公司或常设机构向非居民支付利息（2.5%）、管理费、技术服务/软件费、特许权使用费（均10%）须代扣税款，并于付款后14日内经 STARS 申报汇缴，逾期罚5%并按月加1%最高15%；中国3C企业在文莱设厂向中国母公司支付技术许可或管理服务费时须适用该代扣代缴规则。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.mofe.gov.bn/wp-content/uploads/2025/10/PR_004-2017_Public_Ruling_on_Witholding_of_Tax.pdf"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -28955,15 +29715,29 @@
       ],
       "rules_used": {
         "D1": [
-          "SEA-CUSTOMS"
+          "SEA-CUSTOMS",
+          "BN-D1-ELECTRICAL-DUTY-NIL",
+          "BN-D1-ACFTA-PREFERENTIAL-CO",
+          "BN-D1-AITI-TYPE-APPROVAL"
         ],
-        "D2": [],
-        "D3": [],
-        "D4": [],
+        "D2": [
+          "BN-D2-PIONEER-CERTIFICATE"
+        ],
+        "D3": [
+          "BN-D3-HFC-EXPORT-RESTRICTION"
+        ],
+        "D4": [
+          "BN-D4-CUSTOMS-DECL-FORM5C17",
+          "BN-D4-CONTROLLED-IMPORTS-OGA"
+        ],
         "D5": [
-          "GLOBAL-INCOTERM"
+          "GLOBAL-INCOTERM",
+          "BN-D5-CPFTA-UNFAIR-PRACTICES",
+          "BN-D5-TRADEMARK-REGISTRATION"
         ],
-        "D6": []
+        "D6": [
+          "BN-D6-WHT-PR04-2017"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -29027,8 +29801,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 10,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -29331,15 +30105,15 @@
       "country": "阿曼",
       "tier": "A",
       "dims": {
-        "D1": 56.0,
-        "D2": 40.0,
-        "D3": 60.0,
-        "D4": 47.2,
-        "D5": 45.4,
-        "D6": 40.0
+        "D1": 61.0,
+        "D2": 45.4,
+        "D3": 66.6,
+        "D4": 66.1,
+        "D5": 52.7,
+        "D6": 47.2
       },
-      "score": 51.5,
-      "score_dest": 49.3,
+      "score": 58.0,
+      "score_dest": 56.9,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -29360,6 +30134,149 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "OM-D1-TRA-TYPE-APPROVAL",
+          "name": "阿曼 TRA 电信与无线电设备型式批准（Equipment Type Approval）",
+          "severity": 45,
+          "action": "cert",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Telecommunications Regulatory Authority《Services Description Form》Revision 1（2016-01-21）Application for Equipment Type Approval：注册公司进口电信设备须经 TRA 型式批准，提交符合性声明证书、技术规格与测试报告，无线电与终端设备申请费 100 OMR、短距离与 WLAN 设备 50 OMR；中国3C企业出口手机、无线路由器等至阿曼须先取得 TRA 型式批准。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.tra.gov.om/pdf/tra-service-describtion-en.pdf"
+        },
+        {
+          "rule": "OM-D1-TRA-LABELLING",
+          "name": "阿曼 TRA 电信设备批准标签 GUD/TA/0066 要求",
+          "severity": 45,
+          "action": "cert",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；TRA《Labeling Guidelines》GUD/TA/0066 Issue 1.0（2010-06-23）第2、6节：注册经销商须确保进口与分销的所有电信设备加贴 TRA 批准标签，标签为白底黑字、最小 10mm×18mm，载明型式批准号（TRA/TAX/NNNN/YY）与经销商号；取得型式批准证书后方可加贴；中国3C企业经阿曼经销商销售通信设备须满足该标签规范。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.tra.gov.om/pdf/labelingschemeguidelines.pdf"
+        },
+        {
+          "rule": "OM-D1-INDUSTRIAL-CUSTOMS-DUTY-5",
+          "name": "阿曼工业城进口 5% 海关关税",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Oman Investment Authority《The Investor Guide 2025》Madayn Industrial Cities 栏目：Madayn 工业园适用 5% customs duty；中国3C企业出口货物至阿曼或经工业园设厂进口元器件须按 5% 税率计缴进口关税，并另缴 5% 增值税。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.oia.gov.om/uploads/Investor_Guide_2025_da92f710ac.pdf"
+        },
+        {
+          "rule": "OM-D2-FDI-ADMISSION",
+          "name": "阿曼《外国资本投资法》外资准入 100% 持股与利润汇出",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Oman Investment Authority《The Investor Guide 2025》Foreign Direct Investments (FDI) 栏目：依据新《外国资本投资法》，多数行业允许 100% 外资持股，对资本、利润汇回与股息转移不设限制；中国3C企业在阿曼设厂适用外资准入国民待遇，无须本地保荐人。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.oia.gov.om/uploads/Investor_Guide_2025_da92f710ac.pdf"
+        },
+        {
+          "rule": "OM-D4-CUSTOMS-DECLARATION",
+          "name": "阿曼海关报关单（Bayan）与商业发票、原产地证提交",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Oman Unified Government Services Portal《Create Custom Declaration》（Royal Oman Police，更新日 2025-08-05）：所有入境货物须经 Bayan 系统提交报关申请，随附装箱单、原产地证书及按商品类别所需的许可；公司报关费 15 OMR、个人 5 OMR；中国3C企业向阿曼出货须确保进口商备齐上述单证并支付报关费。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://gov.om/en/w/create-custom-declaration"
+        },
+        {
+          "rule": "OM-D4-TRA-IMPORT-PERMIT",
+          "name": "阿曼 TRA 电信设备进口授权许可（Get Permit to Import Telecoms Equipment）",
+          "severity": 55,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Oman Unified Government Services Portal《Get Permit to Import Telecoms Equipment》（TRA，更新日 2026-06-02）：进口电信设备须先取得 TRA 授权，一年期中小企业凭创业卡 50 OMR、其他公司 500 OMR，二年期 100/1000 OMR，三年期 150/1500 OMR；中国3C企业向阿曼出口无线/电信设备须由本地进口商持有该授权。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://gov.om/en/w/get-permit-to-import-telecoms-equipment"
+        },
+        {
+          "rule": "OM-D4-LITHIUM-AIR-CARGO",
+          "name": "阿曼民航局 CAD 02-02 锂电池空运第9类危险品认证要求",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "Civil Aviation Directive CAD 02-02《Air Cargo including Dangerous Goods Safety Management》I01_R02（生效日 2025-05-01，适用日 2025-06-01）第2.1、13.1节：锂电池及钠电池按 IATA DGR 归类为第9类危险品，须经 CAA 危险品认证并由认证实体交运；2025-06-01起一般货物亦仅可由 CAA 认证实体交运；中国3C企业经阿曼空运含锂电池手机、笔记本须遵守该认证与非危险品声明要求。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.caa.gov.om/upload/files/CAD%2002-02%20-%20Air%20Cargo%20including%20Dangerous%20Goods%20Safety%20Management%20-%20I01_R02%20-%20Final%281%29.pdf"
+        },
+        {
+          "rule": "OM-D5-CONSUMER-PROTECTION-LAW",
+          "name": "阿曼《消费者保护法》Royal Decree 66/2014 与实施细则 77/2017",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "Royal Decree No. 66/2014 Promulgating the Consumer Protection Law（2014-11-30 颁布）第1、48、49条，及 Decision No. 77/2017 实施细则（2017-03-09）第18、19条：禁止交易掺假、变质、假冒或未获准交易商品及误导性广告，供应商须尊重消费者法定权利；第49条规定本法自官方公报公布后3个月生效（原文未载公报公布日）；中国3C企业在阿曼销售电子产品须保证正品、合规标识与真实参数宣传。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://cpa.gov.om/Documents/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83%20%D9%88%D8%A7%D9%84%D9%84%D8%A2%D8%A6%D8%AD%D8%A9%20E2.pdf"
+        },
+        {
+          "rule": "OM-D5-TRADEMARK-REGISTRATION",
+          "name": "阿曼商标注册申请官费与审查流程",
+          "severity": 40,
+          "action": "ip",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Oman Unified Government Services Portal《Apply for a trademark》（工商投资促进部，更新日 2026-07-02）：同类别商品/服务商标注册官费 170 OMR，须提交商标图样与授权书，经审查、公告后注册，商标须具显著性且不含国名；中国3C企业进入阿曼市场应申请商标注册保护品牌。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://gov.om/en/w/apply-for-a-trademark"
+        },
+        {
+          "rule": "OM-D6-VAT-STANDARD-5",
+          "name": "阿曼增值税 Royal Decree 121/2020 标准税率 5% 与进口征税",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Oman Tax Authority《VAT Taxpayer Guide - Real Estate》第1.1、1.4、10节：Royal Decree No. 121/2020（2020-10-12）颁布增值税法，配套 Executive Regulations Decision No. 53/2021（2021-03-10），标准税率 5%，自 2021-04-16 起施行；《VAT Information Sheet》第4节明确进口货物一律为应税行为；中国3C企业向阿曼出口货物由进口商按 5% 缴纳进口增值税，本地设立主体年供应超 OMR 38,500 须强制登记。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://tms.taxoman.gov.om/portal/documents/20126/1414820/Taxpayer%2BManual%2BGuide%2Bof%2BReal%2BEstate.pdf/06ee6dc8-2732-aceb-3ce7-9f8954c44b81"
+        },
+        {
+          "rule": "OM-D3-DUAL-USE-IMPORT-PERMIT",
+          "name": "阿曼皇家警察两用物项进口许可（Permit to Import Dual-use Products）",
+          "severity": 55,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Royal Oman Police General Directorate of Operations / Oman Customs《Permit to Import Dual-use Products》：进出口商均须申请两用物项进口许可，向行动总局提交申请与货物技术规格，须在货物离开启运国之前获批，每证仅限一次进口（可含多项物项），由皇家警察逐案评估，审批时间 2 小时，官费 OMR 5；中国3C企业向阿曼出口含加密、频谱监测等两用技术参数的电子通信设备时，须由本地进口商事前办妥该许可并配合技术规格审查。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://customs.gov.om/en/business-services/permit/permit-to-import-dual-use-products"
         },
         {
           "rule": "EPING-G-TBT-N-OMN-622",
@@ -29546,15 +30463,30 @@
       ],
       "rules_used": {
         "D1": [
+          "OM-D1-TRA-TYPE-APPROVAL",
+          "OM-D1-TRA-LABELLING",
+          "OM-D1-INDUSTRIAL-CUSTOMS-DUTY-5",
           "EPING-G-TBT-N-OMN-622"
         ],
-        "D2": [],
-        "D3": [],
-        "D4": [],
-        "D5": [
-          "GLOBAL-INCOTERM"
+        "D2": [
+          "OM-D2-FDI-ADMISSION"
         ],
-        "D6": []
+        "D3": [
+          "OM-D3-DUAL-USE-IMPORT-PERMIT"
+        ],
+        "D4": [
+          "OM-D4-CUSTOMS-DECLARATION",
+          "OM-D4-TRA-IMPORT-PERMIT",
+          "OM-D4-LITHIUM-AIR-CARGO"
+        ],
+        "D5": [
+          "GLOBAL-INCOTERM",
+          "OM-D5-CONSUMER-PROTECTION-LAW",
+          "OM-D5-TRADEMARK-REGISTRATION"
+        ],
+        "D6": [
+          "OM-D6-VAT-STANDARD-5"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -29613,7 +30545,7 @@
         ]
       },
       "basis_scope": "local",
-      "local_rules": 1,
+      "local_rules": 12,
       "coverage": {
         "target": 22,
         "actual": 6,
@@ -29631,21 +30563,21 @@
       "country": "巴林",
       "tier": "A",
       "dims": {
-        "D1": 40.0,
-        "D2": 60.0,
-        "D3": 68.0,
-        "D4": 64.8,
-        "D5": 45.4,
-        "D6": 60.0
+        "D1": 53.6,
+        "D2": 67.2,
+        "D3": 73.8,
+        "D4": 69.7,
+        "D5": 49.2,
+        "D6": 64.8
       },
-      "score": 57.7,
-      "score_dest": 56.5,
+      "score": 63.4,
+      "score_dest": 63.3,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
       "band": {
-        "name": "中等",
-        "color": "#FFDD24"
+        "name": "较高",
+        "color": "#FFA23C"
       },
       "hits": [
         {
@@ -29660,6 +30592,110 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "BH-D1-SMARTPHONE-DUTY-0",
+          "name": "巴林海关税则 HS 851713000000 智能手机进口关税 0.00%",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Bahrain Customs Affairs《Custom Tariff》按税率排序列（HS Code 851713000000 -- Smartphones，Duty % 0.00；同页 851711000000 无绳电话、851714900000 其他蜂窝电话亦为 0.00）；中国3C企业出口智能手机至巴林不缴进口关税，但须完成电子报关并缴纳进口环节增值税。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.gov.bh/en/hscode-browse-list?description=&name=&order=rate&page=75&sort=asc"
+        },
+        {
+          "rule": "BH-D1-GMARK-LOW-VOLTAGE",
+          "name": "巴林 BSMD 海湾低压电器技术法规 G-Mark 符合性证书",
+          "severity": 45,
+          "action": "cert",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Bahrain Testing & Metrology Directorate (BSMD) 官方页及 GSO FAQ：Gulf technical regulations for Children toys and Low voltage appliances 由巴林指定公告机构（Notified Body）向制造商或进口商签发符合性证书，产品须加贴 G-Mark；G Marking 表明符合 GCC 技术法规的安全、公共卫生与环境要求；中国3C企业出口低压家用电器、电源适配器至巴林须取得 G-Mark 符合性证书。官方页面未载明该法规施行日。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://bsmd.moic.gov.bh/en/contact-gso/faq"
+        },
+        {
+          "rule": "BH-D2-FOREIGN-BRANCH-LICENSE",
+          "name": "巴林《商业公司法》第347条 外国公司设立分公司/代表处许可与本地保荐人",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "Decree Law No. (21) of 2001 Promulgating the Commercial Companies Law 第346、347、348条：境外注册公司在巴林设立分公司、代理机构或办事处须取得工商部长许可并设巴林保荐人（区域中心或代表处可申请豁免），须在商业登记处登记并提交总部或保荐人担保或银行存款；第4条规定本法自官方公报公布后满6个月之次月起施行（原文未载公报公布日，故不推定具体生效日）；中国3C企业在巴林设分公司须完成该准入许可。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.moic.gov.bh/sites/default/files/2021-10/Bahrain%20Commercial%20Companies%20Law%202001%20Decree%2021.pdf"
+        },
+        {
+          "rule": "BH-D4-COMMERCIAL-IMPORT-DECL",
+          "name": "巴林商业进口电子报关单、提单与发票提交要求",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Bahrain Customs Affairs《Bahrain Customs / COMMERCIAL IMPORT》：进口报关单须由进口商、其代表或授权报关行以电子方式填写，并向海关提交提单（Bill of Lading）与发票（Invoice）等全部单证，货物按风险评估接受查验后放行；中国3C企业向巴林出货须确保收货人备齐上述清关单证。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.gov.bh/en/default"
+        },
+        {
+          "rule": "BH-D4-OGA-WIRELESS-PERMIT",
+          "name": "巴林无线通信设备、无人机与危险品进口前 OGA 许可",
+          "severity": 55,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Bahrain Customs Affairs《Prohibited and Restricted Items》IMPORT 栏：Restricted Goods 须在进口前取得其他政府机构（OGA）许可，明列 Wireless Communication Devices、Drones、Dangerous Chemicals、Medical Equipment；商业进口首页亦列 import restricted goods；中国3C企业出口无线路由器、无人机、含锂电池/危险化学品部件至巴林须先取得相应 OGA 许可。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.customs.gov.bh/en/prohibited-and-declared"
+        },
+        {
+          "rule": "BH-D5-CONSUMER-LAW-DEFECT-RECALL",
+          "name": "巴林《消费者保护法》第7–10条 缺陷召回、退换与备件供应义务",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "Law No. (35) of 2012 with respect to Consumer Protection 第3、7、8、9、10条及 Ministerial Resolution No. 66 of 2014 实施细则（据工商部消费者保护司 2023 年通告逐条引述）：供应商须符合技术与安全要求；知悉产品缺陷危及消费者健康安全时须公告停止销售、警告消费者并报告主管部门，应按消费者要求免费更换或退款，并须在合理期间提供备件与维修；第25条规定自官方公报公布次日施行（原文未载公报公布日）；中国3C企业在巴林销售电子产品须承担召回、退换与备件义务。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.moic.gov.bh/sites/default/files/2023-12/Circular%20for%20the%20commercial%20sector%20selling%20and%20trading%20vehicles%20maintaining%20them%20and%20their%20spare%20parts.pdf"
+        },
+        {
+          "rule": "BH-D6-VAT-STANDARD-10",
+          "name": "巴林增值税标准税率 10%（2022年1月1日起）与进口环节适用",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；National Bureau for Revenue (NBR)《ما هي القيمة المضافة؟ / What is VAT》：海湾合作委员会约定基准增值税率 5%，巴林自 2019-01-01 起实施 5%，自 2022-01-01 起标准税率调整为 10%，适用于从生产到最终销售的各供应链环节；中国3C企业向巴林出口货物，进口商须按 10% 标准税率承担进口环节增值税，本地设立主体亦须按该税率申报。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.nbr.gov.bh/VAT/what_is_vat"
+        },
+        {
+          "rule": "BH-D3-SCE-RADIOACTIVE-IMPORT-EXPORT",
+          "name": "巴林最高环境委员会放射源与辐射发生设备进出口清关许可及最终用户许可",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Supreme Council for Environment (SCE)《Customs clearance of radioactive sources - import/export》（依据 Law (7) of year 2022 关于环境法及配套部长决定）：通过 OFOQ 系统就放射源或辐射发生设备的进出口向海关出具无异议函，须提交发票/装运清单、技术资料与产品目录、SCE 签发的进口商操作许可与进口/出口许可、以及最终用户许可与使用许可；办理时限 2 个工作日、无官费；中国3C企业在巴林设厂或出口含电离辐射发生器、放射源的特殊电子检测设备时须履行 SCE 许可与最终用户声明义务。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.sce.gov.bh/en/Customsclearanceofradioactivesources-importexport?cms=iQRpheuphYtJ6pyXUGiNqgAQVxQEzBeF"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -29832,14 +30868,27 @@
         }
       ],
       "rules_used": {
-        "D1": [],
-        "D2": [],
-        "D3": [],
-        "D4": [],
-        "D5": [
-          "GLOBAL-INCOTERM"
+        "D1": [
+          "BH-D1-SMARTPHONE-DUTY-0",
+          "BH-D1-GMARK-LOW-VOLTAGE"
         ],
-        "D6": []
+        "D2": [
+          "BH-D2-FOREIGN-BRANCH-LICENSE"
+        ],
+        "D3": [
+          "BH-D3-SCE-RADIOACTIVE-IMPORT-EXPORT"
+        ],
+        "D4": [
+          "BH-D4-COMMERCIAL-IMPORT-DECL",
+          "BH-D4-OGA-WIRELESS-PERMIT"
+        ],
+        "D5": [
+          "GLOBAL-INCOTERM",
+          "BH-D5-CONSUMER-LAW-DEFECT-RECALL"
+        ],
+        "D6": [
+          "BH-D6-VAT-STANDARD-10"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -29897,8 +30946,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 8,
       "coverage": {
         "target": 24,
         "actual": 6,
@@ -32748,15 +33797,15 @@
       "country": "埃塞俄比亚",
       "tier": "A",
       "dims": {
-        "D1": 90.0,
-        "D2": 90.0,
-        "D3": 60.0,
-        "D4": 78.0,
-        "D5": 80.0,
-        "D6": 60.0
+        "D1": 91.1,
+        "D2": 91.8,
+        "D3": 67.2,
+        "D4": 80.0,
+        "D5": 81.4,
+        "D6": 67.0
       },
-      "score": 73.0,
-      "score_dest": 74.6,
+      "score": 76.4,
+      "score_dest": 78.5,
       "home_index": 64.2,
       "home_mix": 0.15,
       "partial_score": null,
@@ -32777,6 +33826,110 @@
           "cond": false,
           "severity_full": null,
           "url": "https://iccwbo.org/business-solutions/incoterms-rules/"
+        },
+        {
+          "rule": "ET-D1-CUSTOMS-TARIFF-10-35",
+          "name": "埃塞俄比亚常规进口关税 10%–35% 与 COMESA 税率减 10%",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Federal Democratic Republic of Ethiopia Ministry of Finance《Tax Compliance Guide for Foreign Investors in Ethiopia》2020 第3.3.9节：依据海关税则与 HS 协调制度，常规进口关税按商品类别为 10%–35%，COMESA 成员国原产货物税率低 10 个百分点（4.5%–31.5%）；中国3C企业出口手机、家电至埃塞须按适用 HS 税号缴纳基准进口关税。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.mofed.gov.et/media/filer_public/86/fb/86fb37d6-8405-45ad-b439-560b3e818d45/tax_compliance_guide_for_foreign_investors_in_ethiopia.pdf"
+        },
+        {
+          "rule": "ET-D1-IMPORT-SURTAX-10",
+          "name": "埃塞俄比亚进口附加税（Sur Tax）10%",
+          "severity": 20,
+          "action": "tariff",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Ministry of Finance《Tax Compliance Guide for Foreign Investors in Ethiopia》2020 第3.3.9节：对进口货物在 CIF 价加关税、增值税、消费税基础上加征 10% sur tax，化肥、石油、货运车辆、飞机与资本货物等除外；中国3C企业出口消费电子至埃塞，进口商须承担该 10% 附加税。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.mofed.gov.et/media/filer_public/86/fb/86fb37d6-8405-45ad-b439-560b3e818d45/tax_compliance_guide_for_foreign_investors_in_ethiopia.pdf"
+        },
+        {
+          "rule": "ET-D3-INSA-IT-PRODUCTS-CONTROL",
+          "name": "埃塞俄比亚 INSA 第1135/2026号指令 信息技术产品进出口安全许可与最终用户管控",
+          "severity": 60,
+          "action": "审查",
+          "kind": "法规存在性",
+          "basis": "Information Network Security Administration《Information Technology Products Security Clearance and Control Implementation Directive No. 1135/2026》（依据 Proclamation No. 1310/2023 第24(2)条，2026-05 发布；第36条规定自司法部登记并上传管理局官网之日起生效，原文未载具体日期）第3–5、10–12条：附件1列禁止类产品、附件2列限制类产品；禁止/限制产品的进口、出口、再出口、制造与组装均须向 INSA 申请安全审查许可，出口许可申请须提交产品序列号、型号、技术能力、最终用户信息与第三方转移防护说明；第4条对禁止类产品的特别许可要求主管机构支持函、用途计划与最终用途承诺协议；中国3C企业在埃塞设厂组装或再出口含加密、卫星通信、频谱监测等功能的信息技术产品时须履行 INSA 许可与最终用户声明义务。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://justice.gov.et/wp-content/uploads/2026/05/1135_Information_Technology_Products_Security_Clearance_and_Control-1.pdf"
+        },
+        {
+          "rule": "ET-D2-INVESTMENT-PROC-1180",
+          "name": "埃塞俄比亚《投资公告》Proclamation No. 1180/2020 投资许可与监督",
+          "severity": 60,
+          "action": "license",
+          "kind": "法规存在性",
+          "basis": "Federal Democratic Republic of Ethiopia Ministry of Justice 法规库 Law ID: Proclamation No. 1180/2020（Date: April 2, 2020，In Force）Investment Proclamation 序言：为吸引外资并强化投资监测与监督，确保投资按法定目标与法律运营，建立透明投资管理体制；配套 Investment Regulation No. 474/2020 等；中国3C企业在埃塞设厂须办理投资许可并接受投资主管部门监督。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://justice.gov.et/en?p=3089"
+        },
+        {
+          "rule": "ET-D4-FRANCO-VALUTA-DOCS",
+          "name": "埃塞俄比亚国家银行 FVD/01/2026 进口单证与 FEMoUS 数字追踪",
+          "severity": 30,
+          "action": "logistics",
+          "kind": "法规存在性",
+          "basis": "National Bank of Ethiopia Directive No. FVD/01/2026（依据 Proclamation No. 1359/2025 第39(5)、39(6)、53(2)条，生效日 2026-05-29）第8、9、10条：使用替代外汇来源（Franco Valuta）进口须持有效许可、向海关提交形式/商业发票、提单或空运单及投资/贸易许可，留存可审计记录，海关须通过 FEMoUS 系统逐笔登记并追溯；中国3C企业向埃塞出口须配合上述单证与溯源要求。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://nbe.gov.et/wp-content/uploads/2026/05/DIRECTIVE-NO.-FVD012026-IMPORT-ON-FRANCO-VALUTA.pdf"
+        },
+        {
+          "rule": "ET-D5-TRADE-COMPETITION-CONSUMERS-813",
+          "name": "埃塞俄比亚《贸易竞争与消费者保护公告》第3条",
+          "severity": 30,
+          "action": "contract",
+          "kind": "法规存在性",
+          "basis": "Proclamation No. 813/2013 Trade Competition and Consumers Protection Proclamation（Federal Negarit Gazette 第28期，2014-03-21 公布，第49条自公报公布之日起生效）第3条：保护经营者免受反竞争与不公平市场行为、保护消费者免受误导性市场行为，并确保消费者获得安全、适合健康且价质相符的商品与服务；中国3C企业在埃塞销售电子产品须保证安全与真实信息说明。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://justice.gov.et/wp-content/uploads/2014/03/8131.pdf"
+        },
+        {
+          "rule": "ET-D6-NBE-FX-FRANCO-VALUTA",
+          "name": "埃塞俄比亚国家银行 FVD/01/2026 外汇替代来源进口资格与违规处罚",
+          "severity": 30,
+          "action": "fx",
+          "kind": "法规存在性",
+          "basis": "National Bank of Ethiopia Directive No. FVD/01/2026（2026-05-29 生效）第5、6、7、11、12条：限定可使用不经国内银行体系支付外汇（Franco Valuta）的进口主体与用途，允许投资资本货物、原材料、技术设备与软件、FDI 批发零售贸易进口；禁止滥用、虚假申报与规避管制，违者按国家银行公告处以罚款、没收货物乃至刑事责任；中国3C企业在埃塞设厂或进口设备须核验外汇路径与主体资格。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://nbe.gov.et/wp-content/uploads/2026/05/DIRECTIVE-NO.-FVD012026-IMPORT-ON-FRANCO-VALUTA.pdf"
+        },
+        {
+          "rule": "ET-D6-VAT-15",
+          "name": "埃塞俄比亚增值税 15% 与进口环节征收",
+          "severity": 40,
+          "action": "tax",
+          "kind": "法规存在性",
+          "basis": "施行日取官方指南页面日期，非立法正文施行日；Ministry of Finance《Tax Compliance Guide for Foreign Investors in Ethiopia》2020 第3.3.6节：增值税由 Proclamation No. 285/2002 自 2003-01-01 起开征，标准税率 15%（经 Proclamation No. 1157/2019 修订，2019-08-13 生效），对进口货物与本地应税供应同等征收，年应税交易超 ETB 100 万须登记并按月/季申报；中国3C企业向埃塞出口货物由进口商缴纳 15% 进口增值税。",
+          "n_scope": 1,
+          "home": false,
+          "cond": false,
+          "severity_full": null,
+          "url": "https://www.mofed.gov.et/media/filer_public/86/fb/86fb37d6-8405-45ad-b439-560b3e818d45/tax_compliance_guide_for_foreign_investors_in_ethiopia.pdf"
         },
         {
           "rule": "CN-EXP-CTRL",
@@ -32949,14 +34102,27 @@
         }
       ],
       "rules_used": {
-        "D1": [],
-        "D2": [],
-        "D3": [],
-        "D4": [],
-        "D5": [
-          "GLOBAL-INCOTERM"
+        "D1": [
+          "ET-D1-CUSTOMS-TARIFF-10-35",
+          "ET-D1-IMPORT-SURTAX-10"
         ],
-        "D6": []
+        "D2": [
+          "ET-D2-INVESTMENT-PROC-1180"
+        ],
+        "D3": [
+          "ET-D3-INSA-IT-PRODUCTS-CONTROL"
+        ],
+        "D4": [
+          "ET-D4-FRANCO-VALUTA-DOCS"
+        ],
+        "D5": [
+          "GLOBAL-INCOTERM",
+          "ET-D5-TRADE-COMPETITION-CONSUMERS-813"
+        ],
+        "D6": [
+          "ET-D6-NBE-FX-FRANCO-VALUTA",
+          "ET-D6-VAT-15"
+        ]
       },
       "indicators_used": {
         "D1": [
@@ -33008,8 +34174,8 @@
           }
         ]
       },
-      "basis_scope": "reference",
-      "local_rules": 0,
+      "basis_scope": "local",
+      "local_rules": 8,
       "coverage": {
         "target": 22,
         "actual": 6,
