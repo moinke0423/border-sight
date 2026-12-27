@@ -10,6 +10,7 @@
 """
 
 import importlib
+import json
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -43,13 +44,32 @@ def main():
         t0 = time.time()
         m = importlib.import_module(mod)
         rc = m.main()
+        # 模块没显式 return 时拿到的是 None，按成功处理；
+        # 以前这里把 None 判成失败，但 raise SystemExit(None) 退出码仍是 0，
+        # 结果工作流以为跑通、照常提交抓取件，快照却没更新（2026-12-27 事故）。
+        if rc is None:
+            rc = 0
         used = round(time.time() - t0, 1)
         if rc != 0:
             print("停在【%s】第 %s 步，返回码 %s，不提交" % (name, mod, rc))
-            return rc
+            return 1
         print("  第 %s 步 %s 完成，%ss" % (STEPS.index((mod, name)) + 1, name, used))
     print("%s 步全过，用时 %ss" % (len(STEPS), round(time.time() - started, 1)))
     print("=" * 46)
+
+    # 收尾自检：快照必须落到今天（北京）。不是今天，说明抓取虽过、发布段没真正跑通，
+    # 整轮算失败，绝不把「抓了但没入分」的半成品当成跑通。
+    snap_p = ROOT / "data" / "snapshot.json"
+    if not snap_p.exists():
+        print("自检失败：没有 data/snapshot.json")
+        return 1
+    snap = json.loads(snap_p.read_text(encoding="utf-8"))
+    snap_no = (snap.get("meta") or {}).get("snapshot", "")
+    today = datetime.now(CST).strftime("%Y.%m.%d")
+    if snap_no != today:
+        print("自检失败：快照 %s ≠ 今天 %s，发布段没跑通" % (snap_no, today))
+        return 1
+    print("自检通过：快照 %s" % snap_no)
     return 0
 
 

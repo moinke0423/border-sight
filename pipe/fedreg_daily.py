@@ -382,7 +382,8 @@ def main():
                 "count": len(out), "rules": out,
             }, f, ensure_ascii=False, indent=1)
         print("已写 %s（%d 条）" % (p, len(out)))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -91,7 +91,8 @@ def main():
     print("wrote", dst, len(series), "points")
     for s in series:
         print(" ", s)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

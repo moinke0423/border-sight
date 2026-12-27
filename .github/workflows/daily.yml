@@ -8,6 +8,8 @@ name: daily-update
 # 手动补跑：仓库 Actions 页 → daily-update → Run workflow。
 on:
   schedule:
+    # 临时：2026-12-27 抢修期，半小时一趟盯着跑；确认稳定后删掉这一行
+    - cron: "*/30 * * * *"
     - cron: "0 22 * * *"
     - cron: "0 1 * * *"
     - cron: "30 14 * * *"
