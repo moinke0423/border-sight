@@ -14,6 +14,10 @@ DATA = os.path.join(ROOT, "data")
 
 
 def hit_count(snap):
+    # 快照已瘦身：命中明细拆到 snap_hits.json，总条数在 index.hits_total 里
+    idx = snap.get("index") or {}
+    if idx.get("hits_total") is not None:
+        return int(idx["hits_total"])
     rows = snap["countries"]
     if isinstance(rows, dict):
         rows = list(rows.values())

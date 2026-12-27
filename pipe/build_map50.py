@@ -59,8 +59,8 @@ def to_path(rings):
         prev = None
         last = None
         for lon, lat in r:
-            x = round((lon + 180.0) / 360.0 * W, 2)
-            y = round((90.0 - lat) / 180.0 * H, 2)
+            x = round((lon + 180.0) / 360.0 * W, 1)
+            y = round((90.0 - lat) / 180.0 * H, 1)
             if prev is not None and abs(x - prev) > W / 2:
                 if len(cur) >= 2:
                     segs.append(cur)

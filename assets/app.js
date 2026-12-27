@@ -77,6 +77,7 @@ async function boot() {
   S.byName = {};
   S.snap.countries.forEach((c) => {
     S.byName[c.country] = c;
+    if (!c.hits) c.hits = [];
     const i3 = S.iso[c.country];
     if (i3) S.byIso[i3] = c;
   });
@@ -86,46 +87,14 @@ async function boot() {
 
   S.ruleMap = {};
   S.rules.rules.forEach((r) => { S.ruleMap[r.id] = r; });
-  const [ind, meas, evd, flg, frw, orig, cov, eping, fed] = await Promise.all([
-    jget("data/indicators.json").catch(() => null),
-    jget("data/measures_index.json").catch(() => null),
-    jget("data/evidence.json").catch(() => null),
-    jget("data/flag_map.json").catch(() => null),
-    jget("data/fr_watch.json").catch(() => null),
-    jget("data/rules_orig.json").catch(() => null),
-    jget("data/coverage.json").catch(() => null),
-    jget("data/eping_rules.json").catch(() => null),
-    jget("data/fedreg_rules.json").catch(() => null),
-  ]);
-  S.cov = cov || null;
-  /* WTO 通报规则（每日自动累积）：并入规则列表与时间线，带 auto 标记。
-     注意 effective_from 只放真正的生效日，绝不再拿分发日顶上——分发日只用来排序。 */
-  S.eping = eping || null;
-  /* 跨源去重：公报条目 supersedes 指向同一条法规的通报条目，通报那条不再显示，
-     否则同一部法规会出现「通报 D1」与「公报 D2」两条，看上去像重复记录。 */
-  const fdSup = new Set(((fed && fed.rules) || []).map((r) => r.supersedes || "").filter(Boolean));
-  const epRules = ((eping && eping.rules) || [])
-    .filter((r) => !fdSup.has(r.id))
-    .map((r) => Object.assign({}, r, { auto: true }));
-  if (epRules.length) {
-    S.rules.rules = S.rules.rules.concat(epRules);
-    epRules.forEach((r) => { S.ruleMap[r.id] = r; });
-  }
-  /* 美国联邦公报多维日更（BID/OFAC 不录，只收与 3C 出海有关、且能定维度的公告）：
-     与通报规则同构，同样进列表与时间线，供 D2/D3/D4/D5/D6 有实物条目可看。 */
-  S.fed = fed || null;
-  const fdRules = ((fed && fed.rules) || []).map((r) => Object.assign({}, r, { auto: true }));
-  if (fdRules.length) {
-    S.rules.rules = S.rules.rules.concat(fdRules);
-    fdRules.forEach((r) => { S.ruleMap[r.id] = r; });
-  }
-  S.frw = frw || null;
-  S.orig = orig || {};
-  S.indMeta = (ind && ind.indicators) || {};
-  S.indVal = (ind && ind.values) || {};
-  S.measures = meas || {};
-  S.evidence = evd || null;
-  S.flags = flg || {};
+  /* 首屏只等上面这一批：快照、地图几何、规则库、健康与历史。
+     命中明细（snap_hits，约 1.5MB）连同覆盖表、证据表、指标明细、跨源规则一起放后台取：
+     地图和 KPI 先出来，用户点进详情页之前通常已经就位。 */
+  S.cov = null; S.eping = null; S.fed = null; S.frw = null; S.hitsReady = false;
+  S.orig = {}; S.indMeta = {}; S.indVal = {}; S.measures = {}; S.evidence = null; S.flags = {};
+  /* 首屏画完再补其余数据；idle 与定时器双保险，哪个先到用哪个（只跑一次） */
+  setTimeout(loadExtras, 900);
+  if (window.requestIdleCallback) requestIdleCallback(() => loadExtras(), { timeout: 1800 });
 
   const idx = S.snap.index;
   $("#topReady").textContent = "快照 " + S.snap.meta.snapshot + " · 规则 v" + S.snap.meta.rule_version;
@@ -140,6 +109,125 @@ async function boot() {
   route();
   document.body.dataset.boot = String(Math.round(performance.now()));
   window.addEventListener("hashchange", route);
+}
+
+/* 命中明细（每国逐条法条）单文件约 1.4MB，首页不下载。
+   进国别页、企业页、报告、检索时才拉，一次拉过就不再重复；拉的过程中页面照常显示，
+   到位后把当前页重画一遍补上逐条依据。 */
+let HITS_LOADING = null;
+const HITS_PAGES = { country: 1, enterprise: 1, report: 1, search: 1, map: 1 };
+function ensureHits() {
+  if (S.hitsReady) return Promise.resolve();
+  if (HITS_LOADING) return HITS_LOADING;
+  HITS_LOADING = jget("data/snap_hits.json").then((hb) => {
+    const byName = (hb && hb.byName) || {};
+    S.snap.countries.forEach((c) => {
+      if (!c.hits || !c.hits.length) c.hits = byName[c.country] || c.hits || [];
+    });
+    S.hitsReady = true;
+    HITS_LOADING = null;
+    reflowExtras();
+  }).catch(() => { HITS_LOADING = null; });
+  return HITS_LOADING;
+}
+
+/* 后台补数据：跨页明细。首屏画完再开始，别和首屏抢带宽。 */
+let EXTRAS_ONCE = false;
+async function loadExtras() {
+  if (EXTRAS_ONCE) return;
+  EXTRAS_ONCE = true;
+  try {
+    const [ind, meas, evd, flg, frw, orig, cov, eping, fed] = await Promise.all([
+      jget("data/indicators.json").catch(() => null),
+      jget("data/measures_index.json").catch(() => null),
+      jget("data/evidence.json").catch(() => null),
+      jget("data/flag_map.json").catch(() => null),
+      jget("data/fr_watch.json").catch(() => null),
+      jget("data/rules_orig.json").catch(() => null),
+      jget("data/coverage.json").catch(() => null),
+      jget("data/eping_rules.json").catch(() => null),
+      jget("data/fedreg_rules.json").catch(() => null),
+    ]);
+    S.cov = cov || null;
+    /* WTO 通报规则（每日自动累积）：并入规则列表与时间线，带 auto 标记。
+       注意 effective_from 只放真正的生效日，绝不再拿分发日顶上——分发日只用来排序。 */
+    S.eping = eping || null;
+    /* 跨源去重：公报条目 supersedes 指向同一条法规的通报条目，通报那条不再显示，
+       否则同一部法规会出现「通报 D1」与「公报 D2」两条，看上去像重复记录。 */
+    const fdSup = new Set(((fed && fed.rules) || []).map((r) => r.supersedes || "").filter(Boolean));
+    const epRules = ((eping && eping.rules) || [])
+      .filter((r) => !fdSup.has(r.id))
+      .map((r) => Object.assign({}, r, { auto: true }));
+    if (epRules.length) {
+      S.rules.rules = S.rules.rules.concat(epRules);
+      epRules.forEach((r) => { S.ruleMap[r.id] = r; });
+    }
+    /* 美国联邦公报多维日更（BID/OFAC 不录，只收与 3C 出海有关、且能定维度的公告）：
+       与通报规则同构，同样进列表与时间线，供 D2/D3/D4/D5/D6 有实物条目可看。 */
+    S.fed = fed || null;
+    const fdRules = ((fed && fed.rules) || []).map((r) => Object.assign({}, r, { auto: true }));
+    if (fdRules.length) {
+      S.rules.rules = S.rules.rules.concat(fdRules);
+      fdRules.forEach((r) => { S.ruleMap[r.id] = r; });
+    }
+    S.frw = frw || null;
+    S.orig = orig || {};
+    S.indMeta = (ind && ind.indicators) || {};
+    S.indVal = (ind && ind.values) || {};
+    S.measures = meas || {};
+    S.evidence = evd || null;
+    S.flags = flg || {};
+    /* 命中明细不在这里拉：首页用不到它（约 1.4MB），进国别页/企业页/报告时才按需取 */
+  } catch (e) { /* 后台失败不挡首页 */ }
+  reflowExtras();
+}
+
+
+/* 第 4 卡「本周异动」依赖自动累积规则（ePing / 联邦公报 / 官报引擎）。
+   首屏渲染时这些还在后台取，算出来会是 0；数据到齐后按同一口径重算并原位回填，
+   不整页重画，避免地图缩放状态被重置。 */
+function patchMovesCard() {
+  const el = document.querySelector(".kpi.k4");
+  if (!el || !S.snap.changes) return;
+  const chg = S.snap.changes;
+  const day0 = chg.day ? new Date(chg.day + "T00:00:00+08:00") : new Date();
+  const shift = (n) => { const d = new Date(day0); d.setDate(d.getDate() + n); return d; };
+  const dOf = (v) => new Date(String(v).slice(0, 10) + "T00:00:00+08:00");
+  const wnA = shift(-6), wnB = day0;
+  const effRowsAll = S.rules.rules.filter((r) => r.effective_from && !r.auto);
+  const cntW = effRowsAll.filter((r) => dOf(r.effective_from) >= wnA && dOf(r.effective_from) <= wnB).length;
+  const cntN = S.rules.rules.filter((r) => r.auto)
+    .filter((r) => dOf(r.distributed) >= wnA && dOf(r.distributed) <= wnB).length;
+  const moves = cntW + cntN;
+  const num = el.querySelector(".kpi-num b");
+  const sub = el.querySelector(".kpi-d");
+  const dlt = el.querySelector(".kpi-delta b");
+  const tip = el.querySelector(".kpi-delta");
+  if (num) num.textContent = moves;
+  if (sub) sub.textContent = "新生效 " + cntW + " · 通报入库 " + cntN;
+  if (dlt) dlt.textContent = "+" + moves;
+  if (tip) tip.setAttribute("title", "近 7 日窗口内新增：新生效 " + cntW + " 条 + 通报入库 " + cntN + " 条");
+}
+
+/* 数据到齐后只补画缺的部分：首页重填时间线与规则条数，其余页标记待重绘 */
+function reflowExtras() {
+  let p = (location.hash || "#overview").slice(1).split("/")[0];
+  if (PAGE_ALIAS[p]) p = PAGE_ALIAS[p];
+  if (!PAGE[p]) p = "overview";
+  Object.keys(RENDERED).forEach((k) => { if (k !== p) delete RENDERED[k]; });
+  if (p === "overview") {
+    const badge = document.querySelector(".badge.b2");
+    if (badge && S.rules) badge.textContent = S.rules.rules.length + " 条";
+    reflowTimeline();
+    patchMovesCard();
+    refreshMapLabels();
+  } else {
+    const keep = p === "country" ? curCty : null;
+    delete RENDERED[p];
+    ensureRendered(p);
+    if (keep && S.byName[keep]) selectCountry(keep);
+    requestAnimationFrame(refreshMapLabels);
+  }
 }
 
 /* 地图标签（页面层 HTML 胶囊）跟着 svg 的平移缩放重算屏幕坐标。
@@ -171,18 +259,19 @@ function refreshMapLabels() {
 function bindMapZoom() {
   const ST = new WeakMap();
   const get = (svg) => ST.get(svg) || { z: 1, dx: 0, dy: 0 };
-  const paint = (svg, st) => {
+  const paint = (svg, st, sync) => {
     svg.style.transform = st.z > 1.002 || st.dx || st.dy
       ? "translate(" + st.dx.toFixed(1) + "px," + st.dy.toFixed(1) + "px) scale(" + st.z.toFixed(3) + ")"
       : "";
     const k = st.z > 1.002 ? Math.max(1 / st.z, 0.42) : 1;
     svg.style.setProperty("--swz", String(k.toFixed(3)));
     /* 标签在 svg 外面、不跟着 svg 的 transform 走，必须按新位移自己重算。
-       拖动中也要算：以前为了省性能只在松手时补一次，结果拖动时大陆在走、标签停在原地，
-       看着就是「标签和地图错位」。现在每帧最多算一次（__lblRaf 去重、只有 20 个标签、
-       CTM 只取一次），成本可以忽略，位置始终跟着地图。 */
-    if (svg.__lblRaf) cancelAnimationFrame(svg.__lblRaf);
-    svg.__lblRaf = requestAnimationFrame(() => { svg.__lblRaf = 0; placeMapLabels(svg); });
+       这里的关键是「同一帧」：以前在 paint 里再排一次 rAF，标签要比地图晚两帧才落位，
+       快速拖动时肉眼就是「标签停了一下才跟上」。拖动与滚轮缩放一律同步算，
+       20 个标签只取一次 CTM，开销可忽略；批量场景（首屏、换页、复位动画）仍走 rAF。 */
+    if (svg.__lblRaf) { cancelAnimationFrame(svg.__lblRaf); svg.__lblRaf = 0; }
+    if (sync) placeMapLabels(svg);
+    else svg.__lblRaf = requestAnimationFrame(() => { svg.__lblRaf = 0; placeMapLabels(svg); });
     const wrap = svg.closest(".map-wrap");
     if (wrap) wrap.classList.toggle("zoomed", st.z > 1.002);
   };
@@ -227,7 +316,7 @@ function bindMapZoom() {
     if (st.z <= 1.002) { st.z = 1; st.dx = 0; st.dy = 0; }
     ST.set(svg, st);
     svg.style.transformOrigin = mx.toFixed(1) + "% " + my.toFixed(1) + "%";
-    paint(svg, st);
+    paint(svg, st, true);
   }, { passive: false });
 
   let drag = null;
@@ -257,7 +346,7 @@ function bindMapZoom() {
       const svg = drag.svg;
       panRaf = requestAnimationFrame(() => {
         panRaf = 0;
-        paint(svg, get(svg));
+        paint(svg, get(svg), true);
       });
     }
   });
@@ -285,9 +374,10 @@ function bindMapZoom() {
     if (!svg) return;
     ST.set(svg, { z: 1, dx: 0, dy: 0 });
     svg.style.transformOrigin = "50% 50%";
-    svg.style.transition = "transform .22s cubic-bezier(.2,.7,.3,1)";
-    paint(svg, { z: 1, dx: 0, dy: 0 });
-    setTimeout(() => { svg.style.transition = ""; }, 260);
+    /* 复位一步到位：以前用 0.22s 过渡，标签追不上浏览器补间，看上去就是地图回去了、
+       标签还停在原地慢慢飘。这里直接瞬时归位，标签与地图同一帧落定。 */
+    svg.style.transition = "none";
+    paint(svg, { z: 1, dx: 0, dy: 0 }, true);
   });
 
   /* 窗口尺寸变了，地图的绘制框跟着变，标签要重算一次落点 */
@@ -348,6 +438,8 @@ function ensureRendered(p) {
   if (!fn) return;
   fn();
   RENDERED[p] = true;
+  /* 明细还没到：先把分数与结论画出来，法条依据到位后这一页再补一遍 */
+  if (HITS_PAGES[p] && !S.hitsReady) ensureHits();
 }
 
 /* ── 通用图元 ── */
@@ -854,18 +946,22 @@ function frStrip(frw) {
 function renderOverview() {
   const s = S.snap, idx = s.index;
   /* 命中条目：母国规则在每个关境都挂一次，统计时只计一次，避免把 13 条重复 190 次 */
-  const hits = s.countries.reduce((a, c) => a + c.hits.filter((h) => !h.home).length, 0);
+  const hits = (s.index && s.index.hits_total != null)
+    ? s.index.hits_total
+    : s.countries.reduce((a, c) => a + (c.hits || []).filter((h) => !h.home).length, 0);
   const dimAvg = {};
   DKEYS.forEach((k) => {
     const vs = s.countries.map((c) => c.dims[k]).filter((v) => v != null);
     dimAvg[k] = vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null;
   });
   const ruleHits = {};
-  DKEYS.forEach((k) => (ruleHits[k] = 0));
-  s.countries.forEach((c) => c.hits.forEach((h) => {
-    const d = S.ruleMap[h.rule] && S.ruleMap[h.rule].dim;
-    if (d && ruleHits[d] != null) ruleHits[d] += 1;
-  }));
+  DKEYS.forEach((k) => (ruleHits[k] = (s.index && s.index.dim_hits && s.index.dim_hits[k]) || 0));
+  if (!(s.index && s.index.dim_hits)) {
+    s.countries.forEach((c) => (c.hits || []).forEach((h) => {
+      const d = S.ruleMap[h.rule] && S.ruleMap[h.rule].dim;
+      if (d && ruleHits[d] != null) ruleHits[d] += 1;
+    }));
+  }
 
   const top = S.sorted.slice(0, 8);
   /* 右列只放时间线：按可用高度铺满整列，矮屏少放几条 */
@@ -1277,6 +1373,13 @@ function todayTimeline(limit) {
 
 /* 最近生效：首屏先给一批，滚到底再流式补齐，尾部提示已加载多少 */
 const EFF_BATCH = 14;
+/* 后台数据到齐后重填时间线：不重建整页，只换这一列的内容 */
+function reflowTimeline() {
+  const box = $("#effList");
+  if (!box) return;
+  box.innerHTML = "";
+  mountEff();
+}
 function mountEff() {
   const box = $("#effList");
   if (!box) return;
@@ -1384,7 +1487,9 @@ function renderCountryPage() {
     if (el && el.dataset.c) selectCountry(el.dataset.c);
   });
   drawCtyList("");
-  const first = S.sorted[0];
+  /* 换了数据要重画时沿用当前选中的国家：不然明细一到位就把页签跳回第一名，
+     用户正好在看哪一国也会被抢回第一名 */
+  const first = S.byName[curCty] || S.sorted[0];
   if (first) selectCountry(first.country);
   $("#ctySearch").addEventListener("input", (e) => drawCtyList(e.target.value.trim()));
 }

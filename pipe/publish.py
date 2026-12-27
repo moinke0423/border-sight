@@ -30,7 +30,54 @@ def load(p):
 
 
 def dump(p, obj):
-    Path(p).write_text(json.dumps(obj, ensure_ascii=False, indent=2), encoding="utf-8")
+    # 不缩进：快照 2.3MB 里原来有 0.6MB 是缩进空白，首页第一次打开要整份下载，必须省掉
+    Path(p).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def hit_dim_map():
+    """rule id -> 维度。命中明细里不存维度，首页的维度命中数在这里一次算好。"""
+    m = {}
+    for fn in ("rules_meta.json", "eping_rules.json", "fedreg_rules.json", "auto_rules.json"):
+        p = DATA / fn
+        if not p.exists():
+            continue
+        j = load(p)
+        rows = j.get("rules", []) if isinstance(j, dict) else j
+        for r in rows:
+            d = r.get("dim")
+            if d and r.get("id"):
+                m[r["id"]] = d
+    return m
+
+
+def split_hits(snapshot):
+    """把每国的命中明细从 snapshot.json 里拆出来，单独写 data/snap_hits.json。
+
+    首页只需要分数、六维、命中总数与维度分布；每条命中的法条名、依据、链接
+    只有国别页 / 企业页 / 报告才用得上。拆开后首屏从 2.3MB 降到 0.2MB，
+    明细在后台并行取，用户点进详情页时已经就位。
+    """
+    dimOf = hit_dim_map()
+    by_name = {}
+    hits_total = 0
+    dim_hits = {}
+    for c in snapshot["countries"]:
+        hs = c.pop("hits", []) or []
+        by_name[c["country"]] = hs
+        for h in hs:
+            if h.get("home"):
+                continue
+            hits_total += 1
+            d = dimOf.get(h.get("rule"))
+            if d:
+                dim_hits[d] = dim_hits.get(d, 0) + 1
+    snapshot["index"]["hits_total"] = hits_total
+    snapshot["index"]["dim_hits"] = dim_hits
+    return {
+        "day": snapshot["meta"]["snapshot"],
+        "generated_at": snapshot["meta"]["generated_at"],
+        "byName": by_name,
+    }
 
 
 def main():
@@ -108,11 +155,15 @@ def main():
         },
     }
 
+    # 命中明细拆出去：snapshot.json 只留首屏与统计需要的字段
+    hits_doc = split_hits(snapshot)
+
     # 旧快照留 .bak
     cur = DATA / "snapshot.json"
     if cur.exists():
         shutil.copyfile(cur, DATA / "snapshot.json.bak")
     dump(cur, snapshot)
+    dump(DATA / "snap_hits.json", hits_doc)
 
     # 历史快照留六份，按日排队
     HIST.mkdir(parents=True, exist_ok=True)
