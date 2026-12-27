@@ -130,9 +130,9 @@ async function boot() {
   bindMapZoom();
   renderAll();
   route();
-  /* 几何与全量规则都在首屏画完之后立刻发出去，到了就补，不等它们 */
+  /* 几何立刻发（地图要用）；全量规则库延后一点，先让地图几何与首屏图标把带宽用掉 */
   ensurePaths();
-  ensureRules();
+  setTimeout(ensureRules, 900);
   document.body.dataset.boot = String(Math.round(performance.now()));
   window.addEventListener("hashchange", route);
 }
