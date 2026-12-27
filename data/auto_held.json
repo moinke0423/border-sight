@@ -1,35 +1,7 @@
 {
- "generated_at": "2026-12-27T15:46:42+0800",
+ "generated_at": "2026-12-27T18:06:51+0800",
  "count": 20,
  "items": [
-  {
-   "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-1.htm",
-   "title": "–– Özyeğin Üniversitesi Yabancı Diller Yüksekokulu İngilizce Hazırlık Programı Eğitim ve Öğretim Yönetmeliği",
-   "reason": "out_of_scope:命中非出海题材或个案排除词"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-2.htm",
-   "title": "–– Sivas Bilim ve Teknoloji Üniversitesi Alaşım Geliştirme ve Eklemeli İmalat Uygulama ve Araştırma Merkezi Yönetmeliği",
-   "reason": "out_of_scope:命中非出海题材或个案排除词"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
-   "title": "–– Enerji Piyasası Düzenleme Kurulunun 17/12/2026 Tarihli ve 15143 (1-227) Sayılı Kararları",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
-   "title": "–– Enerji Piyasası Düzenleme Kurulunun 24/12/2026 Tarihli ve 15162, 15170, 15174, 15175, 15176, 15177, 15178, 15179, 15180, 15181, 15182, 15186 ve 15187 Sayılı Kararları",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
   {
    "day": "2026-12-27",
    "src": "IN_DGFT",
@@ -57,6 +29,34 @@
    "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
    "title": "Import of Pets",
    "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-1.htm",
+   "title": "–– Özyeğin Üniversitesi Yabancı Diller Yüksekokulu İngilizce Hazırlık Programı Eğitim ve Öğretim Yönetmeliği",
+   "reason": "out_of_scope:命中非出海题材或个案排除词"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-2.htm",
+   "title": "–– Sivas Bilim ve Teknoloji Üniversitesi Alaşım Geliştirme ve Eklemeli İmalat Uygulama ve Araştırma Merkezi Yönetmeliği",
+   "reason": "out_of_scope:命中非出海题材或个案排除词"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-3.pdf",
+   "title": "–– Enerji Piyasası Düzenleme Kurulunun 17/12/2026 Tarihli ve 15143 (1-227) Sayılı Kararları",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-27",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261227-4.pdf",
+   "title": "–– Enerji Piyasası Düzenleme Kurulunun 24/12/2026 Tarihli ve 15162, 15170, 15174, 15175, 15176, 15177, 15178, 15179, 15180, 15181, 15182, 15186 ve 15187 Sayılı Kararları",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
    "day": "2026-12-27",
