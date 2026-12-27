@@ -79,14 +79,23 @@ AUTO_SOURCES = [
         "date_re": r"t(\d{8})_\d+\.htm", "date_fmt": "%Y%m%d",
         "role": "home", "max_items": 30,
     },
-    # EUR-Lex 正文页对自动 GET 统一返回 202（JS 挑战），不读正文就不入库；
-    # 保留 CELLAR SPARQL 发现能力，等官方可读正文链路恢复后把 enabled 改回 True。
+    # EUR-Lex 正文页对自动 GET 统一返回 202（JS 挑战），所以正文走 Cellar 的资源直链
+    # publications.europa.eu/resource/celex/<CELEX>（返回 XML/HTML，不经过 JS 挑战页）。
+    # 元数据仍由 SPARQL 发现，正文必须实测可读才入库，读不到就进 held，不拿元数据冒充正文。
     {
         "id": "EU_CELLAR", "jur": "EU", "country": "欧盟", "lang": "en",
-        "kind": "sparql", "enabled": False,
+        "kind": "sparql",
         "index_url": "https://publications.europa.eu/webapi/rdf/sparql",
         "domains": ("publications.europa.eu", "eur-lex.europa.eu", "data.europa.eu"),
         "role": "dest", "max_items": 60,
+    },
+    {
+        "id": "UK_LEG", "jur": "UK", "country": "英国", "lang": "en",
+        "kind": "feed", "index_url": "https://www.legislation.gov.uk/new/data.feed",
+        "domains": ("legislation.gov.uk",),
+        "link_re": r"https://www\.legislation\.gov\.uk/(?:uksi|ukpga|ukcm|ukla|wsi|ssi|nisr|eur|asp|anaw)/\d{4}/",
+        "date_re": r"(20\d{2}-\d{2}-\d{2})", "date_fmt": "%Y-%m-%d",
+        "role": "dest", "max_items": 50,
     },
     {
         "id": "ES_BOE", "jur": "ES", "country": "西班牙", "lang": "es",
@@ -173,6 +182,22 @@ KW_OUT = [
     "módulo de almacenamiento por baterías", "instalación fotovoltaica",
     "planta solar", "mw de potencia", "banco de españa", "política monetaria",
     "resolución de ", "convocatorias y bases", "ayudas a proyectos",
+]
+
+# 硬排除：命中即拒，无论标题里有没有贸易词。这些题材与「3C 出海义务」没有任何对应关系。
+# KW_OUT 里剩下的（财政、预算、会计、统计报表…）算软词：只拦「标题也没有贸易/3C 证据」的条目，
+# 否则「财政部、海关总署、税务总局关于调整消费税征收环节的公告」这类真正相关的文件会被误杀。
+KW_OUT_HARD = [
+    "大学", "学院", "学生", "öğrenci", "üniversite", "yüksekokul", "universite",
+    "招标公告", "招标", "中标", "人事", "任免", "职称", "彩票", "养老", "社保",
+    "医疗", "扶贫", "帮扶", "三峡", "公务员", "事业单位", "档案", "保密教育",
+    "aquaculture", "fishery", "fisheries", "livestock", "veterinary", "seed",
+    "pharmaceutical", "medical device", "tobacco", "alcohol", "foodstuff",
+    "agricultural", "fertilizer", "pesticide", "animal", "plant health", "epidem",
+    "pension", "mortgage", "housing", "school", "tribal", "election",
+    "discapacidad", "estatuto", "funcionario", "subvención", "sanidad animal",
+    "pruebas de selección", "convocatoria", "nombramiento", "catedrático",
+    "universidad", "vigilante de seguridad", "aseguradora", "seguros y reaseguros",
 ]
 
 # 普遍适用法规题名信号（个案许可/项目核准一律不入库）
@@ -434,6 +459,39 @@ def extract_date(s, src):
     return norm_date("".join(g), src.get("date_fmt", "%Y-%m-%d"))
 
 
+def discover_feed(src, since):
+    """官方 Atom/RSS 新法列表：从 <entry>/<item> 里取标题、直链、日期。"""
+    status, raw, final = get(src["index_url"], timeout=25)
+    if status != 200:
+        return []
+    page = raw.decode("utf-8", "ignore")
+    pat = re.compile(src["link_re"], re.I)
+    out, seen = [], set()
+    for m in re.finditer(r"(?is)<(entry|item)\b.*?</\1>", page):
+        blk = m.group(0)
+        hm = re.search(r"""<link[^>]*href=["']([^"']+)["']""", blk, re.I) or \
+             re.search(r"<link>(.{1,400}?)</link>", blk, re.I)
+        tm = re.search(r"(?is)<title[^>]*>(.{1,400}?)</title>", blk)
+        dm = re.search(r"(?is)<(?:updated|published|dc:date|pubDate)>(.{1,60}?)<", blk)
+        if not hm:
+            continue
+        url = urllib.parse.urljoin(final, html_lib.unescape(hm.group(1)).strip())
+        if url in seen or not pat.search(url) or not official_host(url, src["domains"]):
+            continue
+        seen.add(url)
+        title = clean(re.sub(r"<[^>]+>", " ", html_lib.unescape(tm.group(1)))) if tm else ""
+        if not title:
+            continue
+        d = norm_date((dm.group(1) or "")[:10]) if dm else None
+        d = d or extract_date(url, src)
+        if d and d < since:
+            continue
+        out.append({"url": url, "title": title, "date_hint": d, "context": title})
+        if len(out) >= src.get("max_items", 40):
+            break
+    return out
+
+
 def discover_html(src, since):
     """从官方索引页提取候选条目 {url, title, date_hint}。"""
     status, raw, final = get(src["index_url"], timeout=25)
@@ -492,15 +550,14 @@ def discover_cellar(src, since):
             continue
         seen.add(title)
         eli = (b.get("eli") or {}).get("value", "")
-        # ELI 直达官方原文（data.europa.eu/eli/...），文号可回溯 CELEX
-        doc_url = eli.replace("http://data.europa.eu/eli/", "https://eur-lex.europa.eu/eli/")
-        if not doc_url.startswith("https://eur-lex.europa.eu/eli/"):
-            doc_url = "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:" + celex
+        # 正文走 Cellar 资源直链（XML/HTML，无 JS 挑战）；ELI 只作备选
+        doc_url = "https://publications.europa.eu/resource/celex/" + celex
+        eli_hit = eli.replace("http://data.europa.eu/eli/", "https://eur-lex.europa.eu/eli/")
         out.append({
             "url": doc_url, "title": title,
             "date_hint": (b.get("created") or {}).get("value", "")[:10],
             "eif": (b.get("eif") or {}).get("value", "")[:10] or None,
-            "docno": celex, "context": title,
+            "docno": celex, "context": title, "alt_url": eli_hit,
         })
         if len(out) >= src.get("max_items", 60):
             break
@@ -585,8 +642,13 @@ def compile_rule(cand, body, src, known, fam_set):
     head = (title + " " + re.sub(r"\s+", " ", body or "")[:1600]).strip()
     text = (title + " " + (body or "")).strip()
 
-    if has(title[:600], KW_OUT) or has(head[:1200], ["招标公告", "招标", "中标", "任免", "职称"]):
-        return None, "out_of_scope:命中非出海题材或个案排除词"
+    if has(title[:600], KW_OUT_HARD):
+        return None, "out_of_scope:命中硬排除题材"
+    if has(head[:1200], ["招标公告", "招标", "中标", "任免", "职称"]):
+        return None, "out_of_scope:命中个案排除词"
+    # 软排除词（财政/预算/会计/统计…）只在标题既无贸易/管制词、也无 3C 产品词时才生效
+    if has(title[:600], KW_OUT) and not (has(title, STRONG_TITLE_KW) or has(title, KW_3C)):
+        return None, "out_of_scope:命中非出海题材且标题无贸易/3C证据"
     if not has(title.lower(), GENERAL_ACT_TITLE):
         return None, "case_by_case:标题非普遍适用法规题名"
     k3_title = has(title, KW_3C)
@@ -674,7 +736,11 @@ def compile_rule(cand, body, src, known, fam_set):
     if not fam and src["jur"] == "EU" and "欧盟法规" in known.get("families", set()):
         fam = "欧盟法规"
     if not fam:
-        fam = "AUTO_%s_%s" % (src["jur"], dim)
+        # 一部法规一条族：有文号用文号，没有就用标题归一化后的哈希。
+        # 以前按「法域+维度」建族（AUTO-TR-D1），同国同维度的十几部不同法规被算成一族、
+        # 只按最高一条计分，其余条目入了库却不进分（2026-12-27 修正）。
+        key2 = (symbol or re.sub(r"[^0-9a-z\u4e00-\u9fa5]+", "", title.lower())[:48] or cand["url"])
+        fam = "AUTO-%s-%s" % (src["jur"], hashlib.sha1(key2.encode("utf-8")).hexdigest()[:8])
     if fam not in fam_set and fam not in known.get("families", set()):
         fam_set.add(fam)
 
@@ -691,12 +757,20 @@ def compile_rule(cand, body, src, known, fam_set):
         "立法正文" if date_basis == "legal" else "官方页面日期",
         (title[:180] or body[:180]), RUBRIC)
 
+    # 拟议规则/征求意见稿不是已生效义务，标 not-yet 交给 score 的生效日门控挡在当期计分外。
+    proposed = has(head[:1600], ["征求意见", "拟议", "草案", "proposed", "draft",
+                                "consultation", "taslak", "taslak metin", "proyecto de"])
+    if proposed or (eif and eif > today_str()):
+        status = "not-yet"
+    else:
+        status = "in-force"
+
     rule = {
         "id": rid, "name": ("%s · %s" % (jur_cn, title[:90])).strip(),
         "jur": src["jur"], "country": jur_cn, "dim": dim, "action": action,
         "severity": sev, "basis": basis, "obligation": obligation_zh,
         "source": cand["url"], "source_level": "direct",
-        "effective_from": eif, "status": "not-yet" if (eif and eif > today_str()) else "in-force",
+        "effective_from": eif, "status": status,
         "review_days": 30, "family": fam, "date_basis": date_basis,
         "role": role, "cond": cond, "symbol": symbol,
         "published": pub, "title_orig": title[:300],
@@ -781,6 +855,8 @@ def main():
                 cands = discover_cellar(src_run, since)
             elif src["kind"] == "boe":
                 cands = discover_boe(src_run, since)
+            elif src["kind"] == "feed":
+                cands = discover_feed(src_run, since)
             else:
                 cands = discover_html(src_run, since)
         except Exception as e:
@@ -788,12 +864,10 @@ def main():
             print("  ! %-12s 发现失败：%s" % (src["id"], str(e)[:120]))
             continue
         n_ok = 0
+        # 已在库里/已见过的候选不再写 held：它们不是「没过闸门」，而是「无需再收」，
+        # 天天写一条 duplicate_existing 会把真正的拦截原因淹掉。
         to_fetch = [c for c in cands
                     if c["url"] not in existing_urls and clean(c["title"])[:80] not in existing_titles]
-        for c in cands:
-            if c not in to_fetch:
-                held_today.append({"day": day, "src": src["id"], "url": c["url"],
-                                   "title": c["title"][:220], "reason": "duplicate_existing"})
         with ThreadPoolExecutor(max_workers=6) as ex:
             fetched = list(ex.map(lambda c: fetch_cand(c, src), to_fetch))
         for c, st, raw, final, err in fetched:

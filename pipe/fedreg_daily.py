@@ -23,6 +23,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -354,11 +355,29 @@ def main():
             sym = "%s 等 %d 件" % (m["symbol"], m["n_pieces"])
         uid = "FR-%s" % (m["docs"][0] if m["n_pieces"] == 1 else "P-" + m["docs"][0])
         low = (m["title"] + " " + m["abstract"]).lower()
-        fam = next((v for k2, v in fam_hints if k2 in low), "FEDREG-%s-%s" % (m["jur"], m["dim"]))
+        # 族按「一部法规一条族」细分：先认语义族（实体清单/301/232/低值货物等），
+        # 认不到就用文件号建独立族。以前按「机构+维度」建族（FEDREG-US-D1），
+        # 同机构同维度的十几部不同法规被算成一族、只按最高一条计分，
+        # 其余条目入了库却不进分（2026-12-27 修正）。
+        fam = next((v for k2, v in fam_hints if k2 in low), None)
+        if not fam:
+            fam = "FR-%s-%s" % (m["jur"], m["docs"][0])
         t_blob = (m["title"] + " " + m["abstract"]).lower()
         cond = any(w in t_blob for w in ("entity list", "covered list", "dual-use", "military",
                                          "nuclear", "threshold", "specified"))
         eif = m["effective_from"]
+        # 拟议规则/征求意见稿不是已生效义务：单列 not-yet，交给 score 的生效日门控挡在当期计分外。
+        # 以前一律标 in-force，导致「FCC Seeks Comment」「Request for Comments」这类程序文件被当成已生效计分。
+        proposed = any(w in t_blob for w in (
+            "proposed rule", "notice of proposed", "request for comments", "requests for comments",
+            "seeks comment", "seeking comment", "advance notice", "comment period",
+            "proposed determination", "public comments on"))
+        if eif and eif > time.strftime("%Y-%m-%d"):
+            status = "not-yet"
+        elif proposed:
+            status = "not-yet"
+        else:
+            status = "in-force"
         out.append({
             "id": uid, "uid": uid, "name": name,
             "title_en": m["title"], "symbol": sym,
@@ -371,7 +390,7 @@ def main():
             "source": m["source"], "effective_from": eif,
             "date_basis": "legal" if eif else "official-page",
             "distributed": m["published"],
-            "status": ("not-yet" if (eif and eif > time.strftime("%Y-%m-%d")) else "in-force"),
+            "status": status,
             "role": "dest", "cond": cond,
             "source_level": "direct", "severity_rubric": RUBRIC_TEXT,
             "scope_countries": ["美国"], "area": "", "auto": True,
@@ -411,14 +430,30 @@ def main():
     print("合计 %d 条（原始 %d 条） 维度：%s" % (len(out), len(rows), bydim))
     if write:
         p = os.path.join(ROOT, "data", "fedreg_rules.json")
+        # 累积库：旧条目按 id 保留、新抓的覆盖同名 id，滚动保留 730 天。
+        # 以前每次整文件重写当前抓取窗口（from 2026-09-01），条目一旦滑出窗口就从库里消失、
+        # 分数跟着回退，等于旧账不留（2026-12-27 修正）。
+        old = []
+        if os.path.exists(p):
+            try:
+                old = json.load(open(p, encoding="utf-8")).get("rules", [])
+            except Exception:
+                old = []
+        byid = {r["id"]: r for r in old if r.get("id")}
+        for r in out:
+            byid[r["id"]] = r
+        cutoff = (datetime.now() - timedelta(days=730)).strftime("%Y-%m-%d")
+        kept = [r for r in byid.values()
+                if (str(r.get("effective_from") or r.get("distributed") or ""))[:10] >= cutoff]
+        kept.sort(key=lambda r: ((r.get("distributed") or ""), (r.get("uid") or "")), reverse=True)
         with open(p, "w", encoding="utf-8") as f:
             json.dump({
                 "generated_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
                 "from": dfrom,
                 "agencies": {k: {"zh": v[2], "jur": v[0], "dim": v[1]} for k, v in AGENCIES.items()},
-                "count": len(out), "rules": out,
+                "count": len(kept), "rules": kept,
             }, f, ensure_ascii=False, indent=1)
-        print("已写 %s（%d 条）" % (p, len(out)))
+        print("已写 %s（本轮 %d 条，累积 %d 条）" % (p, len(out), len(kept)))
     return 0
 
 

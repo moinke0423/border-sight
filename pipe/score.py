@@ -181,7 +181,14 @@ def main():
     for h in comp["hits"]:
         r = rules_meta.get(h["rule"]) or {}
         ef = str(r.get("effective_from") or "")[:10]
+        st = (r.get("status") or "").strip().lower()
+        # 门控三档：
+        #   ① 有明确施行日且未到 → 待生效，不计分；
+        #   ② 没有施行日、但官方文件本身是征求意见稿/拟议规则（status=not-yet）→ 不计分；
+        #   ③ 已公布最终规则、官方页未载施行日 → 照旧计分，展示标「生效日待公布」。
         if ef and ef > day:
+            hits_future.append(h)
+        elif not ef and st in ("not-yet", "proposed"):
             hits_future.append(h)
         else:
             hits_active.append(h)

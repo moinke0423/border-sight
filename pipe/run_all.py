@@ -45,11 +45,12 @@ def main():
         t0 = time.time()
         m = importlib.import_module(mod)
         rc = m.main()
-        # 模块没显式 return 时拿到的是 None，按成功处理；
-        # 以前这里把 None 判成失败，但 raise SystemExit(None) 退出码仍是 0，
-        # 结果工作流以为跑通、照常提交抓取件，快照却没更新（2026-12-27 事故）。
+        # 模块必须显式 return 0。拿到 None 说明 main() 漏写返回，按失败处理：
+        # 以前把 None 当成功，等于把「模块自己没跑完」当成跑通，
+        # 抓了不写、算半截也能让工作流提交（2026-12-27 事故的根因）。
         if rc is None:
-            rc = 0
+            print("停在【%s】%s 的 main() 没有显式 return 0，按失败处理，不提交" % (name, mod))
+            return 1
         used = round(time.time() - t0, 1)
         if rc != 0:
             print("停在【%s】第 %s 步，返回码 %s，不提交" % (name, mod, rc))
