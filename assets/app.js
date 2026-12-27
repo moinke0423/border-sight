@@ -502,8 +502,14 @@ function tintDark(hex, w, base) {
     .map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
 }
 
-/* 单国填充色：地图、图例、排序条、雷达共用 bandOf 一套五档，
-   这里只管把档位色落成 fill/stroke 参数，不再和深底做加权混合。 */
+/* 各档地球面混合用的深底：与档位同色相，混出来是同色系的深色，不会红变黄 */
+const QBASE = {
+  极高: [21, 9, 9], 较高: [21, 14, 7], 中等: [21, 18, 6],
+  较低: [7, 22, 22], 极低: [6, 20, 15],
+};
+
+/* 单国填充色：档位判定只走 bandOf 一套五档（地图、图例、排序条、雷达同源），
+   质感按各档定制的深底做同色相混合，叠 0.42 透明面层 + 三层描边，保持沉厚玻璃 + 霓虹边。 */
 function mapFillOf(c, metric) {
   const mt = metric || "score";
   if (!c) return { f: "#0D191D", s: "#3B525C", so: .22, sw: .45, on: false };
@@ -512,9 +518,11 @@ function mapFillOf(c, metric) {
   if (v == null) return { f: "#0E1B20", s: "#405864", so: .24, sw: .45, on: false };
   const bd = bandOf(v);
   const nm = bd.name, col = bd.color;
-  const so = nm === "极高" ? 1 : nm === "较高" ? .95 : nm === "中等" ? .88 : .90;
+  const w = nm === "极高" ? .34 : nm === "较高" ? .28 : nm === "中等" ? .24 : .26;
+  const b0 = QBASE[nm] || [6, 25, 27];
+  const so = nm === "极高" ? 1 : nm === "较高" ? .95 : nm === "中等" ? .86 : .90;
   const sw = nm === "极高" ? 1.3 : nm === "较高" ? 1.2 : 1.1;
-  return { f: col, s: col, so: so, sw: sw, on: true, nm: nm };
+  return { f: tintDark(col, w, b0), s: col, so: so, sw: sw, on: true, nm: nm };
 }
 
 /* 换维度时只改属性、不重建 570 条路径：
@@ -536,7 +544,7 @@ function repaintMap(svg, metric) {
     const iso = el.dataset.iso;
     const k = mapFillOf(S.byIso[iso], metric);
     el.setAttribute("fill", k.f);
-    el.setAttribute("fill-opacity", ".52");
+    el.setAttribute("fill-opacity", ".66");
     el.setAttribute("stroke", k.s);
     el.setAttribute("stroke-opacity", String(k.so));
     el.setAttribute("data-sw", "w" + (SW[k.sw] || 1));
@@ -594,10 +602,6 @@ function mapHTML(opts) {
   }
 
   // 陆地：暗填充保色相，亮描边加三层光晕，让轮廓在深底上散出淡淡的光
-  const QBASE = {
-    极高: [21, 9, 9], 较高: [21, 14, 7], 中等: [21, 18, 6],
-    较低: [7, 22, 22], 极低: [6, 20, 15],
-  };
   const SW_CODE = { 0.45: 1, 1.1: 2, 1.2: 3, 1.3: 4 };
   const fillOf = (c) => mapFillOf(c, metric);
 
@@ -611,7 +615,7 @@ function mapHTML(opts) {
       g += '<path class="gl" data-sw="g1" data-gl="1" data-iso="' + iso3 + '" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-opacity=".085" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>' +
            '<path class="gl" data-sw="g2" data-gl="1" data-iso="' + iso3 + '" d="' + d + '" fill="none" stroke="' + k.s + '" stroke-opacity=".22" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>';
     }
-    g += '<path data-sw="w' + SW_CODE[k.sw] + '" d="' + d + '" fill="' + k.f + '" fill-opacity=".52" stroke="' + k.s +
+    g += '<path data-sw="w' + SW_CODE[k.sw] + '" d="' + d + '" fill="' + k.f + '" fill-opacity=".66" stroke="' + k.s +
       '" stroke-opacity="' + k.so + '" stroke-linecap="round" stroke-linejoin="round" data-iso="' + iso3 + '"' +
       (c ? ' data-c="' + esc(c.country) + '"' : "") + "/>";
   });
