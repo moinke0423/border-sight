@@ -61,15 +61,18 @@ async function jget(p) {
 
 async function boot() {
   try {
-    /* 首屏只发三个请求：合并包（快照+iso+点阵+品类+口径+健康+异动+历史）、地图几何、规则库。
-       国内直连 GitHub Pages 的瓶颈是每个请求固定几百毫秒起步的等待，而不是文件体积，
-       原来拆成十个文件要排队走两批连接，光排队就三四秒。合并包由管道每日重新生成，
-       取不到时自动退回逐个文件的老路径。 */
-    const [doc, rules] = await Promise.all([
-      jget("data/boot.json").catch(() => null),
-      jget("data/rules_meta.json"),
-    ]);
+    /* 首屏只发一个请求：合并包（快照 + iso + 点阵 + 品类 + 口径 + 健康 + 异动 + 历史 + 时间线种子）。
+       规则库与地图几何都在首屏画完之后再取：国内直连 GitHub Pages 每个请求固定等待几百毫秒，
+       全量规则库 89KB 往往要两三秒，让它挡在首屏前面最不划算。
+       取不到合并包时退回逐个文件的老路径。 */
+    const doc = await jget("data/boot.json").catch(() => null);
     const paths = null;
+    let rules;
+    if (doc && doc.snap) {
+      rules = { rules: (doc.tl || []).slice(), partial: true };
+    } else {
+      rules = { rules: (await jget("data/rules_meta.json")).rules, partial: true };
+    }
     let snap, dots, iso, prod, cfg, health, chg, hist;
     if (doc && doc.snap) {
       snap = doc.snap; dots = doc.dots || {}; iso = doc.iso || {}; prod = doc.prod || {};
@@ -82,6 +85,7 @@ async function boot() {
       ]);
     }
     Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg, hist });
+    S.rulesTotal = (doc && doc.n_rules) || 0;
   } catch (e) {
     document.querySelector(".views").innerHTML =
       '<div class="card"><div class="empty">数据文件未能载入：' + esc(e.message) +
@@ -103,6 +107,9 @@ async function boot() {
 
   S.ruleMap = {};
   S.rules.rules.forEach((r) => { S.ruleMap[r.id] = r; });
+  /* 规则总数由管道在合并包里给出（静态库 + 通报 + 公报，按 supersedes 去重后的条数），
+     首屏不必等全量规则库就能显示正确计数（boot 里已写入 S.rulesTotal）。 */
+  S.rulesBase = S.rules.rules.slice();
   /* 首屏只等上面这一批：快照、地图几何、规则库、健康与历史。
      命中明细（snap_hits，约 1.5MB）连同覆盖表、证据表、指标明细、跨源规则一起放后台取：
      地图和 KPI 先出来，用户点进详情页之前通常已经就位。 */
@@ -123,8 +130,9 @@ async function boot() {
   bindMapZoom();
   renderAll();
   route();
-  /* 几何请求在首屏画完之后立刻发出去，到了就补图，不等它 */
+  /* 几何与全量规则都在首屏画完之后立刻发出去，到了就补，不等它们 */
   ensurePaths();
+  ensureRules();
   document.body.dataset.boot = String(Math.round(performance.now()));
   window.addEventListener("hashchange", route);
 }
@@ -149,6 +157,50 @@ function ensureHits() {
   return HITS_LOADING;
 }
 
+/* 通报与公报条目并入规则列表：跨源去重——公报条目 supersedes 指向同一条法规的通报条，
+   通报那条不再显示，否则同一部法规会出现两条，看上去像重复记录。 */
+function mergeAutoRules() {
+  if (!S.rules) return;
+  const fdSup = new Set(((S.fed && S.fed.rules) || []).map((r) => r.supersedes || "").filter(Boolean));
+  const pool = ((S.eping && S.eping.rules) || [])
+    .filter((r) => !fdSup.has(r.id))
+    .map((r) => Object.assign({}, r, { auto: true }))
+    .concat(((S.fed && S.fed.rules) || []).map((r) => Object.assign({}, r, { auto: true })));
+  /* 幂等追加：已在规则表里的按 id 跳过，重复调用不会叠成两条 */
+  const add = pool.filter((r) => r && r.id && !S.ruleMap[r.id]);
+  if (add.length) {
+    S.rules.rules = S.rules.rules.concat(add);
+    add.forEach((r) => { S.ruleMap[r.id] = r; });
+  }
+  S.__autoMerged = true;
+  S.rulesTotal = S.rules.rules.length;
+}
+
+/* 全量规则库补位：首屏时间是拿种子先画的，这里把 579 条静态规则取回来，
+   连同已经到位的通报与公报一起合上，再整体重画一次。 */
+let RULES_LOADING = null;
+function ensureRules() {
+  if (S.rulesFull) return Promise.resolve();
+  if (RULES_LOADING) return RULES_LOADING;
+  RULES_LOADING = jget("data/rules_meta.json").then((rm) => {
+    S.rulesBase = (rm && rm.rules) || [];
+    S.rules = { rules: S.rulesBase.slice(), partial: false };
+    S.rulesFull = true;
+    S.ruleMap = {};
+    S.rules.rules.forEach((r) => { S.ruleMap[r.id] = r; });
+    S.__autoMerged = false;
+    mergeAutoRules();
+    S.rulesTotal = S.rules.rules.length;
+    RULES_LOADING = null;
+    reflowExtras();
+  }).catch(() => { RULES_LOADING = null; });
+  return RULES_LOADING;
+}
+/* 首屏各处显示「规则条数」的地方统一走这里，种子阶段也不会显示成 30 条 */
+function rulesCount() {
+  return S.rulesTotal || (S.rules && S.rules.rules ? S.rules.rules.length : 0);
+}
+
 /* 后台补数据：跨页明细。首屏画完再开始，别和首屏抢带宽。 */
 let EXTRAS_ONCE = false;
 async function loadExtras() {
@@ -170,24 +222,12 @@ async function loadExtras() {
     /* WTO 通报规则（每日自动累积）：并入规则列表与时间线，带 auto 标记。
        注意 effective_from 只放真正的生效日，绝不再拿分发日顶上——分发日只用来排序。 */
     S.eping = eping || null;
-    /* 跨源去重：公报条目 supersedes 指向同一条法规的通报条目，通报那条不再显示，
-       否则同一部法规会出现「通报 D1」与「公报 D2」两条，看上去像重复记录。 */
-    const fdSup = new Set(((fed && fed.rules) || []).map((r) => r.supersedes || "").filter(Boolean));
-    const epRules = ((eping && eping.rules) || [])
-      .filter((r) => !fdSup.has(r.id))
-      .map((r) => Object.assign({}, r, { auto: true }));
-    if (epRules.length) {
-      S.rules.rules = S.rules.rules.concat(epRules);
-      epRules.forEach((r) => { S.ruleMap[r.id] = r; });
-    }
     /* 美国联邦公报多维日更（BID/OFAC 不录，只收与 3C 出海有关、且能定维度的公告）：
        与通报规则同构，同样进列表与时间线，供 D2/D3/D4/D5/D6 有实物条目可看。 */
     S.fed = fed || null;
-    const fdRules = ((fed && fed.rules) || []).map((r) => Object.assign({}, r, { auto: true }));
-    if (fdRules.length) {
-      S.rules.rules = S.rules.rules.concat(fdRules);
-      fdRules.forEach((r) => { S.ruleMap[r.id] = r; });
-    }
+    /* 跨源去重：公报条目 supersedes 指向同一条法规的通报条目，通报那条不再显示，
+       否则同一部法规会出现「通报 D1」与「公报 D2」两条，看上去像重复记录。 */
+    mergeAutoRules();
     S.frw = frw || null;
     S.orig = orig || {};
     S.indMeta = (ind && ind.indicators) || {};
@@ -197,6 +237,7 @@ async function loadExtras() {
     S.flags = flg || {};
     /* 命中明细不在这里拉：首页用不到它（约 1.4MB），进国别页/企业页/报告时才按需取 */
   } catch (e) { /* 后台失败不挡首页 */ }
+  ensureRules();
   reflowExtras();
 }
 
@@ -237,7 +278,8 @@ function reflowExtras() {
   Object.keys(RENDERED).forEach((k) => { if (k !== p) delete RENDERED[k]; });
   if (p === "overview") {
     const badge = document.querySelector(".badge.b2");
-    if (badge && S.rules) badge.textContent = S.rules.rules.length + " 条";
+    if (badge && S.rules) badge.textContent = rulesCount() + " 条";
+
     reflowTimeline();
     patchMovesCard();
     refreshMapLabels();
@@ -1126,7 +1168,7 @@ function renderOverview() {
           '<div class="kpi-side">' + sparkline(hasSeries("coverage") ? ser("coverage") : [idx.n_total, idx.n_total], "#3FD9B0") + '</div></div>' +
         bar("#1F8F6E", "#8CF3DC", "#3FD9B0") + '</div>' +
 
-      '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + S.rules.rules.length + ' 条</span>' +
+      '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + rulesCount() + ' 条</span>' +
         '<span class="sp"></span>' + dlPlus("hits") + '</div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + hits + '</b><i class="u">条</i></div>' +

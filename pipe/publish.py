@@ -212,6 +212,26 @@ def main():
 
     # 首屏合并包：把首屏要用的几个小组件并成一个请求（前端取不到时仍可退回逐文件读取）
     boot = {"snap": snapshot}
+
+    # 首屏时间线种子与前 30 条：左列口径与页面一致（已生效取生效日、未生效取发布日），
+    # 倒序后取前 30 条，字段只留时间线用得到的，避免把 basis 长文本又塞回首屏。
+    day_iso = (snapshot.get("meta", {}).get("snapshot") or "").replace(".", "-")
+    base_rules = json.loads((DATA / "rules_meta.json").read_text(encoding="utf-8")).get("rules", [])
+    ep_file, fd_file = DATA / "eping_rules.json", DATA / "fedreg_rules.json"
+    ep_rules = json.loads(ep_file.read_text(encoding="utf-8")).get("rules", []) if ep_file.exists() else []
+    fd_rules = json.loads(fd_file.read_text(encoding="utf-8")).get("rules", []) if fd_file.exists() else []
+    sup = set(x.get("supersedes") for x in fd_rules if x.get("supersedes"))
+    boot["n_rules"] = len(base_rules) + len([x for x in ep_rules if x.get("id") not in sup]) + len(fd_rules)
+
+    def _sk(x):
+        eif = (x.get("effective_from") or "")[:10]
+        pub = (x.get("distributed") or x.get("published_at") or "")[:10]
+        return eif if (eif and eif <= day_iso) else pub
+
+    keep = ("id", "name", "jur", "dim", "severity", "effective_from", "distributed", "published_at",
+            "status", "source", "title_en", "symbol", "area", "uid")
+    boot["tl"] = [{k: r.get(k) for k in keep if r.get(k) is not None}
+                  for r in sorted(base_rules, key=_sk, reverse=True)[:30]]
     for fname, key in [("iso_map.json", "iso"), ("world_dots.json", "dots"), ("products.json", "prod"),
                        ("scoring_config.json", "cfg"), ("kpi_history.json", "hist")]:
         fp = DATA / fname
