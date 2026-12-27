@@ -74,9 +74,41 @@ def to_path(rings):
             segs.append(cur)
 
     out = []
-    for s in segs:
-        out.append("M" + "L".join("%g %g" % p for p in s) + "Z")
+    EPS = 0.35   # 图幅 1000 宽、屏幕约 900px，0.35 单位 ≈ 0.3px，抽稀后看不出差别
+    for sg in segs:
+        thin = rdp(sg, EPS)
+        # 抽稀不能把小岛抽没了：顶点不够撑一个面的，保留原始点列
+        sg = thin if len(thin) >= 3 else sg
+        if len(sg) < 3:
+            continue
+        out.append("M" + "L".join("%g %g" % p for p in sg) + "Z")
     return "".join(out)
+
+
+def rdp(pts, eps):
+    """Douglas-Peucker 抽稀：把偏离弦线不到 eps 的顶点丢掉。"""
+    if len(pts) < 3:
+        return pts
+    a, b = pts[0], pts[-1]
+    abx, aby = b[0] - a[0], b[1] - a[1]
+    ab2 = abx * abx + aby * aby
+    idx, dmax = -1, 0.0
+    for i in range(1, len(pts) - 1):
+        px, py = pts[i]
+        if ab2 == 0:
+            dx, dy = px - a[0], py - a[1]
+        else:
+            t = ((px - a[0]) * abx + (py - a[1]) * aby) / ab2
+            t = 0.0 if t < 0 else (1.0 if t > 1 else t)
+            dx, dy = px - (a[0] + t * abx), py - (a[1] + t * aby)
+        d = dx * dx + dy * dy
+        if d > dmax:
+            dmax, idx = d, i
+    if dmax > eps * eps and idx > 0:
+        left = rdp(pts[:idx + 1], eps)
+        right = rdp(pts[idx:], eps)
+        return left[:-1] + right
+    return [a, b]
 
 
 def main():
