@@ -48,7 +48,7 @@
     const sec = [];
     const h2 = (t, s) => {
       const t2 = String(t);
-      const mc = t2.match(/^(\d{2})\u3000(.+)$/);
+      const mc = t2.match(/^([\u4e00-\u9fa5]{1,3})\u3000(.+)$/);
       if (mc) return '<h2><span class="chn">' + mc[1] + '</span>' + mc[2] + (s ? '<span class="h2s">' + s + '</span>' : '') + '</h2>';
       const ms = t2.match(/^(\d+(?:\.\d+)+)\u3000(.+)$/);
       if (ms) return '<h3><span class="shn">' + ms[1] + '</span>' + ms[2] + (s ? '<span class="h3s">' + s + '</span>' : '') + '</h3>';
@@ -62,9 +62,9 @@
         "<td class='nc'><b>" + n + "</b></td><td class='nc mono'>" + (c || "—") + "</td><td class='sm'>" + memo + "</td></tr>";
     };
     sec.push({
-      lv: 1, no: "06", title: "企业应对方案",
+      lv: 1, no: "六", title: "企业应对方案",
       sub: "按风险形态生成动作，不是泛泛而谈的建议",
-      html: h2("06\u3000企业应对方案", "共 " + cards.length + " 类动作 · P0 " + nOf("P0") + " / P1 " + nOf("P1") + " / P2 " + nOf("P2")) +
+      html: h2("六\u3000企业应对方案", "共 " + cards.length + " 类动作 · P0 " + nOf("P0") + " / P1 " + nOf("P1") + " / P2 " + nOf("P2")) +
         '<p class="lead"><b>' + strat.k + "　" + strat.t + "</b>　" + strat.d + "</p>" +
         (nOf("P0") === 0 ? '<p class="sm"><b>本次没有 P0。</b>所选市场未触发禁限与清单类硬门槛，也没有 90 天内生效且分值 60 以上的规则，' +
           "动作集中在 P1 与 P2：属“守规”阶段，不必按止血节奏压缩排期。</p>" : "") +

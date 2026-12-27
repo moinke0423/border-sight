@@ -1,6 +1,6 @@
 /* 报告图表引擎 v2：以毫米为绘图单位（1 用户单位 = 1mm），纸面字体 2.0–2.5mm，横向图宽 182mm */
 (function () {
-  const MAC = (window.BS_MAC || { 极低: "#9CD3E8", 较低: "#8FD9BC", 中等: "#EBD37C", 较高: "#F4B183", 极高: "#EF9A9A" });
+  const MAC = (window.BS_MAC || { 极低: "#A3BFD0", 较低: "#93BFAF", 中等: "#D6C48A", 较高: "#DFA478", 极高: "#C9808A" });
   /* 与网页同一套阈值（window.BS_BAND = 平台 bandOf），只是换成白底可读的马卡龙色 */
   const BAND = (v) => (v == null ? "#9aa4a0" : (window.BS_BAND && MAC[window.BS_BAND(v).name]) ? MAC[window.BS_BAND(v).name] : "#9aa4a0");
   const DIMN = { D1: "贸易合规", D2: "地缘政治", D3: "出口管制", D4: "物流航运", D5: "合同法务", D6: "资本结算" };
@@ -45,46 +45,49 @@
       (wm * H / W).toFixed(1) + 'mm">' + g + "</svg>";
   }
 
-  /* 2) 横向条形（市场对比） */
+  /* 2) 横向条形（市场对比）：行高与条厚按纸面阅读重算，避免在 A4 上压成一条细线 */
   function hbar(items) {
-    const rowH = 4.9, top = 1, lw = 42, bw = 118, nw = 16;
+    const rowH = 9.6, top = 1.6, lw = 42, bw = 118, nw = 16;
     const W = lw + bw + nw + 6;
     let g = "";
     items.forEach((it, i) => {
       const y = top + i * rowH;
       const v = it.val == null ? 0 : Math.max(0, Math.min(100, it.val));
       const w = bw * v / 100;
-      g += '<text x="' + (lw - 2) + '" y="' + (y + 3.4).toFixed(1) + '" font-size="2.75" fill="' + INK + '" text-anchor="end" ' + F + ">" + it.label + "</text>";
-      g += '<rect x="' + lw + '" y="' + y + '" width="' + bw + '" height="2.6" fill="' + SOFT + '" rx=".7"/>';
-      if (w > 0) g += '<rect x="' + lw + '" y="' + y + '" width="' + w.toFixed(1) + '" height="2.6" fill="' + BAND(v) + '" rx=".7"/>';
-      g += '<text x="' + (lw + bw + 1.5) + '" y="' + (y + 3.4).toFixed(1) + '" font-size="2.9" font-weight="700" fill="' + BAND(v) + '" ' + F + ">" +
+      g += '<text x="' + (lw - 2.6) + '" y="' + (y + 5.6).toFixed(1) + '" font-size="3.15" fill="' + INK + '" text-anchor="end" ' + F + ">" + it.label + "</text>";
+      g += '<rect x="' + lw + '" y="' + (y + 1.5) + '" width="' + bw + '" height="4.6" fill="' + SOFT + '" rx="1.1"/>';
+      if (w > 0) g += '<rect x="' + lw + '" y="' + (y + 1.5) + '" width="' + w.toFixed(1) + '" height="4.6" fill="' + BAND(v) + '" rx="1.1" fill-opacity=".95"/>';
+      if (w > 0) g += '<rect x="' + lw + '" y="' + (y + 1.5) + '" width="' + w.toFixed(1) + '" height="1.1" fill="#ffffff" fill-opacity=".28" rx=".5"/>';
+      g += '<text x="' + (lw + bw + 2.2) + '" y="' + (y + 5.8).toFixed(1) + '" font-size="3.5" font-weight="700" fill="' + BAND(v) + '" ' + F + ">" +
         (it.val == null ? "—" : it.val) + "</text>";
     });
-    const h = top + items.length * rowH + 1.5;
+    const h = top + items.length * rowH + 1.6;
     return '<svg viewBox="0 0 ' + W + " " + h + '" preserveAspectRatio="none" style="width:100%;height:' + h + 'mm">' + g + "</svg>";
   }
 
-  /* 3) 六维热力矩阵 */
+  /* 3) 六维热力矩阵：格高按纸面重算，整幅按 182mm 等比铺满不横向拉伸 */
   function heat(rows) {
-    const cw = 21, rh = 6.2, lw = 40, top = 5.4;
-    const W = lw + cw * 6, H = top + rows.length * rh + 1;
+    const lw = 40, cw = 23.6, rh = 12.4, top = 6.4;
+    const W = lw + cw * 6, H = top + rows.length * rh + 1.6;
     let g = "";
     ["D1", "D2", "D3", "D4", "D5", "D6"].forEach((k, i) => {
-      g += '<text x="' + (lw + cw * i + cw / 2) + '" y="' + (top - 1.6) + '" font-size="2.45" fill="' + MUTE + '" text-anchor="middle" ' + F + ">" + k + " " + DIMN[k] + "</text>";
+      g += '<text x="' + (lw + cw * i + cw / 2) + '" y="' + (top - 2.1) + '" font-size="2.8" fill="' + MUTE + '" text-anchor="middle" ' + F + ">" + k + " " + DIMN[k] + "</text>";
     });
     rows.forEach((r, i) => {
       const y = top + i * rh;
-      g += '<text x="' + (lw - 2) + '" y="' + (y + 3.9).toFixed(1) + '" font-size="2.6" fill="' + INK + '" text-anchor="end" ' + F + ">" + r.label + "</text>";
+      g += '<text x="' + (lw - 2.6).toFixed(1) + '" y="' + (y + rh / 2 + 1.2).toFixed(1) + '" font-size="3.1" fill="' + INK + '" text-anchor="end" ' + F + ">" + r.label + "</text>";
       ["D1", "D2", "D3", "D4", "D5", "D6"].forEach((k, j) => {
         const v = r.dm[k];
         const x = lw + cw * j;
-        g += '<rect x="' + (x + .3) + '" y="' + (y + .3) + '" width="' + (cw - .8) + '" height="' + (rh - .8) + '" fill="' + (v == null ? "#f2f5f4" : BAND(v)) +
-          '" fill-opacity="' + (v == null ? "1" : (v >= 80 ? ".84" : v >= 60 ? ".7" : v >= 40 ? ".56" : ".44")) + '" rx=".5"/>';
-        g += '<text x="' + (x + cw / 2) + '" y="' + (y + 3.9).toFixed(1) + '" font-size="2.6" fill="' + (v == null ? MUTE : "#22312e") +
-          '" text-anchor="middle" font-weight="600" ' + F + ">" + (v == null ? "—" : Math.round(v)) + "</text>";
+        const bh = rh - 3.4;
+        g += '<rect x="' + (x + .5) + '" y="' + (y + 1.0) + '" width="' + (cw - 1.1) + '" height="' + bh + '" fill="' + (v == null ? "#f2f5f4" : BAND(v)) +
+          '" fill-opacity="' + (v == null ? "1" : "1") + '" rx="1.2"/>';
+        g += '<rect x="' + (x + .5) + '" y="' + (y + 1.0) + '" width="' + (cw - 1.1) + '" height="1.4" fill="#ffffff" fill-opacity=".26" rx=".7"/>';
+        g += '<text x="' + (x + cw / 2) + '" y="' + (y + 1.0 + bh / 2 + 1.5).toFixed(1) + '" font-size="3.3" fill="' + (v == null ? MUTE : "#22312e") +
+          '" text-anchor="middle" font-weight="700" ' + F + ">" + (v == null ? "—" : Math.round(v)) + "</text>";
       });
     });
-    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" style="width:100%;height:' + H + 'mm">' + g + "</svg>";
+    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" style="width:100%;height:' + H + 'mm">' + g + "</svg>";
   }
 
   /* 4) 分档构成条 */

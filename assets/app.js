@@ -623,7 +623,7 @@ const BAND_NAME = ["极低", "较低", "中等", "较高", "极高"];
 const BAND_COLOR = { 极低: "#2FC49B", 较低: "#40E0B0", 中等: "#EFD04E", 较高: "#F0A030", 极高: "#F26050" };
 const BAND_MUTE = "#3A4E5C";
 /* 纸面（报告 A4）用的同色相低饱和版本：网页是深底亮色，纸面是白底马卡龙 */
-const BAND_MAC = { 极低: "#9CD3E8", 较低: "#8FD9BC", 中等: "#EBD37C", 较高: "#F4B183", 极高: "#EF9A9A" };
+const BAND_MAC = { 极低: "#A3BFD0", 较低: "#93BFAF", 中等: "#D6C48A", 较高: "#DFA478", 极高: "#C9808A" };
 let CUTS = null;
 
 function cutList() {
@@ -682,8 +682,7 @@ function bindMap(root) {
     if (!c) {
       /* 没匹配到关境的陆地也要有话说：否则放大后只看到一块不上色的空白（图3 那片） */
       if (cur !== "!" + iso) {
-        tp.innerHTML = "<b>" + esc(iso || "该区域") + "</b><br><span class='tipw'>这块陆地没有匹配到 191 个关境中的任何一国，" +
-          "所以不参与分档填色与排名：多为属地、争议区、极小块飞地，或只有轮廓没有独立评估数据。</span>";
+        tp.innerHTML = "<b>" + esc(iso || "该区域") + "</b><br><span class='tipw'>未匹配 191 个关境，不参与分档与排名。</span>";
         cur = "!" + iso;
       }
     } else if (cur !== c.country) {
@@ -2977,22 +2976,30 @@ function renderMethod() {
         "</td><td class='muted'>" + DIM[k].e + "</td></tr>").join("") +
       "</tbody></table>" +
       '<div class="card-h" style="margin-top:10px"><b>五档区间</b><span>BANDS</span></div>' +
-      '<table class="tb"><thead><tr><th>档位</th><th>区间</th><th>色值</th></tr></thead><tbody>' +
-      S.cfg.bands.map((b) => "<tr><td><b style='color:" + b.color + "'>" + b.name + "</b></td><td class='mono'>" +
-        b.lo + "–" + b.hi + "</td><td class='mono muted'><i class='swatch' style='background:" + b.color +
-        ";box-shadow:0 0 8px " + b.color + "'></i>" + b.color + "</td></tr>").join("") +
-      "</tbody></table>" +
-      '<div class="note" style="margin-top:7px">评分、榜单与国别页的档位一律用上表的绝对区间。' +
-      "封面地图另按当期分位切档，只影响配色，不改分数；两套口径的档位名称一致、切点不同，地图页图例给出当期真实区间。</div>" +
+      (function () {
+        const q = cutList();
+        if (!q) return '<div class="empty">快照未加载，区间待出。</div>';
+        const rows = [["极低", null, q.c1], ["较低", q.c1, q.c2], ["中等", q.c2, q.c3], ["较高", q.c3, q.c4], ["极高", q.c4, null]];
+        return '<table class="tb"><thead><tr><th>档位</th><th>区间（当期分位）</th><th>关境数</th><th>色值</th></tr></thead><tbody>' +
+          rows.map((r, i) => {
+            const n = S.snap.countries.filter((c) => c.score != null && bandOf(c.score).name === r[0]).length;
+            const txt = r[1] == null ? "≤ " + num(r[2]) : r[2] == null ? "> " + num(r[1]) : num(r[1]) + " – " + num(r[2]);
+            return "<tr><td><b style='color:" + BAND_COLOR[r[0]] + "'>" + r[0] + "</b></td><td class='mono'>" + txt +
+              "</td><td class='mono'>" + n + "</td><td class='mono muted'><i class='swatch' style='background:" +
+              BAND_COLOR[r[0]] + ";box-shadow:0 0 8px " + BAND_COLOR[r[0]] + "'></i>" + BAND_COLOR[r[0]] + "</td></tr>";
+          }).join("") + "</tbody></table>";
+      })() +
+      '<div class="note" style="margin-top:7px">五档按当期 191 个关境的分值分位切：15% / 35% / 65% / 85% 四个切点，' +
+      "区间随每日快照移动。评分、榜单、国别页、报告与树图用的是同一组切点，图例随时给出当期真实区间。</div>" +
       "</div>" +
 
       '<div class="card"><div class="card-h"><b>二十四项二级指标</b><span>INDICATORS</span><span class="sp"></span>' +
         '<span class="nh">六维 · 24 项 · 源与切点详见数据页</span></div>' +
-      '<div class="ind2">' + [0, 1].map((k) =>
-        '<table class="tb"><thead><tr><th>编号</th><th>指标</th><th>维</th><th>切点</th></tr></thead><tbody>' +
-        ind.slice(k * 12, k * 12 + 12).map((i) => "<tr><td class='mono'>" + esc(i.id) + "</td><td><b>" + esc(i.name) +
-          "</b></td><td>" + esc(i.dim) + "</td><td class='muted'>" + esc(i.cut || "—") + "</td></tr>").join("") +
-        "</tbody></table>").join("") + "</div></div>" +
+      '<table class="tb ind1"><thead><tr><th>编号</th><th>指标</th><th>维</th><th>切点</th><th>来源与口径</th></tr></thead><tbody>' +
+      ind.map((i) => "<tr><td class='mono'>" + esc(i.id) + "</td><td><b>" + esc(i.name) +
+        "</b></td><td>" + esc(i.dim) + "</td><td class='muted'>" + esc(i.cut || "—") +
+        "</td><td class='muted'>" + esc(i.src || i.source || "见数据页") + "</td></tr>").join("") +
+      "</tbody></table></div>" +
     "</div>" +
 
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>维度边界与分值口径</b><span>TAXONOMY</span><span class="sp"></span>' +

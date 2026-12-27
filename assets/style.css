@@ -257,11 +257,15 @@ b, strong { font-weight: 600; }
   margin: 0 1px 0 -2px;
 }
 .top-brand .en {
-  font-size: 11.5px;
-  font-weight: 500;
-  letter-spacing: 7px;
-  color: #8FB4AF;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 6.4px;
   text-transform: uppercase;
+  background: linear-gradient(180deg, #F4FFFC 0%, #A6F5E0 46%, #4FC3A8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 11px rgba(110, 240, 205, .48)) drop-shadow(0 0 2px rgba(200, 255, 244, .32));
 }
 .top-brand u {
   width: 1px;
@@ -272,21 +276,21 @@ b, strong { font-weight: 600; }
 }
 .top-brand em {
   font-style: normal;
-  font-size: 11px;
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: .8px;
-  padding: 3px 8px;
-  border-radius: 6px;
+  padding: 4px 10px;
+  border-radius: 7px;
   color: #6CF0CC;
   border: 1px solid rgba(63, 217, 176, .45);
   background: rgba(63, 217, 176, .10);
   box-shadow: 0 0 14px rgba(63, 217, 176, .20), inset 0 0 10px rgba(63, 217, 176, .08);
 }
 .top-brand .sub {
-  font-size: 12px;
-  letter-spacing: .6px;
-  color: #E2F4F0;
-  text-shadow: 0 0 16px rgba(140, 243, 220, .16);
+  font-size: 14px;
+  letter-spacing: .4px;
+  color: #EAFCF7;
+  text-shadow: 0 0 13px rgba(140, 243, 220, .34), 0 0 2px rgba(255, 255, 255, .22);
 }
 
 .top-meta {
@@ -1047,6 +1051,13 @@ b, strong { font-weight: 600; }
 .ind2 .tb td:nth-child(1) { width: 42px; }
 .ind2 .tb td:nth-child(3) { width: 26px; }
 
+/* 指标表整宽单栏（v5.37）：24 行一次读全，同时把方法页右列的高度填满 */
+.ind1 { width: 100%; }
+.ind1 th:nth-child(1), .ind1 td:nth-child(1) { width: 46px; }
+.ind1 th:nth-child(3), .ind1 td:nth-child(3) { width: 34px; }
+.ind1 th:nth-child(4), .ind1 td:nth-child(4) { width: 22%; }
+.ind1 th:nth-child(5), .ind1 td:nth-child(5) { width: 27%; font-size: 9.5px; }
+
 /* ── 检索页空态 ── */
 .sr-idle { padding: 26px 4px 12px; text-align: center; }
 .sr-tip { font-size: 10.5px; color: var(--mute); margin-bottom: 13px; letter-spacing: .9px; }
@@ -1162,7 +1173,7 @@ b, strong { font-weight: 600; }
 .sr-item .meta { font-size: 11px; color: var(--mute); display: flex; gap: 10px; flex-wrap: wrap; }
 
 /* ── 方法页 ── */
-.mt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.mt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; align-items: start; }
 .note { font-size: 11px; color: var(--dim); line-height: 1.8; }
 .note b { color: var(--txt); }
 .note ul { margin: 6px 0; padding-left: 16px; }
@@ -1750,13 +1761,13 @@ b, strong { font-weight: 600; }
   transition: background var(--t) var(--ease), border-color var(--t) var(--ease);
 }
 .rep-toc-i:hover { background: rgba(140, 243, 220, .07); border-color: rgba(140, 243, 220, .18); }
-.rep-toc-i u { font-family: var(--mono); font-size: 9px; color: var(--mute); text-decoration: none; min-width: 26px; flex: 0 0 26px; white-space: nowrap; }
-.rep-toc-i b { font-size: 11.5px; color: var(--txt); font-weight: 500; }
-.rep-toc-i.lv0 u { opacity: .45; }
-.rep-toc-i.lv0 b { font-size: 10.5px; color: var(--mute); font-weight: 400; }
+.rep-toc-i u { font-family: var(--mono); font-size: 11.5px; color: #7FE3C9; text-decoration: none; min-width: 30px; flex: 0 0 30px; white-space: nowrap; font-weight: 600; }
+.rep-toc-i b { font-size: 13px; color: #E8FBF6; font-weight: 500; }
+.rep-toc-i.lv0 u { opacity: 1; color: #7FE3C9; }
+.rep-toc-i.lv0 b { font-size: 12.5px; color: #BEE5DA; font-weight: 400; }
 .rep-toc-i.lv2 { padding-left: 20px; }
-.rep-toc-i.lv2 u { font-size: 8.5px; }
-.rep-toc-i.lv2 b { font-size: 10.5px; color: rgba(207, 239, 230, .78); font-weight: 400; }
+.rep-toc-i.lv2 u { font-size: 10.5px; color: #9FD9C8; }
+.rep-toc-i.lv2 b { font-size: 11.5px; color: #CDEDE3; font-weight: 400; }
 .rep-toc-i.on { background: rgba(140, 243, 220, .10); border-color: rgba(140, 243, 220, .24); }
 .rep-paper { padding: 0; overflow: hidden; }
 .rep-paper .card-h { position: relative; z-index: 1; padding: 10px 12px 8px; background: rgba(6, 14, 16, .92);
