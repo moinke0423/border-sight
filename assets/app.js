@@ -25,13 +25,16 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": 
 const num = (v, d) => (v == null || isNaN(v) ? "—" : Number(v).toFixed(d == null ? 1 : d));
 const bandColor = (b) => (b && b.color) || "#2BB88F";
 
-function flagImg(name) {
+function flagImg(name, eager) {
   const a3 = (S.iso || {})[name] || "";
   const a2 = (S.flags || {})[a3] || "";
   if (!a2) return '<span class="flag"></span>';
-  /* 本地矢量旗优先，CDN 只作回退；两者都取不到时留一块暗色占位，不显示破图 */
+  /* 本地矢量旗优先，CDN 只作回退；两者都取不到时留一块暗色占位，不显示破图。
+     第一屏露出来的几行用 eager 直接加载（否则要等滚动才「解锁」，第一眼是一排灰块）；
+     其余仍按 lazy 滚到再取。 */
   return '<img class="flag" src="assets/flags/' + a2 + '.svg" data-fb="https://flagcdn.com/w40/' +
-    a2 + '.png" alt="" loading="lazy">';
+    a2 + '.png" alt="" loading="' + (eager ? "eager" : "lazy") + '"' +
+    (eager ? ' fetchpriority="high"' : "") + ">";
 }
 
 /* 国旗兜底：先换 CDN，再换占位。捕获阶段监听，动态插入的 img 也能接住 */
@@ -73,18 +76,20 @@ async function boot() {
     } else {
       rules = { rules: (await jget("data/rules_meta.json")).rules, partial: true };
     }
-    let snap, dots, iso, prod, cfg, health, chg, hist;
+    let snap, dots, iso, prod, cfg, health, chg, hist, flags;
     if (doc && doc.snap) {
       snap = doc.snap; dots = doc.dots || {}; iso = doc.iso || {}; prod = doc.prod || {};
       cfg = doc.cfg || {}; health = doc.health || {}; chg = doc.chg || {}; hist = doc.hist || { points: [] };
+      flags = doc.flags || {};
     } else {
       [snap, dots, iso, prod, cfg, health, chg, hist] = await Promise.all([
         jget("data/snapshot.json"), jget("data/world_dots.json"), jget("data/iso_map.json"),
         jget("data/products.json"), jget("data/scoring_config.json"), jget("data/health.json"),
         jget("data/changelog.json"), jget("data/kpi_history.json").catch(() => ({ points: [] })),
+        jget("data/flag_map.json").catch(() => ({})),
       ]);
     }
-    Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg, hist });
+    Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg, hist, flags: flags || {} });
     S.rulesTotal = (doc && doc.n_rules) || 0;
   } catch (e) {
     document.querySelector(".views").innerHTML =
@@ -235,6 +240,7 @@ async function loadExtras() {
     S.measures = meas || {};
     S.evidence = evd || null;
     S.flags = flg || {};
+    repaintRankFlags();
     /* 命中明细不在这里拉：首页用不到它（约 1.4MB），进国别页/企业页/报告时才按需取 */
   } catch (e) { /* 后台失败不挡首页 */ }
   ensureRules();
@@ -1261,12 +1267,13 @@ function mountRank(box, list) {
   const nodes = [];
   let lastA = -1, raf = 0;
 
+  let eagerN = 8;   /* 第一屏露出来的行数，随容器高度更新 */
   const build = (n, c, i) => {
-    const key = i + "|" + c.country;
+    const key = i + "|" + c.country + "|" + (S.flags && S.flags.IRN ? "f" : "-");
     if (n._k === key) return;
     n._k = key;
     n.dataset.c = c.country;
-    n.innerHTML = "<u>" + (i + 1 < 10 ? "0" + (i + 1) : i + 1) + "</u>" + flagImg(c.country) +
+    n.innerHTML = "<u>" + (i + 1 < 10 ? "0" + (i + 1) : i + 1) + "</u>" + flagImg(c.country, i < eagerN) +
       "<span>" + esc(c.country) + "</span>" +
       '<span class="bar"><div style="width:' + num(c.score) + "%;background:linear-gradient(90deg," +
       bandColor(c.band) + ",rgba(255,255,255,.32));color:" + bandColor(c.band) + '"></div></span>' +
@@ -1286,6 +1293,7 @@ function mountRank(box, list) {
   const paint = () => {
     raf = 0;
     const h = box.clientHeight || 200;
+    eagerN = Math.max(7, Math.ceil(h / RANK_ROW) + 1);
     const need = Math.ceil(h / RANK_ROW) + 6;
     ensure(need);
     const a = Math.max(0, Math.floor(box.scrollTop / RANK_ROW) - 2);
@@ -1329,9 +1337,18 @@ function mountRank(box, list) {
     if (el && el.dataset.c) location.hash = "#country/" + encodeURIComponent(el.dataset.c);
   });
   attachScrollbar(box);
+  box._repaint = () => { lastA = -1; paint(); };
   paint();
   requestAnimationFrame(paint);
   setTimeout(paint, 260);
+}
+
+/* 旗标映射晚一拍到（首屏合并包含它就为 0 次；走缓存或旧包时才有），到位后重画一遍国旗列 */
+function repaintRankFlags() {
+  const rl = $("#rankList");
+  if (!rl || !rl._repaint) return;
+  rl.querySelectorAll(".rank-i").forEach((n) => { n._k = ""; });
+  rl._repaint();
 }
 
 /* 自绘进度条：Edge 的 overlay 滚动条不常显，单独画一条可拖的细条 */

@@ -236,7 +236,8 @@ def main():
                        ("scoring_config.json", "cfg"), ("kpi_history.json", "hist")]:
         fp = DATA / fname
         boot[key] = json.loads(fp.read_text(encoding="utf-8")) if fp.exists() else None
-    for fname, key in [("changelog.json", "chg"), ("health.json", "health")]:
+    for fname, key in [("changelog.json", "chg"), ("health.json", "health"),
+                       ("flag_map.json", "flags")]:
         fp = DATA / fname
         if fp.exists():
             boot[key] = json.loads(fp.read_text(encoding="utf-8"))
