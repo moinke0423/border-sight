@@ -52,6 +52,7 @@ RUBRIC = ("v5.02 自动编译锚点：优惠/豁免/减免 0-20，基准关税 2
           "许可审批/出口管制 55-60，投资审查 60，反倾销与保障措施 70，制裁禁运 90-100；"
           "同族只取最高一条计分；仅收官方原文可核验条目。")
 
+
 # ── 官方源登记表（每条都是官方域名，逐源核验后启用） ──
 # kind: index=HTML 索引页逐条发现；sparql=CELLAR 结构化接口
 AUTO_SOURCES = [
@@ -110,6 +111,21 @@ AUTO_SOURCES = [
         "link_re": r"https://www\.gov\.za/[^\s\"'<>]*(?:gazette|notice|regulation|act|policy)[^\s\"'<>]*",
         "date_re": r"(20\d{2}-\d{2}-\d{2})", "date_fmt": "%Y-%m-%d",
         "role": "dest", "max_items": 20,
+    },
+    # 德国联邦法律公报 Teil I：首页直接列出当期刊登的逐条链接（bgbl/1/年/号/VO|V|B.html），
+    # 每条页头有「Veröffentlichungsdatum」，是可比对的官方发布日。
+    {
+        "id": "DE_BGBl", "jur": "DE", "country": "德国", "lang": "de",
+        "kind": "bgbl", "index_url": "https://www.recht.bund.de/de/home/home_node.html",
+        "domains": ("recht.bund.de",),
+        "role": "dest", "max_items": 30,
+    },
+    # 加拿大 Gazette Part II：RSS 给的是「期号目录页」，逐期再抽 SOR/DOR 条目页。
+    {
+        "id": "CA_Gaz2", "jur": "CA", "country": "加拿大", "lang": "en",
+        "kind": "ca_gaz", "index_url": "https://gazette.gc.ca/rss/p2-eng.xml",
+        "domains": ("gazette.gc.ca",),
+        "role": "dest", "max_items": 30, "window_days": 45,
     },
 ]
 
@@ -349,12 +365,51 @@ OBLIGATION_HOME_ZH = (
     "出口许可或两用物项核查等义务；该条只计入母国出口侧指数，不计入目的国六维。"
 )
 
+# ── 德语证据词表（德国 BGBl 用；只收具体产品与义务词，不收泛 elektronik） ──
+KW_3C += [
+    "elektrogerät", "elektrogeräte", "elektronikgerät", "elektro- und elektronikgerät",
+    "batterie", "batterien", "akku", "akkumulator", "mobiltelefon", "smartphone",
+    "computer", "laptop", "tablet", "halbleiter", "mikrochip", "bildschirm", "display",
+    "fernseher", "funkgerät", "funkschnittstelle", "router", "ladegerät", "netzteil",
+    "kabel", "stecker", "steckdose", "leuchtmittel", "beleuchtung", "wechselrichter",
+    "photovoltaik", "telekommunikationsanlage", "energieeffizienz",
+    "elektromagnetische verträglichkeit", "konsumelektronik", "haushaltsgerät",
+    "drohne", "kamera",
+]
+STRONG_TITLE_KW += [
+    "zolltarif", "zollkodex", "einfuhrzoll", "ausfuhrkontrolle", "ausfuhrverbot",
+    "dual-use", "rüstungsgüter", "produktsicherheit", "konformitätsbewertung",
+    "typzulassung", "technische regel", "energieeffizienzkennzeichnung",
+    "batteriegesetz", "elektrogesetz", "produkthaftung",
+]
+DOC_TITLE_KW += [
+    "zoll", "einfuhr", "ausfuhr", "handel", "umsatzsteuer", "verordnung", "gesetz",
+    "anordnung", "bekanntmachung", "durchführungsverordnung", "verbraucherschutz",
+]
+GENERAL_ACT_TITLE += [
+    "verordnung", "gesetz", "anordnung", "bekanntmachung", "durchführungsverordnung",
+    "satzung",
+]
+KW_DUTY += [
+    "verpflichtet", "muss", "darf nicht", "untersagt", "verboten", "zoll", "steuer",
+    "abgabe", "anmeldung", "zulassung", "kennzeichnung", "genehmigung", "erlaubnis",
+    "nachweis", "pflicht",
+]
+DIM_KW["D1"] += ["zolltarif", "einfuhrzoll", "antidumping", "ausgleichszoll", "ursprungsregel"]
+DIM_KW["D2"] += ["sanktion", "embargo", "investitionsprüfung"]
+DIM_KW["D3"] += ["ausfuhrkontrolle", "dual-use", "rüstungsgüter"]
+DIM_KW["D4"] += ["zollabfertigung", "gefahrgut", "verpackung", "versand"]
+DIM_KW["D5"] += ["produktsicherheit", "rückruf", "verbraucherschutz",
+                 "konformitätsbewertung", "kennzeichnung", "typzulassung"]
+DIM_KW["D6"] += ["umsatzsteuer", "quellensteuer", "devisen"]
+
 EU_MEMBERS = ["匈牙利", "罗马尼亚", "意大利", "波兰", "希腊", "捷克", "西班牙", "葡萄牙",
               "比利时", "德国", "荷兰", "奥地利", "爱尔兰", "法国", "瑞典", "芬兰",
               "丹麦", "保加利亚", "克罗地亚", "立陶宛", "爱沙尼亚", "斯洛文尼亚",
               "拉脱维亚", "卢森堡", "马耳他", "斯洛伐克"]
 EEA_EXTRA = ["挪威", "冰岛", "列支敦士登"]
 JUR_CN = {"CN": "中国", "TR": "土耳其", "IN": "印度", "EU": "欧盟", "VN": "越南",
+          "DE": "德国", "CA": "加拿大",
           "ZA": "南非", "US": "美国", "DE": "德国", "IT": "意大利", "KR": "韩国",
           "ES": "西班牙"}
 
@@ -614,6 +669,125 @@ def discover_boe(src, since):
     return out[:src.get("max_items", 80)]
 
 
+BGBL_LINK = re.compile(r"https?://www\.recht\.bund\.de/bgbl/1/(\d{4})/(\d+)/(?:VO|V|B)\.html", re.I)
+
+
+def discover_bgbl(src, since):
+    """德国联邦法律公报 Teil I：索引页 → 逐条正文页，读官方发布日与法规标题。
+
+    BGBl 条目页 URI 只有「年/流水号」，没有日期；日期必须从页面
+    「Veröffentlichungsdatum」字段读，读不到就不收（不拿流水号猜日期）。
+    """
+    out, seen = [], set()
+    try:
+        status, raw, final = get(src["index_url"], timeout=30)
+    except Exception:
+        return []
+    if status != 200:
+        return []
+    page = raw.decode("utf-8", "ignore")
+    links = []
+    for m in BGBL_LINK.finditer(page):
+        u = m.group(0)
+        if u not in seen:
+            seen.add(u)
+            links.append((u, m.group(1), m.group(2)))
+    for u, year, no in links[:src.get("max_items", 30)]:
+        try:
+            st, b, _ = get(u, timeout=25)
+        except Exception:
+            continue
+        if st != 200:
+            continue
+        html = b.decode("utf-8", "ignore")
+        tm = re.search(r"(?is)<title>(.*?)</title>", html)
+        title = clean(tm.group(1)) if tm else ""
+        title = re.sub(r"^\s*Bundesgesetzblatt\s+Teil\s+I\s*[-–]\s*", "", title, flags=re.I)
+        title = re.sub(r"\s*[-–]\s*Bundesgesetzblatt.*$", "", title, flags=re.I).strip()
+        txt = text_of(b, u)
+        pm = re.search(r"Ver[öo]ffentlichungsdatum:\s*(\d{2})\.(\d{2})\.(\d{4})", txt)
+        pub = "%s-%s-%s" % (pm.group(3), pm.group(2), pm.group(1)) if pm else None
+        if pub and pub < since:
+            continue
+        if not title or len(title) < 12:
+            continue
+        out.append({"url": u, "title": title[:300], "date_hint": pub,
+                    "docno": "BGBl. %s I Nr. %s" % (year, no), "context": title[:300]})
+        time.sleep(0.15)
+    return out
+
+
+CA_TITLE_MONTH = ("January|February|March|April|May|June|July|August|September|"
+                  "October|November|December")
+
+
+def discover_ca_gaz(src, since):
+    """加拿大 Gazette Part II：RSS 期号 → 期号目录页 → SOR/DOR 条目页。
+
+    该公报是双周刊（每两个星期三出一期），10 天窗口经常整批落在窗外，
+    因此本源自带 45 天回溯，避免「哪天没抓到」被误读成当天没有新法。
+    """
+    import email.utils
+    since_back = (datetime.now(CST).date() - timedelta(days=src.get("window_days", 45))).isoformat()
+    if since_back < since:
+        since = since_back
+    out, seen = [], set()
+    try:
+        status, raw, final = get(src["index_url"], timeout=30)
+    except Exception:
+        return []
+    if status != 200:
+        return []
+    page = raw.decode("utf-8", "ignore")
+    issues = []
+    for m in re.finditer(r"(?is)<item\b.*?</item>", page):
+        blk = m.group(0)
+        lm = re.search(r"(?is)<link>(.*?)</link>", blk)
+        dm = re.search(r"(?is)<pubDate>(.*?)</pubDate>", blk)
+        if not lm:
+            continue
+        u = clean(lm.group(1))
+        if not re.search(r"/p2/\d{4}/\d{4}-\d{2}-\d{2}/", u):
+            continue
+        d = None
+        if dm:
+            try:
+                d = email.utils.parsedate_to_datetime(clean(dm.group(1))).date().isoformat()
+            except Exception:
+                d = None
+        if d and d < since:
+            continue
+        if u in seen:
+            continue
+        seen.add(u)
+        issues.append((u, d))
+    for u, d in issues[:8]:
+        try:
+            st, b, _ = get(u, timeout=25)
+        except Exception:
+            continue
+        if st != 200:
+            continue
+        ip = b.decode("utf-8", "ignore")
+        if not d:
+            m2 = re.search(r"(" + CA_TITLE_MONTH + r")\s+(\d{1,2}),\s+(20\d{2})", ip)
+            if m2:
+                d = norm_date("%s %s %s" % (m2.group(1), m2.group(2), m2.group(3)), "%B %d %Y")
+        for m in re.finditer(r'(?is)<a[^>]+href="([^"]*sor-dor\d*[^"]*\.html)"[^>]*>(.*?)</a>', ip):
+            href = html_lib.unescape(m.group(1)).strip()
+            label = clean(re.sub(r"<[^>]+>", " ", m.group(2)))
+            url = urllib.parse.urljoin(u, href)
+            if url in seen or not official_host(url, src["domains"]):
+                continue
+            seen.add(url)
+            if len(label) < 12:
+                continue
+            out.append({"url": url, "title": label[:300], "date_hint": d, "context": label[:300]})
+            if len(out) >= src.get("max_items", 30):
+                return out
+    return out
+
+
 def has(text, words):
     low = text.lower()
     for w in words:
@@ -870,6 +1044,10 @@ def main():
                 cands = discover_cellar(src_run, since)
             elif src["kind"] == "boe":
                 cands = discover_boe(src_run, since)
+            elif src["kind"] == "bgbl":
+                cands = discover_bgbl(src_run, since)
+            elif src["kind"] == "ca_gaz":
+                cands = discover_ca_gaz(src_run, since)
             elif src["kind"] == "feed":
                 cands = discover_feed(src_run, since)
             else:
