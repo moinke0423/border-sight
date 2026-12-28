@@ -6189,26 +6189,6 @@
       "mapped": true
     },
     {
-      "uid": "eping:G/TBT/N/MYS/143",
-      "src": "eping",
-      "title": "Draft Amendments of&nbsp;Jam, Fruit Jelly, Marmalade and Seri Kaya&nbsp;Under Food Regulations 1985 [ P.U. (A) 437/1985 ].&nbsp;",
-      "url": "https://eping.wto.org/en/Notification/Details/122410",
-      "countries": [
-        "马来西亚"
-      ],
-      "kind": "技术法规通报",
-      "date": "",
-      "hash": "39c84b3abe57bf15",
-      "symbol": "G/TBT/N/MYS/143",
-      "member": "Malaysia",
-      "area": "TBT",
-      "type": "Regular notification",
-      "distributed": "2026-12-22",
-      "comment_deadline": "2027-02-20",
-      "is_new": false,
-      "mapped": true
-    },
-    {
       "uid": "eping:G/SPS/N/CRI/371/Add.1",
       "src": "eping",
       "title": "Resolución para regular la importación de esquejes enraizados de aralia japonesa (Fatsia japonica) para propagación originarios de Países Bajos (Holanda) (Resolution governing the importation of rooted Japanese aralia (Fatsia japonica) cuttings, for propagation, originating in the Netherlands (Holla",
@@ -6249,62 +6229,42 @@
       "mapped": true
     },
     {
-      "uid": "eping:G/TBT/N/CHN/2400",
+      "uid": "eping:G/TBT/N/MYS/143",
       "src": "eping",
-      "title": "National Standard of the P.R.C., Road tanker for dangerous liquid goods transportation— Part 1:Technical requirements of atmospheric pressure metal tank",
-      "url": "https://eping.wto.org/en/Notification/Details/122399",
+      "title": "Draft Amendments of&nbsp;Jam, Fruit Jelly, Marmalade and Seri Kaya&nbsp;Under Food Regulations 1985 [ P.U. (A) 437/1985 ].&nbsp;",
+      "url": "https://eping.wto.org/en/Notification/Details/122410",
       "countries": [
-        "中国"
-      ],
-      "kind": "技术法规通报",
-      "date": "2028-01-01",
-      "hash": "40050196b2fdc283",
-      "symbol": "G/TBT/N/CHN/2400",
-      "member": "China",
-      "area": "TBT",
-      "type": "Regular notification",
-      "distributed": "2026-12-22",
-      "comment_deadline": "2027-01-21",
-      "is_new": false,
-      "mapped": true
-    },
-    {
-      "uid": "eping:G/SPS/N/CHL/891/Add.1",
-      "src": "eping",
-      "title": "Resolución Exenta N° 11.753/2026 que \"Establece exigencias sanitarias para la importación a Chile de carne de porcino, refrigerada o congelada, y deroga la Resolución Exenta No 3.397 de 1998\" (Exempt Resolution No. 11.753/2026 establishing sanitary requirements for imports into Chile of meat of swin",
-      "url": "https://eping.wto.org/en/Notification/Details/122394",
-      "countries": [
-        "智利"
-      ],
-      "kind": "卫生与植物卫生通报",
-      "date": "",
-      "hash": "5b876381c78be284",
-      "symbol": "G/SPS/N/CHL/891/Add.1",
-      "member": "Chile",
-      "area": "SPS",
-      "type": "Addendum to Regular Notification",
-      "distributed": "2026-12-22",
-      "comment_deadline": null,
-      "is_new": false,
-      "mapped": true
-    },
-    {
-      "uid": "eping:G/TBT/N/EGY/606",
-      "src": "eping",
-      "title": "The draft of the Egyptian Standard ES \"Medical electrical equipment –Particular requirements for the basic safety and essential performance &nbsp; of peritoneal dialysis equipment&nbsp;\"&nbsp;",
-      "url": "https://eping.wto.org/en/Notification/Details/122451",
-      "countries": [
-        "埃及"
+        "马来西亚"
       ],
       "kind": "技术法规通报",
       "date": "",
-      "hash": "3278a5666e5cc584",
-      "symbol": "G/TBT/N/EGY/606",
-      "member": "Egypt",
+      "hash": "39c84b3abe57bf15",
+      "symbol": "G/TBT/N/MYS/143",
+      "member": "Malaysia",
       "area": "TBT",
       "type": "Regular notification",
       "distributed": "2026-12-22",
       "comment_deadline": "2027-02-20",
+      "is_new": false,
+      "mapped": true
+    },
+    {
+      "uid": "eping:G/SPS/N/TPKM/658/Add.1",
+      "src": "eping",
+      "title": "Draft Sanitation Standards for Contaminants and Toxins in Foods",
+      "url": "https://eping.wto.org/en/Notification/Details/119468",
+      "countries": [
+        "中国台北"
+      ],
+      "kind": "卫生与植物卫生通报",
+      "date": "",
+      "hash": "e0a8643d91df5e80",
+      "symbol": "G/SPS/N/TPKM/658/Add.1",
+      "member": "Chinese Taipei",
+      "area": "SPS",
+      "type": "Addendum to Regular Notification",
+      "distributed": "2026-12-22",
+      "comment_deadline": null,
       "is_new": false,
       "mapped": true
     },
@@ -6374,6 +6334,66 @@
       "mapped": true
     },
     {
+      "uid": "eping:G/TBT/N/CHN/2400",
+      "src": "eping",
+      "title": "National Standard of the P.R.C., Road tanker for dangerous liquid goods transportation— Part 1:Technical requirements of atmospheric pressure metal tank",
+      "url": "https://eping.wto.org/en/Notification/Details/122399",
+      "countries": [
+        "中国"
+      ],
+      "kind": "技术法规通报",
+      "date": "2028-01-01",
+      "hash": "40050196b2fdc283",
+      "symbol": "G/TBT/N/CHN/2400",
+      "member": "China",
+      "area": "TBT",
+      "type": "Regular notification",
+      "distributed": "2026-12-22",
+      "comment_deadline": "2027-01-21",
+      "is_new": false,
+      "mapped": true
+    },
+    {
+      "uid": "eping:G/TBT/N/EGY/606",
+      "src": "eping",
+      "title": "The draft of the Egyptian Standard ES \"Medical electrical equipment –Particular requirements for the basic safety and essential performance &nbsp; of peritoneal dialysis equipment&nbsp;\"&nbsp;",
+      "url": "https://eping.wto.org/en/Notification/Details/122451",
+      "countries": [
+        "埃及"
+      ],
+      "kind": "技术法规通报",
+      "date": "",
+      "hash": "3278a5666e5cc584",
+      "symbol": "G/TBT/N/EGY/606",
+      "member": "Egypt",
+      "area": "TBT",
+      "type": "Regular notification",
+      "distributed": "2026-12-22",
+      "comment_deadline": "2027-02-20",
+      "is_new": false,
+      "mapped": true
+    },
+    {
+      "uid": "eping:G/SPS/N/CHL/891/Add.1",
+      "src": "eping",
+      "title": "Resolución Exenta N° 11.753/2026 que \"Establece exigencias sanitarias para la importación a Chile de carne de porcino, refrigerada o congelada, y deroga la Resolución Exenta No 3.397 de 1998\" (Exempt Resolution No. 11.753/2026 establishing sanitary requirements for imports into Chile of meat of swin",
+      "url": "https://eping.wto.org/en/Notification/Details/122394",
+      "countries": [
+        "智利"
+      ],
+      "kind": "卫生与植物卫生通报",
+      "date": "",
+      "hash": "5b876381c78be284",
+      "symbol": "G/SPS/N/CHL/891/Add.1",
+      "member": "Chile",
+      "area": "SPS",
+      "type": "Addendum to Regular Notification",
+      "distributed": "2026-12-22",
+      "comment_deadline": null,
+      "is_new": false,
+      "mapped": true
+    },
+    {
       "uid": "eping:G/TBT/N/ECU/428/Rev.2/Add.1",
       "src": "eping",
       "title": "Primera Revisión del Reglamento Técnico Ecuatoriano RTE INEN 110 (1R) \"Eficiencia energética para calentadores de agua eléctricos de acumulación de uso doméstico\" (First revision (1R) of Ecuadorian Technical Regulation RTE INEN 110: \"Energy efficiency of electric storage water heaters for household ",
@@ -6387,26 +6407,6 @@
       "symbol": "G/TBT/N/ECU/428/Rev.2/Add.1",
       "member": "Ecuador",
       "area": "TBT",
-      "type": "Addendum to Regular Notification",
-      "distributed": "2026-12-22",
-      "comment_deadline": null,
-      "is_new": false,
-      "mapped": true
-    },
-    {
-      "uid": "eping:G/SPS/N/TPKM/658/Add.1",
-      "src": "eping",
-      "title": "Draft Sanitation Standards for Contaminants and Toxins in Foods",
-      "url": "https://eping.wto.org/en/Notification/Details/119468",
-      "countries": [
-        "中国台北"
-      ],
-      "kind": "卫生与植物卫生通报",
-      "date": "",
-      "hash": "e0a8643d91df5e80",
-      "symbol": "G/SPS/N/TPKM/658/Add.1",
-      "member": "Chinese Taipei",
-      "area": "SPS",
       "type": "Addendum to Regular Notification",
       "distributed": "2026-12-22",
       "comment_deadline": null,
