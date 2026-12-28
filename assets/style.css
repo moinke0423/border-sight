@@ -288,9 +288,11 @@ b, strong { font-weight: 600; }
 }
 .top-brand .sub {
   font-size: 14px;
-  letter-spacing: .4px;
+  letter-spacing: 1.3px;
   color: #EAFCF7;
   text-shadow: 0 0 13px rgba(140, 243, 220, .34), 0 0 2px rgba(255, 255, 255, .22);
+  /* 与左侧 3C 徽章光学居中：中文字面在行框里偏下，抬 1.5px 对齐徽章中线 */
+  transform: translateY(-1.5px);
 }
 
 .top-meta {
@@ -2427,7 +2429,7 @@ b, strong { font-weight: 600; }
   .radar-box { grid-template-columns: 172px 1fr; }
 }
 /* v5.52 顶部平台名：行内副标题放大一档，与左侧主标同高 */
-.top-brand .sub { font-size: 16px; letter-spacing: .5px; }
+.top-brand .sub { font-size: 16px; letter-spacing: 1.7px; transform: translateY(-2px); }
 .radar-legend .rl-i { grid-template-columns: 74px minmax(62px, 1fr) 34px; column-gap: 7px; }
 .radar-legend .rl-n { font-size: 10.5px; line-height: 1.15; }
 .radar-legend b { font-size: 12.5px; }
