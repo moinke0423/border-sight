@@ -30,6 +30,7 @@ STEPS = [
     ("fedreg_daily", "联邦公报多维日更"),
     ("auto_ingest", "官报自动条目化"),
     ("score", "重算"),
+    ("url_fix", "原文链接修复"),
     ("publish", "发布"),
     ("watch_fr", "联邦公报"),
     ("build_kpi", "KPI 历史"),

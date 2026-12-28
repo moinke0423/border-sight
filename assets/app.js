@@ -76,11 +76,11 @@ async function boot() {
     } else {
       rules = { rules: (await jget("data/rules_meta.json")).rules, partial: true };
     }
-    let snap, dots, iso, prod, cfg, health, chg, hist, flags;
+    let snap, dots, iso, prod, cfg, health, chg, hist, flags, urlfix;
     if (doc && doc.snap) {
       snap = doc.snap; dots = doc.dots || {}; iso = doc.iso || {}; prod = doc.prod || {};
       cfg = doc.cfg || {}; health = doc.health || {}; chg = doc.chg || {}; hist = doc.hist || { points: [] };
-      flags = doc.flags || {};
+      flags = doc.flags || {}; urlfix = doc.urlfix || {};
     } else {
       [snap, dots, iso, prod, cfg, health, chg, hist] = await Promise.all([
         jget("data/snapshot.json"), jget("data/world_dots.json"), jget("data/iso_map.json"),
@@ -88,8 +88,9 @@ async function boot() {
         jget("data/changelog.json"), jget("data/kpi_history.json").catch(() => ({ points: [] })),
         jget("data/flag_map.json").catch(() => ({})),
       ]);
+      urlfix = {};
     }
-    Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg, hist, flags: flags || {} });
+    Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg, hist, flags: flags || {}, urlfix: urlfix || {} });
     S.rulesTotal = (doc && doc.n_rules) || 0;
   } catch (e) {
     document.querySelector(".views").innerHTML =
@@ -1517,13 +1518,14 @@ function todayTimeline(limit) {
       ? tk.slice(5, 7) + "." + tk.slice(8, 10)
       : "—";
     const tm = '<span class="' + (tkEmpty ? "tk-none" : "") + '">' + esc(t) + "</span>";
+    const fx = ufix(r.source);
     const head = r.source
-      ? '<a class="tl-i tl-rl" href="' + esc(r.source) + '" target="_blank" rel="noopener" title="' + tip + '">'
+      ? '<a class="tl-i tl-rl" href="' + esc(fx.url) + '" target="_blank" rel="noopener" title="' + tip + '">'
       : '<div class="tl-i tl-rl" title="' + tip + '">';
     const tail = r.source ? "</a>" : "</div>";
     const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
     return head.replace(" class=", ad ? ad + " class=" : " class=") + '<span class="tl-l"><time>' + tm + "</time><em>" + esc(r.jur || "") + "</em></span><p>" +
-      '<b title="' + tip + '">' + esc(nm) + "</b>" + (r.source ? '<i class="rl-tag">原文 ↗</i>' : "") + sub + meta + "</p>" + tail;
+      '<b title="' + tip + '">' + esc(nm) + "</b>" + (r.source ? '<i class="rl-tag">' + (fx.kind === "search" ? "检索原文 ↗" : "原文 ↗") + "</i>" : "") + sub + meta + "</p>" + tail;
   };
   EFF_LIST = rows;
   EFF_ROW = row;
@@ -1749,9 +1751,12 @@ function hitRow(h) {
     '<td class="mono" style="color:' + bandColor(bandOf(h.severity)) + '">' + h.severity + "</td>" +
     "<td>" + esc(h.basis || "—") + "</td>" +
     "<td>" + (h.url
-      ? '<a href="' + esc(h.url) + '" target="_blank" rel="noopener">' +
-        (meta.source_level === "homepage" ? "入口页" : "原文") + "</a>" +
-        (meta.source_level === "homepage" ? "<br><span class='muted'>未核到条号</span>" : "")
+      ? (function () {
+          const fx = ufix(h.url);
+          return '<a href="' + esc(fx.url) + '" target="_blank" rel="noopener">' +
+            (fx.kind === "search" ? "检索原文" : (meta.source_level === "homepage" ? "入口页" : "原文")) + "</a>" +
+            (meta.source_level === "homepage" ? "<br><span class='muted'>未核到条号</span>" : "");
+        })()
       : "<span class='muted'>—</span>") + "</td></tr>";
 }
 
@@ -3347,7 +3352,7 @@ function renderSearch() {
         '<div class="sr-item"><h4>' + esc(r.name) + " <span class='rule-pill'>" + esc(r.id) + "</span></h4>" +
         "<p>" + esc(r.basis || "—") + "</p><div class='meta'><span>维度 " + esc(r.dim) + "</span><span>分值 " + r.severity +
         "</span><span>法域 " + esc(r.jur) + "</span>" +
-        (r.source ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">原文</a>' : "") + "</div></div>"));
+        (r.source ? '<a href="' + esc(ufix(r.source).url) + '" target="_blank" rel="noopener">' + ufixLabel(r.source, "原文") + "</a>" : "") + "</div></div>"));
     }
     if (scope === "all" || scope === "cty") {
       const cs = S.snap.countries.filter((c) => c.country.toLowerCase().includes(q) || (S.iso[c.country] || "").toLowerCase().includes(q));
@@ -3789,8 +3794,8 @@ function renderMethodData() {
       "</td><td>" + esc(r.dim) + "</td><td class='mono'>" + r.severity + "</td><td class='mono nowrap'>" +
       (ev ? '<span title="' + esc(ev.values.join(" / ")) + '">' + ev.n + " " + esc(ev.unit) + "</span>" : "<span class='muted'>—</span>") +
       "</td><td>" + esc(r.basis || "—") + "</td><td>" +
-      (r.source ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">' +
-        (r.source_level === "homepage" ? "入口页" : "原文") + "</a>" : "<span class='muted'>—</span>") + "</td></tr>";
+      (r.source ? '<a href="' + esc(ufix(r.source).url) + '" target="_blank" rel="noopener">' +
+        ufixLabel(r.source, r.source_level === "homepage" ? "入口页" : "原文") + "</a>" : "<span class='muted'>—</span>") + "</td></tr>";
   }, { step: 40 });
 
   if (S.cov && S.cov.rows) {
@@ -4060,6 +4065,21 @@ document.addEventListener("DOMContentLoaded", function () {
     _toneRAF = requestAnimationFrame(function () { _toneRAF = 0; paintCardTones(); });
   }).observe(document.body, { childList: true, subtree: true });
 });
+
+
+/* ── 原文链接修复（2026-12-28）────────────────────────────
+   有些原文在国内网络根本打不开：ePing 详情路由已下线（全 404）、Légifrance 与 FCC 附件
+   403、若干小国部门站连接失败。管道 pipe/url_fix.py 逐条实测后给出替换地址：
+   能打开的一律保留原文直链，只把确实打不开的换成官方站内检索入口，链接文字标「检索原文」，
+   不让读者以为点开就是原文原文。 */
+function ufix(u) {
+  if (!u) return { url: "", kind: "" };
+  var m = (S.urlfix || {})[u];
+  return m ? { url: m.url || u, kind: m.kind || "" } : { url: u, kind: "" };
+}
+function ufixLabel(u, normal) {
+  return ufix(u).kind === "search" ? "检索原文" : normal;
+}
 
 document.addEventListener("DOMContentLoaded", boot);
 

@@ -241,6 +241,10 @@ def main():
         fp = DATA / fname
         if fp.exists():
             boot[key] = json.loads(fp.read_text(encoding="utf-8"))
+    # 原文链接修复映射：首屏「最近生效」的原文角标要用它，不能等懒加载
+    fp = DATA / "url_fix.json"
+    if fp.exists():
+        boot["urlfix"] = (json.loads(fp.read_text(encoding="utf-8")) or {}).get("map") or {}
     dump(DATA / "boot.json", boot)
 
     print("发布：快照 %s，关境 %d，条目 %d，历史留 %d 份" % (
