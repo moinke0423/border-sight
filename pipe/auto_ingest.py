@@ -121,6 +121,14 @@ AUTO_SOURCES = [
         "role": "dest", "max_items": 30,
     },
     # 加拿大 Gazette Part II：RSS 给的是「期号目录页」，逐期再抽 SOR/DOR 条目页。
+    # 澳大利亚联邦立法登记册：官方 OData 接口 /v1/titles，可按 makingDate 逐日取新增，
+    # 条目标识（F2026L…）即登记册编号，条目页 https://www.legislation.gov.au/<id> 可直接核验。
+    {
+        "id": "AU_FRL", "jur": "AU", "country": "澳大利亚", "lang": "en",
+        "kind": "au_odata", "index_url": "https://api.prod.legislation.gov.au/v1/titles",
+        "domains": ("legislation.gov.au",),
+        "role": "dest", "max_items": 40,
+    },
     {
         "id": "CA_Gaz2", "jur": "CA", "country": "加拿大", "lang": "en",
         "kind": "ca_gaz", "index_url": "https://gazette.gc.ca/rss/p2-eng.xml",
@@ -409,7 +417,7 @@ EU_MEMBERS = ["匈牙利", "罗马尼亚", "意大利", "波兰", "希腊", "捷
               "拉脱维亚", "卢森堡", "马耳他", "斯洛伐克"]
 EEA_EXTRA = ["挪威", "冰岛", "列支敦士登"]
 JUR_CN = {"CN": "中国", "TR": "土耳其", "IN": "印度", "EU": "欧盟", "VN": "越南",
-          "DE": "德国", "CA": "加拿大",
+          "DE": "德国", "CA": "加拿大", "AU": "澳大利亚",
           "ZA": "南非", "US": "美国", "DE": "德国", "IT": "意大利", "KR": "韩国",
           "ES": "西班牙"}
 
@@ -788,6 +796,38 @@ def discover_ca_gaz(src, since):
     return out
 
 
+def discover_au_odata(src, since):
+    """澳大利亚联邦立法登记册：按制定日（makingDate）过滤新增条目，URL 用登记册编号页。"""
+    import urllib.parse as up
+    params = {
+        "$filter": "makingDate ge %s" % since,
+        "$orderby": "makingDate desc",
+        "$top": str(src.get("max_items", 40)),
+        "$select": "id,name,makingDate",
+    }
+    url = src["index_url"] + "?" + up.urlencode(params, safe="$,' ")
+    try:
+        status, raw, _ = get(url, timeout=60)
+    except Exception:
+        return []
+    if status != 200:
+        return []
+    try:
+        data = json.loads(raw.decode("utf-8", "ignore"))
+    except Exception:
+        return []
+    out = []
+    for it in data.get("value") or []:
+        cid = (it.get("id") or "").strip()
+        nm = clean(it.get("name") or "")
+        mk = (it.get("makingDate") or "")[:10]
+        if not cid or not nm or len(nm) < 10:
+            continue
+        out.append({"url": "https://www.legislation.gov.au/" + cid, "title": nm[:300],
+                    "date_hint": mk or None, "docno": cid, "context": nm[:300]})
+    return out
+
+
 def has(text, words):
     low = text.lower()
     for w in words:
@@ -897,7 +937,7 @@ def compile_rule(cand, body, src, known, fam_set):
             pub = norm_date(re.sub(r"[年月]", "-", m.group(1)).rstrip("日"))
     eif = cand.get("eif")
     if not eif:
-        m = re.search(r"(?:生效|施行|自|entry into force|effective|yürürlüğe|hiệu lực)"
+        m = re.search(r"(?:生效|施行|自|entry into force|effective|yürürlüğe|hiệu lực|commences?|commencement)"
                       r"[^\n。.;]{0,40}?(20\d{2}[-./年]\d{1,2}[-./月]\d{1,2})", text[:8000])
         if m:
             eif = norm_date(re.sub(r"[年月]", "-", m.group(1)).rstrip("日"))
@@ -1048,6 +1088,8 @@ def main():
                 cands = discover_bgbl(src_run, since)
             elif src["kind"] == "ca_gaz":
                 cands = discover_ca_gaz(src_run, since)
+            elif src["kind"] == "au_odata":
+                cands = discover_au_odata(src_run, since)
             elif src["kind"] == "feed":
                 cands = discover_feed(src_run, since)
             else:
