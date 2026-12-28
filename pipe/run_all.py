@@ -72,6 +72,14 @@ def main():
         print("自检失败：快照 %s ≠ 今天 %s，发布段没跑通" % (snap_no, today))
         return 1
     print("自检通过：快照 %s" % snap_no)
+
+    # 第二层自检：外部源（通报 / 联邦公报 / 官报自动条目化）里当期有效的规则，
+    # 必须全部出现在当日命中表里。任一条流失就让整轮失败，不许静默改变关境分数。
+    from assert_rules_present import main as check_rules_present
+    rc = check_rules_present()
+    if rc is None or rc != 0:
+        print("自检失败：有当期有效规则没进当日命中，按失败处理，不提交")
+        return 1
     return 0
 
 

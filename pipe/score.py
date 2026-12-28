@@ -100,6 +100,24 @@ def ind_score(iid, v):
     return float(ANCH[min(idx, len(ANCH) - 1)])
 
 
+EU_MEMBERS = ["匈牙利", "罗马尼亚", "意大利", "波兰", "希腊", "捷克", "西班牙", "葡萄牙",
+              "比利时", "德国", "荷兰", "奥地利", "爱尔兰", "法国", "瑞典", "芬兰",
+              "丹麦", "保加利亚", "克罗地亚", "立陶宛", "爱沙尼亚", "斯洛文尼亚",
+              "拉脱维亚", "卢森堡", "马耳他", "斯洛伐克"]
+EEA_EXTRA = ["挪威", "冰岛", "列支敦士登"]
+
+
+def auto_scope(rule, all_countries):
+    """自动入库规则适用的关境：欧盟法挂全部成员国与 EEA，其余挂本国。
+
+    与 pipe/auto_ingest.py 的 scope_of 同一口径，两处必须同步改。
+    """
+    if (rule.get("jur") or "") == "EU":
+        return [c for c in EU_MEMBERS + EEA_EXTRA if c in all_countries]
+    cn = rule.get("country")
+    return [cn] if cn and cn in all_countries else []
+
+
 def band_of(score, bands):
     if score is None:
         return None
@@ -177,6 +195,29 @@ def main():
     ac = RAW / day / "auto_compiled.json"
     if ac.exists():
         comp["hits"] = list(comp.get("hits", [])) + list(load(ac).get("hits", []))
+    # 累积库里的自动规则必须天天参与命中，不能只在入库当天算一次。
+    # 原实现只吃当日 auto_compiled.json，而那份文件的 hits 只由「当天新抓到的规则」生成，
+    # 于是同一条官报法规第二天起命中归零、关境分数隔日回跳（2026-12-28 欧盟反倾销 29 国命中丢失即此）。
+    # 这里按累积库全量展开，与 fedreg 同口径；生效日门控仍统一走下面的三档判定。
+    all_c = [x["country"] for t in ("A", "B") for x in countries.get(t, [])]
+    seen_hit = {(h.get("rule"), c) for h in comp["hits"] for c in (h.get("scope_countries") or [h.get("country")])}
+    for r in auto_rules:
+        sc = auto_scope(r, all_c)
+        if not sc:
+            continue
+        rid = r.get("id")
+        if any((rid, c) in seen_hit for c in sc):
+            continue
+        comp["hits"].append({
+            "rule": rid, "name": r.get("name", ""), "jur": r.get("jur"),
+            "country": r.get("country"), "dim": r.get("dim", "D1"),
+            "action": r.get("action", "tech_reg"), "severity": r.get("severity") or 0,
+            "family": r.get("family"), "basis": r.get("basis", ""),
+            "source": r.get("source"), "scope_countries": sc, "n_scope": len(sc),
+            "kind": "auto-ingest", "evidence": [],
+        })
+        for c in sc:
+            seen_hit.add((rid, c))
     hits_active, hits_future = [], []
     for h in comp["hits"]:
         r = rules_meta.get(h["rule"]) or {}
