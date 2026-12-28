@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T11:23:26+0800",
+ "generated_at": "2026-12-28T11:57:21+0800",
  "count": 141,
  "items": [
   {
@@ -57,34 +57,6 @@
    "url": "https://publications.europa.eu/resource/celex/02023R1542-20261111",
    "title": "Regulation (EU) 2023/1542 of the European Parliament and of the Council of 12 July 2023 concerning batteries and waste batteries, amending Directive 2008/98/EC and Regulation (EU) 2019/1020 and repealing Directive 2006/6",
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
-   "title": "Click Here to View Details",
-   "reason": "no_title:标题为泛链接或空标题"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/Advertisement_Hyd.pdf",
-   "title": "Click Here to View Details",
-   "reason": "empty_body:6"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/dgftprod/35cb697b-1e6f-4f20-a1dd-6dbe0b90758f/Trade%20Notice%2007%20PAN%20Validation%20Services.pdf",
-   "title": "Click here to view the Trade Notice.",
-   "reason": "no_title:标题为泛链接或空标题"
-  },
-  {
-   "day": "2026-12-27",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
-   "title": "Import of Pets",
-   "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
    "day": "2026-12-27",
@@ -165,6 +137,27 @@
   },
   {
    "day": "2026-12-28",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26949",
+   "title": "Resolución 3C0/38491/2026, de 15 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Científicos Superiores de la Defensa.",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26862",
+   "title": "Real Decreto 1122/2026, de 21 de diciembre, por el que se concede, a título póstumo, la Gran Cruz de la Orden de San Raimundo de Peñafort a doña María Victoria Cinto Lapuente.",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26889",
+   "title": "Orden HAC/1379/2026, de 15 de diciembre, sobre los índices de precios de la mano de obra y materiales, sobre los índices de precios de los materiales específicos de suministros de fabricación de armamento y equipamiento,",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-28",
    "src": "TR_RESMI",
    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-1.htm",
    "title": "–– Ankara Hacı Bayram Veli Üniversitesi Yapay Zeka Hukuku Uygulama ve Araştırma Merkezi Yönetmeliği",
@@ -203,6 +196,34 @@
    "src": "TR_RESMI",
    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-6.pdf",
    "title": "–– IV. Ulusal İş Sağlığı ve Güvenliği Politika Belgesi (2027-2031) ile İlgili 2026/17 Sayılı Cumhurbaşkanlığı Genelgesi",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
+   "title": "Click Here to View Details",
+   "reason": "no_title:标题为泛链接或空标题"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/Advertisement_Hyd.pdf",
+   "title": "Click Here to View Details",
+   "reason": "empty_body:6"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/dgftprod/35cb697b-1e6f-4f20-a1dd-6dbe0b90758f/Trade%20Notice%2007%20PAN%20Validation%20Services.pdf",
+   "title": "Click here to view the Trade Notice.",
+   "reason": "no_title:标题为泛链接或空标题"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
+   "title": "Import of Pets",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
@@ -470,27 +491,6 @@
    "url": "https://publications.europa.eu/resource/celex/02026XC02593-20261127",
    "title": "Communication from the Commission Middle East Crisis Temporary State Aid Framework",
    "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26949",
-   "title": "Resolución 3C0/38491/2026, de 15 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Científicos Superiores de la Defensa.",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26862",
-   "title": "Real Decreto 1122/2026, de 21 de diciembre, por el que se concede, a título póstumo, la Gran Cruz de la Orden de San Raimundo de Peñafort a doña María Victoria Cinto Lapuente.",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26889",
-   "title": "Orden HAC/1379/2026, de 15 de diciembre, sobre los índices de precios de la mano de obra y materiales, sobre los índices de precios de los materiales específicos de suministros de fabricación de armamento y equipamiento,",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
   },
   {
    "day": "2026-12-28",
