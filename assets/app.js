@@ -1068,7 +1068,8 @@ function effMeta(cnt, chg, weekN) {
     return d && d >= from && d <= TODAY;
   }).length;
   return '<div class="eff-meta"><span class="ef-dot"></span><span>抓取 <b>' + esc(day) + " " + esc(at) +
-    '</b> · 本周新增 <b class="ef-num" id="effWeek">' + week + "</b></span></div>";
+    '</b> · 本周新增 <b class="ef-num" id="effWeek">' + week + "</b></span>" +
+    '<span class="eff-note-inline">黄色分数为该法条的合规负担强度，越高越严</span></div>';
 }
 
 /* 联邦公报当日线索：只做展示，明写「未计入算分」 */
@@ -1237,8 +1238,8 @@ function renderOverview() {
             '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
         '</div>' +
       '</div>' +
-      '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span></div>' +
-        '<div class="eff-note">黄色分数为该法条的合规负担强度，越高越严</div>' +
+      '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
+        '<span class="eff-hint">点击跳转原文</span></div>' +
         effMeta(cnt, chg, moves) +
         '<div class="tl" id="effList"></div>' +
       '</div>' +

@@ -2440,3 +2440,7 @@ b, strong { font-weight: 600; }
 
 /* 最近生效：分值口径说明，单独一行灰字，不挤标题行 */
 .eff-note { font-size: 10.5px; color: #8f9fae; letter-spacing: .2px; margin: -2px 0 8px; }
+/* 该行右侧并入的分数口径说明：不换行挤在一起，靠右对齐 */
+.eff-note-inline { margin-left: auto; font-size: 10px; color: #8f9fae; letter-spacing: .2px; white-space: nowrap; }
+/* 卡片标题行右上角的原文跳转提示 */
+.eff-hint { font-size: 10.5px; font-weight: 400; color: #8f9fae; letter-spacing: .4px; text-transform: none; }
