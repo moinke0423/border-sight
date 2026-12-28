@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-28T10:01:51+0800",
- "count": 101,
+ "generated_at": "2026-12-28T10:09:54+0800",
+ "count": 141,
  "items": [
   {
    "day": "2026-12-27",
@@ -144,104 +144,6 @@
   },
   {
    "day": "2026-12-28",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26949",
-   "title": "Resolución 3C0/38491/2026, de 15 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Científicos Superiores de la Defensa.",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26862",
-   "title": "Real Decreto 1122/2026, de 21 de diciembre, por el que se concede, a título póstumo, la Gran Cruz de la Orden de San Raimundo de Peñafort a doña María Victoria Cinto Lapuente.",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26889",
-   "title": "Orden HAC/1379/2026, de 15 de diciembre, sobre los índices de precios de la mano de obra y materiales, sobre los índices de precios de los materiales específicos de suministros de fabricación de armamento y equipamiento,",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-1.htm",
-   "title": "–– Ankara Hacı Bayram Veli Üniversitesi Yapay Zeka Hukuku Uygulama ve Araştırma Merkezi Yönetmeliği",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-2.htm",
-   "title": "–– Ankara Yıldırım Beyazıt Üniversitesi Kariyer Planlaması ve Yönetimi Uygulama ve Araştırma Merkezi Yönetmeliği",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-3.htm",
-   "title": "–– İstanbul Arel Üniversitesi Ana Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-4.htm",
-   "title": "–– İstanbul Arel Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-5.htm",
-   "title": "–– Orta Doğu Teknik Üniversitesi Lisansüstü Eğitim Öğretim Yönetmeliği",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-6.pdf",
-   "title": "–– IV. Ulusal İş Sağlığı ve Güvenliği Politika Belgesi (2027-2031) ile İlgili 2026/17 Sayılı Cumhurbaşkanlığı Genelgesi",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
-   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "CN_MOF",
-   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
-   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
-   "title": "财政部出台指导意见加快推进会计数智化工作",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm",
-   "title": "财政部印发《政府会计准则制度解释第8号》",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "CN_MOF",
-   "url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
-   "title": "财政部、海关总署、税务总局发布公告明确调整消费税征收环节等有关事项",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-28",
    "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
    "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
@@ -362,9 +264,114 @@
   {
    "day": "2026-12-28",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
-   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+   "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
+   "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02008R1333-20270427",
+   "title": "Regulation (EC) No 1333/2008 of the European Parliament and of the Council of 16 December 2008 on food additives (Text with EEA relevance)",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26949",
+   "title": "Resolución 3C0/38491/2026, de 15 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Científicos Superiores de la Defensa.",
+   "reason": "fetch:HTTP 503"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26862",
+   "title": "Real Decreto 1122/2026, de 21 de diciembre, por el que se concede, a título póstumo, la Gran Cruz de la Orden de San Raimundo de Peñafort a doña María Victoria Cinto Lapuente.",
+   "reason": "fetch:HTTP 503"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26889",
+   "title": "Orden HAC/1379/2026, de 15 de diciembre, sobre los índices de precios de la mano de obra y materiales, sobre los índices de precios de los materiales específicos de suministros de fabricación de armamento y equipamiento,",
+   "reason": "fetch:HTTP 503"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-1.htm",
+   "title": "–– Ankara Hacı Bayram Veli Üniversitesi Yapay Zeka Hukuku Uygulama ve Araştırma Merkezi Yönetmeliği",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-2.htm",
+   "title": "–– Ankara Yıldırım Beyazıt Üniversitesi Kariyer Planlaması ve Yönetimi Uygulama ve Araştırma Merkezi Yönetmeliği",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-3.htm",
+   "title": "–– İstanbul Arel Üniversitesi Ana Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-4.htm",
+   "title": "–– İstanbul Arel Üniversitesi Ön Lisans ve Lisans Eğitim-Öğretim ve Sınav Yönetmeliği",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-5.htm",
+   "title": "–– Orta Doğu Teknik Üniversitesi Lisansüstü Eğitim Öğretim Yönetmeliği",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261228-6.pdf",
+   "title": "–– IV. Ulusal İş Sağlığı ve Güvenliği Politika Belgesi (2027-2031) ile İlgili 2026/17 Sayılı Cumhurbaşkanlığı Genelgesi",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
+   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "CN_MOF",
+   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
+   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
+   "title": "财政部出台指导意见加快推进会计数智化工作",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm",
+   "title": "财政部印发《政府会计准则制度解释第8号》",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "CN_MOF",
+   "url": "https://szs.mof.gov.cn/zhengcefabu/202612/t20261214_4006479.htm",
+   "title": "财政部、海关总署、税务总局发布公告明确调整消费税征收环节等有关事项",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
   },
   {
    "day": "2026-12-28",
@@ -376,8 +383,8 @@
   {
    "day": "2026-12-28",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
-   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
+   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
+   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
@@ -390,9 +397,9 @@
   {
    "day": "2026-12-28",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
-   "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
-   "reason": "out_of_scope:命中硬排除题材"
+   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
+   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
    "day": "2026-12-28",
@@ -418,13 +425,6 @@
   {
    "day": "2026-12-28",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
-   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02024R0386-20261116",
    "title": "Council Regulation (EU) 2024/386 of 19 January 2024 establishing restrictive measures against Hamas and Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
@@ -439,6 +439,13 @@
   {
    "day": "2026-12-28",
    "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
+   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02008R0429-20261216",
    "title": "Commission Regulation (EC) No 429/2008 of 25 April 2008 on detailed rules for the implementation of Regulation (EC) No 1831/2003 of the European Parliament and of the Council as regards the preparation and the presentati",
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
@@ -449,13 +456,6 @@
    "url": "https://publications.europa.eu/resource/celex/01999A0204(01)-20260817",
    "title": "Agreement on mutual recognition between the European Community and the United States of America",
    "reason": "fetch:HTTP 404"
-  },
-  {
-   "day": "2026-12-28",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02008R1333-20270427",
-   "title": "Regulation (EC) No 1333/2008 of the European Parliament and of the Council of 16 December 2008 on food additives (Text with EEA relevance)",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
   },
   {
    "day": "2026-12-28",
@@ -476,21 +476,21 @@
    "src": "ES_BOE",
    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26949",
    "title": "Resolución 3C0/38491/2026, de 15 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Científicos Superiores de la Defensa.",
-   "reason": "fetch:HTTP 503"
+   "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
    "day": "2026-12-28",
    "src": "ES_BOE",
    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26862",
    "title": "Real Decreto 1122/2026, de 21 de diciembre, por el que se concede, a título póstumo, la Gran Cruz de la Orden de San Raimundo de Peñafort a doña María Victoria Cinto Lapuente.",
-   "reason": "fetch:HTTP 503"
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
   },
   {
    "day": "2026-12-28",
    "src": "ES_BOE",
    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26889",
    "title": "Orden HAC/1379/2026, de 15 de diciembre, sobre los índices de precios de la mano de obra y materiales, sobre los índices de precios de los materiales específicos de suministros de fabricación de armamento y equipamiento,",
-   "reason": "fetch:HTTP 503"
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
   },
   {
    "day": "2026-12-28",
@@ -533,6 +533,286 @@
    "url": "https://www.recht.bund.de/bgbl/1/2026/422/VO.html",
    "title": "Gesetz zur Änderung des Tierschutzgesetzes und des Tierhaltungskennzeichnungsgesetzes",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01801",
+   "title": "Competition and Consumer (Exceptional Circumstances Class Exemption—Cyber Incidents) Determination 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00974",
+   "title": "Competition and Consumer (Industry Codes—Cash Acceptance) (Tasco Inland Australia Pty Ltd) Exemption Instrument 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01802",
+   "title": "National Health (Price and Special Patient Contribution) Amendment Determination (No. 12) 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01799",
+   "title": "National Health (Efficient Funding of Chemotherapy) Special Arrangement Amendment (January Update) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01798",
+   "title": "National Health (Continued Dispensing) Amendment Determination 2026 (No. 4)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01797",
+   "title": "National Health (Listing of Pharmaceutical Benefits) Amendment (January Update) Instrument 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01796",
+   "title": "National Health (Highly Specialised Drugs Program) Special Arrangement Amendment (January Update) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01795",
+   "title": "National Health (Commonwealth Price and Conditions for Commonwealth Payments for Supply of Pharmaceutical Benefits) Amendment Determination 2026 (No. 12)",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01794",
+   "title": "National Health (Pharmaceutical Benefits–Early Supply) Amendment (January Update) Specification 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01793",
+   "title": "Health Insurance (Section 3C General Medical Services – Allied Health and other Primary Health Care Services) Amendment (Eating Disorder Psychological Treatment) Determination 2026",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00979",
+   "title": "Competition and Consumer (Industry Codes—Cash Acceptance) (Liberty Oil Convenience Pty Ltd No.2) Exemption Instrument 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00973",
+   "title": "Declaration of an Approved Wildlife Trade Operation – Western Australian West Coast Demersal Gillnet and Demersal Longline Interim Managed Fishery and the Southern Demersal Gillnet and Demersal Longline Managed Fishery, ",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00972",
+   "title": "Declaration of an Approved Wildlife Trade Operation – Northern Territory Offshore Net and Line Fishery, December 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00971",
+   "title": "Declaration of an Approved Wildlife Trade Operation – Commonwealth Southern and Eastern Scalefish and Shark Fishery, December 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00970",
+   "title": "Revocation of Approved Wildlife Trade Operation Declarations for 3 Australian Fisheries, December 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01792",
+   "title": "Public Governance, Performance and Accountability (Section 75 Transfers) Amendment Determination 2025-2026 (No. 9)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00966",
+   "title": "Defence (Employer Support Payment Scheme) (Approved Forms) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00965",
+   "title": "Foreign Acquisitions and Takeovers (Commissioner of Taxation) Amendment Delegations 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00964",
+   "title": "Foreign Acquisitions and Takeovers (Treasury) Amendment Delegations 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00963",
+   "title": "Domestic Gas Reservation (Form for Application for Export Licence) Approval 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00962",
+   "title": "National Sports Tribunal (Practice and Procedure) Determination 2027",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01791",
+   "title": "Australian Apprenticeship Support Loans (Australian Apprenticeships Priority List) Determination 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01789",
+   "title": "Defence and Strategic Goods List 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01788",
+   "title": "Higher Education Support (Needs-based Funding Grants) Guidelines 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01785",
+   "title": "Competition and Consumer (Exceptional Circumstances) (No. 1) Amendment (No. 2) Declaration 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01784",
+   "title": "Industry Research and Development (Tomago Aluminium Smelter Program) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01783",
+   "title": "Remuneration Tribunal Amendment Determination (No. 8) 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01781",
+   "title": "Federal Court Amendment (Filing) Rules 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01780",
+   "title": "Electoral and Referendum Amendment (Advance Election Funding) Regulations 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01779",
+   "title": "Electoral and Referendum Amendment (Funding and Disclosure) Regulations 2026",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01775",
+   "title": "Midwife Professional Indemnity (Commonwealth Contribution) Scheme Amendment (Second Midwives) Rules 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01778",
+   "title": "Competition and Consumer (Scams Prevention Framework—SPF Codes) Amendment (Digital Platforms Code) Instrument 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01786",
+   "title": "Health Insurance Legislation Amendment (Listing of Zolbetuximab) Determination 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01787",
+   "title": "Military Rehabilitation and Compensation (Special Assistance) Amendment Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01776",
+   "title": "Competition and Consumer (Scams Prevention Framework—SPF Codes) Amendment (Banking Code) Instrument 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01771",
+   "title": "Public Governance, Performance and Accountability (Section 75 Transfers) Amendment Determination 2025-2026 (No. 8)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01803",
+   "title": "Continence Aids Payment Scheme Amendment (Aged Care Act 2024 Consequential Amendments) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00957",
+   "title": "Competition and Consumer (Industry Codes—Cash Acceptance) (Evans Petroleum Gippsland Pty Ltd) Exemption Instrument 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00961",
+   "title": "CASA 54/26 — Dangerous Goods (Mobility Aid Lithium Ion Battery) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-28",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01782",
+   "title": "Health Insurance (Section 3C General Medical Services – Telehealth Attendances) Amendment (Dental Practitioner Service Fees) Determination 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
    "day": "2026-12-28",
