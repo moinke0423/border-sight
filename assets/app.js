@@ -4023,5 +4023,43 @@ function evidenceHTML() {
     "</div>";
 }
 
+
+/* ── 卡片标题配色（2026-12-28）────────────────────────────
+   只给标题字上色，文字、字号、位置一律不动。约一半标题上色、一半保持原白：
+     mint   主视觉风险卡：风险分级、雷达、排序、画像、维度分解
+     gold   时间流与当日变动：最近生效、今日异动、时间线、快照历史
+     sky    数据与证据：检索、命中、证据库、源清单、覆盖
+     violet 口径与方法：免责、权重、合成分、管道、溯源
+   DOM 是随数据多次重挂的，用观察器补色，不侵入任何渲染函数。 */
+const CARD_TONE = {
+  "国别风险分级": "mint", "六维雷达": "mint", "国家风险排序": "mint",
+  "该市场速读": "mint", "风险画像": "mint", "六维分解": "mint", "分维构成": "mint",
+  "该国家生效的全部规则": "mint", "近 30 天已生效": "mint", "分市场结论与法务建议": "mint",
+  "最近生效": "gold", "今日异动": "gold", "期间新生效法条": "gold",
+  "生效时间线": "gold", "待生效": "gold", "快照历史": "gold",
+  "分维走势": "gold", "分维走势与敏感性": "gold",
+  "检索": "sky", "命中规则": "sky", "税号级证据库": "sky", "可检索范围": "sky",
+  "数据来源与许可": "sky", "自动管道源": "sky", "该国家的指标观测": "sky",
+  "采集覆盖 · 关境日检对表": "sky", "分档统计": "sky",
+  "口径与免责": "violet", "维度权重": "violet", "合成分规则": "violet",
+  "维度边界与分值口径": "violet", "管道六步": "violet", "版本与溯源": "violet",
+  "一条规则的分值怎么定": "violet"
+};
+var _toneRAF = 0;
+function paintCardTones() {
+  document.querySelectorAll(".card-h > b:not([data-tone])").forEach(function (b) {
+    var t = CARD_TONE[b.textContent.trim()];
+    b.dataset.tone = t || "none";
+    if (t) b.classList.add("tone-" + t);
+  });
+}
+document.addEventListener("DOMContentLoaded", function () {
+  paintCardTones();
+  new MutationObserver(function () {
+    if (_toneRAF) return;
+    _toneRAF = requestAnimationFrame(function () { _toneRAF = 0; paintCardTones(); });
+  }).observe(document.body, { childList: true, subtree: true });
+});
+
 document.addEventListener("DOMContentLoaded", boot);
 
