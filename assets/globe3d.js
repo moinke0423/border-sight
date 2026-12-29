@@ -137,6 +137,12 @@
     /* 背景星野：按画布尺寸生成一次（归一化坐标），之后每帧只按经纬度做视差平移 */
     this.stars = null;
     this.starKey = "";
+    /* 两个可见性开关：viewOn 由路由控制（切到别的页就关），inSight 由 IntersectionObserver 控制
+       （首页往下滚到雷达区、球滚出视口也关）。两者任一为假就不排队帧。 */
+    this.viewOn = true;
+    this.inSight = true;
+    this.pTs = 0;
+    this.io = null;
     this.stage = null;
     this.cv = null;
     this.ctx = null;
@@ -149,6 +155,8 @@
     if (!host) return this;
     const stage = document.createElement("div");
     stage.className = "g3-stage";
+    /* 留一个反向引用：性能自测要拿到实例量单帧耗时，也方便排查「按钮亮了球没转」这类状态问题 */
+    stage.__g3 = this;
     stage.innerHTML =
       '<canvas class="g3-canvas" aria-label="3D 地球"></canvas>' +
       '<div class="g3-lbls"></div>' +
@@ -175,8 +183,27 @@
     }
     this.onVis = () => { if (document.hidden) this.stop(); else this.request(); };
     document.addEventListener("visibilitychange", this.onVis);
+    /* 滚出视口（首页向下滚到雷达/排行时球在框外）也停帧，
+       否则球在看不见的地方一直转，整台机器都在替它算 */
+    if (window.IntersectionObserver) {
+      if (this.io) this.io.disconnect();
+      this.io = new IntersectionObserver((es) => {
+        const vis = !!(es[0] && es[0].isIntersecting);
+        if (vis === this.inSight) return;
+        this.inSight = vis;
+        if (vis) this.request();
+        else this.stop();
+      }, { threshold: 0.02 });
+      this.io.observe(stage);
+    }
     /* 显示出来的那一刻做一次入场：球体从 0.94 轻微放大到 1，配 0.38s 淡入 */
     stage.classList.add("in");
+    /* 建层时所属视图不是当前页就先按不可见起手，免得一上来就在后台空转 */
+    const vw = stage.closest(".view");
+    if (vw && !vw.classList.contains("on")) {
+      this.viewOn = false;
+      this.stop();
+    }
     /* 重新建层（切回 3D / 页面重画）后按钮外观要跟上真实状态，不能亮着却停着 */
     const sp = stage.querySelector('[data-g3="spin"]');
     if (sp) {
@@ -310,6 +337,15 @@
     this.request();
   };
 
+  /* 路由切换时由 app.js 调：只有当前页的那颗球允许排帧 */
+  Globe.prototype.setActive = function (b) {
+    const on = b !== false;
+    if (on === this.viewOn) return;
+    this.viewOn = on;
+    if (on) this.request();
+    else { this.stop(); this.hideTip(); }
+  };
+
   /* 复位视角：instant 为真时直接落到默认角度（进 3D 时用，不做回位动画）。
      回位过程中清掉拖动残影与惯性，避免动画结束后被它们顶住不动 */
   Globe.prototype.reset = function (instant) {
@@ -334,8 +370,13 @@
     const r = this.host.getBoundingClientRect();
     const w = Math.max(120, Math.round(r.width));
     const h = Math.max(120, Math.round(r.height));
-    /* 手机与低配机把设备像素比压到 1.5：球面是一万多个顶点的路径填充，2 倍屏多一倍像素没必要 */
-    const dpr = Math.min(window.devicePixelRatio || 1, w < 620 ? 1.5 : 2);
+    /* 球面是一万多个顶点的路径填充，每帧成本几乎只跟画布像素数走：
+       2 倍屏 + 1400px 宽的卡，画布会到 320 万像素，软渲染下一帧就要 40ms。
+       这里给"总像素 ≤ 180 万"的硬上限——大卡自动降到 1.3~1.5 倍，
+       小卡（手机 390×236 只有 9 万像素）照样吃满 2 倍屏，清晰度不受影响。 */
+    const budget = 1.8e6;
+    const dprCap = Math.sqrt(budget / Math.max(1, w * h));
+    const dpr = Math.max(1, Math.min(window.devicePixelRatio || 1, w < 620 ? 1.6 : 2, dprCap));
     if (w === this.w && h === this.h && dpr === this.dpr && this.cv.width) return;
     this.w = w;
     this.h = h;
@@ -669,62 +710,32 @@
        否则球在慢慢转、质感却在转动期间掉一截，观感会闪 */
     const fast = !!this.drag;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
 
-    /* 0. 深空背景：星带 + 三层星野 + 地平辉光，全部在球体之下 */
-    this.paintSky(ctx, W, H, P, fast);
-
-    /* 1. 球外大气辉光：暖青压到很淡，和卡片自己的绿色渐变光接得上，不在球外糊一圈蓝 */
-    const g0 = ctx.createRadialGradient(cx, cy, R * 0.93, cx, cy, R * 1.34);
-    g0.addColorStop(0, "rgba(63,217,176,0.16)");
-    g0.addColorStop(0.4, "rgba(63,217,176,0.07)");
-    g0.addColorStop(0.72, "rgba(45,150,150,0.03)");
-    g0.addColorStop(1, "rgba(40,120,140,0)");
-    ctx.fillStyle = g0;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 1.34, 0, Math.PI * 2);
-    ctx.fill();
-
-    /* 2. 装饰轨道环：呼应站点 logo 那圈轨道，只留极淡一笔，不喧宾夺主 */
-    if (!fast) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-0.22);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, R * 1.2, R * 0.36, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(124,253,230,0.10)";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 9]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.restore();
-
-      /* 2b. 外圈刻度环：每 5 度一根 2.2px 短线、每 30 度 5px，半径和球面经纬网错开 0.12R，
-          只在球体最外缘露出极淡一圈，给画面一根"仪器骨架"，不与球面线打架 */
-      const rr = R * 1.12;
-      ctx.strokeStyle = "rgba(140,243,220,0.075)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let deg = 0; deg < 360; deg += 5) {
-        const rad = deg * RAD;
-        const co = Math.cos(rad), si = Math.sin(rad);
-        const l = deg % 30 === 0 ? 5 : 2.2;
-        ctx.moveTo(cx + co * rr, cy + si * rr);
-        ctx.lineTo(cx + co * (rr + l), cy + si * (rr + l));
-      }
-      ctx.stroke();
+    /* 0–3. 不随自转变化的一整层底图：深空星野 + 球外大气辉光 + 轨道环 + 球面海面。
+       这四步是四次满幅渐变填充，转起来每帧重做就要 20ms 以上，
+       正是首页 3D 一转就把主线程吃满的直接原因。
+       现在把它们连同高光、暗角缓存成两张离屏图，旋转时每帧只贴两次图。 */
+    const lay = this.layers(P);
+    /* 球外那圈星野、大气辉光、海面在自转时一个像素都不变，没必要每帧整屏擦掉重铺：
+       只把球体所在的方框（含轨道环与辉光，1.42R）擦干净、只贴这一块的底图。
+       995×456 的卡上，这一刀砍掉的是每帧近百万像素的填充。 */
+    const bx = Math.max(0, Math.floor(cx - R * 1.42));
+    const by = Math.max(0, Math.floor(cy - R * 1.42));
+    const bw = Math.max(1, Math.min(W, Math.ceil(cx + R * 1.42)) - bx);
+    const bh = Math.max(1, Math.min(H, Math.ceil(cy + R * 1.42)) - by);
+    if (this.fullKey !== lay.key) {
+      /* 画布尺寸或缩放变了：整屏铺一次，之后回到局部 */
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(lay.base, 0, 0, W, H);
+      this.fullKey = lay.key;
+      this.localOn = (bw * bh) / (W * H) < 0.6;
+    } else if (this.localOn) {
+      ctx.clearRect(bx, by, bw, bh);
+      ctx.drawImage(lay.base, bx * this.dpr, by * this.dpr, bw * this.dpr, bh * this.dpr, bx, by, bw, bh);
+    } else {
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(lay.base, 0, 0, W, H);
     }
-
-    /* 3. 球体海面：与平面地图 .map-wrap 里 sea 渐变同色系（墨绿黑，不是蓝黑） */
-    const g1 = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.42, R * 0.05, cx, cy, R * 1.02);
-    g1.addColorStop(0, "#0C2124");
-    g1.addColorStop(0.46, "#081316");
-    g1.addColorStop(0.82, "#050B0D");
-    g1.addColorStop(1, "#04070A");
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.fillStyle = g1;
-    ctx.fill();
 
     ctx.save();
     ctx.beginPath();
@@ -824,40 +835,138 @@
       }
     }
 
-    /* 8. 球面高光 + 边缘暗角：让平面填充有体积感，不像贴上去的色块 */
-    if (!fast) {
-      const gh = ctx.createRadialGradient(cx - R * 0.44, cy - R * 0.5, R * 0.02, cx - R * 0.26, cy - R * 0.3, R * 0.95);
-      gh.addColorStop(0, "rgba(255,255,255,0.075)");
-      gh.addColorStop(0.42, "rgba(210,252,244,0.032)");
-      gh.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.fillStyle = gh;
-      ctx.beginPath();
-      ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      ctx.fill();
+    /* 8–9. 高光、边缘暗角与球缘同属"不随自转变化"的一层，直接贴缓存的上层图。
+       同样只贴球体那一块：球缘在 1.42R 以内，全部覆盖 */
+    ctx.restore();
+    if (this.localOn) ctx.drawImage(lay.top, bx * this.dpr, by * this.dpr, bw * this.dpr, bh * this.dpr, bx, by, bw, bh);
+    else ctx.drawImage(lay.top, 0, 0, W, H);
+
+    this.paintLabels();
+  };
+
+  /* 两张离屏图层：base = 星空 + 大气辉光 + 轨道环 + 海面（球面之下），
+     top = 高光 + 暗角 + 球缘（球面之上）。
+     只有画布尺寸、球半径与球心变化时才重建——自转改变的是经度，这层一点不动。 */
+  Globe.prototype.layers = function (P) {
+    const key = [this.w, this.h, Math.round(P.R * 2), Math.round(P.cx * 2), Math.round(P.cy * 2), this.dpr].join("|");
+    if (key === this.layKey && this.lay) return this.lay;
+    if (!this.lay) {
+      this.lay = { base: document.createElement("canvas"), top: document.createElement("canvas") };
     }
-    const g2 = ctx.createRadialGradient(cx - R * 0.34, cy - R * 0.38, R * 0.22, cx, cy, R * 1.1);
+    const px = Math.max(1, Math.round(this.w * this.dpr));
+    const py = Math.max(1, Math.round(this.h * this.dpr));
+    const cvs = [this.lay.base, this.lay.top];
+    for (let i = 0; i < 2; i += 1) {
+      if (cvs[i].width !== px || cvs[i].height !== py) {
+        cvs[i].width = px;
+        cvs[i].height = py;
+      }
+    }
+    this.buildBase(this.lay.base.getContext("2d"), P);
+    this.buildTop(this.lay.top.getContext("2d"), P);
+    this.layKey = key;
+    this.lay.key = key;
+    return this.lay;
+  };
+
+  Globe.prototype.buildBase = function (c, P) {
+    const W = this.w, H = this.h, cx = P.cx, cy = P.cy, R = P.R;
+    c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+
+    /* 0. 深空背景：星带 + 三层星野 + 地平辉光，全部在球体之下 */
+    this.paintSky(c, W, H, P, false);
+
+    /* 1. 球外大气辉光：暖青压到很淡，和卡片自己的绿色渐变光接得上，不在球外糊一圈蓝 */
+    const g0 = c.createRadialGradient(cx, cy, R * 0.93, cx, cy, R * 1.34);
+    g0.addColorStop(0, "rgba(63,217,176,0.16)");
+    g0.addColorStop(0.4, "rgba(63,217,176,0.07)");
+    g0.addColorStop(0.72, "rgba(45,150,150,0.03)");
+    g0.addColorStop(1, "rgba(40,120,140,0)");
+    c.fillStyle = g0;
+    c.beginPath();
+    c.arc(cx, cy, R * 1.34, 0, Math.PI * 2);
+    c.fill();
+
+    /* 2. 装饰轨道环：呼应站点 logo 那圈轨道，只留极淡一笔，不喧宾夺主 */
+    c.save();
+    c.translate(cx, cy);
+    c.rotate(-0.22);
+    c.beginPath();
+    c.ellipse(0, 0, R * 1.2, R * 0.36, 0, 0, Math.PI * 2);
+    c.strokeStyle = "rgba(124,253,230,0.10)";
+    c.lineWidth = 1;
+    c.setLineDash([3, 9]);
+    c.stroke();
+    c.setLineDash([]);
+    c.restore();
+
+    /* 2b. 外圈刻度环：每 5 度一根 2.2px 短线、每 30 度 5px，半径和球面经纬网错开 0.12R，
+        只在球体最外缘露出极淡一圈，给画面一根"仪器骨架"，不与球面线打架 */
+    const rr = R * 1.12;
+    c.strokeStyle = "rgba(140,243,220,0.075)";
+    c.lineWidth = 1;
+    c.beginPath();
+    for (let deg = 0; deg < 360; deg += 5) {
+      const rad = deg * RAD;
+      const co = Math.cos(rad), si = Math.sin(rad);
+      const l = deg % 30 === 0 ? 5 : 2.2;
+      c.moveTo(cx + co * rr, cy + si * rr);
+      c.lineTo(cx + co * (rr + l), cy + si * (rr + l));
+    }
+    c.stroke();
+
+    /* 3. 球体海面：与平面地图 .map-wrap 里 sea 渐变同色系（墨绿黑，不是蓝黑） */
+    const g1 = c.createRadialGradient(cx - R * 0.38, cy - R * 0.42, R * 0.05, cx, cy, R * 1.02);
+    g1.addColorStop(0, "#0C2124");
+    g1.addColorStop(0.46, "#081316");
+    g1.addColorStop(0.82, "#050B0D");
+    g1.addColorStop(1, "#04070A");
+    c.beginPath();
+    c.arc(cx, cy, R, 0, Math.PI * 2);
+    c.fillStyle = g1;
+    c.fill();
+  };
+
+  Globe.prototype.buildTop = function (c, P) {
+    const W = this.w, H = this.h, cx = P.cx, cy = P.cy, R = P.R;
+    c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+
+    /* 8. 球面高光 + 边缘暗角：让平面填充有体积感，不像贴上去的色块 */
+    c.save();
+    c.beginPath();
+    c.arc(cx, cy, R, 0, Math.PI * 2);
+    c.clip();
+    const gh = c.createRadialGradient(cx - R * 0.44, cy - R * 0.5, R * 0.02, cx - R * 0.26, cy - R * 0.3, R * 0.95);
+    gh.addColorStop(0, "rgba(255,255,255,0.075)");
+    gh.addColorStop(0.42, "rgba(210,252,244,0.032)");
+    gh.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = gh;
+    c.beginPath();
+    c.arc(cx, cy, R, 0, Math.PI * 2);
+    c.fill();
+    const g2 = c.createRadialGradient(cx - R * 0.34, cy - R * 0.38, R * 0.22, cx, cy, R * 1.1);
     g2.addColorStop(0, "rgba(255,255,255,0)");
     g2.addColorStop(0.55, "rgba(0,0,0,0)");
     g2.addColorStop(1, "rgba(0,6,8,0.52)");
-    ctx.fillStyle = g2;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
+    c.fillStyle = g2;
+    c.beginPath();
+    c.arc(cx, cy, R, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
 
     /* 9. 球缘受光：双层青绿，与卡片边框 --edge 同色系 */
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(140,243,220,0.30)";
-    ctx.lineWidth = 1.1;
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.arc(cx, cy, R - 1.7, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(63,217,176,0.13)";
-    ctx.lineWidth = 3.2;
-    ctx.stroke();
-
-    this.paintLabels();
+    c.beginPath();
+    c.arc(cx, cy, R, 0, Math.PI * 2);
+    c.strokeStyle = "rgba(140,243,220,0.30)";
+    c.lineWidth = 1.1;
+    c.stroke();
+    c.beginPath();
+    c.arc(cx, cy, R - 1.7, 0, Math.PI * 2);
+    c.strokeStyle = "rgba(63,217,176,0.13)";
+    c.lineWidth = 3.2;
+    c.stroke();
   };
 
   /* 把一组裁剪后的环追加进一条 Path2D：按档位合并绘制时用它一次画完同色陆地 */
@@ -1166,6 +1275,7 @@
     this.stop();
     if (this.pickRaf) cancelAnimationFrame(this.pickRaf);
     if (this.ro) this.ro.disconnect();
+    if (this.io) { this.io.disconnect(); this.io = null; }
     if (this.onVis) document.removeEventListener("visibilitychange", this.onVis);
     this.hideTip();
     if (this.stage && this.stage.parentNode) this.stage.parentNode.removeChild(this.stage);
@@ -1176,6 +1286,8 @@
     this.raf = 0;
     if (!this.alive) return;
     if (document.hidden) return;
+    /* 视图被切走或滚出视口：整帧停住，回来时由 setActive / IntersectionObserver 重新排帧 */
+    if (!this.viewOn || !this.inSight) return;
     if (!this.stage || !this.stage.isConnected) this.ensure();
     const dt = Math.min(64, Math.max(1, ts - (this.ts || ts)));
     this.ts = ts;
@@ -1223,8 +1335,17 @@
     }
 
     if (this.dirty) {
-      this.dirty = false;
-      this.paint();
+      /* 旋转期间隔一帧画一次（60Hz 屏 = 30fps，120Hz 屏 = 60fps，跟屏同步）：
+         球速 6°/s，一帧挪 0.2 度、屏幕上一个像素级位移，看着仍是匀速转，
+         主线程的填充量却直接减半。拖动、惯性、回位动画一律逐帧，手感不受影响。 */
+      this.fc = (this.fc + 1) & 1;
+      if (this.spin && !this.drag && !this.inertia && !this.anim && this.fc) {
+        /* dirty 留着，下一帧再画 */
+      } else {
+        this.dirty = false;
+        this.pTs = ts;
+        this.paint();
+      }
     }
     /* 只要还在旋转就继续排队，任何一帧的判空都不至于把循环掐断 */
     if (more || this.spin) this.raf = requestAnimationFrame(this.loop);
@@ -1406,5 +1527,14 @@
     return iso ? nameOf(iso) + "|" + iso : "";
   }
 
-  window.Globe3D = { attach: attach, refresh: refresh, probe: probe, geoUrl: GEO_URL, tip: TIPAPI };
+  /* 路由切页时调：把非当前页的球停掉，当前页的球恢复排帧 */
+  function setView(page) {
+    const want = page === "overview" ? "ov" : page;
+    Object.keys(MODES).forEach((k) => {
+      const c = MODES[k];
+      if (c && c.globe) c.globe.setActive(k === want);
+    });
+  }
+
+  window.Globe3D = { attach: attach, refresh: refresh, probe: probe, setView: setView, geoUrl: GEO_URL, tip: TIPAPI };
 })();

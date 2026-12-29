@@ -366,9 +366,13 @@ function placeMapLabels(svg, st) {
     els[i].style.transform = "translate(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px) translate(-50%,-50%)";
   }
 }
-/* 首屏、换页、改窗口尺寸：缓存作废，按当时的真实变换重校一次 */
+/* 首屏、换页、改窗口尺寸：缓存作废，按当时的真实变换重校一次。
+   隐藏页里的地图量不到尺寸（0×0），直接跳过——切回那页时 route 会再刷一次，
+   这里没必要替看不见的地图取 CTM、写几十个标签的 transform。 */
 function refreshMapLabels() {
   document.querySelectorAll("svg.map-svg").forEach((s) => {
+    const wrap = s.closest(".map-wrap");
+    if (wrap && (!wrap.clientWidth || !wrap.clientHeight)) return;
     LBLK.delete(s);
     placeMapLabels(s, MAPST.get(s) || { z: 1, dx: 0, dy: 0 });
   });
@@ -527,6 +531,8 @@ function route() {
   ensureRendered(p);
   if (p === "map" || p === "country" || p === "report") ensurePaths();
   document.querySelector(".views").scrollTop = 0;
+  /* 切页后只让当前页的 3D 球排帧：看不见的球不再画 */
+  if (window.Globe3D && Globe3D.setView) Globe3D.setView(p);
   /* 刚显示出来的视图里，地图的绘制框到这一帧才有真实尺寸，标签要在这之后再落位 */
   requestAnimationFrame(refreshMapLabels);
   if (p === "country") {
