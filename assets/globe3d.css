@@ -225,6 +225,20 @@
     inset 0 1px 0 rgba(255, 255, 255, .2);
 }
 
+/* 首页那张卡画框比地图页矮一半多（首页约 300px，地图页 578px），
+   同一枚 30px 胶囊在首页会占到画框高度的一成，看着压住球面。
+   这里只收首页两枚：高度 30→24、字号 11.5→10、图标 11→9，
+   位置与间距不动；地图页保持原尺寸，别的控件一律不碰。 */
+#v-overview .g3-chip {
+  height: 24px;
+  padding: 0 10px;
+  gap: 5px;
+  font: 700 10px/22px var(--sans);
+  letter-spacing: .5px;
+}
+#v-overview .g3-chip .g3-ci,
+#v-overview .g3-chip .g3-cr { width: 9px; height: 9px; }
+
 /* 自动旋转：缺口圆环 + 箭头，开启时整体真的转起来；复位：准星（圆环 + 十字） */
 .g3-ci, .g3-cr { flex: 0 0 auto; width: 11px; height: 11px; display: block; position: relative; opacity: .95; }
 .g3-ci::before {
