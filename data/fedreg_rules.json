@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T07:47:56+0000",
+ "generated_at": "2026-12-29T16:48:42+0000",
  "from": "2026-09-01",
  "agencies": {
   "industry-and-security-bureau": {
@@ -49,8 +49,8 @@
    "obligation": "中国3C企业向美国出口相关产品时，须按该联邦公报措施承担关税、税则归类、原产地或反倾销/保障措施项下的申报与税款义务。",
    "basis": "中国3C企业向美国出口相关产品时，须按该联邦公报措施承担关税、税则归类、原产地或反倾销/保障措施项下的申报与税款义务。｜91 FR 86120｜FCC｜征求意见稿｜折分依据：反倾销/保障/301/232 措施 70",
    "source": "https://www.federalregister.gov/documents/2026/12/28/2026-26380/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional",
-   "effective_from": "2027-02-26",
-   "date_basis": "legal",
+   "effective_from": "",
+   "date_basis": "official-page",
    "distributed": "2026-12-28",
    "status": "not-yet",
    "role": "dest",

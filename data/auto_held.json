@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-29T15:49:46+0800",
- "count": 195,
+ "generated_at": "2026-12-30T00:50:41+0800",
+ "count": 246,
  "items": [
   {
    "day": "2026-12-27",
@@ -270,55 +270,6 @@
   },
   {
    "day": "2026-12-29",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-1.htm",
-   "title": "–– İcra ve İflâs Kanunu Uyarınca Elektronik Ortamda Yapılacak Satışların Usulü Hakkında Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-2.htm",
-   "title": "–– Sağlık Hizmetlerinin Denetimine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-3.htm",
-   "title": "–– Uluslararası Sağlık Turizmi ve Turistin Sağlığı Hakkında Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-4.htm",
-   "title": "–– 2027 Yılı Arabuluculuk Asgari Ücret Tarifesi",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-5.htm",
-   "title": "–– Milli Emlak Genel Tebliği (Sıra No: 429)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-6.htm",
-   "title": "–– İthalatta Kota ve Tarife Kontenjanı İdaresine İlişkin Tebliğ (No: 2026/11)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-7.pdf",
-   "title": "–– Danıştay Dördüncü Dairesine Ait Karar",
-   "reason": "empty_body:183"
-  },
-  {
-   "day": "2026-12-29",
    "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02025R0202-20270101",
    "title": "Council Regulation (EU) 2025/202 of 30 January 2025 fixing for 2025 and 2026 the fishing opportunities for certain fish stocks, applicable in Union waters and, for Union fishing vessels, in certain non-Union waters, and ",
@@ -389,55 +340,6 @@
   },
   {
    "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02012R0965-20261203",
-   "title": "Commission Regulation (EU) No 965/2012 of 5 October 2012 laying down technical requirements and administrative procedures related to air operations pursuant to Regulation (EC) No 216/2008 of the European Parliament and o",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021D1182-20261111",
-   "title": "Commission Implementing Decision (EU) 2021/1182 of 16 July 2021 on the harmonised standards for medical devices drafted in support of Regulation (EU) 2017/745 of the European Parliament and of the Council",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007458.htm",
-   "title": "《中华人民共和国进出口税则（2027）》发布",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007457.htm",
-   "title": "国务院关税税则委员会关于2027年关税调整方案的公告",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
-   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
-   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
-   "title": "财政部出台指导意见加快推进会计数智化工作",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
    "src": "CN_MOF",
    "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm",
    "title": "财政部印发《政府会计准则制度解释第8号》",
@@ -488,72 +390,9 @@
   {
    "day": "2026-12-29",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02015R0063-20270101",
-   "title": "Commission Delegated Regulation (EU) 2015/63 of 21 October 2014 supplementing Directive 2014/59/EU of the European Parliament and of the Council with regard to ex ante contributions to resolution financing arrangements",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
-   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02019R2072-20301202",
-   "title": "Commission Implementing Regulation (EU) 2019/2072 of 28 November 2019 establishing uniform conditions for the implementation of Regulation (EU) 2016/2031 of the European Parliament and the Council, as regards protective ",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
-   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
    "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
    "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02022D1668-20261110",
-   "title": "Commission Implementing Decision (EU) 2022/1668 of 28 September 2022 on harmonised standards for equipment and protective systems intended for use in potentially explosive atmospheres drafted in support of Directive 2014",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02022R0964-20261006",
-   "title": "Commission Implementing Regulation (EU) 2022/964 of 10 June 2022 granting a Union authorisation for the biocidal product family SOPUROXID (Text with EEA relevance)",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024R0386-20261116",
-   "title": "Council Regulation (EU) 2024/386 of 19 January 2024 establishing restrictive measures against Hamas and Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02025R2643-20251229",
-   "title": "Regulation (EU) 2025/2643 of the European Parliament and of the Council of 16 December 2025 establishing the European Defence Industry Programme and a framework of measures to ensure the timely availability and supply of",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
-   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
   },
   {
    "day": "2026-12-29",
@@ -586,22 +425,8 @@
   {
    "day": "2026-12-29",
    "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27418",
-   "title": "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesione",
-   "reason": "no_dim:未检出六维证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "ES_BOE",
    "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26949",
    "title": "Resolución 3C0/38491/2026, de 15 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Científicos Superiores de la Defensa.",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "ZA_GOV",
-   "url": "https://www.gov.za/contact-your-government",
-   "title": "Contact your government",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
@@ -634,601 +459,6 @@
   },
   {
    "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01801",
-   "title": "Competition and Consumer (Exceptional Circumstances Class Exemption—Cyber Incidents) Determination 2026",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00974",
-   "title": "Competition and Consumer (Industry Codes—Cash Acceptance) (Tasco Inland Australia Pty Ltd) Exemption Instrument 2026",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01802",
-   "title": "National Health (Price and Special Patient Contribution) Amendment Determination (No. 12) 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01799",
-   "title": "National Health (Efficient Funding of Chemotherapy) Special Arrangement Amendment (January Update) Instrument 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01798",
-   "title": "National Health (Continued Dispensing) Amendment Determination 2026 (No. 4)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01797",
-   "title": "National Health (Listing of Pharmaceutical Benefits) Amendment (January Update) Instrument 2026",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01796",
-   "title": "National Health (Highly Specialised Drugs Program) Special Arrangement Amendment (January Update) Instrument 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01795",
-   "title": "National Health (Commonwealth Price and Conditions for Commonwealth Payments for Supply of Pharmaceutical Benefits) Amendment Determination 2026 (No. 12)",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01794",
-   "title": "National Health (Pharmaceutical Benefits–Early Supply) Amendment (January Update) Specification 2026",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01793",
-   "title": "Health Insurance (Section 3C General Medical Services – Allied Health and other Primary Health Care Services) Amendment (Eating Disorder Psychological Treatment) Determination 2026",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00979",
-   "title": "Competition and Consumer (Industry Codes—Cash Acceptance) (Liberty Oil Convenience Pty Ltd No.2) Exemption Instrument 2026",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00973",
-   "title": "Declaration of an Approved Wildlife Trade Operation – Western Australian West Coast Demersal Gillnet and Demersal Longline Interim Managed Fishery and the Southern Demersal Gillnet and Demersal Longline Managed Fishery, ",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00972",
-   "title": "Declaration of an Approved Wildlife Trade Operation – Northern Territory Offshore Net and Line Fishery, December 2026",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00971",
-   "title": "Declaration of an Approved Wildlife Trade Operation – Commonwealth Southern and Eastern Scalefish and Shark Fishery, December 2026",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00970",
-   "title": "Revocation of Approved Wildlife Trade Operation Declarations for 3 Australian Fisheries, December 2026",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01792",
-   "title": "Public Governance, Performance and Accountability (Section 75 Transfers) Amendment Determination 2025-2026 (No. 9)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00966",
-   "title": "Defence (Employer Support Payment Scheme) (Approved Forms) Instrument 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00965",
-   "title": "Foreign Acquisitions and Takeovers (Commissioner of Taxation) Amendment Delegations 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00964",
-   "title": "Foreign Acquisitions and Takeovers (Treasury) Amendment Delegations 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00963",
-   "title": "Domestic Gas Reservation (Form for Application for Export Licence) Approval 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00962",
-   "title": "National Sports Tribunal (Practice and Procedure) Determination 2027",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01791",
-   "title": "Australian Apprenticeship Support Loans (Australian Apprenticeships Priority List) Determination 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01789",
-   "title": "Defence and Strategic Goods List 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01788",
-   "title": "Higher Education Support (Needs-based Funding Grants) Guidelines 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01785",
-   "title": "Competition and Consumer (Exceptional Circumstances) (No. 1) Amendment (No. 2) Declaration 2026",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01784",
-   "title": "Industry Research and Development (Tomago Aluminium Smelter Program) Instrument 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01783",
-   "title": "Remuneration Tribunal Amendment Determination (No. 8) 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01781",
-   "title": "Federal Court Amendment (Filing) Rules 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01780",
-   "title": "Electoral and Referendum Amendment (Advance Election Funding) Regulations 2026",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01779",
-   "title": "Electoral and Referendum Amendment (Funding and Disclosure) Regulations 2026",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01775",
-   "title": "Midwife Professional Indemnity (Commonwealth Contribution) Scheme Amendment (Second Midwives) Rules 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01787",
-   "title": "Military Rehabilitation and Compensation (Special Assistance) Amendment Instrument 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01786",
-   "title": "Health Insurance Legislation Amendment (Listing of Zolbetuximab) Determination 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01778",
-   "title": "Competition and Consumer (Scams Prevention Framework—SPF Codes) Amendment (Digital Platforms Code) Instrument 2026",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01776",
-   "title": "Competition and Consumer (Scams Prevention Framework—SPF Codes) Amendment (Banking Code) Instrument 2026",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01803",
-   "title": "Continence Aids Payment Scheme Amendment (Aged Care Act 2024 Consequential Amendments) Instrument 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00957",
-   "title": "Competition and Consumer (Industry Codes—Cash Acceptance) (Evans Petroleum Gippsland Pty Ltd) Exemption Instrument 2026",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026N00961",
-   "title": "CASA 54/26 — Dangerous Goods (Mobility Aid Lithium Ion Battery) Instrument 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01771",
-   "title": "Public Governance, Performance and Accountability (Section 75 Transfers) Amendment Determination 2025-2026 (No. 8)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "AU_FRL",
-   "url": "https://www.legislation.gov.au/F2026L01782",
-   "title": "Health Insurance (Section 3C General Medical Services – Telehealth Attendances) Amendment (Dental Practitioner Service Fees) Determination 2026",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors245-eng.html",
-   "title": "C.N.R. Company Exemption Order (Miscellaneous Program) — Regulations Repealing the An Act for the Substantive Equality of Canada’s Official Languages",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors252-eng.html",
-   "title": "Canada Deposit Insurance Corporation Deposit Insurance Information By-law — By-law Amending the Canada Deposit Insurance Corporation Act",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors236-eng.html",
-   "title": "Canadian Egg Marketing Agency Quota Regulations, 1986 — Regulations Amending the Farm Products Agencies Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors248-eng.html",
-   "title": "Canadian Turkey Marketing Quota Regulations, 1990 — Regulations Amending the Farm Products Agencies Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors238-eng.html",
-   "title": "Certain Canned Vegetable Goods Surtax Order — Order Amending the Customs Tariff",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors239-eng.html",
-   "title": "Certain Canned Vegetable Goods Surtax Refund Order Customs Tariff",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors246-eng.html",
-   "title": "Domestic Substances List — Order 2026-87-14-01 Amending the Canadian Environmental Protection Act, 1999",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors247-eng.html",
-   "title": "Domestic Substances List — Order 2026-112-14-01 Amending the Canadian Environmental Protection Act, 1999",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors241-eng.html",
-   "title": "Employment Equity Regulations — Regulations Amending the Employment Equity Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors251-eng.html",
-   "title": "Employment Insurance (Fishing) Regulations — Regulations Amending the Employment Insurance Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors250-eng.html",
-   "title": "Employment Insurance Regulations — Regulations Amending the Employment Insurance Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors253-eng.html",
-   "title": "Firearms Licences Regulations — Regulations Amending the Firearms Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors237-eng.html",
-   "title": "General Import Permit No. 100 — Eligible Agriculture Goods — Order Amending Export and Import Permits Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors240-eng.html",
-   "title": "Import Control List (2026-4) — Order Amending the Export and Import Permits Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors249-eng.html",
-   "title": "List of Entities — Regulations Amending the Regulations Establishing a Criminal Code",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors242-eng.html",
-   "title": "Marine Mammal Regulations (Southern Resident Killer Whale Approach Distance) — Regulations Amending the Fisheries Act",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors243-eng.html",
-   "title": "Restraint Systems and Booster Seats for Motor Vehicles Regulations — Regulations Amending the Canada Consumer Product Safety Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors244-eng.html",
-   "title": "Weights and Measures Act — Order Amending Schedule IV to the Weights and Measures Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors232-eng.html",
-   "title": "Canadian Payments Association By-law No. 6 — Compliance — By-law Amending the Canadian Payments Act",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors229-eng.html",
-   "title": "Foreign Interference and Security Information Act — Order Amending Schedule 1 to the Foreign Interference and Security of Information Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors231-eng.html",
-   "title": "Indian Bands Council Elections Order (Nazko First Nation) — Order Amending the Indian Act",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors230-eng.html",
-   "title": "Port Authorities Operations Regulations (Miscellaneous Program) — Regulations Amending the Canada Marine Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors234-eng.html",
-   "title": "Special Economic Measures (Iran) Regulations — Regulations Amending the Special Economic Measures Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors233-eng.html",
-   "title": "Special Economic Measures (Russia) Regulations — Regulations Amending the Special Economic Measures Act",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CA_Gaz2",
-   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors235-eng.html",
-   "title": "United States Surtax Remission Order (2025) — Order Amending the Customs Tariff",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-fazenda-divulga-primeira-avaliacao-dos-efeitos-economicos-da-tributacao-de-remessas-internacionais",
-   "title": "Ministério da Fazenda divulga primeira avaliação dos efeitos econômicos da tributação de remessas internacionais",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-canal-para-receber-manifestacoes-tecnicas-de-conformidade-no-ambito-do-pnct-2027",
-   "title": "Receita Federal abre canal para receber manifestações técnicas de conformidade no âmbito do PNCT 2027",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs",
-   "title": "COMUNICADO Conjunto Receita Federal do Brasil – RFB e Comitê Gestor do IBS – CGIBS",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-apreende-111-toneladas-de-mercadorias-avaliadas-em-r-50-milhoes-no-porto-do-rio-de-janeiro-1",
-   "title": "Receita Federal apreende 111 toneladas de mercadorias avaliadas em R$ 50 milhões no Porto do Rio de Janeiro",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-disponibiliza-formulario-eletronico-para-solicitacoes-relacionadas-ao-registro-especial-de-controle-de-papel-imune",
-   "title": "Receita Federal disponibiliza formulário eletrônico para solicitações relacionadas ao Registro Especial de Controle de Papel Imune",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-e-policia-federal-atuam-na-interceptacao-de-fuzil-enviado-ao-grande-recife",
-   "title": "Receita Federal e Polícia Federal atuam na interceptação de fuzil enviado ao Grande Recife",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-transforma-mercadorias-apreendidas-em-oportunidades-e-fortalece-a-formacao-contabil-na-universidade-federal-do-rio-grande-do-norte",
-   "title": "Receita Federal transforma mercadorias apreendidas em oportunidades e fortalece a formação contábil na Universidade Federal do Rio Grande do Norte",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-participa-de-operacao-que-apreende-3-5-toneladas-de-drogas-no-piaui",
-   "title": "Receita Federal participa de operação que apreende 3,5 toneladas de drogas no Piauí",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-retem-onibus-de-201cturismo201d-com-cerca-de-r-1-milhao-em-mercadorias-irregulares",
-   "title": "Receita Federal retém ônibus de “turismo” com cerca de R$ 1 milhão em mercadorias irregulares",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-divulga-resultado-do-exame-de-qualificacao-tecnica-para-despachante-aduaneiro",
-   "title": "Receita Federal divulga resultado do Exame de Qualificação Técnica para Despachante Aduaneiro",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-ao-lote-residual-de-restituicao-do-irpf-2026-nesta-terca-feira-22",
-   "title": "Receita Federal abre consulta ao lote residual de restituição do IRPF 2026 nesta terça-feira (22)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-receita-federal-publica-edital-de-concurso-para-a-carreira-tributaria-e-aduaneira",
-   "title": "COMUNICADO: Receita Federal publica edital de concurso para a Carreira Tributária e Aduaneira",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "UZ_LEX",
-   "url": "https://www.lex.uz/en/docs/8685806",
-   "title": "On an addition and amendments to certain legislative acts of the Republic of Uzbekistan in connection with the improvement of the structure of the Administration of the President of the Republic of Uzbekistan and the sta",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "UZ_LEX",
-   "url": "https://www.lex.uz/en/docs/8685806?type=doc",
-   "title": "(无标题)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "UZ_LEX",
-   "url": "https://www.lex.uz/en/docs/8688642",
-   "title": "On the introduction of an improved labor remuneration system for employees of academic lyceums and technical schools",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "UZ_LEX",
-   "url": "https://www.lex.uz/en/docs/8688642?type=doc",
-   "title": "(无标题)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "UZ_LEX",
-   "url": "https://www.lex.uz/en/docs/8683013",
-   "title": "On amendments and additions to certain documents of the President of the Republic of Uzbekistan, as well as on recognizing some of them as having lost force",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "UZ_LEX",
-   "url": "https://www.lex.uz/en/docs/8683013?type=doc",
-   "title": "(无标题)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "UZ_LEX",
-   "url": "https://www.lex.uz/en/docs/8680785",
-   "title": "On introducing amendments and additions to certain decisions of the Government of the Republic of Uzbekistan",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "UZ_LEX",
-   "url": "https://www.lex.uz/en/docs/8680785?type=doc",
-   "title": "(无标题)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
    "src": "UZ_LEX",
    "url": "https://www.lex.uz/en/docs/8680618",
    "title": "On general product safety",
@@ -1256,112 +486,1239 @@
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-1.htm",
+   "title": "–– İcra ve İflâs Kanunu Uyarınca Elektronik Ortamda Yapılacak Satışların Usulü Hakkında Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-2.htm",
+   "title": "–– Sağlık Hizmetlerinin Denetimine İlişkin Usul ve Esaslar Hakkında Yönetmelik",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-3.htm",
+   "title": "–– Uluslararası Sağlık Turizmi ve Turistin Sağlığı Hakkında Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-4.htm",
+   "title": "–– 2027 Yılı Arabuluculuk Asgari Ücret Tarifesi",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-5.htm",
+   "title": "–– Milli Emlak Genel Tebliği (Sıra No: 429)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-6.htm",
+   "title": "–– İthalatta Kota ve Tarife Kontenjanı İdaresine İlişkin Tebliğ (No: 2026/11)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-7.pdf",
+   "title": "–– Danıştay Dördüncü Dairesine Ait Karar",
+   "reason": "empty_body:183"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CN_MOF",
+   "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202612/t20261229_4007619.htm",
+   "title": "财政部等六部门印发通知延续并优化实施财政金融协同促内需有关政策",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CN_MOF",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007458.htm",
+   "title": "《中华人民共和国进出口税则（2027）》发布",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CN_MOF",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007457.htm",
+   "title": "国务院关税税则委员会关于2027年关税调整方案的公告",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
+   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CN_MOF",
+   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
+   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
+   "title": "财政部出台指导意见加快推进会计数智化工作",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02010D0788-20261027",
+   "title": "Council Decision 2010/788/CFSP of 20 December 2010 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D2840-20261109",
+   "title": "Council Decision (CFSP) 2024/2840 of 5 November 2024 on an assistance measure under the European Peace Facility to strengthen the capacities of the Navy of the Republic of the Congo in the framework of the Yaoundé Archit",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02019D1894-20261125",
+   "title": "Council Decision (CFSP) 2019/1894 of 11 November 2019 concerning restrictive measures in view of Türkiye’s unauthorised drilling activities in the Eastern Mediterranean",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02014R0806-20270130",
+   "title": "Regulation (EU) No 806/2014 of the European Parliament and of the Council of 15 July 2014 establishing uniform rules and a uniform procedure for the resolution of credit institutions and certain investment firms in the f",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021R0821-20261120",
+   "title": "Regulation (EU) 2021/821 of the European Parliament and of the Council of 20 May 2021 setting up a Union regime for the control of exports, brokering, technical assistance, transit and transfer of dual-use items (recast)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021D1143-20261123",
+   "title": "Council Decision (CFSP) 2021/1143 of 12 July 2021 European Union Military Assistance Mission in Mozambique (EUMAM Mozambique)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02022R0123-20281224",
+   "title": "Regulation (EU) 2022/123 of the European Parliament and of the Council of 25 January 2022 on a reinforced role for the European Medicines Agency in crisis preparedness and management for medicinal products and medical de",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025R1155-20261112",
+   "title": "Commission Delegated Regulation (EU) 2025/1155 of 12 June 2025 supplementing Regulation (EU) No 600/2014 of the European Parliament and of the Council with regard to regulatory technical standards specifying the input an",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D3238-20261125",
+   "title": "Commission Implementing Decision (EU) 2024/3238 of 19 December 2024 concerning certain emergency measures relating to infection with peste des petits ruminants virus in Bulgaria and repealing Implementing Decision (EU) 2",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02014O0060-20261130",
+   "title": "Guideline (EU) 2015/510 of the European Central Bank of 19 December 2014 on the implementation of the Eurosystem monetary policy framework (General Documentation Guideline) (ECB/2014/60) (recast)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02010L0063-20261204",
+   "title": "Directive 2010/63/EU of the European Parliament and of the Council of 22 September 2010 on the protection of animals used for scientific purposes (Text with EEA relevance)",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02026D0410-20261123",
+   "title": "Council Implementing Decision (EU) 2026/410 of 17 February 2026 on making the financial assistance under Regulation (EU) 2025/1106 available to Italy",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02008L0068-20261227",
+   "title": "Directive 2008/68/EC of the European Parliament and of the Council of 24 September 2008 on the inland transport of dangerous goods (Text with EEA relevance)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02020R0194-20270101",
+   "title": "Commission Implementing Regulation (EU) 2020/194 of 12 February 2020 laying down detailed rules for the application of Council Regulation (EU) No 904/2010 as regards the special schemes for taxable persons supplying serv",
+   "reason": "no_dim:未检出六维证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02005R1183-20261028",
+   "title": "Council Regulation (EC) No 1183/2005 of 18 July 2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02020R1998-20261203",
+   "title": "Council Regulation (EU) 2020/1998 of 7 December 2020 concerning restrictive measures against serious human rights violations and abuses",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025L2205-20291126",
+   "title": "Directive (EU) 2025/2205 of the European Parliament and of the Council of 22 October 2025 on driving licences, amending Regulation (EU) 2018/1724 of the European Parliament and of the Council and Directive (EU) 2022/2561",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02023D2447-20261209",
+   "title": "Commission Implementing Decision (EU) 2023/2447 of 24 October 2023 concerning emergency measures in relation to outbreaks of highly pathogenic avian influenza in certain Member States (notified under document C(2023)7450",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D2944-20261127",
+   "title": "Commission Implementing Decision (EU) 2024/2944 of 28 November 2024 on the harmonised standards for appliances burning gaseous fuels drafted in support of Regulation (EU) 2016/426 of the European Parliament and of the Co",
+   "reason": "no_dim:未检出六维证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025D2419-20261202",
+   "title": "Decision (EU) 2025/2419 of the European Central Bank of 18 November 2025 on the approval of the volume of coin issuance in 2026 (ECB/2025/37)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02012R0965-20261203",
+   "title": "Commission Regulation (EU) No 965/2012 of 5 October 2012 laying down technical requirements and administrative procedures related to air operations pursuant to Regulation (EC) No 216/2008 of the European Parliament and o",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02015R0063-20270101",
+   "title": "Commission Delegated Regulation (EU) 2015/63 of 21 October 2014 supplementing Directive 2014/59/EU of the European Parliament and of the Council with regard to ex ante contributions to resolution financing arrangements",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
+   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02019R2072-20301202",
+   "title": "Commission Implementing Regulation (EU) 2019/2072 of 28 November 2019 establishing uniform conditions for the implementation of Regulation (EU) 2016/2031 of the European Parliament and the Council, as regards protective ",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
+   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021D1182-20261111",
+   "title": "Commission Implementing Decision (EU) 2021/1182 of 16 July 2021 on the harmonised standards for medical devices drafted in support of Regulation (EU) 2017/745 of the European Parliament and of the Council",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02022D1668-20261110",
+   "title": "Commission Implementing Decision (EU) 2022/1668 of 28 September 2022 on harmonised standards for equipment and protective systems intended for use in potentially explosive atmospheres drafted in support of Directive 2014",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02022R0964-20261006",
+   "title": "Commission Implementing Regulation (EU) 2022/964 of 10 June 2022 granting a Union authorisation for the biocidal product family SOPUROXID (Text with EEA relevance)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024R0386-20261116",
+   "title": "Council Regulation (EU) 2024/386 of 19 January 2024 establishing restrictive measures against Hamas and Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025R2643-20251229",
+   "title": "Regulation (EU) 2025/2643 of the European Parliament and of the Council of 16 December 2025 establishing the European Defence Industry Programme and a framework of measures to ensure the timely availability and supply of",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
+   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27418",
+   "title": "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesione",
+   "reason": "no_dim:未检出六维证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "ZA_GOV",
+   "url": "https://www.gov.za/contact-your-government",
+   "title": "Contact your government",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "DE_BGBl",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/435/VO.html",
+   "title": "Erste Anordnung zur Änderung der Anordnung des Bundesministeriums für Digitales und Verkehr zur Übertragung von Zuständigkeiten in Angelegenheiten der Beihilfe auf die Postbeamtenkrankenkasse",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "DE_BGBl",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/434/VO.html",
+   "title": "Vierte Verordnung zur Änderung der Steueroasen-Abwehrverordnung",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "DE_BGBl",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/433/VO.html",
+   "title": "Gesetz für Bürokratierückbau im Bereich des Bundesministeriums für Landwirtschaft, Ernährung und Heimat sowie in weiteren Bereichen",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "DE_BGBl",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/432/VO.html",
+   "title": "Gesetz für mehr Gerechtigkeit durch die Stärkung der Zollverwaltung und die Bekämpfung der Finanzkriminalität",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01801",
+   "title": "Competition and Consumer (Exceptional Circumstances Class Exemption—Cyber Incidents) Determination 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00974",
+   "title": "Competition and Consumer (Industry Codes—Cash Acceptance) (Tasco Inland Australia Pty Ltd) Exemption Instrument 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01802",
+   "title": "National Health (Price and Special Patient Contribution) Amendment Determination (No. 12) 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01799",
+   "title": "National Health (Efficient Funding of Chemotherapy) Special Arrangement Amendment (January Update) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01798",
+   "title": "National Health (Continued Dispensing) Amendment Determination 2026 (No. 4)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01797",
+   "title": "National Health (Listing of Pharmaceutical Benefits) Amendment (January Update) Instrument 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01796",
+   "title": "National Health (Highly Specialised Drugs Program) Special Arrangement Amendment (January Update) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01795",
+   "title": "National Health (Commonwealth Price and Conditions for Commonwealth Payments for Supply of Pharmaceutical Benefits) Amendment Determination 2026 (No. 12)",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01794",
+   "title": "National Health (Pharmaceutical Benefits–Early Supply) Amendment (January Update) Specification 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01793",
+   "title": "Health Insurance (Section 3C General Medical Services – Allied Health and other Primary Health Care Services) Amendment (Eating Disorder Psychological Treatment) Determination 2026",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00979",
+   "title": "Competition and Consumer (Industry Codes—Cash Acceptance) (Liberty Oil Convenience Pty Ltd No.2) Exemption Instrument 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00973",
+   "title": "Declaration of an Approved Wildlife Trade Operation – Western Australian West Coast Demersal Gillnet and Demersal Longline Interim Managed Fishery and the Southern Demersal Gillnet and Demersal Longline Managed Fishery, ",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00972",
+   "title": "Declaration of an Approved Wildlife Trade Operation – Northern Territory Offshore Net and Line Fishery, December 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00971",
+   "title": "Declaration of an Approved Wildlife Trade Operation – Commonwealth Southern and Eastern Scalefish and Shark Fishery, December 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00970",
+   "title": "Revocation of Approved Wildlife Trade Operation Declarations for 3 Australian Fisheries, December 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01792",
+   "title": "Public Governance, Performance and Accountability (Section 75 Transfers) Amendment Determination 2025-2026 (No. 9)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01788",
+   "title": "Higher Education Support (Needs-based Funding Grants) Guidelines 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01789",
+   "title": "Defence and Strategic Goods List 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01791",
+   "title": "Australian Apprenticeship Support Loans (Australian Apprenticeships Priority List) Determination 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01785",
+   "title": "Competition and Consumer (Exceptional Circumstances) (No. 1) Amendment (No. 2) Declaration 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01784",
+   "title": "Industry Research and Development (Tomago Aluminium Smelter Program) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01783",
+   "title": "Remuneration Tribunal Amendment Determination (No. 8) 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01781",
+   "title": "Federal Court Amendment (Filing) Rules 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01780",
+   "title": "Electoral and Referendum Amendment (Advance Election Funding) Regulations 2026",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01779",
+   "title": "Electoral and Referendum Amendment (Funding and Disclosure) Regulations 2026",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00962",
+   "title": "National Sports Tribunal (Practice and Procedure) Determination 2027",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00963",
+   "title": "Domestic Gas Reservation (Form for Application for Export Licence) Approval 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00964",
+   "title": "Foreign Acquisitions and Takeovers (Treasury) Amendment Delegations 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00965",
+   "title": "Foreign Acquisitions and Takeovers (Commissioner of Taxation) Amendment Delegations 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00966",
+   "title": "Defence (Employer Support Payment Scheme) (Approved Forms) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01775",
+   "title": "Midwife Professional Indemnity (Commonwealth Contribution) Scheme Amendment (Second Midwives) Rules 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01787",
+   "title": "Military Rehabilitation and Compensation (Special Assistance) Amendment Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01786",
+   "title": "Health Insurance Legislation Amendment (Listing of Zolbetuximab) Determination 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01778",
+   "title": "Competition and Consumer (Scams Prevention Framework—SPF Codes) Amendment (Digital Platforms Code) Instrument 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01803",
+   "title": "Continence Aids Payment Scheme Amendment (Aged Care Act 2024 Consequential Amendments) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00957",
+   "title": "Competition and Consumer (Industry Codes—Cash Acceptance) (Evans Petroleum Gippsland Pty Ltd) Exemption Instrument 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026N00961",
+   "title": "CASA 54/26 — Dangerous Goods (Mobility Aid Lithium Ion Battery) Instrument 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01776",
+   "title": "Competition and Consumer (Scams Prevention Framework—SPF Codes) Amendment (Banking Code) Instrument 2026",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01771",
+   "title": "Public Governance, Performance and Accountability (Section 75 Transfers) Amendment Determination 2025-2026 (No. 8)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "AU_FRL",
+   "url": "https://www.legislation.gov.au/F2026L01782",
+   "title": "Health Insurance (Section 3C General Medical Services – Telehealth Attendances) Amendment (Dental Practitioner Service Fees) Determination 2026",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors245-eng.html",
+   "title": "C.N.R. Company Exemption Order (Miscellaneous Program) — Regulations Repealing the An Act for the Substantive Equality of Canada’s Official Languages",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors252-eng.html",
+   "title": "Canada Deposit Insurance Corporation Deposit Insurance Information By-law — By-law Amending the Canada Deposit Insurance Corporation Act",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors236-eng.html",
+   "title": "Canadian Egg Marketing Agency Quota Regulations, 1986 — Regulations Amending the Farm Products Agencies Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors248-eng.html",
+   "title": "Canadian Turkey Marketing Quota Regulations, 1990 — Regulations Amending the Farm Products Agencies Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors238-eng.html",
+   "title": "Certain Canned Vegetable Goods Surtax Order — Order Amending the Customs Tariff",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors239-eng.html",
+   "title": "Certain Canned Vegetable Goods Surtax Refund Order Customs Tariff",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors246-eng.html",
+   "title": "Domestic Substances List — Order 2026-87-14-01 Amending the Canadian Environmental Protection Act, 1999",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors247-eng.html",
+   "title": "Domestic Substances List — Order 2026-112-14-01 Amending the Canadian Environmental Protection Act, 1999",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors241-eng.html",
+   "title": "Employment Equity Regulations — Regulations Amending the Employment Equity Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors251-eng.html",
+   "title": "Employment Insurance (Fishing) Regulations — Regulations Amending the Employment Insurance Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors250-eng.html",
+   "title": "Employment Insurance Regulations — Regulations Amending the Employment Insurance Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors253-eng.html",
+   "title": "Firearms Licences Regulations — Regulations Amending the Firearms Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors237-eng.html",
+   "title": "General Import Permit No. 100 — Eligible Agriculture Goods — Order Amending Export and Import Permits Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors240-eng.html",
+   "title": "Import Control List (2026-4) — Order Amending the Export and Import Permits Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors249-eng.html",
+   "title": "List of Entities — Regulations Amending the Regulations Establishing a Criminal Code",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors242-eng.html",
+   "title": "Marine Mammal Regulations (Southern Resident Killer Whale Approach Distance) — Regulations Amending the Fisheries Act",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors243-eng.html",
+   "title": "Restraint Systems and Booster Seats for Motor Vehicles Regulations — Regulations Amending the Canada Consumer Product Safety Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-02/html/sor-dors244-eng.html",
+   "title": "Weights and Measures Act — Order Amending Schedule IV to the Weights and Measures Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors232-eng.html",
+   "title": "Canadian Payments Association By-law No. 6 — Compliance — By-law Amending the Canadian Payments Act",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors229-eng.html",
+   "title": "Foreign Interference and Security Information Act — Order Amending Schedule 1 to the Foreign Interference and Security of Information Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors231-eng.html",
+   "title": "Indian Bands Council Elections Order (Nazko First Nation) — Order Amending the Indian Act",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors230-eng.html",
+   "title": "Port Authorities Operations Regulations (Miscellaneous Program) — Regulations Amending the Canada Marine Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors234-eng.html",
+   "title": "Special Economic Measures (Iran) Regulations — Regulations Amending the Special Economic Measures Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors233-eng.html",
+   "title": "Special Economic Measures (Russia) Regulations — Regulations Amending the Special Economic Measures Act",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors235-eng.html",
+   "title": "United States Surtax Remission Order (2025) — Order Amending the Customs Tariff",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "FR_DOUANE_ACTU",
+   "url": "https://www.douane.gouv.fr/actualites/voyager-avec-son-animal-de-compagnie-4-regles-essentielles-connaitre",
+   "title": "Voyager avec son animal de compagnie : 4 règles essentielles à connaître",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "FR_DOUANE_ACTU",
+   "url": "https://www.douane.gouv.fr/actualites/voyages-achats-cadeaux-les-bons-reflexes-pour-les-fetes-de-fin-dannee",
+   "title": "Voyages, achats, cadeaux : les bons réflexes pour les fêtes ...",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-fazenda-divulga-primeira-avaliacao-dos-efeitos-economicos-da-tributacao-de-remessas-internacionais",
+   "title": "Ministério da Fazenda divulga primeira avaliação dos efeitos econômicos da tributação de remessas internacionais",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-canal-para-receber-manifestacoes-tecnicas-de-conformidade-no-ambito-do-pnct-2027",
+   "title": "Receita Federal abre canal para receber manifestações técnicas de conformidade no âmbito do PNCT 2027",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs",
+   "title": "COMUNICADO Conjunto Receita Federal do Brasil – RFB e Comitê Gestor do IBS – CGIBS",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-apreende-111-toneladas-de-mercadorias-avaliadas-em-r-50-milhoes-no-porto-do-rio-de-janeiro-1",
+   "title": "Receita Federal apreende 111 toneladas de mercadorias avaliadas em R$ 50 milhões no Porto do Rio de Janeiro",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-disponibiliza-formulario-eletronico-para-solicitacoes-relacionadas-ao-registro-especial-de-controle-de-papel-imune",
+   "title": "Receita Federal disponibiliza formulário eletrônico para solicitações relacionadas ao Registro Especial de Controle de Papel Imune",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-e-policia-federal-atuam-na-interceptacao-de-fuzil-enviado-ao-grande-recife",
+   "title": "Receita Federal e Polícia Federal atuam na interceptação de fuzil enviado ao Grande Recife",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-transforma-mercadorias-apreendidas-em-oportunidades-e-fortalece-a-formacao-contabil-na-universidade-federal-do-rio-grande-do-norte",
+   "title": "Receita Federal transforma mercadorias apreendidas em oportunidades e fortalece a formação contábil na Universidade Federal do Rio Grande do Norte",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-participa-de-operacao-que-apreende-3-5-toneladas-de-drogas-no-piaui",
+   "title": "Receita Federal participa de operação que apreende 3,5 toneladas de drogas no Piauí",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-retem-onibus-de-201cturismo201d-com-cerca-de-r-1-milhao-em-mercadorias-irregulares",
+   "title": "Receita Federal retém ônibus de “turismo” com cerca de R$ 1 milhão em mercadorias irregulares",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-divulga-resultado-do-exame-de-qualificacao-tecnica-para-despachante-aduaneiro",
+   "title": "Receita Federal divulga resultado do Exame de Qualificação Técnica para Despachante Aduaneiro",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-ao-lote-residual-de-restituicao-do-irpf-2026-nesta-terca-feira-22",
+   "title": "Receita Federal abre consulta ao lote residual de restituição do IRPF 2026 nesta terça-feira (22)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-receita-federal-publica-edital-de-concurso-para-a-carreira-tributaria-e-aduaneira",
+   "title": "COMUNICADO: Receita Federal publica edital de concurso para a Carreira Tributária e Aduaneira",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8697930",
+   "title": "On introducing additions and amendments to certain legislative acts of the Republic of Uzbekistan in connection with the strengthening of anti-corruption measures",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8697930?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8685806",
+   "title": "On an addition and amendments to certain legislative acts of the Republic of Uzbekistan in connection with the improvement of the structure of the Administration of the President of the Republic of Uzbekistan and the sta",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8685806?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8688642",
+   "title": "On the introduction of an improved labor remuneration system for employees of academic lyceums and technical schools",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8688642?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8683013",
+   "title": "On amendments and additions to certain documents of the President of the Republic of Uzbekistan, as well as on recognizing some of them as having lost force",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8683013?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8692139",
+   "title": "On the approval of the Regulation on the procedure for organizing the seasonal physical protection of facilities and the security and escort service for dangerous goods by road transport by security units of the internal",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8692139?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8680785",
+   "title": "On introducing amendments and additions to certain decisions of the Government of the Republic of Uzbekistan",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8680785?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1919.html",
+   "title": "Odluka o dodjeli odlikovanja Reda Nikole Šubića Zrinskog, za junački čin u Domovinskom ratu 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1920.html",
+   "title": "Odluka o dodjeli odlikovanja Reda bana Jelačića, za iznimno uspješno zapovijedanje postrojbama Oružanih snaga Republike Hrvatske te za osobite zasluge u njihovom ustroju 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1921.html",
+   "title": "Odluka o dodjeli odlikovanja Reda hrvatskog križa, za teško ranjavanje u Domovinskom ratu Stjepanu (Josip) Belaviću 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1922.html",
+   "title": "Odluka o dodjeli odlikovanja Reda hrvatskog trolista, za osobite zasluge za Republiku Hrvatsku stečene u ratu 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1923.html",
+   "title": "Odluka o dodjeli odlikovanja Reda hrvatskog pletera, za osobiti doprinos razvitku i ugledu Republike Hrvatske i dobrobiti njezinih građana 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1924.html",
+   "title": "Odluka o dodjeli odlikovanja Spomenica domovinskog rata, za sudjelovanje u Domovinskom ratu 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1925.html",
+   "title": "Odluka o dodjeli odlikovanja Spomenica domovinske zahvalnosti, za časnu i uzornu službu Anti (Ante) Zecu 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1926.html",
+   "title": "Odluka o doprinosu Republike Hrvatske za realizaciju projekta unaprjeđenja infrastrukture za opskrbu pitkom vodom na području Županije Zapadnohercegovačke u Federaciji Bosne i Hercegovine, u Bosni i Hercegovini 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1927.html",
+   "title": "Odluka o donošenju Akcijskog plana za razvoj nuklearne energije u civilne svrhe u Republici Hrvatskoj 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1928.html",
+   "title": "Odluka o izmjeni Odluke o osnivanju Radne skupine za strateško usmjeravanje i pripremu stajališta Republike Hrvatske za pregovore o Višegodišnjem financijskom okviru Europske unije za razdoblje nakon 2027. 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1929.html",
+   "title": "Odluka o izmjeni Odluke o imenovanju Vijeća za upravljanje razvojem turizma 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1930.html",
+   "title": "Rješenje o razrješenju državnog tajnika u Ministarstvu demografije i useljeništva 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1931.html",
+   "title": "Rješenje o razrješenju člana Međuresornog povjerenstva za praćenje i analizu stanja izvoza u Sjedinjene Američke Države 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1932.html",
+   "title": "Rješenje o razrješenju člana Nadzornog odbora Hrvatske banke za obnovu i razvitak 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1933.html",
+   "title": "Rješenje o razrješenju predsjednika i članice i imenovanju članice Upravnog vijeća Agencije za plaćanja u poljoprivredi, ribarstvu i ruralnom razvoju 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1934.html",
+   "title": "Rješenje o razrješenju i imenovanju članice Odbora za novčanu naknadu žrtvama kaznenih djela 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1935.html",
+   "title": "Rješenje o imenovanju državne tajnice u Ministarstvu vanjskih i europskih poslova 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1936.html",
+   "title": "Odluka o udjelu sredstava fiskalnog izravnanja za pojedinu općinu, grad i županiju u ukupnim sredstvima fiskalnog izravnanja s iznosom sredstava fiskalnog izravnanja za 2027. godinu 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1937.html",
+   "title": "Odluka o najnižem dnevnom iznosu plaće sezonskog radnika u poljoprivredi za 2027. godinu 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "HR_NN",
+   "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2026_12_150_1938.html",
+   "title": "Rješenje kojim se Klinika za neurologiju Kliničkog bolničkog centra Zagreb određuje Referentnim centrom Ministarstva zdravstva za poremećaje autonomnog živčanog sustava 0",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
    "src": "UY_MEF_NEWS",
    "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/se-designo-lucila-bonilla-miembro-del-consejo-fiscal-autonomo",
    "title": "Se designó a Lucila Bonilla como miembro del Consejo Fiscal Autónomo",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "UY_MEF_NEWS",
    "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/servicio-garantia-alquileres-conmemoro-90-anos-historia",
    "title": "El Servicio de Garantía de Alquileres conmemoró 90 años de historia",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "UY_MEF_NEWS",
    "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/importancia-documentar-correctamente-operaciones-comerciales",
    "title": "Importancia de documentar correctamente las operaciones comerciales",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "UY_MEF_NEWS",
    "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/precios-seleccion-frutas-verduras-estacion-del-22-diciembre-4-enero-2027",
    "title": "Precios de selección de frutas y verduras de estación del 22 de diciembre al 4 de enero de 2027",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "UY_MEF_NEWS",
    "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/horario-atencion-publico-24-31-diciembre-830-1230-horas",
    "title": "Horario de atención al público el 24 y 31 de diciembre: de 8:30 a 12:30 horas",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "UY_MEF_NEWS",
    "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/horario-atencion-publico-24-31-diciembre-1000-1300-horas",
    "title": "Horario de atención al público el 24 y 31 de diciembre: de 10:00 a 13:00 horas",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "UY_MEF_NEWS",
    "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/oddone-visito-centro-datos-google-parque-ciencias",
    "title": "Oddone visitó el centro de datos de Google en el Parque de las Ciencias",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "UY_MEF_NEWS",
    "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/cupos-importacion-socios-europeos-vigencias-licencias-2026-solicitudes-2027",
    "title": "Cupos de importación con socios europeos: vigencias de las licencias 2026 y solicitudes 2027",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "UY_MEF_NEWS",
    "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/miguel-palumbo-asume-nuevo-director-nacional-aduanas",
    "title": "Miguel Palumbo asume como nuevo director Nacional de Aduanas",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "UY_MEF_NEWS",
    "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/concluye-bogota-cxci-reunion-del-directorio-caf-encabezada-ministro-gabriel",
    "title": "Concluye en Bogotá la CXCI Reunión del Directorio de CAF encabezada por el ministro Gabriel Oddone",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "KZ_GOV_KZ",
    "url": "https://www.gov.kz/org/mti/press/news/details/1354723?lang=en",
    "title": "How can Kazakhstani manufacturers get their products onto the shelves of major retail chains?",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "KZ_GOV_KZ",
    "url": "https://www.gov.kz/org/mti/press/news/details/1353792?lang=en",
    "title": "2026 Results: Domestic Trade Turnover Increased by 15.9% to Reach 81 Trillion Tenge.",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "KZ_GOV_KZ",
    "url": "https://www.gov.kz/org/mti/press/news/details/1353680?lang=en",
    "title": "22 December 2026 2026 Results: Kazakhstan’s Export Growth Rate Was Five Times Higher Than Import Growth.",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "KZ_GOV_KZ",
    "url": "https://www.gov.kz/org/mti/press/news/details/1351208?lang=en",
    "title": "17 December 2026 Regarding the Seminar Held",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "KZ_GOV_KZ",
    "url": "https://www.gov.kz/org/mti/press/news/details/1350472?lang=en",
    "title": "16 December 2026 Happy Independence Day!",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
-   "day": "2026-12-29",
+   "day": "2026-12-30",
    "src": "KZ_GOV_KZ",
    "url": "https://www.gov.kz/org/mti/press/news/details/1349918?lang=en",
    "title": "15 December 2026 Ministry of Trade and Integration Employees Honoured on Independence Day",

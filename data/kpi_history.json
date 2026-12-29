@@ -1,18 +1,8 @@
 {
- "updated_at": "2026-12-29T15:50:45+0800",
- "today": "2026-12-29",
+ "updated_at": "2026-12-30T00:52:19+0800",
+ "today": "2026-12-30",
  "note": "每条都取自当日快照与法条生效日，没有模拟值",
  "points": [
-  {
-   "date": "2026-12-24",
-   "ver": "1.14",
-   "n_total": 190,
-   "coverage": 190,
-   "hits": 785,
-   "complete": 178,
-   "global": 63.7,
-   "moves": 14
-  },
   {
    "date": "2026-12-25",
    "ver": "1.19",
@@ -59,6 +49,16 @@
    "n_total": 191,
    "coverage": 191,
    "hits": 1209,
+   "complete": 180,
+   "global": 64.5,
+   "moves": 3
+  },
+  {
+   "date": "2026-12-30",
+   "ver": "1.23",
+   "n_total": 191,
+   "coverage": 191,
+   "hits": 1218,
    "complete": 180,
    "global": 64.5,
    "moves": 3
