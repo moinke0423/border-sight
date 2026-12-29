@@ -155,21 +155,34 @@ def main():
         if it["member"]:
             by_member[it["member"]] = by_member.get(it["member"], 0) + 1
 
+    latest = max(by_day) if by_day else None
+    # 上游断档要显式记账：最近分发日离今天几天。上游真的没发，页面就该说明白，
+    # 而不是让「新增 0」看起来像平台坏了（2026-12-29 起）。
+    gap = None
+    if latest:
+        try:
+            gap = (d.date() - datetime.strptime(latest, "%Y-%m-%d").date()).days
+        except Exception:
+            gap = None
     meta = {
         "ok": True, "url": API, "fetched_at": d.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "window": [str(day_from), str(d.date())],
         "items": len(items), "pages": pages,
         "new_ids": len(new_ids), "store_items": len(keep), "store_total": len(merged),
         "members": len(by_member), "by_day": by_day,
-        "latest_distributed": max(by_day) if by_day else None,
+        "latest_distributed": latest,
+        "gap_days": gap,
         "error_log": log[:10],
         "note": "TBT/SPS 通报，按分发日回溯 %d 天抓全；拟生效日用于「待生效」门控；新增按 id 与滚动库存差集判定" % WINDOW_DAYS,
     }
     (day_dir / "eping.json").write_text(json.dumps({"day": str(d.date()), "items": items, "new_ids": new_ids},
                                                    ensure_ascii=False), encoding="utf-8")
     (day_dir / "eping.meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("ePing 抓取：窗口内 %d 条，成员 %d 个，%d 页；今日新增 %d 条；库存 %d 条（最近分发日 %s）" % (
-        len(items), len(by_member), pages, len(new_ids), len(keep), meta["latest_distributed"]))
+    print("ePing 抓取：窗口内 %d 条，成员 %d 个，%d 页；今日新增 %d 条；库存 %d 条（最近分发日 %s，距今天 %s 天）" % (
+        len(items), len(by_member), pages, len(new_ids), len(keep), meta["latest_distributed"],
+        gap if gap is not None else "—"))
+    if gap is not None and gap >= 3:
+        print("ePing 上游提醒：最近分发日 %s，已 %d 天没有新通报（上游断档，非本轮抓取失败）" % (latest, gap))
     return 0
 
 

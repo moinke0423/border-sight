@@ -178,7 +178,9 @@ def main():
         "updated_at": now,
         "first_run": diff["first_run"],
         "counts": diff["counts"],
+        "by_src": diff.get("by_src", {}),
         "added": diff["added"][:200],
+        "added_ext": diff.get("added_ext", [])[:120],
         "removed": diff["removed"][:200],
         "changed": diff["changed"][:200],
         "rule_version": comp["rule_version"],
@@ -212,6 +214,18 @@ def main():
 
     # 首屏合并包：把首屏要用的几个小组件并成一个请求（前端取不到时仍可退回逐文件读取）
     boot = {"snap": snapshot}
+
+    # ePing 上游口径：最近分发日与断档天数。上游真没发就在页面说明，不能让人误判平台故障
+    epm_p = RAW / day / "eping.meta.json"
+    if epm_p.exists():
+        m = load(epm_p)
+        boot["eping"] = {
+            "latest_distributed": m.get("latest_distributed"),
+            "gap_days": m.get("gap_days"),
+            "window_items": m.get("items"),
+            "new_ids": m.get("new_ids"),
+            "members": m.get("members"),
+        }
 
     # 首屏时间线种子与前 30 条：左列口径与页面一致（已生效取生效日、未生效取发布日），
     # 倒序后取前 30 条，字段只留时间线用得到的，避免把 basis 长文本又塞回首屏。

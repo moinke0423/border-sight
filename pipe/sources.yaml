@@ -80,10 +80,10 @@ sources:
     license: 美国联邦政府作品，公有领域
     family: 官方公告
   - id: us_bis_reg
-    name: 美国工业与安全局 出口管理条例
+    name: 美国工业与安全局 出口管理条例（经联邦公报 BIS 机构接口，官网 bis.gov 常年 502）
     kind: 法规原文
-    ext: html
-    url: https://www.bis.doc.gov/index.php/regulations
+    ext: json
+    url: https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau
     frequency: daily
     jur: US
     license: 美国联邦政府作品，公有领域

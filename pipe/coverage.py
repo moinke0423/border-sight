@@ -150,6 +150,8 @@ def main():
                 ep_meta = json.loads(m.read_text(encoding="utf-8"))
             except Exception:
                 ep_meta = {}
+    # 上游最近分发日距今天几天：用来区分「今天真没发」和「上游断档」
+    ep_gap = (ep_meta or {}).get("gap_days")
     members = load(DATA / "eping_members.json")["members"]
     ep_by_country = {}
     # 先把「有这个源」按成员名单铺满：没通报不等于没检查，只等于今天没新增
@@ -197,6 +199,7 @@ def main():
             "eping_recent": (ep or {}).get("recent", 0),
             "eping_last": (ep or {}).get("last"),
             "eping_state": ("今日有新增" if (ep or {}).get("today") else
+                            "上游断档 %s 天·无新通报" % ep_gap if (ep and ep_gap and ep_gap >= 3) else
                             "已检查·无新增" if ep else
                             "非 WTO 成员·无此源"),
         })
@@ -223,6 +226,7 @@ def main():
         "eping_new_today": len(ep_new),
         "eping_items_window": len(ep_items),
         "eping_latest_distributed": ep_meta.get("latest_distributed"),
+        "eping_gap_days": ep_meta.get("gap_days"),
         "eping_checked_at": ep_meta.get("fetched_at"),
         "eping_relevant": ep_stats.get("relevant", 0),
         "eping_scored": ep_stats.get("scored", 0),

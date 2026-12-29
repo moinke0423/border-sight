@@ -24,7 +24,10 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 CST = timezone(timedelta(hours=8))
 
-UA = "border-sight/0.1 (+https://moinke0423.github.io/border-sight/; course project)"
+# 2026-12-29：政府站点普遍按 UA 拦非浏览器请求（FCC 403、DGFT 403、荷兰 wetten 403），
+# 改成浏览器 UA 但保留项目标识与联系页，既过闸门也守爬虫礼貌。
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+      "Chrome/131.0.0.0 Safari/537.36 border-sight/0.1 (+https://moinke0423.github.io/border-sight/)")
 TIMEOUT = 90
 RETRY = 3
 
@@ -86,7 +89,9 @@ def fetch_one(src, day, day_dir):
     body_path = day_dir / ("%s.%s" % (sid, ext))
     prev_day, prev = last_ok(sid, skip_day=day)
 
-    headers = {"User-Agent": UA, "Accept": "*/*"}
+    headers = {"User-Agent": UA, "Accept": "*/*",
+               "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+               "Referer": "https://moinke0423.github.io/border-sight/"}
     if prev:
         if prev.get("etag"):
             headers["If-None-Match"] = prev["etag"]

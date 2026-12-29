@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
+DATA = ROOT / "data"
 
 
 def load_parsed(day):
@@ -23,12 +24,69 @@ def brief(it):
     return {"uid": it["uid"], "title": it["title"], "src": it["src"], "url": it.get("url", "")}
 
 
+def external_added(day, day_dir):
+    """当日「解析四源之外」的新增：ePing 新通报、官报自动条目化当日接受、联邦公报新发现。
+
+    2026-12-29 起把这三路并进「今日新增」。以前只比 ustr301/ofac/fcc/eping 四源，
+    中国政策、联邦公报、土耳其意大利等官报抓到了也永远显示「新增 0」，
+    数据在库里增加、面板却看不出来，属于口径缺口而不是抓取失败。
+    """
+    out = []
+
+    # 1) ePing 当日新通报（按滚动库存 id 差集判定，见 fetch_eping）
+    pe = day_dir / "eping.json"
+    if pe.exists():
+        try:
+            ep = json.loads(pe.read_text(encoding="utf-8"))
+            ids = set(ep.get("new_ids") or [])
+            for it in ep.get("items", []):
+                if it.get("id") in ids:
+                    sym = (it.get("symbol") or "").replace(" ", "")
+                    out.append({"uid": "eping:" + sym,
+                                "title": (it.get("title") or "")[:80],
+                                "src": "ePing 新通报",
+                                "url": "https://epingalert.org/en/Notification/Details/%s" % it.get("id")})
+        except Exception:
+            pass
+
+    # 2) 官报自动条目化当日通过闸门的规则
+    pa = day_dir / "auto_compiled.json"
+    if pa.exists():
+        try:
+            ac = json.loads(pa.read_text(encoding="utf-8"))
+            for r in ac.get("rules", []):
+                out.append({"uid": "auto:" + (r.get("id") or ""),
+                            "title": (r.get("name") or "")[:80],
+                            "src": "官报自动条目化",
+                            "url": r.get("source") or ""})
+        except Exception:
+            pass
+
+    # 3) 联邦公报当日新发现（watch 里已按 3C/机构筛过，但尚未全部入规则库）
+    fw = DATA / "fr_watch.json"
+    if fw.exists():
+        try:
+            w = json.loads(fw.read_text(encoding="utf-8"))
+            if (w.get("day") or "") == day:
+                for it in w.get("items", []):
+                    key = it.get("url") or it.get("title") or ""
+                    out.append({"uid": "fr:" + key[:80],
+                                "title": (it.get("title_cn") or it.get("title") or "")[:80],
+                                "src": "联邦公报新发现",
+                                "url": it.get("url") or ""})
+        except Exception:
+            pass
+
+    return out
+
+
 def main():
     days = sorted([p.name for p in RAW.iterdir() if p.is_dir()])
     if not days:
         print("没有 raw 目录")
         return 1
     day = days[-1]
+    day_dir = RAW / day
     prev_day = days[-2] if len(days) > 1 else None
 
     today = load_parsed(day)
@@ -54,6 +112,15 @@ def main():
     stale_kept = [x for x in removed_all if x["src"] in stale_src]
     changed = [cur[u] for u in cur.keys() & old.keys() if cur[u]["hash"] != old[u]["hash"]]
 
+    # 四源之外的三路新增并进来，让「今日新增」能反映全渠道真实增量
+    ext = external_added(day, day_dir)
+    seen = {x["uid"] for x in added} | {x["uid"] for x in removed_all}
+    ext = [x for x in ext if x["uid"] and x["uid"] not in seen]
+    added_all = [brief(x) for x in added] + ext
+    by_src = {}
+    for x in added_all:
+        by_src[x["src"]] = by_src.get(x["src"], 0) + 1
+
     log = {
         "day": day,
         "prev_day": prev_day,
@@ -61,13 +128,17 @@ def main():
         "counts": {
             "today": len(cur),
             "prev": len(old),
-            "added": len(added),
+            "added": len(added_all),
+            "added_parsed": len(added),
+            "added_ext": len(ext),
             "removed": len(removed),
             "changed": len(changed),
             "stale": len(stale_kept),
         },
+        "by_src": by_src,
         "stale_src": sorted(stale_src),
-        "added": [brief(x) for x in sorted(added, key=lambda y: y["uid"])],
+        "added": [brief(x) for x in sorted(added, key=lambda y: y["uid"])] + ext,
+        "added_ext": ext,
         "removed": [brief(x) for x in sorted(removed, key=lambda y: y["uid"])],
         "stale": [brief(x) for x in sorted(stale_kept, key=lambda y: y["uid"])],
         "changed": [brief(x) for x in sorted(changed, key=lambda y: y["uid"])],
@@ -75,8 +146,12 @@ def main():
     (RAW / day / "diff.json").write_text(json.dumps(log, ensure_ascii=False, indent=2), encoding="utf-8")
 
     c = log["counts"]
-    print("比对 %s 对 %s：今日 %d，新增 %d，删除 %d，改动 %d，未取到暂存 %d" % (
-        day, prev_day or "（无上一份，首跑）", c["today"], c["added"], c["removed"], c["changed"], c["stale"]))
+    print("比对 %s 对 %s：今日 %d，新增 %d（四源 %d + 渠道 %d），删除 %d，改动 %d，未取到暂存 %d" % (
+        day, prev_day or "（无上一份，首跑）", c["today"], c["added"], c["added_parsed"],
+        c["added_ext"], c["removed"], c["changed"], c["stale"]))
+    if log["by_src"]:
+        print("  新增分源：%s" % "、".join("%s %d" % (k, v) for k, v in sorted(
+            log["by_src"].items(), key=lambda x: -x[1])))
     return 0
 
 
