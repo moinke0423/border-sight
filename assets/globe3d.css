@@ -160,42 +160,96 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, .55);
 }
 
-/* 两枚微控件：半透明胶囊，悬停才点亮，不喧宾夺主；同样走右上角 */
+/* 两枚微控件：半透明胶囊，悬停点亮；字号与高度放大到一眼能看见、手指点得中 */
 .g3-chips {
   position: absolute;
-  right: 10px;
-  top: 10px;
+  right: 12px;
+  top: 12px;
   z-index: 3;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 8px;
   align-items: flex-end;
 }
 .g3-chip {
   appearance: none;
-  height: 21px;
-  padding: 0 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 13px;
   border-radius: 999px;
-  border: 1px solid rgba(140, 243, 220, .18);
-  background: rgba(6, 16, 18, .72);
-  color: rgba(180, 214, 208, .86);
-  font: 700 9.4px/19px var(--sans);
-  letter-spacing: .5px;
+  border: 1px solid rgba(140, 243, 220, .28);
+  background: rgba(6, 16, 18, .84);
+  color: rgba(206, 233, 228, .92);
+  font: 700 11.5px/28px var(--sans);
+  letter-spacing: .6px;
   cursor: pointer;
-  transition: border-color .18s var(--ease), color .18s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .38), inset 0 1px 0 rgba(255, 255, 255, .07);
+  backdrop-filter: blur(6px);
+  transition: border-color .18s var(--ease), color .18s var(--ease), background .18s var(--ease),
+    box-shadow .18s var(--ease), transform .18s var(--ease);
   -webkit-tap-highlight-color: transparent;
 }
 .g3-chip:hover {
-  border-color: rgba(140, 243, 220, .46);
-  color: #EAFBF6;
-  background: rgba(10, 26, 28, .86);
-  box-shadow: 0 0 10px rgba(63, 217, 176, .16);
+  border-color: rgba(140, 243, 220, .62);
+  color: #F0FFFB;
+  background: rgba(12, 32, 34, .92);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .45), 0 0 16px rgba(63, 217, 176, .22);
+  transform: translateY(-1px);
 }
+.g3-chip:active { transform: translateY(0) scale(.97); }
 .g3-chip.on {
-  border-color: rgba(140, 243, 220, .58);
-  color: #EAFBF6;
-  background: linear-gradient(180deg, rgba(63, 217, 176, .26), rgba(63, 217, 176, .10));
-  box-shadow: 0 0 11px rgba(63, 217, 176, .26), inset 0 1px 0 rgba(255, 255, 255, .14);
+  border-color: rgba(140, 243, 220, .72);
+  color: #F0FFFB;
+  background: linear-gradient(180deg, rgba(63, 217, 176, .30), rgba(63, 217, 176, .12));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .42), 0 0 18px rgba(63, 217, 176, .34),
+    inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+
+/* 自动旋转：缺口圆环 + 箭头，开启时整体真的转起来；复位：准星（圆环 + 十字） */
+.g3-ci, .g3-cr { flex: 0 0 auto; width: 11px; height: 11px; display: block; position: relative; opacity: .95; }
+.g3-ci::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.6px solid currentColor;
+  border-right-color: transparent;
+}
+.g3-ci::after {
+  content: "";
+  position: absolute;
+  right: -1.5px;
+  top: -1px;
+  width: 0; height: 0;
+  border-left: 3px solid transparent;
+  border-right: 3px solid transparent;
+  border-bottom: 4.6px solid currentColor;
+  transform: rotate(40deg);
+}
+.g3-chip.on .g3-ci { animation: g3Spin 1.5s linear infinite; }
+@keyframes g3Spin { to { transform: rotate(360deg); } }
+.g3-cr {
+  border-radius: 50%;
+  border: 1.6px solid currentColor;
+}
+.g3-cr::before {
+  content: "";
+  position: absolute;
+  left: -2.4px; right: -2.4px; top: 50%;
+  height: 1px; margin-top: -.5px;
+  background: currentColor;
+  opacity: .8;
+}
+.g3-cr::after {
+  content: "";
+  position: absolute;
+  top: -2.4px; bottom: -2.4px; left: 50%;
+  width: 1px; margin-left: -.5px;
+  background: currentColor;
+  opacity: .8;
+  display: block;
 }
 
 /* ── 切到 3D 时画框高度不动：球面直接铺满平面地图原来的框，
@@ -230,8 +284,9 @@
   .g3-tog-b { height: 20px; line-height: 20px; }
   .g3-thumb { height: 20px; }
   .g3-hint { display: none; }
-  .g3-chips { right: 8px; top: 8px; gap: 4px; }
-  .g3-chip { height: 19px; padding: 0 8px; font-size: 9px; line-height: 17px; }
+  .g3-chips { right: 9px; top: 9px; gap: 6px; }
+  .g3-chip { height: 26px; padding: 0 11px; font-size: 10px; line-height: 24px; gap: 5px; }
+  .g3-ci, .g3-cr { width: 9.5px; height: 9.5px; }
   .g3-lbl { font-size: 7.6px; padding: 1px 4.6px 1px 6.6px; }
   #v-map #bigMap[data-g3="3d"] { height: 258px !important; }
   #v-overview #ovMap[data-g3="3d"] { height: 236px; }

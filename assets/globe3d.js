@@ -128,6 +128,10 @@
     this.dpr = 1;
     this.pickRaf = 0;
     this.tipOn = "";
+    this.px = null;
+    this.py = null;
+    this.inCv = false;
+    this.tickTs = 0;
     this.justDragged = false;
     this.lblMap = null;
     this.stage = null;
@@ -147,8 +151,8 @@
       '<div class="g3-lbls"></div>' +
       (this.opts.hint === false ? "" : '<div class="g3-hint">拖动旋转 · 滚轮缩放 · 悬停看分值 · 点击进国别页</div>') +
       '<div class="g3-chips">' +
-      '<button type="button" class="g3-chip" data-g3="spin">自动旋转</button>' +
-      '<button type="button" class="g3-chip" data-g3="reset">复位视角</button>' +
+      '<button type="button" class="g3-chip" data-g3="spin" aria-pressed="false"><i class="g3-ci"></i>自动旋转</button>' +
+      '<button type="button" class="g3-chip" data-g3="reset"><i class="g3-cr"></i>复位视角</button>' +
       "</div>";
     host.appendChild(stage);
     this.stage = stage;
@@ -170,6 +174,12 @@
     document.addEventListener("visibilitychange", this.onVis);
     /* 显示出来的那一刻做一次入场：球体从 0.94 轻微放大到 1，配 0.38s 淡入 */
     stage.classList.add("in");
+    /* 重新建层（切回 3D / 页面重画）后按钮外观要跟上真实状态，不能亮着却停着 */
+    const sp = stage.querySelector('[data-g3="spin"]');
+    if (sp) {
+      sp.classList.toggle("on", !!this.spin);
+      sp.setAttribute("aria-pressed", this.spin ? "true" : "false");
+    }
     return this;
   };
 
@@ -201,6 +211,10 @@
     cv.addEventListener("pointermove", (e) => {
       const r = rectOf();
       const mx = e.clientX - r.left, my = e.clientY - r.top;
+      /* 记下光标位置：自动旋转时球在动，卡片要跟着重算压在哪个国家上 */
+      this.px = e.clientX;
+      this.py = e.clientY;
+      this.inCv = mx >= 0 && my >= 0 && mx <= this.w && my <= this.h;
       if (this.drag) {
         e.stopPropagation();
         const dx = e.clientX - this.drag.x, dy = e.clientY - this.drag.y;
@@ -241,6 +255,8 @@
     cv.addEventListener("pointerleave", () => {
       if (this.drag) return;
       this.hover = "";
+      this.inCv = false;
+      this.px = null; this.py = null;
       this.hideTip();
       this.request();
     });
@@ -269,9 +285,8 @@
 
     this.stage.querySelector('[data-g3="spin"]').addEventListener("click", (e) => {
       e.stopPropagation();
-      this.spin = !this.spin;
-      e.currentTarget.classList.toggle("on", this.spin);
-      this.request();
+      /* 状态与按钮外观只在这一个入口里改，杜绝「按钮亮了但状态没开」 */
+      this.setSpin(!this.spin);
     });
     this.stage.querySelector('[data-g3="reset"]').addEventListener("click", (e) => {
       e.stopPropagation();
@@ -279,10 +294,35 @@
     });
   };
 
-  Globe.prototype.reset = function () {
-    this.anim = { lon: 105, lat: 22, zoom: 1, k: 0.13 };
+  /* 自动旋转的唯一开关：状态、按钮外观、帧循环一起对齐 */
+  Globe.prototype.setSpin = function (on) {
+    this.spin = !!on;
+    /* 拖动残影或惯性会挡住旋转分支，开启时先清干净 */
+    if (this.spin) { this.drag = null; this.inertia = null; this.ts = 0; }
+    const btn = this.stage && this.stage.querySelector('[data-g3="spin"]');
+    if (btn) {
+      btn.classList.toggle("on", this.spin);
+      btn.setAttribute("aria-pressed", this.spin ? "true" : "false");
+    }
+    this.request();
+  };
+
+  /* 复位视角：instant 为真时直接落到默认角度（进 3D 时用，不做回位动画）。
+     回位过程中清掉拖动残影与惯性，避免动画结束后被它们顶住不动 */
+  Globe.prototype.reset = function (instant) {
+    this.drag = null;
+    this.inertia = null;
     this.hover = "";
     this.hideTip();
+    if (instant) {
+      this.anim = null;
+      this.lon = 105; this.lat = 22; this.zoom = 1;
+      this.dirty = true;
+      this.paint();
+      this.request();
+      return;
+    }
+    this.anim = { lon: 105, lat: 22, zoom: 1, k: 0.13 };
     this.request();
   };
 
@@ -454,8 +494,9 @@
     this.P = P;
     const W = this.w, H = this.h;
     const cx = P.cx, cy = P.cy, R = P.R;
-    /* 拖动或自动旋转时跳过辉光与高光两遍重活：帧率先保住，松手再补齐质感 */
-    const fast = !!this.drag || this.spin;
+    /* 只有拖动这种大幅甩动才跳过辉光与高光：自动旋转要保持完整质感，
+       否则球在慢慢转、质感却在转动期间掉一截，观感会闪 */
+    const fast = !!this.drag;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
@@ -846,6 +887,7 @@
 
   Globe.prototype.showTip = function (iso, clientX, clientY) {
     const c = (S.byIso || {})[iso];
+    this.tipOn = iso;
     showCard(c ? "c:" + c.country : "!" + iso, function () {
       return c ? cardBody(c) : voidBody(iso);
     }, c && c.score != null ? bandOf(c.score).color : "#8FA3B2", clientX, clientY);
@@ -972,18 +1014,31 @@
       if (Math.abs(this.inertia.vx) + Math.abs(this.inertia.vy) < 0.22) this.inertia = null;
       this.dirty = true;
       more = true;
-    } else if (this.spin && !this.drag) {
-      /* 自动旋转：6 度/秒，看得出在转，又不至于让人追不上国家。默认关闭，用户点了才转 */
+    }
+
+    /* 自动旋转独立推进，不挂在上面两条分支的尾巴上：
+       回位动画收敛的同一帧就能接上旋转，不会出现「球停下了、按钮还亮着」的空档 */
+    if (this.spin && !this.drag && !this.anim) {
       this.lon += 6 * dt / 1000;
       this.dirty = true;
       more = true;
+    }
+
+    /* 自动旋转时球面在动，光标不动：每 90ms 重算一次光标压在哪个国家，
+       卡片内容跟着球走，不会出现「指针在 A、卡片写着 B」的错位 */
+    if (this.spin && this.tipOn && this.px != null && this.inCv && this.cv &&
+        ts - (this.tickTs || 0) > 90 && this.P) {
+      this.tickTs = ts;
+      const r = this.cv.getBoundingClientRect();
+      this.pickAt(this.px - r.left, this.py - r.top, this.px, this.py);
     }
 
     if (this.dirty) {
       this.dirty = false;
       this.paint();
     }
-    if (more) this.raf = requestAnimationFrame(this.loop);
+    /* 只要还在旋转就继续排队，任何一帧的判空都不至于把循环掐断 */
+    if (more || this.spin) this.raf = requestAnimationFrame(this.loop);
   };
 
   /* ── 切换按钮 ──────────────────────────────────────────────────────────
@@ -1083,6 +1138,10 @@
           if (!globe.stage || !globe.stage.isConnected) globe.mount();
           else globe.resize();
           globe.paint();
+          /* 每次切到 3D 都从「复位视角 + 自动旋转」起手：第一眼是正对中国、
+             直接看得出在转的球，不用用户再去找按钮 */
+          globe.reset(true);
+          globe.setSpin(true);
         }).catch(() => {
           /* 几何取不到就把用户退回平面地图，并留一句实话，不留一张空球 */
           if (ctrl.setMode) ctrl.setMode("flat", true);
