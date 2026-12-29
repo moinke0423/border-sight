@@ -350,8 +350,9 @@ b, strong { font-weight: 600; }
   letter-spacing: 1.3px;
   color: #EAFCF7;
   text-shadow: 0 0 13px rgba(140, 243, 220, .34), 0 0 2px rgba(255, 255, 255, .22);
-  /* 与左侧 3C 徽章光学居中：中文字面在行框里偏下，抬 1.5px 对齐徽章中线 */
-  transform: translateY(-1.5px);
+  /* 与 3C 徽章同中线：行高收到 1em，让行盒高度=字高，由 .top-brand 的 align-items:center
+     直接把行盒中线压在徽章中线上；不再用 translateY 猜偏移 */
+  line-height: 1;
 }
 
 .top-meta {
@@ -2494,7 +2495,7 @@ b, strong { font-weight: 600; }
 /* v5.69 副标题再收小一点（16→15px），与主标视觉重量拉平，避免压过「关境之间」 */
 /* v5.72 只在宽屏放大；≤1520 沿用上文的 11px，否则中窄屏顶栏会被副标题挤到两侧裁切 */
 @media (min-width: 1521px) {
-  .top-brand .sub { font-size: 15px; letter-spacing: 1.6px; transform: translateY(0.5px); }
+  .top-brand .sub { font-size: 15px; letter-spacing: 1.6px; }
 }
 .radar-legend .rl-i { grid-template-columns: 74px minmax(62px, 1fr) 34px; column-gap: 7px; }
 .radar-legend .rl-n { font-size: 10.5px; line-height: 1.15; }
