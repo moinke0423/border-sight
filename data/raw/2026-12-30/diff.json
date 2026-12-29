@@ -5,17 +5,57 @@
   "counts": {
     "today": 493,
     "prev": 493,
-    "added": 0,
+    "added": 3,
     "added_parsed": 0,
-    "added_ext": 0,
+    "added_ext": 3,
     "removed": 0,
     "changed": 0,
     "stale": 0
   },
-  "by_src": {},
+  "by_src": {
+    "联邦公报新发现": 3
+  },
   "stale_src": [],
-  "added": [],
-  "added_ext": [],
+  "added": [
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/28/2026-26317/schedule-of-appl",
+      "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26317/schedule-of-application-fees"
+    },
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/28/2026-26331/promoting-the-in",
+      "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26331/promoting-the-integrity-and-security-of-telecommunications-certification-bodies-measurement"
+    },
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/28/2026-26340/hazardous-materi",
+      "title": "联邦公报新规 · 运输部 · 49 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26340/hazardous-materials-harmonization-with-international-standards"
+    }
+  ],
+  "added_ext": [
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/28/2026-26317/schedule-of-appl",
+      "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26317/schedule-of-application-fees"
+    },
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/28/2026-26331/promoting-the-in",
+      "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26331/promoting-the-integrity-and-security-of-telecommunications-certification-bodies-measurement"
+    },
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/28/2026-26340/hazardous-materi",
+      "title": "联邦公报新规 · 运输部 · 49 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26340/hazardous-materials-harmonization-with-international-standards"
+    }
+  ],
   "removed": [],
   "stale": [],
   "changed": []

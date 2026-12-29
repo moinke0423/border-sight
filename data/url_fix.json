@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-29T16:52:19+0000",
+ "probed_at": "2026-12-29T19:24:29+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1458,13 +1458,25 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.rabc-cccr.ca"
+  },
+  "https://docs.eaeunion.org/": {
+   "url": "https://cn.bing.com/search?q=EAEU%E4%BD%8E%E5%8E%8B%E8%AE%BE%E5%A4%87%E5%AE%89%E5%85%A8",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "docs.eaeunion.org"
+  },
+  "https://etcwmd.dft.go.th/api/v1/frontend/news-release/news/detail/002F3F74-C181-F111-B1B3-00505694B40F": {
+   "url": "https://cn.bing.com/search?q=%E6%B3%B0%E5%9B%BD%E5%95%86%E5%8A%A1%E9%83%A8%E6%A0%B8%E7%9B%B8%E5%85%B3%E4%B8%A4%E7%94%A8%E7%89%A9%E9%A1%B9%E5%87%BA%E5%8F%A3%E4%B8%8E%E5%A4%8D%E5%87%BA%E5%8F%A3%E8%AE%B8%E5%8F%AF",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "etcwmd.dft.go.th"
   }
  },
  "stats": {
   "total_urls": 608,
-  "bad": 243,
+  "bad": 245,
   "eping": 1,
-  "other": 242,
+  "other": 244,
   "official": 0
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
