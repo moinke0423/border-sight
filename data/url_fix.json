@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-29T04:34:25+0000",
+ "probed_at": "2026-12-29T07:50:45+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1392,13 +1392,43 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.nbr.gov.bh"
+  },
+  "https://zoek.officielebekendmakingen.nl/stb-2022-215.html": {
+   "url": "https://cn.bing.com/search?q=%E8%8D%B7%E5%85%B0%E6%8A%95%E8%B5%84%E3%80%81%E5%B9%B6%E8%B4%AD%E4%B8%8E%E6%8E%A5%E7%AE%A1%E5%AE%89%E5%85%A8%E5%AE%A1%E6%9F%A5%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "zoek.officielebekendmakingen.nl"
+  },
+  "https://zoek.officielebekendmakingen.nl/stb-2011-445.html": {
+   "url": "https://cn.bing.com/search?q=%E8%8D%B7%E5%85%B0%E6%88%98%E7%95%A5%E6%9C%8D%E5%8A%A1%E6%B3%95%20%E8%BD%AF%E4%BB%B6%E4%B8%8E%E6%8A%80%E6%9C%AF%E6%97%A0%E5%BD%A2%E8%BD%AC%E7%A7%BB%E7%AE%A1%E5%88%B6",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "zoek.officielebekendmakingen.nl"
+  },
+  "https://zoek.officielebekendmakingen.nl/stb-2019-513.html": {
+   "url": "https://cn.bing.com/search?q=%E8%8D%B7%E5%85%B02021%E5%B9%B4%E9%A2%84%E6%8F%90%E7%A8%8E%E6%B3%95%20%E5%85%B3%E8%81%94%E6%96%B9%E4%BD%8E%E7%A8%8E%E5%9C%B0%E5%88%A9%E6%81%AF%E4%B8%8E%E7%89%B9%E8%AE%B8%E6%9D%83%E4%BD%BF%E7%94%A8%E8%B4%B9%E9%A2%84%E6%8F%90%E7%A8%8E",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "zoek.officielebekendmakingen.nl"
+  },
+  "https://giwmscdnone.gov.np/media/pdf_upload/The%20Value-Added%20Tax%20Act%2C%201996%20(2052)_zet0xrg.pdf": {
+   "url": "https://cn.bing.com/search?q=The%20Value-Added%20Tax%20Act%2C%201996%20",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "giwmscdnone.gov.np"
+  },
+  "https://giwmscdnone.gov.np/media/pdf_upload/bid5_2fps4r5.pdf": {
+   "url": "https://cn.bing.com/search?q=IRD%20SOP%20ITS-DST01%20%E2%80%93%20DST%20%26%20VAT%20Registration%20for%20N",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "giwmscdnone.gov.np"
   }
  },
  "stats": {
   "total_urls": 607,
-  "bad": 232,
+  "bad": 237,
   "eping": 1,
-  "other": 231,
+  "other": 236,
   "official": 0
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
