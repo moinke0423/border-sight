@@ -28,6 +28,13 @@ CST = timezone(timedelta(hours=8))
 # 改成浏览器 UA 但保留项目标识与联系页，既过闸门也守爬虫礼貌。
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/131.0.0.0 Safari/537.36 border-sight/0.1 (+https://moinke0423.github.io/border-sight/)")
+# 少数站点反过来只放行爬虫标识、拦浏览器 UA（德国 recht.bund.de 实测 403），
+# 在 sources.yaml 给该源写 ua: plain 即可切回朴素 UA。
+UA_PLAIN = "border-sight/0.1 (+https://moinke0423.github.io/border-sight/; course project)"
+
+
+def ua_for(src):
+    return UA_PLAIN if (src.get("ua") or "").strip().lower() == "plain" else UA
 TIMEOUT = 90
 RETRY = 3
 
@@ -89,9 +96,11 @@ def fetch_one(src, day, day_dir):
     body_path = day_dir / ("%s.%s" % (sid, ext))
     prev_day, prev = last_ok(sid, skip_day=day)
 
-    headers = {"User-Agent": UA, "Accept": "*/*",
-               "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
-               "Referer": "https://moinke0423.github.io/border-sight/"}
+    plain = (src.get("ua") or "").strip().lower() == "plain"
+    headers = {"User-Agent": ua_for(src), "Accept": "*/*"}
+    if not plain:
+        headers["Accept-Language"] = "zh-CN,zh;q=0.9,en;q=0.8"
+        headers["Referer"] = "https://moinke0423.github.io/border-sight/"
     if prev:
         if prev.get("etag"):
             headers["If-None-Match"] = prev["etag"]

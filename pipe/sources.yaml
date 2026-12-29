@@ -111,6 +111,7 @@ sources:
     kind: 法规原文
     ext: html
     url: https://www.recht.bund.de/
+    ua: plain
     frequency: daily
     jur: DE
     license: 德国联邦司法部公开信息
