@@ -2494,8 +2494,9 @@ b, strong { font-weight: 600; }
 /* v5.52 顶部平台名：行内副标题放大一档，与左侧主标同高 */
 /* v5.69 副标题再收小一点（16→15px），与主标视觉重量拉平，避免压过「关境之间」 */
 /* v5.72 只在宽屏放大；≤1520 沿用上文的 11px，否则中窄屏顶栏会被副标题挤到两侧裁切 */
+/* v5.78 宽屏再上调 1px（15→16px）：行盒仍 1em、由 align-items:center 居中，中线不跑偏 */
 @media (min-width: 1521px) {
-  .top-brand .sub { font-size: 15px; letter-spacing: 1.6px; }
+  .top-brand .sub { font-size: 16px; letter-spacing: 1.6px; }
 }
 .radar-legend .rl-i { grid-template-columns: 74px minmax(62px, 1fr) 34px; column-gap: 7px; }
 .radar-legend .rl-n { font-size: 10.5px; line-height: 1.15; }
