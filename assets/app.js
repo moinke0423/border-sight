@@ -1616,6 +1616,8 @@ function renderMapPage() {
       key: "map",
       host: $("#bigMap"),
       head: host.querySelector(".card-h"),
+      /* 切换胶囊插在维度胶囊行左端，不再挤在卡头最右端 */
+      before: $("#mapPills"),
       pills: $("#mapPills"),
       metric: "score",
     });

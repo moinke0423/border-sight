@@ -205,8 +205,12 @@
    否则半透明的球面会把平面地图的轮廓透出来，像两幅地图叠在一起；
    平面地图的国家标签同理整层收起（标签是页面层元素，会盖在球面之上） */
 .map-wrap[data-g3="3d"] .map-bg,
-.map-wrap[data-g3="3d"] .map-svg { opacity: 0; transition: opacity .18s var(--ease); }
+.map-wrap[data-g3="3d"] .map-svg { opacity: 0; pointer-events: none; transition: opacity .18s var(--ease); }
 .map-wrap[data-g3="3d"] .map-lbls { display: none !important; }
+
+/* 地图页：切换胶囊插在维度胶囊行左端（回到 3D 时夹在两枚胶囊之间要保持间距），
+   首页那张卡仍留在卡头最右端 */
+#v-map .card-h .g3-tog { margin-right: 4px; }
 
 /* ── 手机 / 平板 ── */
 @media (max-width: 1180px) {
@@ -214,8 +218,8 @@
 }
 
 @media (max-width: 860px) {
-  /* 手机卡片头会折行：切换胶囊自己占一行靠右，不与维度胶囊抢位置 */
-  #v-map .card-h .g3-tog { margin-left: auto; }
+  /* 手机卡片头放不下一行：标题占第一行，切换胶囊贴在这一行的右端，维度胶囊整行落到第二行，
+     不与胶囊抢同一行、也不把标题挤成两行 */
   .g3-tog { height: 24px; }
   .g3-tog-b { height: 20px; line-height: 20px; }
   .g3-thumb { height: 20px; }
@@ -232,7 +236,163 @@
   .g3-thumb { width: 40px; }
 }
 
+/* ── 球面悬停信息卡 ──────────────────────────────────────────────────────
+   一张跟着光标的深色玻璃卡：国旗在左、国名与档位在上、总分在中、六维读数条在下。
+   档位颜色由 js 通过 --bc 注入（取 bandOf 的同一色），卡内所有强调色都跟着它走，
+   换到哪个国家、换到哪个维度，整卡主色自动换，不会与所在国家的分档脱节。
+   卡 fixed 定位挂在 body 上，不受 .map-wrap 的 overflow 裁切，也不会被球面盖住。 */
+.g3c {
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 96;
+  width: 296px;
+  padding: 14px 15px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(126, 240, 220, .22);
+  background:
+    radial-gradient(120% 82% at 10% 0%, rgba(255, 255, 255, .055), transparent 58%),
+    linear-gradient(160deg, rgba(10, 21, 27, .965) 0%, rgba(6, 13, 18, .988) 100%);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, .62), inset 0 1px 0 rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(10px) saturate(125%);
+  backdrop-filter: blur(10px) saturate(125%);
+  color: var(--txt);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-9999px, 0, 0);
+  transition: opacity .16s ease;
+  will-change: transform, opacity;
+  font-variant-numeric: tabular-nums;
+}
+.g3c.on { opacity: 1; }
+/* 卡顶一道极淡的档位色光带，替代整卡染色，避免喧宾夺主 */
+.g3c::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, transparent, var(--bc), transparent);
+  opacity: .5;
+}
+
+.g3c-hd { display: flex; align-items: center; gap: 9px; }
+
+/* 国旗：暗色骨架占位，图到了才淡入放大到位（"流式"，不挡卡体） */
+.g3c-fw {
+  position: relative;
+  flex: 0 0 auto;
+  width: 34px; height: 22px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .10), rgba(255, 255, 255, .045));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .17), 0 2px 6px rgba(0, 0, 0, .5);
+}
+.g3c-fw.mono { display: flex; align-items: center; justify-content: center; }
+.g3c-fw.mono i {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .5px;
+  color: #CFF3EA;
+}
+.g3c-fi {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity .22s ease, transform .34s var(--ease);
+}
+.g3c-fi.on { opacity: 1; transform: none; }
+
+.g3c-id { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.g3c-id b {
+  font-size: 14.5px; font-weight: 700; line-height: 1.16; letter-spacing: .4px;
+  color: #EAF9FD; white-space: nowrap;
+}
+.g3c-id i {
+  font-style: normal; font-family: var(--mono);
+  font-size: 9.5px; letter-spacing: .9px; color: #7E8FA0; white-space: nowrap;
+}
+
+.g3c-bd {
+  margin-left: auto;
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .6px;
+  color: var(--bc);
+  border: 1px solid color-mix(in srgb, var(--bc) 46%, transparent);
+  background: color-mix(in srgb, var(--bc) 12%, transparent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--bc) 38%, transparent);
+}
+.g3c-bd.wait { color: #8FA3B2; border-color: rgba(143, 163, 178, .30); background: rgba(143, 163, 178, .10); text-shadow: none; }
+
+.g3c-sc { display: flex; align-items: flex-end; gap: 8px; margin: 11px 0 9px; }
+.g3c-v {
+  font-family: var(--mono);
+  font-size: 30px; font-weight: 600; line-height: .92; letter-spacing: -1.2px;
+  color: var(--bc);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--bc) 32%, transparent);
+}
+.g3c-sl { display: flex; flex-direction: column; gap: 2px; padding-bottom: 3px; font-size: 10.5px; color: #C8DAE2; letter-spacing: .4px; }
+.g3c-sl i { font-style: normal; font-family: var(--mono); font-size: 8.5px; letter-spacing: .6px; color: #6E8090; }
+.g3c-rk { margin-left: auto; padding-bottom: 4px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .3px; color: #7E8FA0; white-space: nowrap; }
+
+.g3c-g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+}
+.g3c-c { min-width: 0; }
+.g3c-cl {
+  display: flex; align-items: baseline; gap: 3px;
+  font-size: 10px; letter-spacing: .2px; color: #9BAFBE;
+  white-space: nowrap; overflow: hidden;
+}
+.g3c-cl i { font-style: normal; font-family: var(--mono); font-size: 8px; color: #61757F; }
+.g3c-cv {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--mono);
+  font-size: 12.5px; font-weight: 600; letter-spacing: -.2px;
+}
+.g3c-tr {
+  display: block;
+  height: 3px; margin-top: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .055);
+  overflow: hidden;
+}
+.g3c-tr > i {
+  display: block;
+  width: 0; height: 100%;
+  border-radius: 2px;
+  box-shadow: 0 0 8px currentColor;
+  transition: width .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.g3c-void { margin-top: 9px; font-size: 10px; line-height: 1.62; letter-spacing: .2px; color: #93A7B6; }
+
+.g3c-ft {
+  display: flex; align-items: center; gap: 8px;
+  margin-top: 10px; padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  font-size: 10px; letter-spacing: .3px; color: #8697A6;
+}
+.g3c-ft b { margin-left: auto; font-weight: 600; letter-spacing: .5px; color: #6CF0CC; white-space: nowrap; }
+
+@media (max-width: 860px) {
+  .g3c { width: 254px; padding: 11px 12px 9px; border-radius: 14px; }
+  .g3c-v { font-size: 26px; }
+  .g3c-id b { font-size: 13.5px; }
+}
+
 /* 尊重系统「减少动态效果」：入场、呼吸、提示动画全部停掉，只留静态色 */
 @media (prefers-reduced-motion: reduce) {
   .g3-stage.in, .g3-tog.attn, .g3-dot, .g3-thumb { animation: none !important; transition: none !important; }
+  .g3-tr > i { transition: none !important; }
+  .g3-fi { transition: none !important; }
 }

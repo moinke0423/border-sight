@@ -723,50 +723,171 @@
     }
   };
 
-  Globe.prototype.showTip = function (iso, clientX, clientY) {
-    const tp = document.getElementById("tip");
-    if (!tp) return;
-    const c = (S.byIso || {})[iso];
-    if (!c) {
-      /* 有轮廓但平台没收录（中国这类单列关境、属地、争议区）：说清"未收录、无分值"，
-         不套用属地那段话，免得把一个大国说成小块飞地 */
-      if (this.tipOn !== "!" + iso) {
-        const nm = nameOf(iso);
-        tp.innerHTML = "<b>" + esc(nm) + "</b> <span class='r'>" + esc(iso) + "</span><br><span class='tipw'>" +
-          "该关境不在平台已收录的 190 个关境清单内，暂无分值。平台只对已收录关境算分，" +
-          "不拿区域均值或估计值凑数。</span>";
-        this.tipOn = "!" + iso;
-      }
-    } else if (this.tipOn !== c.country) {
-      const bd = bandOf(c.score);
-      const miss = DKEYS.filter((k) => c.dims[k] == null);
-      let html = "<b>" + esc(c.country) + "</b> <span class='r'>" + esc(S.iso[c.country] || "") + "</span><br>";
-      if (c.score == null) {
-        html += "<span class='tipw'>六维缺 " + miss.map((k) => DIM_SHORT[k] + "（" + k + "）").join("、") +
-          "，未计入综合排名：该维既无规则命中也无指标观测值，平台不拿区域均值或估计值凑数。</span>";
+  /* ── 悬停信息卡（球面专属，不进站点共用 #tip） ─────────────────────────
+     设计要点：① 国旗按需只拉当前这一面（本地矢量旗，取不到再退 CDN，再退三字代码），
+     图到之前先出暗色占位与卡体，不等图片才出卡——这就是"流式"；
+     ② 卡体先出名称/档位/总分，六条读数条再按 34ms 间隔依次长到真实长度；
+     ③ 档位与条色一律走 bandOf()，同一个国家在球面、平面、排行榜里永远同色。 */
+  const CARD = { el: null, rank: null, ref: null, n: 0 };
+
+  /* 页面一滚，卡就离开光标了：任何滚动（含内层容器的 scroll）都立刻收起卡，
+     免得鼠标没动、卡却挂在页面上方挡着图 */
+  document.addEventListener("scroll", function () {
+    if (CARD.el) CARD.el.classList.remove("on");
+  }, true);
+
+  function cardEl() {
+    if (CARD.el && CARD.el.isConnected) return CARD.el;
+    const el = document.createElement("div");
+    el.className = "g3c";
+    el.setAttribute("role", "tooltip");
+    document.body.appendChild(el);
+    CARD.el = el;
+    return el;
+  }
+
+  /* 综合排名在页面里按当期快照现算，不读后端写死的名次：日更换分后名次自动跟着变 */
+  function rankMap() {
+    if (CARD.ref === S.snap) return CARD.rank;
+    const rows = (S.snap.countries || []).filter((c) => c.score != null);
+    rows.sort((a, b) => b.score - a.score);
+    CARD.rank = {};
+    for (let i = 0; i < rows.length; i += 1) CARD.rank[rows[i].country] = i + 1;
+    CARD.n = rows.length;
+    CARD.ref = S.snap;
+    return CARD.rank;
+  }
+
+  function flagHTML(c) {
+    const a3 = (S.iso || {})[c.country] || "";
+    const a2 = a3 ? (S.flags || {})[a3] || "" : "";
+    if (!a2) {
+      /* 旗帜映射还没载完或缺这一面：给三字代码占位，不留破图，也不缩成灰块 */
+      return '<span class="g3c-fw mono"><i>' + esc(a3 || c.country.slice(0, 3)) + "</i></span>";
+    }
+    return '<span class="g3c-fw"><img class="g3c-fi" alt="" decoding="async" loading="eager" ' +
+      'fetchpriority="high" src="assets/flags/' + esc(a2) + '.svg" data-fb="https://flagcdn.com/w40/' +
+      esc(a2) + '.png"></span>';
+  }
+
+  /* 卡里那次国旗：本地 svg 到了就淡入；404 或有损时退 CDN；两次都失败就落回代码占位 */
+  function loadFlag(el) {
+    const fi = el.querySelector(".g3c-fi");
+    if (!fi) return;
+    const on = () => fi.classList.add("on");
+    if (fi.complete && fi.naturalWidth) on();
+    else fi.addEventListener("load", on, { once: true });
+    fi.addEventListener("error", () => {
+      const fb = fi.dataset.fb;
+      if (fb && fi.getAttribute("src").indexOf(fb) < 0) {
+        fi.setAttribute("src", fb);
+        if (fi.complete && fi.naturalWidth) on();
+        else fi.addEventListener("load", on, { once: true });
       } else {
-        html += "综合 <b style='color:" + bd.color + "'>" + num(c.score) + "</b> · <span style='color:" + bd.color + "'>" +
-          bd.name + "</span><br>" +
-          DKEYS.map((k) => "<i class='tk'>" + DIM_SHORT[k] + " " + k + "</i> <b style='color:" + bandOf(c.dims[k]).color +
-            "'>" + num(c.dims[k]) + "</b>").join(" · ");
+        on();
+        fi.style.visibility = "hidden";
       }
-      tp.innerHTML = html;
-      this.tipOn = c.country;
+    });
+  }
+
+  function rulesCount(c) {
+    const ru = c.rules_used || {};
+    let n = 0;
+    Object.keys(ru).forEach((k) => {
+      const v = ru[k];
+      n += Array.isArray(v) ? v.length : v ? 1 : 0;
+    });
+    return n;
+  }
+
+  function dimCells(c) {
+    return '<div class="g3c-g">' + DKEYS.map((k) => {
+      const dv = c.dims ? c.dims[k] : null;
+      const db = bandOf(dv);
+      const w = dv == null ? 0 : Math.max(0, Math.min(100, dv));
+      return '<div class="g3c-c"><span class="g3c-cl">' + esc(DIM_SHORT[k]) + " <i>" + k + '</i></span><b class="g3c-cv"' +
+        ' style="color:' + db.color + '">' + num(dv) + "</b>" +
+        '<span class="g3c-tr"><i style="width:' + w + "%;background:" + db.color + ";color:" + db.color +
+        '"></i></span></div>';
+    }).join("") + "</div>";
+  }
+
+  function cardBody(c) {
+    const rk = rankMap()[c.country];
+    const bd = bandOf(c.score);
+    let h = '<div class="g3c-hd">' + flagHTML(c) +
+      '<span class="g3c-id"><b>' + esc(c.country) + "</b><i>" + esc(S.iso[c.country] || "") +
+      (c.tier ? " · " + esc(c.tier) + " 档" : "") + "</i></span>" +
+      (c.score == null ? '<span class="g3c-bd wait">未计入综合</span>'
+        : '<span class="g3c-bd">' + esc(bd.name) + "</span>") + "</div>";
+    if (c.score == null) {
+      h += '<div class="g3c-void">该关境有读数但未计入综合：缺的那几维既无规则命中也无指标观测，' +
+        "平台不拿区域均值、二手转述或估计值凑分，名次里也不占位。</div>";
+    } else {
+      h += '<div class="g3c-sc"><b class="g3c-v">' + num(c.score) + "</b>" +
+        '<span class="g3c-sl">综合风险指数<i>0–100</i></span>' +
+        '<span class="g3c-rk">第 ' + rk + " / " + CARD.n + "</span></div>";
+    }
+    h += dimCells(c);
+    const nr = rulesCount(c);
+    h += '<div class="g3c-ft"><span>' + (nr ? "命中 " + nr + " 条规则" : "规则命中待补") +
+      "</span><b>点击查看国别详情 ›</b></div>";
+    return h;
+  }
+
+  function voidBody(iso) {
+    return '<div class="g3c-hd"><span class="g3c-fw mono"><i>' + esc(iso) + "</i></span>" +
+      '<span class="g3c-id"><b>' + esc(nameOf(iso)) + "</b><i>" + esc(iso) + " · 未单列</i></span>" +
+      '<span class="g3c-bd wait">未收录</span></div>' +
+      '<div class="g3c-void">属地、飞地或争议区，不占平台 191 个关境的名额，也不单列算分；' +
+      "它的往来风险并入所属关境的口径看，平台不拿区域均值或估计值凑数。</div>";
+  }
+
+  Globe.prototype.showTip = function (iso, clientX, clientY) {
+    const c = (S.byIso || {})[iso];
+    const key = c ? c.country : "!" + iso;
+    const el = cardEl();
+    if (this.tipOn !== key) {
+      el.innerHTML = c ? cardBody(c) : voidBody(iso);
+      el.style.setProperty("--bc", c && c.score != null ? bandOf(c.score).color : "#8FA3B2");
+      /* 六条读数条：先压 0，再按顺序长回真值，观感上像数据一条条流进来 */
+      const bars = el.querySelectorAll(".g3c-tr > i");
+      for (let i = 0; i < bars.length; i += 1) {
+        const w = bars[i].style.width;
+        bars[i].style.width = "0%";
+        bars[i].style.transitionDelay = 70 + i * 34 + "ms";
+        requestAnimationFrame(() => { bars[i].style.width = w; });
+      }
+      loadFlag(el);
+      this.tipOn = key;
+      this.tw = el.offsetWidth;
+      this.th = el.offsetHeight;
     }
     this.moveTip(clientX, clientY);
-    tp.classList.add("on");
+    el.classList.add("on");
   };
 
+  /* 跟随鼠标并自动避让：右下优先，右侧不够翻到光标左边，下方不够抬到光标上边，
+     贴边时再夹进视口——卡永远整张露出来，不会被窗口切掉一半 */
   Globe.prototype.moveTip = function (clientX, clientY) {
-    const tp = document.getElementById("tip");
-    if (!tp) return;
-    tp.style.transform = "translate(" + (clientX + 14) + "px," + (clientY + 14) + "px)";
+    const el = CARD.el;
+    if (!el) return;
+    const w = this.tw || el.offsetWidth || 288;
+    const h = this.th || el.offsetHeight || 190;
+    let x = clientX + 18;
+    let y = clientY + 16;
+    if (x + w > window.innerWidth - 10) x = Math.max(10, clientX - w - 18);
+    if (y + h > window.innerHeight - 10) y = Math.max(10, clientY - h - 14);
+    el.style.transform = "translate3d(" + Math.round(x) + "px," + Math.round(y) + "px,0)";
   };
 
   Globe.prototype.hideTip = function () {
     const tp = document.getElementById("tip");
     if (tp) tp.classList.remove("on");
+    if (CARD.el) CARD.el.classList.remove("on");
     this.tipOn = "";
+    this.tw = 0;
+    this.th = 0;
   };
 
   /* ── 帧循环 ─────────────────────────────────────────────────────────── */

@@ -28,7 +28,7 @@ OUT = ROOT / "data" / "indicators.json"
 CST = timezone(timedelta(hours=8))
 
 COUNTRY_ISO = {
-    "印度": "IND", "缅甸": "MMR", "俄罗斯": "RUS", "越南": "VNM", "巴基斯坦": "PAK",
+    "中国": "CHN", "印度": "IND", "缅甸": "MMR", "俄罗斯": "RUS", "越南": "VNM", "巴基斯坦": "PAK",
     "阿根廷": "ARG", "尼日利亚": "NGA", "孟加拉国": "BGD", "墨西哥": "MEX", "老挝": "LAO",
     "土耳其": "TUR", "柬埔寨": "KHM", "斯里兰卡": "LKA", "埃及": "EGY", "厄瓜多尔": "ECU",
     "哥伦比亚": "COL", "印度尼西亚": "IDN", "肯尼亚": "KEN", "南非": "ZAF", "美国": "USA",
