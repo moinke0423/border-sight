@@ -1,0 +1,596 @@
+{
+ "generated": "2026-12-30",
+ "policy": "只换条目级正文（PDF/文档/条文页）；首页、栏目页、整期索引页一律不换，保留原链接",
+ "rules": [
+  {
+   "id": "US-NDAA-889",
+   "old": "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf",
+   "new": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J/section-2.903",
+   "kind": "条目页"
+  },
+  {
+   "id": "US-FCC-UAS",
+   "old": "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf",
+   "new": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J",
+   "kind": "条目页"
+  },
+  {
+   "id": "US-FCC-ROUTER-BAN",
+   "old": "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf",
+   "new": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J",
+   "kind": "条目页"
+  },
+  {
+   "id": "US-232-CHIP",
+   "old": "https://www.federalregister.gov/documents/2026/01/15/2026-01052/",
+   "new": "https://www.govinfo.gov/content/pkg/FR-2026-01-20/pdf/2026-01052.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "US-301-FL",
+   "old": "https://www.federalregister.gov/documents/2026/07/28/2026-15181/",
+   "new": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "US-AD-CVD",
+   "old": "https://www.federalregister.gov/documents/2026/08/17/2026-16706/",
+   "new": "https://www.govinfo.gov/content/pkg/FR-2026-08-17/pdf/2026-16706.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "US-FCC-COMP",
+   "old": "https://www.federalregister.gov/documents/2026/09/11/2026-18535/",
+   "new": "https://www.govinfo.gov/content/pkg/FR-2026-09-11/pdf/2026-18535.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "AU-EMC",
+   "old": "https://www.acma.gov.au/general-equipment-rules",
+   "new": "https://www.legislation.gov.au/F2018L00024/latest/text",
+   "kind": "条目页"
+  },
+  {
+   "id": "IN-TARIFF",
+   "old": "https://www.cbic.gov.in/",
+   "new": "https://www.cbic.gov.in/resources/htdocs-cbec/cst_45_2025_3.pdf",
+   "kind": "条目PDF"
+  }
+ ],
+ "eping": [
+  {
+   "id": "EPING-G-TBT-N-UKR-405",
+   "old": "https://eping.wto.org/en/Notification/Details/119046",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/UKR/26_04728_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-CHE-306",
+   "old": "https://eping.wto.org/en/Notification/Details/119467",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CHE306.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-ESP-62",
+   "old": "https://eping.wto.org/en/Notification/Details/119587",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ESP/26_04576_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-GBR-126",
+   "old": "https://eping.wto.org/en/Notification/Details/119740",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/GBR/26_04660_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-2235-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/119785",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN25/USA2235A1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-KOR-1382",
+   "old": "https://eping.wto.org/en/Notification/Details/119793",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KOR1382.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-343-Rev-3-Add-2",
+   "old": "https://eping.wto.org/en/Notification/Details/119807",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN09/BRA343R3A2.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-CRI-192-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/119809",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_04767_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-1771-Rev-3-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/119927",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN21/USA1771R3A1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-343-Rev-3-Corr-1",
+   "old": "https://eping.wto.org/en/Notification/Details/119982",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN09/BRA343R3C1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-CHN-2362",
+   "old": "https://eping.wto.org/en/Notification/Details/119988",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_04948_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-CHE-303",
+   "old": "https://eping.wto.org/en/Notification/Details/119993",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CHE/26_04866_00_f.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-PER-183",
+   "old": "https://eping.wto.org/en/Notification/Details/120037",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/PER/26_04856_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-JPN-907-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/120047",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/JPN907A1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-MEX-581",
+   "old": "https://eping.wto.org/en/Notification/Details/120179",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/MEX581.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-502-Add-2-Corr-1",
+   "old": "https://eping.wto.org/en/Notification/Details/120211",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN12/BRA502A2C1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-569-Add-6-Corr-2",
+   "old": "https://eping.wto.org/en/Notification/Details/120212",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN14/BRA569A6C2.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-UKR-377-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/120242",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/UKR377A1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-CRI-192-Add-2",
+   "old": "https://eping.wto.org/en/Notification/Details/120263",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_04986_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-ECU-404-Rev-2",
+   "old": "https://eping.wto.org/en/Notification/Details/120304",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_05054_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-1642",
+   "old": "https://eping.wto.org/en/Notification/Details/120463",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1642.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-1643",
+   "old": "https://eping.wto.org/en/Notification/Details/120464",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1643.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-EU-1242",
+   "old": "https://eping.wto.org/en/Notification/Details/120498",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/EU1242.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-KWT-782",
+   "old": "https://eping.wto.org/en/Notification/Details/120522",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KWT782.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-KWT-783",
+   "old": "https://eping.wto.org/en/Notification/Details/120523",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KWT783.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-CAN-783",
+   "old": "https://eping.wto.org/en/Notification/Details/120531",
+   "new": "https://www.rabc-cccr.ca/ised-radio-standards-specification-rss-199-issue-5-broadband-radio-service-brs-equipment-operating-in-the-band-2500-2690-mhz/",
+   "kind": "条目页"
+  },
+  {
+   "id": "EPING-G-TBT-N-THA-826",
+   "old": "https://eping.wto.org/en/Notification/Details/120566",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/THA/26_05316_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-CRI-149-Add-3",
+   "old": "https://eping.wto.org/en/Notification/Details/120574",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_05333_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-2252-Add-2",
+   "old": "https://eping.wto.org/en/Notification/Details/120779",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/USA/26_05483_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-VNM-458",
+   "old": "https://eping.wto.org/en/Notification/Details/120783",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/VNM458.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-ECU-555-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/120815",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ECU/final_measure/26_05462_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-ECU-554-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/120816",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ECU/final_measure/26_05464_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-EU-1248",
+   "old": "https://eping.wto.org/en/Notification/Details/120920",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/EEC/26_05561_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-2252-Add-3",
+   "old": "https://eping.wto.org/en/Notification/Details/120932",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN25/USA2252A3.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-2323",
+   "old": "https://eping.wto.org/en/Notification/Details/120933",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/USA/26_05571_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-CRI-198-Add-9",
+   "old": "https://eping.wto.org/en/Notification/Details/120943",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CRI/26_05587_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-JPN-887-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/120980",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN25/JPN887A1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-2252-Add-4",
+   "old": "https://eping.wto.org/en/Notification/Details/120998",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/USA/26_05638_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-ZMB-104",
+   "old": "https://eping.wto.org/en/Notification/Details/120999",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ZMB/26_05652_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-ZMB-110",
+   "old": "https://eping.wto.org/en/Notification/Details/121017",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ZMB/26_05659_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-1029-Add-6",
+   "old": "https://eping.wto.org/en/Notification/Details/121024",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/USA/final_measure/26_05676_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-ISR-1285-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/121033",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ISR/final_measure/26_05681_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-ISR-1284-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/121034",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ISR/final_measure/26_05680_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-2326",
+   "old": "https://eping.wto.org/en/Notification/Details/121106",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2326.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-MYS-141",
+   "old": "https://eping.wto.org/en/Notification/Details/121115",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/MYS/26_05716_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-CHN-2384",
+   "old": "https://eping.wto.org/en/Notification/Details/121127",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06034_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-CHN-2388",
+   "old": "https://eping.wto.org/en/Notification/Details/121131",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06053_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-CHN-2389",
+   "old": "https://eping.wto.org/en/Notification/Details/121132",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06054_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-461-Rev-1-Add-7",
+   "old": "https://eping.wto.org/en/Notification/Details/121232",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN12/BRA461R1A7.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-CRI-193-Add-23",
+   "old": "https://eping.wto.org/en/Notification/Details/121330",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_05848_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-JPN-922",
+   "old": "https://eping.wto.org/en/Notification/Details/121441",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_05933_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-JPN-921",
+   "old": "https://eping.wto.org/en/Notification/Details/121443",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_05932_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-461-Rev-1-Add-7-Corr-1",
+   "old": "https://eping.wto.org/en/Notification/Details/121448",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN12/BRA461R1A7C1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BDI-842-G-TBT-N-KEN-2155-G-TBT-N-RWA-1517-G-TBT-N-TZA-1698-G-TBT-N-UGA-2463",
+   "old": "https://eping.wto.org/en/Notification/Details/121474",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/UGA/26_05977_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-2323-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/121480",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2323A1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-CAN-779-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/121506",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CAN779A1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-CAN-782-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/121507",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CAN782A1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-ECU-170-Rev-1",
+   "old": "https://eping.wto.org/en/Notification/Details/121510",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_06064_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-JPN-923",
+   "old": "https://eping.wto.org/en/Notification/Details/121572",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_06178_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-2331",
+   "old": "https://eping.wto.org/en/Notification/Details/121597",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2331.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-KOR-1389",
+   "old": "https://eping.wto.org/en/Notification/Details/121605",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KOR1389.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BWA-222",
+   "old": "https://eping.wto.org/en/Notification/Details/121626",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA222.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BWA-223",
+   "old": "https://eping.wto.org/en/Notification/Details/121629",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA223.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-UGA-2465",
+   "old": "https://eping.wto.org/en/Notification/Details/121630",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/UGA2465.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BWA-224",
+   "old": "https://eping.wto.org/en/Notification/Details/121631",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA224.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-ECU-126-Rev-1",
+   "old": "https://eping.wto.org/en/Notification/Details/121636",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_06191_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-BWA-213",
+   "old": "https://eping.wto.org/en/Notification/Details/121638",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA213.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BWA-212",
+   "old": "https://eping.wto.org/en/Notification/Details/121639",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA212.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-RWA-1518",
+   "old": "https://eping.wto.org/en/Notification/Details/121782",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/RWA/26_06313_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-ZAF-277",
+   "old": "https://eping.wto.org/en/Notification/Details/121785",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ZAF/26_06327_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-ZAF-278",
+   "old": "https://eping.wto.org/en/Notification/Details/121788",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ZAF/26_06328_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-1058-Rev-1-Add-5",
+   "old": "https://eping.wto.org/en/Notification/Details/121893",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/USA/26_06420_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-1490-Rev-1",
+   "old": "https://eping.wto.org/en/Notification/Details/121894",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN19/USA1490R1.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-OMN-622",
+   "old": "https://eping.wto.org/en/Notification/Details/121919",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/OMN/26_06424_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-1056-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/121946",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/USA/final_measure/26_06461_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-1651",
+   "old": "https://eping.wto.org/en/Notification/Details/121967",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1651.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-458-Add-4",
+   "old": "https://eping.wto.org/en/Notification/Details/122142",
+   "new": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%2FTBTN12%2FBRA458A4&notificationId=122142",
+   "kind": "条目页"
+  },
+  {
+   "id": "EPING-G-TBT-N-UKR-405-Rev-1",
+   "old": "https://eping.wto.org/en/Notification/Details/122276",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/UKR/26_06660_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-BRA-1652",
+   "old": "https://eping.wto.org/en/Notification/Details/122277",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1652.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-2336",
+   "old": "https://eping.wto.org/en/Notification/Details/122283",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2336.docx",
+   "kind": "条目文档"
+  },
+  {
+   "id": "EPING-G-TBT-N-USA-998-Rev-1-Add-4",
+   "old": "https://eping.wto.org/en/Notification/Details/122341",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/USA/final_measure/26_06664_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-ECU-33-Rev-1",
+   "old": "https://eping.wto.org/en/Notification/Details/122363",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_06694_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-VNM-469",
+   "old": "https://eping.wto.org/en/Notification/Details/122391",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/VNM/26_06741_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-CHN-2397",
+   "old": "https://eping.wto.org/en/Notification/Details/122396",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06756_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-CHN-2398",
+   "old": "https://eping.wto.org/en/Notification/Details/122397",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06757_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-CHN-2399",
+   "old": "https://eping.wto.org/en/Notification/Details/122398",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06760_00_x.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-JPN-925",
+   "old": "https://eping.wto.org/en/Notification/Details/122405",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_06749_00_e.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-ECU-484-Rev-2-Add-1",
+   "old": "https://eping.wto.org/en/Notification/Details/122423",
+   "new": "https://members.wto.org/crnattachments/2026/TBT/ECU/final_measure/26_06784_00_s.pdf",
+   "kind": "条目PDF"
+  },
+  {
+   "id": "EPING-G-TBT-N-EGY-605",
+   "old": "https://eping.wto.org/en/Notification/Details/122448",
+   "new": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/EGY605.docx",
+   "kind": "条目文档"
+  }
+ ]
+}
