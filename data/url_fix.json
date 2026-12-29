@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-28T23:58:58+0000",
+ "probed_at": "2026-12-29T02:37:49+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://cn.bing.com/search?q=301%20%E5%BC%BA%E8%BF%AB%E5%8A%B3%E5%8A%A8%E5%85%B3%E7%A8%8E",
@@ -1458,13 +1458,19 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "etcwmd.dft.go.th"
+  },
+  "https://www.customs.gov.eg/": {
+   "url": "https://cn.bing.com/search?q=%E6%B5%B7%E5%85%B3%E6%B3%95",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.customs.gov.eg"
   }
  },
  "stats": {
   "total_urls": 607,
-  "bad": 243,
+  "bad": 244,
   "eping": 0,
-  "other": 243
+  "other": 244
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
 }
