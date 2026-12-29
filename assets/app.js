@@ -1112,6 +1112,27 @@ function frStrip(frw) {
     (more > 0 ? '<div class="fr-more">另有 ' + more + " 条，见数据页证据表</div>" : "") + "</div>";
 }
 
+/* 作者署名卡：首页雷达与排行左侧那条竖列。
+   竖排列宽只有约 108px，所以姓名走竖排（楷体）、其余信息一律小字横排，
+   信息层级从上到下：印章 → AUTHOR → 姓名 → 学校/学院/专业 → 学号/邮箱 → 版权。 */
+function authorCard() {
+  return '<div class="card ov-author" aria-label="作者与版权信息" ' +
+      'title="本作品由刘馨钰独立完成，未经书面许可不得复制、转载、改编或用于商业用途">' +
+    '<div class="au-in">' +
+      '<i class="au-seal" aria-hidden="true">钰</i>' +
+      '<span class="au-en">AUTHOR</span>' +
+      '<h3 class="au-name">刘馨钰</h3>' +
+      '<i class="au-rule" aria-hidden="true"></i>' +
+      '<div class="au-school"><b>深圳大学</b><span>经济学院</span><span>国际商务</span>' +
+        '<span>出口管制 · 贸易合规</span></div>' +
+      '<i class="au-rule" aria-hidden="true"></i>' +
+      '<div class="au-num"><span>学号</span><b>2610127002</b></div>' +
+      '<a class="au-mail" href="mailto:15547318461@163.com">15547318461@163.com</a>' +
+      '<div class="au-right"><b>© 2026 刘馨钰</b><span>保留所有权利</span>' +
+        '<span>原创作品 · 禁止转载</span></div>' +
+    "</div></div>";
+}
+
 function renderOverview() {
   const s = S.snap, idx = s.index;
   /* 命中条目：母国规则在每个关境都挂一次，统计时只计一次，避免把 13 条重复 190 次 */
@@ -1254,6 +1275,7 @@ function renderOverview() {
             '<div class="map-wrap" id="ovMap">' + mapHTML({fit: "slice"}) + '</div>' + legendHTML() + '</div>' +
         '</div>' +
         '<div class="ov-2">' +
+          authorCard() +
           '<div class="card"><div class="card-h"><b>六维雷达</b><span>COMPOSITE ' + num(idx.global) + '</span></div>' +
             '<div class="radar-box">' + radarSVG(dimAvg, 196, true) +
               '<div class="radar-legend">' + DKEYS.map((k) => {
