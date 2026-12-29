@@ -1,0 +1,1173 @@
+{
+ "probed_at": "2026-12-29T12:24:02+0800",
+ "source": "WorkBuddy 第 3 批 url_fix_batch3.csv（has_text=yes 145 条）",
+ "note": "官方原文直链优先于站内检索：命中本表的坏链直接跳到该条官方可读页，未命中的才回落 bing 检索",
+ "stats": {
+  "skip_none": 45,
+  "ok_official": 52,
+  "ok_doc": 92,
+  "ok_mirror": 1
+ },
+ "map": {
+  "https://cpa.gov.bd/": {
+   "url": "https://cpa.gov.bd/",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文7088字符",
+   "seq": "4",
+   "jur": "BD",
+   "rule": "BD-PORT"
+  },
+  "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf": {
+   "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J/section-2.903",
+   "kind": "official",
+   "note": "FCC Covered List 法规本体 eCFR 47 CFR §2.903（docs.fcc.gov 403 替代）；实测正文11597字符",
+   "seq": "7",
+   "jur": "US",
+   "rule": "US-NDAA-889"
+  },
+  "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf": {
+   "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J",
+   "kind": "official",
+   "note": "FCC 设备准入法规 eCFR 47 CFR Part 2 Subpart J（docs.fcc.gov 403 替代）；实测正文177341字符",
+   "seq": "8",
+   "jur": "US",
+   "rule": "US-FCC-UAS"
+  },
+  "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf": {
+   "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J",
+   "kind": "official",
+   "note": "FCC 设备准入法规 eCFR 47 CFR Part 2 Subpart J（docs.fcc.gov 403 替代）；实测正文177341字符",
+   "seq": "9",
+   "jur": "US",
+   "rule": "US-FCC-ROUTER-BAN"
+  },
+  "https://eping.wto.org/en/Notification/Details/119046": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/UKR/26_04728_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/UKR/405｜分发日 2026-09-14｜实测正文字符111318",
+   "seq": "10",
+   "jur": "UA",
+   "rule": "EPING-G-TBT-N-UKR-405"
+  },
+  "https://eping.wto.org/en/Notification/Details/119467": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CHE306.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/CHE/306｜分发日 2026-11-03｜实测正文字符1100",
+   "seq": "11",
+   "jur": "CH",
+   "rule": "EPING-G-TBT-N-CHE-306"
+  },
+  "https://eping.wto.org/en/Notification/Details/119587": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ESP/26_04576_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ESP/62｜分发日 2026-09-03｜实测正文字符702552",
+   "seq": "12",
+   "jur": "ES",
+   "rule": "EPING-G-TBT-N-ESP-62"
+  },
+  "https://eping.wto.org/en/Notification/Details/119740": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/GBR/26_04660_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/GBR/126｜分发日 2026-09-14｜实测正文字符6228",
+   "seq": "13",
+   "jur": "GB",
+   "rule": "EPING-G-TBT-N-GBR-126"
+  },
+  "https://eping.wto.org/en/Notification/Details/119785": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN25/USA2235A1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/USA/2235/Add.1｜分发日 2026-09-14｜实测正文字符1100",
+   "seq": "14",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-2235-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/119793": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KOR1382.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/KOR/1382｜分发日 2026-09-14｜实测正文字符1100",
+   "seq": "15",
+   "jur": "KR",
+   "rule": "EPING-G-TBT-N-KOR-1382"
+  },
+  "https://eping.wto.org/en/Notification/Details/119807": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN09/BRA343R3A2.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BRA/343/Rev.3/Add.2｜分发日 2026-09-14｜实测正文字符1100",
+   "seq": "16",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-343-Rev-3-Add-2"
+  },
+  "https://eping.wto.org/en/Notification/Details/119809": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_04767_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CRI/192/Add.1｜分发日 2026-09-14｜实测正文字符24448",
+   "seq": "17",
+   "jur": "CR",
+   "rule": "EPING-G-TBT-N-CRI-192-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/119927": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN21/USA1771R3A1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/USA/1771/Rev.3/Add.1｜分发日 2026-09-15｜实测正文字符1100",
+   "seq": "18",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-1771-Rev-3-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/119982": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN09/BRA343R3C1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BRA/343/Rev.3/Corr.1｜分发日 2026-09-16｜实测正文字符1100",
+   "seq": "19",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-343-Rev-3-Corr-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/119988": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_04948_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CHN/2362｜分发日 2026-09-22｜实测正文字符50697",
+   "seq": "20",
+   "jur": "CN",
+   "rule": "EPING-G-TBT-N-CHN-2362"
+  },
+  "https://eping.wto.org/en/Notification/Details/119993": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHE/26_04866_00_f.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CHE/303｜分发日 2026-09-17｜实测正文字符7768",
+   "seq": "21",
+   "jur": "CH",
+   "rule": "EPING-G-TBT-N-CHE-303"
+  },
+  "https://eping.wto.org/en/Notification/Details/120037": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/PER/26_04856_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/PER/183｜分发日 2026-09-17｜实测正文字符152913",
+   "seq": "22",
+   "jur": "PE",
+   "rule": "EPING-G-TBT-N-PER-183"
+  },
+  "https://eping.wto.org/en/Notification/Details/120047": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/JPN907A1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/JPN/907/Add.1｜分发日 2026-09-18｜实测正文字符1100",
+   "seq": "23",
+   "jur": "JP",
+   "rule": "EPING-G-TBT-N-JPN-907-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/120179": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/MEX581.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/MEX/581｜分发日 2026-09-18｜实测正文字符1100",
+   "seq": "24",
+   "jur": "MX",
+   "rule": "EPING-G-TBT-N-MEX-581"
+  },
+  "https://eping.wto.org/en/Notification/Details/120211": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN12/BRA502A2C1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BRA/502/Add.2/Corr.1｜分发日 2026-09-22｜实测正文字符1100",
+   "seq": "25",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-502-Add-2-Corr-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/120212": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN14/BRA569A6C2.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BRA/569/Add.6/Corr.2｜分发日 2026-09-22｜实测正文字符1100",
+   "seq": "26",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-569-Add-6-Corr-2"
+  },
+  "https://eping.wto.org/en/Notification/Details/120242": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/UKR377A1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/UKR/377/Add.1｜分发日 2026-09-25｜实测正文字符1100",
+   "seq": "27",
+   "jur": "UA",
+   "rule": "EPING-G-TBT-N-UKR-377-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/120263": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_04986_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CRI/192/Add.2｜分发日 2026-09-24｜实测正文字符23870",
+   "seq": "28",
+   "jur": "CR",
+   "rule": "EPING-G-TBT-N-CRI-192-Add-2"
+  },
+  "https://eping.wto.org/en/Notification/Details/120304": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_05054_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ECU/404/Rev.2｜分发日 2026-09-29｜实测正文字符38645",
+   "seq": "29",
+   "jur": "EC",
+   "rule": "EPING-G-TBT-N-ECU-404-Rev-2"
+  },
+  "https://eping.wto.org/en/Notification/Details/120463": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1642.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BRA/1642｜分发日 2026-10-02｜实测正文字符1100",
+   "seq": "30",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-1642"
+  },
+  "https://eping.wto.org/en/Notification/Details/120464": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1643.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BRA/1643｜分发日 2026-10-02｜实测正文字符1100",
+   "seq": "31",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-1643"
+  },
+  "https://eping.wto.org/en/Notification/Details/120498": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/EU1242.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/EU/1242｜分发日 2026-10-05｜实测正文字符1100",
+   "seq": "32",
+   "jur": "EU",
+   "rule": "EPING-G-TBT-N-EU-1242"
+  },
+  "https://eping.wto.org/en/Notification/Details/120522": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KWT782.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/KWT/782｜分发日 2026-10-07｜实测正文字符1100",
+   "seq": "33",
+   "jur": "KW",
+   "rule": "EPING-G-TBT-N-KWT-782"
+  },
+  "https://eping.wto.org/en/Notification/Details/120523": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KWT783.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/KWT/783｜分发日 2026-10-07｜实测正文字符1100",
+   "seq": "34",
+   "jur": "KW",
+   "rule": "EPING-G-TBT-N-KWT-783"
+  },
+  "https://eping.wto.org/en/Notification/Details/120531": {
+   "url": "https://www.rabc-cccr.ca/ised-radio-standards-specification-rss-199-issue-5-broadband-radio-service-brs-equipment-operating-in-the-band-2500-2690-mhz/",
+   "kind": "official",
+   "note": "WTO 官方文档｜文号 G/TBT/N/CAN/783｜分发日 2026-10-07｜实测正文字符176425",
+   "seq": "35",
+   "jur": "CA",
+   "rule": "EPING-G-TBT-N-CAN-783"
+  },
+  "https://eping.wto.org/en/Notification/Details/120566": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/THA/26_05316_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜基础文号 G/TBT/N/THA/826（原清单含「等N件」聚合后缀）｜实测正文字符96508",
+   "seq": "36",
+   "jur": "TH",
+   "rule": "EPING-G-TBT-N-THA-826"
+  },
+  "https://eping.wto.org/en/Notification/Details/120574": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_05333_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CRI/149/Add.3｜分发日 2026-10-12｜实测正文字符8799",
+   "seq": "37",
+   "jur": "CR",
+   "rule": "EPING-G-TBT-N-CRI-149-Add-3"
+  },
+  "https://eping.wto.org/en/Notification/Details/120779": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/26_05483_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/USA/2252/Add.2｜分发日 2026-10-22｜实测正文字符10609",
+   "seq": "38",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-2252-Add-2"
+  },
+  "https://eping.wto.org/en/Notification/Details/120783": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/VNM458.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/VNM/458｜分发日 2026-10-20｜实测正文字符1100",
+   "seq": "39",
+   "jur": "VN",
+   "rule": "EPING-G-TBT-N-VNM-458"
+  },
+  "https://eping.wto.org/en/Notification/Details/120815": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/final_measure/26_05462_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ECU/555/Add.1｜分发日 2026-10-21｜实测正文字符28807",
+   "seq": "40",
+   "jur": "EC",
+   "rule": "EPING-G-TBT-N-ECU-555-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/120816": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/final_measure/26_05464_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ECU/554/Add.1｜分发日 2026-10-21｜实测正文字符27641",
+   "seq": "41",
+   "jur": "EC",
+   "rule": "EPING-G-TBT-N-ECU-554-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/120920": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/EEC/26_05561_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/EU/1248｜分发日 2026-10-26｜实测正文字符11439",
+   "seq": "42",
+   "jur": "EU",
+   "rule": "EPING-G-TBT-N-EU-1248"
+  },
+  "https://eping.wto.org/en/Notification/Details/120932": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN25/USA2252A3.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/USA/2252/Add.3｜分发日 2026-10-27｜实测正文字符1100",
+   "seq": "43",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-2252-Add-3"
+  },
+  "https://eping.wto.org/en/Notification/Details/120933": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/26_05571_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/USA/2323｜分发日 2026-10-27｜实测正文字符132797",
+   "seq": "44",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-2323"
+  },
+  "https://eping.wto.org/en/Notification/Details/120943": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/26_05587_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CRI/198/Add.9｜分发日 2026-10-28｜实测正文字符21241",
+   "seq": "45",
+   "jur": "CR",
+   "rule": "EPING-G-TBT-N-CRI-198-Add-9"
+  },
+  "https://eping.wto.org/en/Notification/Details/120980": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN25/JPN887A1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/JPN/887/Add.1｜分发日 2026-10-30｜实测正文字符1100",
+   "seq": "46",
+   "jur": "JP",
+   "rule": "EPING-G-TBT-N-JPN-887-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/120998": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/26_05638_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/USA/2252/Add.4｜分发日 2026-10-30｜实测正文字符14990",
+   "seq": "47",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-2252-Add-4"
+  },
+  "https://eping.wto.org/en/Notification/Details/120999": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ZMB/26_05652_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ZMB/104｜分发日 2026-10-30｜实测正文字符141719",
+   "seq": "48",
+   "jur": "ZM",
+   "rule": "EPING-G-TBT-N-ZMB-104"
+  },
+  "https://eping.wto.org/en/Notification/Details/121017": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ZMB/26_05659_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ZMB/110｜分发日 2026-10-30｜实测正文字符83697",
+   "seq": "49",
+   "jur": "ZM",
+   "rule": "EPING-G-TBT-N-ZMB-110"
+  },
+  "https://eping.wto.org/en/Notification/Details/121024": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/final_measure/26_05676_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/USA/1029/Add.6｜分发日 2026-11-02｜实测正文字符35437",
+   "seq": "50",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-1029-Add-6"
+  },
+  "https://eping.wto.org/en/Notification/Details/121033": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ISR/final_measure/26_05681_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ISR/1285/Add.1｜分发日 2026-11-02｜实测正文字符8101",
+   "seq": "51",
+   "jur": "IL",
+   "rule": "EPING-G-TBT-N-ISR-1285-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/121034": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ISR/final_measure/26_05680_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ISR/1284/Add.1｜分发日 2026-11-02｜实测正文字符8101",
+   "seq": "52",
+   "jur": "IL",
+   "rule": "EPING-G-TBT-N-ISR-1284-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/121106": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2326.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/USA/2326｜分发日 2026-11-03｜实测正文字符1100",
+   "seq": "53",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-2326"
+  },
+  "https://eping.wto.org/en/Notification/Details/121115": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/MYS/26_05716_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/MYS/141｜分发日 2026-11-04｜实测正文字符32223",
+   "seq": "54",
+   "jur": "MY",
+   "rule": "EPING-G-TBT-N-MYS-141"
+  },
+  "https://eping.wto.org/en/Notification/Details/121127": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06034_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CHN/2384｜分发日 2026-11-18｜实测正文字符32581",
+   "seq": "55",
+   "jur": "CN",
+   "rule": "EPING-G-TBT-N-CHN-2384"
+  },
+  "https://eping.wto.org/en/Notification/Details/121131": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06053_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CHN/2388｜分发日 2026-11-18｜实测正文字符15477",
+   "seq": "56",
+   "jur": "CN",
+   "rule": "EPING-G-TBT-N-CHN-2388"
+  },
+  "https://eping.wto.org/en/Notification/Details/121132": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06054_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CHN/2389｜分发日 2026-11-18｜实测正文字符19430",
+   "seq": "57",
+   "jur": "CN",
+   "rule": "EPING-G-TBT-N-CHN-2389"
+  },
+  "https://eping.wto.org/en/Notification/Details/121232": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN12/BRA461R1A7.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BRA/461/Rev.1/Add.7｜分发日 2026-11-09｜实测正文字符1100",
+   "seq": "58",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-461-Rev-1-Add-7"
+  },
+  "https://eping.wto.org/en/Notification/Details/121330": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_05848_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CRI/193/Add.23｜分发日 2026-11-11｜实测正文字符18626",
+   "seq": "59",
+   "jur": "CR",
+   "rule": "EPING-G-TBT-N-CRI-193-Add-23"
+  },
+  "https://eping.wto.org/en/Notification/Details/121441": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_05933_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/JPN/922｜分发日 2026-11-13｜实测正文字符2533",
+   "seq": "60",
+   "jur": "JP",
+   "rule": "EPING-G-TBT-N-JPN-922"
+  },
+  "https://eping.wto.org/en/Notification/Details/121443": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_05932_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/JPN/921｜分发日 2026-11-13｜实测正文字符5358",
+   "seq": "61",
+   "jur": "JP",
+   "rule": "EPING-G-TBT-N-JPN-921"
+  },
+  "https://eping.wto.org/en/Notification/Details/121448": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN12/BRA461R1A7C1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BRA/461/Rev.1/Add.7/Corr.1｜分发日 2026-11-16｜实测正文字符1100",
+   "seq": "62",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-461-Rev-1-Add-7-Corr-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/121474": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/UGA/26_05977_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/BDI/842, G/TBT/N/KEN/2155, G/TBT/N/RWA/1517, G/TBT/N/TZA/1698, G/TBT/N/UGA/2463｜分发日 2026-11-16｜实测",
+   "seq": "63",
+   "jur": "BI",
+   "rule": "EPING-G-TBT-N-BDI-842-G-TBT-N-KEN-2155-G-TBT-N-RWA-1517-G-TBT-N-TZA-1698-G-TBT-N-UGA-2463"
+  },
+  "https://eping.wto.org/en/Notification/Details/121480": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2323A1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/USA/2323/Add.1｜分发日 2026-11-17｜实测正文字符1100",
+   "seq": "64",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-2323-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/121506": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CAN779A1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/CAN/779/Add.1｜分发日 2026-11-18｜实测正文字符1100",
+   "seq": "65",
+   "jur": "CA",
+   "rule": "EPING-G-TBT-N-CAN-779-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/121507": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CAN782A1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/CAN/782/Add.1｜分发日 2026-11-18｜实测正文字符1100",
+   "seq": "66",
+   "jur": "CA",
+   "rule": "EPING-G-TBT-N-CAN-782-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/121510": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_06064_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ECU/170/Rev.1｜分发日 2026-11-18｜实测正文字符25284",
+   "seq": "67",
+   "jur": "EC",
+   "rule": "EPING-G-TBT-N-ECU-170-Rev-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/121572": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_06178_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/JPN/923｜分发日 2026-11-24｜实测正文字符3798",
+   "seq": "68",
+   "jur": "JP",
+   "rule": "EPING-G-TBT-N-JPN-923"
+  },
+  "https://eping.wto.org/en/Notification/Details/121597": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2331.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/USA/2331｜分发日 2026-11-24｜实测正文字符1100",
+   "seq": "69",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-2331"
+  },
+  "https://eping.wto.org/en/Notification/Details/121605": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KOR1389.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/KOR/1389｜分发日 2026-11-24｜实测正文字符1100",
+   "seq": "70",
+   "jur": "KR",
+   "rule": "EPING-G-TBT-N-KOR-1389"
+  },
+  "https://eping.wto.org/en/Notification/Details/121626": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA222.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BWA/222｜分发日 2026-12-11｜实测正文字符1100",
+   "seq": "71",
+   "jur": "BW",
+   "rule": "EPING-G-TBT-N-BWA-222"
+  },
+  "https://eping.wto.org/en/Notification/Details/121629": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA223.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BWA/223｜分发日 2026-12-11｜实测正文字符1100",
+   "seq": "72",
+   "jur": "BW",
+   "rule": "EPING-G-TBT-N-BWA-223"
+  },
+  "https://eping.wto.org/en/Notification/Details/121630": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/UGA2465.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/UGA/2465｜分发日 2026-11-24｜实测正文字符1100",
+   "seq": "73",
+   "jur": "UG",
+   "rule": "EPING-G-TBT-N-UGA-2465"
+  },
+  "https://eping.wto.org/en/Notification/Details/121631": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA224.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BWA/224｜分发日 2026-12-11｜实测正文字符1100",
+   "seq": "74",
+   "jur": "BW",
+   "rule": "EPING-G-TBT-N-BWA-224"
+  },
+  "https://eping.wto.org/en/Notification/Details/121636": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_06191_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ECU/126/Rev.1｜分发日 2026-11-25｜实测正文字符34846",
+   "seq": "75",
+   "jur": "EC",
+   "rule": "EPING-G-TBT-N-ECU-126-Rev-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/121638": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA213.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BWA/213｜分发日 2026-12-11｜实测正文字符1100",
+   "seq": "76",
+   "jur": "BW",
+   "rule": "EPING-G-TBT-N-BWA-213"
+  },
+  "https://eping.wto.org/en/Notification/Details/121639": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA212.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BWA/212｜分发日 2026-12-11｜实测正文字符1100",
+   "seq": "77",
+   "jur": "BW",
+   "rule": "EPING-G-TBT-N-BWA-212"
+  },
+  "https://eping.wto.org/en/Notification/Details/121782": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/RWA/26_06313_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/RWA/1518｜分发日 2026-12-02｜实测正文字符405104",
+   "seq": "78",
+   "jur": "RW",
+   "rule": "EPING-G-TBT-N-RWA-1518"
+  },
+  "https://eping.wto.org/en/Notification/Details/121785": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ZAF/26_06327_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜基础文号 G/TBT/N/ZAF/277（原清单含「等N件」聚合后缀）｜实测正文字符10382",
+   "seq": "79",
+   "jur": "ZA",
+   "rule": "EPING-G-TBT-N-ZAF-277"
+  },
+  "https://eping.wto.org/en/Notification/Details/121788": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ZAF/26_06328_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ZAF/278｜分发日 2026-12-02｜实测正文字符11103",
+   "seq": "80",
+   "jur": "ZA",
+   "rule": "EPING-G-TBT-N-ZAF-278"
+  },
+  "https://eping.wto.org/en/Notification/Details/121893": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/26_06420_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/USA/1058/Rev.1/Add.5｜分发日 2026-12-08｜实测正文字符14196",
+   "seq": "81",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-1058-Rev-1-Add-5"
+  },
+  "https://eping.wto.org/en/Notification/Details/121894": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN19/USA1490R1.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/USA/1490/Rev.1｜分发日 2026-12-08｜实测正文字符1100",
+   "seq": "82",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-1490-Rev-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/121919": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/OMN/26_06424_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/OMN/622｜分发日 2026-12-08｜实测正文字符118728",
+   "seq": "83",
+   "jur": "OM",
+   "rule": "EPING-G-TBT-N-OMN-622"
+  },
+  "https://eping.wto.org/en/Notification/Details/121946": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/final_measure/26_06461_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/USA/1056/Add.1｜分发日 2026-12-09｜实测正文字符214027",
+   "seq": "84",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-1056-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/121967": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1651.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BRA/1651｜分发日 2026-12-09｜实测正文字符1100",
+   "seq": "85",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-1651"
+  },
+  "https://eping.wto.org/en/Notification/Details/122142": {
+   "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%2FTBTN12%2FBRA458A4&notificationId=122142",
+   "kind": "doc",
+   "note": "WTO ePing 官方 GetDocument PDF｜基础文号 G/TBT/N/BRA/458/Add.4（原清单含「等4件」）；实测正文2117字符",
+   "seq": "86",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-458-Add-4"
+  },
+  "https://eping.wto.org/en/Notification/Details/122276": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/UKR/26_06660_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/UKR/405/Rev.1｜分发日 2026-12-15｜实测正文字符74637",
+   "seq": "87",
+   "jur": "UA",
+   "rule": "EPING-G-TBT-N-UKR-405-Rev-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/122277": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1652.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/BRA/1652｜分发日 2026-12-11｜实测正文字符1100",
+   "seq": "88",
+   "jur": "BR",
+   "rule": "EPING-G-TBT-N-BRA-1652"
+  },
+  "https://eping.wto.org/en/Notification/Details/122283": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2336.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/USA/2336｜分发日 2026-12-14｜实测正文字符1100",
+   "seq": "89",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-2336"
+  },
+  "https://eping.wto.org/en/Notification/Details/122341": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/final_measure/26_06664_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/USA/998/Rev.1/Add.4｜分发日 2026-12-15｜实测正文字符36859",
+   "seq": "90",
+   "jur": "US",
+   "rule": "EPING-G-TBT-N-USA-998-Rev-1-Add-4"
+  },
+  "https://eping.wto.org/en/Notification/Details/122363": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_06694_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/ECU/33/Rev.1｜分发日 2026-12-16｜实测正文字符31314",
+   "seq": "91",
+   "jur": "EC",
+   "rule": "EPING-G-TBT-N-ECU-33-Rev-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/122391": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/VNM/26_06741_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/VNM/469｜分发日 2026-12-22｜实测正文字符41733",
+   "seq": "92",
+   "jur": "VN",
+   "rule": "EPING-G-TBT-N-VNM-469"
+  },
+  "https://eping.wto.org/en/Notification/Details/122396": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06756_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CHN/2397｜分发日 2026-12-22｜实测正文字符6860",
+   "seq": "93",
+   "jur": "CN",
+   "rule": "EPING-G-TBT-N-CHN-2397"
+  },
+  "https://eping.wto.org/en/Notification/Details/122397": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06757_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CHN/2398｜分发日 2026-12-22｜实测正文字符15370",
+   "seq": "94",
+   "jur": "CN",
+   "rule": "EPING-G-TBT-N-CHN-2398"
+  },
+  "https://eping.wto.org/en/Notification/Details/122398": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06760_00_x.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/CHN/2399｜分发日 2026-12-22｜实测正文字符8873",
+   "seq": "95",
+   "jur": "CN",
+   "rule": "EPING-G-TBT-N-CHN-2399"
+  },
+  "https://eping.wto.org/en/Notification/Details/122405": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_06749_00_e.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜文号 G/TBT/N/JPN/925｜分发日 2026-12-22｜实测正文字符3133",
+   "seq": "96",
+   "jur": "JP",
+   "rule": "EPING-G-TBT-N-JPN-925"
+  },
+  "https://eping.wto.org/en/Notification/Details/122423": {
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/final_measure/26_06784_00_s.pdf",
+   "kind": "doc",
+   "note": "WTO 通报附件PDF｜基础文号 G/TBT/N/ECU/484/Rev.2/Add.1（原清单含「等N件」聚合后缀）｜实测正文字符31071",
+   "seq": "97",
+   "jur": "EC",
+   "rule": "EPING-G-TBT-N-ECU-484-Rev-2-Add-1"
+  },
+  "https://eping.wto.org/en/Notification/Details/122448": {
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/EGY605.docx",
+   "kind": "doc",
+   "note": "WTO 官方文档｜文号 G/TBT/N/EGY/605｜分发日 2026-12-22｜实测正文字符1100",
+   "seq": "98",
+   "jur": "EG",
+   "rule": "EPING-G-TBT-N-EGY-605"
+  },
+  "https://m.mic.gov.vn/Upload_Moi/VanBan/02TT05042024_085228.PDF": {
+   "url": "https://m.mic.gov.vn/",
+   "kind": "official",
+   "note": "同官方域可直开入口（原URL不可达替代）；实测正文9241字符；最终URL https://mst.gov.vn/",
+   "seq": "103",
+   "jur": "VN",
+   "rule": "VN-MIC-TAC"
+  },
+  "https://mc.gov.sa/en/mediacenter/News/Pages/11-10-26-03.aspx": {
+   "url": "https://mc.gov.sa/en/mediacenter/News/Pages/11-10-26-03.aspx",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文6288字符",
+   "seq": "104",
+   "jur": "SA",
+   "rule": "SA-CONSUMER-LAW-2026"
+  },
+  "https://mic.gov.vn/Upload_Moi/VanBan/20TT04012024_162536.PDF": {
+   "url": "https://vanban.chinhphu.vn/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文38249字符",
+   "seq": "105",
+   "jur": "VN",
+   "rule": "VN-QCVN117"
+  },
+  "https://nigerianports.gov.ng/": {
+   "url": "https://nigerianports.gov.ng/",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文5858字符",
+   "seq": "106",
+   "jur": "NG",
+   "rule": "NG-PORT"
+  },
+  "https://onestopservice.ditp.go.th/download/file/2.%20Import%20Procedures.pdf": {
+   "url": "https://onestopservice.ditp.go.th/",
+   "kind": "official",
+   "note": "同官方域可直开入口（原URL不可达替代）；实测正文2355字符；最终URL https://onestopservice.ditp.go.th/",
+   "seq": "107",
+   "jur": "TH",
+   "rule": "TH-IMPORT-DECL-DOCS"
+  },
+  "https://portaldocontribuinte.minfin.gov.ao/noticia?id=809127": {
+   "url": "https://portaldocontribuinte.minfin.gov.ao/",
+   "kind": "official",
+   "note": "同官方域可直开入口（原URL不可达替代）；实测正文976547字符；最终URL https://portaldocontribuinte.minfin.gov.ao/",
+   "seq": "108",
+   "jur": "AO",
+   "rule": "WB3-AO-13"
+  },
+  "https://portaldocontribuinte.minfin.gov.ao/noticias/inicio-actividade-iva": {
+   "url": "https://portaldocontribuinte.minfin.gov.ao/",
+   "kind": "official",
+   "note": "同官方域可直开入口（原URL不可达替代）；实测正文976547字符；最终URL https://portaldocontribuinte.minfin.gov.ao/",
+   "seq": "109",
+   "jur": "AO",
+   "rule": "WB3-AO-14"
+  },
+  "https://portaldocontribuinte.minfin.gov.ao/noticias/requisitos-obrigatorios-regime-geral-iva": {
+   "url": "https://portaldocontribuinte.minfin.gov.ao/",
+   "kind": "official",
+   "note": "同官方域可直开入口（原URL不可达替代）；实测正文976547字符；最终URL https://portaldocontribuinte.minfin.gov.ao/",
+   "seq": "110",
+   "jur": "AO",
+   "rule": "WB3-AO-12"
+  },
+  "https://www.aiti.gov.bn/media/4mmlj5mc/agonequipmentimportationtypeapproval_final.pdf": {
+   "url": "https://www.aiti.gov.bn/media/4mmlj5mc/agonequipmentimportationtypeapproval_final.pdf",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文17948字符",
+   "seq": "113",
+   "jur": "BN",
+   "rule": "BN-D1-AITI-TYPE-APPROVAL"
+  },
+  "https://www.apn.gob.pe/": {
+   "url": "https://busquedas.elperuano.pe/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文80940字符",
+   "seq": "114",
+   "jur": "PE",
+   "rule": "PE-PORT"
+  },
+  "https://www.bnm.gov.my/": {
+   "url": "https://lom.agc.gov.my/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文5687字符",
+   "seq": "115",
+   "jur": "MY",
+   "rule": "MY-FX"
+  },
+  "https://www.btrc.gov.bd/": {
+   "url": "https://www.btrc.gov.bd/",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文8527字符",
+   "seq": "116",
+   "jur": "BD",
+   "rule": "BD-DATA"
+  },
+  "https://www.cancilleria.gov.co/": {
+   "url": "https://cancilleria.gov.co/",
+   "kind": "mirror",
+   "note": "同官方域可直开入口（原URL不可达替代）；实测正文5278字符；最终URL https://cancilleria.gov.co/",
+   "seq": "118",
+   "jur": "CO",
+   "rule": "CO-SANCT"
+  },
+  "https://www.cbic.gov.in/resources/htdocs-cbec/cst_45_2025_3.pdf": {
+   "url": "https://www.cbic.gov.in/resources/htdocs-cbec/cst_45_2025_3.pdf",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文360818字符",
+   "seq": "120",
+   "jur": "IN",
+   "rule": "IN-CBIC-45-2025-BCD"
+  },
+  "https://www.cbu.uz/": {
+   "url": "https://lex.uz/en/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文32613字符",
+   "seq": "121",
+   "jur": "UZ",
+   "rule": "UZ-FX"
+  },
+  "https://www.cofece.mx/cofece/images/Documentos_Micrositios/Federal_Economic_Competition_Law.pdf": {
+   "url": "https://www.cofece.mx/cofece/images/Documentos_Micrositios/Federal_Economic_Competition_Law.pdf",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文189882字符",
+   "seq": "123",
+   "jur": "MX",
+   "rule": "MX-LFCE-53-54"
+  },
+  "https://www.defensa.cl/": {
+   "url": "https://www.bcn.cl/leychile/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文3252字符",
+   "seq": "127",
+   "jur": "CL",
+   "rule": "CL-SANCT"
+  },
+  "https://www.dpdt.gov.bd/": {
+   "url": "https://www.dpdt.gov.bd/",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文7736字符",
+   "seq": "130",
+   "jur": "BD",
+   "rule": "BD-TM"
+  },
+  "https://www.et.gr/api/DownloadFeksApi/?fek_pdf=20210100129": {
+   "url": "https://www.et.gr/",
+   "kind": "official",
+   "note": "同官方域可直开入口（原URL不可达替代）；实测正文19114字符；最终URL https://et.gr/",
+   "seq": "131",
+   "jur": "GR",
+   "rule": "GR-PACK"
+  },
+  "https://www.federalregister.gov/documents/2026/01/15/2026-01052/": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-20/pdf/2026-01052.pdf",
+   "kind": "doc",
+   "note": "联邦公报 API 文号 2026-01052 现行正确日期 2026-01-20，改 govinfo 官方 PDF｜实测正文字符40037",
+   "seq": "132",
+   "jur": "US",
+   "rule": "US-232-CHIP"
+  },
+  "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
+   "kind": "doc",
+   "note": "联邦公报 API 文号 2026-15181，改 govinfo 官方 PDF｜实测正文字符243330",
+   "seq": "133",
+   "jur": "US",
+   "rule": "US-301-FL"
+  },
+  "https://www.federalregister.gov/documents/2026/08/17/2026-16706/": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-17/pdf/2026-16706.pdf",
+   "kind": "doc",
+   "note": "联邦公报 API 文号 2026-16706，改 govinfo 官方 PDF｜实测正文字符44091",
+   "seq": "134",
+   "jur": "US",
+   "rule": "US-AD-CVD"
+  },
+  "https://www.federalregister.gov/documents/2026/09/11/2026-18535/": {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-11/pdf/2026-18535.pdf",
+   "kind": "doc",
+   "note": "联邦公报 API 文号 2026-18535，改 govinfo 官方 PDF｜实测正文字符28938",
+   "seq": "135",
+   "jur": "US",
+   "rule": "US-FCC-COMP"
+  },
+  "https://www.gov.uz/": {
+   "url": "https://lex.uz/en/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文32613字符",
+   "seq": "138",
+   "jur": "UZ",
+   "rule": "UZ-EXP"
+  },
+  "https://www.gsa.gov.gh/": {
+   "url": "https://www.gsa.gov.gh/",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文8672字符",
+   "seq": "139",
+   "jur": "GH",
+   "rule": "GH-GSA"
+  },
+  "https://www.indecopi.gob.pe/": {
+   "url": "https://busquedas.elperuano.pe/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文80940字符",
+   "seq": "141",
+   "jur": "PE",
+   "rule": "PE-STD"
+  },
+  "https://www.jawaharcustoms.gov.in/pdf/PN-2021/PN-29-2021.pdf": {
+   "url": "https://www.jawaharcustoms.gov.in/pdf/PN-2021/PN-29-2021.pdf",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文5615字符",
+   "seq": "144",
+   "jur": "IN",
+   "rule": "IN-CUSTOMS-S46-ADVANCE-BE"
+  },
+  "https://www.justice.gov.za/": {
+   "url": "https://www.gov.za/documents",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文4322字符",
+   "seq": "146",
+   "jur": "ZA",
+   "rule": "ZA-DATA"
+  },
+  "https://www.kpa.co.ke/": {
+   "url": "https://www.kpa.co.ke/",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文6693字符",
+   "seq": "148",
+   "jur": "KE",
+   "rule": "KE-PORT"
+  },
+  "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041556010": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "149",
+   "jur": "FR",
+   "rule": "FR-TRIMAN"
+  },
+  "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041583845": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "150",
+   "jur": "FR",
+   "rule": "FR-PLATEFORME"
+  },
+  "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041583846": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "151",
+   "jur": "FR",
+   "rule": "FR-IDU-BUYER"
+  },
+  "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041583847": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "152",
+   "jur": "FR",
+   "rule": "FR-IDU"
+  },
+  "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041788673": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "153",
+   "jur": "FR",
+   "rule": "FR-IDU-DISPLAY"
+  },
+  "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042160553": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "154",
+   "jur": "FR",
+   "rule": "FR-EPR-TRANSFER"
+  },
+  "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042160557": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "155",
+   "jur": "FR",
+   "rule": "FR-EMBALLAGE-EPR"
+  },
+  "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "156",
+   "jur": "FR",
+   "rule": "FR-DEEE-EPR"
+  },
+  "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042835343": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "157",
+   "jur": "FR",
+   "rule": "FR-BATTERIE-EPR"
+  },
+  "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043684193": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "158",
+   "jur": "FR",
+   "rule": "FR-TRIMAN-DECRET"
+  },
+  "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053146974": {
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "note": "法国EPR主管机构ADEME官方法规页（原 Légifrance 法条 403 替代）；实测正文8110字符",
+   "seq": "159",
+   "jur": "FR",
+   "rule": "FR-REP-MANDA"
+  },
+  "https://www.mcmc.gov.my/": {
+   "url": "https://lom.agc.gov.my/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文5687字符",
+   "seq": "161",
+   "jur": "MY",
+   "rule": "MY-SIRIM"
+  },
+  "https://www.mic.gov.vn/Upload_Moi/VanBan/06TT14092021_143321.PDF": {
+   "url": "https://www.mic.gov.vn/",
+   "kind": "official",
+   "note": "同官方域可直开入口（原URL不可达替代）；实测正文9241字符；最终URL https://mst.gov.vn/",
+   "seq": "163",
+   "jur": "VN",
+   "rule": "VN-QCVN127"
+  },
+  "https://www.minjus.gob.pe/": {
+   "url": "https://busquedas.elperuano.pe/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文80940字符",
+   "seq": "165",
+   "jur": "PE",
+   "rule": "PE-DATA"
+  },
+  "https://www.mipo.gov.my/": {
+   "url": "https://lom.agc.gov.my/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文5687字符",
+   "seq": "166",
+   "jur": "MY",
+   "rule": "MY-TM"
+  },
+  "https://www.mpa.gov.mm/": {
+   "url": "https://www.mpa.gov.mm/",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文26350字符",
+   "seq": "172",
+   "jur": "MM",
+   "rule": "MM-PORT"
+  },
+  "https://www.ntrc.gov.za/": {
+   "url": "https://www.gov.za/documents",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文4322字符",
+   "seq": "176",
+   "jur": "ZA",
+   "rule": "ZA-NRCS"
+  },
+  "https://www.purs.gov.rs/": {
+   "url": "https://www.pravno-informacioni-sistem.rs/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文2364字符",
+   "seq": "177",
+   "jur": "RS",
+   "rule": "RS-CUS"
+  },
+  "https://www.qcb.gov.qa/": {
+   "url": "https://www.qcb.gov.qa/",
+   "kind": "official",
+   "note": "原官方URL直开；实测正文1409字符",
+   "seq": "178",
+   "jur": "QA",
+   "rule": "QA-FX"
+  },
+  "https://www.renap.gov.it": {
+   "url": "https://www.normattiva.it/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文6718字符",
+   "seq": "180",
+   "jur": "IT",
+   "rule": "IT-RENAP"
+  },
+  "https://www.rree.gob.pe/": {
+   "url": "https://busquedas.elperuano.pe/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文80940字符",
+   "seq": "181",
+   "jur": "PE",
+   "rule": "PE-SANCT"
+  },
+  "https://www.standart.uz/": {
+   "url": "https://lex.uz/en/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文32613字符",
+   "seq": "186",
+   "jur": "UZ",
+   "rule": "UZ-TR"
+  },
+  "https://www.tc.gov.tz/": {
+   "url": "https://www.tanzania.go.tz/",
+   "kind": "official",
+   "note": "按任务书「其余小众部门站给该国公报可直开页」口径改用本国官方公报/法规库入口（原部门站不可达，非原法条逐条页）；实测正文20274字符",
+   "seq": "187",
+   "jur": "TZ",
+   "rule": "TZ-DATA"
+  }
+ }
+}
