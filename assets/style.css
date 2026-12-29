@@ -209,6 +209,65 @@ b, strong { font-weight: 600; }
   box-shadow: 0 0 10px var(--cy-hi), 0 0 20px rgba(70, 224, 184, .5);
 }
 
+/* ── 侧栏页脚署名：字号跟导航一档（姓名 11px、信息 9px），不放大、不加印章与英文，
+   只靠字号与灰阶分层；整块推到底部，正好填掉导航下那截空白 ── */
+.nav-sign {
+  margin-top: auto;
+  margin-left: auto;
+  margin-right: auto;
+  width: 62px;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.nav-sign .ns-rule {
+  width: 30px;
+  height: 1px;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, transparent, rgba(124, 253, 230, .26), transparent);
+}
+.nav-sign .ns-name {
+  font-size: 11px;
+  letter-spacing: 1.3px;
+  line-height: 1.35;
+  color: #CBEAE3;
+  margin-bottom: 3px;
+}
+.nav-sign .ns-sub {
+  font-size: 9px;
+  letter-spacing: .3px;
+  line-height: 1.55;
+  color: #839AA1;
+}
+.nav-sign .ns-id {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .1px;
+  color: #6C8189;
+}
+.nav-sign .ns-mail {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  line-height: 1.4;
+  color: rgba(127, 227, 207, .82);
+  text-decoration: none;
+  transition: color .2s var(--ease);
+}
+.nav-sign .ns-mail:hover { color: #B8FFEF; }
+.nav-sign .ns-cc {
+  font-size: 7.5px;
+  line-height: 1.45;
+  letter-spacing: .1px;
+  color: #58707A;
+}
+.nav-sign .ns-mail + .ns-cc { margin-top: 7px; }
+
 /* ── 顶栏 ── */
 .main { position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; }
 
@@ -399,12 +458,12 @@ b, strong { font-weight: 600; }
 .ov-side { --tint: 0, 198, 255; --tint2: 255, 210, 74; --ti: .16;
   --ea: rgba(0, 198, 255, .40); --eb: rgba(255, 210, 74, .22); --eg: rgba(0, 198, 255, .12); }
 /* 首页下半行三张卡：作者署名 / 六维雷达（橙） / 国家风险排序（红） */
-.ov-2 > .ov-author { --tint: 124, 253, 230; --tint2: 255, 210, 74; --ti: .13;
-  --ea: rgba(124, 253, 230, .42); --eb: rgba(255, 210, 74, .18); --eg: rgba(124, 253, 230, .10); }
-.ov-2 > .card:nth-child(2) { --tint: 255, 179, 71; --tint2: 255, 210, 74; --ti: .30;
+.ov-2 > .card:nth-child(1) { --tint: 255, 179, 71; --tint2: 255, 210, 74; --ti: .30;
   --ea: rgba(255, 179, 71, .44); --eb: rgba(255, 210, 74, .18); --eg: rgba(255, 179, 71, .12); }
-.ov-2 > .card:nth-child(3) { --tint: 255, 106, 94; --tint2: 255, 140, 40; --ti: .30;
+.ov-2 > .card:nth-child(2) { --tint: 255, 106, 94; --tint2: 255, 140, 40; --ti: .30;
   --ea: rgba(255, 106, 94, .44); --eb: rgba(255, 106, 0, .20); --eg: rgba(255, 106, 94, .12); }
+.ov-2 > .card:nth-child(3) { --tint: 0, 255, 163; --tint2: 0, 198, 255; --ti: .26;
+  --ea: rgba(0, 255, 163, .42); --eb: rgba(0, 198, 255, .18); --eg: rgba(0, 255, 163, .12); }
 #v-map .card:first-child { --tint: 0, 255, 163; --tint2: 0, 198, 255; --ti: .10;
   --ea: rgba(0, 255, 163, .48); --eb: rgba(0, 198, 255, .30); --eg: rgba(0, 255, 163, .14); }
 
@@ -655,144 +714,8 @@ b, strong { font-weight: 600; }
 .ov-1 > .card:first-child { display: grid; grid-template-rows: auto 1fr auto; padding-bottom: 9px; height: 100%; }
 .ov-1 > .card:first-child .map-wrap { display: flex; align-items: center; }
 .ov-1 > .card:first-child .legend { padding-top: 5px; margin-top: 0; }
-.ov-2 { display: grid; grid-template-columns: 108px minmax(0, 1.06fr) minmax(0, 1fr); gap: 11px; }
+.ov-2 { display: grid; grid-template-columns: 1fr 1.42fr; gap: 11px; }
 
-/* ── 作者署名卡：雷达左侧那条竖列 ──
-   108px 宽的竖条里竖排姓名，其余横向小字；左缘一道青→琥珀的竖光把两列分开 */
-.ov-author {
-  position: relative;
-  display: flex;
-  align-items: stretch;
-  padding: 13px 0 11px;
-  overflow: hidden;
-  --tint: 124, 253, 230; --tint2: 255, 210, 74; --ti: .13;
-  --ea: rgba(124, 253, 230, .42); --eb: rgba(255, 210, 74, .18); --eg: rgba(124, 253, 230, .10);
-}
-.ov-author::before {
-  content: "";
-  position: absolute;
-  left: 0; top: 14%; bottom: 14%;
-  width: 1.5px;
-  background: linear-gradient(180deg, transparent, rgba(124, 253, 230, .62) 22%,
-    rgba(255, 210, 74, .48) 78%, transparent);
-  opacity: .8;
-}
-.ov-author .au-in {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 7px;
-  padding: 0 8px;
-  min-height: 0;
-  position: relative;
-}
-/* 印章：楷体单字 + 双线细框，压一点角度，像盖在纸上的私章 */
-.au-seal {
-  flex: 0 0 auto;
-  width: 38px; height: 38px;
-  display: grid; place-items: center;
-  border: 1.5px solid rgba(255, 210, 74, .46);
-  border-radius: 4px;
-  box-shadow: inset 0 0 0 3px rgba(255, 210, 74, .07), 0 0 15px rgba(255, 210, 74, .14);
-  color: #FFDA78;
-  font: 600 21px/1 "KaiTi", "STKaiti", "楷体", "Songti SC", serif;
-  transform: rotate(-3deg);
-  letter-spacing: 0;
-  transition: box-shadow .25s var(--ease), border-color .25s var(--ease);
-}
-.ov-author:hover .au-seal {
-  border-color: rgba(255, 210, 74, .68);
-  box-shadow: inset 0 0 0 3px rgba(255, 210, 74, .1), 0 0 22px rgba(255, 210, 74, .26);
-}
-.au-en {
-  flex: 0 0 auto;
-  font: 700 8.5px var(--sans);
-  letter-spacing: 3.2px;
-  color: #7FE3CF;
-  text-transform: uppercase;
-  opacity: .92;
-  padding-left: 3.2px; /* 补掉字距在行尾留下的空 */
-}
-/* 姓名竖排：楷体，字距拉到 9px，三字像一方落款 */
-.au-name {
-  flex: 0 0 auto;
-  margin: 1px 0 0;
-  writing-mode: vertical-rl;
-  font: 600 25px/1 "KaiTi", "STKaiti", "楷体", "Songti SC", serif;
-  letter-spacing: 9px;
-  color: #EDFCF8;
-  text-shadow: 0 0 20px rgba(124, 253, 230, .22), 0 1px 0 rgba(0, 0, 0, .4);
-  transition: text-shadow .25s var(--ease);
-}
-.ov-author:hover .au-name { text-shadow: 0 0 26px rgba(124, 253, 230, .4), 0 1px 0 rgba(0, 0, 0, .4); }
-.au-rule {
-  flex: 0 0 auto;
-  width: 62%; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(124, 253, 230, .42), transparent);
-  margin: 1px 0;
-}
-.au-school {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  text-align: center;
-  letter-spacing: .4px;
-}
-.au-school b {
-  font-size: 11px;
-  font-weight: 600;
-  color: #E4F6F2;
-}
-.au-school span {
-  font-size: 9.5px;
-  line-height: 1.45;
-  color: #9DB3BE;
-  white-space: nowrap;
-}
-.au-num {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-}
-.au-num span { font-size: 7.5px; letter-spacing: 1.6px; color: #6E8090; }
-.au-num b {
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: .4px;
-  color: #CFE3EC;
-}
-.au-mail {
-  flex: 0 0 auto;
-  font-family: var(--mono);
-  font-size: 8.5px;
-  line-height: 1.4;
-  letter-spacing: 0;
-  color: #7FE3CF;
-  text-decoration: none;
-  text-align: center;
-  word-break: break-all;
-  opacity: .92;
-  transition: color .2s var(--ease);
-}
-.au-mail:hover { color: #B8FFEF; text-decoration: underline; text-underline-offset: 2px; }
-.au-right {
-  margin-top: auto;
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  text-align: center;
-  padding-top: 5px;
-}
-.au-right b { font-size: 8px; font-weight: 600; color: #8FB6AE; letter-spacing: .4px; }
-.au-right span { font-size: 7.5px; line-height: 1.35; color: #647A84; letter-spacing: .2px; }
 
 /* ── 地图 ── */
 /* 背景层（深底 + 经纬网）绝对定位铺满整框，缩放拖拽只动 .map-svg，背景原地不动 */
@@ -1581,44 +1504,6 @@ b, strong { font-weight: 600; }
   .kpi:last-child { grid-column: 1 / -1; }
 }
 
-/* 中窄屏放不下 108px 竖条：署名压成整行横条（一行装得下就一行，装不下就折成两行），雷达与排行回到原来的两列 */
-@media (max-width: 1400px) {
-  .ov-2 { grid-template-columns: 1fr 1fr; gap: 9px; }
-  .ov-author { grid-column: 1 / -1; padding: 8px 16px; }
-  .ov-author::before { left: 0; top: 50%; transform: translateY(-50%); width: 2px; height: 24px; bottom: auto; }
-  .ov-author .au-in {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px 10px;
-    padding: 0;
-    justify-content: flex-start;
-  }
-  .ov-author .au-seal { width: 26px; height: 26px; font-size: 15px; flex: none; }
-  .ov-author .au-en { letter-spacing: 2px; flex: none; }
-  .au-name {
-    writing-mode: horizontal-tb;
-    font-size: 18px;
-    letter-spacing: 2.6px;
-    margin: 0;
-    flex: none;
-  }
-  .au-rule { display: none; }
-  .au-school { flex-direction: row; align-items: baseline; gap: 6px; min-width: 0; }
-  .au-school b { font-size: 11.5px; flex: none; }
-  .au-school span { font-size: 9.5px; white-space: nowrap; }
-  .au-num { flex-direction: row; align-items: baseline; gap: 4px; flex: none; }
-  .au-num span { font-size: 9px; letter-spacing: .8px; }
-  .au-mail { font-size: 9px; flex: none; }
-  .au-right { margin: 0 0 0 auto; padding: 0; flex-direction: row; align-items: baseline; gap: 6px; flex: none; }
-  .au-right span:first-child { font-size: 9px; }
-  .au-right span:last-child { display: none; }
-}
-/* 中窄屏且矮屏：署名条占了下面一行，雷达与排行必须多留一截，否则雷达被压成一条 */
-@media (max-width: 1400px) and (max-height: 840px) {
-  #v-overview .ov-2 { flex: 0 0 272px; }
-}
-
 @media (max-width: 900px) {
   .ov-1, .ov-2, .ov-grid, .cty-grid, .sr-grid, .mt-grid, .ent-grid, .cty-wrap { grid-template-columns: 1fr; }
   /* 单列时把地图与整个右列上下排开，右列自己给高度，列表在卡内滚 */
@@ -1651,6 +1536,7 @@ b, strong { font-weight: 600; }
   .kpi-bar { left: 12px; right: 12px; }
   .legend { font-size: 10px; gap: 8px 11px; }
   .ov-grid { grid-template-columns: 1fr 358px; gap: 9px; }
+  .ov-2 { grid-template-columns: 1fr 1.34fr; gap: 9px; }
   .top-brand b { font-size: 18px; letter-spacing: 2.6px; }
   .top-brand .sub { font-size: 11px; }
   .nav-logo { width: 44px; height: 44px; margin-bottom: 12px; border-radius: 12px; }
@@ -2093,6 +1979,8 @@ b, strong { font-weight: 600; }
   }
   .nav::-webkit-scrollbar { display: none; }
   .nav-logo { display: none; }
+  /* 手机端导航变成横向图标条，侧栏页脚署名一并收掉（版权信息仍在 head meta 与首页署名里） */
+  .nav-sign { display: none; }
   .nav-item {
     flex: 0 0 auto; width: auto; min-width: 56px;
     padding: 5px 6px 4px; gap: 3px; border-radius: 10px;
@@ -2153,15 +2041,6 @@ b, strong { font-weight: 600; }
   #v-overview .map-wrap { position: relative; height: 196px; flex: none; }
   #v-overview .ov-2 { display: grid; grid-template-columns: 1fr; gap: 9px; flex: none; margin-bottom: 9px; }
   #v-overview .ov-2 > .card { min-height: 232px; }
-  /* 手机上的署名条：高度跟着内容走，不占 232px 的卡位 */
-  #v-overview .ov-2 > .card.ov-author { min-height: 0; }
-  #v-overview .ov-author { padding: 10px 12px 9px; }
-  #v-overview .ov-author .au-in { gap: 5px 9px; }
-  #v-overview .ov-author .au-name { font-size: 17px; letter-spacing: 2.4px; }
-  #v-overview .ov-author .au-school b { font-size: 11px; }
-  #v-overview .ov-author .au-school span { font-size: 9px; }
-  #v-overview .ov-author .au-right { width: 100%; margin-left: 0; align-items: flex-start; text-align: left; }
-  #v-overview .ov-author .au-right span:last-child { display: block; }
   .radar-box { min-height: 210px; }
   .radar-box svg, .radar-box canvas { max-width: 100%; height: auto; }
   #v-overview .rank-wrap { height: 300px; }
@@ -2604,11 +2483,8 @@ b, strong { font-weight: 600; }
    1) 首页底部：六维雷达卡加宽、国家风险排序卡收窄，图例字号下调、进度条留出保底宽度；
    2) 最近生效：左列日期字号下调并上移，法域码与日期在同一中线居中；日期后「生」标用于区分生效日。 */
 /* 桌面档才动：雷达卡加宽、排序卡收窄，雷达图让出一段给图例与进度条 */
-@media (min-width: 1401px) {
-  .ov-2 { grid-template-columns: 108px minmax(0, 1.06fr) minmax(0, 1fr); }
-  .radar-box { grid-template-columns: 190px 1fr; }
-}
 @media (min-width: 861px) {
+  .ov-2 { grid-template-columns: 1fr 1fr; }
   .radar-box { grid-template-columns: 190px 1fr; }
 }
 @media (min-width: 861px) and (max-width: 1500px) {
@@ -2847,10 +2723,4 @@ b, strong { font-weight: 600; }
   .cty-in .card { animation: none; opacity: 1; }
   .ch-flag .flag { animation: none; opacity: 1; transform: none; }
   .dt-bar > i { transition: none; }
-}
-
-/* v5.72 首页署名条：中窄屏 + 矮屏时，署名条多吃一行高度，雷达与排行必须相应加高，
-   否则矮屏（如 1280x800）会把雷达压成只剩上半截 */
-@media (max-width: 1400px) and (max-height: 840px) {
-  #v-overview .ov-2 { flex: 0 0 296px; }
 }
