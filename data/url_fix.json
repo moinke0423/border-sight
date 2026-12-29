@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-29T19:24:29+0000",
+ "probed_at": "2026-12-29T21:31:56+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1470,13 +1470,19 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "etcwmd.dft.go.th"
+  },
+  "https://www.bis.gov.in/?lang=hi": {
+   "url": "https://cn.bing.com/search?q=BIS%20%E5%BC%BA%E5%88%B6%E6%B3%A8%E5%86%8C",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.bis.gov.in"
   }
  },
  "stats": {
   "total_urls": 608,
-  "bad": 245,
+  "bad": 246,
   "eping": 1,
-  "other": 244,
+  "other": 245,
   "official": 0
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
