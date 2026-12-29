@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-29T12:08:42+0800",
- "count": 154,
+ "generated_at": "2026-12-29T12:32:17+0800",
+ "count": 194,
  "items": [
   {
    "day": "2026-12-27",
@@ -319,48 +319,6 @@
   },
   {
    "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007458.htm",
-   "title": "《中华人民共和国进出口税则（2027）》发布",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007457.htm",
-   "title": "国务院关税税则委员会关于2027年关税调整方案的公告",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
-   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
-   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
-   "title": "财政部出台指导意见加快推进会计数智化工作",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm",
-   "title": "财政部印发《政府会计准则制度解释第8号》",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
    "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
    "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
@@ -481,9 +439,58 @@
   {
    "day": "2026-12-29",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
-   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
+   "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
+   "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02008R1333-20270427",
+   "title": "Regulation (EC) No 1333/2008 of the European Parliament and of the Council of 16 December 2008 on food additives (Text with EEA relevance)",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "CN_MOF",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007458.htm",
+   "title": "《中华人民共和国进出口税则（2027）》发布",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "CN_MOF",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007457.htm",
+   "title": "国务院关税税则委员会关于2027年关税调整方案的公告",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
+   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "CN_MOF",
+   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
+   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
+   "title": "财政部出台指导意见加快推进会计数智化工作",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261215_4006613.htm",
+   "title": "财政部印发《政府会计准则制度解释第8号》",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
   },
   {
    "day": "2026-12-29",
@@ -495,8 +502,8 @@
   {
    "day": "2026-12-29",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
-   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
+   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
+   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
@@ -509,9 +516,9 @@
   {
    "day": "2026-12-29",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
-   "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
-   "reason": "out_of_scope:命中硬排除题材"
+   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
+   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
    "day": "2026-12-29",
@@ -537,13 +544,6 @@
   {
    "day": "2026-12-29",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
-   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02024R0386-20261116",
    "title": "Council Regulation (EU) 2024/386 of 19 January 2024 establishing restrictive measures against Hamas and Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
@@ -558,6 +558,13 @@
   {
    "day": "2026-12-29",
    "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
+   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02008R0429-20261216",
    "title": "Commission Regulation (EC) No 429/2008 of 25 April 2008 on detailed rules for the implementation of Regulation (EC) No 1831/2003 of the European Parliament and of the Council as regards the preparation and the presentati",
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
@@ -568,13 +575,6 @@
    "url": "https://publications.europa.eu/resource/celex/01999A0204(01)-20260817",
    "title": "Agreement on mutual recognition between the European Community and the United States of America",
    "reason": "fetch:HTTP 404"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02008R1333-20270427",
-   "title": "Regulation (EC) No 1333/2008 of the European Parliament and of the Council of 16 December 2008 on food additives (Text with EEA relevance)",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
   },
   {
    "day": "2026-12-29",
@@ -1079,6 +1079,286 @@
    "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-11-18/html/sor-dors235-eng.html",
    "title": "United States Surtax Remission Order (2025) — Order Amending the Customs Tariff",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/ministerio-da-fazenda-divulga-primeira-avaliacao-dos-efeitos-economicos-da-tributacao-de-remessas-internacionais",
+   "title": "Ministério da Fazenda divulga primeira avaliação dos efeitos econômicos da tributação de remessas internacionais",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-canal-para-receber-manifestacoes-tecnicas-de-conformidade-no-ambito-do-pnct-2027",
+   "title": "Receita Federal abre canal para receber manifestações técnicas de conformidade no âmbito do PNCT 2027",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs",
+   "title": "COMUNICADO Conjunto Receita Federal do Brasil – RFB e Comitê Gestor do IBS – CGIBS",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-apreende-111-toneladas-de-mercadorias-avaliadas-em-r-50-milhoes-no-porto-do-rio-de-janeiro-1",
+   "title": "Receita Federal apreende 111 toneladas de mercadorias avaliadas em R$ 50 milhões no Porto do Rio de Janeiro",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-disponibiliza-formulario-eletronico-para-solicitacoes-relacionadas-ao-registro-especial-de-controle-de-papel-imune",
+   "title": "Receita Federal disponibiliza formulário eletrônico para solicitações relacionadas ao Registro Especial de Controle de Papel Imune",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-e-policia-federal-atuam-na-interceptacao-de-fuzil-enviado-ao-grande-recife",
+   "title": "Receita Federal e Polícia Federal atuam na interceptação de fuzil enviado ao Grande Recife",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-transforma-mercadorias-apreendidas-em-oportunidades-e-fortalece-a-formacao-contabil-na-universidade-federal-do-rio-grande-do-norte",
+   "title": "Receita Federal transforma mercadorias apreendidas em oportunidades e fortalece a formação contábil na Universidade Federal do Rio Grande do Norte",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-participa-de-operacao-que-apreende-3-5-toneladas-de-drogas-no-piaui",
+   "title": "Receita Federal participa de operação que apreende 3,5 toneladas de drogas no Piauí",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-retem-onibus-de-201cturismo201d-com-cerca-de-r-1-milhao-em-mercadorias-irregulares",
+   "title": "Receita Federal retém ônibus de “turismo” com cerca de R$ 1 milhão em mercadorias irregulares",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-divulga-resultado-do-exame-de-qualificacao-tecnica-para-despachante-aduaneiro",
+   "title": "Receita Federal divulga resultado do Exame de Qualificação Técnica para Despachante Aduaneiro",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-abre-consulta-ao-lote-residual-de-restituicao-do-irpf-2026-nesta-terca-feira-22",
+   "title": "Receita Federal abre consulta ao lote residual de restituição do IRPF 2026 nesta terça-feira (22)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-receita-federal-publica-edital-de-concurso-para-a-carreira-tributaria-e-aduaneira",
+   "title": "COMUNICADO: Receita Federal publica edital de concurso para a Carreira Tributária e Aduaneira",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8685806",
+   "title": "On an addition and amendments to certain legislative acts of the Republic of Uzbekistan in connection with the improvement of the structure of the Administration of the President of the Republic of Uzbekistan and the sta",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8685806?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8688642",
+   "title": "On the introduction of an improved labor remuneration system for employees of academic lyceums and technical schools",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8688642?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8683013",
+   "title": "On amendments and additions to certain documents of the President of the Republic of Uzbekistan, as well as on recognizing some of them as having lost force",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8683013?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8680785",
+   "title": "On introducing amendments and additions to certain decisions of the Government of the Republic of Uzbekistan",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8680785?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8680618",
+   "title": "On general product safety",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8680618?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8677119",
+   "title": "On market surveillance",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8677119?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UY_MEF_NEWS",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/se-designo-lucila-bonilla-miembro-del-consejo-fiscal-autonomo",
+   "title": "Se designó a Lucila Bonilla como miembro del Consejo Fiscal Autónomo",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UY_MEF_NEWS",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/servicio-garantia-alquileres-conmemoro-90-anos-historia",
+   "title": "El Servicio de Garantía de Alquileres conmemoró 90 años de historia",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UY_MEF_NEWS",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/importancia-documentar-correctamente-operaciones-comerciales",
+   "title": "Importancia de documentar correctamente las operaciones comerciales",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UY_MEF_NEWS",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/precios-seleccion-frutas-verduras-estacion-del-22-diciembre-4-enero-2027",
+   "title": "Precios de selección de frutas y verduras de estación del 22 de diciembre al 4 de enero de 2027",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UY_MEF_NEWS",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/horario-atencion-publico-24-31-diciembre-830-1230-horas",
+   "title": "Horario de atención al público el 24 y 31 de diciembre: de 8:30 a 12:30 horas",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UY_MEF_NEWS",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/horario-atencion-publico-24-31-diciembre-1000-1300-horas",
+   "title": "Horario de atención al público el 24 y 31 de diciembre: de 10:00 a 13:00 horas",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UY_MEF_NEWS",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/oddone-visito-centro-datos-google-parque-ciencias",
+   "title": "Oddone visitó el centro de datos de Google en el Parque de las Ciencias",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UY_MEF_NEWS",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/cupos-importacion-socios-europeos-vigencias-licencias-2026-solicitudes-2027",
+   "title": "Cupos de importación con socios europeos: vigencias de las licencias 2026 y solicitudes 2027",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UY_MEF_NEWS",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/miguel-palumbo-asume-nuevo-director-nacional-aduanas",
+   "title": "Miguel Palumbo asume como nuevo director Nacional de Aduanas",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "UY_MEF_NEWS",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias/concluye-bogota-cxci-reunion-del-directorio-caf-encabezada-ministro-gabriel",
+   "title": "Concluye en Bogotá la CXCI Reunión del Directorio de CAF encabezada por el ministro Gabriel Oddone",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "KZ_GOV_KZ",
+   "url": "https://www.gov.kz/org/mti/press/news/details/1354723?lang=en",
+   "title": "How can Kazakhstani manufacturers get their products onto the shelves of major retail chains?",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "KZ_GOV_KZ",
+   "url": "https://www.gov.kz/org/mti/press/news/details/1353792?lang=en",
+   "title": "2026 Results: Domestic Trade Turnover Increased by 15.9% to Reach 81 Trillion Tenge.",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "KZ_GOV_KZ",
+   "url": "https://www.gov.kz/org/mti/press/news/details/1353680?lang=en",
+   "title": "22 December 2026 2026 Results: Kazakhstan’s Export Growth Rate Was Five Times Higher Than Import Growth.",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "KZ_GOV_KZ",
+   "url": "https://www.gov.kz/org/mti/press/news/details/1351208?lang=en",
+   "title": "17 December 2026 Regarding the Seminar Held",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "KZ_GOV_KZ",
+   "url": "https://www.gov.kz/org/mti/press/news/details/1350472?lang=en",
+   "title": "16 December 2026 Happy Independence Day!",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "KZ_GOV_KZ",
+   "url": "https://www.gov.kz/org/mti/press/news/details/1349918?lang=en",
+   "title": "15 December 2026 Ministry of Trade and Integration Employees Honoured on Independence Day",
+   "reason": "case_by_case:标题非普遍适用法规题名"
   }
  ]
 }
