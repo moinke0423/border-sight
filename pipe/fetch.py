@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -35,7 +36,7 @@ UA_PLAIN = "border-sight/0.1 (+https://moinke0423.github.io/border-sight/; cours
 
 def ua_for(src):
     return UA_PLAIN if (src.get("ua") or "").strip().lower() == "plain" else UA
-TIMEOUT = 90
+TIMEOUT = 60
 RETRY = 3
 
 
@@ -182,8 +183,7 @@ def main():
     reuse = os.environ.get("BS_REUSE") == "1"
     print("抓取开始 %s，每日 %d 源，一次性 %d 项不在此跑%s" % (
         iso(d), len(daily), len(once), "（当日已抓则沿用）" if reuse else ""))
-    items = []
-    for i, src in enumerate(daily):
+    def _one(src):
         sid = src["id"]
         ext = src.get("ext", "html")
         body = day_dir / ("%s.%s" % (sid, ext))
@@ -194,24 +194,24 @@ def main():
             except Exception:
                 old = None
             if old and old.get("ok"):
-                items.append(old)
                 print("  [沿用] %s %s 当日已抓，%d 字节" % (sid, src.get("name", ""), old.get("bytes", 0)))
-                continue
-        if i:
-            time.sleep(1.5)
+                return old
+        time.sleep(0.3)
         path, meta = fetch_one(src, day, day_dir)
-        (day_dir / ("%s.meta.json" % src["id"])).write_text(
-            json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
-        items.append(meta)
-        flag = "成功" if meta["ok"] else "失败"
-        extra = ""
+        meta_p.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
         if meta["ok"]:
             extra = "%d 字节%s" % (meta["bytes"], "，沿用上次" if meta.get("reused") else "")
         else:
             extra = meta.get("error") or "无"
             if meta.get("stale_hours") is not None:
                 extra += "，陈旧 %s 小时" % meta["stale_hours"]
-        print("  [%s] %s %s %s" % (flag, src["id"], src.get("name", ""), extra))
+        print("  [%s] %s %s %s" % ("成功" if meta["ok"] else "失败", sid, src.get("name", ""), extra))
+        return meta
+
+    # 2026-12-29：串行抓 26 源时，单个慢站（超时 3 次重试）就把整趟拖到 20 分钟以上。
+    # 各源互不依赖、写不同文件，改成 6 线程并发，趟次时长由最慢的一条决定。
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        items = list(ex.map(_one, daily))
 
     report = {
         "day": day,
