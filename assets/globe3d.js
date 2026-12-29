@@ -836,8 +836,9 @@
   }
 
   function voidBody(iso) {
-    return '<div class="g3c-hd"><span class="g3c-fw mono"><i>' + esc(iso) + "</i></span>" +
-      '<span class="g3c-id"><b>' + esc(nameOf(iso)) + "</b><i>" + esc(iso) + " · 未单列</i></span>" +
+    const cod = iso || "—";
+    return '<div class="g3c-hd"><span class="g3c-fw mono"><i>' + esc(cod) + "</i></span>" +
+      '<span class="g3c-id"><b>' + esc(iso ? nameOf(iso) : "该区域") + "</b><i>" + esc(cod) + " · 未单列</i></span>" +
       '<span class="g3c-bd wait">未收录</span></div>' +
       '<div class="g3c-void">属地、飞地或争议区，不占平台 191 个关境的名额，也不单列算分；' +
       "它的往来风险并入所属关境的口径看，平台不拿区域均值或估计值凑数。</div>";
@@ -845,11 +846,20 @@
 
   Globe.prototype.showTip = function (iso, clientX, clientY) {
     const c = (S.byIso || {})[iso];
-    const key = c ? c.country : "!" + iso;
+    showCard(c ? "c:" + c.country : "!" + iso, function () {
+      return c ? cardBody(c) : voidBody(iso);
+    }, c && c.score != null ? bandOf(c.score).color : "#8FA3B2", clientX, clientY);
+  };
+
+  /* 卡体、落位、收起三件事独立出来，平面地图的悬停也走这一套：
+     同一个国家在球面与平面上弹出的永远是同一张卡、同一套读数和同一档颜色。 */
+  const CARD_SHOW = { key: "", tw: 0, th: 0 };
+
+  function showCard(key, maker, band, clientX, clientY) {
     const el = cardEl();
-    if (this.tipOn !== key) {
-      el.innerHTML = c ? cardBody(c) : voidBody(iso);
-      el.style.setProperty("--bc", c && c.score != null ? bandOf(c.score).color : "#8FA3B2");
+    if (CARD_SHOW.key !== key) {
+      el.innerHTML = maker();
+      el.style.setProperty("--bc", band);
       /* 六条读数条：先压 0，再按顺序长回真值，观感上像数据一条条流进来 */
       const bars = el.querySelectorAll(".g3c-tr > i");
       for (let i = 0; i < bars.length; i += 1) {
@@ -859,35 +869,54 @@
         requestAnimationFrame(() => { bars[i].style.width = w; });
       }
       loadFlag(el);
-      this.tipOn = key;
-      this.tw = el.offsetWidth;
-      this.th = el.offsetHeight;
+      CARD_SHOW.key = key;
+      CARD_SHOW.tw = el.offsetWidth;
+      CARD_SHOW.th = el.offsetHeight;
     }
-    this.moveTip(clientX, clientY);
+    placeCard(clientX, clientY);
     el.classList.add("on");
-  };
+  }
 
   /* 跟随鼠标并自动避让：右下优先，右侧不够翻到光标左边，下方不够抬到光标上边，
      贴边时再夹进视口——卡永远整张露出来，不会被窗口切掉一半 */
-  Globe.prototype.moveTip = function (clientX, clientY) {
+  function placeCard(clientX, clientY) {
     const el = CARD.el;
     if (!el) return;
-    const w = this.tw || el.offsetWidth || 288;
-    const h = this.th || el.offsetHeight || 190;
+    const w = CARD_SHOW.tw || el.offsetWidth || 296;
+    const h = CARD_SHOW.th || el.offsetHeight || 200;
     let x = clientX + 18;
     let y = clientY + 16;
     if (x + w > window.innerWidth - 10) x = Math.max(10, clientX - w - 18);
     if (y + h > window.innerHeight - 10) y = Math.max(10, clientY - h - 14);
     el.style.transform = "translate3d(" + Math.round(x) + "px," + Math.round(y) + "px,0)";
+  }
+
+  function hideCard() {
+    if (CARD.el) CARD.el.classList.remove("on");
+    CARD_SHOW.key = "";
+  }
+
+  Globe.prototype.moveTip = function (clientX, clientY) {
+    placeCard(clientX, clientY);
   };
 
   Globe.prototype.hideTip = function () {
     const tp = document.getElementById("tip");
     if (tp) tp.classList.remove("on");
-    if (CARD.el) CARD.el.classList.remove("on");
+    hideCard();
     this.tipOn = "";
-    this.tw = 0;
-    this.th = 0;
+  };
+
+  /* 给平面地图用的入口：传关境对象或 ISO3 都能出同一张卡 */
+  const TIPAPI = {
+    country: function (c, x, y) {
+      showCard("c:" + c.country, function () { return cardBody(c); },
+        c.score != null ? bandOf(c.score).color : "#8FA3B2", x, y);
+    },
+    void: function (iso, x, y) {
+      showCard("!" + iso, function () { return voidBody(iso); }, "#8FA3B2", x, y);
+    },
+    hide: hideCard,
   };
 
   /* ── 帧循环 ─────────────────────────────────────────────────────────── */
@@ -1074,7 +1103,10 @@
     };
 
     const tog = buildToggle(ctrl);
-    if (cfg.head) {
+    if (cfg.slot) {
+      /* 地图页：卡头里留了一块居中的空位，胶囊放进去由那块空位自己居中 */
+      cfg.slot.appendChild(tog);
+    } else if (cfg.head) {
       if (cfg.before && cfg.before.parentNode === cfg.head) cfg.head.insertBefore(tog, cfg.before);
       else cfg.head.appendChild(tog);
     }
@@ -1126,5 +1158,5 @@
     return iso ? nameOf(iso) + "|" + iso : "";
   }
 
-  window.Globe3D = { attach: attach, refresh: refresh, probe: probe, geoUrl: GEO_URL };
+  window.Globe3D = { attach: attach, refresh: refresh, probe: probe, geoUrl: GEO_URL, tip: TIPAPI };
 })();

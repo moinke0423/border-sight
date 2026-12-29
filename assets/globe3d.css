@@ -208,9 +208,15 @@
 .map-wrap[data-g3="3d"] .map-svg { opacity: 0; pointer-events: none; transition: opacity .18s var(--ease); }
 .map-wrap[data-g3="3d"] .map-lbls { display: none !important; }
 
-/* 地图页：切换胶囊插在维度胶囊行左端（回到 3D 时夹在两枚胶囊之间要保持间距），
-   首页那张卡仍留在卡头最右端 */
-#v-map .card-h .g3-tog { margin-right: 4px; }
+/* 地图页：卡头中间留一块弹性空位（.g3-mid），切换胶囊放进去由空位自己居中；
+   首页那张卡没有这块空位，胶囊仍挂在卡头最右端 */
+#v-map .card-h .g3-mid {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
 /* ── 手机 / 平板 ── */
 @media (max-width: 1180px) {
