@@ -87,14 +87,32 @@
   64% { transform: scale(1.008); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px rgba(63, 217, 176, .10); }
 }
 
-/* ── 球面舞台：叠在平面地图之上，同一块画框 ── */
+/* ── 球面舞台：叠在平面地图之上，同一块画框 ──
+   底色不再是一层渐变到底（那样静看像块暗玻璃），改成分四层，全部压在球体之下：
+     ① 观测舱栅格（26px，透明度 .026），只作纹理，不做结构线
+     ② 左上青雾 + 右下冷青雾：两处柔光让暗底有体积，不是平涂
+     ③ 深空底：中心偏亮一档、四角收黑，球体的辉光才有地方落
+     ④ 内暗角：把画框边缘压回去，视觉上把球"框"在正中
+   颜色只取站点青绿系（#8CF3DC / #3FD9B0 同色相），不引蓝紫，和卡片外层渐变同源。 */
 .g3-stage {
   position: absolute;
   inset: 0;
   z-index: 4;
   border-radius: inherit;
   overflow: hidden;
-  background: radial-gradient(120% 90% at 50% 34%, rgba(12, 33, 36, .92), rgba(4, 7, 10, .96));
+  background:
+    /* 胶片颗粒：只在 canvas 的透明区域（球外）露出来，球面上的陆地不会被它弄脏；
+       7.5% 的灰度噪声足够把大块渐变从"平"变成有颗粒的"空"，是深空底最省的一笔质感 */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.050'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(0deg, rgba(140, 243, 220, .020) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(140, 243, 220, .020) 0 1px, transparent 1px 26px),
+    radial-gradient(56% 46% at 20% 16%, rgba(46, 143, 134, .070), transparent 72%),
+    radial-gradient(48% 42% at 84% 80%, rgba(88, 178, 196, .035), transparent 74%),
+    /* 斜向银河带：与 canvas 里那条星带同一角度（-0.30 rad），两者叠在一起才成一条"带"，
+       单独一条渐变只会像块脏光斑 */
+    linear-gradient(163deg, transparent 30%, rgba(96, 190, 196, .070) 44%, rgba(140, 243, 220, .105) 54%, rgba(96, 190, 196, .065) 64%, transparent 74%),
+    radial-gradient(118% 88% at 50% 36%, #061417 0%, #040B0E 40%, #03070A 72%, #020508 100%);
+  box-shadow: inset 0 0 54px 10px rgba(0, 0, 0, .50);
 }
 .g3-stage.in { animation: g3-in .38s cubic-bezier(.22, .9, .3, 1) both; }
 @keyframes g3-in {

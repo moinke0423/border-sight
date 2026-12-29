@@ -134,6 +134,9 @@
     this.tickTs = 0;
     this.justDragged = false;
     this.lblMap = null;
+    /* 背景星野：按画布尺寸生成一次（归一化坐标），之后每帧只按经纬度做视差平移 */
+    this.stars = null;
+    this.starKey = "";
     this.stage = null;
     this.cv = null;
     this.ctx = null;
@@ -486,6 +489,174 @@
   }
 
   /* ── 绘制 ───────────────────────────────────────────────────────────── */
+  /* ── 深空背景 ──────────────────────────────────────────────────────────
+     球体外面原来只有一层渐变，静看像块暗玻璃，转起来也没有参照物。
+     这里补星带、星野与地平辉光，全部压在球体之下，只做空间感，不参与数据表达：
+       ① 星带：一条 -0.30 rad 的斜向柔光，随经度做极小幅度摆动，两端自然消隐；
+       ② 星野三层：远层细密（视差 0.22）、中层（0.48）、近层偏大且带一圈淡晕（0.88），
+          经纬度变化时三层各按自己的系数平移——球在转、星在远，层次就出来了；
+       ③ 地平辉光：球底一片横向柔光，球看起来悬在光雾上，而不是浮在虚空。
+     颜色只取站点青绿与五档里的青/金（金只占 2.5% 且压得很淡），绝不引蓝紫，
+     与卡片外层渐变同源，切到 3D 时不会像贴了一张宇宙壁纸上去。 */
+  const SKY_TONES = [
+    [234, 251, 246], /* 冷白：绝大多数星 */
+    [124, 253, 230], /* 站点青 */
+    [64, 224, 176],  /* 较低档青绿 */
+    [239, 208, 78],  /* 中等档金，极少量 */
+  ];
+  const SKY_PAR = [0.22, 0.48, 0.88];
+
+  /* 星点按画布尺寸生成一次，坐标归一化（0~1），resize 后按新尺寸重算。
+     密度按面积定：地图页 1376×567 约 170 颗、首页 508×236 约 60 颗；
+     上限 210，再多背景会"下雪"，反而糊掉球面边界。 */
+  Globe.prototype.ensureStars = function () {
+    const W = this.w, H = this.h;
+    const key = W + "x" + H;
+    if (this.stars && this.starKey === key) return this.stars;
+    const n = Math.max(60, Math.min(200, Math.round((W * H) / 4600)));
+    const list = [];
+    const tanB = Math.tan(-0.30);
+    for (let i = 0; i < n; i += 1) {
+      const d = Math.random();
+      const layer = d < 0.60 ? 0 : d < 0.88 ? 1 : 2;
+      const tone = Math.random();
+      /* 近四成星点落在斜向银河带上：星野因此有一条可辨的"密度带"，
+         而不是均匀撒胡椒面。带宽用两个随机数相加近似高斯，中间厚、两边薄 */
+      let nx = Math.random();
+      let ny;
+      const onBand = Math.random() < 0.38;
+      if (onBand) {
+        const g = (Math.random() + Math.random() - 1) * 0.5;
+        ny = 0.5 + ((nx - 0.5) * W * tanB) / H + g * 0.11;
+      } else {
+        ny = Math.random();
+      }
+      const base = layer === 0 ? 0.26 + Math.random() * 0.24 : layer === 1 ? 0.32 + Math.random() * 0.26 : 0.42 + Math.random() * 0.26;
+      list.push({
+        x: nx,
+        y: Math.max(0.02, Math.min(0.98, ny)),
+        layer: layer,
+        t: tone < 0.90 ? 0 : tone < 0.96 ? 1 : tone < 0.985 ? 2 : 3,
+        r: layer === 0 ? 0.4 + Math.random() * 0.25 : layer === 1 ? 0.75 + Math.random() * 0.4 : 1.25 + Math.random() * 0.6,
+        /* 带内的星再亮半档：银河的密度差靠"同样大小但更亮"来读，比单纯多撒点干净 */
+        a: Math.min(0.86, base + (onBand ? 0.06 : 0)),
+        ph: Math.random() * 6.2832,
+        sp: 0.55 + Math.random() * 1.5,
+      });
+    }
+    this.stars = list;
+    /* 银河尘：带内一粒粒比星更小更淡的尘点，专门把"带"画实——
+       只靠一条渐变，那只会是一块亮雾；有了尘点才像星云 */
+    const dust = [];
+    const nd = Math.round(W / 9);
+    for (let i = 0; i < nd; i += 1) {
+      const u = Math.random();
+      const g = (Math.random() + Math.random() - 1) * 0.5;
+      dust.push({
+        x: u,
+        y: 0.5 + ((u - 0.5) * W * tanB) / H + g * 0.075,
+        a: 0.06 + Math.random() * 0.10,
+      });
+    }
+    this.dust = dust;
+    this.starKey = key;
+    return list;
+  };
+
+  Globe.prototype.paintSky = function (ctx, W, H, P, fast) {
+    const stars = this.ensureStars();
+    const R = P.R, cx = P.cx, cy = P.cy;
+    const t = performance.now() / 1000;
+    /* 经度是不断累加的（可正可负），先按圈取模再算位移：
+       长时间自动旋转也不会把星野一路推出画框 */
+    const lon = ((this.lon % 360) + 360) % 360;
+    const lat = this.lat - 22;
+
+    /* ① 星带：先压扁成椭圆再填充，只在中段有颜色，两端没有硬边 */
+    ctx.save();
+    ctx.translate(cx + Math.sin(lon * RAD) * W * 0.05, H * 0.5 + lat * 0.5);
+    ctx.rotate(-0.30);
+    ctx.scale(1, 0.30);
+    const gb = ctx.createRadialGradient(0, 0, 0, 0, 0, Math.max(W, R * 2.2) * 0.9);
+    gb.addColorStop(0, "rgba(140,243,220,0.078)");
+    gb.addColorStop(0.42, "rgba(96,190,196,0.038)");
+    gb.addColorStop(1, "rgba(40,90,110,0)");
+    ctx.fillStyle = gb;
+    ctx.beginPath();
+    ctx.arc(0, 0, Math.max(W, R * 2.2) * 0.9, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    /* ② 银河尘：先铺一层极小的尘点，把下面那条柔光"压实"成星云，再撒星 */
+    const dust = this.dust || [];
+    for (let i = 0; i < dust.length; i += 1) {
+      const du = dust[i];
+      let dx = du.x + (lon / 360) * 0.56;
+      dx -= Math.floor(dx);
+      const dy = du.y * H + lat * 0.30;
+      if (dy < -4 || dy > H + 4) continue;
+      ctx.fillStyle = "rgba(206,242,238," + du.a.toFixed(3) + ")";
+      ctx.fillRect(dx * W, dy, 1, 1);
+    }
+
+    /* ② 星野：拖动（fast）时只压暗、不闪，避免甩动时整片星一起眨眼 */
+    for (let i = 0; i < stars.length; i += 1) {
+      const st = stars[i];
+      const par = SKY_PAR[st.layer];
+      let x = st.x + (lon / 360) * par;
+      x -= Math.floor(x);
+      const y = Math.max(-8, Math.min(H + 8, st.y * H + lat * par * 0.55));
+      const a = fast ? st.a * 0.8 : st.a * (0.72 + 0.28 * Math.sin(t * st.sp + st.ph));
+      const rgb = SKY_TONES[st.t];
+      const sx = x * W;
+      /* 远层直接落一个 1px 方点：0.4px 的圆经抗锯齿会被抹成灰斑，看着像屏幕脏点；
+         1px 方点在 dpr≥1 时是干净的亮点，缩到手机上也不会糊成雾 */
+      if (st.r < 0.7) {
+        ctx.fillStyle = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + a.toFixed(3) + ")";
+        ctx.fillRect(sx - 0.5, y - 0.5, 1, 1);
+        continue;
+      }
+      /* 近层带一圈很淡的晕做出"远近"；不用 shadowBlur，逐星发光会拖慢帧率 */
+      if (st.layer === 2) {
+        ctx.fillStyle = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (a * 0.17).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(sx, y, st.r * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + a.toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.arc(sx, y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+      /* 最亮的一档补两道很短的十字光：只有四五颗星有，远看是星芒，
+         近看不会变成满屏加号（线宽压到 0.9、透明度只有星本身的两成） */
+      if (st.layer === 2 && st.a > 0.55) {
+        ctx.strokeStyle = "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + (a * 0.22).toFixed(3) + ")";
+        ctx.lineWidth = 0.9;
+        const len = st.r * 3.6;
+        ctx.beginPath();
+        ctx.moveTo(sx - len, y);
+        ctx.lineTo(sx + len, y);
+        ctx.moveTo(sx, y - len);
+        ctx.lineTo(sx, y + len);
+        ctx.stroke();
+      }
+    }
+
+    /* ③ 地平辉光：上半片会被球体盖住，只在球底外缘透出来 */
+    ctx.save();
+    ctx.translate(cx, cy + R * 1.02);
+    ctx.scale(1, 0.32);
+    const gg = ctx.createRadialGradient(0, 0, R * 0.1, 0, 0, R * 1.36);
+    gg.addColorStop(0, "rgba(63,217,176,0.085)");
+    gg.addColorStop(0.55, "rgba(45,160,160,0.034)");
+    gg.addColorStop(1, "rgba(30,100,120,0)");
+    ctx.fillStyle = gg;
+    ctx.beginPath();
+    ctx.arc(0, 0, R * 1.36, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  };
+
   Globe.prototype.paint = function () {
     const ctx = this.ctx;
     const G = GEO.raw;
@@ -499,6 +670,9 @@
     const fast = !!this.drag;
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
+
+    /* 0. 深空背景：星带 + 三层星野 + 地平辉光，全部在球体之下 */
+    this.paintSky(ctx, W, H, P, fast);
 
     /* 1. 球外大气辉光：暖青压到很淡，和卡片自己的绿色渐变光接得上，不在球外糊一圈蓝 */
     const g0 = ctx.createRadialGradient(cx, cy, R * 0.93, cx, cy, R * 1.34);
@@ -524,6 +698,21 @@
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.restore();
+
+      /* 2b. 外圈刻度环：每 5 度一根 2.2px 短线、每 30 度 5px，半径和球面经纬网错开 0.12R，
+          只在球体最外缘露出极淡一圈，给画面一根"仪器骨架"，不与球面线打架 */
+      const rr = R * 1.12;
+      ctx.strokeStyle = "rgba(140,243,220,0.075)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (let deg = 0; deg < 360; deg += 5) {
+        const rad = deg * RAD;
+        const co = Math.cos(rad), si = Math.sin(rad);
+        const l = deg % 30 === 0 ? 5 : 2.2;
+        ctx.moveTo(cx + co * rr, cy + si * rr);
+        ctx.lineTo(cx + co * (rr + l), cy + si * (rr + l));
+      }
+      ctx.stroke();
     }
 
     /* 3. 球体海面：与平面地图 .map-wrap 里 sea 渐变同色系（墨绿黑，不是蓝黑） */
