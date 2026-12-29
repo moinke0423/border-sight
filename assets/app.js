@@ -794,6 +794,8 @@ function fillPaths() {
     MAPST.delete(old);
   });
   refreshMapLabels();
+  /* 几何到位会把 .map-wrap 的 innerHTML 整个换掉，球面舞台要按当前视图原地重建一层 */
+  if (window.Globe3D) Globe3D.refresh();
 }
 
 function mapHTML(opts) {
@@ -1254,6 +1256,15 @@ function renderOverview() {
 
   $("#v-overview").innerHTML = html;
   bindMap($("#ovMap"));
+  /* 首页地图卡同样挂 3D 切换：与地图页共用一套球面组件与同一份分数，默认平面 */
+  if (window.Globe3D) {
+    Globe3D.attach({
+      key: "ov",
+      host: $("#ovMap"),
+      head: $("#v-overview .ov-1 > .card:first-child .card-h"),
+      metric: "score",
+    });
+  }
   mountRank($("#rankList"), S.sorted);
   mountEff();
   $("#v-overview").querySelectorAll(".rank-i").forEach((el) => {
@@ -1599,6 +1610,16 @@ function renderMapPage() {
   /* 流式：先落地图主卡（首帧就能拖），分档统计留到下一帧 */
   host.insertAdjacentHTML("beforeend", cardMap);
   bindMap($("#bigMap"));
+  /* 3D 地球：与平面地图并存，默认平面。维度胶囊换色时两边同一帧同步（见 globe3d.js 里的 pills 监听） */
+  if (window.Globe3D) {
+    Globe3D.attach({
+      key: "map",
+      host: $("#bigMap"),
+      head: host.querySelector(".card-h"),
+      pills: $("#mapPills"),
+      metric: "score",
+    });
+  }
   requestAnimationFrame(() => {
     if (!$("#bigMap")) return;
     host.insertAdjacentHTML("beforeend", cardStat);

@@ -1,0 +1,1009 @@
+/* 关境之间 · BORDER SIGHT —— 3D 地球视图（与平面地图并存，可切换）
+   ---------------------------------------------------------------------------
+   五条硬约束（与站点其余部分保持一致）：
+   1) 分数、档位、国旗全部读 app.js 已载入的 S.snap / S.byIso / S.iso，不内嵌任何写死数字；
+      快照一更新，球面颜色与悬停读数自动跟着变，不再二次抓数据。
+   2) 五档填色直接调用 mapFillOf()——与平面地图、图例、雷达、排序条同一套阈值、同一套暗底混合，
+      同一国家在任何视图里都是同一种颜色。
+   3) 球面几何单独走 data/globe_geo.json（经纬度，0.1 度整数）；日更只换分数，不换几何。
+   4) 只有切到 3D 才起渲染循环；切回平面、页面隐藏、滚出视口一律停帧。
+   5) 所有类名带 g3- 前缀、所有选择器挂在 .g3-stage 之内，不碰站点既有的 .map-wrap / .mlbl / .card-h。 */
+
+(function () {
+  "use strict";
+
+  const GEO_URL = "data/globe_geo.json";
+  const RAD = Math.PI / 180;
+  /* 球面只标板块大的国家：与平面地图那 20 个锚点同源，改用 geometry 里的 label 坐标 */
+  const LAB_ISO = ["USA", "CAN", "BRA", "ARG", "RUS", "DEU", "FRA", "GBR", "TUR", "SAU",
+    "DZA", "EGY", "NGA", "ZAF", "IND", "CHN", "JPN", "IDN", "AUS", "MEX"];
+
+  const GEO = { raw: null, loading: null };
+
+  function loadGeo() {
+    if (GEO.raw) return Promise.resolve(GEO.raw);
+    if (GEO.loading) return GEO.loading;
+    const v = typeof DATA_V === "string" ? DATA_V : "";
+    GEO.loading = fetch(GEO_URL + (v ? "?v=" + v : ""))
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("globe_geo " + r.status))))
+      .then((raw) => {
+        GEO.raw = prep(raw);
+        GEO.loading = null;
+        return GEO.raw;
+      })
+      .catch((e) => {
+        GEO.loading = null;
+        throw e;
+      });
+    return GEO.loading;
+  }
+
+  /* 几何文件的两种写法都吃：环里既可能是 [lon,lat] 点对，也可能是拍平的整数数组；
+     坐标单位一律是 0.1 度整数，这里统一转成度并拍平成 Float64Array（x,y,x,y…） */
+  function flatRing(r) {
+    if (r.length && typeof r[0] === "object") {
+      const f = new Float64Array(r.length * 2);
+      for (let i = 0; i < r.length; i += 1) {
+        f[i * 2] = r[i][0] / 10;
+        f[i * 2 + 1] = r[i][1] / 10;
+      }
+      return f;
+    }
+    const f = new Float64Array(r.length);
+    for (let i = 0; i < r.length; i += 1) f[i] = r[i] / 10;
+    return f;
+  }
+
+  /* 经纬度整数 → 环结构：既存度数点列（拾取用），也预先算好每个顶点的球面单位向量
+     （wx, wy, wz）。旋转时只需要把它按当前视角做一次线性组合，不用每帧对一万个顶点
+     重算 sin/cos——这是球面能跑到 60 帧的关键 */
+  function prepRing(r) {
+    const pts = flatRing(r);
+    const n = pts.length / 2;
+    const w = new Float64Array(n * 3);
+    for (let i = 0; i < n; i += 1) {
+      const la = pts[i * 2 + 1] * RAD;
+      const lo = pts[i * 2] * RAD;
+      const cla = Math.cos(la);
+      w[i * 3] = cla * Math.sin(lo);
+      w[i * 3 + 1] = Math.sin(la);
+      w[i * 3 + 2] = cla * Math.cos(lo);
+    }
+    return { pts: pts, w: w, n: n };
+  }
+
+  /* 经纬度整数 → Float64Array 环，顺带算每个国家的经纬包围盒（拾取时先做一次廉价剪枝） */
+  function prep(raw) {
+    const paths = {};
+    Object.keys(raw.paths || {}).forEach((iso) => {
+      const rings = raw.paths[iso].map(prepRing);
+      let mnLo = 999, mnLa = 999, mxLo = -999, mxLa = -999;
+      rings.forEach((rg) => {
+        const f = rg.pts;
+        for (let i = 0; i < f.length; i += 2) {
+          const lo = f[i], la = f[i + 1];
+          if (lo < mnLo) mnLo = lo;
+          if (lo > mxLo) mxLo = lo;
+          if (la < mnLa) mnLa = la;
+          if (la > mxLa) mxLa = la;
+        }
+      });
+      paths[iso] = { rings: rings, bbox: [mnLo, mnLa, mxLo, mxLa] };
+    });
+    const dots = {};
+    Object.keys(raw.dots || {}).forEach((iso) => { dots[iso] = [raw.dots[iso][0] / 10, raw.dots[iso][1] / 10]; });
+    const labels = {};
+    Object.keys(raw.labels || {}).forEach((iso) => { labels[iso] = [raw.labels[iso][0] / 10, raw.labels[iso][1] / 10]; });
+    return { paths: paths, dots: dots, labels: labels, isoList: Object.keys(paths), dotList: Object.keys(dots) };
+  }
+
+  function nameOf(iso) {
+    const c = (S.byIso || {})[iso];
+    if (c) return c.country;
+    return (typeof ISO_CN === "object" && ISO_CN[iso]) || iso;
+  }
+  /* ── 单个球体实例 ─────────────────────────────────────────────────────
+     host：地图卡里的 .map-wrap；球面绝对定位叠在平面地图之上，
+     指针与滚轮事件在本层 stopPropagation，不会触发平面地图自己的缩放与拖拽。 */
+  function Globe(host, opts) {
+    this.host = host;
+    this.opts = opts || {};
+    this.key = this.opts.key || "map";
+    this.metric = this.opts.metric || "score";
+    this.alive = false;
+    this.lon = 105;
+    this.lat = 22;
+    this.zoom = 1;
+    this.spin = false;
+    this.drag = null;
+    this.inertia = null;
+    this.anim = null;
+    this.dirty = false;
+    this.raf = 0;
+    this.ts = 0;
+    this.P = null;
+    this.hover = "";
+    this.w = 1;
+    this.h = 1;
+    this.dpr = 1;
+    this.pickRaf = 0;
+    this.tipOn = "";
+    this.justDragged = false;
+    this.lblMap = null;
+    this.stage = null;
+    this.cv = null;
+    this.ctx = null;
+    /* rAF 回调是裸函数调用，this 会是 undefined：先绑死，否则第一帧就 throw */
+    this.loop = this.loop.bind(this);
+  }
+
+  Globe.prototype.mount = function () {
+    const host = this.host;
+    if (!host) return this;
+    const stage = document.createElement("div");
+    stage.className = "g3-stage";
+    stage.innerHTML =
+      '<canvas class="g3-canvas" aria-label="3D 地球"></canvas>' +
+      '<div class="g3-lbls"></div>' +
+      (this.opts.hint === false ? "" : '<div class="g3-hint">拖动旋转 · 滚轮缩放 · 悬停看分值 · 点击进国别页</div>') +
+      '<div class="g3-chips">' +
+      '<button type="button" class="g3-chip" data-g3="spin">自动旋转</button>' +
+      '<button type="button" class="g3-chip" data-g3="reset">复位视角</button>' +
+      "</div>";
+    host.appendChild(stage);
+    this.stage = stage;
+    this.lblMap = null;
+    this.cv = stage.querySelector(".g3-canvas");
+    this.ctx = this.cv.getContext("2d");
+    this.lblBox = stage.querySelector(".g3-lbls");
+    this.alive = true;
+    this.bind();
+    this.w = 1;
+    this.h = 1;
+    this.dpr = 1;
+    this.resize();
+    if (window.ResizeObserver) {
+      this.ro = new ResizeObserver(() => this.resize());
+      this.ro.observe(host);
+    }
+    this.onVis = () => { if (document.hidden) this.stop(); else this.request(); };
+    document.addEventListener("visibilitychange", this.onVis);
+    /* 显示出来的那一刻做一次入场：球体从 0.94 轻微放大到 1，配 0.38s 淡入 */
+    stage.classList.add("in");
+    return this;
+  };
+
+  /* stage 被站点重画覆盖（fillPaths 换过 innerHTML）后按同一状态重建一层 */
+  Globe.prototype.ensure = function () {
+    if (!this.stage || !this.stage.isConnected) {
+      this.stage = null;
+      this.mount();
+      this.paint();
+    }
+  };
+
+  Globe.prototype.bind = function () {
+    const cv = this.cv;
+    const rectOf = () => cv.getBoundingClientRect();
+
+    cv.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      e.stopPropagation();
+      this.drag = { x: e.clientX, y: e.clientY, vx: 0, vy: 0, moved: false };
+      this.anim = null;
+      this.inertia = null;
+      this.hideTip();
+      cv.style.cursor = "grabbing";
+      try { cv.setPointerCapture(e.pointerId); } catch (err) { /* 老内核忽略 */ }
+      this.request();
+    });
+
+    cv.addEventListener("pointermove", (e) => {
+      const r = rectOf();
+      const mx = e.clientX - r.left, my = e.clientY - r.top;
+      if (this.drag) {
+        e.stopPropagation();
+        const dx = e.clientX - this.drag.x, dy = e.clientY - this.drag.y;
+        this.drag.x = e.clientX;
+        this.drag.y = e.clientY;
+        if (Math.abs(dx) + Math.abs(dy) > 0.6) this.drag.moved = true;
+        const k = 58 / (this.P ? this.P.R : 100);
+        this.lon -= dx * k;
+        this.lat = Math.max(-82, Math.min(82, this.lat + dy * k));
+        this.drag.vx = dx;
+        this.drag.vy = dy;
+        this.request();
+        return;
+      }
+      if (!this.pickRaf) {
+        this.pickRaf = requestAnimationFrame(() => {
+          this.pickRaf = 0;
+          this.pickAt(mx, my, e.clientX, e.clientY);
+        });
+      }
+    });
+
+    const end = (e) => {
+      if (!this.drag) return;
+      const d = this.drag;
+      this.drag = null;
+      cv.style.cursor = "grab";
+      this.justDragged = d.moved;
+      try { cv.releasePointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+      if (d.moved && (Math.abs(d.vx) > 1.2 || Math.abs(d.vy) > 1.2)) {
+        this.inertia = { vx: d.vx, vy: d.vy };
+      }
+      this.request();
+    };
+    cv.addEventListener("pointerup", end);
+    cv.addEventListener("pointercancel", end);
+
+    cv.addEventListener("pointerleave", () => {
+      if (this.drag) return;
+      this.hover = "";
+      this.hideTip();
+      this.request();
+    });
+
+    cv.addEventListener("click", (e) => {
+      /* 拖着转完松手那一下不算点击：与平面地图的判据一致 */
+      if (this.justDragged) { this.justDragged = false; return; }
+      const r = rectOf();
+      const iso = this.hit(e.clientX - r.left, e.clientY - r.top);
+      const c = iso ? (S.byIso || {})[iso] : null;
+      if (c) location.hash = "#country/" + encodeURIComponent(c.country);
+    });
+
+    cv.addEventListener("dblclick", (e) => { e.preventDefault(); this.reset(); });
+
+    cv.addEventListener("wheel", (e) => {
+      /* 已经是原始比例还往下滚，说明用户想滚页面：交还给浏览器 */
+      if (this.zoom <= 0.56 && e.deltaY > 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const f = 1 - e.deltaY * 0.0011;
+      this.zoom = Math.max(0.55, Math.min(2.6, this.zoom * f));
+      this.anim = null;
+      this.request();
+    }, { passive: false });
+
+    this.stage.querySelector('[data-g3="spin"]').addEventListener("click", (e) => {
+      e.stopPropagation();
+      this.spin = !this.spin;
+      e.currentTarget.classList.toggle("on", this.spin);
+      this.request();
+    });
+    this.stage.querySelector('[data-g3="reset"]').addEventListener("click", (e) => {
+      e.stopPropagation();
+      this.reset();
+    });
+  };
+
+  Globe.prototype.reset = function () {
+    this.anim = { lon: 105, lat: 22, zoom: 1, k: 0.13 };
+    this.hover = "";
+    this.hideTip();
+    this.request();
+  };
+
+  Globe.prototype.resize = function () {
+    if (!this.cv || !this.host) return;
+    const r = this.host.getBoundingClientRect();
+    const w = Math.max(120, Math.round(r.width));
+    const h = Math.max(120, Math.round(r.height));
+    /* 手机与低配机把设备像素比压到 1.5：球面是一万多个顶点的路径填充，2 倍屏多一倍像素没必要 */
+    const dpr = Math.min(window.devicePixelRatio || 1, w < 620 ? 1.5 : 2);
+    if (w === this.w && h === this.h && dpr === this.dpr && this.cv.width) return;
+    this.w = w;
+    this.h = h;
+    this.dpr = dpr;
+    this.cv.width = Math.round(w * dpr);
+    this.cv.height = Math.round(h * dpr);
+    this.cv.style.width = w + "px";
+    this.cv.style.height = h + "px";
+    this.paint();
+  };
+
+  Globe.prototype.view = function () {
+    const cx = this.w / 2;
+    const cy = this.h / 2;
+    /* 半径同时受宽高约束：宽卡（地图页约 1376×567）按高度定，球能把高度占满；
+       高卡（首页手机 236px）按高度定也不会顶到边缘。0.30/0.46 是给外圈辉光留的余量 */
+    const R = Math.min(this.w * 0.30, this.h * 0.46) * this.zoom;
+    const lon0 = this.lon * RAD;
+    const lat0 = Math.max(-80, Math.min(80, this.lat)) * RAD;
+    return { cx: cx, cy: cy, R: R, cl: Math.cos(lon0), sl: Math.sin(lon0), cp: Math.cos(lat0), sp: Math.sin(lat0) };
+  };
+
+  function proj(P, lonDeg, latDeg) {
+    const la = latDeg * RAD, lo = lonDeg * RAD;
+    const wx = Math.cos(la) * Math.sin(lo), wy = Math.sin(la), wz = Math.cos(la) * Math.cos(lo);
+    const x2 = P.cl * wx - P.sl * wz;
+    const y2 = -P.sp * P.sl * wx + P.cp * wy - P.sp * P.cl * wz;
+    const z2 = P.cp * P.sl * wx + P.sp * wy + P.cp * P.cl * wz;
+    return [P.cx + P.R * x2, P.cy - P.R * y2, z2, x2, y2];
+  }
+
+  function unproject(P, x, y, z) {
+    const wx = P.cl * x - P.sp * P.sl * y + P.cp * P.sl * z;
+    const wy = P.cp * y + P.sp * z;
+    const wz = -P.sl * x - P.sp * P.cl * y + P.cp * P.cl * z;
+    return [Math.atan2(wx, wz) / RAD, Math.asin(Math.max(-1, Math.min(1, wy))) / RAD];
+  }
+
+  /* 经纬网的单位向量一次算好，之后每帧只做线性组合，不再逐点三角运算 */
+  const GRAT = (function () {
+    const lines = [];
+    let pts = [];
+    let n = 0;
+    for (let lon = -180; lon < 180; lon += 15) {
+      pts = new Float64Array(54 * 3);
+      n = 0;
+      for (let lat = -78; lat <= 78; lat += 3) {
+        const la = lat * RAD, lo = lon * RAD;
+        pts[n * 3] = Math.cos(la) * Math.sin(lo);
+        pts[n * 3 + 1] = Math.sin(la);
+        pts[n * 3 + 2] = Math.cos(la) * Math.cos(lo);
+        n += 1;
+      }
+      lines.push({ w: pts, n: n });
+    }
+    for (let lat = -75; lat <= 75; lat += 15) {
+      const la = lat * RAD;
+      pts = new Float64Array(121 * 3);
+      n = 0;
+      for (let lon = -180; lon <= 180; lon += 3) {
+        const lo = lon * RAD;
+        pts[n * 3] = Math.cos(la) * Math.sin(lo);
+        pts[n * 3 + 1] = Math.sin(la);
+        pts[n * 3 + 2] = Math.cos(la) * Math.cos(lo);
+        n += 1;
+      }
+      lines.push({ w: pts, n: n });
+    }
+    return lines;
+  })();
+
+  /* 一条经纬线按当前视角描边：转到背面的点断开，不在球缘连出一根直线 */
+  function strokeGraticule(ctx, P) {
+    const cl = P.cl, sl = P.sl, cp = P.cp, sp = P.sp;
+    const cx = P.cx, cy = P.cy, R = P.R;
+    for (let li = 0; li < GRAT.length; li += 1) {
+      const g = GRAT[li];
+      const w = g.w;
+      let started = false;
+      ctx.beginPath();
+      for (let i = 0; i < g.n; i += 1) {
+        const wx = w[i * 3], wy = w[i * 3 + 1], wz = w[i * 3 + 2];
+        const nz = cp * sl * wx + sp * wy + cp * cl * wz;
+        if (nz < 0) { started = false; continue; }
+        const nx = cl * wx - sl * wz;
+        const ny = -sp * sl * wx + cp * wy - sp * cl * wz;
+        const sx = cx + R * nx, sy = cy - R * ny;
+        if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+    }
+  }
+
+  /* 单个多边形环按可见半球（z=0 平面）裁剪：Sutherland–Hodgman，输出屏幕坐标点列。
+     球背面不画，是几何裁掉的，不是靠透明度藏起来——这样边缘不会出现半透明的鬼影。
+     顶点用预存单位向量，旋转只做线性组合。 */
+  function clipRing(rg, P) {
+    const n = rg.n;
+    const w = rg.w;
+    const cl = P.cl, sl = P.sl, cp = P.cp, sp = P.sp;
+    let px = 0, py = 0, pz = 1;
+    const out = [];
+    for (let i = 0; i < n; i += 1) {
+      const wx = w[i * 3], wy = w[i * 3 + 1], wz = w[i * 3 + 2];
+      const nx = cl * wx - sl * wz;
+      const ny = -sp * sl * wx + cp * wy - sp * cl * wz;
+      const nz = cp * sl * wx + sp * wy + cp * cl * wz;
+      if (i === 0) {
+        /* 起点直接落位，不做插值（第一点没有"上一点"） */
+        if (nz >= 0) out.push([nx, ny]);
+        px = nx; py = ny; pz = nz;
+        continue;
+      }
+      if (pz >= 0) {
+        if (nz >= 0) out.push([nx, ny]);
+        else {
+          const t = pz / (pz - nz);
+          out.push([px + (nx - px) * t, py + (ny - py) * t]);
+        }
+      } else if (nz >= 0) {
+        const t = pz / (pz - nz);
+        out.push([px + (nx - px) * t, py + (ny - py) * t]);
+        out.push([nx, ny]);
+      }
+      px = nx;
+      py = ny;
+      pz = nz;
+    }
+    return out.length >= 3 ? out : null;
+  }
+
+  function inRing(x, y, ring) {
+    let inside = false;
+    const n = ring.length / 2;
+    let j = n - 1;
+    for (let i = 0; i < n; i += 1) {
+      const xi = ring[i * 2], yi = ring[i * 2 + 1], xj = ring[j * 2], yj = ring[j * 2 + 1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+      j = i;
+    }
+    return inside;
+  }
+
+  /* 描边宽度：与平面地图的三层描边同一套比例（极高最粗、无数据最细），换算到画布 px */
+  function lwOf(k) {
+    if (!k.on) return 0.8;
+    if (k.nm === "极高") return 1.4;
+    if (k.nm === "较高") return 1.3;
+    if (k.nm === "中等") return 1.15;
+    return 1.05;
+  }
+
+  /* ── 绘制 ───────────────────────────────────────────────────────────── */
+  Globe.prototype.paint = function () {
+    const ctx = this.ctx;
+    const G = GEO.raw;
+    if (!ctx || !this.w || !G) return;
+    const P = this.view();
+    this.P = P;
+    const W = this.w, H = this.h;
+    const cx = P.cx, cy = P.cy, R = P.R;
+    /* 拖动或自动旋转时跳过辉光与高光两遍重活：帧率先保住，松手再补齐质感 */
+    const fast = !!this.drag || this.spin;
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    /* 1. 球外大气辉光：暖青压到很淡，和卡片自己的绿色渐变光接得上，不在球外糊一圈蓝 */
+    const g0 = ctx.createRadialGradient(cx, cy, R * 0.93, cx, cy, R * 1.34);
+    g0.addColorStop(0, "rgba(63,217,176,0.16)");
+    g0.addColorStop(0.4, "rgba(63,217,176,0.07)");
+    g0.addColorStop(0.72, "rgba(45,150,150,0.03)");
+    g0.addColorStop(1, "rgba(40,120,140,0)");
+    ctx.fillStyle = g0;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R * 1.34, 0, Math.PI * 2);
+    ctx.fill();
+
+    /* 2. 装饰轨道环：呼应站点 logo 那圈轨道，只留极淡一笔，不喧宾夺主 */
+    if (!fast) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-0.22);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, R * 1.2, R * 0.36, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(124,253,230,0.10)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 9]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    /* 3. 球体海面：与平面地图 .map-wrap 里 sea 渐变同色系（墨绿黑，不是蓝黑） */
+    const g1 = ctx.createRadialGradient(cx - R * 0.38, cy - R * 0.42, R * 0.05, cx, cy, R * 1.02);
+    g1.addColorStop(0, "#0C2124");
+    g1.addColorStop(0.46, "#081316");
+    g1.addColorStop(0.82, "#050B0D");
+    g1.addColorStop(1, "#04070A");
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.fillStyle = g1;
+    ctx.fill();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.clip();
+
+    /* 4. 经纬网：15 度一格，色与平面地图经纬线同源（#7CFDE6） */
+    ctx.strokeStyle = "rgba(124,253,230,0.115)";
+    ctx.lineWidth = 1;
+    strokeGraticule(ctx, P);
+
+    /* 5. 陆地：投影 + 半球裁剪后，按档位合并成 5 条 Path2D 一次画完。
+       逐国画要发 339 次 fill + 339 次 stroke，合并后只剩 5+5 次，
+       在手机上这点差别直接决定旋转是 28 帧还是 50 帧。颜色一律走 mapFillOf，
+       阈值、暗底混合与平面地图完全同一套。 */
+    const shapes = [];
+    const bands = {};
+    for (let i = 0; i < G.isoList.length; i += 1) {
+      const iso = G.isoList[i];
+      const g = G.paths[iso];
+      const scr = [];
+      for (let ri = 0; ri < g.rings.length; ri += 1) {
+        const cp = clipRing(g.rings[ri], P);
+        if (cp) scr.push(cp);
+      }
+      if (!scr.length) continue;
+      const k = mapFillOf((S.byIso || {})[iso], this.metric);
+      shapes.push({ iso: iso, scr: scr, k: k });
+      const bd = bands[k.nm] || (bands[k.nm] = { path: new Path2D(), k: k });
+      addPath(bd.path, scr, cx, cy, R);
+    }
+    ctx.lineJoin = "round";
+    /* 5a 填色：.42 透明度与平面地图的 fill-opacity 对齐，球体渐变能透上来，陆地不会压成色块 */
+    ctx.globalAlpha = 0.42;
+    Object.keys(bands).forEach((nm) => {
+      ctx.fillStyle = bands[nm].k.f;
+      ctx.fill(bands[nm].path, "evenodd");
+    });
+    ctx.globalAlpha = 1;
+    /* 5b 描边：亮色描边是地图的「霓虹边」，球面上按同一比例压细 */
+    Object.keys(bands).forEach((nm) => {
+      const k = bands[nm].k;
+      ctx.globalAlpha = k.on ? k.so : 0.28;
+      ctx.strokeStyle = k.s;
+      ctx.lineWidth = lwOf(k);
+      ctx.stroke(bands[nm].path);
+    });
+    ctx.globalAlpha = 1;
+    /* 5c 光晕：只给有分档位补一层外发光，拖动或旋转时整条跳过 */
+    if (!fast) {
+      ctx.lineWidth = 2.6;
+      ctx.globalAlpha = 0.085;
+      Object.keys(bands).forEach((nm) => {
+        const k = bands[nm].k;
+        if (!k.on) return;
+        ctx.strokeStyle = k.s;
+        ctx.stroke(bands[nm].path);
+      });
+      ctx.globalAlpha = 1;
+    }
+
+    /* 6. 无面小国的圆点：半径按球体尺寸给，手机上也能点到 */
+    for (let i = 0; i < G.dotList.length; i += 1) {
+      const iso = G.dotList[i];
+      const pr = proj(P, G.dots[iso][0], G.dots[iso][1]);
+      if (pr[2] <= 0.02) continue;
+      const k = mapFillOf((S.byIso || {})[iso], this.metric);
+      const rr = Math.max(2.2, R * 0.0092);
+      ctx.beginPath();
+      ctx.arc(pr[0], pr[1], rr, 0, Math.PI * 2);
+      ctx.globalAlpha = 0.62;
+      ctx.fillStyle = k.s;
+      ctx.fill();
+      ctx.globalAlpha = k.on ? 0.9 : 0.35;
+      ctx.strokeStyle = k.s;
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+
+    /* 7. 悬停：白描边 + 面层提亮，读法与平面地图的 hover 一致（不靠滤镜，靠描边） */
+    const hv = this.hover;
+    if (hv) {
+      for (let i = 0; i < shapes.length; i += 1) {
+        if (shapes[i].iso !== hv) continue;
+        const hp = new Path2D();
+        addPath(hp, shapes[i].scr, cx, cy, R);
+        ctx.globalAlpha = 0.6;
+        ctx.fillStyle = shapes[i].k.f;
+        ctx.fill(hp, "evenodd");
+        ctx.globalAlpha = 0.95;
+        ctx.strokeStyle = "#EAF9FD";
+        ctx.lineWidth = 1.5;
+        ctx.stroke(hp);
+        ctx.globalAlpha = 1;
+        break;
+      }
+    }
+
+    /* 8. 球面高光 + 边缘暗角：让平面填充有体积感，不像贴上去的色块 */
+    if (!fast) {
+      const gh = ctx.createRadialGradient(cx - R * 0.44, cy - R * 0.5, R * 0.02, cx - R * 0.26, cy - R * 0.3, R * 0.95);
+      gh.addColorStop(0, "rgba(255,255,255,0.075)");
+      gh.addColorStop(0.42, "rgba(210,252,244,0.032)");
+      gh.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.fillStyle = gh;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    const g2 = ctx.createRadialGradient(cx - R * 0.34, cy - R * 0.38, R * 0.22, cx, cy, R * 1.1);
+    g2.addColorStop(0, "rgba(255,255,255,0)");
+    g2.addColorStop(0.55, "rgba(0,0,0,0)");
+    g2.addColorStop(1, "rgba(0,6,8,0.52)");
+    ctx.fillStyle = g2;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    /* 9. 球缘受光：双层青绿，与卡片边框 --edge 同色系 */
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(140,243,220,0.30)";
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx, cy, R - 1.7, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(63,217,176,0.13)";
+    ctx.lineWidth = 3.2;
+    ctx.stroke();
+
+    this.paintLabels();
+  };
+
+  /* 把一组裁剪后的环追加进一条 Path2D：按档位合并绘制时用它一次画完同色陆地 */
+  function addPath(p, scr, cx, cy, R) {
+    for (let ri = 0; ri < scr.length; ri += 1) {
+      const cp = scr[ri];
+      p.moveTo(cx + R * cp[0][0], cy - R * cp[0][1]);
+      for (let j = 1; j < cp.length; j += 1) p.lineTo(cx + R * cp[j][0], cy - R * cp[j][1]);
+      p.closePath();
+    }
+  }
+
+  /* 国家标签走页面层：位置每帧按投影重算，字号恒定，不会跟着球一起放大发糊 */
+  Globe.prototype.paintLabels = function () {
+    const box = this.lblBox;
+    const P = this.P;
+    const G = GEO.raw;
+    if (!box || !P || !G) return;
+    if (!this.lblMap) {
+      this.lblMap = {};
+      LAB_ISO.forEach((iso) => {
+        if (!G.labels[iso] || !(S.byIso || {})[iso]) return;
+        const el = document.createElement("span");
+        el.className = "g3-lbl";
+        el.textContent = iso;
+        box.appendChild(el);
+        this.lblMap[iso] = el;
+      });
+    }
+    Object.keys(this.lblMap).forEach((iso) => {
+      const el = this.lblMap[iso];
+      const pr = proj(P, G.labels[iso][0], G.labels[iso][1]);
+      /* 转到背面就淡出：0.16–0.55 的 z 做余晖过渡，不在球缘上突然消失 */
+      const a = pr[2] <= 0.16 ? 0 : Math.min(1, (pr[2] - 0.16) / 0.39);
+      if (a <= 0.02) {
+        if (el.style.opacity !== "0") el.style.opacity = "0";
+        return;
+      }
+      el.style.opacity = a.toFixed(2);
+      el.style.transform = "translate(" + pr[0].toFixed(1) + "px," + pr[1].toFixed(1) + "px) translate(-50%,-50%) scale(" +
+        (0.94 + a * 0.06).toFixed(2) + ")";
+    });
+  };
+
+  /* ── 拾取与提示 ─────────────────────────────────────────────────────── */
+  Globe.prototype.hit = function (mx, my) {
+    const P = this.P;
+    const G = GEO.raw;
+    if (!P || !G) return "";
+    const x = (mx - P.cx) / P.R, y = -(my - P.cy) / P.R;
+    const r2 = x * x + y * y;
+    if (r2 > 1) return "";
+    const z = Math.sqrt(Math.max(0, 1 - r2));
+    const ll = unproject(P, x, y, z);
+    const lon = ll[0], lat = ll[1];
+    /* 小国圆点优先：屏幕上离圆点 9px 内直接命中，免得小岛被旁边的大陆抢走 */
+    for (let i = 0; i < G.dotList.length; i += 1) {
+      const iso = G.dotList[i];
+      const pr = proj(P, G.dots[iso][0], G.dots[iso][1]);
+      if (pr[2] > 0.02) {
+        const dx = pr[0] - mx, dy = pr[1] - my;
+        if (dx * dx + dy * dy <= 81) return iso;
+      }
+    }
+    for (let i = 0; i < G.isoList.length; i += 1) {
+      const iso = G.isoList[i];
+      const g = G.paths[iso];
+      const b = g.bbox;
+      let ok = false;
+      for (let k = -1; k <= 1; k += 1) {
+        const lo = lon + 360 * k;
+        if (lo >= b[0] - 0.2 && lo <= b[2] + 0.2 && lat >= b[1] - 0.2 && lat <= b[3] + 0.2) { ok = true; break; }
+      }
+      if (!ok) continue;
+      for (let ri = 0; ri < g.rings.length; ri += 1) {
+        for (let k = -1; k <= 1; k += 1) {
+          if (inRing(lon + 360 * k, lat, g.rings[ri].pts)) return iso;
+        }
+      }
+    }
+    return "";
+  };
+
+  Globe.prototype.pickAt = function (mx, my, clientX, clientY) {
+    const iso = this.hit(mx, my);
+    if (iso !== this.hover) {
+      this.hover = iso;
+      this.request();
+      if (iso) this.showTip(iso, clientX, clientY);
+      else this.hideTip();
+    } else if (iso) {
+      this.moveTip(clientX, clientY);
+    }
+  };
+
+  Globe.prototype.showTip = function (iso, clientX, clientY) {
+    const tp = document.getElementById("tip");
+    if (!tp) return;
+    const c = (S.byIso || {})[iso];
+    if (!c) {
+      /* 有轮廓但平台没收录（中国这类单列关境、属地、争议区）：说清"未收录、无分值"，
+         不套用属地那段话，免得把一个大国说成小块飞地 */
+      if (this.tipOn !== "!" + iso) {
+        const nm = nameOf(iso);
+        tp.innerHTML = "<b>" + esc(nm) + "</b> <span class='r'>" + esc(iso) + "</span><br><span class='tipw'>" +
+          "该关境不在平台已收录的 190 个关境清单内，暂无分值。平台只对已收录关境算分，" +
+          "不拿区域均值或估计值凑数。</span>";
+        this.tipOn = "!" + iso;
+      }
+    } else if (this.tipOn !== c.country) {
+      const bd = bandOf(c.score);
+      const miss = DKEYS.filter((k) => c.dims[k] == null);
+      let html = "<b>" + esc(c.country) + "</b> <span class='r'>" + esc(S.iso[c.country] || "") + "</span><br>";
+      if (c.score == null) {
+        html += "<span class='tipw'>六维缺 " + miss.map((k) => DIM_SHORT[k] + "（" + k + "）").join("、") +
+          "，未计入综合排名：该维既无规则命中也无指标观测值，平台不拿区域均值或估计值凑数。</span>";
+      } else {
+        html += "综合 <b style='color:" + bd.color + "'>" + num(c.score) + "</b> · <span style='color:" + bd.color + "'>" +
+          bd.name + "</span><br>" +
+          DKEYS.map((k) => "<i class='tk'>" + DIM_SHORT[k] + " " + k + "</i> <b style='color:" + bandOf(c.dims[k]).color +
+            "'>" + num(c.dims[k]) + "</b>").join(" · ");
+      }
+      tp.innerHTML = html;
+      this.tipOn = c.country;
+    }
+    this.moveTip(clientX, clientY);
+    tp.classList.add("on");
+  };
+
+  Globe.prototype.moveTip = function (clientX, clientY) {
+    const tp = document.getElementById("tip");
+    if (!tp) return;
+    tp.style.transform = "translate(" + (clientX + 14) + "px," + (clientY + 14) + "px)";
+  };
+
+  Globe.prototype.hideTip = function () {
+    const tp = document.getElementById("tip");
+    if (tp) tp.classList.remove("on");
+    this.tipOn = "";
+  };
+
+  /* ── 帧循环 ─────────────────────────────────────────────────────────── */
+  Globe.prototype.request = function () {
+    this.dirty = true;
+    if (this.alive && !this.raf) this.raf = requestAnimationFrame(this.loop);
+  };
+
+  Globe.prototype.stop = function () {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = 0;
+  };
+
+  Globe.prototype.destroy = function () {
+    this.alive = false;
+    this.stop();
+    if (this.pickRaf) cancelAnimationFrame(this.pickRaf);
+    if (this.ro) this.ro.disconnect();
+    if (this.onVis) document.removeEventListener("visibilitychange", this.onVis);
+    this.hideTip();
+    if (this.stage && this.stage.parentNode) this.stage.parentNode.removeChild(this.stage);
+    this.stage = null;
+  };
+
+  Globe.prototype.loop = function (ts) {
+    this.raf = 0;
+    if (!this.alive) return;
+    if (document.hidden) return;
+    if (!this.stage || !this.stage.isConnected) this.ensure();
+    const dt = Math.min(64, Math.max(1, ts - (this.ts || ts)));
+    this.ts = ts;
+    let more = false;
+
+    if (this.anim) {
+      const a = this.anim;
+      this.lon += ((((a.lon - this.lon + 540) % 360) - 180)) * a.k;
+      this.lat += (a.lat - this.lat) * a.k;
+      this.zoom += (a.zoom - this.zoom) * a.k;
+      this.dirty = true;
+      if (Math.abs(this.lon - a.lon) < 0.2 && Math.abs(this.lat - a.lat) < 0.2 && Math.abs(this.zoom - a.zoom) < 0.004) {
+        this.lon = a.lon;
+        this.lat = a.lat;
+        this.zoom = a.zoom;
+        this.anim = null;
+      }
+      more = true;
+    } else if (this.inertia) {
+      const k = 58 / (this.P ? this.P.R : 100);
+      this.lon -= this.inertia.vx * k * 0.35;
+      this.lat = Math.max(-82, Math.min(82, this.lat + this.inertia.vy * k * 0.35));
+      this.inertia.vx *= 0.90;
+      this.inertia.vy *= 0.90;
+      if (Math.abs(this.inertia.vx) + Math.abs(this.inertia.vy) < 0.22) this.inertia = null;
+      this.dirty = true;
+      more = true;
+    } else if (this.spin && !this.drag) {
+      /* 自动旋转：6 度/秒，看得出在转，又不至于让人追不上国家。默认关闭，用户点了才转 */
+      this.lon += 6 * dt / 1000;
+      this.dirty = true;
+      more = true;
+    }
+
+    if (this.dirty) {
+      this.dirty = false;
+      this.paint();
+    }
+    if (more) this.raf = requestAnimationFrame(this.loop);
+  };
+
+  /* ── 切换按钮 ──────────────────────────────────────────────────────────
+     平面 / 3D 两段式胶囊：滑块弹簧式滑过去，3D 那侧一颗青点常亮呼吸；
+     首次进页时整枚控件做两下轻微放大 + 外发光，明确告诉用户这里能点。
+     键盘也能用（Tab 到胶囊上按回车切换）。 */
+  function buildToggle(ctrl) {
+    const el = document.createElement("div");
+    el.className = "g3-tog attn";
+    el.setAttribute("role", "tablist");
+    el.setAttribute("aria-label", "地图视图切换");
+    el.innerHTML =
+      '<span class="g3-thumb"></span>' +
+      '<button type="button" class="g3-tog-b" data-mode="flat" role="tab">平面</button>' +
+      '<button type="button" class="g3-tog-b" data-mode="globe" role="tab"><i class="g3-dot"></i>3D</button>';
+    const bf = el.querySelector('[data-mode="flat"]');
+    const bg = el.querySelector('[data-mode="globe"]');
+    const thumb = el.querySelector(".g3-thumb");
+    let mode = "flat";
+
+    const layout = () => {
+      const w = bf.offsetWidth;
+      thumb.style.width = w + "px";
+      thumb.style.transform = mode === "globe" ? "translateX(" + w + "px)" : "translateX(0)";
+    };
+
+    const set = (m, silent) => {
+      if (m !== "flat" && m !== "globe") return;
+      const changed = m !== mode;
+      mode = m;
+      el.dataset.mode = m;
+      bf.dataset.on = m === "flat" ? "1" : "0";
+      bg.dataset.on = m === "globe" ? "1" : "0";
+      bf.setAttribute("aria-selected", m === "flat" ? "true" : "false");
+      bg.setAttribute("aria-selected", m === "globe" ? "true" : "false");
+      layout();
+      if (changed && !silent) ctrl.apply(m);
+    };
+
+    bf.addEventListener("click", (e) => { e.stopPropagation(); set("flat"); });
+    bg.addEventListener("click", (e) => { e.stopPropagation(); set("globe"); });
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        set(mode === "flat" ? "globe" : "flat");
+      }
+    });
+
+    requestAnimationFrame(layout);
+    setTimeout(() => el.classList.remove("attn"), 3600);
+    ctrl.toggle = el;
+    ctrl.setMode = set;
+    return el;
+  }
+
+  /* ── 对外接口 ─────────────────────────────────────────────────────────── */
+  const MODES = {};
+
+  function attach(cfg) {
+    const host = cfg.host;
+    if (!host) return null;
+    const key = cfg.key || "map";
+    const prevMode = (MODES[key] && MODES[key].mode) || "flat";
+    const old = MODES[key];
+    /* 同一张卡被整页重画时，旧实例先拆掉，避免两层画布叠在一起 */
+    if (old && old.globe) old.globe.destroy();
+    MODES[key] = null;
+
+    const flat = cfg.flat || host.querySelector("svg.map-svg");
+    const globe = new Globe(host, {
+      key: key,
+      metric: cfg.metric || "score",
+      /* 卡片头本来就有 .nh 说明文字的（首页），3D 时已经改写成 3D 的操作说明，
+         球面里就不要再重复一行；地图页头部没有 .nh，才在球面上补一行小字 */
+      hint: !(cfg.head && cfg.head.querySelector(".nh")),
+    });
+    const ctrl = { key: key, host: host, globe: globe, mode: "flat", flat: flat };
+
+    /* 平面地图的国家标签每帧都会按平面投影重排，3D 时整层收起（用 CSS !important 兜底，
+       这里只负责切换 data 属性与还原），所以不缓存节点，每次现查 */
+    const lblsOf = () => host.querySelector(".map-lbls");
+
+    ctrl.apply = (m) => {
+      ctrl.mode = m;
+      MODES[key] = ctrl;
+      const nh = cfg.head && cfg.head.querySelector(".nh");
+      if (m === "globe") {
+        host.dataset.g3 = "3d";
+        const lb = lblsOf();
+        if (lb) lb.style.display = "none";
+        if (nh) {
+          if (!ctrl.nh) ctrl.nh = nh.textContent;
+          nh.textContent = "拖动旋转 · 滚轮缩放 · 双击复位 · 点击国家进国别页";
+        }
+        loadGeo().then(() => {
+          if (ctrl.mode !== "globe") return;
+          if (!globe.stage || !globe.stage.isConnected) globe.mount();
+          else globe.resize();
+          globe.paint();
+        }).catch(() => {
+          /* 几何取不到就把用户退回平面地图，并留一句实话，不留一张空球 */
+          if (ctrl.setMode) ctrl.setMode("flat", true);
+          ctrl.apply("flat");
+          if (cfg.head) {
+            const h = cfg.head.querySelector(".nh");
+            if (h) h.textContent = "球面几何未能载入，已退回平面地图";
+          }
+        });
+      } else {
+        host.dataset.g3 = "flat";
+        const lb = lblsOf();
+        if (lb) lb.style.display = "";
+        globe.destroy();
+        if (nh && ctrl.nh) nh.textContent = ctrl.nh;
+        if (typeof refreshMapLabels === "function") requestAnimationFrame(refreshMapLabels);
+      }
+    };
+
+    const tog = buildToggle(ctrl);
+    if (cfg.head) {
+      if (cfg.before && cfg.before.parentNode === cfg.head) cfg.head.insertBefore(tog, cfg.before);
+      else cfg.head.appendChild(tog);
+    }
+
+    /* 按记忆恢复上次视图，默认平面 */
+    ctrl.mode = prevMode === "globe" ? "globe" : "flat";
+    ctrl.setMode(ctrl.mode, true);
+    ctrl.apply(ctrl.mode);
+
+    /* 维度胶囊换色：等 app.js 自己的处理器跑完再读当前选中的那一枚，
+       球面与平面地图、图例、分档统计永远同一时刻同步 */
+    if (cfg.pills) {
+      cfg.pills.addEventListener("click", () => {
+        requestAnimationFrame(() => {
+          const on = cfg.pills.querySelector(".pill.on");
+          globe.metric = on ? on.dataset.m : "score";
+          if (globe.alive) globe.request();
+        });
+      });
+    }
+    ctrl.setMetric = (m) => { globe.metric = m; if (globe.alive) globe.request(); };
+    return ctrl;
+  }
+
+  /* fillPaths() 会整块替换 .map-wrap 的 innerHTML，把球面舞台一起清掉。
+     这里按当前视图原地重建：DOM 已换、状态（经纬度、缩放、维度）全部保留。 */
+  function refresh() {
+    Object.keys(MODES).forEach((key) => {
+      const c = MODES[key];
+      if (!c || c.mode !== "globe" || !c.host) return;
+      const lbls = c.host.querySelector(".map-lbls");
+      if (lbls) lbls.style.display = "none";
+      if (c.host.querySelector(".g3-stage")) return;
+      if (c.globe) {
+        c.globe.stage = null;
+        c.globe.mount();
+        c.globe.paint();
+      }
+    });
+  }
+
+  /* 拾取自检：给自动化测试用，按画框内的相对位置问「这一点压着哪个国家」。
+     返回 "国名|ISO"，海面返回空串，视图不存在返回 null。 */
+  function probe(key, fx, fy) {
+    const c = MODES[key];
+    if (!c || !c.globe || !c.globe.P) return null;
+    const g = c.globe;
+    const iso = g.hit(g.w * fx, g.h * fy);
+    return iso ? nameOf(iso) + "|" + iso : "";
+  }
+
+  window.Globe3D = { attach: attach, refresh: refresh, probe: probe, geoUrl: GEO_URL };
+})();

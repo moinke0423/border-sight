@@ -1,0 +1,238 @@
+/* 关境之间 · BORDER SIGHT —— 3D 地球视图样式
+   ---------------------------------------------------------------------------
+   全部选择器带 .g3- 前缀或挂在 .g3-stage 之下，避免与站点既有的
+   .map-wrap / .mlbl / .legend / .card-h / .pill 撞车。
+   配色只取站点令牌：--cy / --cy-hi / --txt / --dim / --mute / --line，外加五档色，
+   不引入新的蓝紫系，球面看起来才像这张卡自己长出来的，而非贴上去的一块。 */
+
+/* ── 视图切换胶囊（放在卡片标题行右端） ── */
+.g3-tog {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 22px;
+  padding: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .012));
+  border: 1px solid rgba(140, 243, 220, .20);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 1px 8px rgba(0, 0, 0, .30);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+  transition: border-color .22s var(--ease), box-shadow .22s var(--ease);
+}
+.g3-tog:hover { border-color: rgba(140, 243, 220, .40); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 12px rgba(63, 217, 176, .14); }
+.g3-tog:focus-visible { outline: 2px solid rgba(140, 243, 220, .55); outline-offset: 2px; }
+
+.g3-thumb {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 44px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(63, 217, 176, .46), rgba(63, 217, 176, .14));
+  border: 1px solid rgba(140, 243, 220, .52);
+  box-shadow: 0 0 10px rgba(63, 217, 176, .32), inset 0 1px 0 rgba(255, 255, 255, .20);
+  transition: transform .34s cubic-bezier(.34, 1.42, .64, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+.g3-tog[data-mode="globe"] .g3-thumb {
+  background: linear-gradient(180deg, rgba(124, 253, 230, .52), rgba(63, 217, 176, .20));
+  box-shadow: 0 0 13px rgba(124, 253, 230, .40), inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+
+.g3-tog-b {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--dim);
+  font: 700 9.6px/18px var(--sans);
+  letter-spacing: .9px;
+  white-space: nowrap;
+  transition: color .2s var(--ease), text-shadow .2s var(--ease);
+}
+.g3-tog-b[data-on="1"] { color: #EAFBF6; text-shadow: 0 0 8px rgba(124, 253, 230, .35); }
+.g3-tog-b:focus-visible { outline: none; }
+
+.g3-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: #8CF3DC;
+  vertical-align: 1px;
+  animation: g3-breathe 2.6s ease-in-out infinite;
+}
+
+@keyframes g3-breathe {
+  0%, 100% { opacity: .5; box-shadow: 0 0 4px rgba(140, 243, 220, .45); }
+  50% { opacity: 1; box-shadow: 0 0 9px rgba(140, 243, 220, .95); }
+}
+
+/* 首次进页：整枚控件两下轻微放大 + 外发光，明确告诉用户这里能点 */
+.g3-tog.attn { animation: g3-attn 1.7s ease-in-out 2; }
+@keyframes g3-attn {
+  0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 0 rgba(63, 217, 176, 0); }
+  32% { transform: scale(1.035); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 0 3px rgba(63, 217, 176, .14), 0 0 16px rgba(63, 217, 176, .30); }
+  64% { transform: scale(1.008); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px rgba(63, 217, 176, .10); }
+}
+
+/* ── 球面舞台：叠在平面地图之上，同一块画框 ── */
+.g3-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 34%, rgba(12, 33, 36, .92), rgba(4, 7, 10, .96));
+}
+.g3-stage.in { animation: g3-in .38s cubic-bezier(.22, .9, .3, 1) both; }
+@keyframes g3-in {
+  from { opacity: 0; transform: scale(.965); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.g3-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.g3-canvas:active { cursor: grabbing; }
+
+/* 国家标签：与平面地图的 .mlbl 同一套读法，球面上收小一号 */
+.g3-lbls { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.g3-lbl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5.4px 1px 7.4px;
+  border-radius: 999px;
+  background: rgba(6, 16, 14, .90);
+  border: 1px solid rgba(158, 235, 218, .26);
+  box-shadow: 0 1px 5px rgba(0, 0, 0, .40);
+  color: #EAFBF6;
+  font-size: 8.4px;
+  font-weight: 800;
+  letter-spacing: .4px;
+  line-height: 1.45;
+  white-space: nowrap;
+  will-change: transform, opacity;
+  transition: opacity .12s linear;
+}
+.g3-lbl::before {
+  content: "";
+  position: absolute;
+  left: 3.2px;
+  width: 2.2px;
+  height: 2.2px;
+  border-radius: 50%;
+  background: #B8FFF0;
+  box-shadow: 0 0 0 1.1px rgba(184, 255, 240, .20), 0 0 4px rgba(184, 255, 240, .42);
+}
+
+/* 操作提示：与卡片头的说明文字同色，不抢画面；统一放左上角，
+   避开底部图例（首页卡片的分档图例是压在画框底部的） */
+.g3-hint {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  z-index: 2;
+  font-size: 10px;
+  letter-spacing: .3px;
+  color: rgba(147, 179, 174, .82);
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .55);
+}
+
+/* 两枚微控件：半透明胶囊，悬停才点亮，不喧宾夺主；同样走右上角 */
+.g3-chips {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-end;
+}
+.g3-chip {
+  appearance: none;
+  height: 21px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 243, 220, .18);
+  background: rgba(6, 16, 18, .72);
+  color: rgba(180, 214, 208, .86);
+  font: 700 9.4px/19px var(--sans);
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: border-color .18s var(--ease), color .18s var(--ease), background .18s var(--ease), box-shadow .18s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.g3-chip:hover {
+  border-color: rgba(140, 243, 220, .46);
+  color: #EAFBF6;
+  background: rgba(10, 26, 28, .86);
+  box-shadow: 0 0 10px rgba(63, 217, 176, .16);
+}
+.g3-chip.on {
+  border-color: rgba(140, 243, 220, .58);
+  color: #EAFBF6;
+  background: linear-gradient(180deg, rgba(63, 217, 176, .26), rgba(63, 217, 176, .10));
+  box-shadow: 0 0 11px rgba(63, 217, 176, .26), inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+
+/* ── 切到 3D 时画框高度不动：球面直接铺满平面地图原来的框，
+      切换时卡片不跳高不跳矮；手机端下面单独抬高一点，否则球压得太扁 ── */
+
+/* 平面地图的两层（海面底图 / 国别填充）在 3D 时彻底退到后面，
+   否则半透明的球面会把平面地图的轮廓透出来，像两幅地图叠在一起；
+   平面地图的国家标签同理整层收起（标签是页面层元素，会盖在球面之上） */
+.map-wrap[data-g3="3d"] .map-bg,
+.map-wrap[data-g3="3d"] .map-svg { opacity: 0; transition: opacity .18s var(--ease); }
+.map-wrap[data-g3="3d"] .map-lbls { display: none !important; }
+
+/* ── 手机 / 平板 ── */
+@media (max-width: 1180px) {
+  .g3-hint { font-size: 9.5px; left: 10px; top: 9px; }
+}
+
+@media (max-width: 860px) {
+  /* 手机卡片头会折行：切换胶囊自己占一行靠右，不与维度胶囊抢位置 */
+  #v-map .card-h .g3-tog { margin-left: auto; }
+  .g3-tog { height: 24px; }
+  .g3-tog-b { height: 20px; line-height: 20px; }
+  .g3-thumb { height: 20px; }
+  .g3-hint { display: none; }
+  .g3-chips { right: 8px; top: 8px; gap: 4px; }
+  .g3-chip { height: 19px; padding: 0 8px; font-size: 9px; line-height: 17px; }
+  .g3-lbl { font-size: 7.6px; padding: 1px 4.6px 1px 6.6px; }
+  #v-map #bigMap[data-g3="3d"] { height: 258px !important; }
+  #v-overview #ovMap[data-g3="3d"] { height: 236px; }
+}
+
+@media (max-width: 480px) {
+  .g3-tog-b { width: 40px; }
+  .g3-thumb { width: 40px; }
+}
+
+/* 尊重系统「减少动态效果」：入场、呼吸、提示动画全部停掉，只留静态色 */
+@media (prefers-reduced-motion: reduce) {
+  .g3-stage.in, .g3-tog.attn, .g3-dot, .g3-thumb { animation: none !important; transition: none !important; }
+}
