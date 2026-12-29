@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-29T03:02:58+0000",
+ "probed_at": "2026-12-29T03:17:18+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://cn.bing.com/search?q=301%20%E5%BC%BA%E8%BF%AB%E5%8A%B3%E5%8A%A8%E5%85%B3%E7%A8%8E",
@@ -1524,13 +1524,25 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.normattiva.it"
+  },
+  "http://www.bsti.gov.bd/": {
+   "url": "https://cn.bing.com/search?q=%E8%BF%9B%E5%8F%A3%E6%94%BF%E7%AD%96%E4%BB%A4%E4%B8%8E%20BSTI%20%E5%BC%BA%E5%88%B6%E8%AE%A4%E8%AF%81",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.bsti.gov.bd"
+  },
+  "https://cpa.gov.om/Documents/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83%20%D9%88%D8%A7%D9%84%D9%84%D8%A2%D8%A6%D8%AD%D8%A9%20E2.pdf": {
+   "url": "https://cn.bing.com/search?q=%E9%98%BF%E6%9B%BC%E3%80%8A%E6%B6%88%E8%B4%B9%E8%80%85%E4%BF%9D%E6%8A%A4%E6%B3%95%E3%80%8BRoyal%20Decree%2066%2F2014%20%E4%B8%8E%E5%AE%9E%E6%96%BD%E7%BB%86%E5%88%99%2077%2F2017",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "cpa.gov.om"
   }
  },
  "stats": {
   "total_urls": 607,
-  "bad": 254,
+  "bad": 256,
   "eping": 0,
-  "other": 254
+  "other": 256
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
 }

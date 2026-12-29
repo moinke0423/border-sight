@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T11:01:43+0800",
+ "generated_at": "2026-12-29T11:16:12+0800",
  "count": 154,
  "items": [
   {
@@ -319,16 +319,93 @@
   },
   {
    "day": "2026-12-29",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
+   "title": "Click Here to View Details",
+   "reason": "no_title:标题为泛链接或空标题"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/Advertisement_Hyd.pdf",
+   "title": "Click Here to View Details",
+   "reason": "empty_body:6"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/dgftprod/35cb697b-1e6f-4f20-a1dd-6dbe0b90758f/Trade%20Notice%2007%20PAN%20Validation%20Services.pdf",
+   "title": "Click here to view the Trade Notice.",
+   "reason": "no_title:标题为泛链接或空标题"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
+   "title": "Import of Pets",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021D1182-20261111",
-   "title": "Commission Implementing Decision (EU) 2021/1182 of 16 July 2021 on the harmonised standards for medical devices drafted in support of Regulation (EU) 2017/745 of the European Parliament and of the Council",
+   "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
+   "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02009L0065-20270416",
+   "title": "Directive 2009/65/EC of the European Parliament and of the Council of 13 July 2009 on the coordination of laws, regulations and administrative provisions relating to undertakings for collective investment in transferable",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02018D0485-20261104",
+   "title": "Council Implementing Decision (EU) 2018/485 of 19 March 2018 authorising Denmark to apply a special measure derogating from Article 75 of Directive 2006/112/EC on the common system of value added tax",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021R0404-20261221",
+   "title": "Commission Implementing Regulation (EU) 2021/404 of 24 March 2021 laying down the lists of third countries, territories or zones thereof from which the entry into the Union of animals, germinal products and products of a",
    "reason": "out_of_scope:命中硬排除题材"
   },
   {
    "day": "2026-12-29",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26949",
-   "title": "Resolución 3C0/38491/2026, de 15 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Científicos Superiores de la Defensa.",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02023D0740-20280314",
+   "title": "Commission Implementing Decision (EU) 2023/740 of 4 April 2023 on harmonised standards for toys drafted in support of Directive 2009/48/EC of the European Parliament and of the Council",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D1641-20261105",
+   "title": "Council Implementing Decision (EU) 2024/1641 of 24 May 2024 authorising Romania to apply special measures derogating from Article 26(1), point (a), and Article 168 of Directive 2006/112/EC on the common system of value a",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
+   "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02008R1333-20270427",
+   "title": "Regulation (EC) No 1333/2008 of the European Parliament and of the Council of 16 December 2008 on food additives (Text with EEA relevance)",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-29",
+   "src": "ZA_GOV",
+   "url": "https://www.gov.za/contact-your-government",
+   "title": "Contact your government",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
@@ -382,34 +459,6 @@
   },
   {
    "day": "2026-12-29",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
-   "title": "Click Here to View Details",
-   "reason": "no_title:标题为泛链接或空标题"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/Advertisement_Hyd.pdf",
-   "title": "Click Here to View Details",
-   "reason": "empty_body:6"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/dgftprod/35cb697b-1e6f-4f20-a1dd-6dbe0b90758f/Trade%20Notice%2007%20PAN%20Validation%20Services.pdf",
-   "title": "Click here to view the Trade Notice.",
-   "reason": "no_title:标题为泛链接或空标题"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
-   "title": "Import of Pets",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
    "src": "CN_MOF",
    "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007458.htm",
    "title": "《中华人民共和国进出口税则（2027）》发布",
@@ -453,48 +502,6 @@
   {
    "day": "2026-12-29",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
-   "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02009L0065-20270416",
-   "title": "Directive 2009/65/EC of the European Parliament and of the Council of 13 July 2009 on the coordination of laws, regulations and administrative provisions relating to undertakings for collective investment in transferable",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02018D0485-20261104",
-   "title": "Council Implementing Decision (EU) 2018/485 of 19 March 2018 authorising Denmark to apply a special measure derogating from Article 75 of Directive 2006/112/EC on the common system of value added tax",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021R0404-20261221",
-   "title": "Commission Implementing Regulation (EU) 2021/404 of 24 March 2021 laying down the lists of third countries, territories or zones thereof from which the entry into the Union of animals, germinal products and products of a",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02023D0740-20280314",
-   "title": "Commission Implementing Decision (EU) 2023/740 of 4 April 2023 on harmonised standards for toys drafted in support of Directive 2009/48/EC of the European Parliament and of the Council",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D1641-20261105",
-   "title": "Council Implementing Decision (EU) 2024/1641 of 24 May 2024 authorising Romania to apply special measures derogating from Article 26(1), point (a), and Article 168 of Directive 2006/112/EC on the common system of value a",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02015R0063-20270101",
    "title": "Commission Delegated Regulation (EU) 2015/63 of 21 October 2014 supplementing Directive 2014/59/EU of the European Parliament and of the Council with regard to ex ante contributions to resolution financing arrangements",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
@@ -523,8 +530,8 @@
   {
    "day": "2026-12-29",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
-   "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
+   "url": "https://publications.europa.eu/resource/celex/02021D1182-20261111",
+   "title": "Commission Implementing Decision (EU) 2021/1182 of 16 July 2021 on the harmonised standards for medical devices drafted in support of Regulation (EU) 2017/745 of the European Parliament and of the Council",
    "reason": "out_of_scope:命中硬排除题材"
   },
   {
@@ -579,22 +586,15 @@
   {
    "day": "2026-12-29",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02008R1333-20270427",
-   "title": "Regulation (EC) No 1333/2008 of the European Parliament and of the Council of 16 December 2008 on food additives (Text with EEA relevance)",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-29",
-   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02013R1308-20300319",
    "title": "Regulation (EU) No 1308/2013 of the European Parliament and of the Council of 17 December 2013 establishing a common organisation of the markets in agricultural products and repealing Council Regulations (EEC) No 922/72,",
    "reason": "out_of_scope:命中硬排除题材"
   },
   {
    "day": "2026-12-29",
-   "src": "ZA_GOV",
-   "url": "https://www.gov.za/contact-your-government",
-   "title": "Contact your government",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-26949",
+   "title": "Resolución 3C0/38491/2026, de 15 de diciembre, de la Subsecretaría, por la que se convoca proceso selectivo para ingreso, por el sistema general de acceso libre, en la Escala de Científicos Superiores de la Defensa.",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
