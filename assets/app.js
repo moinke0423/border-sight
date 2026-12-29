@@ -270,9 +270,9 @@ function patchMovesCard() {
   const dlt = el.querySelector(".kpi-delta b");
   const tip = el.querySelector(".kpi-delta");
   if (num) num.textContent = moves;
-  if (sub) sub.textContent = "新生效 " + cntW + " · 通报入库 " + cntN;
+  if (sub) sub.textContent = "新生效 " + cntW + " · 通报/公报入库 " + cntN;
   if (dlt) dlt.textContent = "+" + moves;
-  if (tip) tip.setAttribute("title", "近 7 日窗口内新增：新生效 " + cntW + " 条 + 通报入库 " + cntN + " 条");
+  if (tip) tip.setAttribute("title", "近 7 日窗口内新增：新生效 " + cntW + " 条 + 通报/公报入库 " + cntN + " 条");
   const ew = document.getElementById("effWeek");
   if (ew) ew.textContent = moves;
 }
@@ -1062,7 +1062,7 @@ function effMeta(cnt, chg, weekN) {
      不写「入档 N」，也不写分发区间与规则总数——那些是抓取过程量，不是用户要看的结果。 */
   const TODAY = new Date().toLocaleDateString("sv-SE");
   const from = new Date(Date.now() - 6 * 864e5).toLocaleDateString("sv-SE");
-  /* 与第 4 张 KPI 卡同一口径（近 7 日新生效 + 通报入库），由调用方直接传入，
+  /* 与第 4 张 KPI 卡同一口径（近 7 日新生效 + 通报/公报入库），由调用方直接传入，
      避免这里再算一遍算出 0 与「本周异动 10 条」自相矛盾。 */
   const week = weekN != null ? weekN : ((S.rules && S.rules.rules) || []).filter((r) => {
     const d = String((r.auto ? r.distributed : (r.effective_from || r.distributed)) || "").slice(0, 10);
@@ -1132,7 +1132,13 @@ function renderOverview() {
   const cntP = effRowsAll.filter((r) => dOf(r.effective_from) >= pvA && dOf(r.effective_from) <= pvB).length;
   /* WTO 通报单列：通报日是「分发日」，不是生效日，不能混进「新生效」那一格 */
   const epRows = S.rules.rules.filter((r) => r.auto);
-  const cntN = epRows.filter((r) => dOf(r.distributed) >= wnA && dOf(r.distributed) <= wnB).length;
+  /* 自动条目化的日期口径：WTO 通报看分发日，联邦公报看发布日（没有 distributed 时回落 published）。
+     只看 distributed 会让公报入库的条目永远落不进窗口，「本周新增」就长期是 0。 */
+  const autoDay = (r) => (r.distributed || r.published || r.effective_from || "");
+  const cntN = epRows.filter((r) => {
+    const d = autoDay(r);
+    return d && dOf(d) >= wnA && dOf(d) <= wnB;
+  }).length;
   const frN = (S.frw && S.frw.count) || 0;
   const moves = cntW + cntN;
   const moveDelta = moves - cntP;
@@ -1192,15 +1198,15 @@ function renderOverview() {
           '<div class="kpi-side">' + sparkline(hasSeries("complete") ? ser("complete") : [idx.n_scored, idx.n_scored], "#C9A6FF") + '</div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
-      /* 本周新增就是这张卡本身的窗口值：近 7 日新生效 + 通报入库。
+      /* 本周新增就是这张卡本身的窗口值：近 7 日新生效 + 通报/公报入库。
          以前拿它去和 7 天前的快照相减，可 history 里的 moves 是滚动窗口值（不是累积量），
          相减没有意义，还会出现「本周异动 10 条、本周新增 +0」的自相矛盾。 */
       '<div class="card kpi k4"><div class="kpi-lab">本周异动 <span class="badge b4">' + esc(chgDay) + '</span>' +
         '<span class="sp"></span><span class="kpi-delta" title="近 7 日窗口内新增：新生效 ' + cntW +
-        ' 条 + 通报入库 ' + cntN + ' 条"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
+        ' 条 + 通报/公报入库 ' + cntN + ' 条"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d">新生效 ' + cntW + ' · 通报入库 ' + cntN + '</div></div>' +
+          '<div class="kpi-d">新生效 ' + cntW + ' · 通报/公报入库 ' + cntN + '</div></div>' +
           '<div class="kpi-side">' + sparkline(hasSeries("moves") ? ser("moves") : [moves, moves], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
