@@ -2494,9 +2494,14 @@ b, strong { font-weight: 600; }
 /* v5.52 顶部平台名：行内副标题放大一档，与左侧主标同高 */
 /* v5.69 副标题再收小一点（16→15px），与主标视觉重量拉平，避免压过「关境之间」 */
 /* v5.72 只在宽屏放大；≤1520 沿用上文的 11px，否则中窄屏顶栏会被副标题挤到两侧裁切 */
-/* v5.78 宽屏再上调 1px（15→16px）：行盒仍 1em、由 align-items:center 居中，中线不跑偏 */
+/* v5.78 宽屏 16px；v5.79 提到 17px（1px 的差别肉眼吃不出来，等于没改），
+   字距同时收到 1.4px 把多出来的宽度压回去一半；行盒仍 1em、align-items:center 居中，中线不跑偏。
+   1440–1520 加一档 16px：这一档右边到「快照/源正常」还有 130px 余量，不至于挤。 */
 @media (min-width: 1521px) {
-  .top-brand .sub { font-size: 16px; letter-spacing: 1.6px; }
+  .top-brand .sub { font-size: 17px; letter-spacing: 1.4px; }
+}
+@media (min-width: 1440px) and (max-width: 1520px) {
+  .top-brand .sub { font-size: 16px; letter-spacing: 1.1px; }
 }
 .radar-legend .rl-i { grid-template-columns: 74px minmax(62px, 1fr) 34px; column-gap: 7px; }
 .radar-legend .rl-n { font-size: 10.5px; line-height: 1.15; }
