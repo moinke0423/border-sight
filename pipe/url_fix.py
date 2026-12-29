@@ -112,10 +112,35 @@ def keyword_of(info):
     return t[:48]
 
 
+def official_map():
+    """外部核验过的「官方原文可直开页」，优先于站内检索。
+
+    WorkBuddy 第 3 批 145 条实测「境内 GET 200 且正文 ≥200 字」的官方直链，
+    落在 data/url_official.json。用户点「原文」时要看到该条内容本身，
+    检索页只能兜底，不能占位。
+    """
+    p = DATA / "url_official.json"
+    if not p.exists():
+        return {}
+    try:
+        return load(p).get("map", {}) or {}
+    except Exception:
+        return {}
+
+
 def build_fix(bad, meta):
     fix = {}
-    ep = other = 0
+    ep = other = off_hit = 0
+    offm = official_map()
     for u, info in bad.items():
+        off = offm.get(u)
+        if off and off.get("url"):
+            fix[u] = {"url": off["url"], "kind": off.get("kind") or "official",
+                      "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
+                      "dom": re.sub(r"^https?://([^/]+).*", r"\1", u)}
+            other += 1
+            off_hit += 1
+            continue
         if u.startswith(EPING_DETAIL):
             sym = symbol_of(u, info)
             if sym:
@@ -132,7 +157,7 @@ def build_fix(bad, meta):
                   "kind": "search", "why": "站点境内不可达或 403，改检索该条文号/标题",
                   "dom": dom}
         other += 1
-    return fix, ep, other
+    return fix, ep, other, off_hit
 
 
 def main():
@@ -151,7 +176,7 @@ def main():
         print("探测完成：异常 %d / %d" % (len(bad), len(meta)))
         cnt = collections.Counter(str(v) for v in res.values())
         print("状态分布:", dict(cnt))
-        fix, ep, other = build_fix(bad, meta)
+        fix, ep, other, off_hit = build_fix(bad, meta)
         # 探明可打开的老映射要撤掉，避免把已恢复的原文继续指到检索页
         for u in list(old.get("map", {})):
             if u not in bad:
@@ -168,7 +193,7 @@ def main():
                     if c not in OK:
                         newbad[u] = meta[u]
         if newbad:
-            f2, e2, o2 = build_fix(newbad, meta)
+            f2, e2, o2, off_hit = build_fix(newbad, meta)
             fix.update(f2)
             print("新增坏链 %d 条已补映射" % len(f2))
         # 已映射但源头已恢复的不动（下一轮 --probe 统一校正）
@@ -179,7 +204,9 @@ def main():
     out = {
         "probed_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "map": fix,
-        "stats": {"total_urls": len(meta), "bad": len(fix), "eping": ep, "other": other},
+        "stats": {"total_urls": len(meta), "bad": len(fix), "eping": ep, "other": other,
+                  "official": off_hit if do_probe or newbad else sum(
+                      1 for v in fix.values() if v.get("kind") in ("official", "doc", "mirror"))},
         "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链",
     }
     io.open(str(OUT), "w", encoding="utf-8", newline="").write(

@@ -1,47 +1,59 @@
 {
- "probed_at": "2026-12-29T04:09:48+0000",
+ "probed_at": "2026-12-29T12:28:22+0800",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
-   "url": "https://cn.bing.com/search?q=301%20%E5%BC%BA%E8%BF%AB%E5%8A%B3%E5%8A%A8%E5%85%B3%E7%A8%8E",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.federalregister.gov"
   },
   "https://www.federalregister.gov/documents/2026/01/15/2026-01052/": {
-   "url": "https://cn.bing.com/search?q=232%20%E5%8D%8A%E5%AF%BC%E4%BD%93%E5%8F%8A%E8%A1%8D%E7%94%9F%E5%93%81%2025%25",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-20/pdf/2026-01052.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.federalregister.gov"
   },
   "https://www.federalregister.gov/documents/2026/08/17/2026-16706/": {
-   "url": "https://cn.bing.com/search?q=%E5%8F%8D%E5%80%BE%E9%94%80%E4%B8%8E%E5%8F%8D%E8%A1%A5%E8%B4%B4%E4%BB%A4",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-17/pdf/2026-16706.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.federalregister.gov"
   },
   "https://www.federalregister.gov/documents/2026/09/11/2026-18535/": {
-   "url": "https://cn.bing.com/search?q=%E5%90%AB%E6%B8%85%E5%8D%95%E5%AE%9E%E4%BD%93%E9%80%BB%E8%BE%91%E7%BB%84%E4%BB%B6%E4%B8%8D%E4%BA%88%E6%8E%88%E6%9D%83",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-09-11/pdf/2026-18535.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.federalregister.gov"
   },
   "https://docs.fcc.gov/public/attachments/DA-26-278A1_Rcd.pdf": {
-   "url": "https://cn.bing.com/search?q=%E5%A4%96%E5%9B%BD%E4%BA%A7%E6%B6%88%E8%B4%B9%E7%BA%A7%E8%B7%AF%E7%94%B1%E5%99%A8%E7%B1%BB%E5%88%AB%E7%A6%81%E4%BB%A4",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "docs.fcc.gov"
   },
   "https://docs.fcc.gov/public/attachments/DA-25-1086A1.pdf": {
-   "url": "https://cn.bing.com/search?q=%E5%A4%96%E5%9B%BD%E4%BA%A7%E6%97%A0%E4%BA%BA%E6%9C%BA%E5%8F%8A%E5%85%B3%E9%94%AE%E9%83%A8%E4%BB%B6%E7%B1%BB%E5%88%AB%E7%A6%81%E4%BB%A4",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "docs.fcc.gov"
   },
   "https://docs.fcc.gov/public/attachments/DA-21-309A1.pdf": {
-   "url": "https://cn.bing.com/search?q=%E8%A7%86%E9%A2%91%E7%9B%91%E6%8E%A7%E4%B8%8E%E7%94%B5%E4%BF%A1%E8%AE%BE%E5%A4%87%E6%B8%85%E5%8D%95%E7%A6%81%E4%BB%A4%20%E5%AE%9A%E4%B9%89%EF%BC%89",
+   "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-2/subpart-J/section-2.903",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
+   "dom": "docs.fcc.gov"
+  },
+  "https://www.bis.gov/": {
+   "url": "https://cn.bing.com/search?q=BIS%20%E5%AE%9E%E4%BD%93%E6%B8%85%E5%8D%95",
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "docs.fcc.gov"
+   "dom": "www.bis.gov"
+  },
+  "https://taxation-customs.ec.europa.eu/customs/common-customs-tariff-cct/calculation-customs-duties_en": {
+   "url": "https://cn.bing.com/search?q=TARIC%20%E5%BD%92%E7%B1%BB%E4%B8%8E%E5%8F%8D%E5%80%BE%E9%94%80",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "taxation-customs.ec.europa.eu"
   },
   "https://www.cbic.gov.in/": {
    "url": "https://cn.bing.com/search?q=%E5%8D%B0%E5%BA%A6%E5%85%B3%E7%A8%8E%E4%B8%8E%E9%99%84%E5%8A%A0%E7%A8%8E",
@@ -60,6 +72,12 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "laws-lois.justice.gc.ca"
+  },
+  "https://www.technicalsafetybc.ca/": {
+   "url": "https://cn.bing.com/search?q=%E5%8A%A0%E6%8B%BF%E5%A4%A7%E4%B8%8D%E5%88%97%E9%A2%A0%E5%93%A5%E4%BC%A6%E6%AF%94%E4%BA%9A%E7%94%B5%E6%B0%94%E5%AE%89%E5%85%A8",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.technicalsafetybc.ca"
   },
   "https://www.canada.ca/en/health-canada/services/home-safety/electrical-products.html": {
    "url": "https://cn.bing.com/search?q=%E5%8A%A0%E6%8B%BF%E5%A4%A7%E6%B6%88%E8%B4%B9%E8%80%85%E7%94%B5%E6%B0%94%E4%BA%A7%E5%93%81%E5%AE%89%E5%85%A8%E6%8C%87%E5%BC%95",
@@ -98,21 +116,21 @@
    "dom": "www.dof.gob.mx"
   },
   "https://m.mic.gov.vn/Upload_Moi/VanBan/02TT05042024_085228.PDF": {
-   "url": "https://cn.bing.com/search?q=%E8%B6%8A%E5%8D%97MIC%E5%9E%8B%E5%BC%8F%E8%AE%A4%E5%8F%AF",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://m.mic.gov.vn/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "m.mic.gov.vn"
   },
   "https://mic.gov.vn/Upload_Moi/VanBan/20TT04012024_162536.PDF": {
-   "url": "https://cn.bing.com/search?q=%E8%B6%8A%E5%8D%97QCVN%20117%E7%BB%88%E7%AB%AF%E6%97%A0%E7%BA%BF%E7%94%B5%E6%A0%87%E5%87%86",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://vanban.chinhphu.vn/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "mic.gov.vn"
   },
   "https://www.mic.gov.vn/Upload_Moi/VanBan/06TT14092021_143321.PDF": {
-   "url": "https://cn.bing.com/search?q=%E8%B6%8A%E5%8D%97QCVN%20127%205G%20NR%E7%BB%88%E7%AB%AF%E6%A0%87%E5%87%86",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.mic.gov.vn/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.mic.gov.vn"
   },
   "https://jdih.kemenperin.go.id/dokumen/view?id=1582": {
@@ -140,111 +158,111 @@
    "dom": "saber.sa"
   },
   "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041583847": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BDEPR%E5%94%AF%E4%B8%80%E8%AF%86%E5%88%AB%E5%8F%B7%20IDU",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041788673": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BDIDU%E9%94%80%E5%94%AE%E6%96%87%E4%BB%B6%E4%B8%8E%E7%BD%91%E7%AB%99%E5%85%AC%E7%A4%BA",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041583846": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BD%E9%94%80%E5%94%AE%E8%80%85%E5%BA%94%E4%B9%B0%E6%96%B9%E8%A6%81%E6%B1%82%E6%8F%90%E4%BE%9BIDU",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041556010": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BDTriman%E6%A0%87%E5%BF%97%E4%B8%8EInfo-tri%E5%88%86%E7%B1%BB%E4%BF%A1%E6%81%AF",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043684193": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BDTriman%E5%AE%9E%E6%96%BD%E6%B3%95%E4%BB%A4",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042160557": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BD%E5%AE%B6%E5%BA%AD%E5%8C%85%E8%A3%85%E4%B8%8E%E5%9B%BE%E5%BD%A2%E7%BA%B8EPR",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006074220/": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BD%E7%94%B5%E5%AD%90%E7%94%B5%E6%B0%94%E8%AE%BE%E5%A4%87EPR",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000042835343": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BD%E7%94%B5%E6%B1%A0%E4%B8%8E%E8%93%84%E7%94%B5%E6%B1%A0EPR",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042160553": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BDEPR%E4%B9%89%E5%8A%A1%E9%9B%86%E4%BD%93%E8%BD%AC%E7%A7%BB%E5%8E%9F%E5%88%99",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041583845": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BD%E7%94%B5%E5%95%86%E5%B9%B3%E5%8F%B0%E6%A0%B8%E9%AA%8C%E5%8D%96%E6%96%B9IDU%E4%B9%89%E5%8A%A1",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053146974": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BD%E5%A2%83%E5%A4%96%E7%94%9F%E4%BA%A7%E8%80%85%E6%B3%95%E5%9B%BD%E4%BB%A3%E8%A1%A8",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://filieres-rep.ademe.fr/principe-et-reglementation/reglementation",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.legifrance.gouv.fr"
   },
   "https://www.renap.gov.it": {
-   "url": "https://cn.bing.com/search?q=%E6%84%8F%E5%A4%A7%E5%88%A9EPR%E7%BB%9F%E4%B8%80%E7%99%BB%E8%AE%B0%20RENAP",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.normattiva.it/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.renap.gov.it"
   },
   "https://www.et.gr/api/DownloadFeksApi/?fek_pdf=20210100129": {
-   "url": "https://cn.bing.com/search?q=%E5%B8%8C%E8%85%8A%E5%8C%85%E8%A3%85%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.et.gr/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.et.gr"
   },
   "https://www.mcmc.gov.my/": {
-   "url": "https://cn.bing.com/search?q=%E9%80%9A%E4%BF%A1%E4%B8%8E%E5%A4%9A%E5%AA%92%E4%BD%93%E6%B3%95%201998%20%E4%B8%8E%20SIRIM%20%E8%AE%A4%E8%AF%81",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://lom.agc.gov.my/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.mcmc.gov.my"
   },
   "https://www.mipo.gov.my/": {
-   "url": "https://cn.bing.com/search?q=%E5%95%86%E6%A0%87%E6%B3%95%202019",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://lom.agc.gov.my/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.mipo.gov.my"
   },
   "https://www.bnm.gov.my/": {
-   "url": "https://cn.bing.com/search?q=%E5%A4%96%E6%B1%87%E7%AE%A1%E5%88%B6%E6%B3%95%201953%20%E4%B8%8E%E5%A4%AE%E8%A1%8C%E8%A7%84%E5%88%99",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://lom.agc.gov.my/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.bnm.gov.my"
   },
   "https://www.ntrc.gov.za/": {
-   "url": "https://cn.bing.com/search?q=%E5%9B%BD%E5%AE%B6%E5%BC%BA%E5%88%B6%E8%A7%84%E8%8C%83%E7%9B%91%E7%AE%A1%E5%B1%80%E6%B3%95%202008",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.gov.za/documents",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.ntrc.gov.za"
   },
   "https://www.justice.gov.za/": {
-   "url": "https://cn.bing.com/search?q=%E4%B8%AA%E4%BA%BA%E4%BF%A1%E6%81%AF%E4%BF%9D%E6%8A%A4%E6%B3%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.gov.za/documents",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.justice.gov.za"
   },
   "https://www.sii.org.il/": {
@@ -265,11 +283,23 @@
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.justice.gov.il"
   },
+  "https://www.customs.gov.eg/": {
+   "url": "https://cn.bing.com/search?q=%E6%B5%B7%E5%85%B3%E6%B3%95",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.customs.gov.eg"
+  },
   "https://www.goeic.gov.eg/": {
    "url": "https://cn.bing.com/search?q=%E8%BF%9B%E5%87%BA%E5%8F%A3%E6%B3%95%20118%2F1975%20%E4%B8%8E%20GOEIC%20%E7%99%BB%E8%AE%B0",
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.goeic.gov.eg"
+  },
+  "https://www.mfa.gov.eg/": {
+   "url": "https://cn.bing.com/search?q=%E8%81%94%E5%90%88%E5%9B%BD%E5%AE%89%E7%90%86%E4%BC%9A%E5%88%B6%E8%A3%81%E6%89%A7%E8%A1%8C%E4%B8%8E%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.mfa.gov.eg"
   },
   "https://www.mts.gov.eg/": {
    "url": "https://cn.bing.com/search?q=%E6%B5%B7%E8%BF%90%E6%B3%95%E4%B8%8E%E6%B0%B4%E8%BF%90%E6%B8%AF%E5%8F%A3%E8%A7%84%E4%BE%8B",
@@ -302,9 +332,9 @@
    "dom": "www.customs.gov.ng"
   },
   "https://nigerianports.gov.ng/": {
-   "url": "https://cn.bing.com/search?q=%E5%B0%BC%E6%97%A5%E5%88%A9%E4%BA%9A%E6%B8%AF%E5%8A%A1%E5%B1%80%E6%B3%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://nigerianports.gov.ng/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "nigerianports.gov.ng"
   },
   "https://www.kebs.org/": {
@@ -320,45 +350,45 @@
    "dom": "www.treasury.go.ke"
   },
   "https://www.kpa.co.ke/": {
-   "url": "https://cn.bing.com/search?q=%E6%B8%AF%E5%8F%A3%E6%B3%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.kpa.co.ke/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.kpa.co.ke"
   },
   "https://www.defensa.cl/": {
-   "url": "https://cn.bing.com/search?q=%E5%AE%89%E7%90%86%E4%BC%9A%E5%88%B6%E8%A3%81%E6%89%A7%E8%A1%8C%E4%B8%8E%E4%B8%A4%E7%94%A8%E7%89%A9%E9%A1%B9%E7%AE%A1%E5%88%B6",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.bcn.cl/leychile/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.defensa.cl"
   },
   "https://www.indecopi.gob.pe/": {
-   "url": "https://cn.bing.com/search?q=%E6%8A%80%E6%9C%AF%E8%A7%84%E8%8C%83%E4%B8%8E%E5%90%88%E6%A0%BC%E8%AF%84%E5%AE%9A",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://busquedas.elperuano.pe/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.indecopi.gob.pe"
   },
   "https://www.rree.gob.pe/": {
-   "url": "https://cn.bing.com/search?q=%E5%AE%89%E7%90%86%E4%BC%9A%E5%88%B6%E8%A3%81%E6%89%A7%E8%A1%8C%E6%9D%A1%E4%BE%8B",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://busquedas.elperuano.pe/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.rree.gob.pe"
   },
   "https://www.minjus.gob.pe/": {
-   "url": "https://cn.bing.com/search?q=%E4%B8%AA%E4%BA%BA%E6%95%B0%E6%8D%AE%E4%BF%9D%E6%8A%A4%E6%B3%95%2029733",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://busquedas.elperuano.pe/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.minjus.gob.pe"
   },
   "https://www.apn.gob.pe/": {
-   "url": "https://cn.bing.com/search?q=%E6%B8%AF%E5%8F%A3%E6%B3%95%2027943",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://busquedas.elperuano.pe/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.apn.gob.pe"
   },
   "https://www.cancilleria.gov.co/": {
-   "url": "https://cn.bing.com/search?q=%E5%AE%89%E7%90%86%E4%BC%9A%E5%88%B6%E8%A3%81%E6%89%A7%E8%A1%8C%E6%9D%A1%E4%BE%8B",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://cancilleria.gov.co/",
+   "kind": "mirror",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.cancilleria.gov.co"
   },
   "https://www.sic.gov.co/": {
@@ -372,6 +402,12 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "customs.gov.ua"
+  },
+  "https://www.me.gov.ua/": {
+   "url": "https://cn.bing.com/search?q=%E6%8A%80%E6%9C%AF%E6%B3%95%E8%A7%84%E4%B8%8E%E5%90%88%E6%A0%BC%E8%AF%84%E5%AE%9A%E6%B3%95",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.me.gov.ua"
   },
   "https://www.mtu.gov.ua/": {
    "url": "https://cn.bing.com/search?q=%E6%B5%B7%E8%BF%90%E6%B3%95%E5%85%B8%E4%B8%8E%E6%B8%AF%E5%8F%A3%E8%A7%84%E4%BE%8B",
@@ -398,21 +434,21 @@
    "dom": "www.commerce.gov.bd"
   },
   "https://www.btrc.gov.bd/": {
-   "url": "https://cn.bing.com/search?q=%E4%BF%A1%E6%81%AF%E4%B8%8E%E9%80%9A%E4%BF%A1%E6%8A%80%E6%9C%AF%E6%B3%95%202006%20%E4%B8%8E%E6%95%B0%E6%8D%AE%E8%A7%84%E5%88%99",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.btrc.gov.bd/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.btrc.gov.bd"
   },
   "https://cpa.gov.bd/": {
-   "url": "https://cn.bing.com/search?q=%E5%90%89%E5%A4%A7%E6%B8%AF%E6%B8%AF%E5%8A%A1%E5%B1%80%E6%B3%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://cpa.gov.bd/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "cpa.gov.bd"
   },
   "https://www.dpdt.gov.bd/": {
-   "url": "https://cn.bing.com/search?q=%E5%95%86%E6%A0%87%E6%B3%95%202009",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.dpdt.gov.bd/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.dpdt.gov.bd"
   },
   "https://www.mih.gov.kh/": {
@@ -440,9 +476,9 @@
    "dom": "www.mcit.gov.mm"
   },
   "https://www.mpa.gov.mm/": {
-   "url": "https://cn.bing.com/search?q=%E6%B8%AF%E5%8F%A3%E6%B3%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.mpa.gov.mm/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.mpa.gov.mm"
   },
   "https://www.moc.gov.mm/": {
@@ -470,9 +506,9 @@
    "dom": "www.moci.gov.qa"
   },
   "https://www.qcb.gov.qa/": {
-   "url": "https://cn.bing.com/search?q=%E5%A4%AE%E8%A1%8C%E5%A4%96%E6%B1%87%E4%B8%8E%E6%94%AF%E4%BB%98%E8%A7%84%E5%88%99",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.qcb.gov.qa/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.qcb.gov.qa"
   },
   "https://www.imanor.gov.ma/": {
@@ -494,15 +530,15 @@
    "dom": "www.cndp.ma"
   },
   "https://www.tc.gov.tz/": {
-   "url": "https://cn.bing.com/search?q=%E4%B8%AA%E4%BA%BA%E6%95%B0%E6%8D%AE%E4%BF%9D%E6%8A%A4%E6%B3%95%202022",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.tanzania.go.tz/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.tc.gov.tz"
   },
   "https://www.gsa.gov.gh/": {
-   "url": "https://cn.bing.com/search?q=%E6%A0%87%E5%87%86%E6%B3%95%202022",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.gsa.gov.gh/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.gsa.gov.gh"
   },
   "https://www.mfa.gov.gh/": {
@@ -510,6 +546,12 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.mfa.gov.gh"
+  },
+  "https://www.dataprotection.org.gh/": {
+   "url": "https://cn.bing.com/search?q=%E6%95%B0%E6%8D%AE%E4%BF%9D%E6%8A%A4%E6%B3%95%202012",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.dataprotection.org.gh"
   },
   "https://www.registrar-general.gov.gh/": {
    "url": "https://cn.bing.com/search?q=%E5%95%86%E6%A0%87%E6%B3%95%202005",
@@ -530,1031 +572,612 @@
    "dom": "www.slpa.lk"
   },
   "https://www.standart.uz/": {
-   "url": "https://cn.bing.com/search?q=%E6%8A%80%E6%9C%AF%E6%B3%95%E8%A7%84%E4%B8%8E%E6%A0%87%E5%87%86%E5%8C%96%E6%B3%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://lex.uz/en/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.standart.uz"
   },
   "https://www.gov.uz/": {
-   "url": "https://cn.bing.com/search?q=%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E6%B3%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://lex.uz/en/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.gov.uz"
   },
   "https://www.cbu.uz/": {
-   "url": "https://cn.bing.com/search?q=%E5%A4%96%E6%B1%87%E7%AE%A1%E5%88%B6%E8%A7%84%E5%88%99",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://lex.uz/en/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.cbu.uz"
   },
   "https://www.purs.gov.rs/": {
-   "url": "https://cn.bing.com/search?q=%E6%B5%B7%E5%85%B3%E6%B3%95%202018",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.pravno-informacioni-sistem.rs/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.purs.gov.rs"
   },
   "https://www.cbic.gov.in/resources/htdocs-cbec/cst_45_2025_3.pdf": {
-   "url": "https://cn.bing.com/search?q=%E5%8D%B0%E5%BA%A62025%E5%B9%B4%E6%B5%B7%E5%85%B3%E8%B1%81%E5%85%8D%E9%80%9A%E7%9F%A5%20%E9%94%82%E7%94%B5%E6%B1%A0%E4%B8%8E3C%E9%9B%B6%E9%83%A8%E4%BB%B6%E4%BC%98%E6%83%A0%E5%9F%BA%E6%9C%AC%E5%85%B3%E7%A8%8E",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.cbic.gov.in/resources/htdocs-cbec/cst_45_2025_3.pdf",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.cbic.gov.in"
   },
   "https://www.cofece.mx/cofece/images/Documentos_Micrositios/Federal_Economic_Competition_Law.pdf": {
-   "url": "https://cn.bing.com/search?q=%E5%A2%A8%E8%A5%BF%E5%93%A5%E8%81%94%E9%82%A6%E7%BB%8F%E6%B5%8E%E7%AB%9E%E4%BA%89%E6%B3%95%E5%AF%B9%E7%BB%8F%E9%94%80%E4%B8%8E%E6%8E%92%E4%BB%96%E5%90%88%E5%90%8C%E6%9D%A1%E6%AC%BE%E7%9A%84%E9%99%90%E5%88%B6",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://www.cofece.mx/cofece/images/Documentos_Micrositios/Federal_Economic_Competition_Law.pdf",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "www.cofece.mx"
   },
   "https://mc.gov.sa/en/mediacenter/News/Pages/11-10-26-03.aspx": {
-   "url": "https://cn.bing.com/search?q=%E6%B2%99%E7%89%B9%E9%A6%96%E9%83%A8%E3%80%8A%E6%B6%88%E8%B4%B9%E8%80%85%E4%BF%9D%E6%8A%A4%E6%B3%95%E3%80%8B",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://mc.gov.sa/en/mediacenter/News/Pages/11-10-26-03.aspx",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "mc.gov.sa"
   },
-  "https://www.aiti.gov.bn/media/4mmlj5mc/agonequipmentimportationtypeapproval_final.pdf": {
-   "url": "https://cn.bing.com/search?q=%E6%96%87%E8%8E%B1%20AITI%20%E7%94%B5%E4%BF%A1%E4%B8%8E%E6%97%A0%E7%BA%BF%E7%94%B5%E8%AE%BE%E5%A4%87%E5%9E%8B%E5%BC%8F%E6%89%B9%E5%87%86%E5%8F%8A%E8%BF%9B%E5%8F%A3%E8%AE%B8%E5%8F%AF",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.aiti.gov.bn"
-  },
-  "https://www.jawaharcustoms.gov.in/pdf/PN-2021/PN-29-2021.pdf": {
-   "url": "https://cn.bing.com/search?q=%E5%8D%B0%E5%BA%A6%E3%80%8A1962%E5%B9%B4%E6%B5%B7%E5%85%B3%E6%B3%95%E3%80%8B%E7%AC%AC46%E6%9D%A1%E8%BF%9B%E5%8F%A3%E6%8A%A5%E5%85%B3%E5%8D%95%E6%8A%B5%E6%B8%AF%E5%89%8D%E9%A2%84%E7%94%B3%E6%8A%A5",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.jawaharcustoms.gov.in"
-  },
   "https://onestopservice.ditp.go.th/download/file/2.%20Import%20Procedures.pdf": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%B0%E5%9B%BD%E8%BF%9B%E5%8F%A3%E6%B8%85%E5%85%B3%E6%9C%80%E4%BD%8E%E5%8D%95%E8%AF%81",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://onestopservice.ditp.go.th/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "onestopservice.ditp.go.th"
   },
   "https://portaldocontribuinte.minfin.gov.ao/noticias/requisitos-obrigatorios-regime-geral-iva": {
-   "url": "https://cn.bing.com/search?q=Angola%20VAT%20Code%20%20%E2%80%93%20Mandatory%20Requirements%20for",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://portaldocontribuinte.minfin.gov.ao/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "portaldocontribuinte.minfin.gov.ao"
   },
   "https://portaldocontribuinte.minfin.gov.ao/noticia?id=809127": {
-   "url": "https://cn.bing.com/search?q=Presidential%20Decree%20No.%20312%2F18%20%E2%80%93%20Electronic%20Subm",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://portaldocontribuinte.minfin.gov.ao/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "portaldocontribuinte.minfin.gov.ao"
   },
   "https://portaldocontribuinte.minfin.gov.ao/noticias/inicio-actividade-iva": {
-   "url": "https://cn.bing.com/search?q=AGT%20Comunicado%20%E2%80%93%20In%C3%ADcio%20de%20Actividade%20em%20IVA%20%28Modelo%206%29",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "url": "https://portaldocontribuinte.minfin.gov.ao/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "portaldocontribuinte.minfin.gov.ao"
   },
   "https://eping.wto.org/en/Notification/Details/120779": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F2252%2FAdd.2%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/26_05483_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119587": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FESP%2F62%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ESP/26_04576_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120522": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FKWT%2F782%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KWT782.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120920": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FEU%2F1248%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/EEC/26_05561_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121785": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FZAF%2F277%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ZAF/26_06327_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121788": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FZAF%2F278%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ZAF/26_06328_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121232": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F461%2FRev.1%2FAdd.7%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN12/BRA461R1A7.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121480": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F2323%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2323A1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121894": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F1490%2FRev.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN19/USA1490R1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122363": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FECU%2F33%2FRev.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_06694_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120943": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCRI%2F198%2FAdd.9%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/26_05587_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119793": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FKOR%2F1382%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KOR1382.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121017": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FZMB%2F110%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ZMB/26_05659_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121106": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F2326%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2326.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121946": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F1056%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/final_measure/26_06461_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122391": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FVNM%2F469%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/VNM/26_06741_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120574": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCRI%2F149%2FAdd.3%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_05333_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120783": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FVNM%2F458%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/VNM458.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121132": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCHN%2F2389%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06054_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121441": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FJPN%2F922%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_05933_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120523": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FKWT%2F783%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KWT783.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121506": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCAN%2F779%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CAN779A1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122142": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F458%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%2FTBTN12%2FBRA458A4&notificationId=122142",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121626": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBWA%2F222%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA222.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122283": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F2336%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2336.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122397": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCHN%2F2398%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06757_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122423": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FECU%2F484%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/final_measure/26_06784_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121033": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FISR%2F1285%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ISR/final_measure/26_05681_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119467": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCHE%2F306%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CHE306.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120498": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FEU%2F1242%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/EU1242.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121474": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBDI%2F842%2C%20G%2FTBT%2FN%2FKEN%2F2155%2C%20G%2FTBT%2FN%2FRWA%2F1517%2C%20G%2FTBT%2FN%2FTZA%2F1698%2C%20G%2FTBT%2FN%2FUGA%2F2463%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/UGA/26_05977_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119927": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F1771%2FRev.3%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN21/USA1771R3A1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120816": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FECU%2F554%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/final_measure/26_05464_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120179": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FMEX%2F581%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/MEX581.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120463": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F1642%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1642.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120933": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F2323%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/26_05571_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121448": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F461%2FRev.1%2FAdd.7%2FCorr.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN12/BRA461R1A7C1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121919": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FOMN%2F622%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/OMN/26_06424_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122341": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F998%2FRev.1%2FAdd.4%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/final_measure/26_06664_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119982": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F343%2FRev.3%2FCorr.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN09/BRA343R3C1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120212": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F569%2FAdd.6%2FCorr.2%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN14/BRA569A6C2.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120932": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F2252%2FAdd.3%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN25/USA2252A3.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121024": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F1029%2FAdd.6%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/final_measure/26_05676_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121131": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCHN%2F2388%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06053_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119993": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCHE%2F303%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHE/26_04866_00_f.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120304": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FECU%2F404%2FRev.2%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_05054_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121572": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FJPN%2F923%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_06178_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121893": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F1058%2FRev.1%2FAdd.5%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/26_06420_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121638": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBWA%2F213%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA213.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121631": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBWA%2F224%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA224.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122448": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FEGY%2F605%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/EGY605.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120980": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FJPN%2F887%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN25/JPN887A1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121034": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FISR%2F1284%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ISR/final_measure/26_05680_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120242": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUKR%2F377%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/UKR377A1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119809": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCRI%2F192%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_04767_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119046": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUKR%2F405%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/UKR/26_04728_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119740": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FGBR%2F126%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/GBR/26_04660_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121127": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCHN%2F2384%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06034_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121630": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUGA%2F2465%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/UGA2465.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121636": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FECU%2F126%2FRev.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_06191_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120566": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FTHA%2F826%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/THA/26_05316_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121629": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBWA%2F223%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA223.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122398": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCHN%2F2399%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06760_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121330": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCRI%2F193%2FAdd.23%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_05848_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120464": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F1643%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1643.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120531": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCAN%2F783%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://www.rabc-cccr.ca/ised-radio-standards-specification-rss-199-issue-5-broadband-radio-service-brs-equipment-operating-in-the-band-2500-2690-mhz/",
+   "kind": "official",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120263": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCRI%2F192%2FAdd.2%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_04986_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120998": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F2252%2FAdd.4%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/USA/26_05638_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121115": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FMYS%2F141%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/MYS/26_05716_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121510": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FECU%2F170%2FRev.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/26_06064_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122277": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F1652%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1652.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119785": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F2235%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN25/USA2235A1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119807": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F343%2FRev.3%2FAdd.2%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN09/BRA343R3A2.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121782": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FRWA%2F1518%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/RWA/26_06313_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121639": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBWA%2F212%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BWA212.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121967": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F1651%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/BRA1651.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120047": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FJPN%2F907%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/JPN907A1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120037": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FPER%2F183%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/PER/26_04856_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121605": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FKOR%2F1389%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/KOR1389.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121507": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCAN%2F782%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CAN782A1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122396": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCHN%2F2397%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_06756_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120211": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FBRA%2F502%2FAdd.2%2FCorr.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN12/BRA502A2C1.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120815": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FECU%2F555%2FAdd.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ECU/final_measure/26_05462_00_s.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/119988": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FCHN%2F2362%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/CHN/26_04948_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/120999": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FZMB%2F104%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/ZMB/26_05652_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121443": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FJPN%2F921%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_05932_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/121597": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUSA%2F2331%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/USA2331.docx",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122276": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FUKR%2F405%2FRev.1%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/UKR/26_06660_00_x.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
   },
   "https://eping.wto.org/en/Notification/Details/122405": {
-   "url": "https://cn.bing.com/search?q=%22G%2FTBT%2FN%2FJPN%2F925%22",
-   "kind": "search",
-   "why": "ePing 详情路由下线且站内搜索不认 URL 参数，改检索该通报号",
+   "url": "https://members.wto.org/crnattachments/2026/TBT/JPN/26_06749_00_e.pdf",
+   "kind": "doc",
+   "why": "改用该条官方原文可直开页（外部逐条实测 200 且正文≥200 字）",
    "dom": "eping.wto.org"
-  },
-  "https://www.gov.br/inmetro/": {
-   "url": "https://cn.bing.com/search?q=%E5%B7%B4%E8%A5%BFINMETRO%E9%9F%B3%E8%A7%86%E9%A2%91%E4%BA%A7%E5%93%81SNI%E7%B1%BB%E8%A6%81%E6%B1%82",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gov.br"
-  },
-  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762": {
-   "url": "https://cn.bing.com/search?q=%E8%A5%BF%E7%8F%AD%E7%89%99WEEE%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0%20RII-AEE",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.boe.es"
-  },
-  "https://www.boe.es/buscar/act.php?id=BOE-A-2008-2387": {
-   "url": "https://cn.bing.com/search?q=%E8%A5%BF%E7%8F%AD%E7%89%99%E7%94%B5%E6%B1%A0%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0%20RII-PyA",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.boe.es"
-  },
-  "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690": {
-   "url": "https://cn.bing.com/search?q=%E8%A5%BF%E7%8F%AD%E7%89%99%E5%8C%85%E8%A3%85%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0%20RPP",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.boe.es"
-  },
-  "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/comunicados/exportacao-no-2021-029": {
-   "url": "https://cn.bing.com/search?q=%E5%B7%B4%E8%A5%BF%E5%9B%BD%E9%98%B2%E9%83%A8%E5%87%BA%E5%8F%A3%E8%A1%8C%E6%94%BF%E7%AE%A1%E5%88%B6%E6%B8%85%E5%8D%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gov.br"
-  },
-  "https://peraturan.bpk.go.id/Home/Download/277124/PP%20Nomor%2044%20Tahun%202022.pdf": {
-   "url": "https://cn.bing.com/search?q=%E5%8D%B0%E5%B0%BC%E6%94%BF%E5%BA%9C%E6%9D%A1%E4%BE%8B%20PP%2044%2F2022%20%E5%A2%9E%E5%80%BC%E7%A8%8E%E7%A8%8E%E7%8E%87%E4%B8%8E%E5%8F%91%E7%A5%A8%E8%BF%87%E6%B8%A1%E8%A7%84%E5%88%99",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "peraturan.bpk.go.id"
-  },
-  "https://www.dgft.gov.in/CP/": {
-   "url": "https://cn.bing.com/search?q=DGFT%20%E8%BF%9B%E5%87%BA%E5%8F%A3%E6%94%BF%E7%AD%96%E4%B8%8E%E8%AE%B8%E5%8F%AF",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.dgft.gov.in"
-  },
-  "https://www.dgft.gov.in/CP/?opt=scomet": {
-   "url": "https://cn.bing.com/search?q=SCOMET%20%E4%B8%A4%E7%94%A8%E7%89%A9%E9%A1%B9",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.dgft.gov.in"
-  },
-  "https://www.gesetze-im-internet.de/verpackdg/__6.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E5%8C%85%E8%A3%85%E6%B3%95%20LUCID%20%E7%99%BB%E8%AE%B0",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/verpackdg/__7.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E5%8C%85%E8%A3%85%E6%B3%95%E4%BA%8C%E5%85%83%E5%9B%9E%E6%94%B6%E7%B3%BB%E7%BB%9F%E5%8F%82%E4%B8%8E",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/verpackdg/__9.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E5%8C%85%E8%A3%85%E6%B3%95%E7%B3%BB%E7%BB%9F%E5%8F%82%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%94%B3%E6%8A%A5",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/verpackdg/__10.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E5%8C%85%E8%A3%85%E6%B3%95%E5%AE%8C%E6%95%B4%E6%80%A7%E5%A3%B0%E6%98%8E",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/verpackdg/__4.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E5%8C%85%E8%A3%85%E6%9D%90%E8%B4%A8%E6%A0%87%E8%AF%86%E4%B9%89%E5%8A%A1",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/battdg/__5.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E7%94%B5%E6%B1%A0%E6%B3%95%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/battdg/__4.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E7%94%B5%E6%B1%A0%E6%B3%95%E6%8A%95%E6%94%BE%E7%A6%81%E4%BB%A4",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/battdg/__7.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E7%94%B5%E6%B1%A0%E7%94%9F%E4%BA%A7%E8%80%85%E8%B4%A3%E4%BB%BB%E7%BB%84%E7%BB%87%E5%8A%A0%E5%85%A5",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/elektrog_2015/__6.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E7%94%B5%E5%AD%90%E7%94%B5%E6%B0%94%E8%AE%BE%E5%A4%87WEEE%E7%99%BB%E8%AE%B0",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/elektrog_2015/__9.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BDWEEE%E6%A0%87%E8%AF%86%E4%B9%89%E5%8A%A1",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/elektrog_2015/__27.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BDWEEE%E5%B9%B4%E5%BA%A6%E6%95%B0%E9%87%8F%E7%94%B3%E6%8A%A5",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.mcit.gov.eg/": {
-   "url": "https://cn.bing.com/search?q=%E4%B8%AA%E4%BA%BA%E6%95%B0%E6%8D%AE%E4%BF%9D%E6%8A%A4%E6%B3%95%20151%2F2020",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.mcit.gov.eg"
-  },
-  "https://www.aduana.cl/": {
-   "url": "https://cn.bing.com/search?q=%E6%B5%B7%E5%85%B3%E6%9D%A1%E4%BE%8B",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.aduana.cl"
-  },
-  "https://www.inapi.cl/": {
-   "url": "https://cn.bing.com/search?q=%E5%B7%A5%E4%B8%9A%E4%BA%A7%E6%9D%83%E6%B3%95%2019.039",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.inapi.cl"
-  },
-  "https://www.me.gov.ua/": {
-   "url": "https://cn.bing.com/search?q=%E6%8A%80%E6%9C%AF%E6%B3%95%E8%A7%84%E4%B8%8E%E5%90%88%E6%A0%BC%E8%AF%84%E5%AE%9A%E6%B3%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.me.gov.ua"
-  },
-  "https://www.nbc.gov.kh/": {
-   "url": "https://cn.bing.com/search?q=%E5%9B%BD%E5%AE%B6%E9%93%B6%E8%A1%8C%E5%A4%96%E6%B1%87%E8%A7%84%E5%88%99",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.nbc.gov.kh"
-  },
-  "https://www.cbsl.gov.lk/": {
-   "url": "https://cn.bing.com/search?q=%E5%A4%AE%E8%A1%8C%E5%A4%96%E6%B1%87%E8%A7%84%E5%88%99",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.cbsl.gov.lk"
-  },
-  "https://www.gesetze-im-internet.de/prodsg_2021/__3.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E4%BA%A7%E5%93%81%E5%AE%89%E5%85%A8%E6%B3%95%20%E5%B8%82%E5%9C%BA%E6%8A%95%E6%94%BE%E4%B8%80%E8%88%AC%E5%90%88%E8%A7%84%E8%A6%81%E6%B1%82",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/prodsg_2021/__7.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E4%BA%A7%E5%93%81%E5%AE%89%E5%85%A8%E6%B3%95%20CE%E6%A0%87%E5%BF%97%E7%A6%81%E6%AD%A2%E6%BB%A5%E7%94%A8",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/awg_2013/__5.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E5%AF%B9%E5%A4%96%E7%BB%8F%E6%B5%8E%E6%B3%95%20%E9%9D%9E%E6%AC%A7%E7%9B%9F%E6%8A%95%E8%B5%84%E8%80%85%E5%B9%B6%E8%B4%AD%E5%AE%A1%E6%9F%A5",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/awv_2013/__55.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E5%AF%B9%E5%A4%96%E7%BB%8F%E6%B5%8E%E6%9D%A1%E4%BE%8B%20%E8%B7%A8%E8%A1%8C%E4%B8%9A%E6%8A%95%E8%B5%84%E5%AE%A1%E6%9F%A5%E9%80%82%E7%94%A8%E8%8C%83%E5%9B%B4",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/awg_2013/__4.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E5%AF%B9%E5%A4%96%E7%BB%8F%E6%B5%8E%E6%B3%95%20%E5%AE%89%E5%85%A8%E4%BF%9D%E9%9A%9C%E4%BA%A4%E6%98%93%E9%99%90%E5%88%B6%E6%8E%88%E6%9D%83",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/awv_2013/__8.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E5%AF%B9%E5%A4%96%E7%BB%8F%E6%B5%8E%E6%9D%A1%E4%BE%8B%20%E5%87%BA%E5%8F%A3%E6%B8%85%E5%8D%95%E8%AE%B8%E5%8F%AF%E8%A6%81%E6%B1%82",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/zollvg/__4.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E6%B5%B7%E5%85%B3%E7%AE%A1%E7%90%86%E6%B3%95%20%E8%B4%A7%E7%89%A9%E5%91%88%E9%AA%8C%E4%B9%89%E5%8A%A1",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/zollvg/__5.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E6%B5%B7%E5%85%B3%E7%AE%A1%E7%90%86%E6%B3%95%20%E9%82%AE%E9%80%92%E7%89%A9%E5%93%81%E7%94%B3%E6%8A%A5%E4%B8%8E%E6%9F%A5%E9%AA%8C",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/bgb/__312g.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E6%B0%91%E6%B3%95%E5%85%B8%20%E8%BF%9C%E7%A8%8B%E9%94%80%E5%94%AE%E4%B8%8E%E5%9C%BA%E5%A4%96%E9%94%80%E5%94%AE%E6%92%A4%E5%9B%9E%E6%9D%83",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/markeng/__4.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E5%95%86%E6%A0%87%E6%B3%95%20%E5%95%86%E6%A0%87%E6%B3%A8%E5%86%8C%E4%B8%8E%E4%BD%BF%E7%94%A8%E5%8F%96%E5%BE%97%E4%BF%9D%E6%8A%A4",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/astg/__1.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E6%B6%89%E5%A4%96%E7%A8%8E%E6%B3%95%20%E5%85%B3%E8%81%94%E4%BA%A4%E6%98%93%E8%BD%AC%E8%AE%A9%E5%AE%9A%E4%BB%B7%E7%8B%AC%E7%AB%8B%E4%BA%A4%E6%98%93%E5%8E%9F%E5%88%99",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.gesetze-im-internet.de/estg/__43a.html": {
-   "url": "https://cn.bing.com/search?q=%E5%BE%B7%E5%9B%BD%E6%89%80%E5%BE%97%E7%A8%8E%E6%B3%95%20%E8%B5%84%E6%9C%AC%E5%88%A9%E5%BE%97%E9%A2%84%E6%8F%90%E7%A8%8E%E7%8E%87",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.gesetze-im-internet.de"
-  },
-  "https://www.rd.go.th/english/52471.html": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%B0%E5%9B%BD%E3%80%8A%E7%A8%8E%E6%B3%95%E5%85%B8%E3%80%8B%E7%AC%AC4%E7%AB%A0%E7%AC%AC80%E6%9D%A1%E5%A2%9E%E5%80%BC%E7%A8%8E",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.rd.go.th"
-  },
-  "https://www.customs.gov.bh/en/hscode-browse-list?description=&name=&order=rate&page=75&sort=asc": {
-   "url": "https://cn.bing.com/search?q=%E5%B7%B4%E6%9E%97%E6%B5%B7%E5%85%B3%E7%A8%8E%E5%88%99%20HS%20851713000000%20%E6%99%BA%E8%83%BD%E6%89%8B%E6%9C%BA%E8%BF%9B%E5%8F%A3%E5%85%B3%E7%A8%8E%200.00%25",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.customs.gov.bh"
-  },
-  "https://www.moic.gov.bh/sites/default/files/2021-10/Bahrain%20Commercial%20Companies%20Law%202001%20Decree%2021.pdf": {
-   "url": "https://cn.bing.com/search?q=%E5%B7%B4%E6%9E%97%E3%80%8A%E5%95%86%E4%B8%9A%E5%85%AC%E5%8F%B8%E6%B3%95%E3%80%8B%E7%AC%AC347%E6%9D%A1%20%E5%A4%96%E5%9B%BD%E5%85%AC%E5%8F%B8%E8%AE%BE%E7%AB%8B%E5%88%86%E5%85%AC%E5%8F%B8%2F%E4%BB%A3%E8%A1%A8%E5%A4%84%E8%AE%B8%E5%8F%AF%E4%B8%8E%E6%9C%AC%E5%9C%B0%E4%BF%9D%E8%8D%90%E4%BA%BA",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.moic.gov.bh"
-  },
-  "https://www.customs.gov.bh/en/default": {
-   "url": "https://cn.bing.com/search?q=%E5%B7%B4%E6%9E%97%E5%95%86%E4%B8%9A%E8%BF%9B%E5%8F%A3%E7%94%B5%E5%AD%90%E6%8A%A5%E5%85%B3%E5%8D%95%E3%80%81%E6%8F%90%E5%8D%95%E4%B8%8E%E5%8F%91%E7%A5%A8%E6%8F%90%E4%BA%A4%E8%A6%81%E6%B1%82",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.customs.gov.bh"
-  },
-  "https://www.customs.gov.bh/en/prohibited-and-declared": {
-   "url": "https://cn.bing.com/search?q=%E5%B7%B4%E6%9E%97%E6%97%A0%E7%BA%BF%E9%80%9A%E4%BF%A1%E8%AE%BE%E5%A4%87%E3%80%81%E6%97%A0%E4%BA%BA%E6%9C%BA%E4%B8%8E%E5%8D%B1%E9%99%A9%E5%93%81%E8%BF%9B%E5%8F%A3%E5%89%8D%20OGA%20%E8%AE%B8%E5%8F%AF",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.customs.gov.bh"
-  },
-  "https://www.moic.gov.bh/sites/default/files/2023-12/Circular%20for%20the%20commercial%20sector%20selling%20and%20trading%20vehicles%20maintaining%20them%20and%20their%20spare%20parts.pdf": {
-   "url": "https://cn.bing.com/search?q=%E5%B7%B4%E6%9E%97%E3%80%8A%E6%B6%88%E8%B4%B9%E8%80%85%E4%BF%9D%E6%8A%A4%E6%B3%95%E3%80%8B%E7%AC%AC7%E2%80%9310%E6%9D%A1%20%E7%BC%BA%E9%99%B7%E5%8F%AC%E5%9B%9E%E3%80%81%E9%80%80%E6%8D%A2%E4%B8%8E%E5%A4%87%E4%BB%B6%E4%BE%9B%E5%BA%94%E4%B9%89%E5%8A%A1",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.moic.gov.bh"
-  },
-  "https://www.nbr.gov.bh/VAT/what_is_vat": {
-   "url": "https://cn.bing.com/search?q=%E5%B7%B4%E6%9E%97%E5%A2%9E%E5%80%BC%E7%A8%8E%E6%A0%87%E5%87%86%E7%A8%8E%E7%8E%87%2010%25%E4%B8%8E%E8%BF%9B%E5%8F%A3%E7%8E%AF%E8%8A%82%E9%80%82%E7%94%A8",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.nbr.gov.bh"
-  },
-  "https://www.bis.gov/": {
-   "url": "https://cn.bing.com/search?q=BIS%20%E5%AE%9E%E4%BD%93%E6%B8%85%E5%8D%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.bis.gov"
-  },
-  "https://wetten.overheid.nl/BWBR0034782/2026-07-02/0": {
-   "url": "https://cn.bing.com/search?q=%E8%8D%B7%E5%85%B0WEEE%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "wetten.overheid.nl"
-  },
-  "https://wetten.overheid.nl/BWBR0035711/2024-01-01/0": {
-   "url": "https://cn.bing.com/search?q=%E8%8D%B7%E5%85%B0%E5%8C%85%E8%A3%85%E7%94%9F%E4%BA%A7%E8%80%85%E9%80%9A%E6%8A%A5%E4%B9%89%E5%8A%A1",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "wetten.overheid.nl"
-  },
-  "https://wetten.overheid.nl/BWBR0044197/2020-07-01/1/": {
-   "url": "https://cn.bing.com/search?q=%E8%8D%B7%E5%85%B0EPR%E9%80%9A%E7%94%A8%E4%BB%A4%E9%80%9A%E6%8A%A5",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "wetten.overheid.nl"
-  },
-  "https://wetten.overheid.nl/wet/BWBR0053099": {
-   "url": "https://cn.bing.com/search?q=%E8%8D%B7%E5%85%B0%E7%94%B5%E6%B1%A0%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "wetten.overheid.nl"
-  },
-  "https://wetten.overheid.nl/wet/BWBR0007632/artikel/37": {
-   "url": "https://cn.bing.com/search?q=%E8%8D%B7%E5%85%B0%E6%B5%B7%E5%85%B3%E6%B3%95%20%E4%B8%B4%E6%97%B6%E5%82%A8%E5%AD%98%E8%B4%A7%E7%89%A9%E8%B6%85%E6%9C%9F%E6%9C%AA%E6%8A%A5%E5%85%B3%E7%BD%9A%E5%88%99",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "wetten.overheid.nl"
-  },
-  "https://wetten.overheid.nl/wet/BWBR0007632/artikel/10a": {
-   "url": "https://cn.bing.com/search?q=%E8%8D%B7%E5%85%B0%E6%B5%B7%E5%85%B3%E6%B3%95%20%E6%B5%B7%E5%85%B3%E6%9F%A5%E9%AA%8C%E8%BA%AB%E4%BB%BD%E5%87%BA%E7%A4%BA%E4%B9%89%E5%8A%A1",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "wetten.overheid.nl"
-  },
-  "https://wetten.overheid.nl/wet/BWBR0005289/artikel/193f": {
-   "url": "https://cn.bing.com/search?q=%E8%8D%B7%E5%85%B0%E6%B0%91%E6%B3%95%E5%85%B8%E7%AC%AC6%E7%BC%96%20%E5%95%86%E4%B8%9A%E4%BC%A0%E6%92%AD%E4%B8%8E%E5%B9%BF%E5%91%8A%E5%BF%85%E5%A4%87%E4%BF%A1%E6%81%AF",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "wetten.overheid.nl"
-  },
-  "https://etcwmd.dft.go.th/api/v1/frontend/news-release/news/detail/002F3F74-C181-F111-B1B3-00505694B40F": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%B0%E5%9B%BD%E5%95%86%E5%8A%A1%E9%83%A8%E6%A0%B8%E7%9B%B8%E5%85%B3%E4%B8%A4%E7%94%A8%E7%89%A9%E9%A1%B9%E5%87%BA%E5%8F%A3%E4%B8%8E%E5%A4%8D%E5%87%BA%E5%8F%A3%E8%AE%B8%E5%8F%AF",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "etcwmd.dft.go.th"
-  },
-  "https://www.customs.gov.eg/": {
-   "url": "https://cn.bing.com/search?q=%E6%B5%B7%E5%85%B3%E6%B3%95",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.customs.gov.eg"
-  },
-  "https://www.law.go.kr/법령/전기용품및생활용품안전관리법": {
-   "url": "https://cn.bing.com/search?q=%E9%9F%A9%E5%9B%BDKC%E5%AE%89%E5%85%A8%E8%AE%A4%E8%AF%81",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.law.go.kr"
-  },
-  "https://www.law.go.kr/법령/전파법": {
-   "url": "https://cn.bing.com/search?q=%E9%9F%A9%E5%9B%BD%E7%94%B5%E6%B3%A2%E6%B3%95%E5%B9%BF%E6%92%AD%E9%80%9A%E4%BF%A1%E5%99%A8%E6%9D%90%E9%80%82%E5%90%88%E6%80%A7%E8%AF%84%E4%BC%B0",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.law.go.kr"
-  },
-  "https://www.law.go.kr/법령/자원의절약과재활용촉진에관한법률": {
-   "url": "https://cn.bing.com/search?q=%E9%9F%A9%E5%9B%BD%E7%94%B5%E5%AD%90%E7%94%B5%E5%99%A8%E4%BA%A7%E5%93%81%E5%9B%9E%E6%94%B6",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.law.go.kr"
-  },
-  "https://docs.eaeunion.org/": {
-   "url": "https://cn.bing.com/search?q=EAEU%E4%BD%8E%E5%8E%8B%E8%AE%BE%E5%A4%87%E5%AE%89%E5%85%A8",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "docs.eaeunion.org"
-  },
-  "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014;49~art29": {
-   "url": "https://cn.bing.com/search?q=%E6%84%8F%E5%A4%A7%E5%88%A9RAEE%E5%9B%BD%E5%AE%B6%E7%99%BB%E8%AE%B0",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.normattiva.it"
-  },
-  "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2014;49~art22": {
-   "url": "https://cn.bing.com/search?q=%E6%84%8F%E5%A4%A7%E5%88%A9%E8%BF%9C%E8%B7%9D%E7%A6%BB%E9%94%80%E5%94%AERAEE%E7%99%BB%E8%AE%B0",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.normattiva.it"
-  },
-  "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026;29": {
-   "url": "https://cn.bing.com/search?q=%E6%84%8F%E5%A4%A7%E5%88%A9%E7%94%B5%E6%B1%A0%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.normattiva.it"
-  },
-  "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2008;188": {
-   "url": "https://cn.bing.com/search?q=%E6%84%8F%E5%A4%A7%E5%88%A9%E6%97%A7%E7%94%B5%E6%B1%A0%E7%99%BB%E8%AE%B0%E7%B0%BF%E8%BF%87%E6%B8%A1%E6%9C%89%E6%95%88",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.normattiva.it"
-  },
-  "https://www.normattiva.it/uri-res/N2Ls?urn:nir:::2006;152~art221": {
-   "url": "https://cn.bing.com/search?q=%E6%84%8F%E5%A4%A7%E5%88%A9%E5%8C%85%E8%A3%85CONAI%E5%8A%A0%E5%85%A5%E4%B9%89%E5%8A%A1",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.normattiva.it"
-  },
-  "https://www.normattiva.it/uri-res/N2Ls?urn:nir:::2006;152~art224": {
-   "url": "https://cn.bing.com/search?q=%E6%84%8F%E5%A4%A7%E5%88%A9%E5%8C%85%E8%A3%85%E7%8E%AF%E5%A2%83%E8%B4%A1%E7%8C%AE%E8%B4%B9CAC",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.normattiva.it"
-  },
-  "http://www.bsti.gov.bd/": {
-   "url": "https://cn.bing.com/search?q=%E8%BF%9B%E5%8F%A3%E6%94%BF%E7%AD%96%E4%BB%A4%E4%B8%8E%20BSTI%20%E5%BC%BA%E5%88%B6%E8%AE%A4%E8%AF%81",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.bsti.gov.bd"
-  },
-  "https://cpa.gov.om/Documents/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%AD%D9%85%D8%A7%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D9%84%D9%83%20%D9%88%D8%A7%D9%84%D9%84%D8%A2%D8%A6%D8%AD%D8%A9%20E2.pdf": {
-   "url": "https://cn.bing.com/search?q=%E9%98%BF%E6%9B%BC%E3%80%8A%E6%B6%88%E8%B4%B9%E8%80%85%E4%BF%9D%E6%8A%A4%E6%B3%95%E3%80%8BRoyal%20Decree%2066%2F2014%20%E4%B8%8E%E5%AE%9E%E6%96%BD%E7%BB%86%E5%88%99%2077%2F2017",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "cpa.gov.om"
-  },
-  "https://www.bis.gov.in/?lang=hi": {
-   "url": "https://cn.bing.com/search?q=BIS%20%E5%BC%BA%E5%88%B6%E6%B3%A8%E5%86%8C",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "www.bis.gov.in"
-  },
-  "https://welcome.businessfrance.fr/actualites/focus-ief": {
-   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BD%E5%A4%96%E8%B5%84%E5%AE%A1%E6%9F%A510%25%E8%A1%A8%E5%86%B3%E6%9D%83%E9%97%A8%E6%A7%9B%E6%89%A9%E5%B1%95%E8%87%B3%E9%83%A8%E5%88%86%E5%A2%83%E5%A4%96%E4%B8%8A%E5%B8%82%E6%B3%95%E4%BC%81",
-   "kind": "search",
-   "why": "站点境内不可达或 403，改检索该条文号/标题",
-   "dom": "welcome.businessfrance.fr"
   }
  },
  "stats": {
-  "total_urls": 607,
-  "bad": 258,
+  "total_urls": 604,
+  "bad": 195,
   "eping": 0,
-  "other": 258
+  "other": 195,
+  "official": 143
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
 }

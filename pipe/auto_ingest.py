@@ -135,6 +135,134 @@ AUTO_SOURCES = [
         "domains": ("gazette.gc.ca",),
         "role": "dest", "max_items": 30, "window_days": 45,
     },
+
+    # ── 第 3 批（WorkBuddy 2026-12-29 交付，逐条核验后接入）：海关 / 税务总局 / 官报 / 法规库 ──
+    # 只接可能产出 3C 贸易与技术法规的入口；央行新闻、议会、投资促进、税务上诉庭类不接，
+    # 原因见 batch3_skip 留档。max_items 压到 12，控住每日候选量与核验时长。
+    {
+        "id": "FR_DOUANE_ACTU", "jur": "FR", "country": "法国", "lang": "fr",
+        "kind": "index", "index_url": "https://www.douane.gouv.fr/actualites",
+        "domains": ('gouv.fr', 'www.douane.gouv.fr'),
+        "link_re": '(?:https?://www\\.douane\\.gouv\\.fr)?/actualites/[^\\s\\"\'<>]+',
+        "date_re": '(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/(20\\d{2})', "date_fmt": "%d%m%Y",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+        "enabled": False, "note": "link_re 命中栏目通配，实测抓到的是列表页；需条目级 URL 样本与精确正则",
+    },
+    {
+        "id": "GB_HMT_NEWS", "jur": "GB", "country": "英国", "lang": "en",
+        "kind": "index", "index_url": "https://www.gov.uk/government/organisations/hm-revenue-customs",
+        "domains": ('www.gov.uk',),
+        "link_re": '(?:https?://www\\.gov\\.uk)?/hmrc\\-internal\\-manuals/cryptoassets\\-manual',
+        "date_re": '(0?[1-9]|[12]\\d|3[01])\\s+(January|February|March|April|May|June|July|August|September|October|November|December)\\s+(20\\d{2})', "date_fmt": "%d%B%Y",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+        "enabled": False, "note": "抓到的是内部手册章节，无发布日期，非法规条目",
+    },
+    {
+        "id": "BR_RECEITA_NOT", "jur": "BR", "country": "巴西", "lang": "pt",
+        "kind": "index", "index_url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias",
+        "domains": ('www.gov.br',),
+        "link_re": '(?:https?://www\\.gov\\.br)?/receitafederal/pt\\-br/assuntos/noticias/2026/dezembro/[^\\s\\"\'<>]+',
+        "date_re": '(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/(20\\d{2})', "date_fmt": "%d%m%Y",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+    },
+    {
+        "id": "JP_KANPO", "jur": "JP", "country": "日本", "lang": "ja",
+        "kind": "index", "index_url": "https://www.kanpo.go.jp/",
+        "domains": ('kanpo.go.jp',),
+        "link_re": '(?:https?://www\\.kanpo\\.go\\.jp)?/\\d{8}/\\d{8}h\\d{5}/\\d{8}h\\d{5}\\d{4}[a-z]\\.html',
+        "date_re": '(\\d{4})(\\d{2})(\\d{2})h\\d{5}', "date_fmt": "%Y%m%d",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+        "enabled": False, "note": "官报首页→日页→条目为两步，引擎只抓一层；需给日页条目直链或改两步发现",
+    },
+    {
+        "id": "JP_METI_EN", "jur": "JP", "country": "日本", "lang": "en",
+        "kind": "index", "index_url": "https://www.meti.go.jp/english/press/index.html",
+        "domains": ('meti.go.jp', 'www.meti.go.jp'),
+        "link_re": '(?:https?://www\\.meti\\.go\\.jp)?/english/press/2026/12/[^\\s\\"\'<>]+',
+        "date_re": '(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/(20\\d{2})', "date_fmt": "%d%m%Y",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+        "enabled": False, "note": "索引超时且 date_re 不命中；需压测与条目级链接",
+    },
+    {
+        "id": "NO_LOVDATA", "jur": "NO", "country": "挪威", "lang": "no",
+        "kind": "index", "index_url": "https://lovdata.no/",
+        "domains": ('lovdata.no',),
+        "link_re": '(?:https?://lovdata\\.no)?/dokument/LTI/forskrift/[^\\s\\"\'<>]+',
+        "date_re": '(20\\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])', "date_fmt": "%Y%m%d",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+        "enabled": False, "note": "索引为前端渲染，0 条；需 RSS 或 API",
+    },
+    {
+        "id": "UZ_LEX", "jur": "UZ", "country": "乌兹别克斯坦", "lang": "en",
+        "kind": "index", "index_url": "https://www.lex.uz/en/",
+        "domains": ('lex.uz', 'www.lex.uz'),
+        "link_re": '(?:https?://www\\.lex\\.uz)?/en/docs/\\d+',
+        "date_re": '(0[1-9]|[12]\\d|3[01])\\.(0[1-9]|1[0-2])\\.(20\\d{2})', "date_fmt": "%d%m%Y",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+    },
+    {
+        "id": "HR_NN", "jur": "HR", "country": "克罗地亚", "lang": "hr",
+        "kind": "index", "index_url": "https://narodne-novine.nn.hr/",
+        "domains": ('nn.hr', 'narodne-novine.nn.hr'),
+        "link_re": '(?:https?://narodne\\-novine\\.nn\\.hr)?/eli/[^\\s\\"\'<>]+/2026/\\d+/pdf',
+        "date_re": '(0[1-9]|[12]\\d|3[01])\\.(0[1-9]|1[0-2])\\.(20\\d{2})', "date_fmt": "%d%m%Y",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+        "enabled": False, "note": "过滤后 0 条；官报 PDF 直链需放宽路径规则并给期号正则",
+    },
+    {
+        "id": "CZ_MFCR", "jur": "CZ", "country": "捷克", "lang": "cs",
+        "kind": "index", "index_url": "https://www.mfcr.cz/",
+        "domains": ('mfcr.cz', 'www.mfcr.cz'),
+        "link_re": '(?:https?://www\\.mfcr\\.cz)?/cs/[^\\s\\"\'<>]+/[^\\s\\"\'<>]+/[^\\s\\"\'<>]+/[^\\s\\"\'<>]+/[^\\s\\"\'<>]+',
+        "date_re": '(0[1-9]|[12]\\d|3[01])\\.(0[1-9]|1[0-2])\\.(20\\d{2})', "date_fmt": "%d%m%Y",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+        "enabled": False, "note": "索引 0 条，入口疑为 SPA；需换公开条目流",
+    },
+    {
+        "id": "SI_FU", "jur": "SI", "country": "斯洛文尼亚", "lang": "sl",
+        "kind": "index", "index_url": "https://fu.gov.si/",
+        "domains": ('fu.gov.si',),
+        "link_re": '(?:https?://www\\.gov\\.si)?/[^\\s\\"\'<>]+/[^\\s\\"\'<>]+/[^\\s\\"\'<>]+',
+        "date_re": '(20\\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])', "date_fmt": "%Y%m%d",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+        "enabled": False, "note": "link_re 命中固定栏目页（个税专题），非条目",
+    },
+    {
+        "id": "CL_ADUANA_CL", "jur": "CL", "country": "智利", "lang": "es",
+        "kind": "index", "index_url": "https://www.aduana.cl/aduana/site/edic/base/port/inicio.html",
+        "domains": ('aduana.cl', 'www.aduana.cl'),
+        "link_re": '(?:https?://www\\.aduana\\.cl)?/[^\\s\\"\'<>]+/aduana/[^\\s\\"\'<>]+/[^\\s\\"\'<>]+',
+        "date_re": '(20\\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])', "date_fmt": "%Y%m%d",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+        "enabled": False, "note": "过滤后 0 条，入口为门户首页；需海关通告列表页",
+    },
+    {
+        "id": "NZ_COMCOM", "jur": "NZ", "country": "新西兰", "lang": "en",
+        "kind": "index", "index_url": "https://www.comcom.govt.nz/",
+        "domains": ('govt.nz', 'www.comcom.govt.nz'),
+        "link_re": '(?:https?://www\\.comcom\\.govt\\.nz)?/news\\-and\\-media/news\\-and\\-events/2026/[^\\s\\"\'<>]+/',
+        "date_re": '(0?[1-9]|[12]\\d|3[01])\\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\\s+(20\\d{2})', "date_fmt": "%d%b%Y",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+        "enabled": False, "note": "date_re 不命中，候选为栏目页",
+    },
+    {
+        "id": "UY_MEF_NEWS", "jur": "UY", "country": "乌拉圭", "lang": "es",
+        "kind": "index", "index_url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias",
+        "domains": ('www.gub.uy',),
+        "link_re": '(?:https?://www\\.gub\\.uy)?/ministerio\\-economia\\-finanzas/comunicacion/noticias/[^\\s\\"\'<>]+',
+        "date_re": '(0[1-9]|[12]\\d|3[01])/(0[1-9]|1[0-2])/(20\\d{2})', "date_fmt": "%d%m%Y",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+    },
+    {
+        "id": "KZ_GOV_KZ", "jur": "KZ", "country": "哈萨克斯坦", "lang": "en",
+        "kind": "index", "index_url": "https://www.gov.kz/memleket/entities/mti?lang=en",
+        "domains": ('www.gov.kz',),
+        "link_re": '(?:https?://www\\.gov\\.kz)?/org/mti/press/news/details/\\d+',
+        "date_re": '(20\\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])', "date_fmt": "%Y%m%d",
+        "role": "dest", "max_items": 12, "skip_listing": True,
+    },
+    # batch3_skip：本轮不接的 10 条，原因留档，下一批换入口后删掉本注释即可复用
+    # IE_CB_IE 央行新闻页，不产 3C 产品法规；HU_R5 央行新闻页，不产 3C 产品法规；MA_BKAM_FR 央行新闻页；应换摩洛哥海关/工贸部；MA_R5 央行稳定金融栏目，与 3C 无关；MN_MONGOLBANK 央行新闻，与 3C 无关；EG_CBE 央行新闻，与 3C 无关；RS_PARLAMENT 议会站，非公报条目流；TZ_TRA 税务上诉庭，非法规发布；PE_PROINVERSION 投资促进机构，非法规；SE_REGERINGEN 政府新闻稿，非公报；待换瑞典法典库
 ]
 
 # ── 3C 相关性词表（中 / 英 / 土 / 越；只收高置信度专名，避免泛词误收） ──
@@ -568,6 +696,37 @@ def discover_feed(src, since):
     return out
 
 
+LISTING_TAIL = ("index", "default", "home", "list", "all", "search", "archive", "page",
+                 "actualites", "noticias", "noticia", "news", "press", "pressmeddelanden",
+                 "comunicacion", "novosti", "aktualnosci")
+
+
+def plausible_item(url, index_url):
+    """栏目页/列表页不是一条法规：路径不比索引页更深、末段是栏目词或过短，一律当列表页丢掉。
+
+    WorkBuddy 第 3 批给的 link_re 多为「该站新闻区通配」，会连栏目首页一起命中；
+    设置 skip_listing 的源必须过这一关，否则每天抓回来的全是列表页，闸门只能整批 held。
+    """
+    try:
+        pu = urllib.parse.urlsplit(url)
+        pi = urllib.parse.urlsplit(index_url)
+    except Exception:
+        return False
+    if pu.netloc.split(":")[0] != pi.netloc.split(":")[0]:
+        pass
+    segs = [x for x in pu.path.split("/") if x]
+    isegs = [x for x in pi.path.split("/") if x]
+    if len(segs) <= len(isegs):
+        return False
+    tail = segs[-1].lower()
+    tail = re.sub(r"\.(?:html?|php|aspx?|pdf|xml|json)$", "", tail)
+    if len(tail) < 8 and not re.search(r"\d{4,}", tail):
+        return False
+    if any(w == tail or tail.startswith(w) for w in LISTING_TAIL):
+        return False
+    return True
+
+
 def discover_html(src, since):
     """从官方索引页提取候选条目 {url, title, date_hint}。"""
     status, raw, final = get(src["index_url"], timeout=25)
@@ -583,6 +742,8 @@ def discover_html(src, since):
             continue
         url = urllib.parse.urljoin(final, href)
         if url in seen or not official_host(url, src["domains"]):
+            continue
+        if src.get("skip_listing") and not plausible_item(url, final):
             continue
         seen.add(url)
         ctx = clean(page[max(0, m.start() - 180):min(len(page), m.end() + 180)])
