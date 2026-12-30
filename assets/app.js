@@ -1575,10 +1575,9 @@ function todayTimeline(limit) {
     const cnName = (k) => (k === "GLOBAL" ? "全球" : (k && S.ncn && S.ncn[k] && S.ncn[k].cn) || k || "");
     const zh = cnName(cc0) + " · " + (ev.family_name || "");
     /* 关键词标签：命中词走 data/news_kw_zh.json 换成中文再上屏（英文只在管道内部用），
-       最多两个；没收进映射表的词跳过，全都没收进时退回事件族名，保证标签始终是中文。 */
+       最多两个；没收进映射表的词跳过，不拿族名充数——族名已经在主标题里，重复一遍只会占位置。 */
     const kwMap = (w) => (S.kwzh && S.kwzh[String(w).toLowerCase()]) || "";
-    let kwZh = (ev.kw || []).slice(0, 3).map(kwMap).filter(Boolean).slice(0, 2);
-    if (!kwZh.length && ev.family_name) kwZh = [ev.family_name];
+    const kwZh = (ev.kw || []).slice(0, 3).map(kwMap).filter(Boolean).slice(0, 2);
     const kwHTML = kwZh.map((x) => '<i class="nw-tag">' + esc(x) + "</i>").join("");
     /* 分值算式：points = 强度基准 × 源权重 × 语调 × 措辞。式子放在分值悬停浮层里，
        行内只留「风险 +7 分」，点上去能看见这 7 分是乘出来的、不是拍的。 */
@@ -1604,10 +1603,9 @@ function todayTimeline(limit) {
       '<u class="mt"><span class="m0">' + esc(mmdd ? mmdd + " 发布" : "") + "</span>" +
       (kwHTML ? '<span class="sep">·</span><span class="m1 nw-kw">' + kwHTML + "</span>" : "") +
       '<span class="sep">·</span><span class="m1">' + esc(((DIM[ev.dim] || {}).s) || ((DIM[ev.dim] || {}).n) || ev.dim || "") + "</span>" +
-      '<span class="sep">·</span><span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + (calc ? " has-tip" : "") + '">' +
-      (up ? "风险 +" : "利好 −") + pts + " 分" +
-      (calc ? '<span class="sc-tip">' + esc(calc) + "<b>" + esc(calcNote) + "</b></span>" : "") +
-      "</i></span></u></p></a>";
+      '<span class="sep">·</span><span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + (calc ? " has-tip" : "") + '"' +
+      (calc ? ' data-tip="' + esc(calc + "\n" + calcNote) + '"' : "") + '>' +
+      (up ? "风险 +" : "利好 −") + pts + " 分</i></span></u></p></a>";
   };
   const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || []).slice(0, 10)
     .map((ev) => ({ news: ev, sk: String(ev.day || "").replace(/\./g, "-") }));
@@ -4356,4 +4354,40 @@ function ufixLabel(u, normal) {
 }
 
 document.addEventListener("DOMContentLoaded", boot);
+
+/* 分值算式的浮层：时间轴容器与条目自身都带 overflow 裁切，浮层放在条目里永远会被切掉，
+   所以另起一个 body 层的 #sc-tip，鼠标移到「风险 +7 分」上时按它的位置贴上去。
+   文本走 data-tip（第一行是乘式，第二行是口径说明），浮层只读不拦截点击。 */
+(function () {
+  var tip = null;
+  function ensure() {
+    if (tip) return tip;
+    tip = document.createElement("div");
+    tip.id = "sc-tip";
+    document.body.appendChild(tip);
+    return tip;
+  }
+  document.addEventListener("mouseover", function (e) {
+    var sc = e.target && e.target.closest ? e.target.closest(".sc.has-tip") : null;
+    if (!sc) return;
+    var text = sc.getAttribute("data-tip");
+    if (!text) return;
+    var el = ensure();
+    el.textContent = text;
+    el.style.display = "block";
+    var r = sc.getBoundingClientRect();
+    var bw = 252;
+    var left = Math.min(Math.max(8, r.right - bw), window.innerWidth - bw - 8);
+    var h = el.offsetHeight;
+    var top = r.top - h - 10;
+    if (top < 8) top = r.bottom + 10;
+    if (top + h > window.innerHeight - 8) top = Math.max(8, window.innerHeight - h - 8);
+    el.style.left = left + "px";
+    el.style.top = top + "px";
+  });
+  document.addEventListener("mouseout", function (e) {
+    var sc = e.target && e.target.closest ? e.target.closest(".sc.has-tip") : null;
+    if (sc && tip) tip.style.display = "none";
+  });
+})();
 

@@ -2845,27 +2845,19 @@ b, strong { font-weight: 600; }
   border: 1px solid rgba(63, 211, 198, .24);
   white-space: nowrap;
 }
-/* 分值算式：行内只写「风险 +7 分」，悬停弹出乘式，说明这 7 分怎么来的。
-   浮层向上弹（最新异动靠近卡片上沿，向下会被裁） */
-.sc.has-tip { position: relative; cursor: help; }
-.sc.has-tip .sc-tip {
-  display: none;
-  position: absolute; right: -2px; bottom: calc(100% + 6px);
-  width: 236px; padding: 7px 9px;
+/* 分值算式：行内只写「风险 +7 分」，悬停弹一个页面级浮层，说明这 7 分是乘出来的。
+   浮层挂在 body 上（见 app.js 末尾的 #sc-tip），因为时间轴容器与条目本身都有 overflow 裁切 */
+.sc.has-tip { position: relative; cursor: help; border-bottom: 1px dotted rgba(63, 211, 198, .55); }
+#sc-tip {
+  position: fixed; display: none; z-index: 60;
+  width: 252px; padding: 8px 10px;
   border-radius: 9px;
-  background: rgba(9, 26, 30, .96);
-  border: 1px solid rgba(63, 211, 198, .30);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
-  font-size: 10.5px; font-weight: 400; line-height: 1.6;
-  letter-spacing: 0; white-space: normal; text-align: left;
-  color: #CFEDE7; z-index: 30;
+  background: rgba(9, 26, 30, .97);
+  border: 1px solid rgba(63, 211, 198, .32);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .5);
+  font-size: 11px; line-height: 1.62; letter-spacing: 0;
+  color: #CFEDE7; white-space: pre-line; pointer-events: none;
 }
-.sc.has-tip .sc-tip b {
-  display: block; margin-top: 4px; padding-top: 4px;
-  border-top: 1px solid rgba(63, 211, 198, .18);
-  font-size: 10px; font-weight: 400; color: #8FB7B1;
-}
-.sc.has-tip:hover .sc-tip { display: block; }
 /* 新闻行是四行（中文题/英文题/元信息，标签已并进第三行），比法条多一行，单列里放宽裁切 */
 .ov-side .tl-i.tl-nw p { -webkit-line-clamp: 4; }
 .eff-meta .ef-nw { color: #3FD3C6; font-size: 12px; text-shadow: 0 0 10px rgba(63, 211, 198, .45); }
