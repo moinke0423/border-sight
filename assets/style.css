@@ -69,14 +69,20 @@ html, body {
 a { color: inherit; text-decoration: none; }
 b, strong { font-weight: 600; }
 
+/* 版式骨架：玻璃卡占满上方，署名版权条另起一行压在最底部、落在卡片之外的背景上，
+   两者加总正好一屏（卡的底部圆角与投影不再被页脚挤掉）。 */
+body { display: flex; flex-direction: column; }
+
 /* ── 玻璃外壳 ── */
 .app {
   position: relative;
   display: grid;
   grid-template-columns: var(--w-nav) 1fr;
   grid-template-rows: 100%;
-  height: calc(100vh - 24px);
-  margin: 12px 24px;
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  margin: 12px 24px 0;
   border-radius: var(--r-win);
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, .10);
@@ -215,15 +221,14 @@ b, strong { font-weight: 600; }
   box-shadow: 0 0 10px var(--cy-hi), 0 0 20px rgba(70, 224, 184, .5);
 }
 
-/* ── 侧栏页脚署名：姓名 / 学校 / 专业 / 方向 拆成四块，用 space-between 等分导航下方
-   的全部剩余高度——四块均匀铺开，既不留大空，也不把四行挤成一坨。
-   学号、邮箱与版权句已移到页面最底部居中（.site-foot）。 ── */
+/* ── 侧栏页脚署名：只有姓名与三组身份，不再带「学校 / 专业 / 方向」这类小标签；
+   姓名加粗走亮绿，其余灰阶；三组用 space-between 均分导航下方的剩余高度。 ── */
 .nav-sign {
-  margin-top: 12px;
+  margin-top: 10px;
   width: 84px;
   flex: 1 1 auto;
   min-height: 0;
-  padding: 6px 0 4px;
+  padding: 8px 0 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -232,67 +237,50 @@ b, strong { font-weight: 600; }
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
-.nav-sign .ns-block {
+.nav-sign .ns-grp {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1px;
   width: 100%;
 }
-.nav-sign .ns-sep {
-  width: 22px;
-  height: 1px;
-  flex: 0 0 auto;
-  background: linear-gradient(90deg, transparent, rgba(124, 253, 230, .20), transparent);
-}
 .nav-sign .ns-name {
-  font-size: 11.5px;
-  letter-spacing: 1.6px;
-  line-height: 1.35;
-  color: #CBEAE3;
-}
-.nav-sign .ns-k {
-  font-size: 7.4px;
+  font-size: 12.5px;
+  font-weight: 700;
   letter-spacing: 1.4px;
-  line-height: 1.2;
-  color: #5E7C78;
+  line-height: 1.35;
+  color: #7CF7DB;            /* 姓名加粗走亮绿，与全站薄荷青同色系 */
+  text-shadow: 0 0 12px rgba(124, 247, 219, .32);
 }
 .nav-sign .ns-v {
-  font-size: 9.2px;
+  font-size: 9.4px;
   letter-spacing: .3px;
   line-height: 1.5;
   color: #A6C2BC;
   white-space: nowrap;
 }
-.nav-sign .ns-v2 { font-size: 8.6px; color: #839AA1; }
+.nav-sign .ns-v2 { font-size: 8.8px; color: #8AA3A0; }
 
-/* ── 页面最底部：居中署名与版权（原先藏在侧栏悬停浮层里，现在直接常显） ── */
+/* ── 署名片尾：压在玻璃卡下方、卡片之外的页面背景上，整幅宽度居中，只有一行 ── */
 .site-foot {
   flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 7px 14px 9px;
-  border-top: 1px solid rgba(255, 255, 255, .05);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .012), rgba(0, 0, 0, .10));
+  display: block;
+  min-height: 28px;
+  padding: 5px 24px 9px;
+  font-size: 9.8px;
+  letter-spacing: .35px;
+  line-height: 1.6;
+  color: #7C93A0;
   text-align: center;
   user-select: none;
 }
-.site-foot .sf-cr {
-  font-size: 9.8px;
-  letter-spacing: .35px;
-  line-height: 1.5;
-  color: #7C93A0;
-}
-.site-foot .sf-cr b { font-weight: 600; color: #C3DBD5; }
+.site-foot .sf-year,
+.site-foot .sf-author { font-weight: 600; color: #C3DBD5; }
 .site-foot .sf-id {
   font-family: var(--mono);
-  font-size: 9.2px;
+  font-size: 9.3px;
   letter-spacing: .3px;
-  line-height: 1.5;
-  color: #7CF7DB;            /* 学号与邮箱同侧栏那两行一样走亮绿 */
+  color: #7CF7DB;            /* 学号与邮箱走亮绿，落在版权句同一行尾 */
   text-shadow: 0 0 10px rgba(124, 247, 219, .18);
 }
 .site-foot .sf-id a { color: #8CFFE6; border-bottom: 1px dotted rgba(124, 247, 219, .34); }
@@ -1993,7 +1981,7 @@ b, strong { font-weight: 600; }
   html, body { height: 100%; overflow: hidden; }
   .app {
     display: flex; flex-direction: column;
-    height: 100vh; height: 100dvh;
+    flex: 1 1 auto; min-height: 0;
     margin: 0; border: 0; border-radius: 0;
     box-shadow: none;
   }
@@ -2088,10 +2076,13 @@ b, strong { font-weight: 600; }
   .au-card .au-l2 { font-size: 11.5px; color: #8FA9A4; letter-spacing: .3px; line-height: 1.6; }
   .au-card .au-l2 em { font-style: normal; color: #6F8C88; }
   .au-card .au-sep { font-style: normal; color: #5E7A76; margin: 0 5px; }
-  /* 学号、邮箱与版权句已移到页面最底部 .site-foot，小屏页脚只需收紧一点 */
-  .site-foot { padding: 6px 10px 7px; gap: 2px; }
-  .site-foot .sf-cr { font-size: 9px; letter-spacing: .15px; line-height: 1.5; }
-  .site-foot .sf-id { font-size: 8.8px; }
+  /* 手机上一行放不下，允许折成两行；页脚仍在卡片外、贴屏幕最底 */
+  .site-foot {
+    padding: 4px 12px 6px; min-height: 0;
+    font-size: 8.8px; letter-spacing: .1px; line-height: 1.55;
+  }
+  .site-foot .sf-id { font-size: 8.6px; }
+  .site-foot .sf-sep { margin: 0 4px; }
   #v-overview .ov-2 { display: grid; grid-template-columns: 1fr; gap: 9px; flex: none; margin-bottom: 9px; }
   #v-overview .ov-2 > .card { min-height: 232px; }
   .radar-box { min-height: 210px; }
