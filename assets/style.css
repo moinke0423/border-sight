@@ -275,7 +275,7 @@ b, strong { font-weight: 600; }
   position: absolute;
   left: calc(100% + 14px);
   bottom: -10px;
-  width: 208px;
+  width: 232px;
   padding: 10px 12px 11px;
   font: 10px/1.7 var(--sans);
   font-style: normal;
