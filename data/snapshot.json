@@ -11,10 +11,10 @@
    "eping_daily": 89
   },
   "news": {
-   "events_total": 62,
+   "events_total": 64,
    "events_today": 40,
    "countries_moved": 191,
-   "sources": 281
+   "sources": 276
   }
  },
  "index": {
@@ -24339,6 +24339,28 @@
     "verified": true
    },
    {
+    "title": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMVVHVTBkV3NOR3h6WElFV2M3Zkw3V18yUDV6UlN3MmI3M0lDczZ6QVZQYnBqc0RySEhoVHctY2lnNmJSckN5eF9MR3ZqNGZvN2tnaHZUOFFsWEV5c2Z4X2VuamxzNExmUG1DVGFYTEhvb1huNl93Unk1TVhnd1BibWJyMVgzaGkwU1U3SmdRMG12NTQ5UzdyMDNhTzlacm1acXY2WGFHelgwVHBaTExzU3FFQm1Sd3pXb3ZlejlmRERUVWRvSExnamVtVXozVzJGSDVxczljVQ?oc=5",
+    "domain": "yahoo finance",
+    "family": "D3-07",
+    "family_name": "关键矿产出口管制",
+    "dim": "D3",
+    "direction": 1,
+    "points": 5.0,
+    "day": "2026.12.29",
+    "tags": [
+     "关键矿产出口管制",
+     "D3"
+    ],
+    "countries": [
+     "CHN"
+    ],
+    "n_domains": 2,
+    "n_countries": 1,
+    "gate": "2 源交叉（1 国）",
+    "verified": true
+   },
+   {
     "title": "3 Top-Ranked Semiconductor Equipment Stocks to Buy in 2027",
     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSHNxekRwWDBMaHBZTmkzTTl2Z1otY3dLMnU2dHRpbDFpZ0t4bkdKaGsycFQyOUZRQW1yQ3dlMmNycWRTYjAtYkpGMURmR2RraTBYSk5PcUwxaXkwa2lEX1FIR2FsaW5XNnZrWVRyaTU2ZHlIYXlfekRUM2ZOeE84SnJxZUdSdUtyT3VORQ?oc=5",
     "domain": "nasdaq",
@@ -24481,6 +24503,26 @@
     "day": "2026.12.27",
     "tags": [
      "运价飙升与附加费",
+     "D4"
+    ],
+    "countries": [],
+    "n_domains": 2,
+    "n_countries": 1,
+    "gate": "2 源交叉（1 国）",
+    "verified": true
+   },
+   {
+    "title": "Decoupling alone will not solve port congestion – Borderless Alliance",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMnI4anBkQ3dHYXIwLUw4NDZ4OUo2RXZuTmZFQjI0dlZjR2lyTWJkSUdReUlUUHhFa3hMSlNxV3ZsQUFfUG44aHo1Q0FpWHhVN0laUm51djNFUXZNR3UwLWRkY21fLVdveUI0b2w1MUVQR1RiUXlGV1VNZ3dfZGxibDhtSjNfekYtd1Z4d2VkcUt4d3diWHRDYVp2V3hiVXEzQ1ZNWXZjM0MycU1RYTMtMVJwVQ?oc=5",
+    "domain": "ghana business news",
+    "family": "D4-02",
+    "family_name": "港口罢工与拥堵",
+    "dim": "D4",
+    "direction": 1,
+    "points": 5.0,
+    "day": "2026.12.27",
+    "tags": [
+     "港口罢工与拥堵",
      "D4"
     ],
     "countries": [],
@@ -24953,50 +24995,6 @@
     "n_domains": 2,
     "n_countries": 1,
     "gate": "2 源交叉（1 国）",
-    "verified": true
-   },
-   {
-    "title": "Iraq says it transported 2 million barrels of crude through Strait of Hormuz",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRWFXeUhOM2ZldTc1dEhPdGxOcjZ4MldhbHl1aWI3UE40akNDQnA3SWNHS2FrNjYtTFJDR2VVeUxsWnkxRXpMbU1jZUFlZFg5Y0xpSndJNUs4WTZWdDE1dXFJczJMUEVMRUVkMHVrZnFkdEMtMXZjSWRWdS1fb0R2enktclJCNlMwalZCREplbW5QdXlMT1lGbU43a2llczVqbS1pNW45RjN2ak1LV3JaOGxHWVhzLW56eTN4SGFiUQ?oc=5",
-    "domain": "reuters",
-    "family": "D4-01",
-    "family_name": "航道受阻与封锁",
-    "dim": "D4",
-    "direction": 1,
-    "points": 5.6,
-    "day": "2026.10.03",
-    "tags": [
-     "航道受阻与封锁",
-     "D4"
-    ],
-    "countries": [
-     "IRQ"
-    ],
-    "n_domains": 1,
-    "n_countries": 1,
-    "gate": "主流媒体单源 reuters",
-    "verified": true
-   },
-   {
-    "title": "US presses Europe to release diesel reserves 'immediately' as Trump threatens export ban",
-    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeklqbWF2Um1yM29fMVhaZERLdG1xUmhlM3Q4SGo4OWRJWEFQWmlYaHRsWE9TbndSenZMc2dXbnJaV1NZU2VoSzFSeHpLcVZpeFh0cUtJSi1FS093OHppdzZrWG92aUdpQ09SMnVkSVJISnJlUGlEZWtkUmRjaHpkSC1odm5ZcHkt?oc=5",
-    "domain": "france 24",
-    "family": "D1-04",
-    "family_name": "出口禁令",
-    "dim": "D1",
-    "direction": 1,
-    "points": 5.6,
-    "day": "2026.10.02",
-    "tags": [
-     "出口禁令",
-     "D1"
-    ],
-    "countries": [
-     "USA"
-    ],
-    "n_domains": 1,
-    "n_countries": 1,
-    "gate": "主流媒体单源 france 24",
     "verified": true
    }
   ],
