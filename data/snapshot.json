@@ -1,12 +1,12 @@
 {
  "meta": {
-  "snapshot": "2026.12.30",
-  "generated_at": "2026-12-31T00:07:52+0800",
+  "snapshot": "2026.12.31",
+  "generated_at": "2026-12-31T00:15:41+0800",
   "rule_version": "1.23",
-  "days_of_pipeline": 10,
-  "auto_rule_count": 150,
+  "days_of_pipeline": 11,
+  "auto_rule_count": 152,
   "auto_rule_breakdown": {
-   "auto_ingest": 11,
+   "auto_ingest": 13,
    "fedreg_daily": 50,
    "eping_daily": 89
   },
@@ -30,14 +30,14 @@
    "D2": 60.0
   },
   "cond_cap": 70,
-  "hits_total": 1219,
+  "hits_total": 1222,
   "dim_hits": {
-   "D5": 284,
+   "D5": 285,
    "D3": 71,
    "D2": 130,
    "D1": 532,
    "D4": 129,
-   "D6": 73
+   "D6": 75
   }
  },
  "countries": [
@@ -2699,11 +2699,11 @@
     "D2": 88.8,
     "D3": 96.5,
     "D4": 82.9,
-    "D5": 80.3,
+    "D5": 81.0,
     "D6": 54.3
    },
-   "score": 80.6,
-   "score_dest": 83.5,
+   "score": 80.7,
+   "score_dest": 83.6,
    "home_index": 64.2,
    "home_mix": 0.15,
    "partial_score": null,
@@ -2785,7 +2785,8 @@
     "D5": [
      "US-IP-337",
      "GLOBAL-INCOTERM",
-     "US-FTC-COPPA-2025"
+     "US-FTC-COPPA-2025",
+     "FR-2026-26304"
     ],
     "D6": [
      "US-IOR",
@@ -2852,7 +2853,7 @@
     ]
    },
    "basis_scope": "local",
-   "local_rules": 69,
+   "local_rules": 70,
    "coverage": {
     "target": 22,
     "actual": 6,
@@ -2870,7 +2871,7 @@
     "D2": 79.0,
     "D3": 93.0,
     "D4": 78.7,
-    "D5": 80.3,
+    "D5": 81.0,
     "D6": 54.3
    },
    "news_delta": {
@@ -6782,10 +6783,10 @@
     "D3": 62.1,
     "D4": 47.8,
     "D5": 34.2,
-    "D6": 20.0
+    "D6": 68.2
    },
-   "score": 48.1,
-   "score_dest": 45.2,
+   "score": 55.4,
+   "score_dest": 53.9,
    "home_index": 64.2,
    "home_mix": 0.15,
    "partial_score": null,
@@ -6812,7 +6813,10 @@
     "D5": [
      "GLOBAL-INCOTERM"
     ],
-    "D6": []
+    "D6": [
+     "AUTO-CA-FD6AF64751",
+     "AUTO-CA-DCC9A50A4A"
+    ]
    },
    "indicators_used": {
     "D1": [
@@ -6871,7 +6875,7 @@
     ]
    },
    "basis_scope": "local",
-   "local_rules": 10,
+   "local_rules": 12,
    "coverage": {
     "target": 24,
     "actual": 6,
@@ -6890,7 +6894,7 @@
     "D3": 60.0,
     "D4": 43.6,
     "D5": 34.2,
-    "D6": 20.0
+    "D6": 68.2
    },
    "news_delta": {
     "D3": 2.1,
@@ -23731,44 +23735,19 @@
   "note": "企业档案与差异矩阵待确认后填，此处不预填数字"
  },
  "changes": {
-  "day": "2026-12-30",
+  "day": "2026-12-31",
   "first_run": false,
   "counts": {
    "today": 493,
    "prev": 493,
-   "added": 4,
+   "added": 0,
    "added_parsed": 0,
-   "added_ext": 4,
+   "added_ext": 0,
    "removed": 0,
    "changed": 0,
    "stale": 0
   },
-  "added": [
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-techno",
-    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional"
-   },
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-",
-    "title": "联邦公报新规 · 运输部 · 49 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-adjust-annual-report-deadlines"
-   },
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-polici",
-    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-policies-for-modern-communications"
-   },
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emerg",
-    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emergency-information-and-apparatus-requirements-for-emergency-information-and-video"
-   }
-  ],
+  "added": [],
   "removed": [],
   "changed": [],
   "news": [

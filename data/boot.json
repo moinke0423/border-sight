@@ -1,13 +1,13 @@
 {
  "snap": {
   "meta": {
-   "snapshot": "2026.12.30",
-   "generated_at": "2026-12-31T00:07:52+0800",
+   "snapshot": "2026.12.31",
+   "generated_at": "2026-12-31T00:15:41+0800",
    "rule_version": "1.23",
-   "days_of_pipeline": 10,
-   "auto_rule_count": 150,
+   "days_of_pipeline": 11,
+   "auto_rule_count": 152,
    "auto_rule_breakdown": {
-    "auto_ingest": 11,
+    "auto_ingest": 13,
     "fedreg_daily": 50,
     "eping_daily": 89
    },
@@ -31,14 +31,14 @@
     "D2": 60.0
    },
    "cond_cap": 70,
-   "hits_total": 1219,
+   "hits_total": 1222,
    "dim_hits": {
-    "D5": 284,
+    "D5": 285,
     "D3": 71,
     "D2": 130,
     "D1": 532,
     "D4": 129,
-    "D6": 73
+    "D6": 75
    }
   },
   "countries": [
@@ -2700,11 +2700,11 @@
      "D2": 88.8,
      "D3": 96.5,
      "D4": 82.9,
-     "D5": 80.3,
+     "D5": 81.0,
      "D6": 54.3
     },
-    "score": 80.6,
-    "score_dest": 83.5,
+    "score": 80.7,
+    "score_dest": 83.6,
     "home_index": 64.2,
     "home_mix": 0.15,
     "partial_score": null,
@@ -2786,7 +2786,8 @@
      "D5": [
       "US-IP-337",
       "GLOBAL-INCOTERM",
-      "US-FTC-COPPA-2025"
+      "US-FTC-COPPA-2025",
+      "FR-2026-26304"
      ],
      "D6": [
       "US-IOR",
@@ -2853,7 +2854,7 @@
      ]
     },
     "basis_scope": "local",
-    "local_rules": 69,
+    "local_rules": 70,
     "coverage": {
      "target": 22,
      "actual": 6,
@@ -2871,7 +2872,7 @@
      "D2": 79.0,
      "D3": 93.0,
      "D4": 78.7,
-     "D5": 80.3,
+     "D5": 81.0,
      "D6": 54.3
     },
     "news_delta": {
@@ -6783,10 +6784,10 @@
      "D3": 62.1,
      "D4": 47.8,
      "D5": 34.2,
-     "D6": 20.0
+     "D6": 68.2
     },
-    "score": 48.1,
-    "score_dest": 45.2,
+    "score": 55.4,
+    "score_dest": 53.9,
     "home_index": 64.2,
     "home_mix": 0.15,
     "partial_score": null,
@@ -6813,7 +6814,10 @@
      "D5": [
       "GLOBAL-INCOTERM"
      ],
-     "D6": []
+     "D6": [
+      "AUTO-CA-FD6AF64751",
+      "AUTO-CA-DCC9A50A4A"
+     ]
     },
     "indicators_used": {
      "D1": [
@@ -6872,7 +6876,7 @@
      ]
     },
     "basis_scope": "local",
-    "local_rules": 10,
+    "local_rules": 12,
     "coverage": {
      "target": 24,
      "actual": 6,
@@ -6891,7 +6895,7 @@
      "D3": 60.0,
      "D4": 43.6,
      "D5": 34.2,
-     "D6": 20.0
+     "D6": 68.2
     },
     "news_delta": {
      "D3": 2.1,
@@ -23732,44 +23736,19 @@
    "note": "企业档案与差异矩阵待确认后填，此处不预填数字"
   },
   "changes": {
-   "day": "2026-12-30",
+   "day": "2026-12-31",
    "first_run": false,
    "counts": {
     "today": 493,
     "prev": 493,
-    "added": 4,
+    "added": 0,
     "added_parsed": 0,
-    "added_ext": 4,
+    "added_ext": 0,
     "removed": 0,
     "changed": 0,
     "stale": 0
    },
-   "added": [
-    {
-     "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-techno",
-     "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-     "src": "联邦公报新发现",
-     "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional"
-    },
-    {
-     "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-",
-     "title": "联邦公报新规 · 运输部 · 49 CFR",
-     "src": "联邦公报新发现",
-     "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-adjust-annual-report-deadlines"
-    },
-    {
-     "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-polici",
-     "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-     "src": "联邦公报新发现",
-     "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-policies-for-modern-communications"
-    },
-    {
-     "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emerg",
-     "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-     "src": "联邦公报新发现",
-     "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emergency-information-and-apparatus-requirements-for-emergency-information-and-video"
-    }
-   ],
+   "added": [],
    "removed": [],
    "changed": [],
    "news": [
@@ -25108,7 +25087,7 @@
  },
  "eping": {
   "latest_distributed": "2026-12-22",
-  "gap_days": 8,
+  "gap_days": 9,
   "window_items": 48,
   "new_ids": 0,
   "members": 15
@@ -28095,7 +28074,7 @@
   ]
  },
  "hist": {
-  "updated_at": "2026-12-30T10:56:50+0800",
+  "updated_at": "2026-12-30T15:31:47+0800",
   "today": "2026-12-30",
   "note": "每条都取自当日快照与法条生效日，没有模拟值",
   "points": [
@@ -28154,89 +28133,37 @@
     "ver": "1.23",
     "n_total": 191,
     "coverage": 191,
-    "hits": 1218,
+    "hits": 1219,
     "complete": 180,
-    "global": 65.1,
+    "global": 66.7,
     "moves": 8
    }
   ]
  },
  "chg": {
-  "day": "2026-12-30",
-  "updated_at": "2026-12-30T15:31:45+0800",
+  "day": "2026-12-31",
+  "updated_at": "2026-12-31T00:15:40+0800",
   "first_run": false,
   "counts": {
    "today": 493,
    "prev": 493,
-   "added": 4,
+   "added": 0,
    "added_parsed": 0,
-   "added_ext": 4,
+   "added_ext": 0,
    "removed": 0,
    "changed": 0,
    "stale": 0
   },
-  "by_src": {
-   "联邦公报新发现": 4
-  },
-  "added": [
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-techno",
-    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional"
-   },
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-",
-    "title": "联邦公报新规 · 运输部 · 49 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-adjust-annual-report-deadlines"
-   },
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-polici",
-    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-policies-for-modern-communications"
-   },
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emerg",
-    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emergency-information-and-apparatus-requirements-for-emergency-information-and-video"
-   }
-  ],
-  "added_ext": [
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-techno",
-    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional"
-   },
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-",
-    "title": "联邦公报新规 · 运输部 · 49 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-adjust-annual-report-deadlines"
-   },
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-polici",
-    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-policies-for-modern-communications"
-   },
-   {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emerg",
-    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emergency-information-and-apparatus-requirements-for-emergency-information-and-video"
-   }
-  ],
+  "by_src": {},
+  "added": [],
+  "added_ext": [],
   "removed": [],
   "changed": [],
   "rule_version": "1.24"
  },
  "health": {
-  "day": "2026-12-30",
-  "checked_at": "2026-12-30T15:31:45+0800",
+  "day": "2026-12-31",
+  "checked_at": "2026-12-31T00:15:40+0800",
   "total": 23,
   "ok": 22,
   "fail": 1,
@@ -28249,7 +28176,7 @@
     "http": 200,
     "bytes": 40082,
     "sha256": "8bd7cde43cf8702c7bda002e73a6db58bf26685d07925563bc6583ed401f23ad",
-    "fetched_at": "2026-12-30T15:27:36+0800",
+    "fetched_at": "2026-12-31T00:11:48+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28263,7 +28190,7 @@
     "http": 200,
     "bytes": 5873521,
     "sha256": "067395a42033cca889fc746155a93f79a566d625c94673ae0e34c12714ceb0f8",
-    "fetched_at": "2026-12-30T15:27:37+0800",
+    "fetched_at": "2026-12-31T00:11:50+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28276,8 +28203,8 @@
     "ok": true,
     "http": 200,
     "bytes": 21484,
-    "sha256": "3e1f6d5d8e70060bcffd69fd7f9f9bca0bf468daa7ff34aa3397e2eaad6cfc95",
-    "fetched_at": "2026-12-30T15:27:36+0800",
+    "sha256": "c044076de352a1c833249bc69e6bfeed89cbe164842b5101614fdfb86a633c5b",
+    "fetched_at": "2026-12-31T00:11:49+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28289,9 +28216,9 @@
     "url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
     "ok": true,
     "http": 200,
-    "bytes": 20424,
-    "sha256": "be0f9a83c689a4dddbcded09fdc97267b98538dad25eb40d11cb1277447290dc",
-    "fetched_at": "2026-12-30T15:27:37+0800",
+    "bytes": 20474,
+    "sha256": "d1299d147226c55342a294117bcff0ab8870ec1ddb17b93b49925c0b903240b8",
+    "fetched_at": "2026-12-31T00:11:50+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28303,9 +28230,9 @@
     "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest",
     "ok": true,
     "http": 200,
-    "bytes": 26822,
-    "sha256": "34d94b07cf5d4970c5b8d878f1ddb7e8ff2d0a4001f8c758028955e07c7a09ea",
-    "fetched_at": "2026-12-30T15:27:36+0800",
+    "bytes": 30120,
+    "sha256": "e935117c0acab3e5e2fc6201391a6a91ddba80d3bfc4d9c21f70a7beacca5111",
+    "fetched_at": "2026-12-31T00:11:48+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28317,9 +28244,9 @@
     "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau",
     "ok": true,
     "http": 200,
-    "bytes": 43186,
-    "sha256": "c6b0e8a8e005d08be828fa29f6fb3892e4764e5fac4c4d738b7a5b22e7013da3",
-    "fetched_at": "2026-12-30T15:27:36+0800",
+    "bytes": 43255,
+    "sha256": "e3119906743a7e387fa0c610242c80620f942db33c563f5d187514440884df5f",
+    "fetched_at": "2026-12-31T00:11:48+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28332,8 +28259,8 @@
     "ok": true,
     "http": 200,
     "bytes": 38078,
-    "sha256": "f9b0534605a871062be55fdef83524ef823df87df1d2a9636bc7f05503391804",
-    "fetched_at": "2026-12-30T15:27:37+0800",
+    "sha256": "2e1e71c69488e9dbd6d5d98b6d4e8bfde9c5cf440dceded64f240bc1cfff2b3d",
+    "fetched_at": "2026-12-31T00:11:50+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28347,7 +28274,7 @@
     "http": null,
     "bytes": 0,
     "sha256": null,
-    "fetched_at": "2026-12-30T15:27:43+0800",
+    "fetched_at": "2026-12-31T00:11:55+0800",
     "stale_hours": null,
     "reused": false,
     "note": "从未成功取到，进待核",
@@ -28359,9 +28286,9 @@
     "url": "https://www.recht.bund.de/",
     "ok": true,
     "http": 200,
-    "bytes": 260632,
-    "sha256": "0cd56886b4714dc05375ab1dd2186a2b4051ac6cf5b32a408544b76bf89d2bf6",
-    "fetched_at": "2026-12-30T15:27:41+0800",
+    "bytes": 38914,
+    "sha256": "2cc8bd1512f817f8287561727bdf4d59c6c009d115cb8877dbb2018d46d8761d",
+    "fetched_at": "2026-12-31T00:11:53+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28374,8 +28301,8 @@
     "ok": true,
     "http": 200,
     "bytes": 204731,
-    "sha256": "0553d95432fea0f9d10699e6110888a8f3dd3cfe74d4ce39cf50e9f87b1af3d1",
-    "fetched_at": "2026-12-30T15:27:40+0800",
+    "sha256": "38715007bb8e06b1f7f969f932e904d94a74e4738b9930a19624dda64a7e9eb1",
+    "fetched_at": "2026-12-31T00:11:51+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28389,7 +28316,7 @@
     "http": 200,
     "bytes": 27951,
     "sha256": "99288474c8bef2f5b949b96aa7ff1232072da1a2c085a42580b4e508c1318828",
-    "fetched_at": "2026-12-30T15:27:38+0800",
+    "fetched_at": "2026-12-31T00:11:50+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28401,9 +28328,9 @@
     "url": "https://vanban.chinhphu.vn/",
     "ok": true,
     "http": 200,
-    "bytes": 283012,
-    "sha256": "010d111b6586d9506058842ee02b4660de702cdd0d86ee430bfd4a63f25d2276",
-    "fetched_at": "2026-12-30T15:27:41+0800",
+    "bytes": 278951,
+    "sha256": "5c184fd6d24d3ec84de2fd263152807cd0cefb05fc5be51a2a46095ee1d83725",
+    "fetched_at": "2026-12-31T00:11:55+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28416,8 +28343,8 @@
     "ok": true,
     "http": 200,
     "bytes": 14766,
-    "sha256": "c0c0bf652b0735e70e03488111deaaf23230c9c03c25782fb4d39f8fb89bbff0",
-    "fetched_at": "2026-12-30T15:27:38+0800",
+    "sha256": "7978a9bf4a2225852efece2682171d52847c8073445a3320abcc3755615209a8",
+    "fetched_at": "2026-12-31T00:11:50+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28431,7 +28358,7 @@
     "http": 200,
     "bytes": 52717,
     "sha256": "c9ff2547fac6abad1ee8a9138ce38e55377c96af968fa0d434c3153af403b2db",
-    "fetched_at": "2026-12-30T15:27:40+0800",
+    "fetched_at": "2026-12-31T00:11:53+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28443,9 +28370,9 @@
     "url": "https://www.law.go.kr/main.html",
     "ok": true,
     "http": 200,
-    "bytes": 175773,
-    "sha256": "ab590e9a3574897510eff9334f68d41930a67b762da8d781f969e510f13d7d5b",
-    "fetched_at": "2026-12-30T15:27:44+0800",
+    "bytes": 177701,
+    "sha256": "88dc2bb8118d41b635db4c672a5094ce92008ade901f0c99ec4e4a8a24c5dd0d",
+    "fetched_at": "2026-12-31T00:11:52+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28459,7 +28386,7 @@
     "http": 200,
     "bytes": 279787,
     "sha256": "e1c88dbe88a6dd71b94758956699dd005802a2f78a3101c102ae274cda8b617b",
-    "fetched_at": "2026-12-30T15:27:40+0800",
+    "fetched_at": "2026-12-31T00:11:51+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28472,8 +28399,8 @@
     "ok": true,
     "http": 200,
     "bytes": 857685,
-    "sha256": "9c8e5e896a9d01183d9bf4330ccfd27349493061dd7c9d8d612c1d97ecf881c8",
-    "fetched_at": "2026-12-30T15:27:43+0800",
+    "sha256": "a618ac8f79f636518441b266ec658d194072a40a5f3976cb43a86bcb52582f14",
+    "fetched_at": "2026-12-31T00:11:54+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28485,9 +28412,9 @@
     "url": "https://wetten.overheid.nl/",
     "ok": true,
     "http": 200,
-    "bytes": 8038,
-    "sha256": "101d34af638420da16525abd5b19042f7500a3127227b9206d7c03b5bd45b53b",
-    "fetched_at": "2026-12-30T15:27:41+0800",
+    "bytes": 8037,
+    "sha256": "6a9bc551a57a16a929ec6a54edef1e823edfda1bd4f9da8181fc29701925bbb5",
+    "fetched_at": "2026-12-31T00:11:53+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28499,9 +28426,9 @@
     "url": "https://www.gazzettaufficiale.it/",
     "ok": true,
     "http": 200,
-    "bytes": 43416,
-    "sha256": "c6eb6c54be1bab9d3fc1aa7401d7af00ad595e589519c2783b06cfb74e11de3a",
-    "fetched_at": "2026-12-30T15:27:46+0800",
+    "bytes": 43390,
+    "sha256": "3275be609474e88094b50be9e126a05fc81536fa5bd7014faa2700281a6078f5",
+    "fetched_at": "2026-12-31T00:11:55+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28515,7 +28442,7 @@
     "http": 200,
     "bytes": 23169,
     "sha256": "5f112397c55cd7cf69642d3d48cad21af859a8b3fa9ef6b81d24a781411ee052",
-    "fetched_at": "2026-12-30T15:27:42+0800",
+    "fetched_at": "2026-12-31T00:11:54+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28529,7 +28456,7 @@
     "http": 200,
     "bytes": 77651,
     "sha256": "dad8821b1dfb4c654e40f1f3adacd038fa6c5477bc3ef89fb63b497195854f65",
-    "fetched_at": "2026-12-30T15:27:43+0800",
+    "fetched_at": "2026-12-31T00:11:54+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28541,9 +28468,9 @@
     "url": "https://www.gov.za/",
     "ok": true,
     "http": 200,
-    "bytes": 55391,
-    "sha256": "99100767d6c1da29715870588844405205454a33cc48d1ee71e0afae64ab2103",
-    "fetched_at": "2026-12-30T15:27:44+0800",
+    "bytes": 55335,
+    "sha256": "c528ff66d2fd2149b0b99f2ac0735862c69b2ceddb2d28a4ab603278107a4b14",
+    "fetched_at": "2026-12-31T00:11:56+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28556,8 +28483,8 @@
     "ok": true,
     "http": 200,
     "bytes": 107416,
-    "sha256": "1772a8990b4bd5a2bc5ac3540ea8d2e7f1106a62905c545083cb19fd6511d004",
-    "fetched_at": "2026-12-30T15:27:45+0800",
+    "sha256": "10677eff0c78a583716ac1e51a9edb64eb6eaddb92f12b137ea0aaefb87c6cb9",
+    "fetched_at": "2026-12-31T00:11:56+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",

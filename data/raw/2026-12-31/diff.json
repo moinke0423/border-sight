@@ -1,0 +1,22 @@
+{
+  "day": "2026-12-31",
+  "prev_day": "2026-12-30",
+  "first_run": false,
+  "counts": {
+    "today": 493,
+    "prev": 493,
+    "added": 0,
+    "added_parsed": 0,
+    "added_ext": 0,
+    "removed": 0,
+    "changed": 0,
+    "stale": 0
+  },
+  "by_src": {},
+  "stale_src": [],
+  "added": [],
+  "added_ext": [],
+  "removed": [],
+  "stale": [],
+  "changed": []
+}
