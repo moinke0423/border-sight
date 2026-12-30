@@ -215,7 +215,9 @@ b, strong { font-weight: 600; }
   margin-top: auto;
   margin-left: auto;
   margin-right: auto;
-  width: 62px;
+  /* 62px 放不下「15547318461@163.com」，会被折成两行、跟上面的学号挤成一团；
+     加到 92px 后邮箱能单行走完，整块仍居中在导航里，不顶到两侧边线。 */
+  width: 92px;
   padding-top: 14px;
   display: flex;
   flex-direction: column;
@@ -238,35 +240,40 @@ b, strong { font-weight: 600; }
   color: #CBEAE3;
   margin-bottom: 3px;
 }
-.nav-sign .ns-sub {
+.nav-sign .ns-line {
   font-size: 9px;
-  letter-spacing: .3px;
-  line-height: 1.55;
+  letter-spacing: .2px;
+  line-height: 1.6;
   color: #839AA1;
+  white-space: nowrap;
 }
 .nav-sign .ns-id {
-  margin-top: 4px;
+  margin-top: 5px;
   font-family: var(--mono);
   font-size: 8px;
-  letter-spacing: .1px;
-  color: #6C8189;
+  letter-spacing: .2px;
+  color: #7CF7DB;            /* 学号用亮绿，和页面薄荷青同一色系 */
+  text-shadow: 0 0 10px rgba(124, 247, 219, .22);
 }
 .nav-sign .ns-mail {
   font-family: var(--mono);
-  font-size: 7.5px;
-  line-height: 1.4;
-  color: rgba(127, 227, 207, .82);
+  font-size: 7.6px;
+  letter-spacing: 0;
+  line-height: 1.5;
+  color: #8CFFE6;            /* 邮箱同为亮绿，悬停再亮一档 */
   text-decoration: none;
+  white-space: nowrap;
   transition: color .2s var(--ease);
 }
-.nav-sign .ns-mail:hover { color: #B8FFEF; }
+.nav-sign .ns-mail:hover { color: #DCFFF9; text-shadow: 0 0 12px rgba(124, 247, 219, .40); }
 .nav-sign .ns-cc {
-  font-size: 7.5px;
-  line-height: 1.45;
+  font-size: 7.2px;
+  line-height: 1.55;
   letter-spacing: .1px;
-  color: #58707A;
+  color: #5C757F;
+  white-space: nowrap;
 }
-.nav-sign .ns-mail + .ns-cc { margin-top: 7px; }
+.nav-sign .ns-mail + .ns-cc { margin-top: 8px; }
 
 /* ── 顶栏 ── */
 .main { position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; }
@@ -716,6 +723,8 @@ b, strong { font-weight: 600; }
 .ov-1 > .card:first-child .map-wrap { display: flex; align-items: center; }
 .ov-1 > .card:first-child .legend { padding-top: 5px; margin-top: 0; }
 .ov-2 { display: grid; grid-template-columns: 1fr 1.42fr; gap: 11px; }
+/* 署名卡默认隐藏：桌面端的署名在左侧导航页脚，小屏专用卡由 860px 媒体查询打开 */
+.au-card { display: none; }
 
 
 /* ── 地图 ── */
@@ -2040,6 +2049,32 @@ b, strong { font-weight: 600; }
   #v-overview .ov-1 { display: block; flex: none; }
   #v-overview .ov-1 > .card { margin-bottom: 9px; overflow: visible; }
   #v-overview .map-wrap { position: relative; height: 196px; flex: none; }
+  /* ── 署名卡：小屏专用。桌面端署名在左侧导航页脚，这里 display:none 不参与布局 ── */
+  .au-card { display: block; margin: 0 0 9px; padding: 12px 14px 13px; }
+  .au-card .au-h { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .au-card .au-seal {
+    width: 23px; height: 23px; display: grid; place-items: center; flex: 0 0 auto;
+    font: 700 12px/1 var(--sans); font-style: normal; color: #FFD173;
+    border: 1px solid rgba(255, 209, 115, .44); border-radius: 6px; background: rgba(255, 179, 71, .10);
+  }
+  .au-card .au-en { font-size: 9.5px; letter-spacing: 2.4px; color: #8FA9A4; }
+  .au-card .au-name { font-size: 15px; font-weight: 700; letter-spacing: 1.8px; color: #EAF9FD; }
+  .au-card .au-bd { display: flex; flex-direction: column; gap: 2px; }
+  .au-card .au-l1 { font-size: 12px; color: #C9DCD6; letter-spacing: .4px; line-height: 1.6; }
+  .au-card .au-l2 { font-size: 11.5px; color: #8FA9A4; letter-spacing: .3px; line-height: 1.6; }
+  .au-card .au-l2 em { font-style: normal; color: #6F8C88; }
+  .au-card .au-l3 {
+    margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center;
+    font: 11px/1.5 var(--mono); letter-spacing: .2px; color: #7CF7DB;
+  }
+  .au-card .au-l3 b { font-weight: 600; color: #9BFBE7; }
+  .au-card .au-l3 a { color: #8CFFE6; text-decoration: none; border-bottom: 1px dotted rgba(124, 247, 219, .38); }
+  .au-card .au-sep { font-style: normal; color: #5E7A76; margin: 0 5px; }
+  .au-card .au-dot { font-style: normal; color: #5E7A76; margin: 0 3px; }
+  .au-card .au-cc {
+    margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(124, 253, 230, .10);
+    font-size: 10px; line-height: 1.6; color: #5C757F; letter-spacing: .2px;
+  }
   #v-overview .ov-2 { display: grid; grid-template-columns: 1fr; gap: 9px; flex: none; margin-bottom: 9px; }
   #v-overview .ov-2 > .card { min-height: 232px; }
   .radar-box { min-height: 210px; }
