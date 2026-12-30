@@ -175,6 +175,11 @@ b, strong { font-weight: 600; }
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  /* 七项等分侧栏的纵向空间（上限 84px，避免图标条被拉成大片色块）：
+     这样导航与下方署名之间不再留一大段空，整栏看起来是均匀铺满的。 */
+  flex: 1 1 auto;
+  max-height: 84px;
   gap: 5px;
   color: var(--mute);
   cursor: pointer;
@@ -210,99 +215,89 @@ b, strong { font-weight: 600; }
   box-shadow: 0 0 10px var(--cy-hi), 0 0 20px rgba(70, 224, 184, .5);
 }
 
-/* ── 侧栏页脚署名：字号跟导航一档（姓名 11px、信息 9px），不放大、不加印章与英文，
-   只靠字号与灰阶分层；整块推到底部，正好填掉导航下那截空白 ── */
+/* ── 侧栏页脚署名：姓名 / 学校 / 专业 / 方向 拆成四块，用 space-between 等分导航下方
+   的全部剩余高度——四块均匀铺开，既不留大空，也不把四行挤成一坨。
+   学号、邮箱与版权句已移到页面最底部居中（.site-foot）。 ── */
 .nav-sign {
-  margin-top: auto;
-  margin-left: auto;
-  margin-right: auto;
-  /* 88px 栏宽内留 84px 内容宽：深圳大学·经济学院 8.8px 一行放得下，
-     邮箱 8.2px 单行走完，整块居中不顶边线。 */
+  margin-top: 12px;
   width: 84px;
-  padding-top: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 6px 0 4px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
+  justify-content: space-between;
   text-align: center;
   font-variant-numeric: tabular-nums;
   user-select: none;
 }
-.nav-sign .ns-rule {
-  width: 30px;
+.nav-sign .ns-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 100%;
+}
+.nav-sign .ns-sep {
+  width: 22px;
   height: 1px;
-  margin-bottom: 8px;
-  background: linear-gradient(90deg, transparent, rgba(124, 253, 230, .26), transparent);
+  flex: 0 0 auto;
+  background: linear-gradient(90deg, transparent, rgba(124, 253, 230, .20), transparent);
 }
 .nav-sign .ns-name {
-  font-size: 11px;
-  letter-spacing: 1.3px;
+  font-size: 11.5px;
+  letter-spacing: 1.6px;
   line-height: 1.35;
   color: #CBEAE3;
-  margin-bottom: 3px;
 }
-.nav-sign .ns-line {
-  font-size: 8.8px;
-  letter-spacing: .2px;
-  line-height: 1.6;
-  color: #839AA1;
-  white-space: nowrap;
+.nav-sign .ns-k {
+  font-size: 7.4px;
+  letter-spacing: 1.4px;
+  line-height: 1.2;
+  color: #5E7C78;
 }
-.nav-sign .ns-id {
-  margin-top: 5px;
-  font-family: var(--mono);
-  font-size: 8.4px;
-  letter-spacing: .2px;
-  color: #7CF7DB;            /* 学号用亮绿，和页面薄荷青同一色系 */
-  text-shadow: 0 0 10px rgba(124, 247, 219, .22);
-}
-.nav-sign .ns-mail {
-  position: relative;
-  font-family: var(--mono);
-  font-size: 8.2px;
-  letter-spacing: 0;
+.nav-sign .ns-v {
+  font-size: 9.2px;
+  letter-spacing: .3px;
   line-height: 1.5;
-  color: #8CFFE6;            /* 邮箱同为亮绿，悬停再亮一档 */
-  text-decoration: none;
+  color: #A6C2BC;
   white-space: nowrap;
-  transition: color .2s var(--ease);
 }
-.nav-sign .ns-mail:hover { color: #DCFFF9; text-shadow: 0 0 12px rgba(124, 247, 219, .40); }
+.nav-sign .ns-v2 { font-size: 8.6px; color: #839AA1; }
 
-/* 版权提示：悬停/聚焦邮箱时从右侧弹出，不占侧栏版面。
-   侧栏只有 88px 宽，浮层必须绝对定位并允许溢出（nav 不得 overflow:hidden）。 */
-.nav-sign .ns-tip {
-  position: absolute;
-  left: calc(100% + 14px);
-  bottom: -10px;
-  width: 232px;
-  padding: 10px 12px 11px;
-  font: 10px/1.7 var(--sans);
-  font-style: normal;
-  letter-spacing: .25px;
-  text-align: left;
-  color: #B9CFC9;
-  white-space: normal;
-  background: rgba(8, 20, 22, .97);
-  border: 1px solid rgba(124, 253, 230, .20);
-  border-radius: 9px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, .55), 0 0 22px rgba(63, 217, 176, .10);
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-7px);
-  transition: opacity .18s var(--ease), transform .18s var(--ease);
-  z-index: 90;
+/* ── 页面最底部：居中署名与版权（原先藏在侧栏悬停浮层里，现在直接常显） ── */
+.site-foot {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 14px 9px;
+  border-top: 1px solid rgba(255, 255, 255, .05);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .012), rgba(0, 0, 0, .10));
+  text-align: center;
+  user-select: none;
 }
-.nav-sign .ns-tip b {
-  display: block;
-  margin-bottom: 3px;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: .7px;
-  color: #EAF9FD;
+.site-foot .sf-cr {
+  font-size: 9.8px;
+  letter-spacing: .35px;
+  line-height: 1.5;
+  color: #7C93A0;
 }
-.nav-sign .ns-mail:hover .ns-tip,
-.nav-sign .ns-mail:focus-visible .ns-tip { opacity: 1; transform: none; }
+.site-foot .sf-cr b { font-weight: 600; color: #C3DBD5; }
+.site-foot .sf-id {
+  font-family: var(--mono);
+  font-size: 9.2px;
+  letter-spacing: .3px;
+  line-height: 1.5;
+  color: #7CF7DB;            /* 学号与邮箱同侧栏那两行一样走亮绿 */
+  text-shadow: 0 0 10px rgba(124, 247, 219, .18);
+}
+.site-foot .sf-id a { color: #8CFFE6; border-bottom: 1px dotted rgba(124, 247, 219, .34); }
+.site-foot .sf-id a:hover { color: #DCFFF9; }
+.site-foot .sf-sep { font-style: normal; margin: 0 7px; color: #4F6B68; }
 
 /* ── 顶栏 ── */
 .main { position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; }
@@ -2043,7 +2038,7 @@ b, strong { font-weight: 600; }
   .top-meta { font-size: 9.5px; gap: 5px; }
   .top-meta #topTime { display: none; }
 
-  .views { flex: 1; min-height: 0; padding: 9px 11px 26px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .views { flex: 1; min-height: 0; padding: 9px 11px 20px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .view { padding-bottom: 4px; }
 
   /* ── 通用：卡片铺满、任何固定宽度一律让位 ── */
@@ -2092,19 +2087,11 @@ b, strong { font-weight: 600; }
   .au-card .au-l1 { font-size: 12px; color: #C9DCD6; letter-spacing: .4px; line-height: 1.6; }
   .au-card .au-l2 { font-size: 11.5px; color: #8FA9A4; letter-spacing: .3px; line-height: 1.6; }
   .au-card .au-l2 em { font-style: normal; color: #6F8C88; }
-  .au-card .au-l3 {
-    margin-top: 6px; display: flex; flex-wrap: wrap; align-items: center;
-    font: 11px/1.5 var(--mono); letter-spacing: .2px; color: #7CF7DB;
-  }
-  .au-card .au-l3 b { font-weight: 600; color: #9BFBE7; }
-  .au-card .au-l3 a { color: #8CFFE6; text-decoration: none; border-bottom: 1px dotted rgba(124, 247, 219, .38); }
   .au-card .au-sep { font-style: normal; color: #5E7A76; margin: 0 5px; }
-  .au-card .au-dot { font-style: normal; color: #5E7A76; margin: 0 3px; }
-  .au-card .au-cc {
-    margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(124, 253, 230, .10);
-    font-size: 9.6px; line-height: 1.7; color: #5C757F; letter-spacing: .2px;
-    white-space: normal; word-break: break-word;
-  }
+  /* 学号、邮箱与版权句已移到页面最底部 .site-foot，小屏页脚只需收紧一点 */
+  .site-foot { padding: 6px 10px 7px; gap: 2px; }
+  .site-foot .sf-cr { font-size: 9px; letter-spacing: .15px; line-height: 1.5; }
+  .site-foot .sf-id { font-size: 8.8px; }
   #v-overview .ov-2 { display: grid; grid-template-columns: 1fr; gap: 9px; flex: none; margin-bottom: 9px; }
   #v-overview .ov-2 > .card { min-height: 232px; }
   .radar-box { min-height: 210px; }

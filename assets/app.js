@@ -1286,16 +1286,14 @@ function renderOverview() {
             '<div class="map-wrap" id="ovMap">' + mapHTML({fit: "slice"}) + '</div>' + legendHTML() + '</div>' +
         '</div>' +
         /* 署名卡只在小屏出现：桌面端署名在左侧导航页脚，小屏导航是横向图标条、放不下，
-           所以在首页地图卡下面单独占一条。桌面用 display:none 隐藏，不改桌面布局。 */
+           所以在首页地图卡下面单独占一条。桌面用 display:none 隐藏，不改桌面布局。
+           学号、邮箱与版权句统一放在页面最底部的 .site-foot（HTML 里静态写死），这里不再重复。 */
         '<div class="card au-card">' +
           '<div class="au-h"><i class="au-seal">钰</i><span class="au-en">AUTHOR</span><b class="au-name">刘馨钰</b></div>' +
           '<div class="au-bd">' +
             '<div class="au-l1">深圳大学<i class="au-sep">·</i>经济学院</div>' +
             '<div class="au-l2">国际商务<em>（出口管制 · 贸易合规方向）</em></div>' +
-            '<div class="au-l3">学号 <b>2610127002</b><i class="au-dot">·</i>' +
-              '<a href="mailto:15547318461@163.com">15547318461@163.com</a></div>' +
           '</div>' +
-          '<div class="au-cc">© 2026 刘馨钰<i class="au-dot">·</i>本作品为原创<br>未经书面许可不得转载、复制或用于商业用途</div>' +
         '</div>' +
         '<div class="ov-2">' +
           '<div class="card"><div class="card-h"><b>六维雷达</b><span>COMPOSITE ' + num(idx.global) + '</span></div>' +
@@ -4354,6 +4352,17 @@ function ufixLabel(u, normal) {
 }
 
 document.addEventListener("DOMContentLoaded", boot);
+
+/* 页脚版权年份：按访问时的本地年份写入，跨到 2027、2028 会自动跟着改，
+   不用每年回来改一处写死的数字。 */
+(function () {
+  function stampYear() {
+    var y = document.getElementById("sfYear");
+    if (y) y.textContent = String(new Date().getFullYear());
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", stampYear);
+  else stampYear();
+})();
 
 /* 分值算式的浮层：时间轴容器与条目自身都带 overflow 裁切，浮层放在条目里永远会被切掉，
    所以另起一个 body 层的 #sc-tip，鼠标移到「风险 +7 分」上时按它的位置贴上去。
