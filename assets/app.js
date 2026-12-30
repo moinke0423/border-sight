@@ -1138,13 +1138,12 @@ function effMeta(cnt, chg, weekN) {
     return d && d >= from && d <= TODAY;
   }).length;
   const newsN = ((S.snap && S.snap.changes && S.snap.changes.news) || []).length;
-  /* 两行：第一行只放抓取时点，第二行放「本周新增 + 新闻条数」。窄卡时一行塞不下会被折成
-     「分享」这种半截行，所以固定分两行写。 */
+  /* 一行：左端抓取时点，右端对齐「本周新增法规 X 条 · 新闻 Y 条」，两端各占一半，不再折行。
+     结构必须闭合在 .eff-meta 内——漏闭合会把整条时间轴塞进这个 flex 容器，滚动条随之消失。 */
   return '<div class="eff-meta"><span class="ef-dot"></span>' +
-    '<div class="ef-txt">' +
-      '<span class="ef-l1">抓取 <b>' + esc(day) + " " + esc(at) + "</b></span>" +
-      '<span class="ef-l2">本周新增 <b class="ef-num" id="effWeek">' + week + "</b>" +
-      (newsN ? '<i class="ef-sep">·</i>新闻 <b class="ef-nw">' + newsN + "</b> 条" : "") + "</span>" +
+    '<span class="ef-l1">抓取 <b>' + esc(day) + " " + esc(at) + "</b></span>" +
+    '<span class="ef-l2">本周新增法规 <b class="ef-num" id="effWeek">' + week + "</b> 条" +
+    '<i class="ef-sep">·</i>新闻 <b class="ef-nw">' + (newsN || 0) + "</b> 条</span>" +
     "</div>";
 }
 
@@ -4579,28 +4578,38 @@ document.addEventListener("DOMContentLoaded", boot);
     var f = function (lab, v) {
       return '<span class="sct-f"><i>' + lab + "</i>" + num(v) + "</span>";
     };
-    var strChips = Object.keys(STR).sort(function (a, b) { return b - a; }).map(function (k) {
+    /* 事件性质按「这件事要企业做什么」命名，不写 5→7 这种只有内部人看得懂的刻度 */
+    var STR_NAME = {
+      5: ["禁限与清单", "7"], 4: ["许可与认证", "5"], 3: ["申报与程序", "3.5"],
+      2: ["披露与提示", "2"], 1: ["参考与建议", "1"]
+    };
+    var strChips = ["5", "4", "3", "2", "1"].map(function (k) {
       var on = (p.st != null && String(p.st) === k);
-      return '<i class="sct-c' + (on ? " on" : "") + '">' + k + "→" + STR[k] + "</i>";
+      return '<i class="sct-c' + (on ? " on" : "") + '">' + STR_NAME[k][0] + " " + STR_NAME[k][1] + "</i>";
     }).join("");
     var row = function (lab, body) {
       return '<div class="sct-r"><span class="sct-k">' + lab + "</span><div class=\"sct-v\">" + body + "</div></div>";
     };
+    var dimTxt = p.dim ? (p.dim + " " + (p.dn || "")) : "该维度";
+    var lead = "这条按 <b>" + sign + " 分</b>计入 " + dimTxt + "。事件性质定基准，" +
+      "来源、表述强度与表述确定性再按实际档位折算；三项都足额时即为基准分。";
     return '<div class="sct" style="--pc:' + col + '">' +
       '<div class="sct-h"><span class="sct-t">' + (p.up ? "本条风险贡献" : "本条利好抵扣") + "</span>" +
         (p.dim ? '<i class="nw-dim" style="--pc:' + col + '">' + p.dim + " " + (p.dn || "") + "</i>" : "") +
       "</div>" +
       '<div class="sct-sum"><b class="sct-num" style="color:' + (p.up ? "#FFD84A" : "#7CFDE6") + '">' + sign + "</b>" +
         '<span class="sct-unit">分</span></div>' +
-      '<div class="sct-eq">' + f("基准", p.base) + '<i class="sct-x">×</i>' + f("源权重", p.w) +
-        '<i class="sct-x">×</i>' + f("语调", p.tw) + '<i class="sct-x">×</i>' + f("措辞", p.hw) + "</div>" +
+      '<p class="sct-lead">' + lead + "</p>" +
+      '<div class="sct-eq">' + f("性质", p.base) + '<i class="sct-x">×</i>' + f("来源", p.w) +
+        '<i class="sct-x">×</i>' + f("强度", p.tw) + '<i class="sct-x">×</i>' + f("确定性", p.hw) + "</div>" +
       '<div class="sct-rows">' +
-        row("基准", strChips) +
-        row("源权重", chips(["官方源 1.2", "多源 1.0", "单源 不入分"], bucketWeight(p.w))) +
-        row("语调", chips(["平稳 1.0", "情绪偏多 0.4"], bucketTone(p.tw))) +
-        row("措辞", chips(["陈述 1.0", "假设 0.5", "回顾 0.3"], bucketHedge(p.hw))) +
+        row("事件性质", strChips) +
+        row("来源可信度", chips(["官方原文 1.2", "多家一致 1.0", "单一来源 不计分"], bucketWeight(p.w))) +
+        row("表述强度", chips(["事实陈述 1.0", "情绪化 0.4"], bucketTone(p.tw))) +
+        row("表述确定性", chips(["已发生 1.0", "计划中 0.5", "回溯复盘 0.3"], bucketHedge(p.hw))) +
       "</div>" +
-      '<div class="sct-foot">分值落到某国某一维时，单日封顶 ±5 分 · 30 日封顶 ±12 分</div>' +
+      '<div class="sct-foot">同一件事只计一次：落到某一国家某一维时，单日最多 ±5 分，30 日累计最多 ±12 分。' +
+      "分数越高，表示这件事对当天风险判断的影响越大，不等于一定违规。</div>" +
       "</div>";
   }
 
@@ -4612,7 +4621,7 @@ document.addEventListener("DOMContentLoaded", boot);
     return tip;
   }
   function place(sc, el) {
-    var bw = Math.min(348, window.innerWidth - 16);
+    var bw = Math.min(396, window.innerWidth - 16);
     el.style.width = bw + "px";
     var r = sc.getBoundingClientRect();
     var left = Math.min(Math.max(8, r.right - bw), window.innerWidth - bw - 8);
