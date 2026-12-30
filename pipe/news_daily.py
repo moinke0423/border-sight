@@ -920,8 +920,29 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
         "countries_moved": changed,
         "sources": stats.get("clusters"),
     }
+    # 页面右上角「抓取 MM.DD HH:MM」读的就是这个字段。新闻叠加完必须刷新它，
+    # 否则分数已经变了、时间还停在法条那趟，用户会以为没更新。
+    snap["meta"]["generated_at"] = now_cst().strftime("%Y-%m-%dT%H:%M:%S%z")
     write_json(p, snap)
+    # 首屏不读 snapshot.json，读的是 data/boot.json（publish.py 的裁剪版）。
+    # 只写 snapshot 不重建 boot，页面就一直显示上一次 publish 时的分数与零条新闻。
+    sync_boot(snap)
     return {"applied": changed, "news_today": len(news_today)}
+
+
+def sync_boot(snap):
+    """把新快照的关键段同步进 data/boot.json，供首屏直读。"""
+    fp = DATA / "boot.json"
+    boot = load_json(fp, {}) or {}
+    if not boot:
+        return False
+    s0 = boot.setdefault("snap", {})
+    for k in ("index", "changes", "meta", "countries", "pending", "enterprise"):
+        if k in snap:
+            s0[k] = snap[k]
+    boot["nw"] = (snap.get("changes") or {}).get("news") or []
+    write_json(fp, boot)
+    return True
 
 
 def main(argv=None):
