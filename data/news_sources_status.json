@@ -1,0 +1,177 @@
+{
+ "checked_at": "2026-12-30T17:13:49+0800",
+ "window_days": 21,
+ "sources": [
+  {
+   "jur": "GBR",
+   "org": "GOV.UK 政府新闻与公告",
+   "url": "https://www.gov.uk/search/news-and-communications.atom",
+   "mode": "score",
+   "n": 20,
+   "n_window": 20,
+   "err": ""
+  },
+  {
+   "jur": "EST",
+   "org": "爱沙尼亚政府（英文频道）",
+   "url": "https://valitsus.ee/en/rss-feeds/rss.xml",
+   "mode": "score",
+   "n": 80,
+   "n_window": 7,
+   "err": ""
+  },
+  {
+   "jur": "FSM",
+   "org": "密克罗尼西亚联邦政府",
+   "url": "https://gov.fm/feed",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "BRN",
+   "org": "文莱总检察署 AGC",
+   "url": "https://agc.gov.bn/feed",
+   "mode": "score",
+   "n": 10,
+   "n_window": 5,
+   "err": ""
+  },
+  {
+   "jur": "CAN",
+   "org": "Canada Gazette Part I",
+   "url": "https://gazette.gc.ca/rss/p1-eng.xml",
+   "mode": "index",
+   "n": 80,
+   "n_window": 4,
+   "err": ""
+  },
+  {
+   "jur": "HUN",
+   "org": "Magyar Közlöny 官方公报",
+   "url": "https://magyarkozlony.hu/feed",
+   "mode": "index",
+   "n": 80,
+   "n_window": 27,
+   "err": ""
+  },
+  {
+   "jur": "ISL",
+   "org": "Stjórnartíðindi B 部（法规公报）",
+   "url": "https://api.stjornartidindi.is/api/v1/rss/b-deild",
+   "mode": "index",
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 403"
+  },
+  {
+   "jur": "NOR",
+   "org": "Lovdata 新判决",
+   "url": "https://lovdata.no/feed?data=newJudgements&type=RSS",
+   "mode": "index",
+   "n": 80,
+   "n_window": 80,
+   "err": ""
+  },
+  {
+   "jur": "ECU",
+   "org": "Registro Oficial 官方公报",
+   "url": "https://www.registroficial.gob.ec/feed",
+   "mode": "index",
+   "n": 20,
+   "n_window": 20,
+   "err": ""
+  },
+  {
+   "jur": "FRA",
+   "org": "法国海关总署 DGDDI",
+   "url": "https://www.douane.gouv.fr/rss.xml",
+   "mode": "index",
+   "n": 10,
+   "n_window": 9,
+   "err": ""
+  },
+  {
+   "jur": "MCO",
+   "org": "摩纳哥政府新闻",
+   "url": "https://www.gouv.mc/rss/feed/portail-gouv-actualites-fr",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "ITA",
+   "org": "意大利政府 Presidenza del Consiglio",
+   "url": "https://www.governo.it/rss.xml",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "MNE",
+   "org": "黑山政府",
+   "url": "https://rss.gov.me",
+   "mode": "index",
+   "n": 79,
+   "n_window": 79,
+   "err": ""
+  },
+  {
+   "jur": "GEO",
+   "org": "格鲁吉亚立法公报 Matsne",
+   "url": "https://matsne.gov.ge/ka/document/feed",
+   "mode": "index",
+   "n": 50,
+   "n_window": 50,
+   "err": ""
+  },
+  {
+   "jur": "UZB",
+   "org": "Lex.uz 法规库",
+   "url": "https://lex.uz/rss",
+   "mode": "index",
+   "n": 80,
+   "n_window": 80,
+   "err": ""
+  },
+  {
+   "jur": "OMN",
+   "org": "Qanoon 阿曼法律门户",
+   "url": "https://qanoon.om/feed",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "BLR",
+   "org": "白俄罗斯国家法律门户",
+   "url": "https://pravo.by/feed",
+   "mode": "index",
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 404"
+  },
+  {
+   "jur": "ZAF",
+   "org": "南非政府",
+   "url": "https://gov.za/rss.xml",
+   "mode": "score",
+   "n": 0,
+   "n_window": 0,
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f3bfe833290>, 'Connection to gov.za timed out. (connect timeout=20)'))"
+  },
+  {
+   "jur": "NAM",
+   "org": "纳米比亚议会",
+   "url": "https://parliament.na/feed",
+   "mode": "score",
+   "n": 0,
+   "n_window": 0,
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f3bfe830e90>, 'Connection to parliament.na timed out. (connect timeout=20)'))"
+  }
+ ]
+}
