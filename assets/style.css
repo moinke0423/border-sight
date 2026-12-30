@@ -2829,8 +2829,15 @@ b, strong { font-weight: 600; }
 /* 分值一律用薄荷青：利好与风险都靠符号（+/−）区分，不再用橙色与绿色两套 */
 .tl-i.tl-nw > p .mt .sc.nw-up,
 .tl-i.tl-nw > p .mt .sc.nw-down { color: #3FD3C6; }
-/* 关键词标签：命中的触发词，淡青描边小胶囊，一行不换行 */
+/* 关键词标签：命中的触发词，淡青描边小胶囊，一行不换行；行末带交叉验证条数 */
 .nw-tags { display: block; margin-top: 3px; white-space: nowrap; overflow: hidden; }
+.nw-tags .nw-ver {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: .2px;
+  color: #6E8A87;
+  margin-left: 2px;
+}
 .nw-tag {
   display: inline-block;
   margin-right: 4px;

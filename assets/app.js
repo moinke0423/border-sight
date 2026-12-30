@@ -2,12 +2,12 @@
    数据全部来自 data/ 下的快照文件，页面不含任何写死的分数。 */
 
 const DIM = {
-  D1: { n: "贸易合规", e: "TARIFF", w: .18 },
-  D2: { n: "地缘政治", e: "GEOPOLITICS", w: .14 },
-  D3: { n: "出口管制与两用物项", e: "EXPORT CONTROL", w: .24 },
-  D4: { n: "物流航运", e: "LOGISTICS", w: .10 },
-  D5: { n: "合同与法务", e: "CONTRACT", w: .16 },
-  D6: { n: "资本与结算", e: "CAPITAL", w: .18 },
+  D1: { n: "贸易合规", s: "贸易合规", e: "TARIFF", w: .18 },
+  D2: { n: "地缘政治", s: "地缘政治", e: "GEOPOLITICS", w: .14 },
+  D3: { n: "出口管制与两用物项", s: "出口管制", e: "EXPORT CONTROL", w: .24 },
+  D4: { n: "物流航运", s: "物流航运", e: "LOGISTICS", w: .10 },
+  D5: { n: "合同与法务", s: "合同与法务", e: "CONTRACT", w: .16 },
+  D6: { n: "资本与结算", s: "资本与结算", e: "CAPITAL", w: .18 },
 };
 const DKEYS = ["D1", "D2", "D3", "D4", "D5", "D6"];
 const PAGE = {
@@ -1093,8 +1093,17 @@ function mapNote() { return ""; }
    公报线索本身就在下面的列表里，写在这里只是噪音。 */
 function effMeta(cnt, chg, weekN) {
   chg = chg || {};
-  const day = (chg.day || "").slice(5).replace("-", ".");
-  const at = (chg.updated_at || "").slice(11, 16);
+  /* 抓取时间取「法条那趟」与「新闻叠加那趟」里更晚的一个：新闻天天在跑，只认 changelog
+     会让卡片永远停在上一次法条编排的时刻（2026-12-30 实测：快照已 14:19，卡片还写 10:56）。 */
+  const g0 = ((S.snap && S.snap.meta && S.snap.meta.generated_at) || "");
+  const gDay = g0.slice(0, 10);
+  const gAt = g0.slice(11, 16);
+  const cDay = (chg.day || "");
+  const cAt = (chg.updated_at || "").slice(11, 16);
+  const useGen = !!gDay && (!cDay || gDay > cDay || (gDay === cDay && gAt > cAt));
+  const dayRaw = useGen ? gDay : cDay;
+  const at = useGen ? gAt : cAt;
+  const day = dayRaw.slice(5).replace("-", ".");
   if (!day) return "";
   /* 本周新增 = 最近 7 天里「发布」或「生效」的规则条数：通报按发布日、手写规则按生效日。
      不写「入档 N」，也不写分发区间与规则总数——那些是抓取过程量，不是用户要看的结果。 */
@@ -1564,10 +1573,12 @@ function todayTimeline(limit) {
     /* 关键词标签：命中的触发词（后端 match_families 记录），最多 4 个；
        老快照没有 kw 字段时不显示标签行，不拿族名充数 */
     const kw = (ev.kw || []).slice(0, 4);
-    const kwHTML = kw.length
-      ? '<span class="nw-tags">' + kw.map((x) => '<i class="nw-tag">' + esc(x) + "</i>").join("") + "</span>"
-      : "";
     const verify = (ev.n_countries || 0) + " 国 " + (ev.n_domains || 0) + " 源交叉";
+    /* 交叉验证条数与关键词标签同行并列：法条的元信息行只有三段（日期/维度/分值），
+       新闻若把「N 国 N 源交叉」也压在那一行，窄栏里必然被截断。 */
+    const kwHTML = '<span class="nw-tags">' +
+      (kw.length ? kw.map((x) => '<i class="nw-tag">' + esc(x) + "</i>").join("") : "") +
+      '<em class="nw-ver">' + esc(verify) + "</em></span>";
     const tip = esc(ev.title || "");
     const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
     return '<a class="tl-i tl-nw"' + ad + ' href="' + esc(ev.url || "#") + '" target="_blank" rel="noopener" title="' + tip + '">' +
@@ -1577,10 +1588,9 @@ function todayTimeline(limit) {
       '<span class="en">' + esc(ev.title || "") + "</span>" +
       kwHTML +
       '<u class="mt"><span class="m0">' + esc(mmdd ? mmdd + " 发布" : "") + "</span>" +
-      '<span class="sep">·</span><span class="m1">' + esc(((DIM[ev.dim] || {}).n) || ev.dim || "") + "</span>" +
+      '<span class="sep">·</span><span class="m1">' + esc(((DIM[ev.dim] || {}).s) || ((DIM[ev.dim] || {}).n) || ev.dim || "") + "</span>" +
       '<span class="sep">·</span><span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + '">' +
-      (up ? "风险 +" : "利好 −") + pts + " 分</i></span>" +
-      '<span class="sep">·</span><span class="m1">' + esc(verify) + "</span></u></p></a>";
+      (up ? "风险 +" : "利好 −") + pts + " 分</i></span></u></p></a>";
   };
   const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || []).slice(0, 10)
     .map((ev) => ({ news: ev, sk: String(ev.day || "").replace(/\./g, "-") }));
