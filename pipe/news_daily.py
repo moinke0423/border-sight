@@ -310,7 +310,9 @@ def fetch_query(sess, q, timespan="2d", maxrecords=250, tries=2, verbose=False):
             continue
         if r.status_code == 429:
             last = "429 限流"
-            time.sleep(28 + 18 * i)
+            # Actions 出口实测：连续请求会被挡，前几条 429、退避后同一出口能拿到 200。
+            # 所以退避要够长（55s 起），不要用短退避连环撞墙。
+            time.sleep(55 + 30 * i)
             continue
         if r.status_code != 200:
             last = "HTTP %d" % r.status_code
@@ -351,7 +353,7 @@ def collect(rules, names, sample_dir=None, verbose=True):
     # 整个新闻段最多花 12 分钟：接口一旦持续限流，宁可本轮只拿到几条，
     # 也不能把 40 分钟的日更预算吃光、让法条主链路因超时整轮失败
     t0 = time.time()
-    budget = 720
+    budget = 900
     for label, q in QUERIES:
         if time.time() - t0 > budget:
             report["queries"].append({"label": label, "q": q, "n": 0, "err": "时间预算耗尽，本轮跳过"})
@@ -364,7 +366,7 @@ def collect(rules, names, sample_dir=None, verbose=True):
             report["ok"] += 1
         else:
             report["fail"] += 1
-        time.sleep(6)
+        time.sleep(13)
     return arts, report
 
 
