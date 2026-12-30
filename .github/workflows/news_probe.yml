@@ -1,0 +1,54 @@
+name: news-probe
+
+# 临时诊断：只验证 GDELT DOC 2.0 在 GitHub Actions 出口是否可用、能否抓到多国稿件。
+# 手动触发，不参与日更，验证完即删。
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: GDELT 五问探针
+        run: |
+          python - <<'PY'
+          import json, time, urllib.parse, urllib.request
+          Q = ['(tariff OR "import duty")',
+               '(airstrike OR "military strike")',
+               '("Red Sea" OR "Suez Canal")',
+               '(sanctions OR embargo)',
+               '("export control" OR "entity list")']
+          for i, q in enumerate(Q):
+              u = ("https://api.gdeltproject.org/api/v2/doc/doc?query=%s&mode=artlist"
+                   "&maxrecords=20&format=json&timespan=2d&sort=datedesc" % urllib.parse.quote(q))
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "bs-probe"}), timeout=40)
+                  body = r.read().decode("utf-8", "ignore")
+                  d = json.loads(body) if body.strip().startswith("{") else {}
+                  arts = d.get("articles") or []
+                  print("Q%d HTTP %d 条数 %d  query=%s" % (i, r.status, len(arts), q))
+                  for a in arts[:4]:
+                      print("    ", a.get("seendate"), a.get("sourcecountry"), a.get("domain"),
+                            (a.get("title") or "")[:60])
+              except Exception as e:
+                  print("Q%d 失败 %s  query=%s" % (i, e, q))
+              time.sleep(5)
+          PY
+      - name: 新闻模块自身加载自检
+        run: |
+          python - <<'PY'
+          import json
+          r = json.load(open("data/news_rules.json", encoding="utf-8"))
+          n = json.load(open("data/news_country_names.json", encoding="utf-8"))
+          print("词库族数 %d，每族触发词合计 %d，国家表 %d" % (
+              len(r["families"]), sum(len(f["trigger_any"]) for f in r["families"]), len(n)))
+          import sys; sys.path.insert(0, "pipe")
+          import news_daily
+          print("模块导入正常，查询条数 %d" % len(news_daily.QUERIES))
+          PY
