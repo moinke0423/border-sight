@@ -1129,8 +1129,7 @@ function effMeta(cnt, chg, weekN) {
       '<span class="ef-l1">抓取 <b>' + esc(day) + " " + esc(at) + "</b></span>" +
       '<span class="ef-l2">本周新增 <b class="ef-num" id="effWeek">' + week + "</b>" +
       (newsN ? '<i class="ef-sep">·</i>新闻 <b class="ef-nw">' + newsN + "</b> 条" : "") + "</span>" +
-    "</div>" +
-    '<span class="eff-note-inline">分数为该法条的合规负担强度</span></div>';
+    "</div>";
 }
 
 /* 联邦公报当日线索：只做展示，明写「未计入算分」 */
@@ -1316,6 +1315,8 @@ function renderOverview() {
         '</div>' +
       '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最新异动</b><span>MOVES</span><span class="sp"></span>' +
+        /* 口径说明放到卡片头的右端、紧挨在「点击跳转原文」之前，不再占元信息那一行 */
+        '<span class="eff-note-inline">分数为该法条的合规负担强度</span>' +
         '<span class="eff-hint">点击跳转原文</span></div>' +
         effMeta(cnt, chg, moves) +
         '<div class="tl" id="effList"></div>' +

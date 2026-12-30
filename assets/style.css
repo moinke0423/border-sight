@@ -523,9 +523,9 @@ body { display: flex; flex-direction: column; }
   color: var(--txt);
 }
 
-.card-h b { font-size: 11.5px; letter-spacing: 1.4px; color: #EAF9FD; }
-.card-h span { font-size: 11px; letter-spacing: 1.1px; color: var(--mute); text-transform: uppercase; }
-.card-h .sp { flex: 1; }
+.card-h b { font-size: 11.5px; letter-spacing: 1.4px; color: #EAF9FD; flex: 0 0 auto; white-space: nowrap; }
+.card-h span { font-size: 11px; letter-spacing: 1.1px; color: var(--mute); text-transform: uppercase; flex: 0 0 auto; white-space: nowrap; }
+.card-h .sp { flex: 1 1 auto; }
 .card-h .nh { font-size: 10.5px; color: var(--mute); letter-spacing: .3px; }
 /* 卡片标题语义色（2026-12-28）：只改标题字色，不动字号、字距与布局。
    mint 主视觉风险卡 / gold 时间流与变动卡 / sky 数据与证据卡 / violet 口径与方法卡，
@@ -2599,13 +2599,15 @@ body { display: flex; flex-direction: column; }
 /* 最近生效：分值口径说明，单独一行灰字，不挤标题行 */
 .eff-note { font-size: 10.5px; color: #8f9fae; letter-spacing: .2px; margin: -2px 0 8px; }
 /* 该行右侧并入的分数口径说明：不换行挤在一起，靠右对齐 */
-.eff-note-inline {
-  margin-left: auto; font-size: 10.5px; color: var(--mute); letter-spacing: .3px;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto;
+/* 分值的口径说明：在卡片头右端、紧挨在「点击跳转原文」之前，与提示同一字号同一灰阶。
+   宽卡时一行到底；窄卡（约 337px）空间不够就折成两行，宁可折行也不截断口径。 */
+.card-h .eff-note-inline {
+  margin: 0 8px 0 0; font-size: 9.5px; color: var(--mute); letter-spacing: .2px;
+  line-height: 1.35; min-width: 0; flex: 0 1 auto;
 }
-/* 卡片标题行右上角的原文跳转提示：字色与字号跟「本周新增」保持一致 */
+/* 卡片标题行右上角的原文跳转提示：与口径说明同一灰阶，字号略大一级做区分 */
 .card-h .eff-hint, .eff-hint {
-  font-size: 10.5px; font-weight: 400; color: var(--mute); letter-spacing: .3px; text-transform: none;
+  font-size: 10px; font-weight: 400; color: var(--mute); letter-spacing: .3px; text-transform: none;
 }
 
 /* 两段式标题：前半段必须保持标题本身的亮白，不能被 .card-h span 的灰字规则吃掉；
