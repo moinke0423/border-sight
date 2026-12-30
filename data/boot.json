@@ -2,7 +2,7 @@
  "snap": {
   "meta": {
    "snapshot": "2026.12.30",
-   "generated_at": "2026-12-30T15:31:47+0800",
+   "generated_at": "2026-12-30T15:48:31+0800",
    "rule_version": "1.23",
    "days_of_pipeline": 10,
    "auto_rule_count": 150,
@@ -12,10 +12,10 @@
     "eping_daily": 89
    },
    "news": {
-    "events_total": 45,
+    "events_total": 41,
     "events_today": 40,
     "countries_moved": 191,
-    "sources": 275
+    "sources": 262
    }
   },
   "index": {
@@ -24154,8 +24154,8 @@
    "changed": [],
    "news": [
     {
-     "title": "A new class action claims Yankee Candle's 'limited time' email discounts are fake.",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTUc5MENxTlVtTktiRUliSjhjck9qVXdBdHM2bWNFN0pTOUp0enZ1UWhkQkJOdmw0UXl2VExJbmZPS1hjV0RLbWx3WXdYSDlqLThLZGVpM2EwRy1SNDRZV2psN0RscTBVSlJpbG54YmdSaUwtNUZDclZZMng2RXBTNWJPdmZyazdlVFYyWWMzY3k0SjloZkFzbkpxQkszM3lweHFlYzNFR25xUlZ5X0E?oc=5",
+     "title": "A new class action alleges Bose sold S1 Pro and S1 Pro+ speakers without disclosing a battery fire risk.",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBpdVV0S09ZYjlfMm1BWDZUSkQyZXB0WDUwYUZITms0MWFuVERSY3M3cnZFWG1relVwUDl2N3lHbWJyLWNzeFZvMlNQeTNyRFZZZWFGMHFKb2dPWERvWmhVYmFZWVB3MDhiUlJ4R1ZETG5wRkhKcGtaSnNiSTY?oc=5",
      "domain": "claim depot",
      "family": "D5-05",
      "family_name": "产品责任与消费者诉讼",
@@ -24171,6 +24171,11 @@
      "kw": [
       "class action"
      ],
+     "strength": 3,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 2,
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
@@ -24195,12 +24200,16 @@
       "USA"
      ],
      "kw": [
-      "invasion",
-      "military strike"
+      "invasion"
      ],
-     "n_domains": 3,
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
      "n_countries": 1,
-     "gate": "3 源交叉（1 国）",
+     "gate": "2 源交叉（1 国）",
      "verified": true
     },
     {
@@ -24224,35 +24233,14 @@
      "kw": [
       "airstrike"
      ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 3,
      "n_countries": 1,
      "gate": "3 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "Iran-linked flights grounded in Thailand, leaving IRGC associates 'stranded' in Phuket: Bessent",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZy1zSnlIOEFYYXM0VFJ5R0RtSGhDRmp5OG9NNTlFbXc1RndSMUJ3VWQtZUtQT09WQS1NVnRqNHhUYnJkMUJNWU9BTW14bmNRZE9lV3A3UjdmMDd0QjJ3RmZoWVpsWU5SYVRCWUVwTkE5NWFyOTM5a0lFZktYUFBTQzczcXhXTmxSODV1X1ZtU1hlWUYtbUcxeDFGdS0wWmhUU3pUeEZyUmhCQUJqbFBqU1FmRFNBU3M4Umlra0ZYTGRPbExpNVhDNWVpMEF1d1Zq0gHjAUFVX3lxTE5UTUV1SkFieko4V0hyX1VUWDJkdUNiSXdzcmNXanV5Rko5NzJkR3hRYm9MaGc0a1B2Y2Z1clNrSFdZZFdCeGJpYjEzUkZMWFMxT1JyYWE3SlFCWjZLZWRsXzdNV3dMQzdGTGtaUnBpRllfZjZBeXJqbE1WUFM1X0tncUppZWFZbFV1ZWNtUF9objdyRi1ydlRYRlBQWDFvSndMRHpHUEQtUkFQVzcxa1VZYlZ4OVpITWRHcVZtWmFseE4xS2hfQXdkdnlReUhFWGhmZEFqZXRvUVo3d0hhMG15VVVR?oc=5",
-     "domain": "gulf news",
-     "family": "D4-01",
-     "family_name": "航道受阻与封锁",
-     "dim": "D4",
-     "direction": 1,
-     "points": 5.6,
-     "day": "2026.12.30",
-     "tags": [
-      "航道受阻与封锁",
-      "D4"
-     ],
-     "countries": [
-      "IRN",
-      "THA"
-     ],
-     "kw": [
-      "grounded"
-     ],
-     "n_domains": 1,
-     "n_countries": 1,
-     "gate": "主流媒体单源 gulf news",
      "verified": true
     },
     {
@@ -24274,6 +24262,11 @@
       "additional tariff",
       "new tariffs"
      ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 2,
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
@@ -24299,21 +24292,26 @@
      "kw": [
       "rare earth"
      ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 2,
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
      "verified": true
     },
     {
-     "title": "Stocks hit after strikes on Cuba, US chip export ban",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNLXJ0R21aUGlPVjRWZTFRTXl4UTJfdFZJZFJkdW9YRzh4OWQyMzBXclVJeDFreEtuRkFmSkc2TkdHMDlaZ3ZtSkFVWHJoTzlvc2MzU1ZUd004NjBaVWdxeVNGQ2w0bVJrMDhnVUVFZU8wMndqWXFWZUljNW1kUV9GMmRLdHJnU0E?oc=5",
-     "domain": "macau business",
+     "title": "Stocks under pressure from strikes on Cuba, US chip export ban",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS0hPTjNaSFEtQ3hBeHU0aVpqN3dRRUxldVZlVG1wZjlVZjJtTnNickFPSkNoX3BoY1Q3OEpSUU50eUw4b3pnamJrWmFvRFNDRGhfSnllSW12SmpnZ0ROWnVQYnVwcHJxVi1tUnV3U1dmSGZYdkF3UTFlTkNNNDJqdi1R?oc=5",
+     "domain": "afp",
      "family": "D1-04",
      "family_name": "出口禁令",
      "dim": "D1",
      "direction": 1,
      "points": 7.0,
-     "day": "2026.12.28",
+     "day": "2026.12.29",
      "tags": [
       "出口禁令",
       "D1"
@@ -24325,6 +24323,41 @@
      "kw": [
       "export ban"
      ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Russia Sends LNG Ship Across Arctic East as EU Import Ban Nears",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWEp6R2lwbGxwOXAyQVoyUlhsbWFQdGQ3UWFzY0l6bmUwMDhDX29US29uZEY2REZOOXFZUWEyMVRaNlBrZzF6aU5WeG1xT2YxZUVVbW1ScC0wU0hpUzZRLTUxVTRSSV83eW5RNG1YQ0pXcmlmNnFfUkIwQWJVODRiMTMzMHZQdzhEWlMyMmZhekdwNU90OFNHYTBndERJUU94WjNweTJTbl82NWhoYV9JRDZIZ0M?oc=5",
+     "domain": "bloomberg",
+     "family": "D1-03",
+     "family_name": "进口禁令与配额",
+     "dim": "D1",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.29",
+     "tags": [
+      "进口禁令与配额",
+      "D1"
+     ],
+     "countries": [
+      "RUS"
+     ],
+     "kw": [
+      "import ban"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 2,
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
@@ -24350,15 +24383,20 @@
      "kw": [
       "invasion"
      ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.936,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 1,
      "n_countries": 1,
      "gate": "主流媒体单源 le monde.fr",
      "verified": true
     },
     {
-     "title": "Suez Canal raises temporary surcharges on 12 vessel classes from 15 March 2027",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQemo0VmN6ZE40OTdaRDFoZmhkTjlPdXpieXJ2YU1qbEYwcXV3OWxScnE0VTd3cFoxeUZjZ2hTeEJLYUtVRk5hMWZYVmhnRndjWGM5Ym1BNFhQQlh0cUhHR0ZnOGVBdjlVeVBrMkQ3alBEdERMYWZaX09kV3BJVjlJUnA0RmxhTnVCZUpsZkctUjUtYTM1Z2JjUWJETkpJdEQxbUlPaEZmQVMxT0pDa0xQZ1FoZml1ekQ3Ymkyb0VB?oc=5",
-     "domain": "enterpriseam",
+     "title": "Suez Canal Raises Transit Surcharges on 12 Vessel Categories Starting March 2027",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNanlLdTdNU095R1BkM1hfZ1hCYlR5bmtXdDhiTHREc3BObFRtRC1NaWNHQXBuLXl5SmxsUXV1RzFxR3hRUDhxbGFDcGE0SUhxRF9zWHh5NGl1S1FfOUwzNVNkYW9jUHRnQ1FJbUFPU0htbkNEcndFUmJZczRiTU10dE0xSGRIMDdSS19mbU03VlNwRWIzRk1vZklTUVhoSWFCUmRKVDRR?oc=5",
+     "domain": "egypt oil & gas",
      "family": "D4-04",
      "family_name": "运价飙升与附加费",
      "dim": "D4",
@@ -24373,6 +24411,11 @@
      "kw": [
       "surcharge"
      ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 0.906,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 2,
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
@@ -24396,15 +24439,20 @@
      "kw": [
       "port congestion"
      ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 0.906,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 2,
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
      "verified": true
     },
     {
-     "title": "Suez Canal Authority accelerates efforts to restore full shipping traffic",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUGNweUFlN3RmS21NN2NldEFVdk9VWmJQUUlUeWtCVnJ4NE9zM3lzV2Ztc2NhZzdtZGtTcHhDdVBzbGxiY25Wd2Q1T0dBR29jQ3hzZUNuZ2xvcndnaHJEM243UWw2bGZjamJfX2QxM3daby1hSlN6MDY4amZ0UG1BZGIwYkN4RjJGcnZmUEdxQ3BmRjY5UjRfN1pXekZybFN6OWdV?oc=5",
-     "domain": "container news",
+     "title": "Suez Canal Raises Transit Surcharges on 12 Vessel Categories Starting March 2027",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNanlLdTdNU095R1BkM1hfZ1hCYlR5bmtXdDhiTHREc3BObFRtRC1NaWNHQXBuLXl5SmxsUXV1RzFxR3hRUDhxbGFDcGE0SUhxRF9zWHh5NGl1S1FfOUwzNVNkYW9jUHRnQ1FJbUFPU0htbkNEcndFUmJZczRiTU10dE0xSGRIMDdSS19mbU03VlNwRWIzRk1vZklTUVhoSWFCUmRKVDRR?oc=5",
+     "domain": "egypt oil & gas",
      "family": "D4-01",
      "family_name": "航道受阻与封锁",
      "dim": "D4",
@@ -24419,9 +24467,14 @@
      "kw": [
       "suez canal"
      ],
-     "n_domains": 3,
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.906,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
      "n_countries": 1,
-     "gate": "3 源交叉（1 国）",
+     "gate": "2 源交叉（1 国）",
      "verified": true
     },
     {
@@ -24445,6 +24498,11 @@
      "kw": [
       "rare earth"
      ],
+     "strength": 4,
+     "weight": 0.8,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 0.5,
      "n_domains": 1,
      "n_countries": 1,
      "gate": "主流媒体单源 guardian",
@@ -24471,119 +24529,50 @@
      "kw": [
       "export ban"
      ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 0.5,
      "n_domains": 1,
      "n_countries": 1,
      "gate": "主流媒体单源 guardian",
      "verified": true
     },
     {
-     "title": "Business - US-China trade tensions run high as tariff truce deadline looms",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSTB5Rk1feUJsX2pLM00xcXU4aUM4WXlTRHp2eDlzVVd0VDJ0Y2ExaEJPQWktR1E1dVFJeGxYRTUwSGNwNmtJb2JkYktMS1NSb1J5TURfbkx0NHByUEY2Wjg4R2Y3ejhtTVd1S2k1WVNzRzdKZ3VGZnRwZG9sUTVHUFVxcC1oc2NIbVEwZGdtUldvQnUtVDNrenZsODZNUTVMWmlNdUJRN3hnRG81NGNKdnEwLVdhdUp0TGc?oc=5",
-     "domain": "france 24",
-     "family": "D1-02",
-     "family_name": "关税豁免/排除/下调",
-     "dim": "D1",
-     "direction": -1,
-     "points": -4.0,
-     "day": "2026.12.16",
+     "title": "Hormuz shipping rattled as carrier struck by 'unidentified projectile' off Oman",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSS1fUzREOU1qQjJuc0dENzBnaTRmUzBGTmd2Z1NqcEozR05zcS1zSEtYckxYRHdMbTJfSkFZWUZ0Z1NzcC1WUEdvcEo5ZldqMnVfb0poMXZoczdveFlYbXluZ0RNdUFpQlo1d1ZVU21HcU5CWm1mSXRNcjgyVmgycmVnRjkwY2dvVVFVcFVCVlFMQk91RkxzU3cwMHRwaWwtWHowYk9IMmM0djV6TF8taGJNQWdZUldOMkxaS3RB0gHQAUFVX3lxTE1tamFkQWxjU0JOZ0dYTVFCUnlMN2lWbVFUVjR4R1ItbWFIUmdONXlVaVpYVVZIRkVKNnN5ejZnRGJaOUxraGVvQmNiTDBWNkJIckt4aVlqMlp0V2JGRGx1OHF1SmpXdjVPN1dnbVgwbFl2bWgxWUk5UU1SNWNyZXE2aHdVT0pjYVRucGFVUjRhd0JVaWFpNWdNUHhUY1o1bUh6YU14dFlfcUs4VmgxY0ZvQmlrLWY0elZadHdjbDY4WWphWXk4bGNCLXl2d18yWVY?oc=5",
+     "domain": "gulf news",
+     "family": "D4-03",
+     "family_name": "商船遇袭与海盗劫持",
+     "dim": "D4",
+     "direction": 1,
+     "points": 5.6,
+     "day": "2026.12.15",
      "tags": [
-      "关税豁免/排除/下调",
-      "D1"
+      "商船遇袭与海盗劫持",
+      "D4"
      ],
      "countries": [
-      "CHN",
-      "USA"
+      "OMN"
      ],
      "kw": [
-      "tariff truce"
+      "struck by"
      ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.61,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 1,
      "n_countries": 1,
-     "gate": "主流媒体单源 france 24",
+     "gate": "主流媒体单源 gulf news",
      "verified": true
     },
     {
-     "title": "Trump announces new tariffs on EU, China despite US midterms defeat",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPS3k5eGdhUmEtTVdLMVZ6UGwzdzRhdzBtOFJ2cVBVaGFFRGFyc0NhaEtMOG5udldxMTkxb2tTb1Z4d3VtWFU3SE9QRHdmeXQ2RW5lalR5QW92dE01eEQ2LVF3cXplV0FDWDRTeUoxMTZaZkVKMjRScm5kVUVhZklKNjN4UW85cmlZdHpxZ0Z1bkRuYm1RX1NKcUlLa29QNnRSeWFCQ1Y0d01XdExJanc?oc=5",
-     "domain": "france 24",
-     "family": "D1-01",
-     "family_name": "加征关税与附加税",
-     "dim": "D1",
-     "direction": 1,
-     "points": 5.0,
-     "day": "2026.11.25",
-     "tags": [
-      "加征关税与附加税",
-      "D1"
-     ],
-     "countries": [
-      "CHN",
-      "USA"
-     ],
-     "kw": [
-      "new tariffs"
-     ],
-     "n_domains": 2,
-     "n_countries": 1,
-     "gate": "2 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "South Korea vows talks to protect its interests after US proposes new tariffs",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPY1B1OWJBc2E3WjFvNTE3a0J5eHZuQmt0eUZ2Q2dWbWZ1RV9vNWJXX3V4OU43VE84Q1FWVGRXUDRGUkxScWVFMUNtU25fcThLRXg0Y2hkcUh1dE1zMXNNUlFRRGp0VTdJczJpY0xESEpFWDJXeG5VVC14N1RpZWdyQzRLZmhjOHgxMEV3NVNmQTlmdlNFc2JfakhuSjZCTTRSV0tOUXhhZ19CWDJxMGZkaHF5bHl3dkhqRDdIOFgtdFdzaFlieGc?oc=5",
-     "domain": "reuters",
-     "family": "D1-01",
-     "family_name": "加征关税与附加税",
-     "dim": "D1",
-     "direction": 1,
-     "points": 4.0,
-     "day": "2026.11.25",
-     "tags": [
-      "加征关税与附加税",
-      "D1"
-     ],
-     "countries": [
-      "KOR",
-      "USA"
-     ],
-     "kw": [
-      "new tariffs"
-     ],
-     "n_domains": 1,
-     "n_countries": 1,
-     "gate": "主流媒体单源 reuters",
-     "verified": true
-    },
-    {
-     "title": "ICC president thanks Japan for early 2027 payment as US sanctions squeeze the court",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbnpLcmlia2JUZkNxekdRcFdWUGNCWEVZSnduR2c3WHBldFBVMXBVMDVBZXFaYkoxQ1FPdV9FMGhiWDNacVhueks1MXVlb1pxYkJvNk1TUzN6cE1CaUZKTHFrQkpjUTdEV3dCeDI5NWNRSTlFZ2laRVoyRUZMOHhGRnFYTHZVTlVNZ000blhKLUZLV0FXTWp0b0F3?oc=5",
-     "domain": "ap news",
-     "family": "D2-03",
-     "family_name": "经济与金融制裁",
-     "dim": "D2",
-     "direction": 1,
-     "points": 4.0,
-     "day": "2026.11.24",
-     "tags": [
-      "经济与金融制裁",
-      "D2"
-     ],
-     "countries": [
-      "JPN",
-      "USA"
-     ],
-     "kw": [
-      "sanctions"
-     ],
-     "n_domains": 1,
-     "n_countries": 1,
-     "gate": "主流媒体单源 ap news",
-     "verified": true
-    },
-    {
-     "title": "Analysis • U.K. sanctions are hitting Israeli settlements where it hurts",
-     "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQeFFIR2tCRW1rX1NtMFRjNEZNWWttTUJYWmhkVzdBT1dGdFN6dHVEZnlfazFHVlZoM08tRmpCX2xRcFhzOW5ITzdjTkFOVm9FdFpqX3FMOXRZUmkxd3BzdS1YeUppeERmSDlwX1Q4bmRaTFQ0TmV2eXpJTG5NUDFlZ3NraDlTQWZZWXZ2UHBVUU5DbDVUNHotdmY5WmE5Tk10Z0VIV0VLZldpZ3ZVM1VrSlhVdmd4ZFRramk1cFlvMlRFcUNvYXEtcVEtZ1FxTzNteVRENHNKaTBiX0NJUDNaQlV6UWQ3ZUlkTVZPNGxENGZZdlR2WVZhMkJydm5XNEtXd1duN2RoV3JrS3VuZmt4OW5XVQ?oc=5",
-     "domain": "haaretz",
+     "title": "UAE, 13 other nations welcome sanctions in response to illegal Israeli settlement",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMEtxNWIyOXAzQnd3bW92c1dvdTZDQlJXSV9GMk8zdVlnMElkSHh5dTJiSXdadWhxZTB2ZmMxVGpSUVNvQTl0WFlkTnNXLVRsbFBkM1dVd2dDeDNXQVdNWDRFNHJ1N1lUTXZYazBIMVdiYnlRd2R1UVZVSS1QZ1l4Q3lYNVhjSlpRcXFzbm9vWEl2Wm5KREltR0NBNnVPSENfcEY3VlprOF9zN1JMc3pHTU4yNNIBuwFBVV95cUxOaW1XN0V4cmtCVGxQa3dNUE9WR0ZQYWJ2LTBzaW1XYWlOU2lmckZFX3loTk5sSWx1b1JSamhtNTVXX1dXb1A0WlQ2djdFSG9renlUU0dGRTJkOTJsR092QU9MbG5aa05kZzFHWklZY0JrWEM0M2d4eHpoY0J3ZHg2dG11NkJZQUxhQ2RQZGZNem5DVUkzdm1DLWxLVEc0UDFCaHAycExHS0dUZzA4bFp5cTczUnF4VUZvcG1r?oc=5",
+     "domain": "khaleej times",
      "family": "D2-03",
      "family_name": "经济与金融制裁",
      "dim": "D2",
@@ -24595,115 +24584,78 @@
       "D2"
      ],
      "countries": [
+      "ARE",
       "ISR"
      ],
      "kw": [
       "sanctions"
      ],
+     "strength": 4,
+     "weight": 0.8,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 1,
      "n_countries": 1,
-     "gate": "主流媒体单源 haaretz",
+     "gate": "主流媒体单源 khaleej times",
      "verified": true
     },
     {
-     "title": "Fifteen countries welcome British, Australian sanctions over Israeli settlement activities",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNVzRZM19pYVBTOGRKRHYxN0tKT3M0YkNsM3d0RnhZQ3l5SjdUVW8zQndPb0dRcHktZVZsdVBhbko0SlIybVp4dmY1SXIzMDQ4OTVuZ3JmV1l2angyMjh5RFRDZUxmV28zbWxsRjlrcnJrektEbXA0Uk5IUDNPYUxDcEZVazA4ZFRaUFZNLW53TmZQcTBoc1pOLUUtcl96Z2ZHeEpPSF94VDBPVmdyRWx1X0hXY0lfRWVtVElF?oc=5",
-     "domain": "middle east eye",
-     "family": "D2-03",
-     "family_name": "经济与金融制裁",
-     "dim": "D2",
-     "direction": 1,
-     "points": 5.0,
-     "day": "2026.11.19",
-     "tags": [
-      "经济与金融制裁",
-      "D2"
-     ],
-     "countries": [
-      "AUS",
-      "GBR",
-      "ISR"
-     ],
-     "kw": [
-      "sanctions"
-     ],
-     "n_domains": 2,
-     "n_countries": 1,
-     "gate": "2 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "Britain sanctions Israeli settlement firms in push to protect two-state solution",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcXk4clBMd2ltVDE1T2tJSlJRLUs5dTIzUTVXVVRkVWNMUTRzMEVFR2ZvVHNUelRhZXB5WDZGU2lmV2p3VDIzSWNwdVVRbnl3Y0JCWXQ1VnAtRmQwZWxsdU9GSDJ1ajh3U1pCRDMwRDdTblBYMUs4RE1udnNzSkU1alhwQm1QNHo3aF91M0Zod1JsNVV4RllPcHdkdEoySUxsRkhIZ2x5STF2LWdEbWF4M1czUUNySWJDdGc?oc=5",
+     "title": "Three ships struck by drones in Black Sea near Romanian shipping canal, PM says",
+     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOWEpyZzYwM3Y0YzMtU0h3LXZXb1RBQ00yS3lLZklVczJEOUVtcFU0MWYzRlNIMWxKN1RlMkZrSXZ3eFJkdjV4cTJuQVJBbVZob3JfYjdEbFotQ21iQzFQSHJYUE5VNUJDRDA0aV9OYy1qQTRVQ0EtOXJlSWQzWDV2VnpCRXdkQUpWSEhzUHVFWGstd2t4anhiMnZ4RHdVOHl4UjkxYjdWVmI0LTF3b2x1UTZJdGotUGU5bXkwVUF6N2IwY3g4S2lxbVNvM0kyZVBoTmR5YQ?oc=5",
      "domain": "reuters",
-     "family": "D2-03",
-     "family_name": "经济与金融制裁",
-     "dim": "D2",
-     "direction": 1,
-     "points": 5.0,
-     "day": "2026.11.17",
-     "tags": [
-      "经济与金融制裁",
-      "D2"
-     ],
-     "countries": [
-      "GBR",
-      "ISR"
-     ],
-     "kw": [
-      "sanctions"
-     ],
-     "n_domains": 9,
-     "n_countries": 1,
-     "gate": "9 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "More container services return to the Suez Canal",
-     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNY1VDWmVucG1wQlRGXzFjUDNWQ1poY2phSjBjdTUyNXlPSnJBQlRHNTlreGt5UEtEN29DUjRKMExiUkNxNWx1OWtGMEJ4bVVkWVdPcG5fLWpnZHpwbTBuaGIxNENSSFU2cTNxTkl5SzlvVVFmSEJ6UzBKUl9fc0FUdllqXzFlTmc5N3dBMWJR?oc=5",
-     "domain": "kuehne+nagel",
-     "family": "D4-01",
-     "family_name": "航道受阻与封锁",
+     "family": "D4-03",
+     "family_name": "商船遇袭与海盗劫持",
      "dim": "D4",
      "direction": 1,
      "points": 7.0,
-     "day": "2026.11.17",
+     "day": "2026.11.15",
      "tags": [
-      "航道受阻与封锁",
+      "商船遇袭与海盗劫持",
       "D4"
      ],
      "countries": [],
      "kw": [
-      "suez canal"
+      "struck by"
      ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.226,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 2,
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
      "verified": true
     },
     {
-     "title": "Firms tied to West Bank settlements win $15m UK deals despite sanctions",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVXppMWZCamVGLXhoZU5BV09DSTA5X0dZLTV0VEtsTlhWSWd4UlZqWmJNUkFFc2VLcWZvcGlVYUFKX1FRU2gtN2FSMnJXeXF2Z0ZrWThkdW9XZGdyWEZrbFlwYkxsdzBGMlQ4bWlCVGtUTGZtX0hpX1poSjJLZS1pZGEzUF9mdGM2ZVo4SXFPUVFUbVRBRjVfbWVjTlVNQ3lYUWx3M295eXJwY3VBMWZrRDhR0gG3AUFVX3lxTE0temI2WWtMVGgwN3VTUUd3OXEzSXNaNUdSNmZ2VFRVdkJlbkhJVVpaZWJ4SF93MnZtdnI1M01UMmxQd3ZwVTI5M0pZSUFSSklySVFab0FXamh6RFFxNTJibzVmc1VNcEJhSVF4UzlwZWpUczFINXFiN2s3YmU1bzg2YmdnOGpadXh1bkNmNFhUb2NRMGpIUDRBOGxqbjdyOGVQcWc2em41TndSeVVteFFoVVJreC1zOA?oc=5",
-     "domain": "al jazeera",
-     "family": "D2-03",
-     "family_name": "经济与金融制裁",
-     "dim": "D2",
+     "title": "Jets scrambled as 3 ships struck by drones in Black Sea, near Romania shipping canal",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQUFMTzVBZUVVQWZZNzdLeDR3ZjRsaEhwYzhOY29mRXhaRWZ1RDNfNWpkMXdWSHN2RWd0MkdrU0dlc1N1LTFtdXh3M0NxWEpqdy1TR2Fhb0Y3bXF4ZFJYdjVfTXRXbC1GUXNpbUw3Q0YwWWhpajBCb2ZWYzNsZ0F5dUVXZ0xobnZ4MEVCLXBtSWlsWW4wQXNVcVlaYlNqbGF6UThoN2NyY2tVR1ZCQS1TWWJXMlgtcDJ2YnJsaw?oc=5",
+     "domain": "straits times",
+     "family": "D4-03",
+     "family_name": "商船遇袭与海盗劫持",
+     "dim": "D4",
      "direction": 1,
-     "points": 4.0,
-     "day": "2026.11.10",
+     "points": 5.6,
+     "day": "2026.11.15",
      "tags": [
-      "经济与金融制裁",
-      "D2"
+      "商船遇袭与海盗劫持",
+      "D4"
      ],
      "countries": [
-      "GBR"
+      "ROU"
      ],
      "kw": [
-      "sanctions"
+      "struck by"
      ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.226,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 1,
      "n_countries": 1,
-     "gate": "主流媒体单源 al jazeera",
+     "gate": "主流媒体单源 straits times",
      "verified": true
     },
     {
@@ -24724,134 +24676,255 @@
      "kw": [
       "product liability"
      ],
+     "strength": 3,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 1,
      "n_countries": 1,
      "gate": "主流媒体单源 hogan lovells cadwalader",
      "verified": true
     },
     {
-     "title": "New electronics reach Iran, but prices soar as gov’t fees, US sanctions hit",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPU05rd1A4S2U0czlXZEV5Zkt1c3RsUTV3R2tYUmRsMmpPTEVVdDlzZkVKLWozQmNpVERiaGgzMGVJZ1dnZ3VoUE5UVlNubTZxd2h6Z2MzaC1fLVJ6RHV4YU9PZnZpQjZLZ3ZvVERtd2dFbC1YNVhOT2k5MFZaSzhjVFBLZjgydjlUZXRRcno0SGdYNDZRM19wU1ZPQVoxZXRoNGgzb0IwMDVleXNXRHM4WHdlbkxXXzJxcEHSAb8BQVVfeXFMT2hnazdQZDBMaThLMlcxUHluaXZKMHNUV1U5NXcyM3h3elV3MFNSVWt4V0tvNm9kSEVPMVJBTmR4UXc4alZYVXpxNFBEcHR2VjZmMVQ3UmVMWmdjVHQ0VGdWSDE4ejdUVlAxMTF3dEJUOGVRVVZTd2tfaEN2a19YX3dONVQ0TXdOYmVYbVByNjNCbWktcjVyd0pxUEJxVzNCeEg3bGtfcEo2SFA3aHJEcVpyRDhud19kMl8yWVJ5MXc?oc=5",
-     "domain": "al jazeera",
-     "family": "D5-07",
-     "family_name": "环保与化学品合规处罚",
-     "dim": "D5",
-     "direction": 1,
-     "points": 2.8,
-     "day": "2026.10.23",
-     "tags": [
-      "环保与化学品合规处罚",
-      "D5"
-     ],
-     "countries": [
-      "IRN",
-      "USA"
-     ],
-     "kw": [
-      "REACH"
-     ],
-     "n_domains": 1,
-     "n_countries": 1,
-     "gate": "主流媒体单源 al jazeera",
-     "verified": true
-    },
-    {
-     "title": "Liberia: Rubber Transshipment Ban Draws Complaints From Truckers and Shipping Stakeholders",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRDVBcm1tdEk2V0NmY2x3Y0xjM1J3UlZaVXo1SXBrU3M5ajM1dWsyd1lyNm5JbTk5Q1E0SVBtdXF6X1duT2JZUkF1MGlMVWRvTlRvYUpMeVU0dkFrRGowZGl0ZllCcFotM3JFbDFWUjlEUmh1dnRadUxLTzJBUHl4UDJ5UXBvUGIybmVmUDRORFFaNDlwZTNIVXVNTkhFYllhMTBuWlBWQmlSck5iT3gwMUNiVU1YSmV5RVhoTmh1R1JpQQ?oc=5",
-     "domain": "front page africa",
-     "family": "D1-05",
-     "family_name": "原产地规则与反规避",
+     "title": "India notifies first tariff cuts under New Zealand FTA",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNYVhaTlM0eDJWNHphVUVtZ1hCMU12WE9rMlNtSVo0QTNPT3cwanlPbWs3V2ZraDlJeFM5a0ItZFcwSmdZSHBXbjBkdGl5Z01Dajd2d1FQY2VSZFF6VnU2cGlMenJvQ0lrbXQ4XzdlNFBXRjZoV1huaE5zalBPVklXSThsb09xM0lIUDNQbFk4YktUTEs0QjhqbmE2UEd0cnZ1QnhkM2FzSmtfeDRGdngzSGl2TDIxcEZ4SVdMU3RHSUUxY2Y5VVF4X1o4MHAzaERw0gHWAUFVX3lxTE94RzNhX3dkcFA0T3NZYUJCb0JlRnlvWk1XSnZkXzdzTkRjNWlpTkhLMEk0WE1tV29jVzRfTEZDck04QnJMMWd1QUZBU0lGaDRxbnByb2hoRWpKc01zcE1sVXhCdGZPdkRQVGlkdTJ6MXpFS2tjb3RsRVFsR1pEYlFsQi0xT2FwNXh3Q3J2MjNhVVMyOFhzOHF6UF9ma2g3WS05Zm9LZDdEdFpXSmtsUVhyRzR3a01Kd0pTWVFLb1RXU1lwbEZfMmd0akJkQ0NDVmlKd2k5Q2c?oc=5",
+     "domain": "economic times",
+     "family": "D1-02",
+     "family_name": "关税豁免/排除/下调",
      "dim": "D1",
-     "direction": 1,
-     "points": 5.0,
-     "day": "2026.10.16",
+     "direction": -1,
+     "points": -4.0,
+     "day": "2026.10.19",
      "tags": [
-      "原产地规则与反规避",
+      "关税豁免/排除/下调",
       "D1"
      ],
      "countries": [
-      "LBR"
+      "IND",
+      "NZL"
      ],
      "kw": [
-      "transshipment"
+      "tariff cut"
      ],
+     "strength": 4,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 economic times",
+     "verified": true
+    },
+    {
+     "title": "US sanctions Mexican cartel CDN's horse-racing, business network",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVGM2dm9HNmlqTkdMODFpV09LT2YxRWloWXUtTk5KaFV1NTVxWDMtNlRwZDY3Z2M3WFBpZ2JVS2tsVUY5eko1Mldtd3RPMTM3aFFaNGZYS3dZbkZvbjZLelNISHB1dlk1Z3B2Zy1xWVJudzhIaXVXeWNjQkxIX2x5VThzUnZ1Y25HTjV5eHBVNm1jSlk3S1c2Qm90ZkZLUkRpU3JHX18tdld4U0U0R2hhVHdwZw?oc=5",
+     "domain": "reuters",
+     "family": "D5-03",
+     "family_name": "反垄断与竞争调查",
+     "dim": "D5",
+     "direction": 1,
+     "points": 3.5,
+     "day": "2026.10.13",
+     "tags": [
+      "反垄断与竞争调查",
+      "D5"
+     ],
+     "countries": [
+      "MEX",
+      "USA"
+     ],
+     "kw": [
+      "cartel"
+     ],
+     "strength": 3,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 2,
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
      "verified": true
     },
     {
-     "title": "Iraq says it transported 2 million barrels of crude through Strait of Hormuz",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRWFXeUhOM2ZldTc1dEhPdGxOcjZ4MldhbHl1aWI3UE40akNDQnA3SWNHS2FrNjYtTFJDR2VVeUxsWnkxRXpMbU1jZUFlZFg5Y0xpSndJNUs4WTZWdDE1dXFJczJMUEVMRUVkMHVrZnFkdEMtMXZjSWRWdS1fb0R2enktclJCNlMwalZCREplbW5QdXlMT1lGbU43a2llczVqbS1pNW45RjN2ak1LV3JaOGxHWVhzLW56eTN4SGFiUQ?oc=5",
-     "domain": "reuters",
+     "title": "Tanker attacked off Qatar as Iran claims route transporting oil through strait of Hormuz will be ‘closed’",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWGpBZ3dHeE0yV0pvMTR0VTBMdHpZQUZoWjdneXNyV0d3RWVoZm1TWFJ5cS16Y0lCRk5PM2dEdVp1dlp2ZEJwTkQ5SlR4dVVoYzVwa0pEdjd5OUJCUTZmaVdRTUk4alo5TTJFRlVVV2lkSzl3MU5PMER5WkR1T2tlYVdNNU15cGQxMVViendna1NZRjBxdnUxb2dMZHFua2ZzVFZ4YTJ4cUg?oc=5",
+     "domain": "guardian",
      "family": "D4-01",
      "family_name": "航道受阻与封锁",
      "dim": "D4",
      "direction": 1,
-     "points": 5.6,
-     "day": "2026.10.03",
+     "points": 2.8,
+     "day": "2026.10.08",
      "tags": [
       "航道受阻与封锁",
       "D4"
      ],
      "countries": [
-      "IRQ"
+      "IRN",
+      "QAT"
      ],
      "kw": [
       "strait of hormuz"
      ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 0.5,
      "n_domains": 1,
      "n_countries": 1,
-     "gate": "主流媒体单源 reuters",
+     "gate": "主流媒体单源 guardian",
      "verified": true
     },
     {
-     "title": "US presses Europe to release diesel reserves 'immediately' as Trump threatens export ban",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeklqbWF2Um1yM29fMVhaZERLdG1xUmhlM3Q4SGo4OWRJWEFQWmlYaHRsWE9TbndSenZMc2dXbnJaV1NZU2VoSzFSeHpLcVZpeFh0cUtJSi1FS093OHppdzZrWG92aUdpQ09SMnVkSVJISnJlUGlEZWtkUmRjaHpkSC1odm5ZcHkt?oc=5",
-     "domain": "france 24",
-     "family": "D1-04",
-     "family_name": "出口禁令",
-     "dim": "D1",
+     "title": "Tanker attacked off Qatar as Iran claims route transporting oil through strait of Hormuz will be ‘closed’",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWGpBZ3dHeE0yV0pvMTR0VTBMdHpZQUZoWjdneXNyV0d3RWVoZm1TWFJ5cS16Y0lCRk5PM2dEdVp1dlp2ZEJwTkQ5SlR4dVVoYzVwa0pEdjd5OUJCUTZmaVdRTUk4alo5TTJFRlVVV2lkSzl3MU5PMER5WkR1T2tlYVdNNU15cGQxMVViendna1NZRjBxdnUxb2dMZHFua2ZzVFZ4YTJ4cUg?oc=5",
+     "domain": "guardian",
+     "family": "D4-03",
+     "family_name": "商船遇袭与海盗劫持",
+     "dim": "D4",
      "direction": 1,
-     "points": 5.6,
-     "day": "2026.10.02",
+     "points": 2.8,
+     "day": "2026.10.08",
      "tags": [
-      "出口禁令",
-      "D1"
+      "商船遇袭与海盗劫持",
+      "D4"
      ],
      "countries": [
-      "USA"
+      "IRN",
+      "QAT"
      ],
      "kw": [
-      "export ban"
+      "tanker attacked"
      ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 0.5,
      "n_domains": 1,
      "n_countries": 1,
-     "gate": "主流媒体单源 france 24",
+     "gate": "主流媒体单源 guardian",
      "verified": true
     },
     {
-     "title": "US tells France, Germany: release EU diesel stocks or face export ban",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPUGcyNjUwUk9qaVJ6VnFBSS1jNi1lQ0RfN2pvbmpfdEQ3V0ZuUnRCZXVvbWhsb2FkcTk1VkZHZVh6NVQ5UjJNZWxaaEx2cUlCSnEyZ1lYYnVZbWFXMGRoVklyYTBRTkJFSVd1OWpDWEVyLW55TmZjcEZoWFJncFNPb3dBdWhmNmg4YkZISTFBbjhfcmxBcEJqNGV2RGJyWmVnSzh2ZXZTam1oMWdqbVBhcHdvTUd1cXY3a1M3MHpsUVJKQQ?oc=5",
-     "domain": "cgtn",
+     "title": "Syria removed from US arms export ban list",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWlhGZ2FwMFJaQmJsbkxYNXg5NUlLdVJOaExxVFc2MWt3NFhGYUk0QW5lbGJhRF9FNTdfbTc4enprZlVVYXc3NGktdlhrXzV1UTdzbksxSVk1LTNiT2RWUlhyamVrSmZuNkxqLTA1aFU4V255YWh3TjhvVUtVbGZ2bXBsZnJ2TDI5Rmk40gGQAUFVX3lxTE5DQVIwczdmTTQ5VlRtRFlWTFk4U2paTmFMaGJ5OGdjbll2RlFMWmRIQWNQaEhOQTJwMGlUdEhRWWVXb01qUFNsdWwyV09EVGhaR21PLWZKVm5XSW9aQy1WZWZSN005d2l0UVlKMVVwUlFlRHhPOWRtdHJZMlZLcC10RUdZQmJlcGRrV0JLbXQzYg?oc=5",
+     "domain": "al jazeera",
      "family": "D1-04",
      "family_name": "出口禁令",
      "dim": "D1",
      "direction": 1,
      "points": 7.0,
-     "day": "2026.10.01",
+     "day": "2026.09.30",
      "tags": [
       "出口禁令",
       "D1"
      ],
      "countries": [
-      "DEU",
-      "FRA",
+      "SYR",
       "USA"
      ],
      "kw": [
       "export ban"
      ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 4,
+     "n_countries": 1,
+     "gate": "4 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "El Niño drought slows Panama Canal shipping again",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNZ0FaYmJzMExqMUl4NnVTRDdOU1Rqb243WXJsVzQyWjVPdjgwYktaRE5YOXpwT0I1SnAxR1R1c1VJN3Vnblhud0NSdHB5U0lrQzVqZm5SaEVfRlE5SS1Zc0U0YXB0QnlucDl1THd1VTJiNFFKdk9PYy1tWWVMaDNtaEZiUQ?oc=5",
+     "domain": "weather channel",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.09.29",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "PAN"
+     ],
+     "kw": [
+      "panama canal"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Romanian farmers clash with police over livestock export ban",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSmhjajBPZUNjTEhadHhEc2tqX0MzTks4NUlOY1BmUlN4WlE5azZSTXVpMWZqRms4UHJJazF2MjgtMHEtajJKUThvT0VEbUJtTVRBcGRKT1pkc1RXakRNUG5zMGViWlROVWV2OGM0YUpPWDZUWURCOHQ3SXNCNEFQU1RGeUdOWjQtUmNEcWt2UXd6Z9IBlwFBVV95cUxOMVhrLWFlRUY0MmhsMVhoTk91TGJpWTlWQW04WnBhNDlLNlBVci05d0c1aEVOZ3lpQng0QnZmamlTYmI2WGM5RWRGcWtKV2tyOXgyNnFyaVRWbXA1aGplNFQ3cVg3MldHTkJKMFRYOGdrSDFfM1M2alJnRXRaQVZjOFRIRFpUVGd4SDFjcVJhLUxVVXQ5Rm13?oc=5",
+     "domain": "al jazeera",
+     "family": "D1-04",
+     "family_name": "出口禁令",
+     "dim": "D1",
+     "direction": 1,
+     "points": 5.6,
+     "day": "2026.09.15",
+     "tags": [
+      "出口禁令",
+      "D1"
+     ],
+     "countries": [],
+     "kw": [
+      "export ban"
+     ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 al jazeera",
+     "verified": true
+    },
+    {
+     "title": "Iran says Monday’s meeting in Oman to focus on new maritime route in Strait of Hormuz",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbnZET3JrQjVYQ3lNZDhLUlF0Q2J4MnVYelN3M0pDSm9NTmE3NXpickVwOUNYTl9kbzRWWkxxOEUwY1RBRC1EQUY0UEJWbjZ2cFkyRlA4bnJGTUQxUGNscWVUMGZpVV9uUk1rMXJjbko4T2VIRi1NR1ZlUDdiNnRJNHhFM0VQenlPOGxfRUNxMDRBZGhaY3duRTJXcFJCckFCODFkeFpkcVdtc0Z2OTNRNGVKNUZNbTNDMVJ5M3A3bFJON1IwYjBR0gHMAUFVX3lxTFBaeng1Y0kxZnUta3QzNS0xY3QybUFYdDB3cDA4SzFORDNGSzZZQ2hNaXdJSDF4NjRGWWQ0SFh0R0J0Ty1zSmpCZHdhSjBvMGpOMUZWUHh3blUyVFd3RlFmd204cmJnZnh0cHYwa0JwYkRiYnZ2dGt1MWg2TGhQVS12QlRMUHFqT0xldTdQc3VSTlR0Q3N6UFlhSUliMTU2UHE5WnN4dGtKX0RKMnRrZmx2SGxFaTQyUS02QUhaSGdzbTlrNENOYW1VSVZqaw?oc=5",
+     "domain": "middle east monitor",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.09.13",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "IRN",
+      "OMN"
+     ],
+     "kw": [
+      "strait of hormuz"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 2,
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
@@ -24865,307 +24938,424 @@
      "family_name": "经济与金融制裁",
      "dim": "D2",
      "direction": 1,
-     "points": 5.0,
-     "day": "2026.09.08",
-     "tags": [
-      "经济与金融制裁",
-      "D2"
-     ],
-     "countries": [
-      "FRA",
-      "GBR",
-      "ISR"
-     ],
-     "kw": [
-      "sanctions"
-     ],
-     "n_domains": 2,
-     "n_countries": 1,
-     "gate": "2 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "France and Canada join UK in issuing trade sanctions on Israeli settlements",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOT3BuOVVwRlAyUjdGSXkybENVMVNwdnNCZ3Q0SHlRWHdtQ2FwaHZXaGEydG5yNjNya3VUOVZpT3FHUmE5dTNkbF95eFk5UnRhcjREb1RFX0RHWGxkYmtlMTRjVFZYakZ3Z1IyWWhMVm5CYkhrcVN1ZGU4RW41bVYwODlFVFZROUswWWxlcQ?oc=5",
-     "domain": "politico.eu",
-     "family": "D2-03",
-     "family_name": "经济与金融制裁",
-     "dim": "D2",
-     "direction": 1,
-     "points": 5.0,
-     "day": "2026.09.08",
-     "tags": [
-      "经济与金融制裁",
-      "D2"
-     ],
-     "countries": [
-      "CAN",
-      "FRA",
-      "GBR",
-      "ISR"
-     ],
-     "kw": [
-      "sanctions"
-     ],
-     "n_domains": 2,
-     "n_countries": 1,
-     "gate": "2 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "What will Britain’s new sanctions on Israeli settlements actually target?",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNekZkN2ZMdFdTc0kzYTBvek5qb3V1bmZHN2pJSkRybkZUYWJob2VXdC1oUDBmX0JaZGNIZmZ3VmV0S3RHYXk4V3hqWEhrSEJqeldmWTExb01sR1Y1MUxibUQ4cHVlMEpQOXBsMWM2UWFKYS1HNTI4MzZlbnFjZlBubWEwa0J1V0dTbG1SOXZRdWx3TFpLWnJDWFowWkNmOUk0azcxV0FCVU80X0RtNGc?oc=5",
-     "domain": "middle east eye",
-     "family": "D2-03",
-     "family_name": "经济与金融制裁",
-     "dim": "D2",
-     "direction": 1,
-     "points": 5.0,
-     "day": "2026.09.08",
-     "tags": [
-      "经济与金融制裁",
-      "D2"
-     ],
-     "countries": [
-      "GBR",
-      "ISR"
-     ],
-     "kw": [
-      "sanctions"
-     ],
-     "n_domains": 2,
-     "n_countries": 1,
-     "gate": "2 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "US officials threaten retaliation against UK over Israeli settlements sanctions",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRkJNa2ZELXRMeUJ4OUNueU9RLXRsUE8waDd4alhmMkFQTkZIYk13QmxGVVExQVpid3VqbFhFTEZrZm9xSzRlN2dEWWluWnRUMHhTdDJFTkhILWJfdDNXdkk5NTF0RkJlbS1oZ0dVdEt0d3ZNV21VWWVKMEVxNWFDMmFfdS1rRVdmYjRiNjBzVTRCdm9hS2lJYld2YXNyaW51MlJTODVnRGpxN0gzMjZFME1BMTQ?oc=5",
-     "domain": "middle east eye",
-     "family": "D2-03",
-     "family_name": "经济与金融制裁",
-     "dim": "D2",
-     "direction": 1,
-     "points": 5.0,
-     "day": "2026.09.08",
-     "tags": [
-      "经济与金融制裁",
-      "D2"
-     ],
-     "countries": [
-      "GBR",
-      "ISR",
-      "USA"
-     ],
-     "kw": [
-      "sanctions"
-     ],
-     "n_domains": 2,
-     "n_countries": 1,
-     "gate": "2 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "EU remains divided over trade sanctions on illegal Israeli settlements",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNEZGZFdYdDJLLUtfdmRjeVdzOGx2MnRzQVJ5bDNmR2VQMTYwQlZNU05tanhHWWQ0X0Fvb2lMTm51czRXMlRVaVYyTklxbzhDLXFvdXFDOV9hSnowN3ZJTnNQYU1ndEVQZzdYODVHQ0ZGSDh1WDdzUV9pQnBVMzVFS0VvdnMwX0k5X045Z3I0dlYtcXItcVRvVUwtNUR0Qm9zU3EwenVRWTFKMkZ6Y1dB0gG0AUFVX3lxTE9GdTBjczN1Q3ZTaHU5a2htUFdZcWp4SHJad19lZEpCWjY1XzNfUi1zMXF1ZDhoRGJkeE1hOEx6NU40OTd6M1M0bW5ucmVFRl9jX2tYd3lKZjBuWXM4NjMyRmsyUzR3RE5STHV1bUphb09YTkszMXcyWTdlS25LWFAtcmlkVEd3RWNvekFhUllvNm1waGN5MWxBNmR4Y1J4cWVYYXdsRUtydkNwUXpoRlZ4Tk5BVg?oc=5",
-     "domain": "al jazeera",
-     "family": "D2-03",
-     "family_name": "经济与金融制裁",
-     "dim": "D2",
-     "direction": 1,
      "points": 4.0,
-     "day": "2026.09.03",
+     "day": "2026.09.08",
      "tags": [
       "经济与金融制裁",
       "D2"
      ],
      "countries": [
+      "FRA",
+      "GBR",
       "ISR"
      ],
      "kw": [
       "sanctions"
      ],
+     "strength": 4,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 1,
      "n_countries": 1,
      "gate": "主流媒体单源 al jazeera",
      "verified": true
     },
     {
-     "title": "Japanese automakers seen facing blow from Trump’s Canada tariff hike",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5ROV93aGd2YTBDZFZxQUdqZmsxb3NjNnVpY0pHNEdoTnZ3aW5paXZHNjZGa09jeFVEV0NGVjlIeHh2aGdHSXRNMFktelVZUFU3TnRLekZWU3l5a0NBdFN6M0ZkbldwMUNiXzZETHdiZl96dmhhOWhaUXBvblNRalk?oc=5",
-     "domain": "japan times",
-     "family": "D1-01",
-     "family_name": "加征关税与附加税",
-     "dim": "D1",
-     "direction": 1,
-     "points": 4.0,
-     "day": "2026.08.26",
-     "tags": [
-      "加征关税与附加税",
-      "D1"
-     ],
-     "countries": [
-      "CAN",
-      "JPN"
-     ],
-     "kw": [
-      "tariff hike"
-     ],
-     "n_domains": 1,
-     "n_countries": 1,
-     "gate": "主流媒体单源 japan times",
-     "verified": true
-    },
-    {
-     "title": "Report: Britain Weighs Sanctions Regime Banning Trade With Israeli Settlements",
-     "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPSWE1cmJ6VnJaSWpNUGdzN0lCeGpNaVBVMElCU1NaOGdNTHhPdE5BZE43aGlaMm5tN01uYVRiTFhxd2VKelVpakFKd1N3MGpqbVd5WEJCTTVMa2FOS1N6MXZFUDZsMFBQeklDMmQ5aWI0dkVjR09XeEhSS0FRS2d5UmY4M2NjRTQ5Mzl0TFExVHMzNHZJYm44NzdDZVF4amhzVWk0dkt2TzVjWWF0Mm1BU0FHVk5iMUxvbmp4bk5lZEJtTHA1QXRXdlBZVmxTZ2g3bzJfWXZaS0pHNmFMbGdSSWtaU1N4OGEwQ2JnQmlKcTQwWko3MENMOUNVMzRUREZubVp0UG4zNVc2eTluTHNaenpIcjlIdw?oc=5",
-     "domain": "haaretz",
-     "family": "D2-03",
-     "family_name": "经济与金融制裁",
-     "dim": "D2",
-     "direction": 1,
-     "points": 4.0,
-     "day": "2026.08.22",
-     "tags": [
-      "经济与金融制裁",
-      "D2"
-     ],
-     "countries": [
-      "GBR",
-      "ISR"
-     ],
-     "kw": [
-      "sanctions"
-     ],
-     "n_domains": 1,
-     "n_countries": 1,
-     "gate": "主流媒体单源 haaretz",
-     "verified": true
-    },
-    {
-     "title": "Trump administration to impose tariffs on drone imports, White House says",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMGJBazFMbGdWVmctdmVUS1NPbFJMam5udHgzRkxCYUJST3lHTFA1OFZpSFFBd2kya1kwSm5iMUpaYk56a2ZQX0I4Q3Jwc25aN1Z2dmRDQVhrSVh4UUhqMWRNNEhWa21keGRsdG1HRF9uUkNtZERvQ25qT3ozcDQ3RjlpcUcwNGRkVzR6NnM1Y1FEWGVnSmQ0UWx5VXlWcFRaWVpzbXBiZFNWSzJWSkdTWA?oc=5",
-     "domain": "reuters",
-     "family": "D1-01",
-     "family_name": "加征关税与附加税",
-     "dim": "D1",
-     "direction": 1,
-     "points": 4.0,
-     "day": "2026.08.14",
-     "tags": [
-      "加征关税与附加税",
-      "D1"
-     ],
-     "countries": [],
-     "kw": [
-      "impose tariffs"
-     ],
-     "n_domains": 1,
-     "n_countries": 1,
-     "gate": "主流媒体单源 reuters",
-     "verified": true
-    },
-    {
-     "title": "News: #US launches investigation into solar cell imports from #Ethiopia over alleged tariff circumvention",
-     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPTVRUa1lkTlRjS0hwMnN5eW9VeUROMFBHWVVmZTJUdFFVZzllTHAxek9iclpUUVpiWjhVazdxT3UxTW8yZWVYeXBZWkFnTXdKZzdnNFk5UjRlZHJrak5Ba0Z6d2NoSWNNTDRpRm1mMXpxLUpramdUZHAyT0JiaWNJMDFJVkJsWjhMQWdLYUdyZWstOXI1Qk5jOFdPcDgxWXFMOVRjT2ZGVjJUdTF6QUhLZmY4LURVdURfRXFsWm1uaGxfMTltNjN4MzRWN2NhSUhRWmxwLVVpOTRoQ2tTYjZ3Ng?oc=5",
-     "domain": "facebook",
-     "family": "D1-05",
-     "family_name": "原产地规则与反规避",
-     "dim": "D1",
-     "direction": 1,
-     "points": 2.5,
-     "day": "2026.07.18",
-     "tags": [
-      "原产地规则与反规避",
-      "D1"
-     ],
-     "countries": [
-      "ETH",
-      "USA"
-     ],
-     "kw": [
-      "circumvention"
-     ],
-     "n_domains": 2,
-     "n_countries": 1,
-     "gate": "2 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "Kazakhstan extends fuel export ban through May next year",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOWmNaNEdKQVJDSmdzN3R6QVVHbk1WMkRfa3MyUjd4Yi1UVGRzTFNWdUtZb3c5cmp5SjZNdF9yLVNHaGNhanNDWjlOc2piRFBraktQcFJYVmtSZVFxbElmcVlMSXl5N1QtcFBUQW81LWpMNEFXb2YtUzlKYjBCNlYwMTdtOHpQUFNBRFVSRWt6UlJQVmNo0gGUAUFVX3lxTE5acW5vak0zRUU0YTdhdlFnQmRxUnhteVd2UkV6T0tXUEhEMXFYLU5KRUR1OUlvTlRIalVOX3hzYUVLbTZlU2RFQkxhbHZIWVpsekRtUU1yT1BDUWVFUGVEaDZXaXY1NjYyMXR2eno3cjY2UEZQUUI5Yl8tZUcwQm9GRmxVbGtjRDBvaUVGUWVzeGx0Vk8?oc=5",
-     "domain": "qazinform",
-     "family": "D1-04",
-     "family_name": "出口禁令",
-     "dim": "D1",
+     "title": "Qatar and Iran Discuss Temporary Shipping Corridor and Mine Clearance in Strait of Hormuz",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOeW9kS25oNEd5SFRrbG90TEhJSmc3VENnME5wOHB4ajN2X1hEaVl4V3dsNGRBc2s4cUk5OExnM1lxZW50b1MteXRBMmIzWFZ2cWpFZWdsSDJoOWJmNERwMUowTGVvRkczTnlxZXQ2dWJwLWoyMDQ5N0swWFRGMWFETENOeEtXNS1uRUFENUtjVE55NnY4Qm9JMVBjQWFiY3ZnNHVMNEtrNjh1VDRkdmJIeXhhQ0hzYlBuUlZXTEY1NmZubXJkSDZITGdQUjhCbHZ4QlYyYThDRjlKdUpl?oc=5",
+     "domain": "jordannews.jo",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
      "direction": 1,
      "points": 7.0,
-     "day": "2026.07.07",
+     "day": "2026.08.27",
      "tags": [
-      "出口禁令",
-      "D1"
+      "航道受阻与封锁",
+      "D4"
      ],
      "countries": [
-      "KAZ"
+      "IRN",
+      "QAT"
      ],
      "kw": [
-      "export ban"
+      "strait of hormuz"
      ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 2,
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
      "verified": true
     },
     {
-     "title": "Saudi Arabia lifts Lebanese import ban in sign of support for government",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNEtON3lmdFBmUjNlbkJCcFhiTjBlVU1ma0YxaDFPaDY2eDdybEE4N2YtQnhVUlZSUHF2NzQ0b0U5RFBCRmszam9tMmd1ZDZtajlRa2EyZXFmTUdiUjFNbTBNR0x2Ylh6OExRMjRYVzRvaUFyYU9rSUhNVzBaLXpRR2tKRndieUdWS1JQUk9ZM1Q0UFRsRGcxbGswTlhnNV80cmJzTkF5RHVlUTg?oc=5",
-     "domain": "reuters",
+     "title": "How could Panama Canal shipping cuts affect the global economy?",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9uVEttSWRqTUxXVmRWZEpRX19sYkhuZmtNRG1UMGlYdjEweE1hQURacWM5Y2lfNnRBa01FUkZDWkMzY1ZhLTdUbG5hNHpVU015eDFkMW90M3lJakJfOVB6d3cxSWlZRVVuVGpzUFZGcVc4LU81eExDdWxWTmxBR2M?oc=5",
+     "domain": "week",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.08.26",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "PAN"
+     ],
+     "kw": [
+      "panama canal"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Iran, Oman discuss temporary shipping lane through Strait of Hormuz",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObjRTcll2S1lXWWkxcGhOdU5vVFVfVnpad2d4bk5oV0x1Ry1LT1B0T2ZCcXcwRXBXbDJSVl9jN3VJakF3M29OQko2MGR0WE1CZFJrWl9BUldISzFBQVdDOUxreDE4SWpubUcwS05BN2lXRmI1Z3BHY0d3VE5UMW5WZ1pXSjZKOUxqaVNGd1VYNUhLS0tNUm4xMmJxRm1xREZ5YmRlclhqQ1Z4Q2PSAbABQVVfeXFMT2NrREp4YkVlbWhqeFRPbGJhMU1aYlVOR3dsbTc3WG1rd3VaaWVqNGEzYUxaS2RXdXpBY0pqNDlhaG9oMm5vZFZ3WEFLOXk3aDFYZ1poaVhhblNaUjdDX0ZuMGgwNlRHOE5BLUdaQnRGYjYwdElVOEJ1Zm5ZblljOEZnQXBLOHBGRDZmUERIRnZWTFZWQTAtSU5LQWFDaDZIWWo4bHF1ZEpBN094UjllTUo?oc=5",
+     "domain": "al jazeera",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.08.25",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "IRN",
+      "OMN"
+     ],
+     "kw": [
+      "strait of hormuz"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "The Stream, August 18, 2026: Falling Water Levels in Panama Canal Send Shipping Costs Surging",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUVdMdC12RXR4bndZdFhIaWhQM0hJeEh5QktHTUdiQnhhUlQ1WjR2cGxRTF9JVVYzUXl1ME1TeXdqeGstSnRiWk03NktXQVQ1SHdIWHBQSDlLeGxCb2F3NV84QnZsVkd0LVkwNngza2ZLblo4T014LW5DNThVQjB4WnVpMVUzamFhZGlQNzR5X1pPOW1tUmM5WnRWZFpZVm1LM3VPZk5KVjBFWE1sT3I5bExOOWkwQUhxSTVaNXd2WER1Wm5iRGlmUnd0dw?oc=5",
+     "domain": "circle of blue",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.08.18",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "PAN"
+     ],
+     "kw": [
+      "panama canal"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 3,
+     "n_countries": 1,
+     "gate": "3 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Mexico Is Pushing a Cargo Route on Land Avoiding Panama Canal",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQTDlMemRFRzZwS2lQcktfUk4zOW1MajUtYl93R0FDSEN1c25XUTBGNXI1NlZ5NzhFX3Y3YzlQQ19uYUtrSmVSUThleGFENnNOUjRhdWRONC1GR0hoQzZoTklrejQ0NGc0TTBlbDBhMV9HYnhLRWhhUUZnYUplQm1WWks4XzNfbG5SbWRYNUR1Ym1lVkt1emJaX01qYklodw?oc=5",
+     "domain": "bloomberg",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.08.18",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "MEX",
+      "PAN"
+     ],
+     "kw": [
+      "panama canal"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Iran, Oman Agree on Shipping Route Map for Strait of Hormuz",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPakFzeGE2bkdxZVNyRndrY0ljdG00ZlBqek40dVZtWkJISU9ZNFBYZUp0VllGMnBxR1VScHBDbU1IMUtoa0wtS3lESEU3ZWdlMkU4dHRzc3otajJuaXVUZElKSmJUVXRXLTJFakhlRkMwcmJnN3dXSnZPSm5mRmNoWXVWQmpKRWM2aElaMS1LekliRkkzc0N5eFZzYTlJUXRhR3dMN1lWVnY3MGFf?oc=5",
+     "domain": "caspiannews",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.08.17",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "IRN",
+      "OMN"
+     ],
+     "kw": [
+      "strait of hormuz"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Mozambique Council: Merchant Shipping Law Approval, New Maritime Regulation",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcm1PT2U1NDh4X3llZFFYZ0xhU2tPb1JRbjBaLVNkcGJvVmJzeWNhejdNUHo4eDlBWjU3WTNHVi1BTUE0ZTlTbWlCYnZydUdST1FLWkVubjZRY3luYW9laGZyZmlYT2hiOFdRTlNzb1ZPc1FYZFphRUd4SUVHT2VnYTNXUXAxU3NPc1F4SzBrRFBXMjl5cDlrQWNwdjBXSmNWeHhsbXh5cEVXcDJuZmUyNGdzbkQwYldrT195X0M3YXRoUQ?oc=5",
+     "domain": "wansom ai",
+     "family": "D4-03",
+     "family_name": "商船遇袭与海盗劫持",
+     "dim": "D4",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.08.12",
+     "tags": [
+      "商船遇袭与海盗劫持",
+      "D4"
+     ],
+     "countries": [
+      "MOZ"
+     ],
+     "kw": [
+      "merchant ship"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Panama Canal transit costs hit record amid global shipping disruptions",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRjBXZmlGXzQzZllXVUJDZ1dXS09yQzFybXJ1MHlMQ2NPc3BRbGlTUWUxOTlQa3BER1hJRkRQOHpNV1ZrVWFBV2VBSFhEc1RzSEJUZ2laVi1kZk43YTZLQ3ZmSlBNQjNtaTZ0RDZWSGFrTHlmUTdHNExISHBManlVTkRhdFJTVHkzaWF0UmNNMnM0YkRySFJETDJ1RXY2N0s2cjZfdUZ1RXFGWnBrVFVIdzkwRQ?oc=5",
+     "domain": "cnbc",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 5.6,
+     "day": "2026.08.06",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "PAN"
+     ],
+     "kw": [
+      "panama canal"
+     ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 cnbc",
+     "verified": true
+    },
+    {
+     "title": "‘Lowest point’: Thai shrimp industry reels from Malaysia import ban",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZFhRNnZrdFROaVJaT2o1VkVRMFdsTERYcFVadklVSlBwNlR2YUtsTnB3WldmVFpBUDItbGRXNjdwQmRNazhqMmJ0bEFmenhqV2ZIaFVUazBLVWlrQ2pURUFWMjVyT1NKUm9kRFhveW9GVFlfYko2LXA0MjdKUGlWbVZPVGUzblBqajAxeTc3TlI5UXYzb1dsaEdiVjJzWVFrenBOUFdyQTlOdERSY1R6TFgtczZuYXR6VXpwVUVPbDg4dw?oc=5",
+     "domain": "south china morning post",
      "family": "D1-03",
      "family_name": "进口禁令与配额",
      "dim": "D1",
      "direction": 1,
      "points": 5.6,
-     "day": "2026.06.10",
+     "day": "2026.06.04",
      "tags": [
       "进口禁令与配额",
       "D1"
      ],
      "countries": [
-      "LBN",
-      "SAU"
+      "MYS",
+      "THA"
      ],
      "kw": [
       "import ban"
      ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 south china morning post",
+     "verified": true
+    },
+    {
+     "title": "Peru says new US tariff exemption includes about 100 food products",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUmRacG1wNlpxLURxcGRTLWlvSXZwOXloeWtUNG00bDRRVE9sY2FSSlNsUHZzbDU1dVI3SFlWOUhwQUFuWkppMTNiTjI1NUFTem5tc0UwMlJaZWZCZDdmUEYzZVpIU0tXS0VWaVdlOUl2cjlCRjZScVdERUhJeDhrNlgyTVNLaGl5VFRCdFd5MjZGWlJ4QkpLaFFyRTNvbzlyS1A2ZTdveFZLNHowUzhxQ3lZb1J5U2N3T2tJV0pEaDc?oc=5",
+     "domain": "reuters",
+     "family": "D1-02",
+     "family_name": "关税豁免/排除/下调",
+     "dim": "D1",
+     "direction": -1,
+     "points": -4.0,
+     "day": "2025.11.17",
+     "tags": [
+      "关税豁免/排除/下调",
+      "D1"
+     ],
+     "countries": [
+      "PER",
+      "USA"
+     ],
+     "kw": [
+      "tariff exemption"
+     ],
+     "strength": 4,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
      "n_domains": 1,
      "n_countries": 1,
      "gate": "主流媒体单源 reuters",
      "verified": true
     },
     {
-     "title": "Gabon looks to Senegal as it prepares poultry import ban in 2027",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPRVJ4LTdUXzBWRGNjdU01RDZjckFrWDNDVzRHRFk1TnZNT1cyLUdud3NFa1MxVWxZcmpxRHJNNldlOWFwYzlXaGEtSlFqYTEwclc2WFRfWEwwX0M3LVFha2FZQmpxTEFRZkdkd3RuQ19RNnJGa0VrS0Q0d29VOFdvdmJoNVhTSnBQVzFwd1JuZHZ3NTVVbi1rbkNMVVYzQQ?oc=5",
+     "title": "Cork won a rare Trump tariff exemption thanks to lobbying on both sides of the Atlantic",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVi05Z0hoaHdiTEVYUUdCUk02TGpzbVlxV3BfaGQ5UFM4cEhaU2E4MHo4elMwaVpKQ2IyVUwxcmxabjZwOXZkcDI1dDJMZGxTMGxyU3UtMGE5OU1VMFVCTUNMZDJKNnBsa1p5Y1BhMUpLWEF2X2VrdWQ3X01Hc2ViQ3hVb3ZLQ3luTG1XR0hCcEFqQk5NZ1ZTV0E5RktVNVo3OENkWmVhdEczNWs?oc=5",
+     "domain": "ap news",
+     "family": "D1-02",
+     "family_name": "关税豁免/排除/下调",
+     "dim": "D1",
+     "direction": -1,
+     "points": -4.0,
+     "day": "2025.09.05",
+     "tags": [
+      "关税豁免/排除/下调",
+      "D1"
+     ],
+     "countries": [],
+     "kw": [
+      "tariff exemption"
+     ],
+     "strength": 4,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 ap news",
+     "verified": true
+    },
+    {
+     "title": "Tanzania lifts import ban on Malawi, South Africa after two-day standoff",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQY2QzT05Yejdfb1VCdGY1Z21DcDlPQWZVc2ljX3lYLWJHRTRvNzhBWWtvN0NVUFhCYzdqSDZjTDFuYnpJZ2FrRHY0M2k1SFlYa2xLb09lTHEyOE5aVVhQdkVubnhWdW5vSHp3WFZfQ0pGOGdUMlN2bDB2V3h2ejJkYmFVa2Z0c3dZNHJTVjRiWVhSSkRGY2RJbldqek8xcU05YVV2OGZvdw?oc=5",
      "domain": "food business middle east & africa",
      "family": "D1-03",
      "family_name": "进口禁令与配额",
      "dim": "D1",
      "direction": 1,
      "points": 7.0,
-     "day": "2026.03.23",
+     "day": "2025.04.29",
      "tags": [
       "进口禁令与配额",
       "D1"
      ],
      "countries": [
-      "GAB",
-      "SEN"
+      "MWI",
+      "TZA",
+      "ZAF"
      ],
      "kw": [
       "import ban"
      ],
-     "n_domains": 3,
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
      "n_countries": 1,
-     "gate": "3 源交叉（1 国）",
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Russian import ban on agricultural products",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYmZtWkFMbkQxaGY2T0pXajEySFB4Sm5EaGVOQ05wMkVIX0ZaQXQtQVNoVGZ0YXJIdExaUlFDOHVqWmNOWTBSd2hnUWpGLTB5NzhEVWMwOXcyZmRxbkxJOG9ZenJsOWdqcTNtZGxhVE1fcU5ySTlLZ0o4ZEJKNFVXX1U3RlU?oc=5",
+     "domain": "gov.uk",
+     "family": "D1-03",
+     "family_name": "进口禁令与配额",
+     "dim": "D1",
+     "direction": 1,
+     "points": 8.4,
+     "day": "2014.08.08",
+     "tags": [
+      "进口禁令与配额",
+      "D1"
+     ],
+     "countries": [
+      "RUS"
+     ],
+     "kw": [
+      "import ban"
+     ],
+     "strength": 5,
+     "weight": 1.2,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "官方源背书",
      "verified": true
     }
    ],
@@ -30479,8 +30669,8 @@
  },
  "nw": [
   {
-   "title": "A new class action claims Yankee Candle's 'limited time' email discounts are fake.",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTUc5MENxTlVtTktiRUliSjhjck9qVXdBdHM2bWNFN0pTOUp0enZ1UWhkQkJOdmw0UXl2VExJbmZPS1hjV0RLbWx3WXdYSDlqLThLZGVpM2EwRy1SNDRZV2psN0RscTBVSlJpbG54YmdSaUwtNUZDclZZMng2RXBTNWJPdmZyazdlVFYyWWMzY3k0SjloZkFzbkpxQkszM3lweHFlYzNFR25xUlZ5X0E?oc=5",
+   "title": "A new class action alleges Bose sold S1 Pro and S1 Pro+ speakers without disclosing a battery fire risk.",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBpdVV0S09ZYjlfMm1BWDZUSkQyZXB0WDUwYUZITms0MWFuVERSY3M3cnZFWG1relVwUDl2N3lHbWJyLWNzeFZvMlNQeTNyRFZZZWFGMHFKb2dPWERvWmhVYmFZWVB3MDhiUlJ4R1ZETG5wRkhKcGtaSnNiSTY?oc=5",
    "domain": "claim depot",
    "family": "D5-05",
    "family_name": "产品责任与消费者诉讼",
@@ -30496,6 +30686,11 @@
    "kw": [
     "class action"
    ],
+   "strength": 3,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
@@ -30520,12 +30715,16 @@
     "USA"
    ],
    "kw": [
-    "invasion",
-    "military strike"
+    "invasion"
    ],
-   "n_domains": 3,
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
    "n_countries": 1,
-   "gate": "3 源交叉（1 国）",
+   "gate": "2 源交叉（1 国）",
    "verified": true
   },
   {
@@ -30549,35 +30748,14 @@
    "kw": [
     "airstrike"
    ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 3,
    "n_countries": 1,
    "gate": "3 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "Iran-linked flights grounded in Thailand, leaving IRGC associates 'stranded' in Phuket: Bessent",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZy1zSnlIOEFYYXM0VFJ5R0RtSGhDRmp5OG9NNTlFbXc1RndSMUJ3VWQtZUtQT09WQS1NVnRqNHhUYnJkMUJNWU9BTW14bmNRZE9lV3A3UjdmMDd0QjJ3RmZoWVpsWU5SYVRCWUVwTkE5NWFyOTM5a0lFZktYUFBTQzczcXhXTmxSODV1X1ZtU1hlWUYtbUcxeDFGdS0wWmhUU3pUeEZyUmhCQUJqbFBqU1FmRFNBU3M4Umlra0ZYTGRPbExpNVhDNWVpMEF1d1Zq0gHjAUFVX3lxTE5UTUV1SkFieko4V0hyX1VUWDJkdUNiSXdzcmNXanV5Rko5NzJkR3hRYm9MaGc0a1B2Y2Z1clNrSFdZZFdCeGJpYjEzUkZMWFMxT1JyYWE3SlFCWjZLZWRsXzdNV3dMQzdGTGtaUnBpRllfZjZBeXJqbE1WUFM1X0tncUppZWFZbFV1ZWNtUF9objdyRi1ydlRYRlBQWDFvSndMRHpHUEQtUkFQVzcxa1VZYlZ4OVpITWRHcVZtWmFseE4xS2hfQXdkdnlReUhFWGhmZEFqZXRvUVo3d0hhMG15VVVR?oc=5",
-   "domain": "gulf news",
-   "family": "D4-01",
-   "family_name": "航道受阻与封锁",
-   "dim": "D4",
-   "direction": 1,
-   "points": 5.6,
-   "day": "2026.12.30",
-   "tags": [
-    "航道受阻与封锁",
-    "D4"
-   ],
-   "countries": [
-    "IRN",
-    "THA"
-   ],
-   "kw": [
-    "grounded"
-   ],
-   "n_domains": 1,
-   "n_countries": 1,
-   "gate": "主流媒体单源 gulf news",
    "verified": true
   },
   {
@@ -30599,6 +30777,11 @@
     "additional tariff",
     "new tariffs"
    ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
@@ -30624,21 +30807,26 @@
    "kw": [
     "rare earth"
    ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
    "verified": true
   },
   {
-   "title": "Stocks hit after strikes on Cuba, US chip export ban",
-   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNLXJ0R21aUGlPVjRWZTFRTXl4UTJfdFZJZFJkdW9YRzh4OWQyMzBXclVJeDFreEtuRkFmSkc2TkdHMDlaZ3ZtSkFVWHJoTzlvc2MzU1ZUd004NjBaVWdxeVNGQ2w0bVJrMDhnVUVFZU8wMndqWXFWZUljNW1kUV9GMmRLdHJnU0E?oc=5",
-   "domain": "macau business",
+   "title": "Stocks under pressure from strikes on Cuba, US chip export ban",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS0hPTjNaSFEtQ3hBeHU0aVpqN3dRRUxldVZlVG1wZjlVZjJtTnNickFPSkNoX3BoY1Q3OEpSUU50eUw4b3pnamJrWmFvRFNDRGhfSnllSW12SmpnZ0ROWnVQYnVwcHJxVi1tUnV3U1dmSGZYdkF3UTFlTkNNNDJqdi1R?oc=5",
+   "domain": "afp",
    "family": "D1-04",
    "family_name": "出口禁令",
    "dim": "D1",
    "direction": 1,
    "points": 7.0,
-   "day": "2026.12.28",
+   "day": "2026.12.29",
    "tags": [
     "出口禁令",
     "D1"
@@ -30650,6 +30838,41 @@
    "kw": [
     "export ban"
    ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Russia Sends LNG Ship Across Arctic East as EU Import Ban Nears",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWEp6R2lwbGxwOXAyQVoyUlhsbWFQdGQ3UWFzY0l6bmUwMDhDX29US29uZEY2REZOOXFZUWEyMVRaNlBrZzF6aU5WeG1xT2YxZUVVbW1ScC0wU0hpUzZRLTUxVTRSSV83eW5RNG1YQ0pXcmlmNnFfUkIwQWJVODRiMTMzMHZQdzhEWlMyMmZhekdwNU90OFNHYTBndERJUU94WjNweTJTbl82NWhoYV9JRDZIZ0M?oc=5",
+   "domain": "bloomberg",
+   "family": "D1-03",
+   "family_name": "进口禁令与配额",
+   "dim": "D1",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.29",
+   "tags": [
+    "进口禁令与配额",
+    "D1"
+   ],
+   "countries": [
+    "RUS"
+   ],
+   "kw": [
+    "import ban"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
@@ -30675,15 +30898,20 @@
    "kw": [
     "invasion"
    ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.936,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 1,
    "n_countries": 1,
    "gate": "主流媒体单源 le monde.fr",
    "verified": true
   },
   {
-   "title": "Suez Canal raises temporary surcharges on 12 vessel classes from 15 March 2027",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQemo0VmN6ZE40OTdaRDFoZmhkTjlPdXpieXJ2YU1qbEYwcXV3OWxScnE0VTd3cFoxeUZjZ2hTeEJLYUtVRk5hMWZYVmhnRndjWGM5Ym1BNFhQQlh0cUhHR0ZnOGVBdjlVeVBrMkQ3alBEdERMYWZaX09kV3BJVjlJUnA0RmxhTnVCZUpsZkctUjUtYTM1Z2JjUWJETkpJdEQxbUlPaEZmQVMxT0pDa0xQZ1FoZml1ekQ3Ymkyb0VB?oc=5",
-   "domain": "enterpriseam",
+   "title": "Suez Canal Raises Transit Surcharges on 12 Vessel Categories Starting March 2027",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNanlLdTdNU095R1BkM1hfZ1hCYlR5bmtXdDhiTHREc3BObFRtRC1NaWNHQXBuLXl5SmxsUXV1RzFxR3hRUDhxbGFDcGE0SUhxRF9zWHh5NGl1S1FfOUwzNVNkYW9jUHRnQ1FJbUFPU0htbkNEcndFUmJZczRiTU10dE0xSGRIMDdSS19mbU03VlNwRWIzRk1vZklTUVhoSWFCUmRKVDRR?oc=5",
+   "domain": "egypt oil & gas",
    "family": "D4-04",
    "family_name": "运价飙升与附加费",
    "dim": "D4",
@@ -30698,6 +30926,11 @@
    "kw": [
     "surcharge"
    ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 0.906,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
@@ -30721,15 +30954,20 @@
    "kw": [
     "port congestion"
    ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 0.906,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
    "verified": true
   },
   {
-   "title": "Suez Canal Authority accelerates efforts to restore full shipping traffic",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUGNweUFlN3RmS21NN2NldEFVdk9VWmJQUUlUeWtCVnJ4NE9zM3lzV2Ztc2NhZzdtZGtTcHhDdVBzbGxiY25Wd2Q1T0dBR29jQ3hzZUNuZ2xvcndnaHJEM243UWw2bGZjamJfX2QxM3daby1hSlN6MDY4amZ0UG1BZGIwYkN4RjJGcnZmUEdxQ3BmRjY5UjRfN1pXekZybFN6OWdV?oc=5",
-   "domain": "container news",
+   "title": "Suez Canal Raises Transit Surcharges on 12 Vessel Categories Starting March 2027",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNanlLdTdNU095R1BkM1hfZ1hCYlR5bmtXdDhiTHREc3BObFRtRC1NaWNHQXBuLXl5SmxsUXV1RzFxR3hRUDhxbGFDcGE0SUhxRF9zWHh5NGl1S1FfOUwzNVNkYW9jUHRnQ1FJbUFPU0htbkNEcndFUmJZczRiTU10dE0xSGRIMDdSS19mbU03VlNwRWIzRk1vZklTUVhoSWFCUmRKVDRR?oc=5",
+   "domain": "egypt oil & gas",
    "family": "D4-01",
    "family_name": "航道受阻与封锁",
    "dim": "D4",
@@ -30744,9 +30982,14 @@
    "kw": [
     "suez canal"
    ],
-   "n_domains": 3,
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.906,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
    "n_countries": 1,
-   "gate": "3 源交叉（1 国）",
+   "gate": "2 源交叉（1 国）",
    "verified": true
   },
   {
@@ -30770,6 +31013,11 @@
    "kw": [
     "rare earth"
    ],
+   "strength": 4,
+   "weight": 0.8,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 0.5,
    "n_domains": 1,
    "n_countries": 1,
    "gate": "主流媒体单源 guardian",
@@ -30796,119 +31044,50 @@
    "kw": [
     "export ban"
    ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 0.5,
    "n_domains": 1,
    "n_countries": 1,
    "gate": "主流媒体单源 guardian",
    "verified": true
   },
   {
-   "title": "Business - US-China trade tensions run high as tariff truce deadline looms",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSTB5Rk1feUJsX2pLM00xcXU4aUM4WXlTRHp2eDlzVVd0VDJ0Y2ExaEJPQWktR1E1dVFJeGxYRTUwSGNwNmtJb2JkYktMS1NSb1J5TURfbkx0NHByUEY2Wjg4R2Y3ejhtTVd1S2k1WVNzRzdKZ3VGZnRwZG9sUTVHUFVxcC1oc2NIbVEwZGdtUldvQnUtVDNrenZsODZNUTVMWmlNdUJRN3hnRG81NGNKdnEwLVdhdUp0TGc?oc=5",
-   "domain": "france 24",
-   "family": "D1-02",
-   "family_name": "关税豁免/排除/下调",
-   "dim": "D1",
-   "direction": -1,
-   "points": -4.0,
-   "day": "2026.12.16",
+   "title": "Hormuz shipping rattled as carrier struck by 'unidentified projectile' off Oman",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOSS1fUzREOU1qQjJuc0dENzBnaTRmUzBGTmd2Z1NqcEozR05zcS1zSEtYckxYRHdMbTJfSkFZWUZ0Z1NzcC1WUEdvcEo5ZldqMnVfb0poMXZoczdveFlYbXluZ0RNdUFpQlo1d1ZVU21HcU5CWm1mSXRNcjgyVmgycmVnRjkwY2dvVVFVcFVCVlFMQk91RkxzU3cwMHRwaWwtWHowYk9IMmM0djV6TF8taGJNQWdZUldOMkxaS3RB0gHQAUFVX3lxTE1tamFkQWxjU0JOZ0dYTVFCUnlMN2lWbVFUVjR4R1ItbWFIUmdONXlVaVpYVVZIRkVKNnN5ejZnRGJaOUxraGVvQmNiTDBWNkJIckt4aVlqMlp0V2JGRGx1OHF1SmpXdjVPN1dnbVgwbFl2bWgxWUk5UU1SNWNyZXE2aHdVT0pjYVRucGFVUjRhd0JVaWFpNWdNUHhUY1o1bUh6YU14dFlfcUs4VmgxY0ZvQmlrLWY0elZadHdjbDY4WWphWXk4bGNCLXl2d18yWVY?oc=5",
+   "domain": "gulf news",
+   "family": "D4-03",
+   "family_name": "商船遇袭与海盗劫持",
+   "dim": "D4",
+   "direction": 1,
+   "points": 5.6,
+   "day": "2026.12.15",
    "tags": [
-    "关税豁免/排除/下调",
-    "D1"
+    "商船遇袭与海盗劫持",
+    "D4"
    ],
    "countries": [
-    "CHN",
-    "USA"
+    "OMN"
    ],
    "kw": [
-    "tariff truce"
+    "struck by"
    ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.61,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 1,
    "n_countries": 1,
-   "gate": "主流媒体单源 france 24",
+   "gate": "主流媒体单源 gulf news",
    "verified": true
   },
   {
-   "title": "Trump announces new tariffs on EU, China despite US midterms defeat",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPS3k5eGdhUmEtTVdLMVZ6UGwzdzRhdzBtOFJ2cVBVaGFFRGFyc0NhaEtMOG5udldxMTkxb2tTb1Z4d3VtWFU3SE9QRHdmeXQ2RW5lalR5QW92dE01eEQ2LVF3cXplV0FDWDRTeUoxMTZaZkVKMjRScm5kVUVhZklKNjN4UW85cmlZdHpxZ0Z1bkRuYm1RX1NKcUlLa29QNnRSeWFCQ1Y0d01XdExJanc?oc=5",
-   "domain": "france 24",
-   "family": "D1-01",
-   "family_name": "加征关税与附加税",
-   "dim": "D1",
-   "direction": 1,
-   "points": 5.0,
-   "day": "2026.11.25",
-   "tags": [
-    "加征关税与附加税",
-    "D1"
-   ],
-   "countries": [
-    "CHN",
-    "USA"
-   ],
-   "kw": [
-    "new tariffs"
-   ],
-   "n_domains": 2,
-   "n_countries": 1,
-   "gate": "2 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "South Korea vows talks to protect its interests after US proposes new tariffs",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPY1B1OWJBc2E3WjFvNTE3a0J5eHZuQmt0eUZ2Q2dWbWZ1RV9vNWJXX3V4OU43VE84Q1FWVGRXUDRGUkxScWVFMUNtU25fcThLRXg0Y2hkcUh1dE1zMXNNUlFRRGp0VTdJczJpY0xESEpFWDJXeG5VVC14N1RpZWdyQzRLZmhjOHgxMEV3NVNmQTlmdlNFc2JfakhuSjZCTTRSV0tOUXhhZ19CWDJxMGZkaHF5bHl3dkhqRDdIOFgtdFdzaFlieGc?oc=5",
-   "domain": "reuters",
-   "family": "D1-01",
-   "family_name": "加征关税与附加税",
-   "dim": "D1",
-   "direction": 1,
-   "points": 4.0,
-   "day": "2026.11.25",
-   "tags": [
-    "加征关税与附加税",
-    "D1"
-   ],
-   "countries": [
-    "KOR",
-    "USA"
-   ],
-   "kw": [
-    "new tariffs"
-   ],
-   "n_domains": 1,
-   "n_countries": 1,
-   "gate": "主流媒体单源 reuters",
-   "verified": true
-  },
-  {
-   "title": "ICC president thanks Japan for early 2027 payment as US sanctions squeeze the court",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPbnpLcmlia2JUZkNxekdRcFdWUGNCWEVZSnduR2c3WHBldFBVMXBVMDVBZXFaYkoxQ1FPdV9FMGhiWDNacVhueks1MXVlb1pxYkJvNk1TUzN6cE1CaUZKTHFrQkpjUTdEV3dCeDI5NWNRSTlFZ2laRVoyRUZMOHhGRnFYTHZVTlVNZ000blhKLUZLV0FXTWp0b0F3?oc=5",
-   "domain": "ap news",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
-   "direction": 1,
-   "points": 4.0,
-   "day": "2026.11.24",
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "countries": [
-    "JPN",
-    "USA"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "n_domains": 1,
-   "n_countries": 1,
-   "gate": "主流媒体单源 ap news",
-   "verified": true
-  },
-  {
-   "title": "Analysis • U.K. sanctions are hitting Israeli settlements where it hurts",
-   "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQeFFIR2tCRW1rX1NtMFRjNEZNWWttTUJYWmhkVzdBT1dGdFN6dHVEZnlfazFHVlZoM08tRmpCX2xRcFhzOW5ITzdjTkFOVm9FdFpqX3FMOXRZUmkxd3BzdS1YeUppeERmSDlwX1Q4bmRaTFQ0TmV2eXpJTG5NUDFlZ3NraDlTQWZZWXZ2UHBVUU5DbDVUNHotdmY5WmE5Tk10Z0VIV0VLZldpZ3ZVM1VrSlhVdmd4ZFRramk1cFlvMlRFcUNvYXEtcVEtZ1FxTzNteVRENHNKaTBiX0NJUDNaQlV6UWQ3ZUlkTVZPNGxENGZZdlR2WVZhMkJydm5XNEtXd1duN2RoV3JrS3VuZmt4OW5XVQ?oc=5",
-   "domain": "haaretz",
+   "title": "UAE, 13 other nations welcome sanctions in response to illegal Israeli settlement",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMEtxNWIyOXAzQnd3bW92c1dvdTZDQlJXSV9GMk8zdVlnMElkSHh5dTJiSXdadWhxZTB2ZmMxVGpSUVNvQTl0WFlkTnNXLVRsbFBkM1dVd2dDeDNXQVdNWDRFNHJ1N1lUTXZYazBIMVdiYnlRd2R1UVZVSS1QZ1l4Q3lYNVhjSlpRcXFzbm9vWEl2Wm5KREltR0NBNnVPSENfcEY3VlprOF9zN1JMc3pHTU4yNNIBuwFBVV95cUxOaW1XN0V4cmtCVGxQa3dNUE9WR0ZQYWJ2LTBzaW1XYWlOU2lmckZFX3loTk5sSWx1b1JSamhtNTVXX1dXb1A0WlQ2djdFSG9renlUU0dGRTJkOTJsR092QU9MbG5aa05kZzFHWklZY0JrWEM0M2d4eHpoY0J3ZHg2dG11NkJZQUxhQ2RQZGZNem5DVUkzdm1DLWxLVEc0UDFCaHAycExHS0dUZzA4bFp5cTczUnF4VUZvcG1r?oc=5",
+   "domain": "khaleej times",
    "family": "D2-03",
    "family_name": "经济与金融制裁",
    "dim": "D2",
@@ -30920,115 +31099,78 @@
     "D2"
    ],
    "countries": [
+    "ARE",
     "ISR"
    ],
    "kw": [
     "sanctions"
    ],
+   "strength": 4,
+   "weight": 0.8,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 1,
    "n_countries": 1,
-   "gate": "主流媒体单源 haaretz",
+   "gate": "主流媒体单源 khaleej times",
    "verified": true
   },
   {
-   "title": "Fifteen countries welcome British, Australian sanctions over Israeli settlement activities",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNVzRZM19pYVBTOGRKRHYxN0tKT3M0YkNsM3d0RnhZQ3l5SjdUVW8zQndPb0dRcHktZVZsdVBhbko0SlIybVp4dmY1SXIzMDQ4OTVuZ3JmV1l2angyMjh5RFRDZUxmV28zbWxsRjlrcnJrektEbXA0Uk5IUDNPYUxDcEZVazA4ZFRaUFZNLW53TmZQcTBoc1pOLUUtcl96Z2ZHeEpPSF94VDBPVmdyRWx1X0hXY0lfRWVtVElF?oc=5",
-   "domain": "middle east eye",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
-   "direction": 1,
-   "points": 5.0,
-   "day": "2026.11.19",
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "countries": [
-    "AUS",
-    "GBR",
-    "ISR"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "n_domains": 2,
-   "n_countries": 1,
-   "gate": "2 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "Britain sanctions Israeli settlement firms in push to protect two-state solution",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcXk4clBMd2ltVDE1T2tJSlJRLUs5dTIzUTVXVVRkVWNMUTRzMEVFR2ZvVHNUelRhZXB5WDZGU2lmV2p3VDIzSWNwdVVRbnl3Y0JCWXQ1VnAtRmQwZWxsdU9GSDJ1ajh3U1pCRDMwRDdTblBYMUs4RE1udnNzSkU1alhwQm1QNHo3aF91M0Zod1JsNVV4RllPcHdkdEoySUxsRkhIZ2x5STF2LWdEbWF4M1czUUNySWJDdGc?oc=5",
+   "title": "Three ships struck by drones in Black Sea near Romanian shipping canal, PM says",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOWEpyZzYwM3Y0YzMtU0h3LXZXb1RBQ00yS3lLZklVczJEOUVtcFU0MWYzRlNIMWxKN1RlMkZrSXZ3eFJkdjV4cTJuQVJBbVZob3JfYjdEbFotQ21iQzFQSHJYUE5VNUJDRDA0aV9OYy1qQTRVQ0EtOXJlSWQzWDV2VnpCRXdkQUpWSEhzUHVFWGstd2t4anhiMnZ4RHdVOHl4UjkxYjdWVmI0LTF3b2x1UTZJdGotUGU5bXkwVUF6N2IwY3g4S2lxbVNvM0kyZVBoTmR5YQ?oc=5",
    "domain": "reuters",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
-   "direction": 1,
-   "points": 5.0,
-   "day": "2026.11.17",
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "countries": [
-    "GBR",
-    "ISR"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "n_domains": 9,
-   "n_countries": 1,
-   "gate": "9 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "More container services return to the Suez Canal",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNY1VDWmVucG1wQlRGXzFjUDNWQ1poY2phSjBjdTUyNXlPSnJBQlRHNTlreGt5UEtEN29DUjRKMExiUkNxNWx1OWtGMEJ4bVVkWVdPcG5fLWpnZHpwbTBuaGIxNENSSFU2cTNxTkl5SzlvVVFmSEJ6UzBKUl9fc0FUdllqXzFlTmc5N3dBMWJR?oc=5",
-   "domain": "kuehne+nagel",
-   "family": "D4-01",
-   "family_name": "航道受阻与封锁",
+   "family": "D4-03",
+   "family_name": "商船遇袭与海盗劫持",
    "dim": "D4",
    "direction": 1,
    "points": 7.0,
-   "day": "2026.11.17",
+   "day": "2026.11.15",
    "tags": [
-    "航道受阻与封锁",
+    "商船遇袭与海盗劫持",
     "D4"
    ],
    "countries": [],
    "kw": [
-    "suez canal"
+    "struck by"
    ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.226,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
    "verified": true
   },
   {
-   "title": "Firms tied to West Bank settlements win $15m UK deals despite sanctions",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOVXppMWZCamVGLXhoZU5BV09DSTA5X0dZLTV0VEtsTlhWSWd4UlZqWmJNUkFFc2VLcWZvcGlVYUFKX1FRU2gtN2FSMnJXeXF2Z0ZrWThkdW9XZGdyWEZrbFlwYkxsdzBGMlQ4bWlCVGtUTGZtX0hpX1poSjJLZS1pZGEzUF9mdGM2ZVo4SXFPUVFUbVRBRjVfbWVjTlVNQ3lYUWx3M295eXJwY3VBMWZrRDhR0gG3AUFVX3lxTE0temI2WWtMVGgwN3VTUUd3OXEzSXNaNUdSNmZ2VFRVdkJlbkhJVVpaZWJ4SF93MnZtdnI1M01UMmxQd3ZwVTI5M0pZSUFSSklySVFab0FXamh6RFFxNTJibzVmc1VNcEJhSVF4UzlwZWpUczFINXFiN2s3YmU1bzg2YmdnOGpadXh1bkNmNFhUb2NRMGpIUDRBOGxqbjdyOGVQcWc2em41TndSeVVteFFoVVJreC1zOA?oc=5",
-   "domain": "al jazeera",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
+   "title": "Jets scrambled as 3 ships struck by drones in Black Sea, near Romania shipping canal",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQUFMTzVBZUVVQWZZNzdLeDR3ZjRsaEhwYzhOY29mRXhaRWZ1RDNfNWpkMXdWSHN2RWd0MkdrU0dlc1N1LTFtdXh3M0NxWEpqdy1TR2Fhb0Y3bXF4ZFJYdjVfTXRXbC1GUXNpbUw3Q0YwWWhpajBCb2ZWYzNsZ0F5dUVXZ0xobnZ4MEVCLXBtSWlsWW4wQXNVcVlaYlNqbGF6UThoN2NyY2tVR1ZCQS1TWWJXMlgtcDJ2YnJsaw?oc=5",
+   "domain": "straits times",
+   "family": "D4-03",
+   "family_name": "商船遇袭与海盗劫持",
+   "dim": "D4",
    "direction": 1,
-   "points": 4.0,
-   "day": "2026.11.10",
+   "points": 5.6,
+   "day": "2026.11.15",
    "tags": [
-    "经济与金融制裁",
-    "D2"
+    "商船遇袭与海盗劫持",
+    "D4"
    ],
    "countries": [
-    "GBR"
+    "ROU"
    ],
    "kw": [
-    "sanctions"
+    "struck by"
    ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.226,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 1,
    "n_countries": 1,
-   "gate": "主流媒体单源 al jazeera",
+   "gate": "主流媒体单源 straits times",
    "verified": true
   },
   {
@@ -31049,134 +31191,255 @@
    "kw": [
     "product liability"
    ],
+   "strength": 3,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 1,
    "n_countries": 1,
    "gate": "主流媒体单源 hogan lovells cadwalader",
    "verified": true
   },
   {
-   "title": "New electronics reach Iran, but prices soar as gov’t fees, US sanctions hit",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPU05rd1A4S2U0czlXZEV5Zkt1c3RsUTV3R2tYUmRsMmpPTEVVdDlzZkVKLWozQmNpVERiaGgzMGVJZ1dnZ3VoUE5UVlNubTZxd2h6Z2MzaC1fLVJ6RHV4YU9PZnZpQjZLZ3ZvVERtd2dFbC1YNVhOT2k5MFZaSzhjVFBLZjgydjlUZXRRcno0SGdYNDZRM19wU1ZPQVoxZXRoNGgzb0IwMDVleXNXRHM4WHdlbkxXXzJxcEHSAb8BQVVfeXFMT2hnazdQZDBMaThLMlcxUHluaXZKMHNUV1U5NXcyM3h3elV3MFNSVWt4V0tvNm9kSEVPMVJBTmR4UXc4alZYVXpxNFBEcHR2VjZmMVQ3UmVMWmdjVHQ0VGdWSDE4ejdUVlAxMTF3dEJUOGVRVVZTd2tfaEN2a19YX3dONVQ0TXdOYmVYbVByNjNCbWktcjVyd0pxUEJxVzNCeEg3bGtfcEo2SFA3aHJEcVpyRDhud19kMl8yWVJ5MXc?oc=5",
-   "domain": "al jazeera",
-   "family": "D5-07",
-   "family_name": "环保与化学品合规处罚",
-   "dim": "D5",
-   "direction": 1,
-   "points": 2.8,
-   "day": "2026.10.23",
-   "tags": [
-    "环保与化学品合规处罚",
-    "D5"
-   ],
-   "countries": [
-    "IRN",
-    "USA"
-   ],
-   "kw": [
-    "REACH"
-   ],
-   "n_domains": 1,
-   "n_countries": 1,
-   "gate": "主流媒体单源 al jazeera",
-   "verified": true
-  },
-  {
-   "title": "Liberia: Rubber Transshipment Ban Draws Complaints From Truckers and Shipping Stakeholders",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRDVBcm1tdEk2V0NmY2x3Y0xjM1J3UlZaVXo1SXBrU3M5ajM1dWsyd1lyNm5JbTk5Q1E0SVBtdXF6X1duT2JZUkF1MGlMVWRvTlRvYUpMeVU0dkFrRGowZGl0ZllCcFotM3JFbDFWUjlEUmh1dnRadUxLTzJBUHl4UDJ5UXBvUGIybmVmUDRORFFaNDlwZTNIVXVNTkhFYllhMTBuWlBWQmlSck5iT3gwMUNiVU1YSmV5RVhoTmh1R1JpQQ?oc=5",
-   "domain": "front page africa",
-   "family": "D1-05",
-   "family_name": "原产地规则与反规避",
+   "title": "India notifies first tariff cuts under New Zealand FTA",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNYVhaTlM0eDJWNHphVUVtZ1hCMU12WE9rMlNtSVo0QTNPT3cwanlPbWs3V2ZraDlJeFM5a0ItZFcwSmdZSHBXbjBkdGl5Z01Dajd2d1FQY2VSZFF6VnU2cGlMenJvQ0lrbXQ4XzdlNFBXRjZoV1huaE5zalBPVklXSThsb09xM0lIUDNQbFk4YktUTEs0QjhqbmE2UEd0cnZ1QnhkM2FzSmtfeDRGdngzSGl2TDIxcEZ4SVdMU3RHSUUxY2Y5VVF4X1o4MHAzaERw0gHWAUFVX3lxTE94RzNhX3dkcFA0T3NZYUJCb0JlRnlvWk1XSnZkXzdzTkRjNWlpTkhLMEk0WE1tV29jVzRfTEZDck04QnJMMWd1QUZBU0lGaDRxbnByb2hoRWpKc01zcE1sVXhCdGZPdkRQVGlkdTJ6MXpFS2tjb3RsRVFsR1pEYlFsQi0xT2FwNXh3Q3J2MjNhVVMyOFhzOHF6UF9ma2g3WS05Zm9LZDdEdFpXSmtsUVhyRzR3a01Kd0pTWVFLb1RXU1lwbEZfMmd0akJkQ0NDVmlKd2k5Q2c?oc=5",
+   "domain": "economic times",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
    "dim": "D1",
-   "direction": 1,
-   "points": 5.0,
-   "day": "2026.10.16",
+   "direction": -1,
+   "points": -4.0,
+   "day": "2026.10.19",
    "tags": [
-    "原产地规则与反规避",
+    "关税豁免/排除/下调",
     "D1"
    ],
    "countries": [
-    "LBR"
+    "IND",
+    "NZL"
    ],
    "kw": [
-    "transshipment"
+    "tariff cut"
    ],
+   "strength": 4,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 economic times",
+   "verified": true
+  },
+  {
+   "title": "US sanctions Mexican cartel CDN's horse-racing, business network",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVGM2dm9HNmlqTkdMODFpV09LT2YxRWloWXUtTk5KaFV1NTVxWDMtNlRwZDY3Z2M3WFBpZ2JVS2tsVUY5eko1Mldtd3RPMTM3aFFaNGZYS3dZbkZvbjZLelNISHB1dlk1Z3B2Zy1xWVJudzhIaXVXeWNjQkxIX2x5VThzUnZ1Y25HTjV5eHBVNm1jSlk3S1c2Qm90ZkZLUkRpU3JHX18tdld4U0U0R2hhVHdwZw?oc=5",
+   "domain": "reuters",
+   "family": "D5-03",
+   "family_name": "反垄断与竞争调查",
+   "dim": "D5",
+   "direction": 1,
+   "points": 3.5,
+   "day": "2026.10.13",
+   "tags": [
+    "反垄断与竞争调查",
+    "D5"
+   ],
+   "countries": [
+    "MEX",
+    "USA"
+   ],
+   "kw": [
+    "cartel"
+   ],
+   "strength": 3,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
    "verified": true
   },
   {
-   "title": "Iraq says it transported 2 million barrels of crude through Strait of Hormuz",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPRWFXeUhOM2ZldTc1dEhPdGxOcjZ4MldhbHl1aWI3UE40akNDQnA3SWNHS2FrNjYtTFJDR2VVeUxsWnkxRXpMbU1jZUFlZFg5Y0xpSndJNUs4WTZWdDE1dXFJczJMUEVMRUVkMHVrZnFkdEMtMXZjSWRWdS1fb0R2enktclJCNlMwalZCREplbW5QdXlMT1lGbU43a2llczVqbS1pNW45RjN2ak1LV3JaOGxHWVhzLW56eTN4SGFiUQ?oc=5",
-   "domain": "reuters",
+   "title": "Tanker attacked off Qatar as Iran claims route transporting oil through strait of Hormuz will be ‘closed’",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWGpBZ3dHeE0yV0pvMTR0VTBMdHpZQUZoWjdneXNyV0d3RWVoZm1TWFJ5cS16Y0lCRk5PM2dEdVp1dlp2ZEJwTkQ5SlR4dVVoYzVwa0pEdjd5OUJCUTZmaVdRTUk4alo5TTJFRlVVV2lkSzl3MU5PMER5WkR1T2tlYVdNNU15cGQxMVViendna1NZRjBxdnUxb2dMZHFua2ZzVFZ4YTJ4cUg?oc=5",
+   "domain": "guardian",
    "family": "D4-01",
    "family_name": "航道受阻与封锁",
    "dim": "D4",
    "direction": 1,
-   "points": 5.6,
-   "day": "2026.10.03",
+   "points": 2.8,
+   "day": "2026.10.08",
    "tags": [
     "航道受阻与封锁",
     "D4"
    ],
    "countries": [
-    "IRQ"
+    "IRN",
+    "QAT"
    ],
    "kw": [
     "strait of hormuz"
    ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 0.5,
    "n_domains": 1,
    "n_countries": 1,
-   "gate": "主流媒体单源 reuters",
+   "gate": "主流媒体单源 guardian",
    "verified": true
   },
   {
-   "title": "US presses Europe to release diesel reserves 'immediately' as Trump threatens export ban",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPeklqbWF2Um1yM29fMVhaZERLdG1xUmhlM3Q4SGo4OWRJWEFQWmlYaHRsWE9TbndSenZMc2dXbnJaV1NZU2VoSzFSeHpLcVZpeFh0cUtJSi1FS093OHppdzZrWG92aUdpQ09SMnVkSVJISnJlUGlEZWtkUmRjaHpkSC1odm5ZcHkt?oc=5",
-   "domain": "france 24",
-   "family": "D1-04",
-   "family_name": "出口禁令",
-   "dim": "D1",
+   "title": "Tanker attacked off Qatar as Iran claims route transporting oil through strait of Hormuz will be ‘closed’",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPWGpBZ3dHeE0yV0pvMTR0VTBMdHpZQUZoWjdneXNyV0d3RWVoZm1TWFJ5cS16Y0lCRk5PM2dEdVp1dlp2ZEJwTkQ5SlR4dVVoYzVwa0pEdjd5OUJCUTZmaVdRTUk4alo5TTJFRlVVV2lkSzl3MU5PMER5WkR1T2tlYVdNNU15cGQxMVViendna1NZRjBxdnUxb2dMZHFua2ZzVFZ4YTJ4cUg?oc=5",
+   "domain": "guardian",
+   "family": "D4-03",
+   "family_name": "商船遇袭与海盗劫持",
+   "dim": "D4",
    "direction": 1,
-   "points": 5.6,
-   "day": "2026.10.02",
+   "points": 2.8,
+   "day": "2026.10.08",
    "tags": [
-    "出口禁令",
-    "D1"
+    "商船遇袭与海盗劫持",
+    "D4"
    ],
    "countries": [
-    "USA"
+    "IRN",
+    "QAT"
    ],
    "kw": [
-    "export ban"
+    "tanker attacked"
    ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 0.5,
    "n_domains": 1,
    "n_countries": 1,
-   "gate": "主流媒体单源 france 24",
+   "gate": "主流媒体单源 guardian",
    "verified": true
   },
   {
-   "title": "US tells France, Germany: release EU diesel stocks or face export ban",
-   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPUGcyNjUwUk9qaVJ6VnFBSS1jNi1lQ0RfN2pvbmpfdEQ3V0ZuUnRCZXVvbWhsb2FkcTk1VkZHZVh6NVQ5UjJNZWxaaEx2cUlCSnEyZ1lYYnVZbWFXMGRoVklyYTBRTkJFSVd1OWpDWEVyLW55TmZjcEZoWFJncFNPb3dBdWhmNmg4YkZISTFBbjhfcmxBcEJqNGV2RGJyWmVnSzh2ZXZTam1oMWdqbVBhcHdvTUd1cXY3a1M3MHpsUVJKQQ?oc=5",
-   "domain": "cgtn",
+   "title": "Syria removed from US arms export ban list",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOWlhGZ2FwMFJaQmJsbkxYNXg5NUlLdVJOaExxVFc2MWt3NFhGYUk0QW5lbGJhRF9FNTdfbTc4enprZlVVYXc3NGktdlhrXzV1UTdzbksxSVk1LTNiT2RWUlhyamVrSmZuNkxqLTA1aFU4V255YWh3TjhvVUtVbGZ2bXBsZnJ2TDI5Rmk40gGQAUFVX3lxTE5DQVIwczdmTTQ5VlRtRFlWTFk4U2paTmFMaGJ5OGdjbll2RlFMWmRIQWNQaEhOQTJwMGlUdEhRWWVXb01qUFNsdWwyV09EVGhaR21PLWZKVm5XSW9aQy1WZWZSN005d2l0UVlKMVVwUlFlRHhPOWRtdHJZMlZLcC10RUdZQmJlcGRrV0JLbXQzYg?oc=5",
+   "domain": "al jazeera",
    "family": "D1-04",
    "family_name": "出口禁令",
    "dim": "D1",
    "direction": 1,
    "points": 7.0,
-   "day": "2026.10.01",
+   "day": "2026.09.30",
    "tags": [
     "出口禁令",
     "D1"
    ],
    "countries": [
-    "DEU",
-    "FRA",
+    "SYR",
     "USA"
    ],
    "kw": [
     "export ban"
    ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 4,
+   "n_countries": 1,
+   "gate": "4 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "El Niño drought slows Panama Canal shipping again",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNZ0FaYmJzMExqMUl4NnVTRDdOU1Rqb243WXJsVzQyWjVPdjgwYktaRE5YOXpwT0I1SnAxR1R1c1VJN3Vnblhud0NSdHB5U0lrQzVqZm5SaEVfRlE5SS1Zc0U0YXB0QnlucDl1THd1VTJiNFFKdk9PYy1tWWVMaDNtaEZiUQ?oc=5",
+   "domain": "weather channel",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.09.29",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "PAN"
+   ],
+   "kw": [
+    "panama canal"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Romanian farmers clash with police over livestock export ban",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSmhjajBPZUNjTEhadHhEc2tqX0MzTks4NUlOY1BmUlN4WlE5azZSTXVpMWZqRms4UHJJazF2MjgtMHEtajJKUThvT0VEbUJtTVRBcGRKT1pkc1RXakRNUG5zMGViWlROVWV2OGM0YUpPWDZUWURCOHQ3SXNCNEFQU1RGeUdOWjQtUmNEcWt2UXd6Z9IBlwFBVV95cUxOMVhrLWFlRUY0MmhsMVhoTk91TGJpWTlWQW04WnBhNDlLNlBVci05d0c1aEVOZ3lpQng0QnZmamlTYmI2WGM5RWRGcWtKV2tyOXgyNnFyaVRWbXA1aGplNFQ3cVg3MldHTkJKMFRYOGdrSDFfM1M2alJnRXRaQVZjOFRIRFpUVGd4SDFjcVJhLUxVVXQ5Rm13?oc=5",
+   "domain": "al jazeera",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "points": 5.6,
+   "day": "2026.09.15",
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "countries": [],
+   "kw": [
+    "export ban"
+   ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 al jazeera",
+   "verified": true
+  },
+  {
+   "title": "Iran says Monday’s meeting in Oman to focus on new maritime route in Strait of Hormuz",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNbnZET3JrQjVYQ3lNZDhLUlF0Q2J4MnVYelN3M0pDSm9NTmE3NXpickVwOUNYTl9kbzRWWkxxOEUwY1RBRC1EQUY0UEJWbjZ2cFkyRlA4bnJGTUQxUGNscWVUMGZpVV9uUk1rMXJjbko4T2VIRi1NR1ZlUDdiNnRJNHhFM0VQenlPOGxfRUNxMDRBZGhaY3duRTJXcFJCckFCODFkeFpkcVdtc0Z2OTNRNGVKNUZNbTNDMVJ5M3A3bFJON1IwYjBR0gHMAUFVX3lxTFBaeng1Y0kxZnUta3QzNS0xY3QybUFYdDB3cDA4SzFORDNGSzZZQ2hNaXdJSDF4NjRGWWQ0SFh0R0J0Ty1zSmpCZHdhSjBvMGpOMUZWUHh3blUyVFd3RlFmd204cmJnZnh0cHYwa0JwYkRiYnZ2dGt1MWg2TGhQVS12QlRMUHFqT0xldTdQc3VSTlR0Q3N6UFlhSUliMTU2UHE5WnN4dGtKX0RKMnRrZmx2SGxFaTQyUS02QUhaSGdzbTlrNENOYW1VSVZqaw?oc=5",
+   "domain": "middle east monitor",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.09.13",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "IRN",
+    "OMN"
+   ],
+   "kw": [
+    "strait of hormuz"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
@@ -31190,307 +31453,424 @@
    "family_name": "经济与金融制裁",
    "dim": "D2",
    "direction": 1,
-   "points": 5.0,
-   "day": "2026.09.08",
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "countries": [
-    "FRA",
-    "GBR",
-    "ISR"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "n_domains": 2,
-   "n_countries": 1,
-   "gate": "2 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "France and Canada join UK in issuing trade sanctions on Israeli settlements",
-   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOT3BuOVVwRlAyUjdGSXkybENVMVNwdnNCZ3Q0SHlRWHdtQ2FwaHZXaGEydG5yNjNya3VUOVZpT3FHUmE5dTNkbF95eFk5UnRhcjREb1RFX0RHWGxkYmtlMTRjVFZYakZ3Z1IyWWhMVm5CYkhrcVN1ZGU4RW41bVYwODlFVFZROUswWWxlcQ?oc=5",
-   "domain": "politico.eu",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
-   "direction": 1,
-   "points": 5.0,
-   "day": "2026.09.08",
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "countries": [
-    "CAN",
-    "FRA",
-    "GBR",
-    "ISR"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "n_domains": 2,
-   "n_countries": 1,
-   "gate": "2 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "What will Britain’s new sanctions on Israeli settlements actually target?",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNekZkN2ZMdFdTc0kzYTBvek5qb3V1bmZHN2pJSkRybkZUYWJob2VXdC1oUDBmX0JaZGNIZmZ3VmV0S3RHYXk4V3hqWEhrSEJqeldmWTExb01sR1Y1MUxibUQ4cHVlMEpQOXBsMWM2UWFKYS1HNTI4MzZlbnFjZlBubWEwa0J1V0dTbG1SOXZRdWx3TFpLWnJDWFowWkNmOUk0azcxV0FCVU80X0RtNGc?oc=5",
-   "domain": "middle east eye",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
-   "direction": 1,
-   "points": 5.0,
-   "day": "2026.09.08",
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "countries": [
-    "GBR",
-    "ISR"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "n_domains": 2,
-   "n_countries": 1,
-   "gate": "2 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "US officials threaten retaliation against UK over Israeli settlements sanctions",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRkJNa2ZELXRMeUJ4OUNueU9RLXRsUE8waDd4alhmMkFQTkZIYk13QmxGVVExQVpid3VqbFhFTEZrZm9xSzRlN2dEWWluWnRUMHhTdDJFTkhILWJfdDNXdkk5NTF0RkJlbS1oZ0dVdEt0d3ZNV21VWWVKMEVxNWFDMmFfdS1rRVdmYjRiNjBzVTRCdm9hS2lJYld2YXNyaW51MlJTODVnRGpxN0gzMjZFME1BMTQ?oc=5",
-   "domain": "middle east eye",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
-   "direction": 1,
-   "points": 5.0,
-   "day": "2026.09.08",
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "countries": [
-    "GBR",
-    "ISR",
-    "USA"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "n_domains": 2,
-   "n_countries": 1,
-   "gate": "2 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "EU remains divided over trade sanctions on illegal Israeli settlements",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPNEZGZFdYdDJLLUtfdmRjeVdzOGx2MnRzQVJ5bDNmR2VQMTYwQlZNU05tanhHWWQ0X0Fvb2lMTm51czRXMlRVaVYyTklxbzhDLXFvdXFDOV9hSnowN3ZJTnNQYU1ndEVQZzdYODVHQ0ZGSDh1WDdzUV9pQnBVMzVFS0VvdnMwX0k5X045Z3I0dlYtcXItcVRvVUwtNUR0Qm9zU3EwenVRWTFKMkZ6Y1dB0gG0AUFVX3lxTE9GdTBjczN1Q3ZTaHU5a2htUFdZcWp4SHJad19lZEpCWjY1XzNfUi1zMXF1ZDhoRGJkeE1hOEx6NU40OTd6M1M0bW5ucmVFRl9jX2tYd3lKZjBuWXM4NjMyRmsyUzR3RE5STHV1bUphb09YTkszMXcyWTdlS25LWFAtcmlkVEd3RWNvekFhUllvNm1waGN5MWxBNmR4Y1J4cWVYYXdsRUtydkNwUXpoRlZ4Tk5BVg?oc=5",
-   "domain": "al jazeera",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
-   "direction": 1,
    "points": 4.0,
-   "day": "2026.09.03",
+   "day": "2026.09.08",
    "tags": [
     "经济与金融制裁",
     "D2"
    ],
    "countries": [
+    "FRA",
+    "GBR",
     "ISR"
    ],
    "kw": [
     "sanctions"
    ],
+   "strength": 4,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 1,
    "n_countries": 1,
    "gate": "主流媒体单源 al jazeera",
    "verified": true
   },
   {
-   "title": "Japanese automakers seen facing blow from Trump’s Canada tariff hike",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5ROV93aGd2YTBDZFZxQUdqZmsxb3NjNnVpY0pHNEdoTnZ3aW5paXZHNjZGa09jeFVEV0NGVjlIeHh2aGdHSXRNMFktelVZUFU3TnRLekZWU3l5a0NBdFN6M0ZkbldwMUNiXzZETHdiZl96dmhhOWhaUXBvblNRalk?oc=5",
-   "domain": "japan times",
-   "family": "D1-01",
-   "family_name": "加征关税与附加税",
-   "dim": "D1",
-   "direction": 1,
-   "points": 4.0,
-   "day": "2026.08.26",
-   "tags": [
-    "加征关税与附加税",
-    "D1"
-   ],
-   "countries": [
-    "CAN",
-    "JPN"
-   ],
-   "kw": [
-    "tariff hike"
-   ],
-   "n_domains": 1,
-   "n_countries": 1,
-   "gate": "主流媒体单源 japan times",
-   "verified": true
-  },
-  {
-   "title": "Report: Britain Weighs Sanctions Regime Banning Trade With Israeli Settlements",
-   "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPSWE1cmJ6VnJaSWpNUGdzN0lCeGpNaVBVMElCU1NaOGdNTHhPdE5BZE43aGlaMm5tN01uYVRiTFhxd2VKelVpakFKd1N3MGpqbVd5WEJCTTVMa2FOS1N6MXZFUDZsMFBQeklDMmQ5aWI0dkVjR09XeEhSS0FRS2d5UmY4M2NjRTQ5Mzl0TFExVHMzNHZJYm44NzdDZVF4amhzVWk0dkt2TzVjWWF0Mm1BU0FHVk5iMUxvbmp4bk5lZEJtTHA1QXRXdlBZVmxTZ2g3bzJfWXZaS0pHNmFMbGdSSWtaU1N4OGEwQ2JnQmlKcTQwWko3MENMOUNVMzRUREZubVp0UG4zNVc2eTluTHNaenpIcjlIdw?oc=5",
-   "domain": "haaretz",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
-   "direction": 1,
-   "points": 4.0,
-   "day": "2026.08.22",
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "countries": [
-    "GBR",
-    "ISR"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "n_domains": 1,
-   "n_countries": 1,
-   "gate": "主流媒体单源 haaretz",
-   "verified": true
-  },
-  {
-   "title": "Trump administration to impose tariffs on drone imports, White House says",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMGJBazFMbGdWVmctdmVUS1NPbFJMam5udHgzRkxCYUJST3lHTFA1OFZpSFFBd2kya1kwSm5iMUpaYk56a2ZQX0I4Q3Jwc25aN1Z2dmRDQVhrSVh4UUhqMWRNNEhWa21keGRsdG1HRF9uUkNtZERvQ25qT3ozcDQ3RjlpcUcwNGRkVzR6NnM1Y1FEWGVnSmQ0UWx5VXlWcFRaWVpzbXBiZFNWSzJWSkdTWA?oc=5",
-   "domain": "reuters",
-   "family": "D1-01",
-   "family_name": "加征关税与附加税",
-   "dim": "D1",
-   "direction": 1,
-   "points": 4.0,
-   "day": "2026.08.14",
-   "tags": [
-    "加征关税与附加税",
-    "D1"
-   ],
-   "countries": [],
-   "kw": [
-    "impose tariffs"
-   ],
-   "n_domains": 1,
-   "n_countries": 1,
-   "gate": "主流媒体单源 reuters",
-   "verified": true
-  },
-  {
-   "title": "News: #US launches investigation into solar cell imports from #Ethiopia over alleged tariff circumvention",
-   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPTVRUa1lkTlRjS0hwMnN5eW9VeUROMFBHWVVmZTJUdFFVZzllTHAxek9iclpUUVpiWjhVazdxT3UxTW8yZWVYeXBZWkFnTXdKZzdnNFk5UjRlZHJrak5Ba0Z6d2NoSWNNTDRpRm1mMXpxLUpramdUZHAyT0JiaWNJMDFJVkJsWjhMQWdLYUdyZWstOXI1Qk5jOFdPcDgxWXFMOVRjT2ZGVjJUdTF6QUhLZmY4LURVdURfRXFsWm1uaGxfMTltNjN4MzRWN2NhSUhRWmxwLVVpOTRoQ2tTYjZ3Ng?oc=5",
-   "domain": "facebook",
-   "family": "D1-05",
-   "family_name": "原产地规则与反规避",
-   "dim": "D1",
-   "direction": 1,
-   "points": 2.5,
-   "day": "2026.07.18",
-   "tags": [
-    "原产地规则与反规避",
-    "D1"
-   ],
-   "countries": [
-    "ETH",
-    "USA"
-   ],
-   "kw": [
-    "circumvention"
-   ],
-   "n_domains": 2,
-   "n_countries": 1,
-   "gate": "2 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "Kazakhstan extends fuel export ban through May next year",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOWmNaNEdKQVJDSmdzN3R6QVVHbk1WMkRfa3MyUjd4Yi1UVGRzTFNWdUtZb3c5cmp5SjZNdF9yLVNHaGNhanNDWjlOc2piRFBraktQcFJYVmtSZVFxbElmcVlMSXl5N1QtcFBUQW81LWpMNEFXb2YtUzlKYjBCNlYwMTdtOHpQUFNBRFVSRWt6UlJQVmNo0gGUAUFVX3lxTE5acW5vak0zRUU0YTdhdlFnQmRxUnhteVd2UkV6T0tXUEhEMXFYLU5KRUR1OUlvTlRIalVOX3hzYUVLbTZlU2RFQkxhbHZIWVpsekRtUU1yT1BDUWVFUGVEaDZXaXY1NjYyMXR2eno3cjY2UEZQUUI5Yl8tZUcwQm9GRmxVbGtjRDBvaUVGUWVzeGx0Vk8?oc=5",
-   "domain": "qazinform",
-   "family": "D1-04",
-   "family_name": "出口禁令",
-   "dim": "D1",
+   "title": "Qatar and Iran Discuss Temporary Shipping Corridor and Mine Clearance in Strait of Hormuz",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOeW9kS25oNEd5SFRrbG90TEhJSmc3VENnME5wOHB4ajN2X1hEaVl4V3dsNGRBc2s4cUk5OExnM1lxZW50b1MteXRBMmIzWFZ2cWpFZWdsSDJoOWJmNERwMUowTGVvRkczTnlxZXQ2dWJwLWoyMDQ5N0swWFRGMWFETENOeEtXNS1uRUFENUtjVE55NnY4Qm9JMVBjQWFiY3ZnNHVMNEtrNjh1VDRkdmJIeXhhQ0hzYlBuUlZXTEY1NmZubXJkSDZITGdQUjhCbHZ4QlYyYThDRjlKdUpl?oc=5",
+   "domain": "jordannews.jo",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
    "direction": 1,
    "points": 7.0,
-   "day": "2026.07.07",
+   "day": "2026.08.27",
    "tags": [
-    "出口禁令",
-    "D1"
+    "航道受阻与封锁",
+    "D4"
    ],
    "countries": [
-    "KAZ"
+    "IRN",
+    "QAT"
    ],
    "kw": [
-    "export ban"
+    "strait of hormuz"
    ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
    "verified": true
   },
   {
-   "title": "Saudi Arabia lifts Lebanese import ban in sign of support for government",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNEtON3lmdFBmUjNlbkJCcFhiTjBlVU1ma0YxaDFPaDY2eDdybEE4N2YtQnhVUlZSUHF2NzQ0b0U5RFBCRmszam9tMmd1ZDZtajlRa2EyZXFmTUdiUjFNbTBNR0x2Ylh6OExRMjRYVzRvaUFyYU9rSUhNVzBaLXpRR2tKRndieUdWS1JQUk9ZM1Q0UFRsRGcxbGswTlhnNV80cmJzTkF5RHVlUTg?oc=5",
-   "domain": "reuters",
+   "title": "How could Panama Canal shipping cuts affect the global economy?",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9uVEttSWRqTUxXVmRWZEpRX19sYkhuZmtNRG1UMGlYdjEweE1hQURacWM5Y2lfNnRBa01FUkZDWkMzY1ZhLTdUbG5hNHpVU015eDFkMW90M3lJakJfOVB6d3cxSWlZRVVuVGpzUFZGcVc4LU81eExDdWxWTmxBR2M?oc=5",
+   "domain": "week",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.08.26",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "PAN"
+   ],
+   "kw": [
+    "panama canal"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Iran, Oman discuss temporary shipping lane through Strait of Hormuz",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObjRTcll2S1lXWWkxcGhOdU5vVFVfVnpad2d4bk5oV0x1Ry1LT1B0T2ZCcXcwRXBXbDJSVl9jN3VJakF3M29OQko2MGR0WE1CZFJrWl9BUldISzFBQVdDOUxreDE4SWpubUcwS05BN2lXRmI1Z3BHY0d3VE5UMW5WZ1pXSjZKOUxqaVNGd1VYNUhLS0tNUm4xMmJxRm1xREZ5YmRlclhqQ1Z4Q2PSAbABQVVfeXFMT2NrREp4YkVlbWhqeFRPbGJhMU1aYlVOR3dsbTc3WG1rd3VaaWVqNGEzYUxaS2RXdXpBY0pqNDlhaG9oMm5vZFZ3WEFLOXk3aDFYZ1poaVhhblNaUjdDX0ZuMGgwNlRHOE5BLUdaQnRGYjYwdElVOEJ1Zm5ZblljOEZnQXBLOHBGRDZmUERIRnZWTFZWQTAtSU5LQWFDaDZIWWo4bHF1ZEpBN094UjllTUo?oc=5",
+   "domain": "al jazeera",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.08.25",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "IRN",
+    "OMN"
+   ],
+   "kw": [
+    "strait of hormuz"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "The Stream, August 18, 2026: Falling Water Levels in Panama Canal Send Shipping Costs Surging",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQUVdMdC12RXR4bndZdFhIaWhQM0hJeEh5QktHTUdiQnhhUlQ1WjR2cGxRTF9JVVYzUXl1ME1TeXdqeGstSnRiWk03NktXQVQ1SHdIWHBQSDlLeGxCb2F3NV84QnZsVkd0LVkwNngza2ZLblo4T014LW5DNThVQjB4WnVpMVUzamFhZGlQNzR5X1pPOW1tUmM5WnRWZFpZVm1LM3VPZk5KVjBFWE1sT3I5bExOOWkwQUhxSTVaNXd2WER1Wm5iRGlmUnd0dw?oc=5",
+   "domain": "circle of blue",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.08.18",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "PAN"
+   ],
+   "kw": [
+    "panama canal"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 3,
+   "n_countries": 1,
+   "gate": "3 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Mexico Is Pushing a Cargo Route on Land Avoiding Panama Canal",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQTDlMemRFRzZwS2lQcktfUk4zOW1MajUtYl93R0FDSEN1c25XUTBGNXI1NlZ5NzhFX3Y3YzlQQ19uYUtrSmVSUThleGFENnNOUjRhdWRONC1GR0hoQzZoTklrejQ0NGc0TTBlbDBhMV9HYnhLRWhhUUZnYUplQm1WWks4XzNfbG5SbWRYNUR1Ym1lVkt1emJaX01qYklodw?oc=5",
+   "domain": "bloomberg",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.08.18",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "MEX",
+    "PAN"
+   ],
+   "kw": [
+    "panama canal"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Iran, Oman Agree on Shipping Route Map for Strait of Hormuz",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPakFzeGE2bkdxZVNyRndrY0ljdG00ZlBqek40dVZtWkJISU9ZNFBYZUp0VllGMnBxR1VScHBDbU1IMUtoa0wtS3lESEU3ZWdlMkU4dHRzc3otajJuaXVUZElKSmJUVXRXLTJFakhlRkMwcmJnN3dXSnZPSm5mRmNoWXVWQmpKRWM2aElaMS1LekliRkkzc0N5eFZzYTlJUXRhR3dMN1lWVnY3MGFf?oc=5",
+   "domain": "caspiannews",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.08.17",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "IRN",
+    "OMN"
+   ],
+   "kw": [
+    "strait of hormuz"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Mozambique Council: Merchant Shipping Law Approval, New Maritime Regulation",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcm1PT2U1NDh4X3llZFFYZ0xhU2tPb1JRbjBaLVNkcGJvVmJzeWNhejdNUHo4eDlBWjU3WTNHVi1BTUE0ZTlTbWlCYnZydUdST1FLWkVubjZRY3luYW9laGZyZmlYT2hiOFdRTlNzb1ZPc1FYZFphRUd4SUVHT2VnYTNXUXAxU3NPc1F4SzBrRFBXMjl5cDlrQWNwdjBXSmNWeHhsbXh5cEVXcDJuZmUyNGdzbkQwYldrT195X0M3YXRoUQ?oc=5",
+   "domain": "wansom ai",
+   "family": "D4-03",
+   "family_name": "商船遇袭与海盗劫持",
+   "dim": "D4",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.08.12",
+   "tags": [
+    "商船遇袭与海盗劫持",
+    "D4"
+   ],
+   "countries": [
+    "MOZ"
+   ],
+   "kw": [
+    "merchant ship"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Panama Canal transit costs hit record amid global shipping disruptions",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRjBXZmlGXzQzZllXVUJDZ1dXS09yQzFybXJ1MHlMQ2NPc3BRbGlTUWUxOTlQa3BER1hJRkRQOHpNV1ZrVWFBV2VBSFhEc1RzSEJUZ2laVi1kZk43YTZLQ3ZmSlBNQjNtaTZ0RDZWSGFrTHlmUTdHNExISHBManlVTkRhdFJTVHkzaWF0UmNNMnM0YkRySFJETDJ1RXY2N0s2cjZfdUZ1RXFGWnBrVFVIdzkwRQ?oc=5",
+   "domain": "cnbc",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 5.6,
+   "day": "2026.08.06",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "PAN"
+   ],
+   "kw": [
+    "panama canal"
+   ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 cnbc",
+   "verified": true
+  },
+  {
+   "title": "‘Lowest point’: Thai shrimp industry reels from Malaysia import ban",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOZFhRNnZrdFROaVJaT2o1VkVRMFdsTERYcFVadklVSlBwNlR2YUtsTnB3WldmVFpBUDItbGRXNjdwQmRNazhqMmJ0bEFmenhqV2ZIaFVUazBLVWlrQ2pURUFWMjVyT1NKUm9kRFhveW9GVFlfYko2LXA0MjdKUGlWbVZPVGUzblBqajAxeTc3TlI5UXYzb1dsaEdiVjJzWVFrenBOUFdyQTlOdERSY1R6TFgtczZuYXR6VXpwVUVPbDg4dw?oc=5",
+   "domain": "south china morning post",
    "family": "D1-03",
    "family_name": "进口禁令与配额",
    "dim": "D1",
    "direction": 1,
    "points": 5.6,
-   "day": "2026.06.10",
+   "day": "2026.06.04",
    "tags": [
     "进口禁令与配额",
     "D1"
    ],
    "countries": [
-    "LBN",
-    "SAU"
+    "MYS",
+    "THA"
    ],
    "kw": [
     "import ban"
    ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 south china morning post",
+   "verified": true
+  },
+  {
+   "title": "Peru says new US tariff exemption includes about 100 food products",
+   "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOUmRacG1wNlpxLURxcGRTLWlvSXZwOXloeWtUNG00bDRRVE9sY2FSSlNsUHZzbDU1dVI3SFlWOUhwQUFuWkppMTNiTjI1NUFTem5tc0UwMlJaZWZCZDdmUEYzZVpIU0tXS0VWaVdlOUl2cjlCRjZScVdERUhJeDhrNlgyTVNLaGl5VFRCdFd5MjZGWlJ4QkpLaFFyRTNvbzlyS1A2ZTdveFZLNHowUzhxQ3lZb1J5U2N3T2tJV0pEaDc?oc=5",
+   "domain": "reuters",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
+   "dim": "D1",
+   "direction": -1,
+   "points": -4.0,
+   "day": "2025.11.17",
+   "tags": [
+    "关税豁免/排除/下调",
+    "D1"
+   ],
+   "countries": [
+    "PER",
+    "USA"
+   ],
+   "kw": [
+    "tariff exemption"
+   ],
+   "strength": 4,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
    "n_domains": 1,
    "n_countries": 1,
    "gate": "主流媒体单源 reuters",
    "verified": true
   },
   {
-   "title": "Gabon looks to Senegal as it prepares poultry import ban in 2027",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPRVJ4LTdUXzBWRGNjdU01RDZjckFrWDNDVzRHRFk1TnZNT1cyLUdud3NFa1MxVWxZcmpxRHJNNldlOWFwYzlXaGEtSlFqYTEwclc2WFRfWEwwX0M3LVFha2FZQmpxTEFRZkdkd3RuQ19RNnJGa0VrS0Q0d29VOFdvdmJoNVhTSnBQVzFwd1JuZHZ3NTVVbi1rbkNMVVYzQQ?oc=5",
+   "title": "Cork won a rare Trump tariff exemption thanks to lobbying on both sides of the Atlantic",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVi05Z0hoaHdiTEVYUUdCUk02TGpzbVlxV3BfaGQ5UFM4cEhaU2E4MHo4elMwaVpKQ2IyVUwxcmxabjZwOXZkcDI1dDJMZGxTMGxyU3UtMGE5OU1VMFVCTUNMZDJKNnBsa1p5Y1BhMUpLWEF2X2VrdWQ3X01Hc2ViQ3hVb3ZLQ3luTG1XR0hCcEFqQk5NZ1ZTV0E5RktVNVo3OENkWmVhdEczNWs?oc=5",
+   "domain": "ap news",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
+   "dim": "D1",
+   "direction": -1,
+   "points": -4.0,
+   "day": "2025.09.05",
+   "tags": [
+    "关税豁免/排除/下调",
+    "D1"
+   ],
+   "countries": [],
+   "kw": [
+    "tariff exemption"
+   ],
+   "strength": 4,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 ap news",
+   "verified": true
+  },
+  {
+   "title": "Tanzania lifts import ban on Malawi, South Africa after two-day standoff",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQY2QzT05Yejdfb1VCdGY1Z21DcDlPQWZVc2ljX3lYLWJHRTRvNzhBWWtvN0NVUFhCYzdqSDZjTDFuYnpJZ2FrRHY0M2k1SFlYa2xLb09lTHEyOE5aVVhQdkVubnhWdW5vSHp3WFZfQ0pGOGdUMlN2bDB2V3h2ejJkYmFVa2Z0c3dZNHJTVjRiWVhSSkRGY2RJbldqek8xcU05YVV2OGZvdw?oc=5",
    "domain": "food business middle east & africa",
    "family": "D1-03",
    "family_name": "进口禁令与配额",
    "dim": "D1",
    "direction": 1,
    "points": 7.0,
-   "day": "2026.03.23",
+   "day": "2025.04.29",
    "tags": [
     "进口禁令与配额",
     "D1"
    ],
    "countries": [
-    "GAB",
-    "SEN"
+    "MWI",
+    "TZA",
+    "ZAF"
    ],
    "kw": [
     "import ban"
    ],
-   "n_domains": 3,
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
    "n_countries": 1,
-   "gate": "3 源交叉（1 国）",
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Russian import ban on agricultural products",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOYmZtWkFMbkQxaGY2T0pXajEySFB4Sm5EaGVOQ05wMkVIX0ZaQXQtQVNoVGZ0YXJIdExaUlFDOHVqWmNOWTBSd2hnUWpGLTB5NzhEVWMwOXcyZmRxbkxJOG9ZenJsOWdqcTNtZGxhVE1fcU5ySTlLZ0o4ZEJKNFVXX1U3RlU?oc=5",
+   "domain": "gov.uk",
+   "family": "D1-03",
+   "family_name": "进口禁令与配额",
+   "dim": "D1",
+   "direction": 1,
+   "points": 8.4,
+   "day": "2014.08.08",
+   "tags": [
+    "进口禁令与配额",
+    "D1"
+   ],
+   "countries": [
+    "RUS"
+   ],
+   "kw": [
+    "import ban"
+   ],
+   "strength": 5,
+   "weight": 1.2,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "官方源背书",
    "verified": true
   }
  ]
