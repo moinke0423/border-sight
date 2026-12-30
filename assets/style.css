@@ -2814,7 +2814,9 @@ b, strong { font-weight: 600; }
   border-color: rgba(63, 211, 198, .30);
   border-left-color: #3FD3C6;
 }
-/* 左列国家码走绿色（法条那列是蓝色法域码），日期仍是白色粗体 */
+/* 左列国家码走绿色（法条那列是蓝色法域码），日期仍是白色粗体；
+   日期与国家码顶部对齐中文主标题（新闻行比法条多一行，居中会显得日期往下掉） */
+.tl-i.tl-nw > .tl-l { align-items: flex-start; justify-content: flex-start; padding-top: 2px; }
 .tl-i.tl-nw > .tl-l em { color: #3FD3C6; text-shadow: 0 0 8px rgba(63, 211, 198, .45); }
 .tl-i.tl-nw > p { position: relative; }
 .tl-i.tl-nw > p b { color: #D8FBF4; padding-right: 34px; }
