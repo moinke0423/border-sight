@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T02:53:39+0800",
- "count": 317,
+ "generated_at": "2026-12-31T04:54:21+0800",
+ "count": 319,
  "items": [
   {
    "day": "2026-12-27",
@@ -571,13 +571,6 @@
   },
   {
    "day": "2026-12-30",
-   "src": "DE_BGBl",
-   "url": "https://www.recht.bund.de/bgbl/1/2026/436/VO.html",
-   "title": "Gesetz zur Modernisierung des Städtebau- und Raumordnungsrechts",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
    "src": "AU_FRL",
    "url": "https://www.legislation.gov.au/F2026L01782",
    "title": "Health Insurance (Section 3C General Medical Services – Telehealth Attendances) Amendment (Dental Practitioner Service Fees) Determination 2026",
@@ -824,13 +817,6 @@
   {
    "day": "2026-12-31",
    "src": "DE_BGBl",
-   "url": "https://www.recht.bund.de/bgbl/1/2026/438/VO.html",
-   "title": "Gesetz zur Neuordnung der Pflegeversicherung",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "DE_BGBl",
    "url": "https://www.recht.bund.de/bgbl/1/2026/436/VO.html",
    "title": "Gesetz zur Modernisierung des Städtebau- und Raumordnungsrechts",
    "reason": "fetch:<urlopen error _ssl.c:994: The handshake operation timed out>"
@@ -840,6 +826,20 @@
    "src": "BR_RECEITA_NOT",
    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-e-policia-federal-atuam-na-interceptacao-de-fuzil-enviado-ao-grande-recife",
    "title": "Receita Federal e Polícia Federal atuam na interceptação de fuzil enviado ao Grande Recife",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-apreende-111-toneladas-de-mercadorias-avaliadas-em-r-50-milhoes-no-porto-do-rio-de-janeiro-1",
+   "title": "Receita Federal apreende 111 toneladas de mercadorias avaliadas em R$ 50 milhões no Porto do Rio de Janeiro",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-disponibiliza-formulario-eletronico-para-solicitacoes-relacionadas-ao-registro-especial-de-controle-de-papel-imune",
+   "title": "Receita Federal disponibiliza formulário eletrônico para solicitações relacionadas ao Registro Especial de Controle de Papel Imune",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
@@ -1327,6 +1327,20 @@
   },
   {
    "day": "2026-12-31",
+   "src": "DE_BGBl",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/438/VO.html",
+   "title": "Gesetz zur Neuordnung der Pflegeversicherung",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "DE_BGBl",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/436/VO.html",
+   "title": "Gesetz zur Modernisierung des Städtebau- und Raumordnungsrechts",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
    "src": "AU_FRL",
    "url": "https://www.legislation.gov.au/F2026L01801",
    "title": "Competition and Consumer (Exceptional Circumstances Class Exemption—Cyber Incidents) Determination 2026",
@@ -1804,6 +1818,20 @@
   {
    "day": "2026-12-31",
    "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/simples-nacional-mudancas-na-tributacao-decorrentes-da-reforma-tributaria-ficam-para-marco-de-2027",
+   "title": "Simples Nacional: mudanças na tributação decorrentes da Reforma Tributária ficam para março de 2027",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "BR_RECEITA_NOT",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-rfb-cgibs",
+   "title": "Comunicado Conjunto RFB/CGIBS",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "BR_RECEITA_NOT",
    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-e-comite-gestor-do-ibs-prorrogam-programa-que-protege-e-orienta-contribuintes-na-adaptacao-a-reforma-tributaria",
    "title": "Receita Federal e Comitê Gestor do IBS prorrogam programa que protege e orienta contribuintes na adaptação à Reforma Tributária",
    "reason": "case_by_case:标题非普遍适用法规题名"
@@ -1869,20 +1897,6 @@
    "src": "BR_RECEITA_NOT",
    "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/comunicado-conjunto-receita-federal-do-brasil-2013-rfb-e-comite-gestor-do-ibs-2013-cgibs",
    "title": "COMUNICADO Conjunto Receita Federal do Brasil – RFB e Comitê Gestor do IBS – CGIBS",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-apreende-111-toneladas-de-mercadorias-avaliadas-em-r-50-milhoes-no-porto-do-rio-de-janeiro-1",
-   "title": "Receita Federal apreende 111 toneladas de mercadorias avaliadas em R$ 50 milhões no Porto do Rio de Janeiro",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "BR_RECEITA_NOT",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-disponibiliza-formulario-eletronico-para-solicitacoes-relacionadas-ao-registro-especial-de-controle-de-papel-imune",
-   "title": "Receita Federal disponibiliza formulário eletrônico para solicitações relacionadas ao Registro Especial de Controle de Papel Imune",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
