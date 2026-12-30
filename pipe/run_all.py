@@ -20,6 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "pipe"))
 
 CST = timezone(timedelta(hours=8))
+
+import pipe_day  # noqa: E402  （放在 sys.path 之后）
 STEPS = [
     ("fetch", "抓取"),
     ("fetch_eping", "通报抓取"),
@@ -43,8 +45,10 @@ STEPS = [
 
 def main():
     started = time.time()
+    # 一次跑批钉一个北京日期，跨零点也不许中途换日（见 pipe_day 注释）
+    day = pipe_day.pin()
     print("=" * 46)
-    print("管道开跑 %s" % datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"))
+    print("管道开跑 %s（本次跑批日 %s）" % (datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S"), day))
     for mod, name in STEPS:
         t0 = time.time()
         m = importlib.import_module(mod)
@@ -71,7 +75,7 @@ def main():
         return 1
     snap = json.loads(snap_p.read_text(encoding="utf-8"))
     snap_no = (snap.get("meta") or {}).get("snapshot", "")
-    today = datetime.now(CST).strftime("%Y.%m.%d")
+    today = pipe_day.today().replace("-", ".")
     if snap_no != today:
         print("自检失败：快照 %s ≠ 今天 %s，发布段没跑通" % (snap_no, today))
         return 1

@@ -15,12 +15,15 @@
 
 import json
 import os
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 CST = timezone(timedelta(hours=8))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipe_day  # noqa: E402
 DIMS = ["D1", "D2", "D3", "D4", "D5", "D6"]
 
 # 指标切点与方向。higher 为真表示值越高越险，为假表示越低越险。
@@ -134,7 +137,7 @@ def main():
         IND_SPEC.clear()
         IND_RAW.clear()
         IND_HIT.clear()
-    days = sorted([p.name for p in RAW.iterdir() if p.is_dir()])
+    days = pipe_day.days_upto(RAW)
     if not days:
         return 1
     day = days[-1]

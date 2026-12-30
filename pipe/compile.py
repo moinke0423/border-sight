@@ -9,10 +9,13 @@ FCC 清单分两种绑定，不能混：
 """
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipe_day  # noqa: E402
 
 RULE_OF_SOURCE = {
     "ustr301": ["US-301-L1", "US-301-L2", "US-301-L3", "US-301-L4A", "US-301-REVIEW"],
@@ -100,7 +103,7 @@ def fcc_rules(it):
 
 
 def main():
-    days = sorted([p.name for p in RAW.iterdir() if p.is_dir()])
+    days = pipe_day.days_upto(RAW)
     if not days:
         return 1
     day = days[-1]

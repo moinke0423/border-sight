@@ -14,6 +14,7 @@
 import hashlib
 import json
 import os
+import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -24,6 +25,8 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 CST = timezone(timedelta(hours=8))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipe_day  # noqa: E402
 
 # 2026-12-29：政府站点普遍按 UA 拦非浏览器请求（FCC 403、DGFT 403、荷兰 wetten 403），
 # 改成浏览器 UA 但保留项目标识与联系页，既过闸门也守爬虫礼貌。
@@ -176,7 +179,9 @@ def main():
     daily = [s for s in sources if s.get("frequency") != "once"]
     once = [s for s in sources if s.get("frequency") == "once"]
     d = now()
-    day = d.strftime("%Y-%m-%d")
+    # 目录名取本次跑批日（run_all 钉住的北京日期），不取当下时刻：
+    # 跨零点开跑时两者会差一天，发布段就会读不到这份 fetch_report.json。
+    day = pipe_day.today()
     day_dir = RAW / day
     day_dir.mkdir(parents=True, exist_ok=True)
 

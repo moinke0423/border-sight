@@ -6,11 +6,14 @@
 """
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 DATA = ROOT / "data"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipe_day  # noqa: E402
 
 
 def load_parsed(day):
@@ -100,7 +103,7 @@ def prev_day_added_uids(day):
 
 
 def main():
-    days = sorted([p.name for p in RAW.iterdir() if p.is_dir()])
+    days = pipe_day.days_upto(RAW)
     if not days:
         print("没有 raw 目录")
         return 1

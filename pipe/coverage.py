@@ -9,6 +9,7 @@ GLOBAL 源（WTO、WCO、世界银行）单独计数，不摊到单国。
 """
 
 import json
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -16,6 +17,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 DATA = ROOT / "data"
 CST = timezone(timedelta(hours=8))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipe_day  # noqa: E402
 
 A2 = {
     "USA": "US", "CHN": "CN", "DEU": "DE", "FRA": "FR", "JPN": "JP", "GBR": "GB",
@@ -76,7 +79,7 @@ def main():
     meta = load(DATA / "rules_meta.json")
     srcs = F.load_sources()
 
-    days = sorted([p.name for p in RAW.iterdir() if p.is_dir()])
+    days = pipe_day.days_upto(RAW)
     day = days[-1] if days else None
 
     def last_fetch(sid):

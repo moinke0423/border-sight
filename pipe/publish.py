@@ -14,6 +14,7 @@ snapshot.json 六组字段（执行书 9.3，定稿不再增删）
 
 import json
 import shutil
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -23,6 +24,8 @@ DATA = ROOT / "data"
 HIST = DATA / "snapshot"
 CST = timezone(timedelta(hours=8))
 KEEP = 6
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipe_day  # noqa: E402
 
 
 def load(p):
@@ -80,11 +83,37 @@ def split_hits(snapshot):
     }
 
 
+NEED = ("scores.json", "diff.json", "compiled.json", "fetch_report.json", "parsed.json")
+
+
+def pick_day(days):
+    """从升序目录里挑出可发布的那一天：当日五件产物必须齐备。
+
+    跨零点跑批会在新日期建出空目录、上一步中途失败也会留下半套文件，
+    这里统一拦住：整套不齐就不发，绝不把半成品当快照发出去。
+    返回 None 表示没有可用的一天。
+    """
+    newest = days[-1]
+    if all((RAW / newest / fn).exists() for fn in NEED):
+        return newest
+    missing = [fn for fn in NEED if not (RAW / newest / fn).exists()]
+    for d in reversed(days[:-1]):
+        if all((RAW / d / fn).exists() for fn in NEED):
+            print("发布回退：%s 缺 %s，改发 %s" % (newest, "、".join(missing), d))
+            return d
+    print("发布失败：%s 缺 %s，且往前没有一整套齐全的日期" % (newest, "、".join(missing)))
+    return None
+
+
 def main():
-    days = sorted([p.name for p in RAW.iterdir() if p.is_dir()])
+    days = pipe_day.days_upto(RAW)
     if not days:
         return 1
-    day = days[-1]
+    day = pick_day(days)
+    if not day:
+        return 1
+
+    print("发布 %s" % day)
     scores = load(RAW / day / "scores.json")
     diff = load(RAW / day / "diff.json")
     comp = load(RAW / day / "compiled.json")

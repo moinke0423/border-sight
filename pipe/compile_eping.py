@@ -34,6 +34,7 @@
 
 import json
 import re
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -41,6 +42,8 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 DATA = ROOT / "data"
 CST = timezone(timedelta(hours=8))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipe_day  # noqa: E402
 
 HS_3C = ("85",)                      # 第 85 章：电机、电气、电子、通信、音视频
 HS_3C_84 = ("8471", "8473", "8443", "8469")   # 第 84 章只认计算机/部件/打印/打字机，其余机械不算 3C
@@ -392,10 +395,11 @@ def severity_of(text, has_eif):
 
 
 def main():
-    days = sorted([p for p in RAW.iterdir() if p.is_dir()])
+    days = [p for p in RAW.iterdir() if p.is_dir() and p.name <= pipe_day.today()]
     if not days:
         print("没有 raw 目录，先跑 fetch.py")
         return 0
+    days.sort()
     day = days[-1]
     day_name = day.name
     today = datetime.strptime(day_name, "%Y-%m-%d").date()

@@ -19,12 +19,15 @@ import hashlib
 import io
 import json
 import re
+import sys
 from pathlib import Path
 
 from lxml import html
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipe_day  # noqa: E402
 
 # 国别识别表：英文、形容词式、缩写
 COUNTRY_WORDS = [
@@ -279,7 +282,7 @@ def parse_eping(day):
 
 
 def main():
-    days = sorted([p for p in RAW.iterdir() if p.is_dir()])
+    days = [RAW / n for n in pipe_day.days_upto(RAW)]
     if not days:
         print("没有 raw 目录，先跑 fetch.py")
         return 1

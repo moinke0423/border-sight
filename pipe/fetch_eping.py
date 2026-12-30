@@ -16,6 +16,7 @@
 """
 
 import json
+import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -25,6 +26,8 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 CST = timezone(timedelta(hours=8))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipe_day  # noqa: E402
 
 API = "https://eping.wto.org/api/v1/azureSearch/getAll"
 UA = "border-sight/0.1 (+https://moinke0423.github.io/border-sight/; course project)"
@@ -112,7 +115,8 @@ def fetch_window(day_from, day_to, log):
 
 def main():
     d = now()
-    day_dir = RAW / d.strftime("%Y-%m-%d")
+    # 同 fetch：目录名跟本次跑批日走，避免跨零点时写到另一个日期目录
+    day_dir = RAW / pipe_day.today()
     day_dir.mkdir(parents=True, exist_ok=True)
     day_from = (d - timedelta(days=WINDOW_DAYS)).date()
     log = []

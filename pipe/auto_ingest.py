@@ -45,6 +45,8 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 RAW = DATA / "raw"
 CST = timezone(timedelta(hours=8))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pipe_day  # noqa: E402
 UA = "Mozilla/5.0 (compatible; border-sight/1.0; +https://moinke0423.github.io/border-sight)"
 DIMS = ("D1", "D2", "D3", "D4", "D5", "D6")
 
@@ -549,7 +551,8 @@ def now_str():
 
 
 def today_str():
-    return datetime.now(CST).strftime("%Y-%m-%d")
+    # 跟随本次跑批日，避免跨零点时把条目写进另一个日期目录
+    return pipe_day.today()
 
 
 def load_json(p, default):
