@@ -1556,9 +1556,11 @@ function todayTimeline(limit) {
     const pts = Math.abs(ev.points || 0).toFixed(1).replace(/\.0$/, "");
     const cc = (ev.countries || [])[0] || "";
     /* 中文主标题 = 涉及国中文名 + 事件族名，和法条「美国 · FCC 最终规则」同一句式。
-       国名走 data/news_country_names.json 的 ISO3→中文映射，缺映射时退回三字代码。 */
-    const cnName = (k) => (k && S.ncn && S.ncn[k] && S.ncn[k].cn) || k || "";
-    const zh = (cc ? cnName(cc) + " · " : "") + (ev.family_name || "");
+       国名走 data/news_country_names.json 的 ISO3→中文映射，缺映射时退回三字代码；
+       没有涉及国的全球性事件（关税、苏伊士附加费）左列写 GLOBAL，标题写「全球」。 */
+    const cc0 = cc || "GLOBAL";
+    const cnName = (k) => (k === "GLOBAL" ? "全球" : (k && S.ncn && S.ncn[k] && S.ncn[k].cn) || k || "");
+    const zh = cnName(cc0) + " · " + (ev.family_name || "");
     /* 关键词标签：命中的触发词（后端 match_families 记录），最多 4 个；
        老快照没有 kw 字段时不显示标签行，不拿族名充数 */
     const kw = (ev.kw || []).slice(0, 4);
@@ -1569,7 +1571,7 @@ function todayTimeline(limit) {
     const tip = esc(ev.title || "");
     const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
     return '<a class="tl-i tl-nw"' + ad + ' href="' + esc(ev.url || "#") + '" target="_blank" rel="noopener" title="' + tip + '">' +
-      '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(cc) + "</em></span><p>" +
+      '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(cc0) + "</em></span><p>" +
       '<b title="' + tip + '">' + esc(zh) + "</b>" +
       '<i class="rl-tag nw">原文 ↗</i>' +
       '<span class="en">' + esc(ev.title || "") + "</span>" +
