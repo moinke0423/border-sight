@@ -33,6 +33,7 @@ STEPS = [
     ("url_fix", "原文链接修复"),
     ("publish", "发布"),
     ("watch_fr", "联邦公报"),
+    ("news_daily", "新闻异动"),
     ("build_kpi", "KPI 历史"),
     ("coverage", "覆盖表"),
 ]

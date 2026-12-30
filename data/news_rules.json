@@ -1,0 +1,392 @@
+{
+  "meta": {
+    "name": "BorderSight 新闻风险引擎 · 六维事件族词库",
+    "version": "1.0",
+    "built": "2026-12-30",
+    "author_role": "供 AI 与管道共读的规则文件，非最终展示文案",
+    "target": "3C 消费电子出海法律合规风险（D1~D6）",
+    "languages": ["en", "zh", "es", "fr", "ar", "ru", "ja", "ko"],
+    "principle": "A 组事件动作词与 B 组产业词必须同篇共现才触发；war 类隐喻归 D1 不归 D2；tone 只做减权不做判断；单源不入分",
+    "scoring": {
+      "strength_to_points": {"5": 7.0, "4": 5.0, "3": 3.5, "2": 2.0, "1": 1.0},
+      "clamp_dim_country_day": 5.0,
+      "clamp_dim_country_30d": 12.0,
+      "decay_shock_halflife_days": 21,
+      "cooldown_same_event_days": 7,
+      "weights": {
+        "official_source": 1.2,
+        "multi_country": 1.0,
+        "single_source": 0.0,
+        "tone_neutral": 1.0,
+        "tone_emotional": 0.4,
+        "tone_extreme_cut": -1.0,
+        "hedge_word": 0.5,
+        "history_recap": 0.3
+      }
+    },
+    "gates": {
+      "G1_theme": "trigger_any 命中 >=1 且 require_pack 命中 >=1，且同篇共现",
+      "G2_multi_source": ">=2 个不同 sourcecountry 的独立根域，或 >=1 官方源背书；否则进观察池",
+      "G3_tone": "利空 tone in [-8,+2] 权重1.0；<-8 权重0.4；<-15 剔除。利好 tone in [-2,+8] 权重1.0；>+8 权重0.4",
+      "G4_exclude": "命中 exclude_if / 题材黑名单 / 假设语气词 按 weights 表降权或剔除"
+    }
+  },
+
+  "industry_packs": {
+    "industry_core": {
+      "desc": "3C 出海底盘词：产品、环节、载体",
+      "terms": [
+        "electronics", "electronic goods", "consumer electronics", "semiconductor", "semiconductors", "chip", "chips", "microchip", "smartphone", "mobile phone", "laptop", "notebook", "tablet", "display", "panel", "battery", "batteries", "lithium battery", "LED", "PCB", "printed circuit", "connector", "component", "components", "spare parts", "OEM", "ODM", "assembly plant", "factory", "manufacturer", "manufacturing", "gallium", "germanium", "rare earth", "rare earths", "graphite", "antimony", "tungsten", "critical minerals",
+        "电子产品", "消费电子", "电子", "半导体", "芯片", "手机", "智能机", "笔电", "笔记本", "平板", "显示屏", "面板", "电池", "锂电池", "元器件", "零部件", "代工", "组装", "工厂", "制造商", "镓", "锗", "稀土", "石墨", "锑", "关键矿产",
+        "electrónica", "semiconductores", "chips", "teléfono inteligente", "batería", "componentes", "fábrica",
+        "électronique", "semi-conducteurs", "puce", "smartphone", "batterie", "composants", "usine",
+        "الإلكترونيات", "أشباه الموصلات", "رقائق", "البطاريات", "المكونات",
+        "электроника", "полупроводники", "чипы", "аккумуляторы", "комплектующие",
+        "電子機器", "半導体", "チップ", "スマートフォン", "電池", "部品",
+        "전자제품", "반도체", "칩", "스마트폰", "배터리", "부품"
+      ]
+    },
+    "industry_trade": {
+      "desc": "贸易与海关环节",
+      "terms": [
+        "export", "exports", "import", "imports", "shipment", "shipments", "customs", "clearance", "tariff", "duty", "quota", "origin", "certificate of origin", "conformity", "certification", "standard", "compliance",
+        "出口", "进口", "出货", "海关", "清关", "关税", "配额", "原产地", "认证", "标准", "合规",
+        "exportación", "importación", "aduana", "arancel", "certificación",
+        "exportation", "importation", "douane", "droit de douane", "certification",
+        "التصدير", "الاستيراد", "الجمارك", "الرسوم",
+        "экспорт", "импорт", "таможня", "пошлина",
+        "輸出", "輸入", "通関", "関税",
+        "수출", "수입", "세관", "관세"
+      ]
+    },
+    "industry_logistics": {
+      "desc": "物流航运环节",
+      "terms": [
+        "shipping", "freight", "container", "containers", "vessel", "cargo", "port", "terminal", "route", "lane", "shipyard", "shipyards", "dock", "docks", "dry dock", "shipbuilder", "air freight", "air cargo", "flight", "flights", "airline", "airlines", "carrier", "carriers", "airspace", "airport", "supply chain", "logistics", "delivery", "lead time",
+        "航运", "海运", "运价", "集装箱", "船舶", "货物", "港口", "码头", "航线", "航道", "货轮", "船厂", "船坞", "空运", "供应链", "物流", "交付", "船期",
+        "transporte marítimo", "contenedor", "puerto", "flete", "cadena de suministro",
+        "transport maritime", "conteneur", "port", "fret", "chaîne d'approvisionnement",
+        "الشحن البحري", "الحاويات", "الميناء", "سلسلة التوريد",
+        "морские перевозки", "контейнер", "порт", "цепочка поставок",
+        "海運", "コンテナ", "港湾", "サプライチェーン",
+        "해운", "컨테이너", "항만", "공급망"
+      ]
+    },
+    "industry_finance": {
+      "desc": "资金结算环节",
+      "terms": [
+        "payment", "settlement", "currency", "exchange rate", "banking", "credit", "financing", "invoice", "remittance", "capital",
+        "结算", "支付", "汇率", "融资", "信贷", "资金", "汇款",
+        "pago", "liquidación", "tipo de cambio", "financiamiento",
+        "paiement", "règlement", "taux de change", "financement",
+        "الدفع", "التسوية", "سعر الصرف", "التمويل",
+        "платеж", "расчеты", "валютный курс", "финансирование",
+        "決済", "為替", "融資",
+        "결제", "환율", "자금조달"
+      ]
+    }
+  },
+
+  "global_excludes": {
+    "metaphor_war": [
+      "trade war", "tariff war", "chip war", "semiconductor war", "currency war", "price war", "culture war", "class war", "war on drugs", "war on inflation", "war on poverty", "war on cancer", "信息战", "舆论战", "贸易战", "关税战", "芯片战", "半导体战", "货币战", "价格战", "文化战", "反毒战争"
+    ],
+    "rhetoric_verbs_not_used": [
+      "battle", "crusade", "blitz", "fight against", "attack on", "destroy", "crush", "slam", "blast"
+    ],
+    "topics_off": [
+      "world cup", "olympics", "premier league", "box office", "celebrity", "obituary", "football", "basketball", "世界杯", "奥运", "票房", "明星", "讣告", "足球", "篮球"
+    ],
+    "hedge_words": [
+      "may", "might", "could", "would", "reportedly", "rumour", "rumor", "claim", "claims", "alleged", "unconfirmed", "speculation", "if approved", "likely", "possibly",
+      "或将", "可能", "据悉", "传闻", "据称", "疑似", "尚未证实", "有待确认", "若", "假如"
+    ],
+    "history_recap": [
+      "anniversary", "marks the", "years ago", "remembering", "retrospective", "history of", "纪念", "周年", "回顾", "历史上", "往事"
+    ]
+  },
+
+  "families": [
+
+    {"id": "D1-01", "dim": "D1", "name_cn": "加征关税与附加税", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_trade",
+     "trigger_any": ["tariff hike", "tariff increase", "raise tariffs", "higher tariffs", "additional tariff", "additional duty", "new tariffs", "impose tariffs", "section 301", "section 232", "anti-dumping duty", "countervailing duty", "AD/CVD", "safeguard duty", "budget amendment", "customs tariff amendment", "tariff schedule amendment", "customs tariff act amendment", "concession code", "duty rate change", "加征关税", "加税", "提高关税", "附加关税", "反倾销税", "反补贴税", "301调查", "232调查", "保障措施关税", "arancel adicional", "augmentation des droits de douane", "رسوم إضافية", "повышение пошлин", "関税引き上げ", "관세 인상"],
+     "exclude_if": [], "anchors": ["2018-07 中美301", "2025-02/04 美国对等关税"], "note": "与 D1-02 互斥判定：同篇出现豁免/排除/下调时记 mixed，取净效应"},
+
+    {"id": "D1-02", "dim": "D1", "name_cn": "关税豁免/排除/下调", "direction": -1, "strength": 4, "event_type": "regime", "require_pack": "industry_trade",
+     "trigger_any": ["tariff exemption", "tariff exclusion", "exclusion list", "exemption list", "exempt from tariffs", "exempted from tariffs", "tariff waiver", "duty exemption", "waiver", "tariff cut", "tariff reduction", "lower tariffs", "tariff truce", "pause tariffs", "suspend tariffs", "rollback tariffs", "关税豁免", "排除清单", "免征关税", "下调关税", "降低关税", "暂缓加征", "暂停关税", "关税休战", "exención arancelaria", "exonération de droits", "إعفاء جمركي", "освобождение от пошлин", "関税免除", "관세 면제"],
+     "exclude_if": [], "anchors": ["2025-04-11 美国电子产品豁免对等关税"], "note": "利好族，取负分；若同篇仍含加征条款，强度降到 3"},
+
+    {"id": "D1-03", "dim": "D1", "name_cn": "进口禁令与配额", "direction": 1, "strength": 5, "event_type": "regime", "require_pack": "industry_trade",
+     "trigger_any": ["import ban", "ban on imports", "import quota", "quota restrictions", "embargo", "prohibit imports", "block imports", "禁止进口", "进口禁令", "进口配额", "配额限制", "禁运", "限制进口", "prohibición de importaciones", "interdiction d'importation", "حظر الاستيراد", "запрет импорта", "輸入禁止", "수입 금지"],
+     "exclude_if": [], "anchors": ["2022-03 俄罗斯禁止电子设备出口（反向样本）"], "note": "强度最高档，通常伴随 D2 制裁族同发"},
+
+    {"id": "D1-04", "dim": "D1", "name_cn": "出口禁令", "direction": 1, "strength": 5, "event_type": "regime", "require_pack": "industry_trade",
+     "trigger_any": ["export ban", "ban on exports", "prohibit exports", "block exports", "export embargo", "禁止出口", "出口禁令", "限制出口", "prohibición de exportaciones", "interdiction d'exportation", "حظر التصدير", "запрет экспорта", "輸出禁止", "수출 금지"],
+     "exclude_if": [], "anchors": ["2022-03 俄禁止电气设备出口"], "note": "与 D3 出口管制族区分：本族为全面禁止，D3 为许可制"},
+
+    {"id": "D1-05", "dim": "D1", "name_cn": "原产地规则与反规避", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_trade",
+     "trigger_any": ["rules of origin", "origin requirement", "substantial transformation", "transshipment", "circumvention", "anti-circumvention", "origin fraud", "原产地规则", "原产地", "实质性改变", "转运", "规避", "反规避", "洗产地", "reglas de origen", "règles d'origine", "قواعد المنشأ", "правила происхождения", "原産地規則", "원산지 규칙"],
+     "exclude_if": [], "anchors": ["2025 越南转运 40% 转运规则讨论"], "note": "第三国中转链条的核心风险族"},
+
+    {"id": "D1-06", "dim": "D1", "name_cn": "自贸协定签署与生效", "direction": -1, "strength": 3, "event_type": "regime", "require_pack": "industry_trade",
+     "trigger_any": ["free trade agreement", "FTA signed", "FTA enters into force", "RCEP", "CPTPP", "zero tariff", "tariff-free", "preferential treatment", "自贸协定", "协定签署", "协定生效", "零关税", "优惠关税", "区域全面经济伙伴关系", "acuerdo de libre comercio", "accord de libre-échange", "اتفاقية تجارة حرة", "соглашение о свободной торговле", "自由貿易協定", "자유무역협정"],
+     "exclude_if": [], "anchors": ["2020-11 RCEP 签署", "2022-01 RCEP 对部分成员生效"], "note": "利好族；对特定成员生效时只影响该成员"},
+
+    {"id": "D1-07", "dim": "D1", "name_cn": "技术性贸易壁垒与强制认证", "direction": 1, "strength": 3, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["technical barrier to trade", "TBT", "type approval", "type-approval", "dealer licence", "equipment registration", "mandatory standard", "compulsory certification", "conformity assessment", "CE marking", "FCC certification", "energy efficiency standard", "labeling requirement", "强制性标准", "强制认证", "型式批准", "型式认证", "型号核准", "准入许可", "技术性贸易壁垒", "合格评定", "能效标准", "标识要求", "barrière technique", "norme obligatoire", "certification obligatoire", "المعايير الإلزامية", "обязательный стандарт", "強制規格", "강제 인증"],
+     "exclude_if": [], "anchors": ["2023 欧盟 USB-C 统一接口强制"], "note": "常以法规形式发布，与法条轨可能重复，需去重"},
+
+    {"id": "D1-08", "dim": "D1", "name_cn": "碳边境调节机制", "direction": 1, "strength": 3, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["carbon border adjustment", "CBAM", "carbon border tax", "carbon tariff", "embedded emissions", "碳边境调节", "碳关税", "碳边境税", "隐含碳排放", "ajuste fronterizo de carbono", "ajustement carbone aux frontières", "ضريبة الكربون الحدودية", "углеродный пограничный налог", "炭素国境調整", "탄소국경조정"],
+     "exclude_if": [], "anchors": ["2023-10 欧盟 CBAM 过渡期启动"], "note": "过渡期与正式征收强度不同，征收期升到 4"},
+
+    {"id": "D1-09", "dim": "D1", "name_cn": "海关稽查与补税处罚", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_trade",
+     "trigger_any": ["customs audit", "customs investigation", "underpayment", "evaded duty", "penalty", "seizure", "confiscation", "post-clearance audit", "海关稽查", "补税", "追征", "罚没", "查扣", "缉私", "事后稽查", "auditoría aduanera", "contrôle douanier", "تدقيق جمركي", "таможенная проверка", "税関監査", "세관 조사"],
+     "exclude_if": [], "anchors": ["2024 美国 CBP 小额包裹稽查"], "note": "企业级冲击，强度 3 起"},
+
+    {"id": "D1-10", "dim": "D1", "name_cn": "贸易救济调查立案", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": "industry_trade",
+     "trigger_any": ["anti-dumping investigation", "countervailing investigation", "safeguard investigation", "initiate investigation", "preliminary determination", "final determination", "反倾销调查", "反补贴调查", "保障措施调查", "立案调查", "初裁", "终裁", "investigación antidumping", "enquête antidumping", "تحقيق مكافحة الإغراق", "антидемпинговое расследование", "反ダンピング調査", "반덤핑 조사"],
+     "exclude_if": [], "anchors": ["2024 欧盟对中国电动汽车反补贴调查"], "note": "立案是强度4，初裁/终裁按结果定向"},
+
+    {"id": "D1-11", "dim": "D1", "name_cn": "WTO 争端与裁决", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_trade",
+     "trigger_any": ["WTO dispute", "panel ruling", "dispute settlement", "request for consultations", "appellate body", "violates WTO rules", "WTO 争端", "争端解决", "专家组裁决", "磋商请求", "上诉机构", "违反世贸规则", "diferendo OMC", "différend OMC", "نزاع منظمة التجارة", "спор ВТО", "WTO 紛争", "WTO 분쟁"],
+     "exclude_if": [], "anchors": ["2019-12 WTO 上诉机构停摆"], "note": "裁决对我方有利时方向取 -1，需人工定向"},
+
+    {"id": "D1-12", "dim": "D1", "name_cn": "最低进口价与参考价", "direction": 1, "strength": 3, "event_type": "regime", "require_pack": "industry_trade",
+     "trigger_any": ["minimum import price", "reference price", "floor price", "price undertaking", "最低进口价", "参考价", "最低限价", "价格承诺", "precio mínimo de importación", "prix minimal", "الحد الأدنى للسعر", "минимальная цена", "最低輸入価格", "최저 수입가격"],
+     "exclude_if": [], "anchors": ["2021 印度对电子产品最低进口价"], "note": "常与反倾销并行"},
+
+    {"id": "D1-13", "dim": "D1", "name_cn": "跨境电商与小额包裹新规", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["de minimis", "low-value shipment", "small parcel", "duty-free allowance", "de minimis threshold", "e-commerce package", "postal item", "取消小额豁免", "小额包裹", "跨境电商新规", "低值货物", "邮政包裹", "franquicia de minimis", "envoi de faible valeur", "الشحنات منخفضة القيمة", "порог беспошлинного ввоза", "少額免税", "소액 면세"],
+     "exclude_if": [], "anchors": ["2025-05 美国取消中国小额包裹免税"], "note": "直接打击跨境直邮模式，强度 4"},
+
+    {"id": "D2-01", "dim": "D2", "name_cn": "武装冲突爆发与升级", "direction": 1, "strength": 5, "event_type": "shock", "require_pack": ["industry_core", "industry_logistics", "industry_trade"],
+     "trigger_any": ["airstrike", "air strike", "missile strike", "missile attack", "military strike", "precision strike", "invasion", "invaded", "declaration of war", "troops entered", "bombing", "shelling", "air raid", "air raids", "aerial strike", "fighter jets", "warplane", "warplanes", "dropped bombs", "bombardment", "rocket attack", "cruise missile attack", "offensive operation", "military operation", "空袭", "空袭打击", "导弹袭击", "导弹攻击", "军事打击", "精确打击", "开战", "入侵", "炮击", "轰炸", "战机空袭", "轰炸机", "进攻行动", "军事行动", "ataque aéreo", "ataque con misiles", "invasión", "frappe aérienne", "invasion", "attaque au missile", "ضربة جوية", "غزو", "هجوم صاروخي", "авиаудар", "вторжение", "ракетный удар", "空爆", "ミサイル攻撃", "侵攻", "공습", "미사일 공격", "침공"],
+     "exclude_if": ["trade war", "tariff war", "chip war", "currency war", "price war", "贸易战", "关税战", "芯片战", "货币战", "价格战"],
+     "anchors": ["2022-02-24 俄乌", "2026-12-28 美军空袭古巴"], "note": "war 单独出现不触发；必须与军事动词/主体共现；隐喻黑名单强制拦截"},
+
+    {"id": "D2-02", "dim": "D2", "name_cn": "停火与和谈", "direction": -1, "strength": 4, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["ceasefire", "cease-fire", "truce", "peace talks", "peace agreement", "withdrawal of troops", "de-escalation", "停火", "休战", "和谈", "和平协议", "撤军", "局势缓和", "停火协议", "alto el fuego", "cessez-le-feu", "وقف إطلاق النار", "прекращение огня", "停戦", "휴전"],
+     "exclude_if": [], "anchors": ["2023-11 加沙临时停火", "2025 印巴停火"], "note": "利好族，强度 4；仅局部停火时降到 3"},
+
+    {"id": "D2-03", "dim": "D2", "name_cn": "经济与金融制裁", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_finance",
+     "trigger_any": ["sanctions", "sanctioned", "sanctions imposed", "new sanctions", "OFAC", "SDN list", "asset freeze", "travel ban", "secondary sanctions", "制裁", "实施制裁", "新一轮制裁", "冻结资产", "次级制裁", "sanciones", "sanctions", "عقوبات", "санкции", "制裁措置", "제재"],
+     "exclude_if": [], "anchors": ["2022-02 对俄制裁", "2026-12 对古巴经济制裁加码"], "note": "次级制裁对第三国出口商影响更大，命中时强度升到 5"},
+
+    {"id": "D2-04", "dim": "D2", "name_cn": "外交降级与断交", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": "industry_trade",
+     "trigger_any": ["sever diplomatic ties", "cut diplomatic relations", "recall ambassador", "expel diplomats", "diplomatic downgrade", "close embassy", "断交", "断绝外交关系", "召回大使", "驱逐外交官", "外交降级", "关闭使馆", "ruptura de relaciones", "rupture des relations diplomatiques", "قطع العلاقات الدبلوماسية", "разрыв дипломатических отношений", "国交断絶", "외교 단절"],
+     "exclude_if": [], "anchors": ["2026-12-28 古巴断交", "2023 多国与以色列互逐外交官"], "note": "断交常伴签证与人员往来中断，影响售后与派驻"},
+
+    {"id": "D2-05", "dim": "D2", "name_cn": "军事演习与兵力集结", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["military drill", "military exercise", "troop buildup", "deploy troops", "carrier strike group", "naval deployment", "mobilization", "军演", "军事演习", "增兵", "兵力集结", "航母编队", "海军部署", "动员", "maniobras militares", "exercice militaire", "مناورات عسكرية", "военные учения", "軍事演習", "군사 훈련"],
+     "exclude_if": ["trade war", "chip war", "贸易战"], "anchors": ["2026-12 美军在古巴外海军力集结", "2024 台海周边演训"], "note": "是冲突的前兆信号，强度 3；升级为实际打击时由 D2-01 接管"},
+
+    {"id": "D2-06", "dim": "D2", "name_cn": "政变与政权非正常更迭", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": "industry_trade",
+     "trigger_any": ["coup", "military coup", "junta", "overthrow government", "seize power", "power grab", "transitional government", "政变", "军事政变", "军政府", "推翻政府", "夺权", "过渡政府", "golpe de estado", "coup d'État", "انقلاب", "военный переворот", "クーデター", "쿠데타"],
+     "exclude_if": [], "anchors": ["2021-02 缅甸政变", "2023-07 尼日尔政变", "2024 孟加拉政局变动"], "note": "政变后政策连续性断裂，清关与许可常停摆"},
+
+    {"id": "D2-07", "dim": "D2", "name_cn": "大规模社会动荡", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["mass protest", "nationwide protest", "riots", "general strike", "state of emergency", "curfew", "unrest", "大规模抗议", "全国抗议", "骚乱", "总罢工", "紧急状态", "宵禁", "动荡", "protestas masivas", "manifestations massives", "احتجاجات واسعة", "массовые протесты", "大規模デモ", "대규모 시위"],
+     "exclude_if": [], "anchors": ["2019 智利骚乱", "2022 斯里兰卡危机"], "note": "港口与内陆运输先受损，故 require 用物流包"},
+
+    {"id": "D2-08", "dim": "D2", "name_cn": "领土与海洋权益争端", "direction": 1, "strength": 3, "event_type": "regime", "require_pack": "industry_logistics",
+     "trigger_any": ["territorial dispute", "maritime dispute", "boundary dispute", "sovereignty dispute", "island dispute", "territorial claim", "领土争端", "海洋权益争端", "边界争端", "主权争议", "岛屿争端", "领土主张", "disputa territorial", "différend territorial", "نزاع إقليمي", "территориальный спор", "領土紛争", "영토 분쟁"],
+     "exclude_if": [], "anchors": ["2020 中印边境对峙"], "note": "仅作中性事件类型登记，不做立场判断；触发需与航运/贸易载体共现"},
+
+    {"id": "D2-09", "dim": "D2", "name_cn": "出口管制联盟与联合行动", "direction": 1, "strength": 3, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["joint export controls", "coordinated export controls", "allied coordination", "multilateral controls", "align with allies", "联合出口管制", "协同管制", "盟友协同", "多边管制", "与盟友保持一致", "controles conjuntos", "contrôles coordonnés", "ضوابط مشتركة", "совместный контроль", "共同輸出規制", "공동 수출통제"],
+     "exclude_if": [], "anchors": ["2022-02 美日韩台欧同步对俄管制"], "note": "联盟化管制会扩大适用面，强度 3"},
+
+    {"id": "D2-10", "dim": "D2", "name_cn": "资源民族主义与国有化", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["resource nationalism", "nationalisation", "nationalization", "expropriation", "export quota", "raw material export restriction", "mining ban", "资源民族主义", "国有化", "征收", "出口配额", "原材料出口限制", "采矿禁令", "nacionalización", "nationalisation", "تأميم", "национализация", "国有化", "국유화"],
+     "exclude_if": [], "anchors": ["2022 印尼镍矿出口禁令", "2023 津巴布韦锂矿出口限制"], "note": "直接冲击电池原料，强度 4"},
+
+    {"id": "D2-11", "dim": "D2", "name_cn": "军事最终用户认定扩大", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["military end user", "military end-use", "MEU expansion", "end-use controls", "military-civil fusion", "军事最终用户", "军事用途", "最终用户审查", "军民融合", "usuario final militar", "utilisateur final militaire", "المستخدم النهائي العسكري", "конечный военный пользователь", "軍事最終用途", "군사 최종 사용자"],
+     "exclude_if": [], "anchors": ["2020-12 美国 MEU 清单扩容", "2021 中国实体军民融合认定"], "note": "把民用电子产品纳入军用范畴，是 3C 最痛的一类"},
+
+    {"id": "D2-12", "dim": "D2", "name_cn": "恐怖袭击与武装叛乱", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["terror attack", "terrorist attack", "suicide bombing", "insurgency", "armed rebellion", "militant attack", "恐怖袭击", "恐袭", "自杀式爆炸", "叛乱", "武装冲突升级", "武装袭击", "atentado terrorista", "attaque terroriste", "هجوم إرهابي", "теракт", "テロ攻撃", "테러 공격"],
+     "exclude_if": [], "anchors": ["2024 巴基斯坦中资项目遇袭"], "note": "对外资项目与人员安全直接冲击"},
+
+    {"id": "D2-13", "dim": "D2", "name_cn": "领空与海峡关闭", "direction": 1, "strength": 5, "event_type": "shock", "require_pack": ["industry_logistics", "industry_core"],
+     "trigger_any": ["airspace closed", "airspace closure", "ban flights", "no-fly zone", "strait closed", "strait closure", "NOTAM", "air route suspended", "领空关闭", "禁飞", "禁飞区", "海峡封锁", "关闭海峡", "航线暂停", "航行通告", "espacio aéreo cerrado", "espace aérien fermé", "إغلاق المجال الجوي", "закрытие воздушного пространства", "空域閉鎖", "영공 폐쇄"],
+     "exclude_if": [], "anchors": ["2026-12-28 FAA 禁美国航司进入古巴空域", "2022-02 俄乌互关领空"], "note": "对高价值 3C 空运杀伤最大，强度 5"},
+
+    {"id": "D2-14", "dim": "D2", "name_cn": "关系正常化与复交", "direction": -1, "strength": 3, "event_type": "regime", "require_pack": "industry_trade",
+     "trigger_any": ["normalisation of relations", "normalization", "resume ties", "restore diplomatic relations", "reopen embassy", "detente", "关系正常化", "复交", "恢复外交关系", "重开使馆", "缓和", "normalización", "normalisation", "تطبيع العلاقات", "нормализация отношений", "関係正常化", "관계 정상화"],
+     "exclude_if": [], "anchors": ["2023 沙特伊朗复交", "2024 部分国家对叙复交"], "note": "利好族，强度 3"},
+
+    {"id": "D3-01", "dim": "D3", "name_cn": "实体清单新增", "direction": 1, "strength": 5, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["entity list", "added to the entity list", "unverified list", "UVL", "denied persons list", "BIS adds", "trade blacklist", "实体清单", "列入实体清单", "未经核实清单", "出口管制清单", "黑名单", "贸易黑名单", "lista de entidades", "liste d'entités", "قائمة الكيانات", "список организаций", "エンティティリスト", "엔터티 리스트"],
+     "exclude_if": [], "anchors": ["2019-05 华为列入实体清单", "2020-12 中芯国际列入"], "note": "强度最高；对单一企业是体系级冲击"},
+
+    {"id": "D3-02", "dim": "D3", "name_cn": "实体清单移出", "direction": -1, "strength": 4, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["removed from entity list", "delisted", "lift listing", "remove restrictions", "移出实体清单", "解除清单", "撤销限制", "移出黑名单", "retirado de la lista", "retiré de la liste", "رفع من القائمة", "исключен из списка", "リストから除外", "명단 제외"],
+     "exclude_if": [], "anchors": ["2023 部分企业移出 UVL"], "note": "利好族，强度 4"},
+
+    {"id": "D3-03", "dim": "D3", "name_cn": "出口许可政策收紧", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["export licence required", "export license requirement", "presumption of denial", "licence review", "new licence rules", "tighten export controls", "许可要求", "出口许可", "推定拒绝", "收紧出口管制", "许可审查", "许可证制度", "licencia de exportación", "licence d'exportation", "ترخيص التصدير", "экспортная лицензия", "輸出許可", "수출 허가"],
+     "exclude_if": [], "anchors": ["2022-10 美国对华先进芯片许可"], "note": "许可制比禁令更隐蔽但覆盖面更广"},
+
+    {"id": "D3-04", "dim": "D3", "name_cn": "域外适用与外国直接产品规则", "direction": 1, "strength": 5, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["foreign direct product rule", "FDPR", "extraterritorial application", "extraterritorial jurisdiction", "de minimis threshold rule", "affiliates rule", "外国直接产品规则", "域外适用", "域外管辖", "最低含量规则", "关联企业规则", "regla de producto directo extranjero", "règle du produit direct étranger", "قاعدة المنتج الأجنبي المباشر", "правило прямого иностранного продукта", "外国直接製品規則", "외국직접생산품 규칙"],
+     "exclude_if": [], "anchors": ["2020-08 华为 FDPR 修订", "2022-10 先进计算 FDPR"], "note": "这是最狠的一条：第三国工厂用美国技术也受限"},
+
+    {"id": "D3-05", "dim": "D3", "name_cn": "半导体设备与 EDA 管制", "direction": 1, "strength": 5, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["semiconductor equipment", "chipmaking equipment", "lithography", "EUV", "DUV", "EDA tool", "design software", "wafer fab", "光刻", "光刻机", "半导体设备", "芯片制造设备", "EDA 工具", "设计软件", "晶圆厂", "equipo de semiconductores", "équipement de semi-conducteurs", "معدات أشباه الموصلات", "оборудование для полупроводников", "半導体製造装置", "반도체 장비"],
+     "exclude_if": ["tariff exemption", "tariff exclusion", "exemption list", "exempted from", "关税豁免", "排除清单", "豁免清单"], "anchors": ["2022-10 美国对华设备与 EDA 管制", "2023-01 美日荷三方协议"], "note": "打击上游制造能力，间接影响整机成本"},
+
+    {"id": "D3-06", "dim": "D3", "name_cn": "先进芯片与 AI 算力管制", "direction": 1, "strength": 5, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["advanced computing", "advanced chip", "AI accelerator", "compute cap", "performance density", "GPU export", "AI chip ban", "先进计算", "先进芯片", "算力", "AI 芯片", "GPU 出口", "算力上限", "先进制程", "chip avanzado", "puce avancée", "الرقائق المتقدمة", "передовые чипы", "先端半導体", "첨단 반도체"],
+     "exclude_if": [], "anchors": ["2022-10 美国对华 AI 芯片管制", "2023-10 规则收紧"], "note": "对 AI 终端与服务器影响最大"},
+
+    {"id": "D3-07", "dim": "D3", "name_cn": "关键矿产出口管制", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["rare earth", "rare earths", "gallium", "germanium", "graphite", "antimony", "tungsten", "critical minerals", "export control on minerals", "稀土", "镓", "锗", "石墨", "锑", "钨", "关键矿产", "矿产出口管制", "tierras raras", "gallium", "germanium", "graphite", "الأتربة النادرة", "редкоземельные", "галлий", "германий", "レアアース", "갈륨", "희토류"],
+     "exclude_if": [], "anchors": ["2023-07-03 中国镓锗管制", "2024-12-03 对美禁运", "2025-11-07 解禁"], "note": "双向验证过的族，解禁由 D3-10 承接"},
+
+    {"id": "D3-08", "dim": "D3", "name_cn": "两用物项清单调整", "direction": 1, "strength": 3, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["dual-use list", "dual use items", "ECCN", "commerce control list", "CCL revision", "control list update", "两用物项", "两用物项清单", "出口管制编码", "管制清单修订", "商业管制清单", "lista de doble uso", "liste à double usage", "قائمة الاستخدام المزدوج", "список двойного назначения", "デュアルユース", "이중용도"],
+     "exclude_if": [], "anchors": ["2023 瓦森纳清单年度修订"], "note": "清单级调整，影响面取决于编码覆盖"},
+
+    {"id": "D3-09", "dim": "D3", "name_cn": "反制与对等管制", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["countermeasure", "counter-measure", "reciprocal control", "retaliatory measures", "tit-for-tat", "反制措施", "对等管制", "对等反制", "报复性措施", "反制清单", "contramedida", "contre-mesure", "تدبير مضاد", "ответные меры", "対抗措置", "보복 조치"],
+     "exclude_if": [], "anchors": ["2025-04 中国对美加征 125% 反制", "2021 中国《反外国制裁法》适用"], "note": "双向管制会让出口企业两头受限"},
+
+    {"id": "D3-10", "dim": "D3", "name_cn": "许可获批与管制放宽", "direction": -1, "strength": 4, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["licence approved", "license granted", "eased controls", "lift export controls", "export ban lifted", "restrictions relaxed", "waiver granted", "lifted the ban", "lift the ban", "easing controls", "ease controls", "removed from the control list", "许可获批", "发放许可证", "放宽管制", "解除管制", "解禁", "取消禁令", "解除禁运", "豁免许可", "licencia aprobada", "licence accordée", "رفع القيود", "лицензия одобрена", "許可承認", "허가 승인"],
+     "exclude_if": [], "anchors": ["2025-11-07 中国镓锗解禁", "2025 英伟达 H20 许可"], "note": "利好族；若许可附带条件（如仅限特定客户），强度降到 2"},
+
+    {"id": "D3-11", "dim": "D3", "name_cn": "技术转让与投资限制", "direction": 1, "strength": 3, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["technology transfer restriction", "technology export ban", "outbound investment rule", "tech transfer review", "技术转让限制", "技术出口限制", "对外投资审查", "技术转移审查", "restricción de transferencia", "restriction de transfert", "قيود نقل التكنولوجيا", "ограничение передачи технологий", "技術移転制限", "기술이전 제한"],
+     "exclude_if": [], "anchors": ["2025 美国对外投资规则"], "note": "影响技术授权与合资模式"},
+
+    {"id": "D3-12", "dim": "D3", "name_cn": "转口与第三国转运管制", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_trade",
+     "trigger_any": ["transshipment controls", "diversion", "third-country transshipment", "rerouting goods", "transit restriction", "转口管制", "第三国转运", "绕道出口", "转运限制", "规避管制", "controles de transbordo", "contrôle du transbordement", "ضوابط إعادة الشحن", "контроль транзита", "積み替え規制", "환적 통제"],
+     "exclude_if": [], "anchors": ["2025 越南 40% 转运税率"], "note": "与 D1-05 联动，同篇命中时合并计分"},
+
+    {"id": "D4-01", "dim": "D4", "name_cn": "航道受阻与封锁", "direction": 1, "strength": 5, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["canal blocked", "suez canal", "panama canal", "bab el-mandeb", "strait of hormuz", "grounded", "blocked channel", "shipping lane closed", "运河", "苏伊士", "巴拿马运河", "曼德海峡", "霍尔木兹", "搁浅", "航道封锁", "航线中断", "绕行", "暂停红海航线", "航运中断", "封锁航道", "canal bloqueado", "canal de Suez", "canal de Panamá", "قناة السويس", "Суэцкий канал", "スエズ運河", "수에즈 운하"],
+     "exclude_if": [], "anchors": ["2021-03 长赐轮搁浅", "2023-11 红海危机", "2023-2024 巴拿马干旱"], "note": "区分 shock（搁浅）与 regime（运河水位）"},
+
+    {"id": "D4-02", "dim": "D4", "name_cn": "港口罢工与拥堵", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["port strike", "dockworkers strike", "port congestion", "backlog", "vessel queue", "terminal closure", "港口罢工", "码头工人罢工", "港口拥堵", "积压", "船舶排队", "码头关闭", "huelga portuaria", "grève portuaire", "إضراب الميناء", "забастовка в порту", "港湾スト", "항만 파업"],
+     "exclude_if": [], "anchors": ["2024-10 美东港口罢工", "2021 洛杉矶港拥堵"], "note": "强度 4，持续时间长时升到 5"},
+
+    {"id": "D4-03", "dim": "D4", "name_cn": "商船遇袭与海盗劫持", "direction": 1, "strength": 5, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["vessel attacked", "ship attacked", "tanker attacked", "hijacked", "piracy", "struck by a missile", "struck by", "hit by missile", "anti-ship missile", "merchant ship", "merchant ships", "fired missiles", "naval escort", "商船遇袭", "船舶遇袭", "货轮遇袭", "导弹和无人机", "无人机袭击", "袭击商船", "袭击货轮", "遇袭", "劫持", "海盗", "无人机袭击船舶", "护航", "buque atacado", "navire attaqué", "هجوم على سفينة", "нападение на судно", "船舶攻撃", "선박 피격"],
+     "exclude_if": [], "anchors": ["2023-11-19 起胡塞袭击商船"], "note": "直接触发绕行与战争险"},
+
+    {"id": "D4-04", "dim": "D4", "name_cn": "运价飙升与附加费", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["freight rate surge", "freight rates soar", "spot rate spike", "surcharge", "peak season surcharge", "GRR", "rate increase", "运价飙升", "运价上涨", "即期运价", "附加费", "旺季附加费", "综合费率上涨", "运费上涨", "flete se dispara", "taux de fret", "ارتفاع أسعار الشحن", "рост фрахта", "運賃高騰", "운임 급등"],
+     "exclude_if": [], "anchors": ["2023-12 SCFI 北欧线 +339%"], "note": "是结果型指标，常由 D4-01/03 引发，做二次确认"},
+
+    {"id": "D4-05", "dim": "D4", "name_cn": "运价回落与运力恢复", "direction": -1, "strength": 4, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["freight rates fall", "rate decline", "capacity restored", "resume sailings", "normal routing resumed", "运价回落", "运价下跌", "运力恢复", "复航", "恢复航线", "运价趋稳", "tarifas bajan", "baisse des taux", "انخفاض الأسعار", "снижение фрахта", "運賃下落", "운임 하락"],
+     "exclude_if": [], "anchors": ["2024-02 部分航司恢复红海航行"], "note": "利好族，与 D4-01/03 对冲"},
+
+    {"id": "D4-06", "dim": "D4", "name_cn": "空域关闭与航班取消", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": ["industry_logistics", "industry_core"],
+     "trigger_any": ["airspace closure", "flights cancelled", "flight cancellations", "airlines suspend", "air route closed", "NOTAM", "禁飞", "空域关闭", "航班取消", "航司停飞", "航线关闭", "航行通告", "cierre del espacio aéreo", "vols annulés", "إلغاء الرحلات", "отмена рейсов", "空路閉鎖", "항공편 취소"],
+     "exclude_if": [], "anchors": ["2026-12-28 FAA 古巴空域禁令"], "note": "高价值 3C 依赖空运，强度 4"},
+
+    {"id": "D4-07", "dim": "D4", "name_cn": "清关延误与口岸拥堵", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_trade",
+     "trigger_any": ["customs clearance delay", "border backlog", "port of entry congestion", "inspection backlog", "清关延误", "口岸拥堵", "查验积压", "通关受阻", "retraso en aduana", "retard douanier", "تأخير التخليص", "задержка оформления", "通関遅延", "통관 지연"],
+     "exclude_if": [], "anchors": ["2025 美国 CBP 加强查验"], "note": "强度 3，多国同时发生时升到 4"},
+
+    {"id": "D4-08", "dim": "D4", "name_cn": "战争险与保费飙升", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["war risk premium", "war risk insurance", "insurance withdrawal", "P&I surcharge", "hull premium", "战争险", "保费飙升", "保险撤保", "船东互保", "加收战争险", "prima de riesgo de guerra", "prime de guerre", "تأمين مخاطر الحرب", "военный риск", "戦争保険", "전쟁 보험"],
+     "exclude_if": [], "anchors": ["2023-12 红海战争险费率 0.1%→0.7%"], "note": "成本的隐性放大器"},
+
+    {"id": "D4-09", "dim": "D4", "name_cn": "港口运营权变更", "direction": 1, "strength": 3, "event_type": "regime", "require_pack": "industry_logistics",
+     "trigger_any": ["port concession", "terminal takeover", "port nationalisation", "operating rights revoked", "港口特许权", "码头接管", "港口国有化", "运营权收回", "concesión portuaria", "concession portuaire", "امتياز الميناء", "портовая концессия", "港湾運営権", "항만 운영권"],
+     "exclude_if": [], "anchors": ["2024 部分国家收回码头运营权"], "note": "影响装卸效率与航线稳定性"},
+
+    {"id": "D4-10", "dim": "D4", "name_cn": "陆路通道与班列中断", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["rail corridor disruption", "china-europe railway", "freight train suspended", "border crossing closed", "land route blocked", "中欧班列", "铁路通道中断", "货运列车停运", "边境口岸关闭", "陆路受阻", "corredor ferroviario", "corridor ferroviaire", "ممر السكك الحديدية", "железнодорожный коридор", "鉄道輸送", "철도 운송"],
+     "exclude_if": [], "anchors": ["2022 中欧班列绕行", "2024 波兰边境拥堵"], "note": "红海危机期间是替代通道，中断即失去缓冲"},
+
+    {"id": "D4-11", "dim": "D4", "name_cn": "自然灾害致港口停摆", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": "industry_logistics",
+     "trigger_any": ["earthquake", "typhoon", "hurricane", "flood", "tsunami", "port shutdown", "terminal shut", "地震", "台风", "飓风", "洪水", "海啸", "港口停摆", "码头停工", "terremoto", "typhon", "ouragan", "زلزال", "إعصار", "землетрясение", "тайфун", "地震", "台風", "지진", "태풍"],
+     "exclude_if": [], "anchors": ["2024-09 台风摩羯影响华南港口", "2023 土耳其地震"], "note": "必须与港口/物流共现，否则只是灾害新闻"},
+
+    {"id": "D4-12", "dim": "D4", "name_cn": "空域与航线恢复", "direction": -1, "strength": 4, "event_type": "shock", "require_pack": ["industry_logistics", "industry_core"],
+     "trigger_any": ["airspace reopened", "airspace restriction lifted", "ban lifted", "flights resume", "routes resume", "shipping resumes", "canal reopened", "normal operations resume", "解除禁飞", "空域重开", "恢复航班", "复航", "运河恢复通航", "恢复正常运营", "restricción levantada", "réouverture de l'espace aérien", "رفع القيود الجوية", "открытие воздушного пространства", "空域再開", "영공 재개방"],
+     "exclude_if": [], "anchors": ["2021-03-29 苏伊士脱浅复航", "2026-12-29 FAA 解除哈瓦那空域禁飞（东部仍限）"], "note": "补偿族：与 D2-13/D4-06 对冲。2026-12-29 案例为部分解除，强度按覆盖范围降到 3"},
+
+    {"id": "D4-13", "dim": "D4", "name_cn": "运力与舱位紧张", "direction": 1, "strength": 3, "event_type": "regime", "require_pack": "industry_logistics",
+     "trigger_any": ["capacity shortage", "space shortage", "no available slots", "booking suspended", "rolled cargo", "舱位紧张", "爆舱", "订舱受限", "甩柜", "运力短缺", "escasez de capacidad", "pénurie de capacité", "نقص السعة", "нехватка мощностей", "スペース不足", "선복 부족"],
+     "exclude_if": [], "anchors": ["2023-12 春节前欧线爆舱"], "note": "运价飙升的前置信号，与 D4-04 联动"},
+
+    {"id": "D5-01", "dim": "D5", "name_cn": "产品召回与安全处罚", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": "industry_core",
+     "trigger_any": ["product recall", "recall notice", "safety violation", "unsafe product", "consumer safety alert", "产品召回", "召回", "安全隐患", "不合格产品", "消费安全警示", "retirada del producto", "rappel de produit", "استدعاء المنتج", "отзыв продукции", "リコール", "리콜"],
+     "exclude_if": [], "anchors": ["2022 多国召回问题充电宝", "2023 美国 CPSC 召回"], "note": "对品牌与渠道的直接打击"},
+
+    {"id": "D5-02", "dim": "D5", "name_cn": "数据合规处罚", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": "industry_core",
+     "trigger_any": ["GDPR fine", "data protection fine", "data breach", "data transfer ban", "privacy violation", "数据出境", "隐私罚款", "数据泄露", "数据本地化", "违反数据保护", "multa GDPR", "amende RGPD", "غرامة حماية البيانات", "штраф за данные", "GDPR 制裁", "개인정보 과징금"],
+     "exclude_if": [], "anchors": ["2023 爱尔兰对 Meta 罚 13 亿欧元", "2024 多国数据跨境限制"], "note": "与智能终端强相关（联网设备）"},
+
+    {"id": "D5-03", "dim": "D5", "name_cn": "反垄断与竞争调查", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_core",
+     "trigger_any": ["antitrust", "competition investigation", "abuse of dominance", "cartel", "merger review", "反垄断", "竞争调查", "滥用市场支配地位", "卡特尔", "并购审查", "antimonopolio", "concurrence", "مكافحة الاحتكار", "антимонопольное", "独占禁止", "반독점"],
+     "exclude_if": [], "anchors": ["2024 欧盟 DMA 对大型平台执法"], "note": "影响渠道与生态准入"},
+
+    {"id": "D5-04", "dim": "D5", "name_cn": "知识产权诉讼与 337 调查", "direction": 1, "strength": 4, "event_type": "shock", "require_pack": "industry_core",
+     "trigger_any": ["patent infringement", "section 337", "ITC investigation", "patent lawsuit", "trade secret", "injunction", "专利侵权", "337 调查", "知识产权诉讼", "商业秘密", "禁令", "exclusion order", "infracción de patentes", "contrefaçon de brevet", "انتهاك براءة الاختراع", "нарушение патента", "特許侵害", "특허 침해"],
+     "exclude_if": [], "anchors": ["2023-2024 多起 337 调查针对中国电子企业"], "note": "337 可导致排除令，直接禁入美国市场"},
+
+    {"id": "D5-05", "dim": "D5", "name_cn": "产品责任与消费者诉讼", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_core",
+     "trigger_any": ["product liability", "class action", "consumer lawsuit", "injury claim", "产品责任", "集体诉讼", "消费者诉讼", "人身伤害索赔", "responsabilidad del producto", "responsabilité du produit", "مسؤولية المنتج", "ответственность за продукт", "製造物責任", "제조물 책임"],
+     "exclude_if": [], "anchors": ["2024 电池起火集体诉讼"], "note": "与 D5-01 常同时发生"},
+
+    {"id": "D5-06", "dim": "D5", "name_cn": "强迫劳动与供应链尽职", "direction": 1, "strength": 5, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["forced labour", "forced labor", "UFLPA", "supply chain due diligence", "withhold release order", "WRO", "entity list forced labor", "强迫劳动", "供应链尽职调查", "暂扣令", "供应链溯源", "工作条件调查", "trabajo forzoso", "travail forcé", "العمل القسري", "принудительный труд", "強制労働", "강제 노동"],
+     "exclude_if": [], "anchors": ["2021-2022 美国 UFLPA 执法", "2023 光伏与电子供应链暂扣"], "note": "可致整批货物被扣，强度 5"},
+
+    {"id": "D5-07", "dim": "D5", "name_cn": "环保与化学品合规处罚", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_core",
+     "trigger_any": ["RoHS", "REACH", "PFAS ban", "WEEE", "hazardous substance", "environmental fine", "环保处罚", "化学品限制", "有害物质", "电子废弃物", "环境罚款", " sustancia peligrosa", "substance dangereuse", "مواد خطرة", "опасные вещества", "有害物質", "유해물질"],
+     "exclude_if": [], "anchors": ["2023 欧盟 PFAS 限制提案", "2024 电池法规执法"], "note": "与电池、包装、材料直接相关"},
+
+    {"id": "D5-08", "dim": "D5", "name_cn": "合同违约与仲裁", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_trade",
+     "trigger_any": ["breach of contract", "arbitration award", "contract dispute", "force majeure", "违约", "仲裁裁决", "合同纠纷", "不可抗力", "incumplimiento de contrato", "rupture de contrat", "إخلال بالعقد", "нарушение контракта", "契約違反", "계약 위반"],
+     "exclude_if": [], "anchors": ["2022 不可抗力条款争议激增"], "note": "供应链中断时的次生风险"},
+
+    {"id": "D5-09", "dim": "D5", "name_cn": "反腐败与合规执法", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_trade",
+     "trigger_any": ["FCPA", "bribery", "anti-corruption investigation", "compliance enforcement", "反腐败", "行贿", "合规执法", "商业贿赂调查", "soborno", "corruption", "الرشوة", "взяточничество", "贈収賄", "뇌물"],
+     "exclude_if": [], "anchors": ["2024 多起跨境贿赂和解"], "note": "影响海外子公司与代理网络"},
+
+    {"id": "D5-10", "dim": "D5", "name_cn": "行业准入与牌照吊销", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_core",
+     "trigger_any": ["licence revoked", "market access denied", "import registration suspended", "type approval withdrawn", "certification withdrawn", "牌照吊销", "准入被拒", "进口注册暂停", "型式认证撤销", "认证撤销", "licencia revocada", "licence révoquée", "سحب الترخيص", "отзыв лицензии", "認証取消", "인증 취소"],
+     "exclude_if": [], "anchors": ["2023 印度 BIS 强制认证延迟", "2024 部分国家撤销量子认证"], "note": "准入型风险，恢复需重新认证"},
+
+    {"id": "D6-01", "dim": "D6", "name_cn": "汇率剧烈波动", "direction": 1, "strength": 3, "event_type": "shock", "require_pack": "industry_finance",
+     "trigger_any": ["currency plunge", "currency crash", "devaluation", "depreciation", "exchange rate volatility", "capital flight", "本币暴跌", "货币贬值", "汇率剧烈波动", "资本外逃", "汇率失守", "depreciación", "dévaluation", "انهيار العملة", "девальвация", "通貨暴落", "환율 급변"],
+     "exclude_if": [], "anchors": ["2022 斯里兰卡卢比崩盘", "2024 埃及镑贬值"], "note": "影响报价与回款，强度 3"},
+
+    {"id": "D6-02", "dim": "D6", "name_cn": "外汇管制与结汇限制", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_finance",
+     "trigger_any": ["capital control", "foreign exchange restriction", "FX control", "currency conversion limit", "repatriation restriction", "外汇管制", "结汇限制", "购汇限制", "资金汇出限制", "外汇额度", "control de capitales", "contrôle des changes", "قيود النقد الأجنبي", "валютный контроль", "資本規制", "외환 통제"],
+     "exclude_if": [], "anchors": ["2023 尼日利亚外汇管制", "2024 阿根廷进口付汇限制"], "note": "回款受阻，强度 4"},
+
+    {"id": "D6-03", "dim": "D6", "name_cn": "支付清算通道受阻", "direction": 1, "strength": 5, "event_type": "shock", "require_pack": "industry_finance",
+     "trigger_any": ["SWIFT ban", "cut from SWIFT", "payment channel cut", "banking channel blocked", "correspondent bank closed", "de-risking", "清算通道", "切断 SWIFT", "支付中断", "代理行关闭", "银行通道关闭", "expulsión de SWIFT", "exclusion de SWIFT", "فصل عن سويفت", "отключение от SWIFT", "SWIFT 排除", "SWIFT 배제"],
+     "exclude_if": [], "anchors": ["2022-03 俄主要银行被切 SWIFT"], "note": "最致命一级，强度 5"},
+
+    {"id": "D6-04", "dim": "D6", "name_cn": "利率与融资成本上升", "direction": 1, "strength": 3, "event_type": "regime", "require_pack": "industry_finance",
+     "trigger_any": ["interest rate hike", "rate increase", "borrowing cost rise", "tightening credit", "加息", "利率上升", "融资成本上升", "信贷收紧", "alza de tasas", "hausse des taux", "رفع أسعار الفائدة", "повышение ставки", "利上げ", "금리 인상"],
+     "exclude_if": [], "anchors": ["2022-2023 全球加息周期"], "note": "影响库存与账期成本"},
+
+    {"id": "D6-05", "dim": "D6", "name_cn": "主权评级下调与债务违约", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_finance",
+     "trigger_any": ["sovereign downgrade", "credit rating cut", "debt default", "restructuring", "IMF bailout", "评级下调", "主权评级", "债务违约", "债务重组", "救助计划", "rebaja de calificación", "abaissement de notation", "خفض التصنيف", "снижение рейтинга", "格下げ", "신용등급 강등"],
+     "exclude_if": [], "anchors": ["2022 斯里兰卡违约", "2023 加纳债务重组"], "note": "预示付汇能力下降"},
+
+    {"id": "D6-06", "dim": "D6", "name_cn": "外资审查收紧", "direction": 1, "strength": 4, "event_type": "regime", "require_pack": "industry_finance",
+     "trigger_any": ["FDI screening", "foreign investment review", "CFIUS", "national security review", "investment restriction", "外资审查", "外商投资审查", "国家安全审查", "投资限制", "否决投资", "revisión de inversiones", "contrôle des investissements", "مراجعة الاستثمار", "проверка инвестиций", "投資審査", "외국인 투자 심사"],
+     "exclude_if": [], "anchors": ["2023 多国收紧外资审查"], "note": "影响建厂与并购布局"},
+
+    {"id": "D6-07", "dim": "D6", "name_cn": "出口信贷与政策性保险支持", "direction": -1, "strength": 3, "event_type": "regime", "require_pack": "industry_finance",
+     "trigger_any": ["export credit", "export credit agency", "policy insurance", "export guarantee", "trade finance support", "出口信贷", "出口信用保险", "政策性保险", "出口担保", "贸易融资支持", "crédito a la exportación", "crédit à l'exportation", "ائتمان التصدير", "экспортный кредит", "輸出信用", "수출 신용"],
+     "exclude_if": [], "anchors": ["2024 多国扩大出口信用支持"], "note": "利好族，强度 3"},
+
+    {"id": "D6-08", "dim": "D6", "name_cn": "补贴与出口退税", "direction": -1, "strength": 3, "event_type": "regime", "require_pack": "industry_finance",
+     "trigger_any": ["export subsidy", "tax rebate", "export tax rebate", "VAT refund", "cash grant", "出口退税", "出口补贴", "增值税退税", "财政补贴", "补贴政策", "subvención a la exportación", "subvention à l'exportation", "دعم التصدير", "экспортная субсидия", "輸出補助", "수출 보조금"],
+     "exclude_if": [], "anchors": ["2022 中国出口退税提速", "2024 多国产业补贴"], "note": "利好族；别国补贴反而可能构成我方劣势，需按主体定向"}
+  ]
+}

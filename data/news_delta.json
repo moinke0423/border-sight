@@ -1,0 +1,10 @@
+{
+ "meta": {"day": "", "generated_at": "", "mode": "init", "rules_version": "1.0", "stale": false,
+  "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"},
+ "stats": {},
+ "by_country": {},
+ "today_by_country": {},
+ "events": [],
+ "observe": [],
+ "dropped_sample": []
+}

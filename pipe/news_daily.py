@@ -1,0 +1,769 @@
+# -*- coding: utf-8 -*-
+"""新闻事件日更：GDELT 宽抓 → 归一 → 四道闸门 → 事件簇 → 六维打分 → 叠加快照。
+
+为什么这样设计（写给后来改代码的人）
+  · 抓：GDELT DOC 2.0 artlist，14 条宽查询分头覆盖六维事件词，全球不限国家。
+        宽抓 + 严筛：查询只负责把"可能相关"的稿子捞回来，判定交给本地词库，
+        这样词库可以写到 1300 多个词，不受接口 query 长度限制。
+  · 筛：G1 产业共现（文章级四包任一 + 族级 require_pack）、
+        G2 多源交叉（≥2 个国家独立根域，或 1 个官方源背书），
+        G3 情绪（artlist 不返回 tone 字段，改用情绪词表减权，不靠主观判断），
+        G4 排除（战争隐喻、体育娱乐、假设语气、历史回顾）。
+  · 算：事件簇 = 族 + 日 + 涉及国集合。一个簇只计一次族强度，
+        不按报道篇数累加，否则一场战事 30 篇稿子会被算成 30 倍风险。
+  · 衰：脉冲型（shock）半衰期 21 天、超过 45 天归零；
+        状态型（regime，如关税税率、管制清单）不衰减，45 天后退出窗口。
+  · 叠：每个关境 dims = law_dims + news_delta，两段都留痕，可以单独回退新闻。
+  · 败：新闻源是外部依赖，限流或断网都不许拖垮法条主链路。
+        抓不到就沿用上次 news_delta、记 stale 小时数，仍然 return 0。
+"""
+
+import hashlib
+import json
+import math
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+CST = timezone(timedelta(hours=8))
+DIMS = ["D1", "D2", "D3", "D4", "D5", "D6"]
+# 体系性冲击向全部关境外溢的维度：地缘、贸易合规、出口管制、物流航运
+# 合同与法务、资本与结算属于"本国境内制度"，只落在事件涉及国
+GLOBAL_DIMS = {"D1", "D2", "D3", "D4"}
+GLOBAL_SPILL = 0.3
+LOCAL_ONLY = 0.0
+
+GDELT = "https://api.gdeltproject.org/api/v2/doc/doc"
+UA = "Mozilla/5.0 (compatible; BorderSight-News/1.0)"
+
+# 14 条宽查询：每条想问接口"最近有没有这类事"，判不判由词库决定。
+# OR 必须大写、短语用双引号，这是 GDELT 的语法要求。
+QUERIES = [
+    ("trade", '(tariff OR "import duty" OR "customs duty" OR "anti-dumping" OR "countervailing duty")'),
+    ("trade", '("free trade" OR "tariff cut" OR "trade deal" OR "trade agreement" OR "customs union")'),
+    ("export", '("export control" OR "export ban" OR "entity list" OR "dual-use" OR "export restriction")'),
+    ("export", '("export licence" OR "export license" OR "licensing requirement" OR "end-user" OR "catch-all")'),
+    ("critical", '(gallium OR germanium OR "rare earth" OR graphite OR antimony OR "critical minerals")'),
+    ("geo", '(airstrike OR "military strike" OR invasion OR "airspace closed" OR "no-fly zone" OR mobilization)'),
+    ("geo", '(sanctions OR "asset freeze" OR OFAC OR embargo OR "export embargo")'),
+    ("geo", '(coup OR "martial law" OR "state of emergency" OR nationalization OR expropriation OR "border closure")'),
+    ("logistics", '("Red Sea" OR "Suez Canal" OR "port congestion" OR "freight rate" OR "shipping disruption")'),
+    ("logistics", '("container shortage" OR "port strike" OR "customs strike" OR "air cargo" OR "flight suspension")'),
+    ("legal", '("product recall" OR "product liability" OR "class action" OR "contract dispute" OR "arbitration award")'),
+    ("legal", '("type approval" OR "conformity assessment" OR "certification required" OR "safety standard" OR "market surveillance")'),
+    ("finance", '("capital control" OR "foreign exchange" OR "currency crisis" OR "payment blocked" OR "bank sanctions")'),
+    ("industry", '(semiconductor OR "chip shortage" OR "supply chain" OR electronics OR smartphone OR battery)'),
+]
+
+OFFICIAL_HINT = (".gov", "gov.", "government", "ministry", "customs", "europa.eu", "wto.org",
+                 "oecd.org", "un.org", "imf.org", "bis.org", "federalregister.gov", "eur-lex")
+
+EMOTION_WORDS = ["slams", "blasts", "fury", "outrage", "propaganda", "regime", "tyranny",
+                 "shocking", "bombshell", "hails", "triumph", "humiliated", "crushing",
+                 "怒斥", "炮轰", "震惊", "强烈谴责", "傲慢", "霸凌", "别有用心"]
+
+STOPWORDS_CN = ["的", "了", "和", "与", "在", "是", "为", "对", "将", "已", "并"]
+
+
+def now_cst():
+    return datetime.now(CST)
+
+
+def day_str(dt):
+    return dt.strftime("%Y.%m.%d")
+
+
+def load_json(p, default=None):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def write_json(p, obj):
+    Path(p).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def clamp(x, lo, hi):
+    return max(lo, min(hi, x))
+
+
+# ---------------------------------------------------------------- L1 归一
+
+def parse_seendate(s):
+    """GDELT 的 seendate 形如 20231215T123000Z。"""
+    s = (s or "").strip()
+    for fmt in ("%Y%m%dT%H%M%SZ", "%Y%m%d%H%M%S"):
+        try:
+            return datetime.strptime(s, fmt).replace(tzinfo=timezone.utc).astimezone(CST)
+        except ValueError:
+            continue
+    return None
+
+
+def root_domain(url):
+    try:
+        host = urlparse(url).netloc.lower()
+    except Exception:
+        return ""
+    host = host.split(":")[0]
+    for pre in ("www.", "m.", "amp."):
+        if host.startswith(pre):
+            host = host[len(pre):]
+    return host
+
+
+def norm_article(a):
+    url = (a.get("url") or "").strip()
+    if not url:
+        return None
+    dt = parse_seendate(a.get("seendate"))
+    if dt is None:
+        return None
+    title = re.sub(r"<[^>]+>", "", a.get("title") or "").strip()
+    if len(title) < 8:
+        return None
+    dom = root_domain(url)
+    return {
+        "url": url,
+        "title": title,
+        "domain": dom,
+        "lang": (a.get("language") or "").strip(),
+        "source_country": (a.get("sourcecountry") or "").strip(),
+        "dt": dt,
+        "day": day_str(dt),
+        "uid": hashlib.sha1((url + "|" + title).encode("utf-8")).hexdigest()[:16],
+    }
+
+
+# ---------------------------------------------------------------- 国名识别
+
+def build_country_index(names):
+    """names: {ISO3: {"cn": 中文名, "en": [英文别名...]}}"""
+    idx = []
+    for code, v in names.items():
+        cn = v.get("cn") or ""
+        if cn:
+            idx.append((code, cn.lower(), True))
+        for e in (v.get("en") or []):
+            e = e.strip().lower()
+            if len(e) >= 4:          # 太短的别名（如 "US"）单独处理，避免误配
+                idx.append((code, e, False))
+    # 长名优先，避免 "Guinea" 抢在 "Guinea-Bissau" 前面
+    idx.sort(key=lambda x: -len(x[1]))
+    short = {c: [e.lower() for e in (v.get("en") or []) if len(e.strip()) < 4]
+             for c, v in names.items()}
+    return idx, short
+
+
+def find_code_by_name(name, names):
+    n = (name or "").strip().lower()
+    if not n:
+        return None
+    for code, v in names.items():
+        if n == (v.get("cn") or "").lower():
+            return code
+        for e in (v.get("en") or []):
+            if n == e.lower():
+                return code
+    return None
+
+
+def detect_countries(text, idx, short):
+    t = text.lower()
+    found = set()
+    for code, alias, is_cn in idx:
+        if is_cn:
+            if alias in t:
+                found.add(code)
+        else:
+            if re.search(r"(?<![a-z])" + re.escape(alias) + r"(?![a-z])", t):
+                found.add(code)
+    for code, al in short.items():
+        for a in al:
+            if re.search(r"(?<![a-z])" + re.escape(a) + r"(?![a-z])", t):
+                found.add(code)
+    return found
+
+
+# ---------------------------------------------------------------- L2 闸门
+
+def industry_any(text_low, packs):
+    for pk in packs.values():
+        for w in pk.get("terms", []):
+            if w.lower() in text_low:
+                return True
+    return False
+
+
+def pack_hit(text_low, packs, require):
+    names = [require] if isinstance(require, str) else list(require or [])
+    for n in names:
+        pk = packs.get(n)
+        if not pk:
+            continue
+        for w in pk.get("terms", []):
+            if w.lower() in text_low:
+                return True
+    return False
+
+
+def match_families(text_low, rules):
+    """返回 [(family, note)]。note 记录被哪一条排除掉，便于追溯。"""
+    packs = rules["industry_packs"]
+    out = []
+    for f in rules["families"]:
+        trig = None
+        for w in f.get("trigger_any", []):
+            if w.lower() in text_low:
+                trig = w
+                break
+        if trig is None:
+            continue
+        if not pack_hit(text_low, packs, f.get("require_pack")):
+            continue
+        ex = None
+        for w in f.get("exclude_if", []) or []:
+            if w.lower() in text_low:
+                ex = w
+                break
+        if ex is not None:
+            continue
+        out.append((f, trig))
+    return out
+
+
+def g4_reason(text_low, rules):
+    """命中题材黑名单直接剔除；隐喻只用来压制 D2，不整体剔除。"""
+    ex = rules.get("global_excludes", {})
+    for w in ex.get("topics_off", []):
+        if w.lower() in text_low:
+            return "题材黑名单:%s" % w
+    return None
+
+
+def tone_weight(text_low):
+    hits = sum(1 for w in EMOTION_WORDS if w in text_low)
+    if hits >= 2:
+        return 0.4, "情绪词 %d 个，减权 0.4" % hits
+    return 1.0, ""
+
+
+def hedge_weight(text_low, rules):
+    ex = rules.get("global_excludes", {})
+    w = 1.0
+    notes = []
+    for word in ex.get("hedge_words", []):
+        if re.search(r"(?<![a-z])" + re.escape(word.lower()) + r"(?![a-z])", text_low):
+            w *= 0.5
+            notes.append("假设语气:%s" % word)
+            break
+    for word in ex.get("history_recap", []):
+        if word.lower() in text_low:
+            w *= 0.3
+            notes.append("历史回顾:%s" % word)
+            break
+    return w, notes
+
+
+def is_official(dom, source_country):
+    d = dom.lower()
+    if any(h in d for h in OFFICIAL_HINT):
+        return True
+    return False
+
+
+# ---------------------------------------------------------------- L3 事件簇
+
+def cluster_key(family_id, day, codes):
+    return "%s|%s|%s" % (family_id, day, ",".join(sorted(codes)) or "GLOBAL")
+
+
+def score_family(fam, weight, tone_w, hedge_w, opts):
+    pts = opts["strength_to_points"].get(str(fam["strength"]), 1.0)
+    signed = pts * (1 if fam["direction"] > 0 else -1)
+    return round(signed * weight * tone_w * hedge_w, 3)
+
+
+def decay_factor(event_type, age_days, opts):
+    if event_type == "shock":
+        if age_days > 45:
+            return 0.0
+        return 0.5 ** (age_days / float(opts["decay_shock_halflife_days"]))
+    # 状态型不衰减，但 45 天后退出窗口，避免老政策一直压着
+    return 1.0 if age_days <= 45 else 0.0
+
+
+# ---------------------------------------------------------------- L0 抓取
+
+def fetch_query(sess, q, timespan="2d", maxrecords=250, tries=3, verbose=False):
+    params = {"query": q, "mode": "artlist", "maxrecords": str(maxrecords),
+              "format": "json", "timespan": timespan, "sort": "datedesc"}
+    last = ""
+    for i in range(tries):
+        try:
+            r = sess.get(GDELT, params=params, timeout=50, headers={"User-Agent": UA})
+        except Exception as e:
+            last = "异常 %s" % e
+            time.sleep(8)
+            continue
+        if r.status_code == 429:
+            last = "429 限流"
+            time.sleep(40 + 20 * i)
+            continue
+        if r.status_code != 200:
+            last = "HTTP %d" % r.status_code
+            time.sleep(8)
+            continue
+        body = r.text.strip()
+        if not body or body[0] != "{":
+            # 无结果时 GDELT 返回空串或纯文本提示，按 0 条处理，不算失败
+            return [], "空返回"
+        try:
+            data = json.loads(body)
+        except Exception:
+            last = "JSON 解析失败"
+            time.sleep(8)
+            continue
+        arts = data.get("articles") or []
+        if verbose:
+            print("  查询 %s… → %d 条" % (q[:40], len(arts)))
+        return arts, ""
+    return [], last
+
+
+def collect(rules, names, sample_dir=None, verbose=True):
+    """返回 (articles, report)。sample_dir 非空时走离线样本，不联网。"""
+    arts = []
+    report = {"queries": [], "ok": 0, "fail": 0, "mode": "offline" if sample_dir else "gdelt"}
+    if sample_dir:
+        for p in sorted(Path(sample_dir).glob("*.json")):
+            d = load_json(p, {}) or {}
+            for a in (d.get("articles") or []):
+                arts.append(a)
+            report["queries"].append({"file": p.name, "n": len(d.get("articles") or [])})
+            report["ok"] += 1
+        return arts, report
+
+    import requests
+    sess = requests.Session()
+    for label, q in QUERIES:
+        got, err = fetch_query(sess, q, timespan="2d", maxrecords=250, verbose=verbose)
+        report["queries"].append({"label": label, "q": q, "n": len(got), "err": err})
+        if got:
+            arts.extend(got)
+            report["ok"] += 1
+        else:
+            report["fail"] += 1
+        time.sleep(6)
+    return arts, report
+
+
+# ---------------------------------------------------------------- 主流程
+
+def build(rules, names, raw_arts, today):
+    """把抓回来的稿子筛成事件簇，再算成每个关境的六维增量。"""
+    opts = rules["meta"]["scoring"]
+    packs = rules["industry_packs"]
+    idx, short = build_country_index(names)
+    name_of = {c: v.get("cn") for c, v in names.items()}
+
+    seen = load_json(DATA / "news_seen.json", {}) or {}
+    seen_urls = seen.get("urls") or {}
+    seen_events = seen.get("events") or {}
+    kept, dropped = [], []
+
+    for a in raw_arts:
+        art = norm_article(a)
+        if art is None:
+            continue
+        if art["uid"] in seen_urls:
+            dropped.append({"uid": art["uid"], "why": "已收录过", "title": art["title"][:60]})
+            continue
+        low = (art["title"] + " " + urlparse(art["url"]).path.replace("/", " ").replace("-", " ")).lower()
+        if not industry_any(low, packs):
+            dropped.append({"uid": art["uid"], "why": "G1 无产业共现", "title": art["title"][:60]})
+            continue
+        bad = g4_reason(low, rules)
+        if bad:
+            dropped.append({"uid": art["uid"], "why": "G4 " + bad, "title": art["title"][:60]})
+            continue
+        fams = match_families(low, rules)
+        if not fams:
+            dropped.append({"uid": art["uid"], "why": "无事件族命中", "title": art["title"][:60]})
+            continue
+        tone_w, tone_note = tone_weight(low)
+        hg_w, hg_notes = hedge_weight(low, rules)
+        codes = detect_countries(art["title"], idx, short)
+        # 报道国不等于事件发生国：只用来判"有没有跨国交叉"，不并进事件涉及国，
+        # 否则同一事件会因为两国媒体各报一遍而被拆成两个单源簇、永远过不了闸
+        sc_code = find_code_by_name(art["source_country"], names)
+        if not codes:
+            codes = set()
+        art.update({
+            "families": [{"id": f["id"], "dim": f["dim"], "direction": f["direction"],
+                          "strength": f["strength"], "type": f["event_type"], "name": f["name_cn"]}
+                         for f, _ in fams],
+            "codes": codes,
+            "source_code": sc_code,
+            "tone_w": tone_w, "tone_note": tone_note,
+            "hedge_w": hg_w, "hedge_note": ";".join(hg_notes),
+            "official": is_official(art["domain"], art["source_country"]),
+        })
+        kept.append(art)
+
+    # 事件簇：族 + 日 + 涉及国集合
+    clusters = {}
+    for art in kept:
+        for fam in art["families"]:
+            k = cluster_key(fam["id"], art["day"], art["codes"])
+            cl = clusters.setdefault(k, {
+                "key": k, "family": fam, "day": art["day"],
+                "codes": set(art["codes"]), "domains": set(), "source_countries": set(),
+                "arts": [], "tone_w": 0.0, "hedge_w": 0.0, "official": False,
+            })
+            cl["domains"].add(art["domain"])
+            if art["source_country"]:
+                cl["source_countries"].add(art["source_country"])
+            cl["arts"].append(art)
+            cl["tone_w"] = max(cl["tone_w"], art["tone_w"])
+            cl["hedge_w"] = max(cl["hedge_w"], art["hedge_w"])
+            cl["official"] = cl["official"] or art["official"]
+
+    events, observe = [], []
+    for k, cl in clusters.items():
+        n_dom = len(cl["domains"])
+        n_cty = len(cl["source_countries"])
+        if cl["official"]:
+            weight, gate = opts["weights"]["official_source"], "官方源背书"
+        elif n_dom >= 2 and n_cty >= 2:
+            weight, gate = opts["weights"]["multi_country"], "%d 国 %d 源交叉" % (n_cty, n_dom)
+        else:
+            weight, gate = opts["weights"]["single_source"], "单源，仅入观察池"
+
+        first = cl["arts"][0]
+        fam = cl["family"]
+        age = (today - datetime.strptime(cl["day"], "%Y.%m.%d").replace(tzinfo=CST)).days
+        dec = decay_factor(fam["type"], max(0, age), opts)
+        pts = score_family(fam, weight, cl["tone_w"], cl["hedge_w"], opts)
+        ev = {
+            "day": cl["day"],
+            "family": fam["id"],
+            "family_name": fam["name"],
+            "dim": fam["dim"],
+            "direction": fam["direction"],
+            "strength": fam["strength"],
+            "event_type": fam["type"],
+            "points": pts,
+            "decay": round(dec, 3),
+            "weight": weight,
+            "gate": gate,
+            "verified": weight > 0,
+            "n_domains": n_dom,
+            "n_countries": n_cty,
+            "source_countries": sorted(cl["source_countries"]),
+            "countries": sorted(cl["codes"]),
+            "title": first["title"][:160],
+            "url": first["url"],
+            "domain": first["domain"],
+            "lang": first["lang"],
+            "n_articles": len(cl["arts"]),
+            "links": [{"title": a["title"][:120], "url": a["url"], "domain": a["domain"]}
+                      for a in cl["arts"][:5]],
+            "tags": [fam["name"], fam["dim"]],
+            "note": "; ".join([x for x in (first["tone_note"], first["hedge_note"]) if x]),
+        }
+        (events if ev["verified"] else observe).append(ev)
+
+    # 冷却：同族同国 7 天内只计一次。
+    # 同时记 first（首次进库日）与 last（最近一次计入的事件日）：
+    # 同一天跑四趟，第一趟把事件收进库里，后面几趟不能重复算"今日新增"。
+    ordered = sorted(events, key=lambda e: e["day"])
+    cooled = []
+    for e in ordered:
+        k = "%s|%s" % (e["family"], ",".join(e["countries"]) or "GLOBAL")
+        rec = seen_events.get(k)
+        if isinstance(rec, str):
+            rec = {"first": rec, "last": rec}
+        last = (rec or {}).get("last")
+        if last:
+            gap = (datetime.strptime(e["day"], "%Y.%m.%d") -
+                   datetime.strptime(last, "%Y.%m.%d")).days
+            if gap < opts["cooldown_same_event_days"]:
+                e["verified"] = False
+                e["gate"] = "同事件冷却（%d 天内已计过）" % gap
+                observe.append(e)
+                continue
+        e["first_seen"] = (rec or {}).get("first") or day_str(today)
+        seen_events[k] = {"first": e["first_seen"], "last": e["day"]}
+        cooled.append(e)
+
+    # 合并上次已入库事件。
+    # 每天跑四趟，第一趟把这批稿子收进 seen 之后，后面几趟抓到的还是同一批稿子、
+    # 全部被判"已收录过"丢掉，如果只看本次抓取，分数会被清零。
+    # 所以新闻增量按 45 天窗口累积：上次的事件 + 本次新过闸的事件，一起重新衰减、重新封顶。
+    prev = load_json(DATA / "news_delta.json", {}) or {}
+    prev_ev = {}
+    for e0 in (prev.get("events") or []):
+        if not e0.get("verified"):
+            continue
+        prev_ev["%s|%s|%s" % (e0["family"], ",".join(e0.get("countries") or []) or "GLOBAL", e0["day"])] = e0
+    merged = list(prev_ev.values())
+    for e in cooled:
+        k2 = "%s|%s|%s" % (e["family"], ",".join(e.get("countries") or []) or "GLOBAL", e["day"])
+        if k2 in prev_ev:
+            continue
+        merged.append(e)
+
+    # 打分：按国家 × 维度
+    # 每个事件先算它对每个关境的原始贡献（points × 国家系数 × 衰减）；
+    # 当天新进库的事件若让某国某维合计超过 ±5，就按比例缩到 ±5，
+    # 把缩放后的每国每维值写回事件的 credit，之后每天按"今日衰减 / 入账日衰减"回落。
+    # 这样首日封顶 5 分、之后单调下降，不会出现"当天没新闻分数反而比昨天高"。
+    cap5 = opts["clamp_dim_country_day"]
+    cap12 = opts["clamp_dim_country_30d"]
+    day_t = day_str(today)
+
+    def contributions(ev):
+        """一个事件对各关境的贡献：涉及国 1.0；体系性维度再按 0.3 外溢到其余关境。"""
+        age = max(0, (today - datetime.strptime(ev["day"], "%Y.%m.%d").replace(tzinfo=CST)).days)
+        dec = decay_factor(ev["event_type"], age, opts)
+        if dec <= 0:
+            return {}, 0.0
+        base = ev["points"] * dec
+        codes = ev.get("countries") or []
+        per = {}
+        for code in codes:
+            cn = name_of.get(code)
+            if cn:
+                per.setdefault(cn, {}).setdefault(ev["dim"], 0.0)
+                per[cn][ev["dim"]] += base
+        if ev["dim"] in GLOBAL_DIMS:
+            sp = base * GLOBAL_SPILL
+            for code, cn in name_of.items():
+                if not cn or code in codes:
+                    continue
+                per.setdefault(cn, {}).setdefault(ev["dim"], 0.0)
+                per[cn][ev["dim"]] += sp
+        return per, dec
+
+    fresh = [e for e in merged if (e.get("first_seen") or e["day"]) == day_t]
+    raw_tmp, hold = {}, {}
+    for e in fresh:
+        per, dec = contributions(e)
+        hold[id(e)] = (per, dec)
+        for cn, dd in per.items():
+            for d, v in dd.items():
+                raw_tmp.setdefault(cn, {}).setdefault(d, 0.0)
+                raw_tmp[cn][d] += v
+
+    scale = {}
+    for cn, dd in raw_tmp.items():
+        for d, v in dd.items():
+            scale[(cn, d)] = (cap5 / abs(v)) if abs(v) > cap5 else 1.0
+
+    for e in fresh:
+        per, dec = hold.get(id(e), ({}, 0.0))
+        credit = {}
+        for cn, dd in per.items():
+            for d, v in dd.items():
+                credit.setdefault(cn, {})[d] = round(v * scale[(cn, d)], 4)
+        e["credit"] = credit
+        e["credit_day"] = day_t
+        e["credit_decay"] = round(dec, 6)
+        e["capped"] = bool(per) and any(scale[(cn, d)] < 1.0 for cn, dd in per.items() for d in dd)
+
+    acc, today_acc = {}, {}
+    for e in merged:
+        age = max(0, (today - datetime.strptime(e["day"], "%Y.%m.%d").replace(tzinfo=CST)).days)
+        dec_now = decay_factor(e["event_type"], age, opts)
+        if dec_now <= 0:
+            continue
+        credit = e.get("credit")
+        if credit:
+            cd = e.get("credit_decay") or dec_now
+            ratio = dec_now / cd
+            per = {cn: {d: v * ratio for d, v in dd.items()} for cn, dd in credit.items()}
+        else:
+            per, _ = contributions(e)
+        for cn, dd in per.items():
+            for d, v in dd.items():
+                acc.setdefault(cn, {}).setdefault(d, 0.0)
+                acc[cn][d] += v
+                if (e.get("first_seen") or e["day"]) == day_t:
+                    today_acc.setdefault(cn, {}).setdefault(d, 0.0)
+                    today_acc[cn][d] += v
+
+    by_country, today_by_country = {}, {}
+    for cn, dims in acc.items():
+        r = {d: round(clamp(v, -cap12, cap12), 2) for d, v in dims.items() if round(v, 2) != 0}
+        if r:
+            by_country[cn] = r
+    for cn, dims in today_acc.items():
+        r = {d: round(clamp(v, -cap5, cap5), 2) for d, v in dims.items() if round(v, 2) != 0}
+        if r:
+            today_by_country[cn] = r
+
+    # 裁掉过期的已收录记录，避免文件无限长
+    cutoff = day_str(today - timedelta(days=45))
+    seen_urls = {k: v for k, v in seen_urls.items() if v >= cutoff}
+    for art in kept:
+        seen_urls[art["uid"]] = art["day"]
+    seen_events = {k: v for k, v in seen_events.items() if not isinstance(v, str) and v.get("last", "") >= cutoff}
+    if len(seen_urls) > 8000:
+        seen_urls = dict(sorted(seen_urls.items(), key=lambda kv: kv[1])[-8000:])
+    write_json(DATA / "news_seen.json", {"urls": seen_urls, "events": seen_events, "updated": day_str(today)})
+
+    return {
+        "by_country": by_country,
+        "today_by_country": today_by_country,
+        "events": sorted(merged, key=lambda e: (e["day"], -e["strength"]), reverse=True),
+        "observe": sorted(observe, key=lambda e: e["day"], reverse=True)[:120],
+        "stats": {
+            "raw": len(raw_arts), "kept": len(kept), "dropped": len(dropped),
+            "clusters": len(clusters), "verified": len(merged), "observe": len(observe),
+            "countries": len(by_country),
+            "new_verified": len(cooled),
+        },
+        "dropped_sample": dropped[:30],
+    }
+
+
+def apply_to_snapshot(by_country, today_by_country, events, stats):
+    """把新闻增量叠到快照的六维上，法条分单独留痕，可整段回退。"""
+    p = DATA / "snapshot.json"
+    snap = load_json(p)
+    if not snap:
+        return {"applied": 0, "why": "没有 snapshot.json"}
+    cfg = load_json(DATA / "scoring_config.json", {}) or {}
+    w = cfg.get("weights") or {"D1": 0.18, "D2": 0.14, "D3": 0.24, "D4": 0.1, "D5": 0.16, "D6": 0.18}
+    home_index = (snap.get("index") or {}).get("home_index")
+    home_mix = (snap.get("index") or {}).get("home_mix") or 0.15
+    changed = 0
+    for row in snap.get("countries", []):
+        name = row.get("country")
+        law = row.get("law_dims") or row.get("dims") or {}
+        nd = by_country.get(name) or {}
+        row["law_dims"] = {k: law.get(k) for k in DIMS} if isinstance(law, dict) else law
+        row["news_delta"] = nd
+        row["news_today"] = today_by_country.get(name) or {}
+        if not nd:
+            continue
+        dims = {}
+        for d in DIMS:
+            base = (law or {}).get(d)
+            if base is None:
+                dims[d] = None
+                continue
+            dims[d] = round(clamp(base + nd.get(d, 0.0), 0, 100), 1)
+        if any(nd.get(d) for d in DIMS):
+            changed += 1
+        row["dims"] = dims
+        if all(dims.get(d) is not None for d in DIMS):
+            dest = round(sum(w[d] * dims[d] for d in DIMS), 1)
+            row["score_dest"] = dest
+            if name == "中国" or home_index is None:
+                row["score"] = dest
+            else:
+                row["score"] = round((1 - home_mix) * dest + home_mix * home_index, 1)
+
+    # 前端只读 changes.news：今天的新闻事件
+    ch = snap.setdefault("changes", {})
+    today = day_str(now_cst())
+    news_today = [{
+        "title": e["title"], "url": e["url"], "domain": e["domain"],
+        "family": e["family"], "family_name": e["family_name"],
+        "dim": e["dim"], "direction": e["direction"], "points": e["points"],
+        "day": e["day"], "tags": e["tags"], "countries": e["countries"],
+        "n_domains": e["n_domains"], "n_countries": e["n_countries"],
+        "gate": e["gate"], "verified": e["verified"],
+    } for e in events if e.get("first_seen") == today][:40]
+    ch["news"] = news_today
+    ch["news_as_of"] = today
+    scored = [r["score"] for r in snap.get("countries", []) if r.get("score") is not None]
+    if scored:
+        snap.setdefault("index", {})["global"] = round(sum(scored) / len(scored), 1)
+    snap.setdefault("meta", {})["news"] = {
+        "events_total": len(events),
+        "events_today": len(news_today),
+        "countries_moved": changed,
+        "sources": stats.get("clusters"),
+    }
+    write_json(p, snap)
+    return {"applied": changed, "news_today": len(news_today)}
+
+
+def main(argv=None):
+    argv = argv or sys.argv[1:]
+    today = now_cst()
+    t0 = time.time()
+    rules = load_json(DATA / "news_rules.json")
+    if not rules:
+        print("没有 data/news_rules.json，新闻段跳过（法条主链路不受影响）")
+        return 0
+    names = load_json(DATA / "news_country_names.json", {}) or {}
+
+    sample = None
+    for i, a in enumerate(argv):
+        if a == "--offline" and i + 1 < len(argv):
+            sample = argv[i + 1]
+    probe = "--probe" in argv
+
+    if probe:
+        import requests
+        sess = requests.Session()
+        arts, err = fetch_query(sess, QUERIES[0][1], timespan="2d", maxrecords=5, verbose=True)
+        print("探针结果：%d 条，err=%s" % (len(arts), err))
+        for x in arts[:5]:
+            print("  ", x.get("seendate"), x.get("sourcecountry"), x.get("domain"), (x.get("title") or "")[:70])
+        return 0
+
+    raw, report = collect(rules, names, sample_dir=sample)
+    print("抓取：%s，成功查询 %d 条、失败 %d 条，共 %d 篇" % (
+        report["mode"], report["ok"], report["fail"], len(raw)))
+    for q in report["queries"]:
+        if q.get("err"):
+            print("  失败 %-10s %s" % (q.get("label"), q["err"]))
+
+    if not raw:
+        print("这一趟一篇都没抓到（多半是接口限流），沿用上次新闻增量，不改分")
+        prev = load_json(DATA / "news_delta.json", {}) or {}
+        prev.setdefault("meta", {})["stale"] = True
+        prev["meta"]["checked_at"] = today.strftime("%Y-%m-%dT%H:%M:%S%z")
+        write_json(DATA / "news_delta.json", prev)
+        return 0
+
+    res = build(rules, names, raw, today)
+    out = {
+        "meta": {
+            "day": day_str(today),
+            "generated_at": today.strftime("%Y-%m-%dT%H:%M:%S%z"),
+            "mode": report["mode"],
+            "rules_version": (rules.get("meta") or {}).get("version"),
+            "scoring": (rules.get("meta") or {}).get("scoring"),
+            "queries_ok": report["ok"], "queries_fail": report["fail"],
+            "stale": False,
+            "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退",
+        },
+        "stats": res["stats"],
+        "by_country": res["by_country"],
+        "today_by_country": res["today_by_country"],
+        "events": res["events"][:300],
+        "observe": res["observe"],
+        "dropped_sample": res["dropped_sample"],
+    }
+    write_json(DATA / "news_delta.json", out)
+    got = apply_to_snapshot(res["by_country"], res["today_by_country"], res["events"], res["stats"])
+    print("事件簇 %d 个，过闸 %d 个、观察池 %d 个；影响 %d 个关境，今日新事件 %d 条；用时 %.1fs" % (
+        res["stats"]["clusters"], res["stats"]["verified"], res["stats"]["observe"],
+        got.get("applied", 0), got.get("news_today", 0), time.time() - t0))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

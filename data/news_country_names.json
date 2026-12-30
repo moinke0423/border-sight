@@ -1,0 +1,1378 @@
+{
+"CHN": {
+"cn": "中国",
+"en": [
+"China",
+"Chinese",
+"PRC",
+"People's Republic of China"
+]
+},
+"IND": {
+"cn": "印度",
+"en": [
+"India",
+"Indian",
+"Republic of India"
+]
+},
+"MMR": {
+"cn": "缅甸",
+"en": [
+"Burma",
+"Myanmar",
+"Republic of Myanmar"
+]
+},
+"RUS": {
+"cn": "俄罗斯",
+"en": [
+"Russia",
+"Russian",
+"Russian Federation"
+]
+},
+"VNM": {
+"cn": "越南",
+"en": [
+"Socialist Republic of Viet Nam",
+"Viet Nam",
+"Vietnam",
+"Vietnamese"
+]
+},
+"PAK": {
+"cn": "巴基斯坦",
+"en": [
+"Islamic Republic of Pakistan",
+"Pakistan"
+]
+},
+"ARG": {
+"cn": "阿根廷",
+"en": [
+"Argentina",
+"Argentine Republic"
+]
+},
+"NGA": {
+"cn": "尼日利亚",
+"en": [
+"Federal Republic of Nigeria",
+"Nigeria"
+]
+},
+"BGD": {
+"cn": "孟加拉国",
+"en": [
+"Bangladesh",
+"People's Republic of Bangladesh"
+]
+},
+"MEX": {
+"cn": "墨西哥",
+"en": [
+"Mexican",
+"Mexico",
+"United Mexican States"
+]
+},
+"LAO": {
+"cn": "老挝",
+"en": [
+"Lao People's Democratic Republic",
+"Laos"
+]
+},
+"TUR": {
+"cn": "土耳其",
+"en": [
+"Republic of Türkiye",
+"Turkey",
+"Turkish",
+"Türkiye"
+]
+},
+"KHM": {
+"cn": "柬埔寨",
+"en": [
+"Cambodia",
+"Kingdom of Cambodia"
+]
+},
+"LKA": {
+"cn": "斯里兰卡",
+"en": [
+"Democratic Socialist Republic of Sri Lanka",
+"Sri Lanka"
+]
+},
+"EGY": {
+"cn": "埃及",
+"en": [
+"Arab Republic of Egypt",
+"Egypt",
+"Egyptian"
+]
+},
+"ECU": {
+"cn": "厄瓜多尔",
+"en": [
+"Ecuador",
+"Republic of Ecuador"
+]
+},
+"COL": {
+"cn": "哥伦比亚",
+"en": [
+"Colombia",
+"Republic of Colombia"
+]
+},
+"IDN": {
+"cn": "印度尼西亚",
+"en": [
+"Indonesia",
+"Indonesian",
+"Republic of Indonesia"
+]
+},
+"KEN": {
+"cn": "肯尼亚",
+"en": [
+"Kenya",
+"Republic of Kenya"
+]
+},
+"ZAF": {
+"cn": "南非",
+"en": [
+"Republic of South Africa",
+"South Africa"
+]
+},
+"USA": {
+"cn": "美国",
+"en": [
+"America",
+"American",
+"U.S.",
+"US",
+"United States",
+"United States of America"
+]
+},
+"GHA": {
+"cn": "加纳",
+"en": [
+"Ghana",
+"Republic of Ghana"
+]
+},
+"PER": {
+"cn": "秘鲁",
+"en": [
+"Peru",
+"Republic of Peru"
+]
+},
+"BRA": {
+"cn": "巴西",
+"en": [
+"Brazil",
+"Brazilian",
+"Federative Republic of Brazil"
+]
+},
+"KAZ": {
+"cn": "哈萨克斯坦",
+"en": [
+"Kazakhstan",
+"Republic of Kazakhstan"
+]
+},
+"THA": {
+"cn": "泰国",
+"en": [
+"Kingdom of Thailand",
+"Thai",
+"Thailand"
+]
+},
+"MAR": {
+"cn": "摩洛哥",
+"en": [
+"Kingdom of Morocco",
+"Morocco"
+]
+},
+"ISR": {
+"cn": "以色列",
+"en": [
+"Israel",
+"Israeli",
+"State of Israel"
+]
+},
+"SAU": {
+"cn": "沙特阿拉伯",
+"en": [
+"Kingdom of Saudi Arabia",
+"Saudi",
+"Saudi Arabia"
+]
+},
+"ARE": {
+"cn": "阿联酋",
+"en": [
+"Emirati",
+"UAE",
+"United Arab Emirates"
+]
+},
+"QAT": {
+"cn": "卡塔尔",
+"en": [
+"Qatar",
+"State of Qatar"
+]
+},
+"CHL": {
+"cn": "智利",
+"en": [
+"Chile",
+"Republic of Chile"
+]
+},
+"HUN": {
+"cn": "匈牙利",
+"en": [
+"Hungary"
+]
+},
+"MYS": {
+"cn": "马来西亚",
+"en": [
+"Malaysia",
+"Malaysian"
+]
+},
+"KOR": {
+"cn": "韩国",
+"en": [
+"Korea",
+"Korea, Republic of",
+"Korean",
+"South Korea"
+]
+},
+"ROU": {
+"cn": "罗马尼亚",
+"en": [
+"Romania"
+]
+},
+"ITA": {
+"cn": "意大利",
+"en": [
+"Italian",
+"Italian Republic",
+"Italy"
+]
+},
+"URY": {
+"cn": "乌拉圭",
+"en": [
+"Eastern Republic of Uruguay",
+"Uruguay"
+]
+},
+"POL": {
+"cn": "波兰",
+"en": [
+"Poland",
+"Polish",
+"Republic of Poland"
+]
+},
+"GRC": {
+"cn": "希腊",
+"en": [
+"Greece",
+"Greek",
+"Hellenic Republic"
+]
+},
+"JPN": {
+"cn": "日本",
+"en": [
+"Japan",
+"Japanese"
+]
+},
+"CZE": {
+"cn": "捷克",
+"en": [
+"Czech Republic",
+"Czechia"
+]
+},
+"ESP": {
+"cn": "西班牙",
+"en": [
+"Kingdom of Spain",
+"Spain",
+"Spanish"
+]
+},
+"PRT": {
+"cn": "葡萄牙",
+"en": [
+"Portugal",
+"Portuguese",
+"Portuguese Republic"
+]
+},
+"BEL": {
+"cn": "比利时",
+"en": [
+"Belgian",
+"Belgium",
+"Kingdom of Belgium"
+]
+},
+"DEU": {
+"cn": "德国",
+"en": [
+"Federal Republic of Germany",
+"German",
+"Germany"
+]
+},
+"NLD": {
+"cn": "荷兰",
+"en": [
+"Dutch",
+"Holland",
+"Kingdom of the Netherlands",
+"Netherlands"
+]
+},
+"GBR": {
+"cn": "英国",
+"en": [
+"Britain",
+"British",
+"UK",
+"United Kingdom",
+"United Kingdom of Great Britain and Northern Ireland"
+]
+},
+"AUT": {
+"cn": "奥地利",
+"en": [
+"Austria",
+"Austrian",
+"Republic of Austria"
+]
+},
+"CAN": {
+"cn": "加拿大",
+"en": [
+"Canada",
+"Canadian"
+]
+},
+"IRL": {
+"cn": "爱尔兰",
+"en": [
+"Ireland",
+"Irish"
+]
+},
+"FRA": {
+"cn": "法国",
+"en": [
+"France",
+"French",
+"French Republic"
+]
+},
+"AUS": {
+"cn": "澳大利亚",
+"en": [
+"Australia",
+"Australian"
+]
+},
+"SWE": {
+"cn": "瑞典",
+"en": [
+"Kingdom of Sweden",
+"Sweden",
+"Swedish"
+]
+},
+"FIN": {
+"cn": "芬兰",
+"en": [
+"Finland",
+"Finnish",
+"Republic of Finland"
+]
+},
+"CHE": {
+"cn": "瑞士",
+"en": [
+"Swiss",
+"Swiss Confederation",
+"Switzerland"
+]
+},
+"SGP": {
+"cn": "新加坡",
+"en": [
+"Republic of Singapore",
+"Singapore",
+"Singaporean"
+]
+},
+"DNK": {
+"cn": "丹麦",
+"en": [
+"Danish",
+"Denmark",
+"Kingdom of Denmark"
+]
+},
+"NZL": {
+"cn": "新西兰",
+"en": [
+"New Zealand"
+]
+},
+"NOR": {
+"cn": "挪威",
+"en": [
+"Kingdom of Norway",
+"Norway",
+"Norwegian"
+]
+},
+"HKG": {
+"cn": "中国香港",
+"en": [
+"Hong Kong",
+"Hong Kong Special Administrative Region of China"
+]
+},
+"UZB": {
+"cn": "乌兹别克斯坦",
+"en": [
+"Republic of Uzbekistan",
+"Uzbekistan"
+]
+},
+"MNG": {
+"cn": "蒙古",
+"en": [
+"Mongolia"
+]
+},
+"NPL": {
+"cn": "尼泊尔",
+"en": [
+"Federal Democratic Republic of Nepal",
+"Nepal"
+]
+},
+"BRN": {
+"cn": "文莱",
+"en": [
+"Brunei",
+"Brunei Darussalam"
+]
+},
+"JOR": {
+"cn": "约旦",
+"en": [
+"Hashemite Kingdom of Jordan",
+"Jordan"
+]
+},
+"OMN": {
+"cn": "阿曼",
+"en": [
+"Oman",
+"Sultanate of Oman"
+]
+},
+"BHR": {
+"cn": "巴林",
+"en": [
+"Bahrain",
+"Kingdom of Bahrain"
+]
+},
+"IRQ": {
+"cn": "伊拉克",
+"en": [
+"Iraq",
+"Iraqi",
+"Republic of Iraq"
+]
+},
+"SRB": {
+"cn": "塞尔维亚",
+"en": [
+"Republic of Serbia",
+"Serbia"
+]
+},
+"BGR": {
+"cn": "保加利亚",
+"en": [
+"Bulgaria",
+"Republic of Bulgaria"
+]
+},
+"HRV": {
+"cn": "克罗地亚",
+"en": [
+"Croatia",
+"Republic of Croatia"
+]
+},
+"LTU": {
+"cn": "立陶宛",
+"en": [
+"Lithuania",
+"Republic of Lithuania"
+]
+},
+"EST": {
+"cn": "爱沙尼亚",
+"en": [
+"Estonia",
+"Republic of Estonia"
+]
+},
+"SVN": {
+"cn": "斯洛文尼亚",
+"en": [
+"Republic of Slovenia",
+"Slovenia"
+]
+},
+"ETH": {
+"cn": "埃塞俄比亚",
+"en": [
+"Ethiopia",
+"Federal Democratic Republic of Ethiopia"
+]
+},
+"TZA": {
+"cn": "坦桑尼亚",
+"en": [
+"Tanzania",
+"Tanzania, United Republic of",
+"United Republic of Tanzania"
+]
+},
+"AGO": {
+"cn": "安哥拉",
+"en": [
+"Angola",
+"Republic of Angola"
+]
+},
+"CIV": {
+"cn": "科特迪瓦",
+"en": [
+"Cote d'Ivoire",
+"Côte d'Ivoire",
+"Ivory Coast",
+"Republic of Côte d'Ivoire"
+]
+},
+"GTM": {
+"cn": "危地马拉",
+"en": [
+"Guatemala",
+"Republic of Guatemala"
+]
+},
+"DOM": {
+"cn": "多米尼加",
+"en": [
+"Dominican Republic"
+]
+},
+"AFG": {
+"cn": "阿富汗",
+"en": [
+"Afghanistan",
+"Islamic Republic of Afghanistan"
+]
+},
+"ALB": {
+"cn": "阿尔巴尼亚",
+"en": [
+"Albania",
+"Republic of Albania"
+]
+},
+"DZA": {
+"cn": "阿尔及利亚",
+"en": [
+"Algeria",
+"People's Democratic Republic of Algeria"
+]
+},
+"AND": {
+"cn": "安道尔",
+"en": [
+"Andorra",
+"Principality of Andorra"
+]
+},
+"ARM": {
+"cn": "亚美尼亚",
+"en": [
+"Armenia",
+"Republic of Armenia"
+]
+},
+"AZE": {
+"cn": "阿塞拜疆",
+"en": [
+"Azerbaijan",
+"Republic of Azerbaijan"
+]
+},
+"BHS": {
+"cn": "巴哈马",
+"en": [
+"Bahamas",
+"Commonwealth of the Bahamas"
+]
+},
+"BRB": {
+"cn": "巴巴多斯",
+"en": [
+"Barbados"
+]
+},
+"BLR": {
+"cn": "白俄罗斯",
+"en": [
+"Belarus",
+"Republic of Belarus"
+]
+},
+"BLZ": {
+"cn": "伯利兹",
+"en": [
+"Belize"
+]
+},
+"BEN": {
+"cn": "贝宁",
+"en": [
+"Benin",
+"Republic of Benin"
+]
+},
+"BTN": {
+"cn": "不丹",
+"en": [
+"Bhutan",
+"Kingdom of Bhutan"
+]
+},
+"BOL": {
+"cn": "玻利维亚",
+"en": [
+"Bolivia",
+"Bolivia, Plurinational State of",
+"Plurinational State of Bolivia"
+]
+},
+"BIH": {
+"cn": "波黑",
+"en": [
+"Bosnia",
+"Bosnia and Herzegovina",
+"Republic of Bosnia and Herzegovina"
+]
+},
+"BWA": {
+"cn": "博茨瓦纳",
+"en": [
+"Botswana",
+"Republic of Botswana"
+]
+},
+"BFA": {
+"cn": "布基纳法索",
+"en": [
+"Burkina Faso"
+]
+},
+"BDI": {
+"cn": "布隆迪",
+"en": [
+"Burundi",
+"Republic of Burundi"
+]
+},
+"CPV": {
+"cn": "佛得角",
+"en": [
+"Cabo Verde",
+"Republic of Cabo Verde"
+]
+},
+"CMR": {
+"cn": "喀麦隆",
+"en": [
+"Cameroon",
+"Republic of Cameroon"
+]
+},
+"CAF": {
+"cn": "中非",
+"en": [
+"Central African Republic"
+]
+},
+"TCD": {
+"cn": "乍得",
+"en": [
+"Chad",
+"Republic of Chad"
+]
+},
+"COG": {
+"cn": "刚果(布)",
+"en": [
+"Congo",
+"Republic of the Congo"
+]
+},
+"COD": {
+"cn": "刚果(金)",
+"en": [
+"Congo, The Democratic Republic of the",
+"DR Congo",
+"Democratic Republic of the Congo"
+]
+},
+"CRI": {
+"cn": "哥斯达黎加",
+"en": [
+"Costa Rica",
+"Republic of Costa Rica"
+]
+},
+"CUB": {
+"cn": "古巴",
+"en": [
+"Cuba",
+"Cuban",
+"Republic of Cuba"
+]
+},
+"DJI": {
+"cn": "吉布提",
+"en": [
+"Djibouti",
+"Republic of Djibouti"
+]
+},
+"DMA": {
+"cn": "多米尼克",
+"en": [
+"Commonwealth of Dominica",
+"Dominica"
+]
+},
+"SLV": {
+"cn": "萨尔瓦多",
+"en": [
+"El Salvador",
+"Republic of El Salvador"
+]
+},
+"GNQ": {
+"cn": "赤道几内亚",
+"en": [
+"Equatorial Guinea",
+"Republic of Equatorial Guinea"
+]
+},
+"ERI": {
+"cn": "厄立特里亚",
+"en": [
+"Eritrea",
+"the State of Eritrea"
+]
+},
+"FJI": {
+"cn": "斐济",
+"en": [
+"Fiji",
+"Fijian",
+"Republic of Fiji"
+]
+},
+"GAB": {
+"cn": "加蓬",
+"en": [
+"Gabon",
+"Gabonese Republic"
+]
+},
+"GMB": {
+"cn": "冈比亚",
+"en": [
+"Gambia",
+"Republic of the Gambia"
+]
+},
+"GEO": {
+"cn": "格鲁吉亚",
+"en": [
+"Georgia"
+]
+},
+"GRD": {
+"cn": "格林纳达",
+"en": [
+"Grenada"
+]
+},
+"GIN": {
+"cn": "几内亚",
+"en": [
+"Guinea",
+"Republic of Guinea"
+]
+},
+"GNB": {
+"cn": "几内亚比绍",
+"en": [
+"Guinea-Bissau",
+"Republic of Guinea-Bissau"
+]
+},
+"GUY": {
+"cn": "圭亚那",
+"en": [
+"Guyana",
+"Republic of Guyana"
+]
+},
+"HTI": {
+"cn": "海地",
+"en": [
+"Haiti",
+"Republic of Haiti"
+]
+},
+"HND": {
+"cn": "洪都拉斯",
+"en": [
+"Honduras",
+"Republic of Honduras"
+]
+},
+"ISL": {
+"cn": "冰岛",
+"en": [
+"Iceland",
+"Republic of Iceland"
+]
+},
+"IRN": {
+"cn": "伊朗",
+"en": [
+"Iran",
+"Iran, Islamic Republic of",
+"Iranian",
+"Islamic Republic of Iran"
+]
+},
+"JAM": {
+"cn": "牙买加",
+"en": [
+"Jamaica"
+]
+},
+"KIR": {
+"cn": "基里巴斯",
+"en": [
+"Kiribati",
+"Republic of Kiribati"
+]
+},
+"XKX": {
+"cn": "科索沃",
+"en": []
+},
+"KWT": {
+"cn": "科威特",
+"en": [
+"Kuwait",
+"State of Kuwait"
+]
+},
+"KGZ": {
+"cn": "吉尔吉斯斯坦",
+"en": [
+"Kyrgyz Republic",
+"Kyrgyzstan"
+]
+},
+"LVA": {
+"cn": "拉脱维亚",
+"en": [
+"Latvia",
+"Republic of Latvia"
+]
+},
+"LBN": {
+"cn": "黎巴嫩",
+"en": [
+"Lebanese",
+"Lebanese Republic",
+"Lebanon"
+]
+},
+"LSO": {
+"cn": "莱索托",
+"en": [
+"Kingdom of Lesotho",
+"Lesotho"
+]
+},
+"LBR": {
+"cn": "利比里亚",
+"en": [
+"Liberia",
+"Republic of Liberia"
+]
+},
+"LBY": {
+"cn": "利比亚",
+"en": [
+"Libya"
+]
+},
+"LIE": {
+"cn": "列支敦士登",
+"en": [
+"Liechtenstein",
+"Principality of Liechtenstein"
+]
+},
+"LUX": {
+"cn": "卢森堡",
+"en": [
+"Grand Duchy of Luxembourg",
+"Luxembourg"
+]
+},
+"MDG": {
+"cn": "马达加斯加",
+"en": [
+"Madagascar",
+"Republic of Madagascar"
+]
+},
+"MWI": {
+"cn": "马拉维",
+"en": [
+"Malawi",
+"Republic of Malawi"
+]
+},
+"MDV": {
+"cn": "马尔代夫",
+"en": [
+"Maldives",
+"Republic of Maldives"
+]
+},
+"MLI": {
+"cn": "马里",
+"en": [
+"Mali",
+"Republic of Mali"
+]
+},
+"MLT": {
+"cn": "马耳他",
+"en": [
+"Malta",
+"Republic of Malta"
+]
+},
+"MRT": {
+"cn": "毛里塔尼亚",
+"en": [
+"Islamic Republic of Mauritania",
+"Mauritania"
+]
+},
+"MUS": {
+"cn": "毛里求斯",
+"en": [
+"Mauritius",
+"Republic of Mauritius"
+]
+},
+"FSM": {
+"cn": "密克罗尼西亚",
+"en": [
+"Federated States of Micronesia",
+"Micronesia",
+"Micronesia, Federated States of"
+]
+},
+"MDA": {
+"cn": "摩尔多瓦",
+"en": [
+"Moldova, Republic of",
+"Republic of Moldova"
+]
+},
+"MCO": {
+"cn": "摩纳哥",
+"en": [
+"Monaco",
+"Principality of Monaco"
+]
+},
+"MNE": {
+"cn": "黑山",
+"en": [
+"Montenegro"
+]
+},
+"MOZ": {
+"cn": "莫桑比克",
+"en": [
+"Mozambique",
+"Republic of Mozambique"
+]
+},
+"NAM": {
+"cn": "纳米比亚",
+"en": [
+"Namibia",
+"Republic of Namibia"
+]
+},
+"NRU": {
+"cn": "瑙鲁",
+"en": [
+"Nauru",
+"Republic of Nauru"
+]
+},
+"NIC": {
+"cn": "尼加拉瓜",
+"en": [
+"Nicaragua",
+"Republic of Nicaragua"
+]
+},
+"NER": {
+"cn": "尼日尔",
+"en": [
+"Niger",
+"Republic of the Niger"
+]
+},
+"PRK": {
+"cn": "朝鲜",
+"en": [
+"Democratic People's Republic of Korea",
+"Korea, Democratic People's Republic of",
+"North Korea"
+]
+},
+"MKD": {
+"cn": "北马其顿",
+"en": [
+"Macedonia",
+"North Macedonia",
+"Republic of North Macedonia"
+]
+},
+"PLW": {
+"cn": "帕劳",
+"en": [
+"Palau",
+"Republic of Palau"
+]
+},
+"PSE": {
+"cn": "巴勒斯坦",
+"en": [
+"Palestine, State of",
+"the State of Palestine"
+]
+},
+"PAN": {
+"cn": "巴拿马",
+"en": [
+"Panama",
+"Republic of Panama"
+]
+},
+"PNG": {
+"cn": "巴布亚新几内亚",
+"en": [
+"Independent State of Papua New Guinea",
+"Papua New Guinea"
+]
+},
+"PRY": {
+"cn": "巴拉圭",
+"en": [
+"Paraguay",
+"Republic of Paraguay"
+]
+},
+"RWA": {
+"cn": "卢旺达",
+"en": [
+"Rwanda",
+"Rwandese Republic"
+]
+},
+"KNA": {
+"cn": "圣基茨和尼维斯",
+"en": [
+"Saint Kitts and Nevis"
+]
+},
+"LCA": {
+"cn": "圣卢西亚",
+"en": [
+"Saint Lucia"
+]
+},
+"VCT": {
+"cn": "圣文森特",
+"en": [
+"Saint Vincent and the Grenadines"
+]
+},
+"WSM": {
+"cn": "萨摩亚",
+"en": [
+"Independent State of Samoa",
+"Samoa"
+]
+},
+"SMR": {
+"cn": "圣马力诺",
+"en": [
+"Republic of San Marino",
+"San Marino"
+]
+},
+"STP": {
+"cn": "圣多美和普林西比",
+"en": [
+"Democratic Republic of Sao Tome and Principe",
+"Sao Tome and Principe"
+]
+},
+"SEN": {
+"cn": "塞内加尔",
+"en": [
+"Republic of Senegal",
+"Senegal"
+]
+},
+"SYC": {
+"cn": "塞舌尔",
+"en": [
+"Republic of Seychelles",
+"Seychelles"
+]
+},
+"SLE": {
+"cn": "塞拉利昂",
+"en": [
+"Republic of Sierra Leone",
+"Sierra Leone"
+]
+},
+"SVK": {
+"cn": "斯洛伐克",
+"en": [
+"Slovak Republic",
+"Slovakia"
+]
+},
+"SLB": {
+"cn": "所罗门群岛",
+"en": [
+"Solomon Islands"
+]
+},
+"SOM": {
+"cn": "索马里",
+"en": [
+"Federal Republic of Somalia",
+"Somalia"
+]
+},
+"SSD": {
+"cn": "南苏丹",
+"en": [
+"Republic of South Sudan",
+"South Sudan"
+]
+},
+"SDN": {
+"cn": "苏丹",
+"en": [
+"Republic of the Sudan",
+"Sudan"
+]
+},
+"SUR": {
+"cn": "苏里南",
+"en": [
+"Republic of Suriname",
+"Suriname"
+]
+},
+"SYR": {
+"cn": "叙利亚",
+"en": [
+"Syria",
+"Syrian",
+"Syrian Arab Republic"
+]
+},
+"TJK": {
+"cn": "塔吉克斯坦",
+"en": [
+"Republic of Tajikistan",
+"Tajikistan"
+]
+},
+"TLS": {
+"cn": "东帝汶",
+"en": [
+"Democratic Republic of Timor-Leste",
+"East Timor",
+"Timor-Leste"
+]
+},
+"TGO": {
+"cn": "多哥",
+"en": [
+"Togo",
+"Togolese Republic"
+]
+},
+"TON": {
+"cn": "汤加",
+"en": [
+"Kingdom of Tonga",
+"Tonga"
+]
+},
+"TTO": {
+"cn": "特立尼达和多巴哥",
+"en": [
+"Republic of Trinidad and Tobago",
+"Trinidad and Tobago"
+]
+},
+"TUN": {
+"cn": "突尼斯",
+"en": [
+"Republic of Tunisia",
+"Tunisia"
+]
+},
+"TKM": {
+"cn": "土库曼斯坦",
+"en": [
+"Turkmenistan"
+]
+},
+"TUV": {
+"cn": "图瓦卢",
+"en": [
+"Tuvalu"
+]
+},
+"UGA": {
+"cn": "乌干达",
+"en": [
+"Republic of Uganda",
+"Uganda"
+]
+},
+"UKR": {
+"cn": "乌克兰",
+"en": [
+"Ukraine",
+"Ukrainian"
+]
+},
+"VUT": {
+"cn": "瓦努阿图",
+"en": [
+"Republic of Vanuatu",
+"Vanuatu"
+]
+},
+"VAT": {
+"cn": "梵蒂冈",
+"en": [
+"Holy See (Vatican City State)"
+]
+},
+"VEN": {
+"cn": "委内瑞拉",
+"en": [
+"Bolivarian Republic of Venezuela",
+"Venezuela",
+"Venezuela, Bolivarian Republic of"
+]
+},
+"YEM": {
+"cn": "也门",
+"en": [
+"Houthi",
+"Houthis",
+"Republic of Yemen",
+"Yemen"
+]
+},
+"ZMB": {
+"cn": "赞比亚",
+"en": [
+"Republic of Zambia",
+"Zambia"
+]
+},
+"ZWE": {
+"cn": "津巴布韦",
+"en": [
+"Republic of Zimbabwe",
+"Zimbabwe"
+]
+}
+}
