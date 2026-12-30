@@ -2828,8 +2828,8 @@ body { display: flex; flex-direction: column; }
 .tl-i.tl-nw:hover { background: rgba(255, 255, 255, .05); }
 .tl-i.tl-nw:hover p { color: #EAF6FC; }
 /* 左列国家码走绿色（法条那列是蓝色法域码），日期仍是白色粗体；
-   日期与国家码顶部对齐中文主标题（新闻行比法条多一行，居中会显得日期往下掉） */
-.tl-i.tl-nw > .tl-l { align-items: flex-start; justify-content: flex-start; padding-top: 2px; }
+   日期与国家码在整列内水平居中；整列顶对齐中文主标题，避免日期往下掉 */
+.tl-i.tl-nw > .tl-l { align-items: center; justify-content: flex-start; padding-top: 2px; text-align: center; }
 .tl-i.tl-nw > .tl-l em { color: #3FD3C6; text-shadow: 0 0 8px rgba(63, 211, 198, .45); }
 .tl-i.tl-nw > p { position: relative; }
 .tl-i.tl-nw > p b { color: #D8FBF4; padding-right: 32px; }
