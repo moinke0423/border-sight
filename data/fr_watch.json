@@ -1,11 +1,55 @@
 {
  "day": "2026-12-30",
- "fetched_at": "2026-12-30T08:41:03+08:00",
+ "fetched_at": "2026-12-30T10:56:50+08:00",
  "window_from": "2026-12-26",
  "source": "美国联邦公报 Federal Register · 最终规则（RULE）· CFR 15/47/19/10/49/16",
  "note": "仅作当日新增线索展示，未计入规则库与算分",
- "count": 3,
+ "count": 7,
  "items": [
+  {
+   "document_number": "2026-26381",
+   "first_seen": "2026-12-30",
+   "title": "Promoting Technological Solutions To Combat Contraband Wireless Device Use in Correctional Facilities",
+   "title_cn": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+   "agency": "Federal Communications Commission",
+   "cfr": "47 CFR",
+   "published": "2026-12-29",
+   "effective_on": "2027-03-01",
+   "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional"
+  },
+  {
+   "document_number": "2026-26384",
+   "first_seen": "2026-12-30",
+   "title": "Pipeline Safety: Adjust Annual Report Deadlines",
+   "title_cn": "联邦公报新规 · 运输部 · 49 CFR",
+   "agency": "Transportation Department",
+   "cfr": "49 CFR",
+   "published": "2026-12-29",
+   "effective_on": "2027-01-28",
+   "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-adjust-annual-report-deadlines"
+  },
+  {
+   "document_number": "2026-26473",
+   "first_seen": "2026-12-30",
+   "title": "Numbering Policies for Modern Communications",
+   "title_cn": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+   "agency": "Federal Communications Commission",
+   "cfr": "47 CFR",
+   "published": "2026-12-29",
+   "effective_on": "2027-01-28",
+   "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-policies-for-modern-communications"
+  },
+  {
+   "document_number": "2026-26378",
+   "first_seen": "2026-12-30",
+   "title": "Accessible Emergency Information, and Apparatus Requirements for Emergency Information and Video Description: Implementa",
+   "title_cn": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+   "agency": "Federal Communications Commission",
+   "cfr": "47 CFR",
+   "published": "2026-12-29",
+   "effective_on": "2027-01-28",
+   "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emergency-information-and-apparatus-requirements-for-emergency-information-and-video"
+  },
   {
    "document_number": "2026-26317",
    "first_seen": "2026-12-29",
