@@ -1587,11 +1587,11 @@ function todayTimeline(limit) {
     const n1 = (x) => (x == null ? "—" : String(Math.round(x * 100) / 100));
     const calc = (base != null && w != null)
       ? (up ? "风险 +" : "利好 −") + pts + " 分 = 基准 " + n1(base) + " × 源权重 " + n1(w) +
-        " × 语调 " + n1(tw) + " × 措辞 " + n1(hw)
+        "\n× 语调 " + n1(tw) + " × 措辞 " + n1(hw)
       : "";
     const calcNote = calc
-      ? "基准按强度五档取（5→7、4→5、3→3.5、2→2、1→1）；源权重按交叉取证（官方源 1.2、多源 1.0、单源不入分）；" +
-        "情绪词偏多时语调减到 0.4，假设语气或历史回顾措辞减到 0.5 / 0.3。落到国家某一维时另按单日 ±5、30 日 ±12 封顶。"
+      ? "基准按强度五档（5→7 / 4→5 / 3→3.5 / 2→2 / 1→1）；源权重按交叉取证（官方源 1.2 / 多源 1.0 / 单源不入分）；" +
+        "情绪词偏多则语调减到 0.4，假设或回顾语气措辞减到 0.5 / 0.3；落到某国某一维时单日封顶 ±5、30 日封顶 ±12。"
       : "";
     const tip = esc(ev.title || "");
     const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
@@ -4376,7 +4376,7 @@ document.addEventListener("DOMContentLoaded", boot);
     el.textContent = text;
     el.style.display = "block";
     var r = sc.getBoundingClientRect();
-    var bw = 252;
+    var bw = 292;
     var left = Math.min(Math.max(8, r.right - bw), window.innerWidth - bw - 8);
     var h = el.offsetHeight;
     var top = r.top - h - 10;
