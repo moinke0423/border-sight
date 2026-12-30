@@ -182,8 +182,9 @@ body { display: flex; flex-direction: column; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  /* 七项等分侧栏的纵向空间（上限 84px，避免图标条被拉成大片色块）：
-     这样导航与下方署名之间不再留一大段空，整栏看起来是均匀铺满的。 */
+  /* 各项等分侧栏的纵向空间（上限 84px，避免图标条被拉成大片色块）：
+     铭牌固定高约 163px 并压在栏底，剩下多少高度由这八项平分，这样整栏是均匀铺满的，
+     既不会在铭牌上方留一大段空，也不会把按钮挤成一条缝。 */
   flex: 1 1 auto;
   max-height: 84px;
   gap: 5px;
@@ -221,45 +222,68 @@ body { display: flex; flex-direction: column; }
   box-shadow: 0 0 10px var(--cy-hi), 0 0 20px rgba(70, 224, 184, .5);
 }
 
-/* ── 侧栏页脚署名：只有姓名与三组身份，不再带「学校 / 专业 / 方向」这类小标签；
-   姓名加粗走亮绿，其余灰阶；三组用 space-between 均分导航下方的剩余高度。 ── */
+/* ── 侧栏作者铭牌（.ap）：84px 窄栏里做一张能立住的小卡。
+   母版顺序：AUTHOR 小标 → LXY 单字章 → 姓名 → 细分隔线 → 学校/学位缩写 → 两行方向。
+   颜色只用薄荷青一处做章与姓名，其余走灰阶，保证窄栏里也不糊。 ── */
 .nav-sign {
-  margin-top: 10px;
+  margin-top: auto;          /* 导航压缩后，铭牌压到整栏最底，中间留白自然落在它上面 */
   width: 84px;
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: 8px 0 6px;
+  flex: 0 0 auto;
+  padding: 6px 0 2px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
+  justify-content: center;
   user-select: none;
 }
-.nav-sign .ns-grp {
+.nav-sign .ap {
+  width: 68px;
+  padding: 11px 0 10px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
-  width: 100%;
+  gap: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(124, 253, 230, .07), rgba(255, 255, 255, .015) 62%, rgba(0, 0, 0, .10));
+  border: 1px solid rgba(124, 253, 230, .17);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 8px 22px rgba(0, 0, 0, .28);
 }
-.nav-sign .ns-name {
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  line-height: 1.35;
-  color: #7CF7DB;            /* 姓名加粗走亮绿，与全站薄荷青同色系 */
-  text-shadow: 0 0 12px rgba(124, 247, 219, .32);
+.nav-sign .ap-en {
+  font-family: var(--mono); font-size: 7.5px; font-weight: 500;
+  letter-spacing: 2.6px; text-indent: 2.6px;   /* 末尾多出的字距用缩进抵掉，视觉才真居中 */
+  color: #6F8C88; line-height: 1;
 }
-.nav-sign .ns-v {
-  font-size: 9.4px;
-  letter-spacing: .3px;
-  line-height: 1.5;
-  color: #A6C2BC;
-  white-space: nowrap;
+/* 单字圆章：外圈细环 + 内圈微光，里面放姓名缩写，读起来像印章不像头像框 */
+.nav-sign .ap-seal {
+  width: 32px; height: 32px; margin: 8px 0 7px;
+  display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid rgba(124, 253, 230, .48);
+  box-shadow: 0 0 0 3px rgba(124, 253, 230, .07), inset 0 0 12px rgba(124, 253, 230, .13);
+  background: radial-gradient(circle at 50% 32%, rgba(124, 253, 230, .16), rgba(124, 253, 230, .02) 70%);
 }
-.nav-sign .ns-v2 { font-size: 8.8px; color: #8AA3A0; }
+.nav-sign .ap-seal span {
+  font-family: var(--mono); font-size: 8.6px; font-weight: 600;
+  letter-spacing: 1.3px; text-indent: 1.3px; color: #9BF7E4;
+  text-shadow: 0 0 10px rgba(124, 247, 219, .45);
+}
+.nav-sign .ap-name {
+  font-size: 12.5px; font-weight: 700; letter-spacing: 1.5px; text-indent: 1.5px;
+  line-height: 1.25; color: #7CF7DB;
+  text-shadow: 0 0 12px rgba(124, 247, 219, .30);
+}
+.nav-sign .ap-rule {
+  width: 22px; height: 1px; margin: 8px 0 7px;
+  background: linear-gradient(90deg, transparent, rgba(124, 253, 230, .45), transparent);
+}
+.nav-sign .ap-sub {
+  display: flex; align-items: center; gap: 4px;
+  font-family: var(--mono); font-size: 7.8px; letter-spacing: 1.2px;
+  color: #8FA9A4; line-height: 1;
+}
+.nav-sign .ap-sub i { font-style: normal; color: #4F6B68; }
+.nav-sign .ap-tag {
+  font-size: 8.4px; letter-spacing: .6px; line-height: 1.55;
+  color: #9DB8B3; white-space: nowrap;
+}
+.nav-sign .ap-tag:first-of-type { margin-top: 8px; }
 
 /* ── 署名片尾：压在玻璃卡下方、卡片之外的页面背景上，整幅宽度居中，只有一行 ── */
 .site-foot {
