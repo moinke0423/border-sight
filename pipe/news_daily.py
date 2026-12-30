@@ -26,6 +26,7 @@ import math
 import re
 import sys
 import time
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote, urlparse
@@ -394,29 +395,21 @@ def fetch_query(sess, q, timespan="2d", maxrecords=250, tries=2, verbose=False):
 def parse_rss(text, gl="US"):
     """把 Google News RSS 的 <item> 拆成统一文章字段，交给 norm_article。
 
-    RSS 只给 title / link / pubDate / source，没有 tone、没有国家码，
-    所以 sourcecountry 填查询用的 gl（只用它判"是不是同一个国家出的稿"）。
+    用标准库 XML 解析而不是正则：RSS 里 <source url> 的属性顺序、空格、CDATA 都不固定，
+    正则漏匹配时域会兜底成 news.google.com —— 那样多源交叉与白名单会全部失效
+    （2026-12-30 实测：350 簇域全是 news.google.com，0 过闸）。
     """
     out = []
-    for m in re.finditer(r"<item>(.*?)</item>", text, re.S):
-        blk = m.group(1)
-
-        def grab(tag):
-            mm = re.search(r"<%s[^>]*>(.*?)</%s>" % (tag, tag), blk, re.S)
-            if not mm:
-                return ""
-            v = mm.group(1).strip()
-            if v.startswith("<![CDATA["):
-                v = v[9:]
-            v = v.replace("]]>", "")
-            v = re.sub(r"<[^>]+>", "", v)
-            return html.unescape(v).strip()
-
-        title = grab("title")
-        link = grab("link")
-        pub = grab("pubDate")
-        src = re.search(r'<source url="([^"]+)"', blk)
-        src_url = src.group(1) if src else ""
+    try:
+        root = ET.fromstring(text)
+    except Exception:
+        return out
+    for item in root.iter("item"):
+        title = (item.findtext("title") or "").strip()
+        link = (item.findtext("link") or "").strip()
+        pub = (item.findtext("pubDate") or "").strip()
+        src = item.find("source")
+        src_url = (src.get("url") if src is not None else "") or ""
         dt = None
         try:
             dt = email.utils.parsedate_to_datetime(pub)
@@ -628,8 +621,9 @@ def build(rules, names, raw_arts, today):
         # 两家以上独立媒体同报一个事件，本身就是新闻学的交叉验证标准。
         elif n_dom >= 2:
             weight, gate = opts["weights"]["multi_country"], "%d 源交叉（%d 国）" % (n_dom, n_cty)
-        elif any(d in TRUSTED_DOMAINS for d in doms):
-            weight, gate = TRUSTED_WEIGHT, "主流媒体单源 %s" % sorted(doms)[0]
+        elif any(d == x or d.startswith(x) for d in doms for x in TRUSTED_DOMAINS):
+            hit = sorted(d for d in doms if any(d == x or d.startswith(x) for x in TRUSTED_DOMAINS))
+            weight, gate = TRUSTED_WEIGHT, "主流媒体单源 %s" % (hit[0] if hit else "")
         else:
             weight, gate = opts["weights"]["single_source"], "单源，仅入观察池"
         # 单源簇也先把"见过哪些域"记下来，但不写 last（不能启动冷却）。
