@@ -1176,6 +1176,13 @@ body { display: flex; flex-direction: column; }
 .tb td.mono { color: #8FB0BF; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .tb a { color: var(--blue); border-bottom: 1px dotted rgba(143, 198, 255, .45); }
 .tb a:hover { color: var(--cy-hi); border-color: var(--cy-hi); }
+/* 分档统计「代表国家」列的小旗：13×9，只在这里用，别处旗子尺寸不动 */
+.tb .cn-i { white-space: nowrap; }
+.tb .flag.fl-mini {
+  width: 13px; height: 9px; margin: 0 3px 0 0; border-radius: 1.5px; vertical-align: -1px;
+  object-fit: cover; opacity: .92;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .10);
+}
 
 /* 指标表两栏并排，24 项一次可见 */
 .ind2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }

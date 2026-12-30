@@ -1800,11 +1800,22 @@ function bandStats(metric) {
     (list[n] = list[n] || []).push(c.country);
   });
   const total = S.snap.countries.length;
+  /* 代表国家前挂一面 13×9 的小旗：只在这一张表里挂，极小尺寸 + 懒加载，
+     同一套本地矢量旗源，不额外请求大图，也不动别处的旗子尺寸与画质 */
+  const miniFlag = (name) => {
+    const a3 = (S.iso || {})[name] || "";
+    const a2 = (S.flags || {})[a3] || "";
+    if (!a2) return "";
+    return '<img class="flag fl-mini" src="assets/flags/' + a2 + '.svg" data-fb="https://flagcdn.com/w20/' +
+      a2 + '.png" alt="" width="13" height="9" loading="lazy" decoding="async">';
+  };
+  const nameCells = (arr) => arr.map((n) =>
+    '<span class="cn-i">' + miniFlag(n) + esc(n) + "</span>").join("、");
   return '<table class="tb"><thead><tr><th>档位</th><th>国家数</th><th>占比</th><th>代表国家</th></tr></thead><tbody>' +
     order.filter((k) => cnt[k]).map((k) =>
       '<tr><td><b style="color:' + CN[k] + '">' + k + "</b></td><td class='mono'>" + cnt[k] +
       "</td><td class='mono'>" + ((cnt[k] / total) * 100).toFixed(1) + "%</td><td>" +
-      list[k].slice(0, 10).join("、") + (list[k].length > 10 ? " 等" : "") + "</td></tr>").join("") +
+      nameCells(list[k].slice(0, 10)) + (list[k].length > 10 ? " 等" : "") + "</td></tr>").join("") +
     "</tbody></table>";
 }
 
