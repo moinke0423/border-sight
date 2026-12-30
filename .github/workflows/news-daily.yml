@@ -1,0 +1,98 @@
+name: news-daily
+
+# 新闻异动：独立工作流，不和法条主链路挤在同一次运行里。
+#   抓 GDELT 是全链路最不可控的一段（Actions 出口实测会间歇 429），
+#   所以「抓取 + 过闸 + 打分 + 叠加快照」整体独立跑，失败也不影响法条日更。
+#   主日更 daily.yml 里只保留「叠加」（pipe/news_apply.py），把已存的新闻增量贴回新快照。
+# 四趟时间都避开 daily.yml 的四趟（各错开 20 分钟），减少两边同时改 snapshot 的冲突。
+# 手动补跑：仓库 Actions 页 → news-daily → Run workflow。
+on:
+  schedule:
+    - cron: "20 22 * * *"   # 北京 06:20
+    - cron: "20 1 * * *"    # 北京 09:20
+    - cron: "20 12 * * *"   # 北京 20:20
+    - cron: "50 14 * * *"   # 北京 22:50
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-daily
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --retries 5 --timeout 60 requests
+
+      - name: 词库与国名表自检
+        run: |
+          python - <<'PY'
+          import json
+          r = json.load(open("data/news_rules.json", encoding="utf-8"))
+          n = json.load(open("data/news_country_names.json", encoding="utf-8"))
+          fams = r.get("families") or []
+          trig = sum(len(f.get("trigger_any") or []) for f in fams)
+          print("词库版本 %s：%d 族、触发词 %d、国家表 %d" % (
+              (r.get("meta") or {}).get("version"), len(fams), trig, len(n)))
+          PY
+
+      # 抓不到不算失败：news_daily 会沿用上次增量并记 stale，仍 return 0
+      - name: 抓新闻、过闸、打分、叠加快照
+        run: python pipe/news_daily.py
+
+      - name: 提交新闻增量与新快照
+        run: |
+          git config user.name  border-sight-bot
+          git config user.email bot@users.noreply.github.com
+          git add data/news_delta.json data/news_seen.json data/snapshot.json
+          if git diff --staged --quiet; then
+            echo "这一趟没有变化，不提交"
+            exit 0
+          fi
+          git commit -m "data: news snapshot $(TZ=Asia/Shanghai date +%F) $(TZ=Asia/Shanghai date +%H:%M)"
+          for i in 1 2 3 4 5; do
+            if git push; then echo "推送成功（第 $i 次）"; exit 0; fi
+            echo "推送被拒，先对齐远端再试（第 $i 次）"
+            git fetch origin main
+            git rebase origin/main || { echo "rebase 冲突，放弃本次提交，等下一趟"; git rebase --abort; exit 1; }
+            sleep 5
+          done
+          echo "五次推送都失败"; exit 1
+
+      # 每趟结束打印当日新闻增量概况，日志里一眼看得出抓到了什么、影响了多少关境
+      - name: 当日新闻增量核对
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          if not os.path.exists("data/news_delta.json"):
+              print("没有 data/news_delta.json"); sys.exit(1)
+          d = json.load(open("data/news_delta.json", encoding="utf-8"))
+          m, s = d.get("meta") or {}, d.get("stats") or {}
+          print("news_delta day=%s stale=%s 查询成功 %s/失败 %s 事件簇 %s 过闸 %s 观察 %s 影响关境 %s" % (
+              m.get("day"), m.get("stale"), m.get("queries_ok"), m.get("queries_fail"),
+              s.get("clusters"), s.get("verified"), s.get("observe"), len(d.get("by_country") or {})))
+          for e in (d.get("events") or [])[:8]:
+              print("   [%s|%s] %s (+%s) %s" % (
+                  e.get("family"), e.get("dim"), (e.get("title") or "")[:60],
+                  e.get("points"), ",".join(e.get("countries") or [])))
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: news-${{ github.run_id }}
+          path: data/news_delta.json
+          retention-days: 7

@@ -33,7 +33,9 @@ STEPS = [
     ("url_fix", "原文链接修复"),
     ("publish", "发布"),
     ("watch_fr", "联邦公报"),
-    ("news_daily", "新闻异动"),
+    # 新闻抓取已拆到独立 workflow（news-daily.yml），这里只把已存的新闻增量贴回新快照，
+    # 抓网失败不会拖累法条主链路的 40 分钟预算。
+    ("news_apply", "新闻异动叠加"),
     ("build_kpi", "KPI 历史"),
     ("coverage", "覆盖表"),
 ]
