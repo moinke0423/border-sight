@@ -19,6 +19,8 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "fr_watch.json"
+# 首次见到登记：同一条文档在 5 天滚动窗口里会连续出现，只有首次见到当天才算「今日新增」
+SEEN = ROOT / "data" / "fr_watch_seen.json"
 CST = timezone(timedelta(hours=8))
 API = "https://www.federalregister.gov/api/v1/documents.json"
 
@@ -89,9 +91,28 @@ def fetch_title(title, since):
     return r.json().get("results", [])
 
 
+def load_seen():
+    try:
+        d = json.loads(SEEN.read_text(encoding="utf-8"))
+        return d if isinstance(d, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_seen(hist, today):
+    cut = (today - timedelta(days=120)).isoformat()
+    hist = {k: v for k, v in hist.items() if str(v or "") >= cut}
+    try:
+        SEEN.parent.mkdir(parents=True, exist_ok=True)
+        json.dump(hist, open(SEEN, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    except Exception:
+        pass
+
+
 def main():
     today = datetime.now(CST).date()
     since = today - timedelta(days=4)
+    hist = load_seen()
     rows, seen = [], set()
     for t in TITLES:
         for doc in fetch_title(t, since):
@@ -109,7 +130,11 @@ def main():
             agn = (ag[0].get("name") or "")[:46]
             cfr = ",".join(sorted({str(c.get("title")) + " CFR" for c in (doc.get("cfr_references") or [])}))
             tt = title[:120]
+            first = hist.get(dn) or today.isoformat()
+            hist[dn] = first
             rows.append({
+                "document_number": dn,
+                "first_seen": first,
                 "title": tt,
                 "title_cn": cn_title(tt, agn, cfr),
                 "agency": agn,
@@ -132,6 +157,7 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     json.dump(payload, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    save_seen(hist, today)
     print("  联邦公报新增候选 %s 条，写 %s" % (len(rows), OUT.name))
     return 0
 

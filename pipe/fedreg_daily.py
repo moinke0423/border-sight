@@ -38,6 +38,8 @@ AGENCIES = {
     "u-s-customs-and-border-protection": ("US", "D4", "CBP"),
     "trade-representative-office-of-united-states": ("US", "D1", "USTR"),
     "energy-department": ("US", "D1", "DOE"),
+    # 2026-12-30 补 DOT：49 CFR 危险品与锂电池运输属 D4 物流，此前只被 watch_fr 看到、不入库
+    "transportation-department": ("US", "D4", "DOT"),
 }
 
 KW_IN = [
@@ -103,6 +105,9 @@ DIM_OVERRIDE = [
 
 # 中文主题词：长词优先，命中即用；都不中就用文种兜底
 THEME = [
+    ("hazardous materials", "危险品运输规则协调"),
+    ("dangerous goods", "危险货物运输规则"),
+    ("lithium battery", "锂电池运输规则"),
     ("entity list", "增补实体清单"),
     ("quantum", "量子与半导体管制"),
     ("polysilicon", "多晶硅进口限制"),
@@ -204,12 +209,32 @@ KW_IN_DOE = ["energy conservation program", "energy conservation standards",
               "test procedures", "appliance", "external power supply", "battery charger",
               "electric motor", "lighting"]
 
+# DOT 只收危险品/锂电池运输与包装规则；KW_OUT 里的 vessel/rail 等词在危险品条例里指运输方式，
+# 会被误杀，所以 DOT 走独立分支，不走通用 KW_OUT。
+KW_IN_DOT = ["hazardous material", "hazmat", "dangerous good", "lithium", "battery",
+             "phmsa", "packaging", "un 38.3", "un38.3"]
+KW_OUT_DOT = ["airworthiness", "workplace safety", "mine safety", "pipeline safety",
+              "hours of service", "seat belt", "driver qualification", "motor carrier safety",
+              "drug and alcohol", "commercial driver"]
+
 
 def relevant(it, ag=""):
     t = txt_of(it)
     # DOE 只在「能效标准 / 测试程序」上与我们有关，其余（电力项目、环境评估）一律不收
     if ag == "DOE" and not any(k in t for k in KW_IN_DOE):
         return False, "排除：非能效标准"
+    # DOT 只收危险品、锂电池运输与包装（D4）；先于通用 KW_OUT 判断，避免 vessel/rail 误杀
+    if ag == "DOT":
+        # 只收 Final Rule；special permits 申请/处置通知、信息收集通告、安全建议、拟议稿都不是当期义务
+        if (it.get("type") or "").lower() != "rule":
+            return False, "排除：非最终规则"
+        for k in KW_OUT_DOT:
+            if k in t:
+                return False, "排除：" + k
+        for k in KW_IN_DOT:
+            if k in t:
+                return True, "DOT " + k
+        return False, "排除：非危险品/电池运输"
     for k in KW_OUT:
         if k in t:
             return False, "排除：" + k
@@ -219,7 +244,10 @@ def relevant(it, ag=""):
     return False, ""
 
 
-def dim_of(it, dflt):
+def dim_of(it, dflt, ag=""):
+    # DOT 的危险品运输规则一律落 D4 物流，不被 D5「锂电池安全」覆盖规则抢走
+    if ag == "DOT":
+        return "D4", "DOT 危险品/危险货物运输"
     t = txt_of(it)
     for d, kws in DIM_OVERRIDE:
         for k in kws:
@@ -295,7 +323,7 @@ def main():
             ok, why = relevant(it, ag)
             if not ok:
                 continue
-            d, dh = dim_of(it, dflt)
+            d, dh = dim_of(it, dflt, ag)
             action, sev, sw = severity_of(it)
             # 联邦公报会提前两天把「预定发布」的文件放上接口。日期尚未到达的条目不进时间轴，
             # 免得「最近生效」里出现 12.28 这种未来日期；到期当天管道再抓，自然补上。

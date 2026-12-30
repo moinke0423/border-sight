@@ -69,6 +69,10 @@ def external_added(day, day_dir):
             w = json.loads(fw.read_text(encoding="utf-8"))
             if (w.get("day") or "") == day:
                 for it in w.get("items", []):
+                    # 跨日去重：watch 抓的是近 5 天滚动窗口，同一条会连续多天出现。
+                    # 只在「首次见到」当天算今日新增，其余日子不再重复计入（2026-12-30 修正）。
+                    if (it.get("first_seen") or day) != day:
+                        continue
                     key = it.get("url") or it.get("title") or ""
                     out.append({"uid": "fr:" + key[:80],
                                 "title": (it.get("title_cn") or it.get("title") or "")[:80],
@@ -78,6 +82,21 @@ def external_added(day, day_dir):
             pass
 
     return out
+
+
+def prev_day_added_uids(day):
+    """前一日快照里「今日新增」已计入的 uid，用于跨日去重（取不到就返回空集）。"""
+    try:
+        from datetime import date, timedelta
+        y, m, d = [int(x) for x in day.split("-")]
+        prev = (date(y, m, d) - timedelta(days=1)).isoformat().replace("-", ".")
+        p = DATA / "snapshot" / (prev + ".json")
+        if not p.exists():
+            return set()
+        ch = json.loads(p.read_text(encoding="utf-8")).get("changes", {}) or {}
+        return {x.get("uid") for x in (ch.get("added") or [])}
+    except Exception:
+        return set()
 
 
 def main():
@@ -115,7 +134,9 @@ def main():
     # 四源之外的三路新增并进来，让「今日新增」能反映全渠道真实增量
     ext = external_added(day, day_dir)
     seen = {x["uid"] for x in added} | {x["uid"] for x in removed_all}
-    ext = [x for x in ext if x["uid"] and x["uid"] not in seen]
+    # 兜底：前一天快照已计入过的新增，今天不再算（watch 滚窗 + 当日多次运行都靠这一层挡）
+    prev_uids = prev_day_added_uids(day)
+    ext = [x for x in ext if x["uid"] and x["uid"] not in seen and x["uid"] not in prev_uids]
     added_all = [brief(x) for x in added] + ext
     by_src = {}
     for x in added_all:

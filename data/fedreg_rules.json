@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T21:28:20+0000",
+ "generated_at": "2026-12-30T08:29:27+0800",
  "from": "2026-09-01",
  "agencies": {
   "industry-and-security-bureau": {
@@ -31,9 +31,14 @@
    "zh": "DOE",
    "jur": "US",
    "dim": "D1"
+  },
+  "transportation-department": {
+   "zh": "DOT",
+   "jur": "US",
+   "dim": "D4"
   }
  },
- "count": 45,
+ "count": 46,
  "rules": [
   {
    "id": "FR-2026-26380",
@@ -65,6 +70,37 @@
    "agencies": "FCC",
    "n_pieces": 1,
    "dim_basis": "机构默认"
+  },
+  {
+   "id": "FR-2026-26340",
+   "uid": "FR-2026-26340",
+   "name": "美国 · 危险品运输规则协调",
+   "title_en": "Hazardous Materials: Harmonization With International Standards",
+   "symbol": "91 FR 86744",
+   "jur": "US",
+   "dim": "D4",
+   "action": "obligation",
+   "severity": 30,
+   "family": "FR-US-2026-26340",
+   "obligation": "中国3C企业向美国发货时，须按 CBP 清关、舱单、低值货物或危险品运输要求提交单证并完成交付。",
+   "basis": "中国3C企业向美国发货时，须按 CBP 清关、舱单、低值货物或危险品运输要求提交单证并完成交付。｜91 FR 86744｜DOT｜最终规则｜折分依据：其他合规义务 30",
+   "source": "https://www.federalregister.gov/documents/2026/12/28/2026-26340/hazardous-materials-harmonization-with-international-standards",
+   "effective_from": "2027-01-27",
+   "date_basis": "legal",
+   "distributed": "2026-12-28",
+   "status": "not-yet",
+   "role": "dest",
+   "cond": false,
+   "source_level": "direct",
+   "severity_rubric": "v5.02 锚点自动折分：优惠/豁免/减免 0-20｜基准关税 20｜认证准入 45｜许可审批/出口管制 55-60｜投资审查 60｜反倾销与保障措施 70｜制裁禁运 90-100｜其他合规义务 30。同族只取最高一条；仅收官方公报原文。",
+   "scope_countries": [
+    "美国"
+   ],
+   "area": "",
+   "auto": true,
+   "agencies": "DOT",
+   "n_pieces": 1,
+   "dim_basis": "原文含 DOT 危险品/危险货物运输"
   },
   {
    "id": "FR-2026-26331",
