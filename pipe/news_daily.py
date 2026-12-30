@@ -595,7 +595,14 @@ def build(rules, names, raw_arts, today):
 
     events, observe = [], []
     for k, cl in clusters.items():
-        n_dom = len(cl["domains"])
+        # 多源计数要把"这个事件此前各趟已经收录过的域"一起算进来：
+        # 第一趟只抓到 A 家（单源），第二趟抓到 B 家时，若只看本趟域集合永远是单源，
+        # 两家媒体合报同一事件却永远过不了交叉闸。
+        hist = seen_events.get(k) or {}
+        if isinstance(hist, str):
+            hist = {}
+        doms = set(cl["domains"]) | set(hist.get("domains") or [])
+        n_dom = len(doms)
         n_cty = len(cl["source_countries"])
         if cl["official"]:
             weight, gate = opts["weights"]["official_source"], "官方源背书"
@@ -606,6 +613,15 @@ def build(rules, names, raw_arts, today):
             weight, gate = opts["weights"]["multi_country"], "%d 源交叉（%d 国）" % (n_dom, n_cty)
         else:
             weight, gate = opts["weights"]["single_source"], "单源，仅入观察池"
+        # 单源簇也先把"见过哪些域"记下来，但不写 last（不能启动冷却）。
+        # 下一趟第二家独立媒体进来时，域集合累加到 2 就能过交叉闸；
+        # 若这里不记，同一事件永远停在单源，观察池只进不出。
+        if weight <= 0:
+            rec0 = seen_events.get(k) or {}
+            if isinstance(rec0, str):
+                rec0 = {}
+            seen_events[k] = {"first": rec0.get("first") or day_str(today),
+                              "domains": sorted(doms)[:25]}
 
         first = cl["arts"][0]
         fam = cl["family"]
@@ -627,6 +643,7 @@ def build(rules, names, raw_arts, today):
             "verified": weight > 0,
             "n_domains": n_dom,
             "n_countries": n_cty,
+            "domains": sorted(doms)[:25],
             "source_countries": sorted(cl["source_countries"]),
             "countries": sorted(cl["codes"]),
             "title": first["title"][:160],
@@ -661,7 +678,8 @@ def build(rules, names, raw_arts, today):
                 observe.append(e)
                 continue
         e["first_seen"] = (rec or {}).get("first") or day_str(today)
-        seen_events[k] = {"first": e["first_seen"], "last": e["day"]}
+        seen_events[k] = {"first": e["first_seen"], "last": e["day"],
+                          "domains": e.get("domains") or []}
         cooled.append(e)
 
     # 合并上次已入库事件。
@@ -775,7 +793,8 @@ def build(rules, names, raw_arts, today):
     seen_urls = {k: v for k, v in seen_urls.items() if v >= cutoff}
     for art in kept:
         seen_urls[art["uid"]] = art["day"]
-    seen_events = {k: v for k, v in seen_events.items() if not isinstance(v, str) and v.get("last", "") >= cutoff}
+    seen_events = {k: v for k, v in seen_events.items()
+                   if not isinstance(v, str) and (v.get("last") or v.get("first") or "") >= cutoff}
     if len(seen_urls) > 8000:
         seen_urls = dict(sorted(seen_urls.items(), key=lambda kv: kv[1])[-8000:])
     write_json(DATA / "news_seen.json", {"urls": seen_urls, "events": seen_events, "updated": day_str(today)})
