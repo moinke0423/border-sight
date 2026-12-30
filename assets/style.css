@@ -2800,8 +2800,14 @@ body { display: flex; flex-direction: column; }
 .tl-i.tl-nw > .tl-l { align-items: flex-start; justify-content: flex-start; padding-top: 2px; }
 .tl-i.tl-nw > .tl-l em { color: #3FD3C6; text-shadow: 0 0 8px rgba(63, 211, 198, .45); }
 .tl-i.tl-nw > p { position: relative; }
-.tl-i.tl-nw > p b { color: #D8FBF4; }
-/* 「原文 ↗」角标已去掉：整行本来就是可点的链接，角标只是重复提示 */
+.tl-i.tl-nw > p b { color: #D8FBF4; padding-right: 32px; }
+/* 「原文 ↗」角标：与法条行完全相同的一套——同位（右上角）、同字号、同样悬停才亮，
+   给标题留同样的 32px 让位，两类条目的格式才对得上 */
+.tl-i.tl-nw > p .rl-tag {
+  position: absolute; right: 0; top: 0; font-style: normal; font-size: 9px;
+  color: #5A7A76; letter-spacing: .2px; opacity: 0; transition: opacity .16s;
+}
+.tl-i.tl-nw:hover > p .rl-tag { opacity: 1; }
 .tl-i.tl-nw > p .en { color: #7FA9A4; }
 /* 分值一律用薄荷青：利好与风险都靠符号（+/−）区分，不再用橙色与绿色两套 */
 .tl-i.tl-nw > p .mt .sc.nw-up,

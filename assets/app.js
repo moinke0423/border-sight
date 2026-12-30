@@ -1607,6 +1607,7 @@ function todayTimeline(limit) {
     return '<a class="tl-i tl-nw"' + ad + ' href="' + esc(ev.url || "#") + '" target="_blank" rel="noopener" title="' + tip + '">' +
       '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(cc0) + "</em></span><p>" +
       '<b title="' + tip + '">' + esc(zh) + "</b>" +
+      '<i class="rl-tag">原文 ↗</i>' +
       '<span class="en">' + esc(ev.title || "") + "</span>" +
       '<u class="mt"><span class="m0">' + esc(mmdd ? mmdd + " 发布" : "") + "</span>" +
       (kwHTML ? '<span class="sep">·</span><span class="m1 nw-kw">' + kwHTML + "</span>" : "") +
