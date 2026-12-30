@@ -223,6 +223,12 @@ def match_families(text_low, rules):
             continue
         if not pack_hit(text_low, packs, f.get("require_pack")):
             continue
+        # 只靠"品类名"就能命中的族（稀土、关键矿产、半导体设备…）必须再同现一个
+        # "动作"词（管制、禁运、配额、收紧…）才算真事件。否则任何稀土商业稿、
+        # 任何芯片设备新品稿都会被判成管制升级——2026-12-30 日更实测踩到过。
+        req_any = f.get("require_any") or []
+        if req_any and not any(w.lower() in text_low for w in req_any):
+            continue
         ex = None
         for w in f.get("exclude_if", []) or []:
             if w.lower() in text_low:
@@ -240,6 +246,11 @@ def g4_reason(text_low, rules):
     for w in ex.get("topics_off", []):
         if w.lower() in text_low:
             return "题材黑名单:%s" % w
+    # 评论/分析稿不是"发生了什么"。这类标题多以设问起句（Can the West…、What if…），
+    # 感情色彩最重，也最容易被外媒的设问句式带偏，整条剔除。
+    for w in ex.get("opinion_pieces", []) or []:
+        if w.lower() in text_low:
+            return "评论分析稿:%s" % w
     return None
 
 
@@ -354,7 +365,15 @@ def collect(rules, names, sample_dir=None, verbose=True):
     # 也不能把 40 分钟的日更预算吃光、让法条主链路因超时整轮失败
     t0 = time.time()
     budget = 900
-    for label, q in QUERIES:
+    # 实测 Actions 出口每趟只有 3~4 条查询能拿到 200，其余被 429 挡回。
+    # 如果每趟都从第 1 条问起，后面几条永远拿不到。所以按小时错开起点轮转，
+    # 一天四趟分别从不同位置开始，10 条问句每天都能被至少问一次。
+    qlist = list(QUERIES)
+    off = (now_cst().hour // 3) % len(qlist)
+    qlist = qlist[off:] + qlist[:off]
+    if verbose:
+        print("本轮查询起点：%s（第 %d 条起，共 %d 条）" % (qlist[0][0], off + 1, len(qlist)))
+    for label, q in qlist:
         if time.time() - t0 > budget:
             report["queries"].append({"label": label, "q": q, "n": 0, "err": "时间预算耗尽，本轮跳过"})
             report["fail"] += 1
