@@ -608,8 +608,11 @@ def build(rules, names, raw_arts, today):
             codes = set()
         art.update({
             "families": [{"id": f["id"], "dim": f["dim"], "direction": f["direction"],
-                          "strength": f["strength"], "type": f["event_type"], "name": f["name_cn"]}
-                         for f, _ in fams],
+                          "strength": f["strength"], "type": f["event_type"], "name": f["name_cn"],
+                          # 命中词：前端把这条当成"关键词标签"展示，用户据此一眼看出是
+                          # 哪个词把这条新闻判成本族事件（可追溯，不写推断出来的结论）
+                          "kw": [trig]}
+                         for f, trig in fams],
             "codes": codes,
             "source_code": sc_code,
             "tone_w": tone_w, "tone_note": tone_note,
@@ -627,8 +630,12 @@ def build(rules, names, raw_arts, today):
                 "key": k, "family": fam, "day": art["day"],
                 "codes": set(art["codes"]), "domains": set(), "source_countries": set(),
                 "arts": [], "tone_w": 0.0, "hedge_w": 0.0, "official": False,
+                "kws": set(),
             })
             cl["domains"].add(art["domain"])
+            for fd in art["families"]:
+                if fd["id"] == fam["id"]:
+                    cl["kws"].update(fd.get("kw") or [])
             if art["source_country"]:
                 cl["source_countries"].add(art["source_country"])
             cl["arts"].append(art)
@@ -700,6 +707,7 @@ def build(rules, names, raw_arts, today):
             "links": [{"title": a["title"][:120], "url": a["url"], "domain": a["domain"]}
                       for a in cl["arts"][:5]],
             "tags": [fam["name"], fam["dim"]],
+            "kw": sorted(cl.get("kws") or [])[:4],
             "note": "; ".join([x for x in (first["tone_note"], first["hedge_note"]) if x]),
         }
         (events if ev["verified"] else observe).append(ev)
@@ -906,6 +914,7 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
         "family": e["family"], "family_name": e["family_name"],
         "dim": e["dim"], "direction": e["direction"], "points": e["points"],
         "day": e["day"], "tags": e["tags"], "countries": e["countries"],
+        "kw": e.get("kw") or [],
         "n_domains": e["n_domains"], "n_countries": e["n_countries"],
         "gate": e["gate"], "verified": e["verified"],
     } for e in events if e.get("first_seen") == today][:40]

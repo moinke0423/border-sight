@@ -2797,39 +2797,53 @@ b, strong { font-weight: 600; }
   .dt-bar > i { transition: none; }
 }
 
-/* ── 新闻异动（v5.82）：与法条共用同一条时间轴，颜色与标签区分 ──
-   法条走暖金 #C9A227，新闻走薄荷青 #3FD3C6；左侧竖条与标签块都不与法条混色。 */
+/* ── 新闻异动（v5.103）：与法条共用同一套行版式（日期/国家码 + 中文主标题/英文原题/元信息），
+   整条走薄荷青，比法条的暖金描边更淡一档，两种条目并排也不打架 ── */
 .tl-i.tl-nw {
   text-decoration: none;
   color: inherit;
-  border-radius: 7px;
-  padding: 5px 0 6px 8px;
-  border-left: 2px solid rgba(63, 211, 198, .55);
+  border-radius: 8px;
+  padding: 6px 9px 7px;
+  background: rgba(63, 211, 198, .038);
+  border: 1px solid rgba(63, 211, 198, .15);
+  border-left: 2px solid rgba(63, 211, 198, .58);
   transition: background .16s, border-color .16s;
 }
-.tl-i.tl-nw:hover { background: rgba(63, 211, 198, .07); border-left-color: #3FD3C6; }
+.tl-i.tl-nw:hover {
+  background: rgba(63, 211, 198, .075);
+  border-color: rgba(63, 211, 198, .30);
+  border-left-color: #3FD3C6;
+}
+/* 左列国家码走绿色（法条那列是蓝色法域码），日期仍是白色粗体 */
 .tl-i.tl-nw > .tl-l em { color: #3FD3C6; text-shadow: 0 0 8px rgba(63, 211, 198, .45); }
-.tl-i.tl-nw > p b { color: #D8FBF4; }
-.tl-i.tl-nw > p .rl-tag.nw { color: #3FD3C6; border-color: rgba(63, 211, 198, .38); }
-.tl-i.tl-nw > p .mt .sc.nw-up { color: #FF9B6A; }
+.tl-i.tl-nw > p { position: relative; }
+.tl-i.tl-nw > p b { color: #D8FBF4; padding-right: 34px; }
+/* 「原文」角标固定在右上角，常显（法条是悬停才出现），点开就是这条新闻的原稿 */
+.tl-i.tl-nw > p .rl-tag.nw {
+  position: absolute; right: 0; top: 0;
+  font-style: normal; font-size: 9px; letter-spacing: .2px;
+  color: #3FD3C6; opacity: .78; transition: opacity .16s;
+}
+.tl-i.tl-nw:hover > p .rl-tag.nw { opacity: 1; }
+.tl-i.tl-nw > p .en { color: #7FA9A4; }
+/* 分值一律用薄荷青：利好与风险都靠符号（+/−）区分，不再用橙色与绿色两套 */
+.tl-i.tl-nw > p .mt .sc.nw-up,
 .tl-i.tl-nw > p .mt .sc.nw-down { color: #3FD3C6; }
+/* 关键词标签：命中的触发词，淡青描边小胶囊，一行不换行 */
+.nw-tags { display: block; margin-top: 3px; white-space: nowrap; overflow: hidden; }
 .nw-tag {
   display: inline-block;
-  margin-right: 5px;
-  padding: 1px 7px;
-  border-radius: 8px;
-  font-size: 10px;
+  margin-right: 4px;
+  padding: 0 6px;
+  border-radius: 7px;
+  font-size: 9px;
   font-style: normal;
   font-weight: 600;
-  line-height: 1.5;
-  color: #062B26;
-  background: linear-gradient(180deg, #9BFBE7, #3FD3C6);
-  box-shadow: 0 0 10px rgba(63, 211, 198, .28);
+  line-height: 1.55;
+  color: #9BFBE7;
+  background: rgba(63, 211, 198, .10);
+  border: 1px solid rgba(63, 211, 198, .26);
 }
-.nw-tag.dim {
-  color: #6FE6D6;
-  background: rgba(63, 211, 198, .1);
-  border: 1px solid rgba(63, 211, 198, .32);
-  box-shadow: none;
-}
+/* 新闻行是四行（中文题/英文题/标签/元信息），比法条多一行，单列里放宽裁切 */
+.ov-side .tl-i.tl-nw p { -webkit-line-clamp: 4; }
 .eff-meta .ef-nw { color: #3FD3C6; font-size: 12px; text-shadow: 0 0 10px rgba(63, 211, 198, .45); }

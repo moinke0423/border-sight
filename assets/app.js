@@ -102,6 +102,12 @@ async function boot() {
     }
     Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg, hist, flags: flags || {}, urlfix: urlfix || {} });
     S.rulesTotal = (doc && doc.n_rules) || 0;
+    /* 新闻国名映射（ISO3 → 中文名，16KB）：不挡首屏，晚到就重填一次「最新异动」，
+       让新闻行的中文主标题从「CUB · 武装冲突」变成「古巴 · 武装冲突」。 */
+    S.ncn = {};
+    jget("data/news_country_names.json").then((x) => {
+      if (x && Object.keys(x).length) { S.ncn = x; if (typeof reflowTimeline === "function") reflowTimeline(); }
+    }).catch(() => {});
   } catch (e) {
     document.querySelector(".views").innerHTML =
       '<div class="card"><div class="empty">数据文件未能载入：' + esc(e.message) +
@@ -1540,24 +1546,38 @@ function todayTimeline(limit) {
   /* 新闻异动：与法条同一条时间轴，但用另一套颜色（薄荷青）与另一类标签。
      只收 snapshot.changes.news —— 那些过了 G2 闸（≥2 国独立源交叉，或有官方源背书）的事件；
      单源事件留在后端观察池，不上首屏，避免一条未经证实的报道就改分数。 */
+  /* 新闻行与法条行共用一套版式：左列「日期 / 国家码」，右列「中文主标题 / 英文原题 /
+     关键词标签 / 元信息」。差别只在颜色（薄荷青整条）与原文角标常显，不再另起一套大标题样式。 */
   const nwRow = (ev, d) => {
     const dstr = String(ev.day || "").replace(/\./g, "-");
-    const t = dstr ? dstr.slice(5, 7) + "." + dstr.slice(8, 10) : "—";
+    const mmdd = dstr ? dstr.slice(5, 7) + "." + dstr.slice(8, 10) : "";
+    const t = mmdd || "—";
     const up = (ev.direction || 0) > 0;
     const pts = Math.abs(ev.points || 0).toFixed(1).replace(/\.0$/, "");
-    const tags = ((ev.tags || []).map((x, i) => '<i class="nw-tag' + (i ? " dim" : "") + '">' + esc(x) + "</i>").join(""));
+    const cc = (ev.countries || [])[0] || "";
+    /* 中文主标题 = 涉及国中文名 + 事件族名，和法条「美国 · FCC 最终规则」同一句式。
+       国名走 data/news_country_names.json 的 ISO3→中文映射，缺映射时退回三字代码。 */
+    const cnName = (k) => (k && S.ncn && S.ncn[k] && S.ncn[k].cn) || k || "";
+    const zh = (cc ? cnName(cc) + " · " : "") + (ev.family_name || "");
+    /* 关键词标签：命中的触发词（后端 match_families 记录），最多 4 个；
+       老快照没有 kw 字段时不显示标签行，不拿族名充数 */
+    const kw = (ev.kw || []).slice(0, 4);
+    const kwHTML = kw.length
+      ? '<span class="nw-tags">' + kw.map((x) => '<i class="nw-tag">' + esc(x) + "</i>").join("") + "</span>"
+      : "";
     const verify = (ev.n_countries || 0) + " 国 " + (ev.n_domains || 0) + " 源交叉";
     const tip = esc(ev.title || "");
     const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
     return '<a class="tl-i tl-nw"' + ad + ' href="' + esc(ev.url || "#") + '" target="_blank" rel="noopener" title="' + tip + '">' +
-      '<span class="tl-l"><time>' + esc(t) + "</time><em>新闻</em></span><p>" +
-      '<b title="' + tip + '">' + esc(ev.title || "") + "</b>" +
+      '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(cc) + "</em></span><p>" +
+      '<b title="' + tip + '">' + esc(zh) + "</b>" +
       '<i class="rl-tag nw">原文 ↗</i>' +
-      '<span class="en">' + tags + "</span>" +
-      '<u class="mt"><span class="m0">' + esc(dstr ? dstr.slice(5, 7) + "." + dstr.slice(8, 10) + " 发布" : "") + "</span>" +
+      '<span class="en">' + esc(ev.title || "") + "</span>" +
+      kwHTML +
+      '<u class="mt"><span class="m0">' + esc(mmdd ? mmdd + " 发布" : "") + "</span>" +
       '<span class="sep">·</span><span class="m1">' + esc(((DIM[ev.dim] || {}).n) || ev.dim || "") + "</span>" +
       '<span class="sep">·</span><span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + '">' +
-      (up ? "风险 +" : "利好 -") + pts + " 分</i></span>" +
+      (up ? "风险 +" : "利好 −") + pts + " 分</i></span>" +
       '<span class="sep">·</span><span class="m1">' + esc(verify) + "</span></u></p></a>";
   };
   const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || []).slice(0, 10)
