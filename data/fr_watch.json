@@ -1,12 +1,14 @@
 {
  "day": "2026-12-30",
- "fetched_at": "2026-12-30T05:31:56+08:00",
+ "fetched_at": "2026-12-30T08:41:03+08:00",
  "window_from": "2026-12-26",
  "source": "美国联邦公报 Federal Register · 最终规则（RULE）· CFR 15/47/19/10/49/16",
  "note": "仅作当日新增线索展示，未计入规则库与算分",
  "count": 3,
  "items": [
   {
+   "document_number": "2026-26317",
+   "first_seen": "2026-12-29",
    "title": "Schedule of Application Fees",
    "title_cn": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
    "agency": "Federal Communications Commission",
@@ -16,6 +18,8 @@
    "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26317/schedule-of-application-fees"
   },
   {
+   "document_number": "2026-26331",
+   "first_seen": "2026-12-29",
    "title": "Promoting the Integrity and Security of Telecommunications Certification Bodies, Measurement Facilities, and the Equipme",
    "title_cn": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
    "agency": "Federal Communications Commission",
@@ -25,6 +29,8 @@
    "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26331/promoting-the-integrity-and-security-of-telecommunications-certification-bodies-measurement"
   },
   {
+   "document_number": "2026-26340",
+   "first_seen": "2026-12-29",
    "title": "Hazardous Materials: Harmonization With International Standards",
    "title_cn": "联邦公报新规 · 运输部 · 49 CFR",
    "agency": "Transportation Department",

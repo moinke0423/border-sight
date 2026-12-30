@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-29T21:31:56+0000",
+ "probed_at": "2026-12-30T00:41:02+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1479,11 +1479,11 @@
   }
  },
  "stats": {
-  "total_urls": 608,
+  "total_urls": 609,
   "bad": 246,
   "eping": 1,
   "other": 245,
-  "official": 0
+  "official": 143
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
 }
