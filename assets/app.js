@@ -1122,10 +1122,15 @@ function effMeta(cnt, chg, weekN) {
     return d && d >= from && d <= TODAY;
   }).length;
   const newsN = ((S.snap && S.snap.changes && S.snap.changes.news) || []).length;
-  return '<div class="eff-meta"><span class="ef-dot"></span><span>抓取 <b>' + esc(day) + " " + esc(at) +
-    '</b> · 本周新增 <b class="ef-num" id="effWeek">' + week + "</b>" +
-    (newsN ? ' · 新闻 <b class="ef-nw">' + newsN + "</b> 条" : "") + "</span>" +
-    '<span class="eff-note-inline">金色为该法条的合规负担强度，青色为新闻事件异动</span></div>';
+  /* 两行：第一行只放抓取时点，第二行放「本周新增 + 新闻条数」。窄卡时一行塞不下会被折成
+     「分享」这种半截行，所以固定分两行写。 */
+  return '<div class="eff-meta"><span class="ef-dot"></span>' +
+    '<div class="ef-txt">' +
+      '<span class="ef-l1">抓取 <b>' + esc(day) + " " + esc(at) + "</b></span>" +
+      '<span class="ef-l2">本周新增 <b class="ef-num" id="effWeek">' + week + "</b>" +
+      (newsN ? '<i class="ef-sep">·</i>新闻 <b class="ef-nw">' + newsN + "</b> 条" : "") + "</span>" +
+    "</div>" +
+    '<span class="eff-note-inline">分数为该法条的合规负担强度</span></div>';
 }
 
 /* 联邦公报当日线索：只做展示，明写「未计入算分」 */
@@ -1311,7 +1316,7 @@ function renderOverview() {
         '</div>' +
       '</div>' +
       '<div class="card ov-side"><div class="card-h"><b>最新异动</b><span>MOVES</span><span class="sp"></span>' +
-        '<span class="eff-hint">法条暖金 · 新闻薄荷青 · 点击跳原文</span></div>' +
+        '<span class="eff-hint">点击跳转原文</span></div>' +
         effMeta(cnt, chg, moves) +
         '<div class="tl" id="effList"></div>' +
       '</div>' +
@@ -1602,7 +1607,6 @@ function todayTimeline(limit) {
     return '<a class="tl-i tl-nw"' + ad + ' href="' + esc(ev.url || "#") + '" target="_blank" rel="noopener" title="' + tip + '">' +
       '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(cc0) + "</em></span><p>" +
       '<b title="' + tip + '">' + esc(zh) + "</b>" +
-      '<i class="rl-tag nw">原文 ↗</i>' +
       '<span class="en">' + esc(ev.title || "") + "</span>" +
       '<u class="mt"><span class="m0">' + esc(mmdd ? mmdd + " 发布" : "") + "</span>" +
       (kwHTML ? '<span class="sep">·</span><span class="m1 nw-kw">' + kwHTML + "</span>" : "") +
@@ -1646,7 +1650,12 @@ function todayTimeline(limit) {
       : (dist ? dd(dist) + " 发布 生效日待公布" : "生效日待公布");
     const m2 = '<i class="sc">' + sev + " 分</i>" + (eifFut ? ' <i class="pend">待生效</i>' : "");
     const meta = '<u class="mt">' + (m0 ? '<span class="m0">' + esc(m0) + '</span><span class="sep">·</span>' : "") +
-      '<span class="m1">' + esc(dk) + " " + esc((DIM[dk] || {}).n || "") + '</span><span class="sep">·</span>' +
+      '<span class="m1 nw-dimw">' +
+      (PILL_COLOR[dk]
+        ? '<i class="nw-dim" style="--pc:' + PILL_COLOR[dk] + '">' +
+          esc(dk + " " + (((DIM[dk] || {}).s) || ((DIM[dk] || {}).n) || "")) + "</i>"
+        : esc(dk + " " + ((DIM[dk] || {}).n || ""))) +
+      '</span><span class="sep">·</span>' +
       '<span class="m2">' + m2 + "</span></u>";
     /* 左列日期口径：已生效的写生效日，还没生效的写发布/通报日。
        未生效又确实收不到发布日的，留一个破折号，不拿生效日顶替。 */
