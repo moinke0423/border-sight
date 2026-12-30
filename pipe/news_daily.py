@@ -364,15 +364,18 @@ def collect(rules, names, sample_dir=None, verbose=True):
     # 整个新闻段最多花 12 分钟：接口一旦持续限流，宁可本轮只拿到几条，
     # 也不能把 40 分钟的日更预算吃光、让法条主链路因超时整轮失败
     t0 = time.time()
-    budget = 900
+    budget = 600
     # 实测 Actions 出口每趟只有 3~4 条查询能拿到 200，其余被 429 挡回。
     # 如果每趟都从第 1 条问起，后面几条永远拿不到。所以按小时错开起点轮转，
     # 一天四趟分别从不同位置开始，10 条问句每天都能被至少问一次。
     qlist = list(QUERIES)
     off = (now_cst().hour // 3) % len(qlist)
     qlist = qlist[off:] + qlist[:off]
+    # 实测 Actions 出口一趟只放行 1 条左右，10 条全问必然把预算烧光（2026-12-30 实测 990s 只成 1 条）。
+    # 所以每趟只问 4 条，间隔放大到 25s；四趟轮转，10 条问句一天能覆盖一遍。
+    qlist = qlist[:4]
     if verbose:
-        print("本轮查询起点：%s（第 %d 条起，共 %d 条）" % (qlist[0][0], off + 1, len(qlist)))
+        print("本轮查询起点：%s（第 %d 条起，本趟问 %d 条，共 %d 条）" % (qlist[0][0], off + 1, len(qlist), len(QUERIES)))
     for label, q in qlist:
         if time.time() - t0 > budget:
             report["queries"].append({"label": label, "q": q, "n": 0, "err": "时间预算耗尽，本轮跳过"})
@@ -385,7 +388,7 @@ def collect(rules, names, sample_dir=None, verbose=True):
             report["ok"] += 1
         else:
             report["fail"] += 1
-        time.sleep(13)
+        time.sleep(25)
     return arts, report
 
 
