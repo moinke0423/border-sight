@@ -300,8 +300,9 @@ body { display: flex; flex-direction: column; }
   max-width: 100%;
   overflow-wrap: anywhere;   /* 窄屏时版权句必须能折行，否则整条会把页面撑宽 */
 }
+.site-foot .sf-lead { color: #FFFFFF; font-weight: 700; text-shadow: 0 0 10px rgba(255, 255, 255, .14); }
 .site-foot .sf-year,
-.site-foot .sf-author { font-weight: 600; color: #FFFFFF; }
+.site-foot .sf-author { font-weight: 700; color: #FFFFFF; }
 .site-foot .sf-id {
   font-family: var(--mono);
   font-size: 10.8px;
@@ -309,6 +310,11 @@ body { display: flex; flex-direction: column; }
   letter-spacing: .3px;
   color: #7CF7DB;            /* 学号与邮箱走亮绿，落在版权句同一行尾 */
   text-shadow: 0 0 10px rgba(124, 247, 219, .22);
+}
+/* 「学号」「邮箱」两个字：黑体加粗，紧贴后面的号码 */
+.site-foot .sf-lb {
+  font-family: var(--sans); font-weight: 700; color: #7CF7DB;
+  letter-spacing: .5px; margin-right: 3px;
 }
 .site-foot .sf-id a { color: #8CFFE6; border-bottom: 1px dotted rgba(124, 247, 219, .34); }
 .site-foot .sf-id a:hover { color: #DCFFF9; }
