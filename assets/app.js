@@ -1274,7 +1274,7 @@ function renderOverview() {
             '<div class="au-l3">学号 <b>2610127002</b><i class="au-dot">·</i>' +
               '<a href="mailto:15547318461@163.com">15547318461@163.com</a></div>' +
           '</div>' +
-          '<div class="au-cc">© 2026 刘馨钰<i class="au-dot">·</i>本作品为原创，未经书面许可不得转载、复制或用于商业用途</div>' +
+          '<div class="au-cc">© 2026 刘馨钰<i class="au-dot">·</i>本作品为原创<br>未经书面许可不得转载、复制或用于商业用途</div>' +
         '</div>' +
         '<div class="ov-2">' +
           '<div class="card"><div class="card-h"><b>六维雷达</b><span>COMPOSITE ' + num(idx.global) + '</span></div>' +

@@ -2079,7 +2079,7 @@ b, strong { font-weight: 600; }
   #v-overview .ov-1 > .card { margin-bottom: 9px; overflow: visible; }
   #v-overview .map-wrap { position: relative; height: 196px; flex: none; }
   /* ── 署名卡：小屏专用。桌面端署名在左侧导航页脚，这里 display:none 不参与布局 ── */
-  .au-card { display: block; margin: 0 0 9px; padding: 12px 14px 13px; overflow: visible; }
+  .au-card { display: block; margin: 0 0 12px; padding: 13px 15px 14px; overflow: visible; }
   .au-card .au-h { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
   .au-card .au-seal {
     width: 23px; height: 23px; display: grid; place-items: center; flex: 0 0 auto;
