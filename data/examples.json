@@ -1,0 +1,318 @@
+{
+ "version": "1.0",
+ "note": "示例企业库：参数为公开信息复现的假设配置，用于演示平台口径，不代表该企业真实合规结论。",
+ "companies": [
+  {
+   "id": "transsion",
+   "name": "传音控股",
+   "en": "TRANSSION",
+   "badge": "新兴市场之王",
+   "node": "M1.2",
+   "nodeLabel": "中端 5G 智能手机",
+   "markets": [
+    "尼日利亚",
+    "美国",
+    "印度",
+    "印度尼西亚"
+   ],
+   "attrs": {
+    "wh": 19,
+    "wireless": "dual",
+    "crypto": "yes",
+    "usTech": 0,
+    "ship": "fob",
+    "tm": {
+     "尼日利亚": "ok",
+     "印度": "mid",
+     "印度尼西亚": "ok",
+     "巴西": "mid"
+    }
+   },
+   "trig": {
+    "listed": false,
+    "router": false,
+    "uas": false,
+    "telecom": true
+   },
+   "why": "典型的多点铺货、低单价高周转模型：关税与认证成本对毛利极敏感，任何一个市场的准入变动都会传导到整条产品线。",
+   "highlights": [
+    "手机属无线电发射设备，几乎每个市场都要本地型号核准",
+    "非洲多国同时叠加外汇管制与进口许可",
+    "低价机型对 5–8% 的关税差异极其敏感"
+   ]
+  },
+  {
+   "id": "lenovo",
+   "name": "联想集团",
+   "en": "LENOVO",
+   "badge": "全球化供应链",
+   "node": "C1.1",
+   "nodeLabel": "轻薄笔记本",
+   "markets": [
+    "美国",
+    "德国",
+    "印度",
+    "日本"
+   ],
+   "attrs": {
+    "wh": 70,
+    "wireless": "dual",
+    "crypto": "yes",
+    "usTech": 12,
+    "ship": "ddp",
+    "tm": {
+     "美国": "ok",
+     "德国": "ok",
+     "印度": "ok",
+     "日本": "ok"
+    }
+   },
+   "trig": {
+    "listed": false,
+    "router": false,
+    "uas": false,
+    "telecom": false
+   },
+   "why": "成熟跨国企业样本：多国产能、DDP 交付、既有商标与认证齐备，报告重点落在新增管制（出口管制、能效、数据）而不是基础准入。",
+   "highlights": [
+    "含美源技术，需按 ECCN 判定再出口",
+    "DDP 交付使进口清关与 VAT 义务前移到卖方",
+    "电池空运受 UN38.3 与航司双重约束"
+   ]
+  },
+  {
+   "id": "shokz",
+   "name": "韶音科技",
+   "en": "SHOKZ",
+   "badge": "单品类冠军",
+   "node": "A2.1",
+   "nodeLabel": "蓝牙头戴耳机",
+   "markets": [
+    "美国",
+    "德国",
+    "日本",
+    "英国"
+   ],
+   "attrs": {
+    "wh": 2,
+    "wireless": "bt",
+    "crypto": "no",
+    "usTech": 0,
+    "ship": "fob",
+    "tm": {
+     "美国": "ok",
+     "德国": "ok",
+     "日本": "mid",
+     "英国": "ok"
+    }
+   },
+   "trig": {
+    "listed": false,
+    "router": false,
+    "uas": false,
+    "telecom": false
+   },
+   "why": "单品类做深：专利与商标是主战场，FCC/CE 认证齐备后，风险重心从准入转到知识产权与售后责任。",
+   "highlights": [
+    "骨传导结构在美有专利诉讼先例",
+    "耳机不涉电池运输大额门槛，但需 UN38.3 小电池报告",
+    "欧盟 RED 要求射频暴露评估"
+   ]
+  },
+  {
+   "id": "anker",
+   "name": "安克创新",
+   "en": "ANKER",
+   "badge": "充电品类全球第一",
+   "node": "P2.1",
+   "nodeLabel": "氮化镓多口充电器",
+   "markets": [
+    "美国",
+    "德国",
+    "日本",
+    "英国"
+   ],
+   "attrs": {
+    "wh": 0,
+    "wireless": "none",
+    "crypto": "no",
+    "usTech": 0,
+    "ship": "fob",
+    "tm": {
+     "美国": "ok",
+     "德国": "ok",
+     "日本": "ok",
+     "英国": "ok"
+    }
+   },
+   "trig": {
+    "listed": false,
+    "router": false,
+    "uas": false,
+    "telecom": false
+   },
+   "why": "纯电源类目：不涉射频与数据，全部压力集中在能效、安规与 301 关税，是「低维度风险、高成本敏感」的教科书样本。",
+   "highlights": [
+    "DoE VI 与 ErP 双强制",
+    "UL/ETL 与 CE-LVD 安规不可省",
+    "301 关税直接压缩毛利"
+   ]
+  },
+  {
+   "id": "roborock",
+   "name": "石头科技",
+   "en": "ROBOROCK",
+   "badge": "扫地机出海",
+   "node": "I4.1",
+   "nodeLabel": "扫地机器人",
+   "markets": [
+    "美国",
+    "德国",
+    "法国",
+    "韩国"
+   ],
+   "attrs": {
+    "wh": 65,
+    "wireless": "dual",
+    "crypto": "yes",
+    "usTech": 0,
+    "ship": "ddp",
+    "tm": {
+     "美国": "ok",
+     "德国": "ok",
+     "法国": "mid",
+     "韩国": "ok"
+    }
+   },
+   "trig": {
+    "listed": false,
+    "router": true,
+    "uas": false,
+    "telecom": false
+   },
+   "why": "智能硬件复合风险：既是有电池的电器，又是联网采集图像的数据处理设备，还要面对专利围栏。",
+   "highlights": [
+    "摄像头采集室内图像，涉 GDPR 与数据出境",
+    "锂电池 + 激光雷达，运输与射频双重约束",
+    "欧美扫地机专利诉讼密集"
+   ]
+  },
+  {
+   "id": "ugreen",
+   "name": "绿联科技",
+   "en": "UGREEN",
+   "badge": "配件全品类",
+   "node": "S1.2",
+   "nodeLabel": "扩展坞",
+   "markets": [
+    "德国",
+    "美国",
+    "日本",
+    "墨西哥"
+   ],
+   "attrs": {
+    "wh": 0,
+    "wireless": "none",
+    "crypto": "no",
+    "usTech": 0,
+    "ship": "mail",
+    "tm": {
+     "德国": "ok",
+     "美国": "ok",
+     "日本": "mid",
+     "墨西哥": "none"
+    }
+   },
+   "trig": {
+    "listed": false,
+    "router": false,
+    "uas": false,
+    "telecom": false
+   },
+   "why": "小包直邮 + 多 SKU 铺货：单票货值低、SKU 数量大，平台合规（EPR、WEEE、包装法）与最低限度门槛变化影响最大。",
+   "highlights": [
+    "德国包装法与 WEEE 双注册",
+    "小包直邮高度依赖 de minimis",
+    "SKU 多导致认证复用与型号管理复杂"
+   ]
+  },
+  {
+   "id": "dji",
+   "name": "大疆创新",
+   "en": "DJI",
+   "badge": "无人机全球龙头",
+   "node": "I3.1",
+   "nodeLabel": "消费级航拍无人机",
+   "markets": [
+    "美国",
+    "德国",
+    "日本",
+    "澳大利亚"
+   ],
+   "attrs": {
+    "wh": 40,
+    "wireless": "dual",
+    "crypto": "yes",
+    "usTech": 8,
+    "ship": "fob",
+    "tm": {
+     "美国": "ok",
+     "德国": "ok",
+     "日本": "ok",
+     "澳大利亚": "ok"
+    }
+   },
+   "trig": {
+    "listed": true,
+    "router": true,
+    "uas": true,
+    "telecom": true
+   },
+   "why": "全维度高压样本：出口管制、实体清单、无人机专项立法、数据安全四重叠加，是「地缘政治如何改写商业」的最佳演示。",
+   "highlights": [
+    "美国对华无人机专项限制与 NDAA 条款",
+    "含美源技术触发再出口判定",
+    "航拍数据回传涉多国数据安全审查"
+   ]
+  },
+  {
+   "id": "insta360",
+   "name": "影石创新",
+   "en": "INSTA360",
+   "badge": "全景影像新贵",
+   "node": "I1.1",
+   "nodeLabel": "消费级影像设备（按 I1.1 计分）",
+   "markets": [
+    "美国",
+    "德国",
+    "日本",
+    "英国"
+   ],
+   "attrs": {
+    "wh": 18,
+    "wireless": "dual",
+    "crypto": "yes",
+    "usTech": 0,
+    "ship": "fob",
+    "tm": {
+     "美国": "ok",
+     "德国": "mid",
+     "日本": "ok",
+     "英国": "ok"
+    }
+   },
+   "trig": {
+    "listed": false,
+    "router": false,
+    "uas": false,
+    "telecom": false
+   },
+   "why": "高速成长的细分冠军：以影像算法与内容生态取胜，风险主要在数据合规、专利与渠道合规，而非关税。",
+   "highlights": [
+    "App 与云端处理影像，需明确数据存储地",
+    "运动相机电池空运受限",
+    "欧美专利与商标布局是扩张前提"
+   ]
+  }
+ ]
+}
