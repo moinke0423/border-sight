@@ -83,9 +83,6 @@
   "e9e00849d0a0d007": "2026.11.19",
   "43aa6b74a07f3dac": "2026.12.10",
   "5c1e2bbec6048a50": "2026.11.29",
-  "ceeed97b30fc8bc4": "2026.11.15",
-  "5abba155d4a8d4db": "2026.11.15",
-  "a2ef3960031e4278": "2026.11.15",
   "8b8d910e2151589f": "2026.12.29",
   "8c5da07b4a2de184": "2026.12.29",
   "5cf0b16395fd47fa": "2026.12.28",
@@ -103,10 +100,312 @@
   "eeff1b1008ecca73": "2026.12.30",
   "d8b92563de89fa78": "2026.12.30",
   "5a6ed297e5a7289c": "2026.12.27",
-  "2ce7e04ef398cb12": "2007.10.24",
   "38da0e98cd25509b": "2026.12.01",
   "eb66e7ceb355c288": "2026.11.26",
-  "52e95d8643ed12d6": "2026.03.27"
+  "12ededb503684736": "2026.12.30",
+  "cd004c80ec45fe60": "2026.12.30",
+  "04a1cb57a775f6b0": "2026.12.29",
+  "965ce502e5bca3ab": "2026.12.30",
+  "b53af3624c236caf": "2026.12.30",
+  "89a5c3289ca93326": "2026.12.30",
+  "909dc137ea467139": "2026.12.30",
+  "650e1df362a2f24c": "2026.12.30",
+  "4afedbf17e5bd59f": "2026.12.30",
+  "bcb774b4f393aaac": "2026.12.27",
+  "c592b0167a9fb144": "2026.12.28",
+  "5771db71122fbacf": "2026.12.30",
+  "0e2c37c1f8a797a5": "2026.12.28",
+  "d71915270d39359b": "2026.12.27",
+  "756ae9ea06d6636c": "2026.11.07",
+  "b2dee7d497485068": "2026.12.29",
+  "5f0bdda0ee8f60c2": "2026.11.05",
+  "a23b7fb4220abbcc": "2026.10.13",
+  "90e227796e6b892f": "2026.12.29",
+  "01ee8bc862cb8204": "2026.12.30",
+  "77396c9d60c95827": "2026.04.15",
+  "cdb4d82e81950f6f": "2017.03.26",
+  "7f2bfb9789e277d8": "2026.12.30",
+  "ab773c6dc6273e9b": "2026.12.30",
+  "4c6084563924c3a7": "2026.12.30",
+  "c41f8b822ac0cf88": "2026.12.30",
+  "5ca25b135a69df1b": "2026.10.15",
+  "7affbad9e1f1329f": "2025.04.04",
+  "420c675f693f4d2f": "2025.07.31",
+  "a7a6db382638f59f": "2026.12.02",
+  "17630ac73702f2e9": "2026.10.08",
+  "3a2d8442922d30ea": "2026.10.24",
+  "cf9944c253f299b9": "2026.12.17",
+  "b36c26feb9ee73fe": "2026.09.24",
+  "83b3fcca9dcb1fc9": "2026.10.04",
+  "401fb92538106b42": "2026.09.03",
+  "5494c71bca87cd8c": "2026.11.19",
+  "45647fa8db1b858e": "2026.07.04",
+  "e3eefa767a2d01b1": "2026.07.06",
+  "9df1859d9278b43c": "2026.11.17",
+  "e93a068acb8f2312": "2026.11.17",
+  "26d77dcbd3309254": "2026.11.18",
+  "8c8c2fe01e60243c": "2026.11.18",
+  "239f65bf63d99f82": "2026.11.18",
+  "a2747022eebc6b90": "2026.11.18",
+  "d4eb4bcebb13ca27": "2026.11.18",
+  "c7c5ffaea6c8476d": "2026.11.18",
+  "3a365d915140a6d2": "2026.11.18",
+  "ad447e618827599f": "2026.10.03",
+  "bb406d7acb65e8db": "2026.07.28",
+  "fec2c78957685ff0": "2026.12.17",
+  "2a9edd1e66c19815": "2026.09.09",
+  "fd95e34a481d4c3c": "2026.11.19",
+  "a5258e19838d727c": "2026.09.19",
+  "5152a93f75ce6891": "2026.10.04",
+  "13be1ea6943710ca": "2026.11.20",
+  "828ebd123c6b6a69": "2026.09.19",
+  "89a7b7ca47558cee": "2026.09.24",
+  "546f764b543dde3d": "2026.09.18",
+  "35f230b3c6cbebe1": "2026.09.23",
+  "74b7f46a467fa573": "2021.03.31",
+  "44ba9896dfe69eae": "2016.08.01",
+  "9602c58c6a787d5e": "2026.11.23",
+  "8ec07f66a2edeb78": "2026.08.06",
+  "75c632e0b333c35c": "2026.01.14",
+  "dcc78319982143cc": "2017.01.30",
+  "e53e6cbce524bc37": "2024.05.13",
+  "265b19afd7718d80": "2017.01.29",
+  "697e7a04e690fb28": "2017.01.30",
+  "9db58d27cd45e8e5": "2026.09.21",
+  "69d92ada41ad0b09": "2026.12.09",
+  "55217e963f1ee2fd": "2026.09.21",
+  "ef564dd9319d1b6c": "2026.03.14",
+  "53929ec9ddf04653": "2026.04.02",
+  "12514a35351be21b": "2026.03.20",
+  "89398f04d2d22ff3": "2026.04.15",
+  "75e48fb3bf0cc2f8": "2026.03.25",
+  "2c0d43ee8b22e120": "2026.03.20",
+  "8af62a23edc095b9": "2026.03.20",
+  "f558b4e71ae0a832": "2026.04.02",
+  "f0b7a17c3ca0431a": "2026.03.22",
+  "cd5fcb7dea82c1e6": "2026.03.19",
+  "9fef67b8a1d675b3": "2026.04.28",
+  "70772bef819a07d5": "2026.03.21",
+  "1c997c0565a8b642": "2026.03.26",
+  "f2722aefdb15d71a": "2025.02.26",
+  "3ad313d333202f14": "2026.12.10",
+  "97a43093d0fc3138": "2026.11.25",
+  "2afd910c95ab849e": "2026.12.10",
+  "5519a8f428b99289": "2026.11.25",
+  "9528474789dc2955": "2026.09.09",
+  "ccf460a782bd90ae": "2026.11.25",
+  "bb9599d28c2fdd0e": "2026.09.30",
+  "ccc5cf19b6b66c40": "2026.09.08",
+  "7b6d4e4662ad0bbb": "2026.09.29",
+  "523c198e51ddde9f": "2026.10.31",
+  "cd4fb028924c3c3c": "2026.09.08",
+  "4474a4988f232c7d": "2026.05.13",
+  "8db655dae1ee8656": "2026.03.24",
+  "30ce9b97b3585e1c": "2026.03.21",
+  "03c4d3d18bade514": "2026.03.18",
+  "491a5a2fc8b2e968": "2026.03.28",
+  "5fb956f6494dd303": "2026.05.28",
+  "cc6f706b3d50aac1": "2026.07.27",
+  "264e12157250bef7": "2026.06.05",
+  "4eabcef43550819e": "2026.07.24",
+  "3fd3cefa7288f73e": "2025.10.16",
+  "33e1e4236a16a4f9": "2026.06.15",
+  "2c8a00be05cb67d3": "2024.03.19",
+  "83f259d474aee365": "2026.12.29",
+  "1fd202c8d50aff6a": "2026.11.25",
+  "ccb793046b18257b": "2026.12.08",
+  "4782794cd347a403": "2026.12.17",
+  "0ddfb8dc2651e340": "2026.10.20",
+  "622eb99f20bc850c": "2026.10.08",
+  "d180dd8aff3565f2": "2026.11.17",
+  "e56787c3b16be31e": "2026.10.20",
+  "00a7cc8606b63ae3": "2026.12.03",
+  "3a400955e7e67bbe": "2026.08.26",
+  "1663a0cc5629ba8b": "2026.10.27",
+  "c426af708842ccf7": "2026.10.02",
+  "945c0d8adc8779ed": "2026.09.23",
+  "7e0159b61b08a983": "2026.10.20",
+  "241897ce8b5b8647": "2026.10.02",
+  "a777ad30e84a6416": "2026.11.25",
+  "f97c5e707b7c9e11": "2026.09.01",
+  "4feee8f815ed206d": "2022.09.03",
+  "528c7ac84140e0ea": "2025.04.01",
+  "d24b3f7ba93ce106": "2025.07.09",
+  "5b2e63146246e23d": "2025.08.07",
+  "1f89b75f2c85e58e": "2024.12.04",
+  "ef9b5de04958ba15": "2024.09.09",
+  "bd40372c34bd5ab1": "2022.10.28",
+  "23befec3fceb2a25": "2025.04.15",
+  "22509db119e3cef2": "2023.08.30",
+  "35ed489aef46479a": "2026.08.21",
+  "6834dd3aac3fb6bc": "2026.11.18",
+  "a0e79219b56a9bee": "2026.07.28",
+  "d64c3c64eb65e6ee": "2026.03.09",
+  "ffa0febf0785e85f": "2026.10.12",
+  "5963f4f6fff8fdc1": "2026.07.15",
+  "93a4e659d27ea59d": "2022.12.16",
+  "5171eafce391a0cf": "2024.02.22",
+  "8cc30621ab46bb76": "2026.03.13",
+  "02e918113b59a34a": "2026.07.14",
+  "f9d84cb5037e2eb7": "2024.03.23",
+  "3db8924a46da9d95": "2024.12.19",
+  "76b79a498f8a0182": "2022.08.22",
+  "00a1a257e3ea874b": "2026.02.17",
+  "a10357bea75ba44d": "2025.12.11",
+  "0cc016e7f2f92b57": "2020.02.07",
+  "fa035ade4c345f68": "2026.11.10",
+  "d8abac824c3624c7": "2026.12.27",
+  "a6a923f0c6c7de03": "2026.09.29",
+  "564ef35947202350": "2026.11.09",
+  "b7ca002d20243076": "2026.12.23",
+  "631a4aeba7894e97": "2026.12.22",
+  "38ae62b9ec53f502": "2026.07.24",
+  "8f567a1ce996a8de": "2026.11.07",
+  "32915f6212096201": "2026.08.07",
+  "3d8d0a4d210bc37c": "2026.07.13",
+  "573b7af135954f00": "2026.11.13",
+  "e024892fb2e6dc87": "2026.09.23",
+  "d950810d1419bd3f": "2025.10.09",
+  "9f9f10ba1e64adef": "2025.06.13",
+  "66cbc9f17b1fdd65": "2025.02.06",
+  "04431c02f0ed60a6": "2024.07.01",
+  "f370526030d00db7": "2025.04.09",
+  "61718ef8bf494817": "2025.04.09",
+  "486b26c29d26e682": "2023.09.01",
+  "0d0f63968855eaca": "2023.08.24",
+  "d98abad79bf7d7e7": "2026.05.01",
+  "0affdcc98e360889": "2025.10.10",
+  "d1562ab2717cc58f": "2018.07.09",
+  "1f6d61ed8f32d541": "2023.07.05",
+  "950b4d0074de1fe3": "2025.08.01",
+  "bcb35181172cc514": "2026.12.18",
+  "2930b4fd1385f68a": "2026.11.17",
+  "080ca2ce2b159b3e": "2026.08.14",
+  "eb82ea920dd9809a": "2026.08.15",
+  "768dd768a64f0966": "2026.05.14",
+  "16a3d4eee993ebb1": "2023.06.29",
+  "fda1d7e027b0be7c": "2026.11.18",
+  "471fefad98c7dac3": "2026.11.23",
+  "37ee48c7b403dd71": "2026.12.07",
+  "90d3d55636f6dbf1": "2026.11.24",
+  "02b3d852fc4a4605": "2026.12.02",
+  "301d639db2a33ed9": "2026.11.26",
+  "0cabd54893fca67f": "2026.12.08",
+  "35b91d3dd9b8333b": "2026.12.07",
+  "2cb634b30785061a": "2026.11.24",
+  "4b8e76c9eac33b05": "2026.12.09",
+  "5f131b401137b1ba": "2026.11.30",
+  "13e28162d4281330": "2026.11.26",
+  "8ec8277ff30928ce": "2026.11.29",
+  "86c4f178a3f9a573": "2026.11.24",
+  "2178c795f92d35bb": "2026.11.23",
+  "f1fb5a1e7b3dc2f2": "2026.12.02",
+  "dbaf024fe80a225f": "2026.08.21",
+  "76697a094b66d2dc": "2026.11.23",
+  "c9106a799b306b2d": "2026.08.10",
+  "6c4d69dad32f7fbd": "2026.11.24",
+  "cd16f0a300491acb": "2026.11.24",
+  "a6aff1dc15652fc3": "2026.08.08",
+  "539f8753c5616cea": "2026.08.07",
+  "3c5ceb539709855e": "2026.08.07",
+  "bee959f1a9435a50": "2026.12.17",
+  "204f708807182dff": "2026.12.17",
+  "ba47a039ba415e57": "2026.11.30",
+  "0510ea44f06228b7": "2026.09.23",
+  "864f1965e61f91b3": "2025.11.06",
+  "08d5f00a6e913517": "2025.09.10",
+  "f4ebb6ad701e157d": "2025.11.05",
+  "12c95168946cd73d": "2026.12.19",
+  "6cb2e865da163098": "2023.02.05",
+  "7fffb9e8eb7999d1": "2026.07.30",
+  "4f29aab2c0c7b09e": "2026.08.19",
+  "c6ba56d1649c4904": "2026.08.19",
+  "0c2d874297b63f88": "2026.09.20",
+  "ab702dd554e2bb22": "2026.08.25",
+  "a074377c0e75c446": "2026.08.19",
+  "d04b096adc39335d": "2026.10.08",
+  "2f2c8f53bbcc1951": "2026.04.08",
+  "04e53050ea1d793e": "2026.05.07",
+  "87fe7c0e4110ade3": "2026.06.23",
+  "76580d61cbf0810c": "2026.06.24",
+  "596a2519d94fd229": "2026.03.01",
+  "b4759ebee286da99": "2026.07.24",
+  "e3be028726817b6b": "2026.11.20",
+  "81c621875b677bdf": "2020.05.14",
+  "69462ed4634b7b81": "2018.03.04",
+  "098cc1d2ee97fa7e": "2026.07.24",
+  "a7cff04110c4b427": "2026.09.24",
+  "8045022bf9f490b1": "2026.04.10",
+  "ce8f85b1cb4710e1": "2026.01.23",
+  "7522c41e927182b7": "2026.08.23",
+  "609bb988ef7d763c": "2026.09.09",
+  "0b1f3fd75cec41c6": "2016.01.28",
+  "ba197ce3d36744df": "2026.12.03",
+  "15bd645d8922c651": "2026.09.09",
+  "c5f1a12305db001b": "2025.01.13",
+  "42d8b8a84895d026": "2025.01.13",
+  "1d1689356df50ebc": "2026.06.11",
+  "ee71be7cb6daaa98": "2026.07.17",
+  "310c47503b3a79ea": "2026.07.18",
+  "a6a54144a24df80f": "2026.07.18",
+  "26d591700877ad2b": "2026.02.17",
+  "72ccda063dc06673": "2024.07.31",
+  "dee40a9b1d636648": "2026.05.02",
+  "b6d0015e3b1ccded": "2026.09.09",
+  "5196f798542f8526": "2022.05.21",
+  "bfc8fa20bb2b6d42": "2025.04.06",
+  "8dc37e3452dc14d5": "2026.07.28",
+  "fd02b28de281d8c7": "2026.12.02",
+  "feee96583c749fe1": "2025.08.05",
+  "044d1da09ffdf528": "2026.01.14",
+  "86eeb0da0ce0c123": "2026.12.16",
+  "5e2a46e41c41d09a": "2026.09.09",
+  "e79390b5102b7d5f": "2026.09.08",
+  "b0f4ab9f9aa8e8b2": "2026.11.25",
+  "1b1eec46f02667c8": "2026.10.01",
+  "26e2eb24703aad62": "2026.09.08",
+  "f1fa17f9c514e0f0": "2026.10.02",
+  "35718fcb47ecb1a0": "2026.09.08",
+  "b66bf94ac44933e0": "2026.10.02",
+  "828b23fbc003d54b": "2026.09.03",
+  "5c47745c807eb00a": "2026.09.24",
+  "6fc338c7e3b4ed77": "2026.10.01",
+  "238c3872bbe8e9eb": "2026.09.09",
+  "37d05b62b951be92": "2026.09.08",
+  "19e025b528759de2": "2026.09.07",
+  "383ba631cf742105": "2026.10.02",
+  "b002f3882eeaae4a": "2025.08.12",
+  "88c95a54fab3007b": "2026.04.10",
+  "b96284ef4f1f1eaf": "2025.06.02",
+  "9294af543b3e3e99": "2025.06.03",
+  "14fc2e3dd302ce1a": "2026.03.23",
+  "57e2ce5700870319": "2025.06.02",
+  "470ec24536a1e6a0": "2023.02.08",
+  "4bcf98e6a97d31c7": "2026.11.17",
+  "aec9e6b31597d396": "2026.11.19",
+  "3124d9ca27899b31": "2026.11.17",
+  "3c5f21adcf002e18": "2026.11.17",
+  "a8f553a1fab4beb5": "2026.11.17",
+  "969d691541ad3317": "2026.11.18",
+  "02cb19d30ed83f35": "2026.09.08",
+  "2e01b28beb4df714": "2026.11.17",
+  "d439fb7e7a7e5b89": "2026.11.16",
+  "4eec079a006fd2ba": "2026.09.08",
+  "314cf4137118135b": "2026.12.18",
+  "1b2510d6f6977d30": "2026.09.08",
+  "086082361b7d4a00": "2026.09.09",
+  "c49de768e1c2b33d": "2026.09.09",
+  "606ba272dc734769": "2026.09.09",
+  "836a85b0da04d15b": "2026.08.22",
+  "a1ab36a1368e24ad": "2026.11.17",
+  "320dd0fc747433ee": "2026.09.08",
+  "a83c08d2ef7f994f": "2026.10.19",
+  "d3d86ace968a8061": "2026.11.17",
+  "66c7edd38bc48b42": "2026.09.09",
+  "608a2a105e45a693": "2026.08.12",
+  "ea527dfc23881d81": "2026.12.07",
+  "57b7c0965ff387ff": "2026.04.24",
+  "ab93a000efe534a1": "2026.11.09"
  },
  "events": {
   "D1-02|2026.12.29|CHN,USA": {
@@ -1395,21 +1694,6 @@
     "enterpriseam"
    ]
   },
-  "D4-03|GLOBAL": {
-   "first": "2026.12.30",
-   "last": "2026.11.15",
-   "domains": [
-    "internazionale",
-    "reuters"
-   ]
-  },
-  "D4-03|ROU": {
-   "first": "2026.12.30",
-   "last": "2026.11.15",
-   "domains": [
-    "straits times"
-   ]
-  },
   "D2-03|ARE,ISR": {
    "first": "2026.12.30",
    "last": "2026.11.19",
@@ -1567,7 +1851,1343 @@
     "news radio 1200 woai",
     "巴士的報"
    ]
+  },
+  "D1-02|2026.12.30|TUR,UKR": {
+   "first": "2026.12.31",
+   "domains": [
+    "anadolu ajansı"
+   ]
+  },
+  "D1-02|2026.12.30|ARG": {
+   "first": "2026.12.31",
+   "domains": [
+    "stadiumdb"
+   ]
+  },
+  "D1-10|2026.12.29|CHN,VNM": {
+   "first": "2026.12.31",
+   "domains": [
+    "صحيفة مال"
+   ]
+  },
+  "D1-04|2026.12.30|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "ghanaweb"
+   ]
+  },
+  "D2-01|2026.12.30|CUB,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "wplg local 10"
+   ]
+  },
+  "D2-03|2026.12.30|KGZ": {
+   "first": "2026.12.31",
+   "domains": [
+    "united24 media"
+   ]
+  },
+  "D2-03|2026.12.30|RUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "meduza"
+   ]
+  },
+  "D4-01|2026.12.30|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "safety4sea"
+   ]
+  },
+  "D4-04|2026.12.30|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "safety4sea"
+   ]
+  },
+  "D4-01|2026.12.28|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "maritime gateway"
+   ]
+  },
+  "D2-01|2026.12.30|YEM": {
+   "first": "2026.12.31",
+   "domains": [
+    "antigua news"
+   ]
+  },
+  "D4-04|2026.12.28|EGY": {
+   "first": "2026.12.31",
+   "domains": [
+    "ahram online"
+   ]
+  },
+  "D4-04|2026.12.27|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "الهيئة العامة للاستعلامات"
+   ]
+  },
+  "D5-05|2026.12.30|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "pr newswire"
+   ]
+  },
+  "D6-02|2017.03.26|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "investopedia"
+   ]
+  },
+  "D5-07|2026.12.30|IND": {
+   "first": "2026.12.31",
+   "domains": [
+    "pv magazine global"
+   ]
+  },
+  "D5-04|2026.12.30|KOR": {
+   "first": "2026.12.31",
+   "domains": [
+    "mlex"
+   ]
+  },
+  "D1-03|2026.10.15|AFG": {
+   "first": "2026.12.31",
+   "domains": [
+    "8am media"
+   ]
+  },
+  "D1-01|2025.04.04|ALB": {
+   "first": "2026.12.31",
+   "domains": [
+    "tirana times"
+   ]
+  },
+  "D1-02|2026.12.02|ARG,CHN": {
+   "first": "2026.12.31",
+   "domains": [
+    "seoul economic daily"
+   ]
+  },
+  "D5-07|2026.10.08|ARG": {
+   "first": "2026.12.31",
+   "domains": [
+    "mercopress"
+   ]
+  },
+  "D2-03|2026.10.24|ARG,GBR,ISR": {
+   "first": "2026.12.31",
+   "domains": [
+    "clashreport"
+   ]
+  },
+  "D1-04|2026.12.17|ARM,RUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "armenpress"
+   ]
+  },
+  "D1-06|2026.09.24|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "armenian report"
+   ]
+  },
+  "D1-02|2026.10.04|ARM,RUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "georgia today"
+   ]
+  },
+  "D1-02|2026.09.03|ARM": {
+   "first": "2026.12.31",
+   "domains": [
+    "arka.am"
+   ]
+  },
+  "D2-03|2026.11.19|ARM,RUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "armbanks.am"
+   ]
+  },
+  "D1-06|2026.07.04|ARM": {
+   "first": "2026.12.31",
+   "domains": [
+    "fibre2fashion"
+   ]
+  },
+  "D1-03|2026.07.06|RUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "moscow times"
+   ]
+  },
+  "D2-03|2026.11.17|AUS,GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "i24news"
+   ]
+  },
+  "D2-03|2026.11.18|AUS,GBR,ISR": {
+   "first": "2026.12.31",
+   "domains": [
+    "المنصة | ما رواه الناس"
+   ]
+  },
+  "D2-03|2026.10.03|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "australian minister for foreign affairs"
+   ]
+  },
+  "D2-07|2026.07.28|AUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "freightwaves"
+   ]
+  },
+  "D1-02|2026.12.17|AUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "brussels times"
+   ]
+  },
+  "D2-03|2026.10.04|AUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "anha"
+   ]
+  },
+  "D2-03|2026.11.20|AUS,GBR,ISR,SAU": {
+   "first": "2026.12.31",
+   "domains": [
+    "al arabiya english"
+   ]
+  },
+  "D1-04|2026.09.24|AUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "conversation"
+   ]
+  },
+  "D2-03|2026.09.18|AZE,RUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "oc media"
+   ]
+  },
+  "D4-06|2026.09.23|AZE,IRN": {
+   "first": "2026.12.31",
+   "domains": [
+    "oc media"
+   ]
+  },
+  "D1-03|2021.03.31|BDI": {
+   "first": "2026.12.31",
+   "domains": [
+    "reliefweb"
+   ]
+  },
+  "D1-04|2016.08.01|BDI,RWA": {
+   "first": "2026.12.31",
+   "domains": [
+    "kt press -"
+   ]
+  },
+  "D2-07|2026.11.23|BEL": {
+   "first": "2026.12.31",
+   "domains": [
+    "baird maritime"
+   ]
+  },
+  "D1-05|2026.08.06|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "offshore energy"
+   ]
+  },
+  "D1-01|2026.01.14|BEN": {
+   "first": "2026.12.31",
+   "domains": [
+    "vanguard news"
+   ]
+  },
+  "D1-01|2024.05.13|BEN": {
+   "first": "2026.12.31",
+   "domains": [
+    "pm news nigeria"
+   ]
+  },
+  "D1-03|2017.01.29|BEN,NGA": {
+   "first": "2026.12.31",
+   "domains": [
+    "gulf times"
+   ]
+  },
+  "D1-02|2026.12.09|BEN": {
+   "first": "2026.12.31",
+   "domains": [
+    "beninwebtv"
+   ]
+  },
+  "D1-06|2026.03.14|BEN,CHN": {
+   "first": "2026.12.31",
+   "domains": [
+    "bénin web tv"
+   ]
+  },
+  "D1-04|2026.04.02|BFA": {
+   "first": "2026.12.31",
+   "domains": [
+    "africanews"
+   ]
+  },
+  "D1-04|2026.04.15|BFA": {
+   "first": "2026.12.31",
+   "domains": [
+    "modern ghana"
+   ]
+  },
+  "D1-03|2026.03.25|BFA": {
+   "first": "2026.12.31",
+   "domains": [
+    "modern ghana"
+   ]
+  },
+  "D1-04|2026.03.20|BFA,GHA": {
+   "first": "2026.12.31",
+   "domains": [
+    "modern ghana"
+   ]
+  },
+  "D1-04|2026.04.02|BFA,GHA": {
+   "first": "2026.12.31",
+   "domains": [
+    "modern ghana"
+   ]
+  },
+  "D1-04|2026.03.22|BFA": {
+   "first": "2026.12.31",
+   "domains": [
+    "ghanaweb"
+   ]
+  },
+  "D1-04|2026.03.19|BFA,GHA": {
+   "first": "2026.12.31",
+   "domains": [
+    "modern ghana"
+   ]
+  },
+  "D1-04|2026.04.28|BFA": {
+   "first": "2026.12.31",
+   "domains": [
+    "ghanaweb"
+   ]
+  },
+  "D1-04|2026.03.21|BFA,GHA": {
+   "first": "2026.12.31",
+   "domains": [
+    "ghana business news"
+   ]
+  },
+  "D1-04|2026.03.26|BFA": {
+   "first": "2026.12.31",
+   "domains": [
+    "ghanaweb"
+   ]
+  },
+  "D1-04|2025.02.26|BFA": {
+   "first": "2026.12.31",
+   "domains": [
+    "milling middle east & africa"
+   ]
+  },
+  "D1-01|2026.11.25|USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "business standard"
+   ]
+  },
+  "D1-01|2026.11.25|BGD,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "prothom alo english"
+   ]
+  },
+  "D1-02|2026.09.09|BGD": {
+   "first": "2026.12.31",
+   "domains": [
+    "daily star"
+   ]
+  },
+  "D1-01|2026.11.25|BGD,CHN,IND,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "prothom alo english"
+   ]
+  },
+  "D1-02|2026.09.30|USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "daily star"
+   ]
+  },
+  "D1-03|2026.09.08|BGD": {
+   "first": "2026.12.31",
+   "domains": [
+    "fibre2fashion"
+   ]
+  },
+  "D1-02|2026.09.29|BGD,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "daily observer"
+   ]
+  },
+  "D4-01|2026.10.31|ARE,BHR,QAT,SAU": {
+   "first": "2026.12.31",
+   "domains": [
+    "وكالة سبأ"
+   ]
+  },
+  "D2-03|2026.09.08|ISR": {
+   "first": "2026.12.31",
+   "domains": [
+    "news of bahrain"
+   ]
+  },
+  "D4-01|2026.03.24|BHR": {
+   "first": "2026.12.31",
+   "domains": [
+    "marine insight"
+   ]
+  },
+  "D4-01|2026.03.21|ARE,BHR": {
+   "first": "2026.12.31",
+   "domains": [
+    "anadolu ajansı"
+   ]
+  },
+  "D4-01|2026.03.18|IRN": {
+   "first": "2026.12.31",
+   "domains": [
+    "supply chain xchange"
+   ]
+  },
+  "D4-01|2026.03.28|BHR,SAU": {
+   "first": "2026.12.31",
+   "domains": [
+    "food business middle east & africa"
+   ]
+  },
+  "D4-01|2026.05.28|BHR": {
+   "first": "2026.12.31",
+   "domains": [
+    "news on air"
+   ]
+  },
+  "D1-02|2026.07.27|USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "tribune242"
+   ]
+  },
+  "D1-01|2026.06.05|BHS,GUY,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "radio jamaica news online"
+   ]
+  },
+  "D1-01|2026.07.24|BLZ": {
+   "first": "2026.12.31",
+   "domains": [
+    "greater belize media"
+   ]
+  },
+  "D1-01|2025.10.16|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "greater belize media"
+   ]
+  },
+  "D2-07|2026.06.15|BOL": {
+   "first": "2026.12.31",
+   "domains": [
+    "kuehne+nagel"
+   ]
+  },
+  "D1-09|2024.03.19|BOL": {
+   "first": "2026.12.31",
+   "domains": [
+    "cbs news"
+   ]
+  },
+  "D1-03|2026.12.29|BRA,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "ag bull trading"
+   ]
+  },
+  "D4-02|2026.12.08|BRA": {
+   "first": "2026.12.31",
+   "domains": [
+    "loadstar"
+   ]
+  },
+  "D3-07|2026.12.17|BRA,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "mining"
+   ]
+  },
+  "D1-03|2026.10.08|BRA": {
+   "first": "2026.12.31",
+   "domains": [
+    "mongabay"
+   ]
+  },
+  "D4-04|2026.11.17|BRA,CHN": {
+   "first": "2026.12.31",
+   "domains": [
+    "bnamericas"
+   ]
+  },
+  "D1-02|2026.08.26|BRA,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "valor international"
+   ]
+  },
+  "D4-02|2026.11.25|BRA": {
+   "first": "2026.12.31",
+   "domains": [
+    "loadstar"
+   ]
+  },
+  "D5-07|2026.09.01|BRA": {
+   "first": "2026.12.31",
+   "domains": [
+    "global validity"
+   ]
+  },
+  "D1-03|2022.09.03|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "barbados today"
+   ]
+  },
+  "D1-05|2025.04.01|BRB": {
+   "first": "2026.12.31",
+   "domains": [
+    "barbados today"
+   ]
+  },
+  "D1-02|2025.08.07|USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "asia media centre"
+   ]
+  },
+  "D1-03|2024.12.04|BTN": {
+   "first": "2026.12.31",
+   "domains": [
+    "asia news network"
+   ]
+  },
+  "D1-03|2024.09.09|BTN": {
+   "first": "2026.12.31",
+   "domains": [
+    "asia news network"
+   ]
+  },
+  "D1-03|2022.10.28|BTN,IND": {
+   "first": "2026.12.31",
+   "domains": [
+    "qz"
+   ]
+  },
+  "D1-03|2025.04.15|BTN,IND,NPL": {
+   "first": "2026.12.31",
+   "domains": [
+    "dhaka tribune"
+   ]
+  },
+  "D3-07|2026.08.21|BRA,CHN,IRN": {
+   "first": "2026.12.31",
+   "domains": [
+    "gzero media"
+   ]
+  },
+  "D1-01|2026.11.18|BWA": {
+   "first": "2026.12.31",
+   "domains": [
+    "apanews - agence de presse africaine"
+   ]
+  },
+  "D1-06|2026.07.28|BWA,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "mmegi online"
+   ]
+  },
+  "D1-01|2026.03.09|BWA": {
+   "first": "2026.12.31",
+   "domains": [
+    "allafrica"
+   ]
+  },
+  "D1-01|2026.10.12|BWA": {
+   "first": "2026.12.31",
+   "domains": [
+    "wansom ai"
+   ]
+  },
+  "D1-01|2026.07.15|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "pressreader"
+   ]
+  },
+  "D1-03|2022.12.16|BWA": {
+   "first": "2026.12.31",
+   "domains": [
+    "freshplaza"
+   ]
+  },
+  "D1-03|2024.02.22|BWA": {
+   "first": "2026.12.31",
+   "domains": [
+    "telegraph"
+   ]
+  },
+  "D1-01|2026.03.13|BWA": {
+   "first": "2026.12.31",
+   "domains": [
+    "nbcnews.na"
+   ]
+  },
+  "D1-01|2026.07.14|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "mmegi online"
+   ]
+  },
+  "D1-03|2024.03.23|BWA,GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "sky news"
+   ]
+  },
+  "D1-03|2024.12.19|BWA": {
+   "first": "2026.12.31",
+   "domains": [
+    "daily maverick"
+   ]
+  },
+  "D1-03|2022.08.22|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "allafrica"
+   ]
+  },
+  "D1-01|2026.02.17|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "mmegi online"
+   ]
+  },
+  "D1-03|2025.12.11|BWA,ZAF": {
+   "first": "2026.12.31",
+   "domains": [
+    "farmer's weekly sa"
+   ]
+  },
+  "D1-02|2020.02.07|CAF": {
+   "first": "2026.12.31",
+   "domains": [
+    "business in cameroon"
+   ]
+  },
+  "D1-02|2026.11.10|CAN,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "mining weekly"
+   ]
+  },
+  "D1-01|2026.12.27|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "barrie 360"
+   ]
+  },
+  "D1-03|2026.09.29|CAN": {
+   "first": "2026.12.31",
+   "domains": [
+    "hoosier ag today"
+   ]
+  },
+  "D1-02|2026.11.09|CAN,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "yahoo finance singapore"
+   ]
+  },
+  "D1-03|2026.12.23|CHE,FRA": {
+   "first": "2026.12.31",
+   "domains": [
+    "politico.eu"
+   ]
+  },
+  "D1-04|2026.12.22|CHE,DEU,GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "legal 500"
+   ]
+  },
+  "D4-02|2026.11.07|CHL": {
+   "first": "2026.12.31",
+   "domains": [
+    "latin times"
+   ]
+  },
+  "D1-04|2026.08.07|CHL": {
+   "first": "2026.12.31",
+   "domains": [
+    "crux investor"
+   ]
+  },
+  "D1-01|2026.07.13|CHL": {
+   "first": "2026.12.31",
+   "domains": [
+    "freshfruitportal"
+   ]
+  },
+  "D1-02|2026.11.13|CHN,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "notion"
+   ]
+  },
+  "D1-02|2026.09.23|CHN,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "moomoo"
+   ]
+  },
+  "D1-01|2025.04.09|CHN,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "global times"
+   ]
+  },
+  "D1-06|2026.05.01|CHN": {
+   "first": "2026.12.31",
+   "domains": [
+    "arizona chinese news"
+   ]
+  },
+  "D3-01|2025.10.10|USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "电子工程专辑ee times china"
+   ]
+  },
+  "D3-07|2023.07.05|CHN": {
+   "first": "2026.12.31",
+   "domains": [
+    "搜狐网"
+   ]
+  },
+  "D1-01|2025.08.01|CMR,GHA,NGA": {
+   "first": "2026.12.31",
+   "domains": [
+    "forbes africa"
+   ]
+  },
+  "D2-14|2026.12.18|CMR": {
+   "first": "2026.12.31",
+   "domains": [
+    "crtv - cameroon radio television"
+   ]
+  },
+  "D4-04|2026.11.17|CHN,CMR": {
+   "first": "2026.12.31",
+   "domains": [
+    "business in cameroon"
+   ]
+  },
+  "D1-02|2026.08.14|CMR,GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "wansom ai"
+   ]
+  },
+  "D1-02|2026.08.15|CMR": {
+   "first": "2026.12.31",
+   "domains": [
+    "trendsnafrica"
+   ]
+  },
+  "D1-03|2026.05.14|CMR": {
+   "first": "2026.12.31",
+   "domains": [
+    "business in cameroon"
+   ]
+  },
+  "D1-04|2023.06.29|CMR,NGA": {
+   "first": "2026.12.31",
+   "domains": [
+    "voa - voice of america english news"
+   ]
+  },
+  "D2-12|2026.11.18|COD,COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "https://thesentry.org/"
+   ]
+  },
+  "D1-04|2026.11.26|COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "northern miner"
+   ]
+  },
+  "D1-04|2026.12.08|COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "biggo finance"
+   ]
+  },
+  "D1-04|2026.12.09|COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "star"
+   ]
+  },
+  "D1-04|2026.11.30|COD,COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "okayafrica"
+   ]
+  },
+  "D1-04|2026.11.26|COD,COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "dne africa"
+   ]
+  },
+  "D1-04|2026.11.29|COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "benzinga"
+   ]
+  },
+  "D1-04|2026.08.21|COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "startup fortune"
+   ]
+  },
+  "D1-04|2026.11.23|COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "gurufocus"
+   ]
+  },
+  "D1-04|2026.08.10|COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "moomoo"
+   ]
+  },
+  "D1-04|2026.11.24|COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "proactive investors australia"
+   ]
+  },
+  "D1-04|2026.08.08|CHN,COG": {
+   "first": "2026.12.31",
+   "domains": [
+    "china-global south project"
+   ]
+  },
+  "D1-01|2026.12.17|USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "biggo finance"
+   ]
+  },
+  "D1-02|2026.12.17|COL,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "mlq.ai"
+   ]
+  },
+  "D2-01|2026.11.30|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "el país english"
+   ]
+  },
+  "D1-04|2026.09.23|CRI,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "tico times"
+   ]
+  },
+  "D1-02|2025.11.06|CRI,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "medical device and diagnostic industry"
+   ]
+  },
+  "D1-02|2025.09.10|CRI": {
+   "first": "2026.12.31",
+   "domains": [
+    "tico times"
+   ]
+  },
+  "D1-01|2025.11.05|CRI,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "upi"
+   ]
+  },
+  "D2-03|2026.12.19|CUB": {
+   "first": "2026.12.31",
+   "domains": [
+    "legal 500"
+   ]
+  },
+  "D1-04|2023.02.05|DEU": {
+   "first": "2026.12.31",
+   "domains": [
+    "frontiers"
+   ]
+  },
+  "D4-01|2026.07.30|DJI": {
+   "first": "2026.12.31",
+   "domains": [
+    "dawan africa"
+   ]
+  },
+  "D4-03|2026.08.19|DNK": {
+   "first": "2026.12.31",
+   "domains": [
+    "ship & bunker"
+   ]
+  },
+  "D5-07|2026.09.20|DNK": {
+   "first": "2026.12.31",
+   "domains": [
+    "legal 500"
+   ]
+  },
+  "D4-03|2026.08.25|DNK,SOM": {
+   "first": "2026.12.31",
+   "domains": [
+    "cyprus shipping news"
+   ]
+  },
+  "D4-04|2026.10.08|GBR,IRL": {
+   "first": "2026.12.31",
+   "domains": [
+    "bilyonaryo business"
+   ]
+  },
+  "D4-01|2026.06.23|DNK,FRA,GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "https://www.engine.online/"
+   ]
+  },
+  "D4-01|2026.06.24|DNK,FRA,GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "safety4sea"
+   ]
+  },
+  "D4-01|2026.03.01|DNK": {
+   "first": "2026.12.31",
+   "domains": [
+    "local denmark"
+   ]
+  },
+  "D2-03|2026.11.20|AUS,DZA,GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "horizons.dz"
+   ]
+  },
+  "D1-03|2020.05.14|DZA": {
+   "first": "2026.12.31",
+   "domains": [
+    "automotive news"
+   ]
+  },
+  "D1-03|2018.03.04|DZA": {
+   "first": "2026.12.31",
+   "domains": [
+    "arab weekly"
+   ]
+  },
+  "D1-04|2026.09.24|USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "latin america risk report"
+   ]
+  },
+  "D1-01|2026.01.23|COL,ECU": {
+   "first": "2026.12.31",
+   "domains": [
+    "globalpost"
+   ]
+  },
+  "D2-03|2026.09.09|GBR,ISR": {
+   "first": "2026.12.31",
+   "domains": [
+    "24 news hd"
+   ]
+  },
+  "D1-02|2016.01.28|ESP": {
+   "first": "2026.12.31",
+   "domains": [
+    "pv tech"
+   ]
+  },
+  "D5-07|2026.12.03|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "baltic times"
+   ]
+  },
+  "D4-04|2026.09.09|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "trans.info"
+   ]
+  },
+  "D1-04|2026.06.11|EST,IRL,RUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "err"
+   ]
+  },
+  "D1-05|2026.07.17|ETH,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "solar power world"
+   ]
+  },
+  "D1-03|2024.07.31|ETH": {
+   "first": "2026.12.31",
+   "domains": [
+    "cleantechnica"
+   ]
+  },
+  "D1-03|2026.05.02|ETH": {
+   "first": "2026.12.31",
+   "domains": [
+    "reporter ethiopia"
+   ]
+  },
+  "D2-03|2026.09.09|FIN,ISR": {
+   "first": "2026.12.31",
+   "domains": [
+    "anadolu ajansı"
+   ]
+  },
+  "D2-03|2022.05.21|FIN,RUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "times of israel"
+   ]
+  },
+  "D1-01|2025.04.06|FIN,IRN,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "wana news agency"
+   ]
+  },
+  "D1-01|2026.07.28|FJI,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "islands business"
+   ]
+  },
+  "D1-01|2026.12.02|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "fijivillage"
+   ]
+  },
+  "D1-02|2025.08.05|FJI": {
+   "first": "2026.12.31",
+   "domains": [
+    "islands business"
+   ]
+  },
+  "D1-01|2026.01.14|FJI": {
+   "first": "2026.12.31",
+   "domains": [
+    "fijivillage"
+   ]
+  },
+  "D2-03|2026.09.09|CAN,FRA,GBR,ISR": {
+   "first": "2026.12.31",
+   "domains": [
+    "facebook"
+   ]
+  },
+  "D1-03|2026.09.03|FRA": {
+   "first": "2026.12.31",
+   "domains": [
+    "origins foundation"
+   ]
+  },
+  "D2-03|2026.09.24|CAN,FRA,GBR,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "middle east eye"
+   ]
+  },
+  "D2-03|2026.09.09|FRA,ISR": {
+   "first": "2026.12.31",
+   "domains": [
+    "jerusalem post"
+   ]
+  },
+  "D2-03|2026.09.07|FRA,GBR,ISR": {
+   "first": "2026.12.31",
+   "domains": [
+    "lemkin institute for genocide prevention"
+   ]
+  },
+  "D4-01|2026.04.10|BWA,GAB,IRN,LBR,ZAF": {
+   "first": "2026.12.31",
+   "domains": [
+    "business insider africa"
+   ]
+  },
+  "D1-04|2025.06.02|FRA,GAB": {
+   "first": "2026.12.31",
+   "domains": [
+    "mining weekly"
+   ]
+  },
+  "D1-04|2025.06.03|GAB": {
+   "first": "2026.12.31",
+   "domains": [
+    "northernminer"
+   ]
+  },
+  "D1-03|2026.03.23|GAB,SEN": {
+   "first": "2026.12.31",
+   "domains": [
+    "graphic online"
+   ]
+  },
+  "D1-04|2025.06.02|GLOBAL": {
+   "first": "2026.12.31",
+   "domains": [
+    "eramet"
+   ]
+  },
+  "D1-04|2023.02.08|GAB": {
+   "first": "2026.12.31",
+   "domains": [
+    "africa report"
+   ]
+  },
+  "D2-03|2026.11.18|GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "jerusalem post"
+   ]
+  },
+  "D2-03|2026.11.17|GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "ynetnews"
+   ]
+  },
+  "D2-03|2026.11.16|GBR,ISR": {
+   "first": "2026.12.31",
+   "domains": [
+    "lemkin institute for genocide prevention"
+   ]
+  },
+  "D2-03|2026.12.18|GBR,ISR": {
+   "first": "2026.12.31",
+   "domains": [
+    "جريدة القدس"
+   ]
+  },
+  "D2-03|2026.09.09|GBR,ISR,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "middle east eye"
+   ]
+  },
+  "D2-03|2026.09.09|GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "talking points memo"
+   ]
+  },
+  "D2-03|2026.10.19|GBR": {
+   "first": "2026.12.31",
+   "domains": [
+    "middle east online"
+   ]
+  },
+  "D2-03|2026.08.12|GEO,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "foundation for defense of democracies"
+   ]
+  },
+  "D1-02|2026.12.07|GEO,USA": {
+   "first": "2026.12.31",
+   "domains": [
+    "classiccars.com journal"
+   ]
+  },
+  "D4-01|2026.04.24|GEO": {
+   "first": "2026.12.31",
+   "domains": [
+    "npr"
+   ]
+  },
+  "D1-03|2026.11.09|GEO,RUS": {
+   "first": "2026.12.31",
+   "domains": [
+    "oc media"
+   ]
+  },
+  "D1-01|CHN,USA": {
+   "first": "2026.12.31",
+   "last": "2026.11.25",
+   "domains": [
+    "france 24"
+   ]
+  },
+  "D1-04|COG": {
+   "first": "2026.12.31",
+   "last": "2026.12.02",
+   "domains": [
+    "mining",
+    "stockhead"
+   ]
+  },
+  "D2-03|GBR,ISR": {
+   "first": "2026.12.31",
+   "last": "2026.11.17",
+   "domains": [
+    "algemeiner",
+    "ap news",
+    "firstpost",
+    "global banking & finance review",
+    "jewish telegraphic agency",
+    "reuters"
+   ]
+  },
+  "D2-03|AUS,ISR": {
+   "first": "2026.12.31",
+   "last": "2026.11.17",
+   "domains": [
+    "haaretz"
+   ]
+  },
+  "D2-03|ISR": {
+   "first": "2026.12.31",
+   "last": "2026.11.19",
+   "domains": [
+    "haaretz"
+   ]
+  },
+  "D2-03|AUS": {
+   "first": "2026.12.31",
+   "last": "2026.11.18",
+   "domains": [
+    "middle east monitor",
+    "times of israel"
+   ]
+  },
+  "D2-03|AUS,GBR,ISR": {
+   "first": "2026.12.31",
+   "last": "2026.11.19",
+   "domains": [
+    "business insider africa",
+    "middle east eye"
+   ]
+  },
+  "D1-04|COD,COG": {
+   "first": "2026.12.31",
+   "last": "2026.11.23",
+   "domains": [
+    "biggo finance",
+    "financial times"
+   ]
+  },
+  "D1-04|CHN,COD,COG": {
+   "first": "2026.12.31",
+   "last": "2026.11.24",
+   "domains": [
+    "south china morning post"
+   ]
+  },
+  "D1-04|GLOBAL": {
+   "first": "2026.12.31",
+   "last": "2026.11.24",
+   "domains": [
+    "investing news network",
+    "miningmx",
+    "semafor"
+   ]
+  },
+  "D1-01|BRA,USA": {
+   "first": "2026.12.31",
+   "last": "2026.11.25",
+   "domains": [
+    "reuters"
+   ]
+  },
+  "D5-03|BRA": {
+   "first": "2026.12.31",
+   "last": "2026.12.03",
+   "domains": [
+    "www.gov.br"
+   ]
+  },
+  "D1-02|GLOBAL": {
+   "first": "2026.12.31",
+   "last": "2026.12.10",
+   "domains": [
+    "bangladesh sangbad sangstha (bss)",
+    "financial express"
+   ]
+  },
+  "D1-02|CHN,USA": {
+   "first": "2026.12.31",
+   "last": "2026.12.16",
+   "domains": [
+    "france 24"
+   ]
+  },
+  "D5-07|GLOBAL": {
+   "first": "2026.12.31",
+   "last": "2026.12.30",
+   "domains": [
+    "gasgoo",
+    "seeking alpha"
+   ]
   }
  },
- "updated": "2026.12.30"
+ "updated": "2026.12.31"
 }
