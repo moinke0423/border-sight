@@ -74,12 +74,12 @@
           priLine("P1", "常规准入与许可义务", "与首批并行，纳入季度台账") +
           priLine("P2", "程序与记录类义务", "按常规执行，随体系落地") +
         "</tbody></table>" +
-        '<p class="sm">降分 = 该动作对应规则分值 × 所在维度权重，表示把这项义务彻底消除后综合分能降下来的上限；只用于排序，不能相加当作总降分。' +
-        "优先级判定：禁限与清单类、或 90 天内生效且分值 60 以上的一律进 P0；许可与认证类进 P1；申报、税负、合同与记录类进 P2。</p>" +
+        '<p class="sm">降分 = 该动作对应规则分值 × 所在维度权重，表示该义务完全消除后综合分可下降的上限，仅用于排序，不作加总。' +
+        "优先级判定：禁限与清单类、或 90 天内生效且分值 60 以上者进 P0；许可与认证类进 P1；申报、税负、合同与记录类进 P2。</p>" +
         h2("（一）\u3000优先级矩阵与排序方法", "点位越靠右上，优先级越高") +
-        '<div class="two-col"><div>' + C.scatter(pts0, { w: "104mm" }) + "</div>" +
-        "<div><p>横轴是该类动作里最高一条规则的基准分（severity），纵轴是消除它对综合分的降分上限。红点为 P0，橙点为 P1，青点为 P2。</p>" +
-        "<p>落在右上角的动作同时具备「分值高」与「降分多」两个特征，是这份报告里性价比最高的投入；落在左下角的动作分值不高，但条数多、跨市场重复，适合做成标准件一次配置、多国复用。</p></div></div>" +
+        '<div class="two-col"><div class="fx" style="width:82mm">' + C.scatter(pts0, { w: "80mm" }) + "</div>" +
+        "<div><p>横轴为该类动作中最高一条规则的基准分，纵轴为消除它对综合分的降分上限；红点为 P0、橙点为 P1、青点为 P2。</p>" +
+        "<p>右上角的动作同时具备基准分高、降分多两个特征，是本轮优先投入项；左下角的动作单项分值不高，但条数多、跨市场重复，宜做成标准件一次配置、多国复用。</p></div></div>" +
         h2("（二）\u3000各市场动作构成", "按档位看动作集中在哪一层") +
         C.stack(rows.map((r) => { const list = cards.filter((c) => c.mars.indexOf(r.m) > -1); const g = { P0: 0, P1: 0, P2: 0 }; list.forEach((c) => { g[c.pri] += 1; }); return { label: r.m, segs: [{ n: g.P0, c: "#c8402f" }, { n: g.P1, c: "#b8730f" }, { n: g.P2, c: "#1f7d68" }] }; })) +
         '<div class="lg"><span><i style="background:#c8402f"></i>P0 硬门槛</span><span><i style="background:#b8730f"></i>P1 常规准入</span><span><i style="background:#1f7d68"></i>P2 程序记录</span></div>'
@@ -92,7 +92,7 @@
       return '<div class="adv-card">' +
         '<div class="adv-ch"><b class="prix ' + c.pri + '">' + c.pri + "</b><b class='adv-t'>" + (i + 1) + ". " + esc(cd.title) + "</b>" +
         "<i>涉及 " + c.mars.length + " 个市场 · " + c.rids.length + " 条规则 · 单项降分 " + (c.cutMax || 0) + " · 最高基准分 " + c.sevMax + "</i></div>" +
-        '<p class="adv-why"><b>为什么必须做　</b>' + esc(cd.why) + "</p>" +
+        '<p class="adv-why"><b>义务与后果　</b>' + esc(cd.why) + "</p>" +
         '<p class="adv-now"><b>现状　</b>' + esc(c.mars.join("、")) + "　对应规则：" + c.rids.slice(0, 6).map((r) => esc(r)).join("、") +
           (c.rids.length > 6 ? " 等 " + c.rids.length + " 条" : "") + (cd.status ? "　状态：" + esc(cd.status) : "") + "</p>" +
         '<ol class="adv-steps">' + cd.steps.map((s) => "<li>" + esc(s) + "</li>").join("") + "</ol>" +
@@ -108,9 +108,9 @@
     sec.push({
       lv: 2, no: "（三）", title: "分阶段实施路径",
       sub: "逐张卡片可直接落到责任人与交付物",
-      html: '<div class="sec-kicker">八　合规应对路线图 · 本页为该章分节</div>' + h2("（三）\u3000优先动作清单：P0 与 P1", "每一张卡都对应到规则编号，可回溯到条文") +
-        '<p class="sm">卡片按「先 P0、再按降分」排列；同一类义务在多国重复出现时合并为一张卡，避免逐国重抄。' +
-        "每张卡的步骤按「先判定、再落地、后留证」的顺序写，可直接作为内部作业指导。</p>" +
+      html: '<div class="sec-kicker">八　合规应对路线图</div>' + h2("（三）\u3000优先动作清单：P0 与 P1", "每张卡对应规则编号，可回溯条文") +
+        '<p class="sm">卡片按先 P0、再按降分排序；同类义务在多国重复出现时合并为一张卡，避免逐国重抄。' +
+        "每张卡的步骤按判定、落地、留证的顺序编排，可直接作为内部作业指导。</p>" +
         main.map(cardHTML).join("")
     });
 
@@ -144,16 +144,16 @@
     sec.push({
       lv: 2, no: "（四）", title: "九十日实施路线",
       sub: "先收尾 P2，再排四段路线",
-      html: '<div class="sec-kicker">八　合规应对路线图 · 本页为该章分节</div>' + h2("（四）\u3000其余事项与九十日实施路线", "三档并行推进，不排队等前一项做完") +
+      html: '<div class="sec-kicker">八　合规应对路线图</div>' + h2("（四）\u3000其余事项与九十日实施路线", "三档并行推进，不排队等前一项做完") +
         restHTML +
         '<p class="sec-lead" style="margin-top:3mm"><b>九十日路线　</b>把上面的动作排到日历上：P0 冻结在头 30 天，P1 与之并行，P2 在后 45 天固化，第 90 天后进入季度复核。</p>' +
         C.gantt(groups) +
         '<table class="tb sm9"><thead><tr><th class="nc">时段</th><th class="nc">主题</th><th>本阶段目标</th></tr></thead><tbody>' +
         phased.map((x) => "<tr><td class='nc'>" + x.d + "</td><td class='nc'><b>" + x.t + "</b></td><td>" + x.p + "</td></tr>").join("") +
         "</tbody></table>" +
-        '<p class="sec-lead" style="margin-top:4mm"><b>四个复核节点　</b>每个节点只回答一个问题，答不上就说明该阶段没闭环。</p>' +
-        '<table class="tb sm9"><thead><tr><th class="nc">节点</th><th>要回答的问题</th><th>判定用的事实</th><th>不通过的处置</th></tr></thead><tbody>' +
-        [["D+30", "P0 是否全部冻结", "已提交的许可申请受理号、认证送样回执、单证清单签字版", "未完成的项暂停下单，先补证照"],
+        '<p class="sec-lead" style="margin-top:4mm"><b>四个复核节点　</b>每个节点设一项判定事实与一项不通过处置，据此确认阶段目标是否完成。</p>' +
+        '<table class="tb sm9"><thead><tr><th class="nc">节点</th><th>判定事项</th><th>判定用的事实</th><th>不通过的处置</th></tr></thead><tbody>' +
+        [["D+30", "P0 是否全部冻结", "已提交的许可申请受理号、认证送样回执、单证清单签字版", "未完成项暂停下单，先补证照"],
          ["D+60", "P1 能否多国复用同一套底稿", "各国登记与税号表、代表人与 EPR 注册表、证书覆盖型号数", "按市场拆出差异项，差异项单独排期"],
          ["D+90", "P2 是否进入日常流程", "出货检查表、留证目录、年度复核日历是否已发布执行", "指定流程负责人，下一季度纳入考核"],
          ["D+180", "规则变化是否引起分数漂移", "重跑本报告后的组合均值与档位变化、新生效规则条数", "变化超过 3 分即触发专项复盘"]]
@@ -174,15 +174,15 @@
     sec.push({
       lv: 2, no: "（五）", title: "责任分工与执行主体",
       sub: "七类角色，一人可兼多岗，但每项动作要有唯一主办",
-      html: '<div class="sec-kicker">八　合规应对路线图 · 本页为该章分节</div>' + h2("（五）\u3000责任分工：七类角色", "每项动作只有一个主办，避免集体负责等于无人负责") +
-        '<table class="tb sm9"><thead><tr><th>角色</th><th>主责范围</th><th>本报告里承接什么</th><th>需要配合</th></tr></thead><tbody>' +
+      html: '<div class="sec-kicker">八　合规应对路线图</div>' + h2("（五）\u3000责任分工：七类角色", "每项动作设唯一主办，避免共同负责而无人负责") +
+        '<table class="tb sm9"><thead><tr><th>角色</th><th>主责范围</th><th>承接事项</th><th>配合方</th></tr></thead><tbody>' +
         roles.map((r) => "<tr><td><b>" + r[0] + "</b></td><td class='sm'>" + r[1] + "</td><td class='sm'>" + r[2] + "</td><td class='sm'>" + r[3] + "</td></tr>").join("") +
         "</tbody></table>" +
         '<p class="sm">中小企业常见配置是 1 名合规负责人兼出口合规与关务，认证与品质由研发兼；此时 P0 项必须外部委托（认证机构、报关行、当地代表），' +
         "但判定与留证仍须企业自己做，委托不能转移责任。</p>" +
-        '<p class="sec-lead" style="margin-top:4mm"><b>把责任写进流程　</b>三条约束决定了这份路线图能不能真的执行下去。</p>' +
-        '<table class="tb sm9"><thead><tr><th>约束</th><th>为什么</th><th>本报告对应的做法</th></tr></thead><tbody>' +
-        [["一项动作只有一个主办", "多部门共同负责，实际等于没人负责", "卡片上的「责任」只写一个角色，配合方另列"],
+        '<p class="sec-lead" style="margin-top:4mm"><b>执行约束　</b>下列三条约束决定路线图能否执行到位。</p>' +
+        '<table class="tb sm9"><thead><tr><th>约束</th><th>依据</th><th>对应做法</th></tr></thead><tbody>' +
+        [["一项动作只有一个主办", "多部门共同负责，实际等于无人负责", "卡片上的「责任」只写一个角色，配合方另列"],
          ["判定与留证不外包", "外部机构只能代办手续，不能替企业承担申报真实性的责任", "许可判定、归类结论由企业签署，代办机构只提交"],
          ["先证照、后效率", "缺证照的订单一旦被扣，损失按整批计，不按单件计", "P0 未闭环不下单；P1、P2 与 P0 并行推进"]]
           .map((x) => "<tr><td><b>" + x[0] + "</b></td><td class='sm'>" + x[1] + "</td><td class='sm'>" + x[2] + "</td></tr>").join("") +

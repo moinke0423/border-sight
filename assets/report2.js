@@ -153,16 +153,16 @@
     /* ═══ 声明页（前置页，不计章号）═══ */
     add({
       lv: 0, title: "报告声明", cls: "declare",
-      html: '<div class="dec-k">STATEMENT · 报告声明与阅读须知</div>' +
-        '<h1 class="dec-t">在阅读分数之前，请先确认四件事</h1>' +
+      html: '<div class="dec-k">STATEMENT · 报告声明与适用范围</div>' +
+        '<h1 class="dec-t">编制依据、分数含义与收录边界</h1>' +
         '<ol class="dec-list">' +
-          '<li><b>本报告是公开信息复现，不是对该企业的实际合规审计。</b>企业参数取自公开资料与申报口径，' +
-            '分数表达的是「按现行公开规则，这类产品进入这些市场要承担多重的合规负担」，不构成对该企业实际经营合规性的判断。</li>' +
-          '<li><b>分数不等于违法概率，也不能折算罚款。</b>0–100 是同一套阈值下的相对强度，用于排序、比较与分配资源；' +
-            '同一分值在不同法域对应的法律后果可能完全不同。</li>' +
-          '<li><b>规则库有覆盖边界。</b>已收录中央层级法规与官方公告；地方性规定、判例、执法裁量与过渡期安排可能改变实际结论，' +
-            '出运、签约与投资前请以目标市场现行官方文本与执业律师意见为准。</li>' +
-          '<li><b>分数会随时间变。</b>每条规则带施行日，评估日之后才生效的不计入当期；规则库每日更新，旧快照仍可回放复核。</li>' +
+          '<li><b>编制依据。</b>本报告依据平台规则库与公开资料编制，对企业参数作同口径复现，' +
+            '属公开信息分析，不替代针对该企业的合规审计。</li>' +
+          '<li><b>分数含义。</b>0—100 表示现行公开规则下的合规负担强度，用于横向比较、排序与资源分配；' +
+            '不表示违法概率，亦不可折算为罚没金额。同一分值在不同法域对应的法律后果可能完全不同。</li>' +
+          '<li><b>收录边界。</b>规则库收录中央层级法规与官方公告；地方性规定、判例、执法裁量与过渡期安排可能改变实际结论。' +
+            '出运、签约与投资前，应以目标市场现行官方文本及执业意见为准。</li>' +
+          '<li><b>时点口径。</b>规则按施行日计入，评估日之后生效者不计入当期；规则库每日更新，历史快照可回放复核。</li>' +
         '</ol>' +
         '<table class="kv dec-kv"><tbody>' +
           kv("报告编号", esc(repNo)) +
@@ -171,8 +171,6 @@
           kv("适用窗口", E.tMode === "range" ? d0 + " 至 " + d1 : d0 + "（单日口径）") +
           kv("数据许可", "官方公报、监管机构公告与公开数据库；第三方数据仅在注明来源时引用") +
         '</tbody></table>' +
-        '<div class="cov-howto"><b>怎么读这份报告</b><span>先看执行摘要的三条判断 → 再看第五章分市场分数 → 第八章的路线图直接排期。' +
-          '全文分数为 0–100 的合规负担强度，越高越重，不等于违法概率。</span></div>' +
         '<div class="dec-toc"><b>报告目录</b><ol>' +
           ["执行摘要", "企业画像与评估口径", "风险总评", "全球位次与目标市场定位", "分市场风险评估", "关税、认证与市场准入",
            "运输、知识产权与资金结算", "合规应对路线图", "未来十二个月监管日程", "评分依据与原始数据", "评估方法与数据来源", "结论与建议"]
@@ -203,13 +201,13 @@
     const bandPos = (v) => (v == null ? 0 : Math.max(0, Math.min(100, v)));
     add({
       lv: 1, no: "一", title: "执行摘要",
-      html: h2("一\u3000执行摘要", "先给结论，再给依据") +
+      html: h2("一\u3000执行摘要", "结论、负担排序与近期节点") +
         '<p class="lead"><b>' + esc(E.name || "申报主体") + "</b>以 " + esc(node.name) + "（HTS " + esc(node.hts_us || "待核") +
           "）进入 " + rows.length + " 个国家或地区，按 " + esc(E.tMode === "range" ? d0 + " 至 " + d1 : d0) +
-          " 的口径测算，组合均值 <b>" + num(avg) + "</b> 分（" + (avg == null ? "—" : esc(bandOf(avg).name)) + "）。" +
+          " 口径测算，组合均值 <b>" + num(avg) + "</b> 分（" + (avg == null ? "—" : esc(bandOf(avg).name)) + "）。" +
           (hi ? "负担最重的是 <b>" + esc(hi.m) + "</b>（" + num(hi.s1) + " 分，" + esc(bandOf(hi.s1).name) + "）" +
-            (hi.top ? "，主因 " + esc(dimName[hi.top]) + "；" : "；") : "") +
-          (horizon.length ? "未来 12 个月另有 " + horizon.length + " 条规则开始施行。" : "未来 12 个月规则库无新增施行节点。") + "</p>" +
+            (hi.top ? "，主要来源为" + esc(dimName[hi.top]) + "；" : "；") : "") +
+          (horizon.length ? "未来 12 个月另有 " + horizon.length + " 条规则施行。" : "未来 12 个月规则库无新增施行节点。") + "</p>" +
         '<div class="kpi3">' +
           '<div class="k3"><u>组合均值</u><b style="color:' + bg(avg) + '">' + num(avg) + '</b><i>0–100 · ' +
             (avg == null ? "—" : esc(bandOf(avg).name)) + '</i></div>' +
@@ -221,37 +219,37 @@
           '<span style="background:' + MAC[nm] + '"><em>' + nm + "</em></span>").join("") + "</div>" +
           '<div class="bb-pt" style="left:' + bandPos(avg) + '%"><b>' + num(avg) + '</b></div></div>' +
         '<div class="two-col"><div class="fx" style="width:74mm">' + C.radar(dimAvg, { w: "70mm", title: "六维均值" }) + "</div>" +
-        '<div><h3 class="mini">三条判断</h3><ol class="concl">' +
-          (hi ? "<li><b>" + esc(hi.m) + "</b> 先做准入核查再谈价格：综合 " + num(hi.s1) + " 分" +
-            (hi.top ? "，" + esc(dimName[hi.top]) + " 是主负担（" + num(hi.dm1[hi.top]) + "）" : "") +
-            "。该市场的义务一旦漏做，卡的是整批货而不是单件成本。</li>" : "") +
-          "<li>本品类绑定 " + (node.rules || []).length + " 条规则，所选市场实际生效 " + allOn + " 条；" +
-            "分值最高的五条见下表，逐条义务与原文见第五章。</li>" +
+        '<div><h3 class="mini">三项判断</h3><ol class="concl">' +
+          (hi ? "<li><b>" + esc(hi.m) + "</b>：准入核查先于价格谈判。综合 " + num(hi.s1) + " 分" +
+            (hi.top ? "，" + esc(dimName[hi.top]) + " 为主要负担（" + num(hi.dm1[hi.top]) + "）" : "") +
+            "；该项义务缺失将导致整批货物滞留，损失按批次计，不按单件计。</li>" : "") +
+          "<li>本品类绑定 " + (node.rules || []).length + " 条规则，所选市场当期生效 " + allOn + " 条；" +
+            "基准分最高的五条列于下表，逐条义务与原文见第五章。</li>" +
           "<li>" + (horizon.length
-            ? "未来 12 个月 " + horizon.length + " 条新规施行，最早一条 <b>" + esc(horizon[0].name) + "</b>（" +
-              String(horizon[0].effective_from).replace(/-/g, ".") + "），出运与认证排期按此倒排。"
-            : "无新增施行节点，按现行义务执行并保持季度复核。") + "</li>" +
+            ? "未来 12 个月 " + horizon.length + " 条新规施行，最早一条为 <b>" + esc(horizon[0].name) + "</b>（" +
+              String(horizon[0].effective_from).replace(/-/g, ".") + "），认证与出运排期依此倒推。"
+            : "无新增施行节点，按现行义务执行，维持季度复核。") + "</li>" +
         "</ol></div></div>" +
-        h2("（一）\u3000最该先处理的五条义务", "按规则基准分排序，不代表全部义务") +
+        h2("（一）\u3000优先处置的五项义务", "按规则基准分排序，非全部义务清单") +
         '<table class="tb sm9"><thead><tr><th>规则</th><th class="nc">市场</th><th class="nc">维</th><th class="nc">分</th></tr></thead><tbody>' +
         (topRules.length ? topRules.map((x) => "<tr><td>" + esc(x.name) + '</td><td class="nc">' + esc(x.m) +
           '</td><td class="nc">' + esc(x.dim) + '</td><td class="nc">' + x.sev + "</td></tr>").join("")
           : '<tr><td colspan="4" class="sm">该品类在所选市场暂无专门规则命中，按常规认证与单证推进。</td></tr>') +
         "</tbody></table>" +
-        h2("（二）\u3000本次市场在全球的位置", "同一套阈值下的相对位次") +
-        '<table class="tb sm9"><thead><tr><th>市场</th><th class="nc">综合分</th><th class="nc">全球位次</th><th class="nc">相对全球均值</th><th>读法</th></tr></thead><tbody>' +
+        h2("（二）\u3000目标市场的全球位次", "同一阈值下的相对位置") +
+        '<table class="tb sm9"><thead><tr><th>市场</th><th class="nc">综合分</th><th class="nc">全球位次</th><th class="nc">相对全球均值</th><th>判读</th></tr></thead><tbody>' +
         rows.slice().sort((a, b) => (b.s1 || 0) - (a.s1 || 0)).map((r) => {
           const rank = 1 + (S.snap.countries || []).filter((c) => (c.score || 0) > (r.s1 || 0)).length;
           const gap = Math.round(((r.s1 || 0) - (S.snap.index.global || 0)) * 10) / 10;
           return "<tr><td>" + esc(r.m) + '</td><td class="nc" style="color:' + bg(r.s1) + '"><b>' + num(r.s1) +
             '</b></td><td class="nc">第 ' + rank + " / " + S.snap.index.n_total + '</td><td class="nc">' + (gap > 0 ? "+" : "") + gap +
-            '</td><td class="sm">' + (rank <= 30 ? "全球负担最重的一档，进入前先做准入与许可核查。" :
-              rank <= 80 ? "处在中上区间，义务清晰但项数多，按台账推进即可。" :
-              rank <= 150 ? "处于中位，重点是认证与单证齐备。" : "负担相对轻，可作首批试销市场。") + "</td></tr>";
+            '</td><td class="sm">' + (rank <= 30 ? "位于负担最重的一档，进入前应完成准入与许可核查。" :
+              rank <= 80 ? "处于中上区间，义务明确但条目较多，按台账推进。" :
+              rank <= 150 ? "处于中位，重点在认证与单证齐备。" : "负担相对较轻，可作为首批试销市场。") + "</td></tr>";
         }).join("") +
         "</tbody></table>" +
-        '<p class="sm">位次按全球 ' + S.snap.index.n_total + ' 个国家或地区的综合系数排序（同分并列取前一档），全球均值 ' +
-        num(S.snap.index.global) + " 分。位次只说明相对负担，不改变本章的绝对分值。</p>"
+        '<p class="sm">位次按全球 ' + S.snap.index.n_total + ' 个国家或地区的综合系数排序，同分并列；全球均值 ' +
+        num(S.snap.index.global) + " 分。位次反映相对负担，不改变本章分值。</p>"
     });
 
     /* ═══ 二、企业画像与评估口径 ═══ */
@@ -262,10 +260,10 @@
     });
     add({
       lv: 1, no: "二", title: "企业画像与评估口径",
-      html: h2("二\u3000企业画像与评估口径", "参数决定分数，先把参数摊开") +
-        "<p>同一套规则下，产品形态、电池容量、无线制式、出口模式与商标状态都会改变暴露程度。" +
-        "下表把本次评估用到的每一类参数列清：左边是企业与商品，中间是评估口径，右边是属性调节的落点。" +
-        "参数改一项，第三章的分数随之变，改动记录在第八章的路线图里体现为不同的动作优先级。</p>" +
+      html: h2("二\u3000企业画像与评估口径", "评估参数的构成与取值") +
+        "<p>同一规则体系下，产品形态、电池容量、无线制式、出口模式与商标状态共同决定暴露程度。" +
+        "下表列明本次评估采用的参数与取值：左侧为企业与商品，右侧为产品属性与权重配置。" +
+        "参数变更后，第三章分值与第八章动作优先级同步重算，报告编号随快照重出。</p>" +
         '<div class="two-col"><div><table class="kv"><tbody>' +
           kv("企业名称", esc(E.name || "未填写")) +
           kv("经营范围", esc(E.biz || "未填写")) +
@@ -317,13 +315,14 @@
           let lw = null; DKEYS.forEach((k) => { if (dimAvg[k] != null && (!lw || dimAvg[k] < dimAvg[lw])) lw = k; });
           return lw ? lw + " " + dimName[lw] + "（" + num(dimAvg[lw]) + "）" : "—";
         })() + "，可维持常规投入。</p>" +
-        "<p class='sm'>分数反映“按公开规则应当承担的合规负担”，不等于违法概率；档位只用于横向比较与排序，不作为对赌依据。</p></div></div>" +
+        "<p class='sm'>分数为按公开规则应承担的合规负担强度，不等于违法概率；档位用于横向比较与排序，不作为决策依据的其他含义使用。</p></div></div>" +
         h2("（一）\u3000分市场横向对比", "柱长即系数，色为档位") +
         C.hbar(rows.slice().sort((a, b) => (b.s1 || 0) - (a.s1 || 0)).map((r) => ({ label: r.m, val: r.s1 })), { max: 100 }) +
         h2("（二）\u3000六维热力矩阵", "行是市场，列是维度，看负担集中在哪一列") +
         C.heat(rows.slice().sort((a, b) => (b.s1 || 0) - (a.s1 || 0)).map((r) => ({ label: r.m, dm: r.dm1 })), {}) +
         lgFive('<span><i style="background:#f2f5f4"></i>该维未出分</span>') +
-        '<p class="sm">同一行里最深的那一格，就是该市场的"主负担维度"；同一列普遍偏深，说明这一维度是本次组合的共性成本，适合做成标准件一次配置、多国复用。</p>'
+        '<p class="sm">同一行最深的一格即该市场的主负担维度；同一列普遍偏深，说明这一维度是本次组合的共性成本，宜做成标准件一次配置、多国复用。' +
+        "灰色格为该维在本市场未出分。</p>"
     });
 
     /* ═══ 二、全球风险格局 ═══ */
@@ -342,18 +341,17 @@
         "<tr><td>合同法务风险</td><td>D5 合同法务</td><td>一一对应：适用法律、知识产权、经销协议</td></tr>" +
         "<tr><td>资本流动及结算风险</td><td>D6 资本与结算</td><td>一一对应：外汇、跨境支付、税务</td></tr>" +
         "</tbody></table>" +
-        h2("（二）\u3000口径：目的地为主体，母国按 15% 混合", "本报告的综合系数怎么来的") +
+        h2("（二）\u3000口径：目的地为主体，母国按 15% 混合", "综合系数的构成方式") +
         "<p>六维系数<b>只由目的地法域</b>的规则与该国指标构成；中国对本国出口商的义务（出口管制、两用物项、数据出境等 13 条）" +
-        "单独合成<b>母国出口侧指数</b>，再按 15% 混入综合分：<b>综合 = 目的地加权 × 85% + 母国指数 × 15%</b>。</p>" +
-        '<p class="sm">这样既不丢国产化率与出口许可的成本，也不会把中国的市场准入条件误算进目的国风险；点名实体与品类禁令按个案触发，未命中时封顶 70 计。' +
-        "同一族法规（同一部法律的申报、检验、登记、罚则）只取族内最高一条计分，其余仍逐条展示，避免同一项义务被重复抬高。</p>"
+        "单独合成<b>母国出口侧指数</b>，按 15% 混入综合分：<b>综合 = 目的地加权 × 85% + 母国指数 × 15%</b>。</p>" +
+        '<p class="sm">该口径既计入国产化率与出口许可成本，也不把中国的市场准入条件误算为目的地风险。点名实体与品类禁令按个案触发，未命中时封顶 70 计。' +
+        "同一族法规（同一部法律的申报、检验、登记、罚则）取族内最高一条计分，其余逐条展示，避免同一项义务重复抬高。</p>"
     });
 
     /* ═══ 三、逐市场评估 ═══ */
     add({ lv: 1, no: "五", title: "分市场风险评估",
       html: h2("五\u3000分市场风险评估", "逐市场单页呈现，排序与第四章一致")
-        + "<p>下面按综合系数从高到低逐个市场展开："
-        + "先给系数与最重维度，再给命中的具体法条，最后给该市场的主要应对动作。</p>" +
+        + "<p>以下按综合系数由高到低逐个市场展开：先列系数与主负担维度，再列命中的具体法条，最后列该市场的主要应对动作。</p>" +
         '<table class="tb sm9"><thead><tr><th>市场</th><th class="nc">综合</th><th class="nc">档位</th><th class="nc">最重维度</th><th class="nc">生效规则</th></tr></thead><tbody>' +
         rows.slice().sort((x, y) => (y.s1 || 0) - (x.s1 || 0)).map((r) =>
           "<tr><td>" + esc(r.m) + '</td><td class="nc" style="color:' + bg(r.s1) + '"><b>' + num(r.s1) +
@@ -362,23 +360,23 @@
         "</tbody></table>" +
         h2("（一）\u3000组合内排序", "柱长即系数，色为当期档位") +
         C.hbar(rows.slice().sort((x, y) => (y.s1 || 0) - (x.s1 || 0)).map((r) => ({ label: r.m, val: r.s1 })), { max: 100 }) +
-        '<div class="two-col" style="margin-top:4mm"><div><p class="sm"><b>怎么读这几页。</b>每个市场单独一页：左上角的雷达与右侧系数表先给结论，' +
-        "中间的六维分解看负担落在哪一维，命中规则表给出可追溯的条文，最后一段把这个市场的动作顺序写死。" +
-        "</p></div><div><p class='sm'><b>先看什么。</b>先比系数与档位，再看最重维度是否相同：若多个市场的最重维度都落在同一维，" +
-        "说明这是品类共性成本，适合做成标准件一次配置；若各不相同，则要按市场分别准备。" +
-        "</p></div></div>" +
+        '<div class="two-col" style="margin-top:4mm"><div><p class="sm"><b>版面结构。</b>每个市场单独一页：左上角雷达与右侧系数表给出分值构成，' +
+        "中部六维分解指明负担落在哪一维，命中规则表逐条可追溯原文，末段列该市场的动作顺序。"
+        + "</p></div><div><p class='sm'><b>比较方法。</b>先比系数与档位，再比主负担维度：多个市场的主负担维度相同，" +
+        "说明这是品类共性成本，宜做成标准件一次配置；各不相同，则按市场分别准备。"
+        + "</p></div></div>" +
         (() => {
           const cnt = {};
           rows.forEach((r) => { const b = bandOf(r.s1).name; cnt[b] = (cnt[b] || 0) + 1; });
           const play = {
-            "极高": "先办准入与许可，再谈价格与渠道；未闭环的 SKU 不下单",
-            "较高": "许可与认证并行推进，按市场拆差异项，批量复用底稿",
-            "中等": "按常规单证推进，重点放在税负与合同条款",
-            "较低": "维持常规合规，关注年度复核与规则更新即可",
-            "极低": "维持常规合规，规则变化时再复核"
+            "极高": "准入与许可先行，未闭环的 SKU 不下单",
+            "较高": "许可与认证并行，按市场拆差异项、批量复用底稿",
+            "中等": "按常规单证推进，重点在税负与合同条款",
+            "较低": "维持常规合规，关注年度复核与规则更新",
+            "极低": "维持常规合规，规则变化时复核"
           };
           const ks = Object.keys(cnt);
-          return ks.length ? h2("（二）\u3000本次组合的档位结构", "同一档位的市场共用一套处置思路") +
+          return ks.length ? h2("（二）\u3000本次组合的档位结构", "同档市场共用一套处置思路") +
             '<div class="qcards">' + ks.map((k) => '<div class="qcard"><span>' + esc(k) + '档</span><div class="n">' +
               cnt[k] + '</div><b>' + esc(play[k] || "按常规推进") + '</b><span>本次 ' + rows.length + ' 个市场中占 ' +
               Math.round((cnt[k] / rows.length) * 100) + "%</span></div>").join("") + "</div>" : "";
@@ -429,12 +427,12 @@
               '</td><td class="nc">' + (x.severity != null ? x.severity : "—") + '</td><td class="sm">' +
               esc((x.basis || "").slice(0, 44)) + "</td></tr>").join("") +
             "</tbody></table>" : "") +
-          h2("结论与落地动作", "这一市场先做什么") +
+          h2("结论与落地动作", "本市场处置顺序") +
           "<p>" + (r.s1 == null ? "六维未齐，暂不出综合系数。" :
             "本市场综合 " + num(r.s1) + " 分，属" + esc(bandOf(r.s1).name) + "区间" +
-            (r.top ? "，最重的维度是 " + esc(r.top) + " " + esc(dimName[r.top]) + "（" + num(r.dm1[r.top]) + "）" : "") + "。") +
-          "先补齐标注为许可、禁限与申报类的义务，再安排认证与出运排期；具体步骤与责任人在第八章对应卡片里。" +
-          (r.born.length ? "区间内有 " + r.born.length + " 条规则新生效，排期要按施行日倒推。" : "") + "</p>"
+            (r.top ? "，主负担维度为 " + esc(r.top) + " " + esc(dimName[r.top]) + "（" + num(r.dm1[r.top]) + "）" : "") + "。") +
+          "处置顺序为：先补齐标注为许可、禁限与申报类的义务，再安排认证与出运排期，责任人与验收标准见第八章对应卡片。" +
+          (r.born.length ? "区间内有 " + r.born.length + " 条规则新生效，排期按施行日倒推。" : "") + "</p>"
       });
     });
 
@@ -566,10 +564,10 @@
         '<p class="sm">日历只列已确认施行日的规则；日期未核实的条目不进日历。出运计划、认证送样与合同签署节点按这些日期倒排；' +
         "一有未生效规则登记，重跑本报告即可看到分数变化。" +
         (p0Soon.length ? "本次窗口内另有 " + p0Soon.length + " 条规则生效，已计入第五章对应市场的分值变化。" : "") + "</p>" +
-        '<p class="sec-lead" style="margin-top:4mm"><b>生效前没做完会怎样　</b>日历上的每一条都可能变成扣货或退运，处置成本远高于提前准备。</p>' +
-        '<table class="tb sm9"><thead><tr><th>到期前未完成</th><th>直接后果</th><th>本报告建议的处置</th></tr></thead><tbody>' +
-        [["认证与测试未出证", "到港无法清关，货物滞留产生堆存与滞箱费，严重时退运", "提前 90 天送样，按型号分批取证，先保主销型号"],
-         ["登记与注册未完成（EPR、税号、代表人）", "平台下架或无法上架，销售中断且补办需要重新排队", "与首批订单并行启动，登记类事项一次配齐多国底稿"],
+        '<p class="sec-lead" style="margin-top:4mm"><b>逾期未完成义务的后果　</b>日历上每一条义务的延误都会转化为扣货、退运或下架，处置成本高于提前准备。</p>' +
+        '<table class="tb sm9"><thead><tr><th>到期前未完成</th><th>直接后果</th><th>处置建议</th></tr></thead><tbody>' +
+        [["认证与测试未出证", "到港无法清关，货物滞留产生堆存与滞箱费，严重时退运", "提前 90 天送样，按型号分批取证，主销型号先行"],
+         ["登记与注册未完成（EPR、税号、代表人）", "无法上架或被平台下架，补办需重新排队", "与首批订单并行启动，登记类事项一次配齐多国底稿"],
          ["标签、说明书与单证未改版", "按不合格处理，整批扣查，罚则按批次计", "改版与印厂排期绑定，旧版包装设截止日"]]
           .map((x) => "<tr><td><b>" + x[0] + "</b></td><td class='sm'>" + x[1] + "</td><td class='sm'>" + x[2] + "</td></tr>").join("") +
         "</tbody></table>"
@@ -625,11 +623,11 @@
     /* ═══ 十二、结论与建议 ═══ */
     add({
       lv: 1, no: "十二", title: "结论与建议",
-      html: h2("十二\u3000结论与建议", "一页之内可以拍板的四件事") +
-        '<p class="lead">把这份报告压缩成一句话：<b>' + esc(E.name || "申报主体") + "</b>以 " + esc(node.name) +
+      html: h2("十二\u3000结论与建议", "市场顺序、投入结构、时间安排与复核节奏") +
+        '<p class="lead"><b>' + esc(E.name || "申报主体") + "</b>以 " + esc(node.name) +
           " 进入 " + rows.length + " 个国家或地区，整体处于 <b>" + (avg == null ? "—" : esc(bandOf(avg).name)) +
-          "</b>区间（均值 " + num(avg) + " 分）；先解决 " + (hi ? esc(hi.m) + " 的准入" : "准入") +
-          "，再按第八章的路线图逐项落地，不必一次性铺满全部市场。</p>" +
+          "</b>区间（均值 " + num(avg) + " 分）。建议先解决 " + (hi ? esc(hi.m) + " 的准入" : "准入") +
+          "，再按第八章路线图逐项落地，不必一次性铺满全部市场。</p>" +
         '<table class="tb"><thead><tr><th class="nc">决策</th><th>建议</th><th>依据</th></tr></thead><tbody>' +
           "<tr><td class=\"nc\"><b>市场顺序</b></td><td>先做 " + (valid.length ? esc(valid.slice().sort((a, b) => a.s1 - b.s1)[0].m) : "—") +
             "（负担最轻），把 " + (hi ? esc(hi.m) : "最重的市场") + " 放到第二批，用第一批的认证与合同模板复用。</td><td class=\"sm\">第五章排序与第六章义务清单</td></tr>" +
@@ -642,8 +640,8 @@
             : "无新增施行节点，按季度复核一次；认证周期按 6–12 周预留。") + "</td><td class=\"sm\">第九章监管日程</td></tr>" +
           "<tr><td class=\"nc\"><b>复核节奏</b></td><td>规则库每日更新，建议每月重跑一次本报告；参数（容量、制式、商标）变动后立即重跑。</td><td class=\"sm\">第十章数据与第十一章方法</td></tr>" +
         "</tbody></table>" +
-        '<p class="sm">以上建议由规则形态与本次参数推导，不含商务判断（定价、渠道毛利、竞品策略）。' +
-        "需要把结论落到合同条款与作业清单时，请以第八章对应卡片为底稿，交法务与供应链共同确认。</p>"
+        '<p class="sm">上述建议由规则形态与本次参数推导，不含定价、渠道毛利与竞品策略等商务判断。' +
+        "结论落到合同条款与作业清单时，以第八章对应卡片为底稿，交法务与供应链共同确认。</p>"
     });
 
     /* ═══ 九、免责与附录 ═══ */
@@ -754,6 +752,7 @@ body.rep-dark tbody tr:nth-child(even) td{background:rgba(255,255,255,.025)}
 .lg i.ring{background:transparent;border:2px solid var(--acc)}
 .formula{margin:2.4mm 0;padding:2.6mm 4mm;background:var(--soft);border-left:3px solid var(--acc);font-size:10.6pt;border-radius:0 1.5mm 1.5mm 0}
 .two-col{display:flex;gap:5mm;align-items:flex-start}.two-col>div{flex:1;min-width:0}.two-col>div.fx{flex:0 0 auto}
+.two-col svg,.fx svg{max-width:100%;height:auto;display:block}
 .fx{background:#fff;border:1px solid #e3ecea;border-radius:2mm;padding:1.5mm}
 body.rep-dark .fx{background:#f4faf8;border-color:rgba(95,227,196,.22);border-radius:2mm}
 body.rep-dark .cov-map{background:#eaf3f0;border-radius:2mm}
@@ -781,6 +780,14 @@ body.rep-dark .bt{background:rgba(255,255,255,.10)}
 .dec-sign i{font-style:normal;font-size:8.2pt;color:var(--mut)}
 .pfoot{margin-top:3mm;padding-top:1.4mm;border-top:1px solid var(--line);font-size:7.6pt;color:var(--mut);text-align:right;letter-spacing:.2px}
 .end{text-align:center;color:var(--mut);margin-top:8mm;font-size:9.6pt}
+.sec-kicker{font-size:8pt;letter-spacing:1.4px;color:var(--mut);font-weight:700;margin:0 0 2mm;
+  border-left:3px solid var(--acc);padding-left:2.6mm}
+.qcards{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:3mm 0 4mm}
+.qcard{border:1px solid var(--line);border-radius:2mm;padding:3mm 3.2mm;background:var(--soft)}
+.qcard>span:first-child{display:block;font-size:8pt;color:var(--mut);letter-spacing:.6px}
+.qcard .n{font-size:18pt;font-weight:800;color:var(--acc);line-height:1.15;margin:.6mm 0 1mm}
+.qcard b{display:block;font-size:9pt;line-height:1.5;color:var(--ink)}
+.qcard>span:last-child{display:block;font-size:7.6pt;color:var(--mut);line-height:1.5;margin-top:1mm}
 @media print{.pfoot{color:#8d9491}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   /* 深色版只在屏幕上看；一旦进打印（含浏览器 Ctrl+P 直接打深色底稿），整份退回白纸黑字，
      免得整页底色被印成黑块、正文糊成一片 */
@@ -791,16 +798,8 @@ body.rep-dark .bt{background:rgba(255,255,255,.10)}
   body.rep-print .pg{box-shadow:none}
   body.rep-print .pg.cover .pfoot{display:none}
   body.rep-print .pg{overflow:hidden}
-  .sec-kicker{font-size:8pt;letter-spacing:1.4px;color:var(--mut);font-weight:700;margin:0 0 2mm;
-    border-left:3px solid var(--acc);padding-left:2.6mm}
-  .qcards{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:3mm 0 4mm}
-  .qcard{border:1px solid var(--line);border-radius:2mm;padding:3mm 3.2mm;background:var(--soft)}
-  .qcard > span{font-size:8pt;color:var(--mut);letter-spacing:0.6px}
-  .qcard .n{font-size:18pt;font-weight:800;color:var(--acc);line-height:1.15;margin:0.6mm 0 1mm}
-  .qcard b{display:block;font-size:9pt;line-height:1.5;color:var(--ink)}
-  .qcard span{font-size:7.6pt;color:var(--mut);line-height:1.5;display:block;margin-top:1mm}
   h1,h2,h3{break-after:avoid;page-break-after:avoid}
-  .kv,.bar,.fx,.kpi3,.bandbar,.two-col,.cov-nums,.dec-sign,.cov-howto{break-inside:avoid;page-break-inside:avoid}
+  .kv,.bar,.fx,.kpi3,.bandbar,.two-col,.cov-nums,.dec-sign{break-inside:avoid;page-break-inside:avoid}
   tr{break-inside:avoid;page-break-inside:avoid}
   .pg>h2:first-child{margin-top:0}}
 `;

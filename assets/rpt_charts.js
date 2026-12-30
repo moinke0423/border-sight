@@ -11,7 +11,9 @@
   function radar(dm, opt) {
     opt = opt || {};
     const keys = ["D1", "D2", "D3", "D4", "D5", "D6"];
-    const W = 88, H = 80, cx = 44, cy = 39, R = 23;
+    /* 画布留足左右天地，标签与分值全部落在框内：原来 88mm 宽，右侧「D2 地缘政治 77」被裁掉半截，
+       看起来就是数字飞出框、和网格叠在一起 */
+    const W = 106, H = 82, cx = 53, cy = 40, R = 23;
     const ang = (i) => (-Math.PI / 2) + i * Math.PI / 3;
     const pt = (i, r) => [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))];
     let g = "";
@@ -31,12 +33,13 @@
       g += '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r=".55" fill="' + BAND(v) + '"/>';
     });
     keys.forEach((k, i) => {
-      const q = pt(i, R + 6.5);
+      const q = pt(i, R + 7.2);
       const anchor = Math.abs(q[0] - cx) < 2 ? "middle" : q[0] > cx ? "start" : "end";
-      const dy = q[1] < cy - 12 ? -2.2 : q[1] > cy + 12 ? 4.2 : 1.2;
-      g += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + dy).toFixed(1) + '" font-size="2.8" fill="' + INK + '" text-anchor="' + anchor + '" ' + F + '>' +
+      const dy = q[1] < cy - 12 ? -2.0 : q[1] > cy + 12 ? 4.0 : 1.0;
+      /* 名称一行、分值一行，行距 3.4mm；分值不再压在六边形顶点上 */
+      g += '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + dy).toFixed(1) + '" font-size="2.7" fill="' + INK + '" text-anchor="' + anchor + '" ' + F + '>' +
         k + " " + DIMN[k] + "</text>" +
-        '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + dy + 2.9).toFixed(1) + '" font-size="3.35" font-weight="700" fill="' + BAND(vals[i]) +
+        '<text x="' + q[0].toFixed(1) + '" y="' + (q[1] + dy + 3.4).toFixed(1) + '" font-size="3.2" font-weight="700" fill="' + BAND(vals[i]) +
         '" text-anchor="' + anchor + '" ' + F + ">" + (dm[k] == null ? "—" : Math.round(dm[k])) + "</text>";
     });
     if (opt.title) g += '<text x="1" y="4.4" font-size="2.7" fill="' + MUTE + '" ' + F + ">" + opt.title + "</text>";
@@ -136,8 +139,8 @@
       g += '<circle cx="' + cx(p.sev).toFixed(1) + '" cy="' + cyv(p.cut).toFixed(1) + '" r=".85" fill="' + (C[p.pri] || MUTE) + '" fill-opacity=".85"/>';
     });
     const wm = parseFloat(opt.w || "92");
-    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" style="width:' + wm + "mm;height:" +
-      (wm * H / W).toFixed(1) + 'mm">' + g + "</svg>";
+    /* max-width:100% 兜底：栏目宽度变窄时图跟着缩，不再伸到右栏文字底下 */
+    return '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" style="width:' + wm + "mm;max-width:100%;height:auto\">" + g + "</svg>";
   }
 
   /* 6) 90 天路线 */

@@ -2424,20 +2424,52 @@ function initGloss() {
 const gl = (k, txt) => '<i class="gl" data-t="' + esc(k) + '">' + esc(txt || k) + "</i>";
 
 /* ── 示例企业库：一键把公开信息复现成一组参数，直接看报告 ── */
+const CASE_LOGO = {
+  transsion: "assets/logos/transsion.png", lenovo: "assets/logos/lenovo.png",
+  shokz: "assets/logos/shokz.png", anker: "assets/logos/anker.png",
+  roborock: "assets/logos/roborock.png", ugreen: "assets/logos/ugreen.png",
+  dji: "assets/logos/dji.png", insta360: "assets/logos/insta360.png",
+};
+/* 示例卡上的组合均值：临时把企业参数换成该示例，按与报告完全相同的算法算一遍 */
+function caseScore(c) {
+  const date = isoToday();
+  const w = (S.cfg && S.cfg.weights) || { D1: .18, D2: .14, D3: .24, D4: .1, D5: .16, D6: .18 };
+  const bak = S.ent;
+  const vals = [];
+  try {
+    S.ent = { attrs: JSON.parse(JSON.stringify(c.attrs || {})), trig: Object.assign({}, c.trig), cty: {} };
+    (c.markets || []).forEach((m) => {
+      const cc = S.byName[m];
+      if (!cc) return;
+      const s = mixHome(scoreWithDims(dimsAdj(cc, date, m), w), date, cc.country);
+      if (s != null) vals.push(Math.max(0, Math.min(100, Math.round(s * 10) / 10)));
+    });
+  } finally { S.ent = bak; }
+  return vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 10) / 10 : null;
+}
 function renderCases() {
   const host = $("#caseGrid");
   if (!host) return;
   const cs = window.BS_EXAMPLES || [];
   if (!cs.length) { host.innerHTML = '<div class="empty">示例库未载入，刷新页面重试。</div>'; return; }
-  host.innerHTML = cs.map((c) =>
-    '<button class="case-c" data-ex="' + esc(c.id) + '">' +
-      '<div class="cc-t"><b>' + esc(c.name) + '</b><em>' + esc(c.en) + '</em></div>' +
-      '<div class="cc-badge">' + esc(c.badge) + '</div>' +
-      '<div class="cc-node">' + esc(c.nodeLabel) + '</div>' +
+  host.innerHTML = cs.map((c) => {
+    let s = null;
+    try { s = caseScore(c); } catch (e) { s = null; }
+    const bc = s == null ? "" : bandColor(bandOf(s));
+    const logo = CASE_LOGO[c.id];
+    return '<button class="case-c" data-ex="' + esc(c.id) + '">' +
+      '<div class="cc-top">' +
+        '<span class="cc-logo">' + (logo ? '<img src="' + logo + '" alt="' + esc(c.name) + '" loading="lazy">'
+          : '<i>' + esc(String(c.name).slice(0, 1)) + '</i>') + '</span>' +
+        '<span class="cc-id"><b>' + esc(c.name) + '</b><em>' + esc(c.en) + '</em></span>' +
+        (s == null ? "" : '<span class="cc-score" style="color:' + bc + '">' + s + '<u>分</u></span>') +
+      '</div>' +
+      '<div class="cc-meta"><span class="cc-badge">' + esc(c.badge) + '</span><span class="cc-node">' + esc(c.nodeLabel) + '</span></div>' +
       '<div class="cc-mk">' + c.markets.map((m) => "<span>" + esc(m) + "</span>").join("") + '</div>' +
-      '<div class="cc-why">' + esc(c.why.slice(0, 52)) + "…</div>" +
-      '<div class="cc-go">灌入参数并出报告 →</div>' +
-    "</button>").join("");
+      '<div class="cc-why">' + esc(c.why) + '</div>' +
+      '<div class="cc-go">查看该企业报告 <i>→</i></div>' +
+    "</button>";
+  }).join("");
 }
 function loadCase(id) {
   const c = (window.BS_EXAMPLES || []).find((x) => x.id === id);
@@ -2459,9 +2491,10 @@ function loadCase(id) {
   E2.trig = Object.assign({}, c.trig);
   E2.tDate = E2.tDate || isoToday();
   E2.tMode = "day";
-  const y = window.scrollY;
   renderEnterprise();
-  window.scrollTo(0, Math.min(y, 240));
+  /* 点案例即进报告页：参数已灌好，报告按新参数重算 */
+  location.hash = "#report";
+  window.scrollTo(0, 0);
 }
 
 function renderEnterprise() {
@@ -2488,17 +2521,25 @@ function renderEnterprise() {
   }
   initGloss();
 
-  const allMk = (S.snap.countries || []).map((c) => c.country);
+  const allMk = (S.snap.countries || []).slice()
+    .sort((a, b) => (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score))
+    .map((c) => c.country);
+  const scoreOfCountry = (m) => { const c = S.byName[m]; return c && c.score != null ? c.score : null; };
   const html = [
 
-    /* ── 页首：一句话说明 + 必填四项 ── */
+    /* ── 页首：说明 + 必填四项 ── */
     '<div class="ent-hero">' +
-      '<div class="eh-k">ENTERPRISE BRIEF · 出海合规测算台</div>' +
-      '<h2 class="eh-t">四步填完，先看分，再出报告</h2>' +
-      '<p class="eh-p">必填只有四项：<b>企业名称</b>、<b>主营品类</b>、<b>目标国家或地区</b>、<b>出口时点</b>。' +
-        '右侧仪表随填随算；属性与清单属选填，填得越细，判定越准。</p>' +
+      '<div class="eh-k">ENTERPRISE BRIEF · 企业出海合规测算</div>' +
+      '<h2 class="eh-t">按企业与商品参数，测算目标国家或地区的合规负担</h2>' +
+      '<p class="eh-p">必填四项：<b>企业名称</b>、<b>主营品类</b>、<b>目标国家或地区</b>、<b>出口时点</b>。' +
+        '产品属性与清单触发为选填，填得越细，判定越准；参数一经改动，右侧系数与完整报告同步重算。</p>' +
+      '<div class="eh-stats">' +
+        '<div class="eh-s"><u>规则库</u><b>v' + esc(S.snap.meta.rule_version) + '</b><i>' + S.rules.rules.length + ' 条 · 每日更新</i></div>' +
+        '<div class="eh-s"><u>覆盖</u><b>' + S.snap.index.n_total + '</b><i>个国家或地区 · 六维评分</i></div>' +
+        '<div class="eh-s"><u>快照</u><b>' + esc(String(S.snap.meta.snapshot || "").replace(/-/g, ".")) + '</b><i>规则按施行日计分</i></div>' +
+      '</div>' +
       '<div class="ent-form2">' +
-        '<label class="ef-w"><span class="ef-k">① 企业名称</span><input class="search" id="entName" placeholder="例如 安克创新科技股份有限公司" value="' + esc(E.name) + '"></label>' +
+        '<label class="ef-w"><span class="ef-k">企业名称</span><input class="search" id="entName" placeholder="例如 安克创新科技股份有限公司" value="' + esc(E.name) + '"></label>' +
         '<label class="ef-w grow"><span class="ef-k">经营范围（选填，用于识别品类）</span><input class="search" id="entBiz" placeholder="例如 消费电子研发与销售，主营氮化镓快充、充电宝、数据线" value="' + esc(E.biz) + '"></label>' +
         '<button class="btn btn-primary" id="entMatch">识别品类</button>' +
       '</div>' +
@@ -2525,8 +2566,13 @@ function renderEnterprise() {
         '</div>' +
         '<div class="mk-panel" id="entMkPanel" hidden>' +
           '<div class="mk-p-h"><input class="search" id="entMkSearch" placeholder="输入国家或地区名称筛选，例如 尼日利亚"><span class="muted" id="entMkCnt"></span></div>' +
+          '<div class="mk-p-tools"><span class="mk-tool-l">按综合系数由高到低排列，标签内为该国当期系数</span>' +
+            '<button class="btn btn-mini" id="entMkTop">选入高负担前 8 个</button>' +
+            '<button class="btn btn-mini" id="entMkReset">清空重选</button></div>' +
           '<div class="mk-list" id="entMkList">' + allMk.map((m) =>
-            '<span class="pill mk' + (E.markets.indexOf(m) >= 0 ? " on" : "") + '" data-m="' + esc(m) + '">' + esc(m) + '</span>').join("") + '</div>' +
+            '<span class="pill mk' + (E.markets.indexOf(m) >= 0 ? " on" : "") + '" data-m="' + esc(m) + '">' + esc(m) +
+            (scoreOfCountry(m) == null ? "" : '<i class="mk-s" style="color:' + bandColor(bandOf(scoreOfCountry(m))) + '">' + scoreOfCountry(m) + "</i>") +
+            "</span>").join("") + '</div>' +
         '</div>' +
       '</section>' +
 
@@ -2623,8 +2669,9 @@ function renderEnterprise() {
 
     /* 示例企业库 */
     '<section class="card ent-cases" id="entCases">' +
-      '<div class="card-h"><b>没有现成数据？先看同行的报告</b><span>8 家代表企业 · 一键灌参</span>' +
+      '<div class="card-h"><b>代表企业报告预览</b><span>8 家 3C 出海企业 · 一键调取</span>' +
         '<span class="sp"></span><span class="nh">公开信息复现的假设配置，非该企业真实结论</span></div>' +
+      '<p class="ent-cases-p">选择任一企业，按其公开的产品形态、电池与无线配置、目标市场生成同口径报告；参数可在本页修改后重算。</p>' +
       '<div class="case-grid" id="caseGrid"></div>' +
     '</section>' +
 
@@ -2748,6 +2795,16 @@ function renderEnterprise() {
     if (e.target.closest("#entMkAll")) {
       const pn = $("#entMkPanel");
       if (pn) { pn.hidden = !pn.hidden; if (!pn.hidden) { const s = $("#entMkSearch"); if (s) s.focus(); } }
+      return;
+    }
+    if (e.target.closest("#entMkTop")) {
+      E.markets = allMk.slice(0, 8);
+      syncMk(); paintCat(); paintTm(); paintCty(); drawOutSoon(); drawReportSoon();
+      return;
+    }
+    if (e.target.closest("#entMkReset")) {
+      E.markets = [E.markets[0] || "美国"];
+      syncMk(); paintCat(); paintTm(); paintCty(); drawOutSoon(); drawReportSoon();
     }
   });
   if ($("#entMkSearch")) $("#entMkSearch").addEventListener("input", (e) => {
