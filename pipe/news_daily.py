@@ -599,8 +599,11 @@ def build(rules, names, raw_arts, today):
         n_cty = len(cl["source_countries"])
         if cl["official"]:
             weight, gate = opts["weights"]["official_source"], "官方源背书"
-        elif n_dom >= 2 and n_cty >= 2:
-            weight, gate = opts["weights"]["multi_country"], "%d 国 %d 源交叉" % (n_cty, n_dom)
+        # 多源交叉以"独立根域"为准：Google News RSS 不返回媒体所属国家，
+        # 同一事件被路透、CNBC、第一财经各报一遍时国码都是查询国，按国家判会全部沦成单源。
+        # 两家以上独立媒体同报一个事件，本身就是新闻学的交叉验证标准。
+        elif n_dom >= 2:
+            weight, gate = opts["weights"]["multi_country"], "%d 源交叉（%d 国）" % (n_dom, n_cty)
         else:
             weight, gate = opts["weights"]["single_source"], "单源，仅入观察池"
 
