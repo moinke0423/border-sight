@@ -59,7 +59,10 @@ document.addEventListener("error", function (e) {
 }, true);
 
 /* ── 数据载入 ── */
-const DATA_V = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+/* 数据版本号按「小时」走，不再按「天」。按天会让同一天的所有请求 URL 固定不变，
+   浏览器和 CDN 就直接命中当天第一次拿到的副本——新闻一天有四个抓取档、法条也在中途更新，
+   用户会一直看到当天最早那份快照（2026-12-30 实测：页面停在 10:56 的 64.5，而远端已是 66.7）。 */
+const DATA_V = new Date().toISOString().slice(0, 13).replace(/[-T:]/g, "");
 async function jget(p) {
   const u = p + (p.indexOf("?") >= 0 ? "&" : "?") + "v=" + DATA_V;
   /* 不再用 no-cache 强制回源：URL 已经带当天版本号（v=YYYYMMDD），日期一变就是新地址，
