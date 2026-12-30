@@ -294,14 +294,46 @@
 .map-wrap[data-g3="3d"] .map-svg { opacity: 0; pointer-events: none; transition: opacity .18s var(--ease); }
 .map-wrap[data-g3="3d"] .map-lbls { display: none !important; }
 
-/* 地图页：卡头中间留一块弹性空位（.g3-mid），切换胶囊放进去由空位自己居中；
-   首页那张卡没有这块空位，胶囊仍挂在卡头最右端 */
+/* 地图页：卡头留一块弹性空位（.g3-mid），切换胶囊放进去后紧贴「WORLD MAP」副标题左端；
+   首页那张卡没有这块空位，胶囊仍挂在卡头最右端，两处互不影响 */
 #v-map .card-h .g3-mid {
   flex: 1 1 auto;
   min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
+}
+#v-map .card-h .g3-mid .g3-map { margin-left: 18px; }
+
+/* 地图页切换胶囊：四周边缘一道白色流光绕圈，像进度条一样走完一圈再接下一圈 */
+@property --g3run {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.g3-tog.g3-map::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;                       /* 只留 2px 宽的环，中间被遮罩挖空 */
+  background: conic-gradient(from var(--g3run),
+    rgba(255, 255, 255, 0) 0deg 190deg,
+    rgba(255, 255, 255, .42) 262deg,
+    #FFFFFF 316deg,
+    rgba(255, 255, 255, .30) 344deg,
+    rgba(255, 255, 255, 0) 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, .55));
+  animation: g3run 2.7s linear infinite;
+  pointer-events: none;
+}
+@keyframes g3run { to { --g3run: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .g3-tog.g3-map::after { animation: none; opacity: .55; }
 }
 
 /* ── 手机 / 平板 ── */

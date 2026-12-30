@@ -1473,7 +1473,9 @@
 
     const tog = buildToggle(ctrl);
     if (cfg.slot) {
-      /* 地图页：卡头里留了一块居中的空位，胶囊放进去由那块空位自己居中 */
+      /* 地图页：卡头里留了一块空位，胶囊放进去贴住副标题左端；
+         这一枚额外挂 g3-map，只在它身上跑绕边的白色流光，首页那枚不动 */
+      tog.classList.add("g3-map");
       cfg.slot.appendChild(tog);
     } else if (cfg.head) {
       if (cfg.before && cfg.before.parentNode === cfg.head) cfg.head.insertBefore(tog, cfg.before);
