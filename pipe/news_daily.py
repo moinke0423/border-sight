@@ -60,7 +60,10 @@ QUERIES = [
 ]
 
 OFFICIAL_HINT = (".gov", "gov.", "government", "ministry", "customs", "europa.eu", "wto.org",
-                 "oecd.org", "un.org", "imf.org", "bis.org", "federalregister.gov", "eur-lex")
+                 "oecd.org", "un.org", "imf.org", "bis.org", "federalregister.gov", "eur-lex",
+                 "official gazette", "official journal", "federal register", "european commission",
+                 "trade commission", "regulatory commission", "customs administration",
+                 "官方", "公报", "海关总署", "商务部", "委员会", "管理局", "税务总局")
 
 # 主通道：Google News RSS。2026-12-30 在 Actions 出口实测：6 条查询全部 200、每次约 100 条，
 # 中文查询与小国（斐济、纳米比亚）查询都有真实条目；同一时刻 GDELT 连单条都返回 429。
@@ -88,20 +91,20 @@ COUNTRY_Q = ('"{name}" (tariff OR "export control" OR "export ban" OR sanctions 
              'OR "customs duty" OR "type approval" OR certification OR shipping OR freight OR electronics)')
 COUNTRIES_PER_ROUND = 60
 
-# 主流媒体白名单：这类机构有编辑部与事实核查，单条报道的可信度高于普通站点。
-# 只给 0.8 权重（低于"2 家以上独立媒体"的 1.0、官方源的 1.2），
-# 用来兜住"事件确实发生了、但当天只有一家权威媒体先报"的情况——
-# 没有这一条，首日新闻会全部停在单源、分数一动不动（2026-12-30 实测 350 簇 0 过闸）。
-TRUSTED_DOMAINS = {
-    "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "cnbc.com", "nytimes.com",
-    "wsj.com", "cn.wsj.com", "ft.com", "bloomberg.com", "scmp.com", "aljazeera.com",
-    "theguardian.com", "cnn.com", "dw.com", "france24.com", "nikkei.com",
-    "asia.nikkei.com", "japantimes.co.jp", "koreaherald.com", "yna.co.kr",
-    "straitstimes.com", "channelnewsasia.com", "economictimes.indiatimes.com",
-    "thehindu.com", "zaobao.com", "yicai.com", "caixin.com", "thepaper.cn",
-    "gulfnews.com", "khaleejtimes.com", "thenationalnews.com", "arabnews.com",
-    "haaretz.com", "elpais.com", "lemonde.fr", "spiegel.de", "faz.net",
-    "batimes.com", "eluniversal.com.mx", "channelstv.com",
+# 主流媒体白名单（按"媒体标识"而不是域名）：Google News RSS 的 <source> 只有媒体名、
+# 没有 url 属性，域名只能兜底成 news.google.com，按域名判会让多源与白名单全部失效。
+# 这类机构有编辑部与事实核查，单条报道可信度高于普通站点，给 0.8 权重
+# （低于"2 家以上独立媒体"的 1.0、官方源的 1.2），用来兜住"当天只有一家权威媒体先报"。
+TRUSTED_SOURCES = {
+    "reuters", "路透", "路透社", "associated press", "ap news", "bbc", "cnbc",
+    "new york times", "nytimes", "纽约时报", "wall street journal", "wsj", "华尔街日报",
+    "financial times", "金融时报", "bloomberg", "彭博", "south china morning post", "scmp", "南华早报",
+    "al jazeera", "guardian", "cnn", "deutsche welle", "dw", "france 24", "france24",
+    "nikkei", "asia nikkei", "日经", "japan times", "korea herald", "yonhap", "韩联社",
+    "straits times", "channel newsasia", "cna", "economic times", "the hindu",
+    "zaobao", "联合早报", "yicai", "第一财经", "caixin", "财新", "thepaper", "澎湃",
+    "gulf news", "khaleej times", "arab news", "haaretz", "el pais", "le monde",
+    "spiegel", "frankfurter allgemeine", "batimes", "el universal",
 }
 TRUSTED_WEIGHT = 0.8
 
@@ -146,6 +149,14 @@ def parse_seendate(s):
         except ValueError:
             continue
     return None
+
+
+def norm_source(name):
+    """把 RSS 的 <source> 媒体名归一成稳定的源标识（小写、去站点后缀、去 the）。"""
+    n = (name or "").strip().lower()
+    n = re.sub(r"\.(com|co\.uk|com\.sg|com\.au|co\.jp|co\.kr|net|org|news|cn)(\..*)?$", "", n)
+    n = re.sub(r"^\s*the\s+", "", n)
+    return n.strip()
 
 
 def root_domain(url):
@@ -410,6 +421,7 @@ def parse_rss(text, gl="US"):
         pub = (item.findtext("pubDate") or "").strip()
         src = item.find("source")
         src_url = (src.get("url") if src is not None else "") or ""
+        src_name = (src.text or "") if src is not None else ""
         dt = None
         try:
             dt = email.utils.parsedate_to_datetime(pub)
@@ -429,7 +441,7 @@ def parse_rss(text, gl="US"):
             "seendate": dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
             "language": "zh" if gl == "CN" else "en",
             "sourcecountry": gl,
-            "domain": root_domain(src_url) if src_url else "",
+            "domain": norm_source(src_name) or root_domain(src_url) or "unknown",
         })
     return out
 
@@ -621,8 +633,8 @@ def build(rules, names, raw_arts, today):
         # 两家以上独立媒体同报一个事件，本身就是新闻学的交叉验证标准。
         elif n_dom >= 2:
             weight, gate = opts["weights"]["multi_country"], "%d 源交叉（%d 国）" % (n_dom, n_cty)
-        elif any(d == x or d.startswith(x) for d in doms for x in TRUSTED_DOMAINS):
-            hit = sorted(d for d in doms if any(d == x or d.startswith(x) for x in TRUSTED_DOMAINS))
+        elif any(any(t in d for t in TRUSTED_SOURCES) for d in doms):
+            hit = sorted(d for d in doms if any(t in d for t in TRUSTED_SOURCES))
             weight, gate = TRUSTED_WEIGHT, "主流媒体单源 %s" % (hit[0] if hit else "")
         else:
             weight, gate = opts["weights"]["single_source"], "单源，仅入观察池"
