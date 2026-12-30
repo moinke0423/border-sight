@@ -2781,9 +2781,10 @@ body { display: flex; flex-direction: column; }
   text-decoration: none;
   color: inherit;
   border-radius: 7px;
-  padding: 2px 0;
   transition: background .16s;
 }
+/* 行距不再单列：上下留白一律交给 .ov-side .tl-i，新闻行与法条行逐档同高（上机量过：
+   法条 7px/7px、新闻原来只 2px/2px，差出来的就是这一条） */
 .tl-i.tl-nw:hover { background: rgba(255, 255, 255, .05); }
 .tl-i.tl-nw:hover p { color: #EAF6FC; }
 /* 左列国家码走绿色（法条那列是蓝色法域码），日期仍是白色粗体；
@@ -2822,6 +2823,27 @@ body { display: flex; flex-direction: column; }
   background: rgba(63, 211, 198, .10);
   border: 1px solid rgba(63, 211, 198, .24);
   white-space: nowrap;
+}
+/* 维度标签：照地图页切维胶囊的写法——颜色走各自维度色（--pc），文字、描边、底色三处
+   同色相分层，一眼能对上 D1–D6；这里不带动效，密集列表里只保留色相识别 */
+/* 维度那一格不参与收缩：窄卡时先让关键词标签省略，维度胶囊整颗保留，不被截半 */
+.nw-dimw { flex: 0 0 auto; overflow: visible; }
+.nw-dim {
+  display: inline-block;
+  vertical-align: baseline;
+  padding: 0 5px;
+  border-radius: 9px;
+  font-size: 9.5px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: .1px;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--pc) 88%, #EAF6F2);
+  border: 1px solid color-mix(in srgb, var(--pc) 60%, transparent);
+  background: color-mix(in srgb, var(--pc) 13%, rgba(255, 255, 255, .02));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 20%, transparent),
+              0 0 10px color-mix(in srgb, var(--pc) 16%, transparent);
 }
 /* 分值算式：行内只写「风险 +7 分」，悬停弹一个页面级浮层，说明这 7 分是乘出来的。
    浮层挂在 body 上（见 app.js 末尾的 #sc-tip），因为时间轴容器与条目本身都有 overflow 裁切 */

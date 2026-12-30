@@ -6,8 +6,8 @@ const DIM = {
   D2: { n: "地缘政治", s: "地缘政治", e: "GEOPOLITICS", w: .14 },
   D3: { n: "出口管制与两用物项", s: "出口管制", e: "EXPORT CONTROL", w: .24 },
   D4: { n: "物流航运", s: "物流航运", e: "LOGISTICS", w: .10 },
-  D5: { n: "合同与法务", s: "合同与法务", e: "CONTRACT", w: .16 },
-  D6: { n: "资本与结算", s: "资本与结算", e: "CAPITAL", w: .18 },
+  D5: { n: "合同与法务", s: "法务合同", e: "CONTRACT", w: .16 },
+  D6: { n: "资本与结算", s: "资本结算", e: "CAPITAL", w: .18 },
 };
 const DKEYS = ["D1", "D2", "D3", "D4", "D5", "D6"];
 const PAGE = {
@@ -1593,6 +1593,12 @@ function todayTimeline(limit) {
       : "";
     const tip = esc(ev.title || "");
     const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
+    /* 维度标签：与地图页切维胶囊同一套维度色（D1 红 / D2 橙 / D3 金 / D4 绿 / D5 蓝 / D6 紫），
+       四字简称上屏，前面带维度码，和下面法条行的「D1 贸易合规」对得上 */
+    const dimHTML = PILL_COLOR[ev.dim]
+      ? '<i class="nw-dim" style="--pc:' + PILL_COLOR[ev.dim] + '">' +
+        esc(ev.dim + " " + (((DIM[ev.dim] || {}).s) || ((DIM[ev.dim] || {}).n) || "")) + "</i>"
+      : esc(((DIM[ev.dim] || {}).s) || ((DIM[ev.dim] || {}).n) || ev.dim || "");
     return '<a class="tl-i tl-nw"' + ad + ' href="' + esc(ev.url || "#") + '" target="_blank" rel="noopener" title="' + tip + '">' +
       '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(cc0) + "</em></span><p>" +
       '<b title="' + tip + '">' + esc(zh) + "</b>" +
@@ -1600,7 +1606,7 @@ function todayTimeline(limit) {
       '<span class="en">' + esc(ev.title || "") + "</span>" +
       '<u class="mt"><span class="m0">' + esc(mmdd ? mmdd + " 发布" : "") + "</span>" +
       (kwHTML ? '<span class="sep">·</span><span class="m1 nw-kw">' + kwHTML + "</span>" : "") +
-      '<span class="sep">·</span><span class="m1">' + esc(((DIM[ev.dim] || {}).s) || ((DIM[ev.dim] || {}).n) || ev.dim || "") + "</span>" +
+      '<span class="sep">·</span><span class="m1 nw-dimw">' + dimHTML + "</span>" +
       '<span class="sep">·</span><span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + (calc ? " has-tip" : "") + '"' +
       (calc ? ' data-tip="' + esc(calc + "\n" + calcNote) + '"' : "") + '>' +
       (up ? "风险 +" : "利好 −") + pts + " 分</i></span></u></p></a>";
