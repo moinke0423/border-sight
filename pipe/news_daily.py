@@ -269,6 +269,18 @@ def pack_hit(text_low, packs, require):
     return False
 
 
+def word_hit(wl, text_low):
+    """短词（≤4 个字母，如 UVL、EDA、tariff 缩写）必须按词边界匹配。
+
+    Google News 的链接是 /rss/articles/CBMi... 这种长编码串，三四个字母的子串
+    在里面几乎必然出现，按"包含"判会把毫不相关的稿子命中成管制事件
+    （2026-12-30 实测：一条智能戒指新品稿被 "UVL" 命成实体清单新增）。
+    """
+    if len(wl) <= 4 and wl.isascii():
+        return re.search(r"(?<![a-z])" + re.escape(wl) + r"(?![a-z])", text_low) is not None
+    return wl in text_low
+
+
 def match_families(text_low, rules):
     """返回 [(family, note)]。note 记录被哪一条排除掉，便于追溯。"""
     packs = rules["industry_packs"]
@@ -276,7 +288,7 @@ def match_families(text_low, rules):
     for f in rules["families"]:
         trig = None
         for w in f.get("trigger_any", []):
-            if w.lower() in text_low:
+            if word_hit(w.lower(), text_low):
                 trig = w
                 break
         if trig is None:
@@ -287,11 +299,11 @@ def match_families(text_low, rules):
         # "动作"词（管制、禁运、配额、收紧…）才算真事件。否则任何稀土商业稿、
         # 任何芯片设备新品稿都会被判成管制升级——2026-12-30 日更实测踩到过。
         req_any = f.get("require_any") or []
-        if req_any and not any(w.lower() in text_low for w in req_any):
+        if req_any and not any(word_hit(w.lower(), text_low) for w in req_any):
             continue
         ex = None
         for w in f.get("exclude_if", []) or []:
-            if w.lower() in text_low:
+            if word_hit(w.lower(), text_low):
                 ex = w
                 break
         if ex is not None:

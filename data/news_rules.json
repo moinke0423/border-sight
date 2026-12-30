@@ -1023,16 +1023,26 @@
         "침공"
       ],
       "exclude_if": [
-        "trade war",
-        "tariff war",
+        "armed robbery",
+        "burglaries",
+        "burglary",
         "chip war",
         "currency war",
+        "home invasion",
+        "home invasions",
         "price war",
-        "贸易战",
+        "robbery",
+        "tariff war",
+        "trade war",
+        "价格战",
+        "入室抢劫",
+        "入室盗窃",
         "关税战",
+        "抢劫案",
+        "盗窃案",
         "芯片战",
         "货币战",
-        "价格战"
+        "贸易战"
       ],
       "anchors": [
         "2022-02-24 俄乌",
@@ -1519,7 +1529,6 @@
         "entity list",
         "added to the entity list",
         "unverified list",
-        "UVL",
         "denied persons list",
         "BIS adds",
         "trade blacklist",
@@ -2631,7 +2640,20 @@
         "製造物責任",
         "제조물 책임"
       ],
-      "exclude_if": [],
+      "exclude_if": [
+        "attorney advertising",
+        "class action lawsuit filed on behalf",
+        "investor alert",
+        "investor notice",
+        "law firm",
+        "legal notice",
+        "shareholder alert",
+        "shareholder notice",
+        "stockholder alert",
+        "律师广告",
+        "投资者提醒",
+        "股东提醒"
+      ],
       "anchors": [
         "2024 电池起火集体诉讼"
       ],
