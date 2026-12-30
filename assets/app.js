@@ -1582,19 +1582,21 @@ function todayTimeline(limit) {
     const kwMap = (w) => (S.kwzh && S.kwzh[String(w).toLowerCase()]) || "";
     const kwZh = (ev.kw || []).slice(0, 3).map(kwMap).filter(Boolean).slice(0, 2);
     const kwHTML = kwZh.map((x) => '<i class="nw-tag">' + esc(x) + "</i>").join("");
-    /* 分值算式：points = 强度基准 × 源权重 × 语调 × 措辞。式子放在分值悬停浮层里，
-       行内只留「风险 +7 分」，点上去能看见这 7 分是乘出来的、不是拍的。 */
+    /* 分值口径：points = 强度基准 × 源权重 × 语调 × 措辞。
+       浮层不再塞一段长句，改成一张结构化小卡：主数字 → 四个因子 → 每个因子当前落在哪一档 → 封顶脚注。
+       这里只把算式的原始数值打包成 JSON 交给浮层去排版，措辞与配色全在浮层里决定。 */
     const w = ev.weight, tw = ev.tone_w, hw = ev.hedge_w;
     const base = STR_PTS[ev.strength] != null ? STR_PTS[ev.strength]
       : (w && tw && hw ? Math.abs(ev.points || 0) / (w * tw * hw) : null);
     const n1 = (x) => (x == null ? "—" : String(Math.round(x * 100) / 100));
     const calc = (base != null && w != null)
-      ? (up ? "风险 +" : "利好 −") + pts + " 分 = 基准 " + n1(base) + " × 源权重 " + n1(w) +
-        "\n× 语调 " + n1(tw) + " × 措辞 " + n1(hw)
-      : "";
-    const calcNote = calc
-      ? "基准按强度五档（5→7 / 4→5 / 3→3.5 / 2→2 / 1→1）；源权重按交叉取证（官方源 1.2 / 多源 1.0 / 单源不入分）；" +
-        "情绪词偏多则语调减到 0.4，假设或回顾语气措辞减到 0.5 / 0.3；落到某国某一维时单日封顶 ±5、30 日封顶 ±12。"
+      ? encodeURIComponent(JSON.stringify({
+          up: !!up, pts: pts, base: Math.round(base * 100) / 100,
+          w: w, tw: tw == null ? 1 : tw, hw: hw == null ? 1 : hw,
+          st: ev.strength == null ? null : ev.strength,
+          dim: ev.dim || "", dn: ((DIM[ev.dim || ""] || {}).s) || "",
+          dc: PILL_COLOR[ev.dim || ""] || ""
+        }))
       : "";
     const tip = esc(ev.title || "");
     const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
@@ -1613,7 +1615,7 @@ function todayTimeline(limit) {
       (kwHTML ? '<span class="sep">·</span><span class="m1 nw-kw">' + kwHTML + "</span>" : "") +
       '<span class="sep">·</span><span class="m1 nw-dimw">' + dimHTML + "</span>" +
       '<span class="sep">·</span><span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + (calc ? " has-tip" : "") + '"' +
-      (calc ? ' data-tip="' + esc(calc + "\n" + calcNote) + '"' : "") + '>' +
+      (calc ? ' data-calc="' + calc + '"' : "") + '>' +
       (up ? "风险 +" : "利好 −") + pts + " 分</i></span></u></p></a>";
   };
   const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || []).slice(0, 10)
@@ -4382,9 +4384,56 @@ document.addEventListener("DOMContentLoaded", boot);
 
 /* 分值算式的浮层：时间轴容器与条目自身都带 overflow 裁切，浮层放在条目里永远会被切掉，
    所以另起一个 body 层的 #sc-tip，鼠标移到「风险 +7 分」上时按它的位置贴上去。
-   文本走 data-tip（第一行是乘式，第二行是口径说明），浮层只读不拦截点击。 */
+   v5.117 起浮层不是一段长句，而是一张算式卡：主数字 / 四个因子 / 每因子当前档位 / 封顶脚注，
+   颜色只用在「数字」和「当前档位」上，其余一律走中性色，保证一眼能读出重点。 */
 (function () {
   var tip = null;
+  var DIMC = { D1: "#F26050", D2: "#F0A030", D3: "#EFD04E", D4: "#40E0B0", D5: "#7CB8FF", D6: "#C9A6FF" };
+  var STR = { 5: "7", 4: "5", 3: "3.5", 2: "2", 1: "1" };
+
+  function num(x) { return x == null ? "—" : String(Math.round(x * 100) / 100); }
+  /* 每个因子落在哪一档：按实际乘数就近判定，不猜规则名 */
+  function bucketWeight(v) { return v >= 1.15 ? 1 : (v >= 0.9 ? 0 : 2); }
+  function bucketTone(v) { return v >= 0.9 ? 0 : 1; }
+  function bucketHedge(v) { return v >= 0.9 ? 0 : (v >= 0.4 ? 1 : 2); }
+
+  function chips(items, on, fmt) {
+    return items.map(function (it, i) {
+      return '<i class="sct-c' + (i === on ? " on" : "") + '">' + it + "</i>";
+    }).join("");
+  }
+
+  function build(p) {
+    var col = p.dc || DIMC[p.dim] || "#7CF7DB";
+    var sign = (p.up ? "+" : "−") + num(p.pts);
+    var f = function (lab, v) {
+      return '<span class="sct-f"><i>' + lab + "</i>" + num(v) + "</span>";
+    };
+    var strChips = Object.keys(STR).sort(function (a, b) { return b - a; }).map(function (k) {
+      var on = (p.st != null && String(p.st) === k);
+      return '<i class="sct-c' + (on ? " on" : "") + '">' + k + "→" + STR[k] + "</i>";
+    }).join("");
+    var row = function (lab, body) {
+      return '<div class="sct-r"><span class="sct-k">' + lab + "</span><div class=\"sct-v\">" + body + "</div></div>";
+    };
+    return '<div class="sct" style="--pc:' + col + '">' +
+      '<div class="sct-h"><span class="sct-t">' + (p.up ? "本条风险贡献" : "本条利好抵扣") + "</span>" +
+        (p.dim ? '<i class="nw-dim" style="--pc:' + col + '">' + p.dim + " " + (p.dn || "") + "</i>" : "") +
+      "</div>" +
+      '<div class="sct-sum"><b class="sct-num" style="color:' + (p.up ? "#FFD84A" : "#7CFDE6") + '">' + sign + "</b>" +
+        '<span class="sct-unit">分</span></div>' +
+      '<div class="sct-eq">' + f("基准", p.base) + '<i class="sct-x">×</i>' + f("源权重", p.w) +
+        '<i class="sct-x">×</i>' + f("语调", p.tw) + '<i class="sct-x">×</i>' + f("措辞", p.hw) + "</div>" +
+      '<div class="sct-rows">' +
+        row("基准", strChips) +
+        row("源权重", chips(["官方源 1.2", "多源 1.0", "单源 不入分"], bucketWeight(p.w))) +
+        row("语调", chips(["平稳 1.0", "情绪偏多 0.4"], bucketTone(p.tw))) +
+        row("措辞", chips(["陈述 1.0", "假设 0.5", "回顾 0.3"], bucketHedge(p.hw))) +
+      "</div>" +
+      '<div class="sct-foot">分值落到某国某一维时，单日封顶 ±5 分 · 30 日封顶 ±12 分</div>' +
+      "</div>";
+  }
+
   function ensure() {
     if (tip) return tip;
     tip = document.createElement("div");
@@ -4392,16 +4441,10 @@ document.addEventListener("DOMContentLoaded", boot);
     document.body.appendChild(tip);
     return tip;
   }
-  document.addEventListener("mouseover", function (e) {
-    var sc = e.target && e.target.closest ? e.target.closest(".sc.has-tip") : null;
-    if (!sc) return;
-    var text = sc.getAttribute("data-tip");
-    if (!text) return;
-    var el = ensure();
-    el.textContent = text;
-    el.style.display = "block";
+  function place(sc, el) {
+    var bw = Math.min(348, window.innerWidth - 16);
+    el.style.width = bw + "px";
     var r = sc.getBoundingClientRect();
-    var bw = 292;
     var left = Math.min(Math.max(8, r.right - bw), window.innerWidth - bw - 8);
     var h = el.offsetHeight;
     var top = r.top - h - 10;
@@ -4409,6 +4452,18 @@ document.addEventListener("DOMContentLoaded", boot);
     if (top + h > window.innerHeight - 8) top = Math.max(8, window.innerHeight - h - 8);
     el.style.left = left + "px";
     el.style.top = top + "px";
+  }
+  document.addEventListener("mouseover", function (e) {
+    var sc = e.target && e.target.closest ? e.target.closest(".sc.has-tip") : null;
+    if (!sc) return;
+    var raw = sc.getAttribute("data-calc");
+    if (!raw) return;
+    var p;
+    try { p = JSON.parse(decodeURIComponent(raw)); } catch (err) { return; }
+    var el = ensure();
+    el.innerHTML = build(p);
+    el.style.display = "block";
+    place(sc, el);
   });
   document.addEventListener("mouseout", function (e) {
     var sc = e.target && e.target.closest ? e.target.closest(".sc.has-tip") : null;
