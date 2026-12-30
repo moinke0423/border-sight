@@ -2940,7 +2940,25 @@ body { display: flex; flex-direction: column; }
 #sc-tip .sct-x { font-style: normal; color: #5E7A76; font-size: 12px; padding: 0 9px 2px; }
 #sc-tip .sct-rows { display: flex; flex-direction: column; gap: 5px; }
 #sc-tip .sct-r { display: flex; align-items: flex-start; gap: 8px; }
-#sc-tip .sct-k { flex: 0 0 72px; font-size: 11px; color: #9FB6C4; padding-top: 3px; letter-spacing: .3px; white-space: nowrap; }
+/* 每行左侧两行小字：第一行是口径名，第二行是它「管什么」，让第一次看的人知道这列是什么 */
+#sc-tip .sct-k { flex: 0 0 96px; display: flex; flex-direction: column; gap: 1px; padding-top: 2px; }
+#sc-tip .sct-k b { font-weight: 600; font-size: 11px; color: #B7CEC9; letter-spacing: .2px; white-space: nowrap; }
+#sc-tip .sct-k i { font-style: normal; font-size: 9px; color: #6F8C88; letter-spacing: .2px; white-space: nowrap; }
+/* 算式块：五个格子（基准 → 三个系数 → 计入），每格带标题，读起来是一句话而不是一串数字 */
+#sc-tip .sct-eq2 {
+  margin: 0 0 11px; padding: 9px 12px 8px; border-radius: 9px;
+  background: rgba(63, 211, 198, .06); border: 1px solid rgba(63, 211, 198, .18);
+}
+#sc-tip .eq-cap { display: block; font-size: 9.5px; color: #8FA9A4; letter-spacing: .4px; margin-bottom: 6px; }
+#sc-tip .eq-line { display: flex; align-items: flex-end; gap: 8px; flex-wrap: nowrap; }
+#sc-tip .eq-c { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+#sc-tip .eq-c i { font-style: normal; font-size: 9.5px; color: #7E9A96; letter-spacing: .2px; white-space: nowrap; }
+#sc-tip .eq-c b {
+  font-family: var(--mono); font-size: 14px; font-weight: 700; color: #EAF9FD;
+  font-variant-numeric: tabular-nums; line-height: 1.2;
+}
+#sc-tip .eq-c.res b { color: var(--pc); }
+#sc-tip .eq-line em { font-style: normal; color: #5E7A76; font-size: 11px; padding-bottom: 3px; }
 #sc-tip .sct-v { display: flex; flex-wrap: wrap; gap: 5px; }
 /* 档位胶囊：未选中是刻度（灰、无底），选中才是本条的取值（维度色描边＋底色） */
 #sc-tip .sct-c {

@@ -1098,7 +1098,11 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
         "decay": e.get("decay"), "tone_w": e.get("tone_w"), "hedge_w": e.get("hedge_w"),
         "n_domains": e["n_domains"], "n_countries": e["n_countries"],
         "gate": e["gate"], "verified": e["verified"],
-    } for e in events if e.get("first_seen") == today][:40]
+    } for e in events if e.get("first_seen") == today]
+    # 入库即按事件日倒序（同日再按分值降序）：页面左列的时间与数组顺序必须同源，
+    # 否则会出现「12.29 排在 12.28 下面」。前端也会再排一次，但数据本身就要是排好的。
+    news_today.sort(key=lambda e: (str(e.get("day") or ""), abs(float(e.get("points") or 0))), reverse=True)
+    news_today = news_today[:40]
     ch["news"] = news_today
     ch["news_as_of"] = today
     scored = [r["score"] for r in snap.get("countries", []) if r.get("score") is not None]

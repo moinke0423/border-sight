@@ -782,6 +782,12 @@ body.rep-dark .bt{background:rgba(255,255,255,.10)}
 .pfoot{margin-top:3mm;padding-top:1.4mm;border-top:1px solid var(--line);font-size:7.6pt;color:var(--mut);text-align:right;letter-spacing:.2px}
 .end{text-align:center;color:var(--mut);margin-top:8mm;font-size:9.6pt}
 @media print{.pfoot{color:#8d9491}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* 深色版只在屏幕上看；一旦进打印（含浏览器 Ctrl+P 直接打深色底稿），整份退回白纸黑字，
+     免得整页底色被印成黑块、正文糊成一片 */
+  body.rep-dark{--bg:#ffffff;--ink:#12211f;--mut:#5d6f6b;--line:rgba(18,33,31,.16);--soft:#f6faf8;--acc:#0f9c86;
+    background:#fff;color:#12211f}
+  body.rep-dark .pg{background:#fff;box-shadow:none}
+  body.rep-dark .pg .fx,body.rep-dark .pg svg{background:#fff}
   body.rep-print .pg{box-shadow:none}
   body.rep-print .pg.cover .pfoot{display:none}
   body.rep-print .pg{overflow:hidden}

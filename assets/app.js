@@ -1637,9 +1637,21 @@ function todayTimeline(limit) {
       '<span class="en">' + esc(ev.title || "") + "</span>" +
       '<u class="mt">' + mparts.join('<span class="sep">·</span>') + "</u></p></a>";
   };
-  const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || []).slice(0, 10)
-    .map((ev) => ({ news: ev, sk: String(ev.day || "").replace(/\./g, "-") }));
-  rows.unshift(...nwRows);
+  /* 新闻也进同一条轴，但不许整段压在法条上面：并进来以后一律按左列日期（sk）由新到旧重排，
+     同日里法条在前、新闻在后。左列写的是 MM.DD，所以排序键也必须与它同源，不能各排各的。 */
+  const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || [])
+    .map((ev) => ({ news: ev, sk: String(ev.day || "").replace(/\./g, "-").slice(0, 10) }))
+    .filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.sk))
+    .sort((a, b) => (a.sk < b.sk ? 1 : a.sk > b.sk ? -1 : 0))
+    .slice(0, 10);
+  rows.push(...nwRows);
+  rows.sort((a, b) => {
+    if (!a.sk && !b.sk) return 0;
+    if (!a.sk) return 1;
+    if (!b.sk) return -1;
+    if (a.sk !== b.sk) return a.sk < b.sk ? 1 : -1;
+    return (a.news ? 1 : 0) - (b.news ? 1 : 0);
+  });
 
   const row = (it, d) => {
     if (it.news) return nwRow(it.news, d);
@@ -4572,44 +4584,61 @@ document.addEventListener("DOMContentLoaded", boot);
     }).join("");
   }
 
+  /* 档位 → 看得懂的说法。企业家第一次看这张卡，要先明白「这条新闻为什么值这个分」，
+     所以每个口径都写清主语与含义，不用 5→7 这种只有内部人认识的刻度。 */
+  var ST_TXT = { 5: "禁限与清单", 4: "许可与认证", 3: "申报与程序", 2: "披露与提示", 1: "参考与建议" };
+  var ST_PTS = { 5: 7, 4: 5, 3: 3.5, 2: 2, 1: 1 };
+  var SRC_TXT = ["官方原文", "多家一致", "单一来源"];
+  var TONE_TXT = ["事实陈述", "情绪化表述"];
+  var HEDGE_TXT = ["已发生", "计划中", "回溯复盘"];
+
   function build(p) {
     var col = p.dc || DIMC[p.dim] || "#7CF7DB";
     var sign = (p.up ? "+" : "−") + num(p.pts);
-    var f = function (lab, v) {
-      return '<span class="sct-f"><i>' + lab + "</i>" + num(v) + "</span>";
-    };
-    /* 事件性质按「这件事要企业做什么」命名，不写 5→7 这种只有内部人看得懂的刻度 */
-    var STR_NAME = {
-      5: ["禁限与清单", "7"], 4: ["许可与认证", "5"], 3: ["申报与程序", "3.5"],
-      2: ["披露与提示", "2"], 1: ["参考与建议", "1"]
-    };
-    var strChips = ["5", "4", "3", "2", "1"].map(function (k) {
-      var on = (p.st != null && String(p.st) === k);
-      return '<i class="sct-c' + (on ? " on" : "") + '">' + STR_NAME[k][0] + " " + STR_NAME[k][1] + "</i>";
-    }).join("");
-    var row = function (lab, body) {
-      return '<div class="sct-r"><span class="sct-k">' + lab + "</span><div class=\"sct-v\">" + body + "</div></div>";
-    };
+    var iw = bucketWeight(p.w), it = bucketTone(p.tw), ih = bucketHedge(p.hw);
     var dimTxt = p.dim ? (p.dim + " " + (p.dn || "")) : "该维度";
-    var lead = "这条按 <b>" + sign + " 分</b>计入 " + dimTxt + "。事件性质定基准，" +
-      "来源、表述强度与表述确定性再按实际档位折算；三项都足额时即为基准分。";
+    var stTxt = ST_TXT[p.st] || "待定";
+    var stNum = ST_PTS[p.st] != null ? ST_PTS[p.st] : p.base;
+    /* 结论句：主语是「这条新闻」，把四个口径各自取在哪一档一次说全，不再用「落到」这类虚动词 */
+    var lead = "这条新闻计入 " + dimTxt + "：事件性质为「" + stTxt + "」，基准 " + num(stNum) + " 分；" +
+      "来源可信度取「" + SRC_TXT[iw] + "」、新闻表述强度取「" + TONE_TXT[it] + "」、新闻表述确定性取「" +
+      HEDGE_TXT[ih] + "」，三项系数依次为 " + num(p.w) + "、" + num(p.tw == null ? 1 : p.tw) + "、" +
+      num(p.hw == null ? 1 : p.hw) + "，折合 " + sign + " 分。";
+    var fa = function (cap, v, on) {
+      return '<span class="eq-c' + (on ? " on" : "") + '"><i>' + cap + "</i><b>" + num(v) + "</b></span>";
+    };
+    var eq = '<div class="sct-eq2"><span class="eq-cap">这 ' + sign + ' 分怎么算</span>' +
+      '<div class="eq-line">' + fa("事件基准分", p.base) + '<em>×</em>' + fa("来源系数", p.w) +
+      '<em>×</em>' + fa("强度系数", p.tw == null ? 1 : p.tw) + '<em>×</em>' +
+      fa("确定性系数", p.hw == null ? 1 : p.hw) + '<em>=</em>' +
+      '<span class="eq-c res"><i>计入</i><b>' + sign + "</b></span></div></div>";
+    var row = function (lab, sub, body) {
+      return '<div class="sct-r"><span class="sct-k"><b>' + lab + "</b><i>" + sub + "</i></span>" +
+        '<div class="sct-v">' + body + "</div></div>";
+    };
+    var chip = function (items, on) {
+      return items.map(function (txt, i) {
+        return '<i class="sct-c' + (i === on ? " on" : "") + '">' + txt + "</i>";
+      }).join("");
+    };
+    var strChips = [5, 4, 3, 2, 1].map(function (k) {
+      return '<i class="sct-c' + (p.st != null && +p.st === k ? " on" : "") + '">' + ST_TXT[k] + " " + ST_PTS[k] + "</i>";
+    }).join("");
     return '<div class="sct" style="--pc:' + col + '">' +
-      '<div class="sct-h"><span class="sct-t">' + (p.up ? "本条风险贡献" : "本条利好抵扣") + "</span>" +
+      '<div class="sct-h"><span class="sct-t">本条风险贡献</span>' +
         (p.dim ? '<i class="nw-dim" style="--pc:' + col + '">' + p.dim + " " + (p.dn || "") + "</i>" : "") +
       "</div>" +
       '<div class="sct-sum"><b class="sct-num" style="color:' + (p.up ? "#FFD84A" : "#7CFDE6") + '">' + sign + "</b>" +
         '<span class="sct-unit">分</span></div>' +
-      '<p class="sct-lead">' + lead + "</p>" +
-      '<div class="sct-eq">' + f("性质", p.base) + '<i class="sct-x">×</i>' + f("来源", p.w) +
-        '<i class="sct-x">×</i>' + f("强度", p.tw) + '<i class="sct-x">×</i>' + f("确定性", p.hw) + "</div>" +
+      '<p class="sct-lead">' + lead + "</p>" + eq +
       '<div class="sct-rows">' +
-        row("事件性质", strChips) +
-        row("来源可信度", chips(["官方原文 1.2", "多家一致 1.0", "单一来源 不计分"], bucketWeight(p.w))) +
-        row("表述强度", chips(["事实陈述 1.0", "情绪化 0.4"], bucketTone(p.tw))) +
-        row("表述确定性", chips(["已发生 1.0", "计划中 0.5", "回溯复盘 0.3"], bucketHedge(p.hw))) +
+        row("事件性质", "决定基准分", strChips) +
+        row("来源可信度", "官方原文最高", chip(["官方原文 1.2", "多家一致 1.0", "单一来源 不计分"], iw)) +
+        row("新闻表述强度", "事实陈述最高", chip(["事实陈述 1.0", "情绪化 0.4"], it)) +
+        row("新闻表述确定性", "已发生最高", chip(["已发生 1.0", "计划中 0.5", "回溯复盘 0.3"], ih)) +
       "</div>" +
-      '<div class="sct-foot">同一件事只计一次：落到某一国家某一维时，单日最多 ±5 分，30 日累计最多 ±12 分。' +
-      "分数越高，表示这件事对当天风险判断的影响越大，不等于一定违规。</div>" +
+      '<div class="sct-foot">同一件事只计一次：同一个国家、同一个维度，单日累计最多 ±5 分，30 日最多 ±12 分。' +
+      "分数越高，说明这条新闻对当天风险判断的影响越大，不代表企业一定违规。</div>" +
       "</div>";
   }
 
@@ -4647,6 +4676,5 @@ document.addEventListener("DOMContentLoaded", boot);
   document.addEventListener("mouseout", function (e) {
     var sc = e.target && e.target.closest ? e.target.closest(".sc.has-tip") : null;
     if (sc && tip) tip.style.display = "none";
-  });
-})();
+  });})();
 
