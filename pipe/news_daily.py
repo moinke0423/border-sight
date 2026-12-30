@@ -181,7 +181,10 @@ def norm_article(a):
     title = re.sub(r"<[^>]+>", "", a.get("title") or "").strip()
     if len(title) < 8:
         return None
-    dom = root_domain(url)
+    # 信源标识优先用上游给的（RSS 的媒体名），没有再退回链接域。
+    # 早先这里无条件用链接重新算域，把 RSS 解析出的媒体名冲掉、
+    # 全部变成 news.google.com，导致多源交叉与白名单永远判不中（2026-12-30 实测 350 簇 0 过闸）。
+    dom = (a.get("domain") or "").strip() or root_domain(url)
     return {
         "url": url,
         "title": title,
