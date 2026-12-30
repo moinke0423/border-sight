@@ -285,6 +285,12 @@ def match_families(text_low, rules):
     """返回 [(family, note)]。note 记录被哪一条排除掉，便于追溯。"""
     packs = rules["industry_packs"]
     out = []
+    # 题材硬排除：体育赛事的 pitch invasion、减肥药、荐股、司法考试这类稿子
+    # 字面上会撞到 invasion / import ban / semiconductor equipment，
+    # 但它们根本不描述贸易政策事件，必须在族匹配之前整条剔掉。
+    for w in rules.get("off_topic_title", []):
+        if word_hit(w.lower(), text_low):
+            return []
     for f in rules["families"]:
         trig = None
         for w in f.get("trigger_any", []):
