@@ -1097,9 +1097,11 @@ function effMeta(cnt, chg, weekN) {
     const d = String((r.auto ? r.distributed : (r.effective_from || r.distributed)) || "").slice(0, 10);
     return d && d >= from && d <= TODAY;
   }).length;
+  const newsN = ((S.snap && S.snap.changes && S.snap.changes.news) || []).length;
   return '<div class="eff-meta"><span class="ef-dot"></span><span>抓取 <b>' + esc(day) + " " + esc(at) +
-    '</b> · 本周新增 <b class="ef-num" id="effWeek">' + week + "</b></span>" +
-    '<span class="eff-note-inline">黄色分数为该法条的合规负担强度</span></div>';
+    '</b> · 本周新增 <b class="ef-num" id="effWeek">' + week + "</b>" +
+    (newsN ? ' · 新闻 <b class="ef-nw">' + newsN + "</b> 条" : "") + "</span>" +
+    '<span class="eff-note-inline">金色为该法条的合规负担强度，青色为新闻事件异动</span></div>';
 }
 
 /* 联邦公报当日线索：只做展示，明写「未计入算分」 */
@@ -1274,8 +1276,8 @@ function renderOverview() {
             '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
         '</div>' +
       '</div>' +
-      '<div class="card ov-side"><div class="card-h"><b>最近生效</b><span>EFFECTIVE</span><span class="sp"></span>' +
-        '<span class="eff-hint">点击法条跳转原文</span></div>' +
+      '<div class="card ov-side"><div class="card-h"><b>最新异动</b><span>MOVES</span><span class="sp"></span>' +
+        '<span class="eff-hint">法条暖金 · 新闻薄荷青 · 点击跳原文</span></div>' +
         effMeta(cnt, chg, moves) +
         '<div class="tl" id="effList"></div>' +
       '</div>' +
@@ -1520,7 +1522,35 @@ function todayTimeline(limit) {
     return a.sk < b.sk ? 1 : a.sk > b.sk ? -1 : 0;
   });
 
+  /* 新闻异动：与法条同一条时间轴，但用另一套颜色（薄荷青）与另一类标签。
+     只收 snapshot.changes.news —— 那些过了 G2 闸（≥2 国独立源交叉，或有官方源背书）的事件；
+     单源事件留在后端观察池，不上首屏，避免一条未经证实的报道就改分数。 */
+  const nwRow = (ev, d) => {
+    const dstr = String(ev.day || "").replace(/\./g, "-");
+    const t = dstr ? dstr.slice(5, 7) + "." + dstr.slice(8, 10) : "—";
+    const up = (ev.direction || 0) > 0;
+    const pts = Math.abs(ev.points || 0).toFixed(1).replace(/\.0$/, "");
+    const tags = ((ev.tags || []).map((x, i) => '<i class="nw-tag' + (i ? " dim" : "") + '">' + esc(x) + "</i>").join(""));
+    const verify = (ev.n_countries || 0) + " 国 " + (ev.n_domains || 0) + " 源交叉";
+    const tip = esc(ev.title || "");
+    const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
+    return '<a class="tl-i tl-nw"' + ad + ' href="' + esc(ev.url || "#") + '" target="_blank" rel="noopener" title="' + tip + '">' +
+      '<span class="tl-l"><time>' + esc(t) + "</time><em>新闻</em></span><p>" +
+      '<b title="' + tip + '">' + esc(ev.title || "") + "</b>" +
+      '<i class="rl-tag nw">原文 ↗</i>' +
+      '<span class="en">' + tags + "</span>" +
+      '<u class="mt"><span class="m0">' + esc(dstr ? dstr.slice(5, 7) + "." + dstr.slice(8, 10) + " 发布" : "") + "</span>" +
+      '<span class="sep">·</span><span class="m1">' + esc(((DIM[ev.dim] || {}).n) || ev.dim || "") + "</span>" +
+      '<span class="sep">·</span><span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + '">' +
+      (up ? "风险 +" : "利好 -") + pts + " 分</i></span>" +
+      '<span class="sep">·</span><span class="m1">' + esc(verify) + "</span></u></p></a>";
+  };
+  const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || []).slice(0, 10)
+    .map((ev) => ({ news: ev, sk: String(ev.day || "").replace(/\./g, "-") }));
+  rows.unshift(...nwRows);
+
   const row = (it, d) => {
+    if (it.news) return nwRow(it.news, d);
     const r = it.r;
     const eif = String(r.effective_from || "").slice(0, 10);
     const dist = String(r.distributed || "").slice(0, 10);

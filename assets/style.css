@@ -2731,3 +2731,40 @@ b, strong { font-weight: 600; }
   .ch-flag .flag { animation: none; opacity: 1; transform: none; }
   .dt-bar > i { transition: none; }
 }
+
+/* ── 新闻异动（v5.82）：与法条共用同一条时间轴，颜色与标签区分 ──
+   法条走暖金 #C9A227，新闻走薄荷青 #3FD3C6；左侧竖条与标签块都不与法条混色。 */
+.tl-i.tl-nw {
+  text-decoration: none;
+  color: inherit;
+  border-radius: 7px;
+  padding: 5px 0 6px 8px;
+  border-left: 2px solid rgba(63, 211, 198, .55);
+  transition: background .16s, border-color .16s;
+}
+.tl-i.tl-nw:hover { background: rgba(63, 211, 198, .07); border-left-color: #3FD3C6; }
+.tl-i.tl-nw > .tl-l em { color: #3FD3C6; text-shadow: 0 0 8px rgba(63, 211, 198, .45); }
+.tl-i.tl-nw > p b { color: #D8FBF4; }
+.tl-i.tl-nw > p .rl-tag.nw { color: #3FD3C6; border-color: rgba(63, 211, 198, .38); }
+.tl-i.tl-nw > p .mt .sc.nw-up { color: #FF9B6A; }
+.tl-i.tl-nw > p .mt .sc.nw-down { color: #3FD3C6; }
+.nw-tag {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 1px 7px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #062B26;
+  background: linear-gradient(180deg, #9BFBE7, #3FD3C6);
+  box-shadow: 0 0 10px rgba(63, 211, 198, .28);
+}
+.nw-tag.dim {
+  color: #6FE6D6;
+  background: rgba(63, 211, 198, .1);
+  border: 1px solid rgba(63, 211, 198, .32);
+  box-shadow: none;
+}
+.eff-meta .ef-nw { color: #3FD3C6; font-size: 12px; text-shadow: 0 0 10px rgba(63, 211, 198, .45); }

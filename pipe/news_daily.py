@@ -45,19 +45,15 @@ UA = "Mozilla/5.0 (compatible; BorderSight-News/1.0)"
 # OR 必须大写、短语用双引号，这是 GDELT 的语法要求。
 QUERIES = [
     ("trade", '(tariff OR "import duty" OR "customs duty" OR "anti-dumping" OR "countervailing duty")'),
-    ("trade", '("free trade" OR "tariff cut" OR "trade deal" OR "trade agreement" OR "customs union")'),
-    ("export", '("export control" OR "export ban" OR "entity list" OR "dual-use" OR "export restriction")'),
-    ("export", '("export licence" OR "export license" OR "licensing requirement" OR "end-user" OR "catch-all")'),
+    ("trade", '("free trade" OR "tariff cut" OR "trade deal" OR "customs union")'),
+    ("export", '("export control" OR "export ban" OR "entity list" OR "dual-use" OR "export restriction" OR "licensing requirement")'),
     ("critical", '(gallium OR germanium OR "rare earth" OR graphite OR antimony OR "critical minerals")'),
-    ("geo", '(airstrike OR "military strike" OR invasion OR "airspace closed" OR "no-fly zone" OR mobilization)'),
-    ("geo", '(sanctions OR "asset freeze" OR OFAC OR embargo OR "export embargo")'),
-    ("geo", '(coup OR "martial law" OR "state of emergency" OR nationalization OR expropriation OR "border closure")'),
-    ("logistics", '("Red Sea" OR "Suez Canal" OR "port congestion" OR "freight rate" OR "shipping disruption")'),
-    ("logistics", '("container shortage" OR "port strike" OR "customs strike" OR "air cargo" OR "flight suspension")'),
-    ("legal", '("product recall" OR "product liability" OR "class action" OR "contract dispute" OR "arbitration award")'),
-    ("legal", '("type approval" OR "conformity assessment" OR "certification required" OR "safety standard" OR "market surveillance")'),
+    ("geo", '(airstrike OR "military strike" OR invasion OR "airspace closed" OR "no-fly zone")'),
+    ("geo", '(sanctions OR "asset freeze" OR OFAC OR embargo OR coup OR "martial law" OR nationalization)'),
+    ("logistics", '("Red Sea" OR "Suez Canal" OR "port congestion" OR "freight rate" OR "shipping disruption" OR "port strike")'),
+    ("legal", '("product recall" OR "product liability" OR "class action" OR "contract dispute" OR "type approval" OR "conformity assessment")'),
     ("finance", '("capital control" OR "foreign exchange" OR "currency crisis" OR "payment blocked" OR "bank sanctions")'),
-    ("industry", '(semiconductor OR "chip shortage" OR "supply chain" OR electronics OR smartphone OR battery)'),
+    ("industry", '(semiconductor OR "chip shortage" OR "supply chain" OR smartphone OR battery)'),
 ]
 
 OFFICIAL_HINT = (".gov", "gov.", "government", "ministry", "customs", "europa.eu", "wto.org",
@@ -301,7 +297,7 @@ def decay_factor(event_type, age_days, opts):
 
 # ---------------------------------------------------------------- L0 抓取
 
-def fetch_query(sess, q, timespan="2d", maxrecords=250, tries=3, verbose=False):
+def fetch_query(sess, q, timespan="2d", maxrecords=250, tries=2, verbose=False):
     params = {"query": q, "mode": "artlist", "maxrecords": str(maxrecords),
               "format": "json", "timespan": timespan, "sort": "datedesc"}
     last = ""
@@ -310,11 +306,11 @@ def fetch_query(sess, q, timespan="2d", maxrecords=250, tries=3, verbose=False):
             r = sess.get(GDELT, params=params, timeout=50, headers={"User-Agent": UA})
         except Exception as e:
             last = "异常 %s" % e
-            time.sleep(8)
+            time.sleep(5)
             continue
         if r.status_code == 429:
             last = "429 限流"
-            time.sleep(40 + 20 * i)
+            time.sleep(28 + 18 * i)
             continue
         if r.status_code != 200:
             last = "HTTP %d" % r.status_code
@@ -352,7 +348,15 @@ def collect(rules, names, sample_dir=None, verbose=True):
 
     import requests
     sess = requests.Session()
+    # 整个新闻段最多花 12 分钟：接口一旦持续限流，宁可本轮只拿到几条，
+    # 也不能把 40 分钟的日更预算吃光、让法条主链路因超时整轮失败
+    t0 = time.time()
+    budget = 720
     for label, q in QUERIES:
+        if time.time() - t0 > budget:
+            report["queries"].append({"label": label, "q": q, "n": 0, "err": "时间预算耗尽，本轮跳过"})
+            report["fail"] += 1
+            continue
         got, err = fetch_query(sess, q, timespan="2d", maxrecords=250, verbose=verbose)
         report["queries"].append({"label": label, "q": q, "n": len(got), "err": err})
         if got:
