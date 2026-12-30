@@ -5,17 +5,69 @@
   "counts": {
     "today": 493,
     "prev": 493,
-    "added": 0,
+    "added": 4,
     "added_parsed": 0,
-    "added_ext": 0,
+    "added_ext": 4,
     "removed": 0,
     "changed": 0,
     "stale": 0
   },
-  "by_src": {},
+  "by_src": {
+    "联邦公报新发现": 4
+  },
   "stale_src": [],
-  "added": [],
-  "added_ext": [],
+  "added": [
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-techno",
+      "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional"
+    },
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-",
+      "title": "联邦公报新规 · 运输部 · 49 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-adjust-annual-report-deadlines"
+    },
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-polici",
+      "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-policies-for-modern-communications"
+    },
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emerg",
+      "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emergency-information-and-apparatus-requirements-for-emergency-information-and-video"
+    }
+  ],
+  "added_ext": [
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-techno",
+      "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional"
+    },
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-",
+      "title": "联邦公报新规 · 运输部 · 49 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-adjust-annual-report-deadlines"
+    },
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-polici",
+      "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-policies-for-modern-communications"
+    },
+    {
+      "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emerg",
+      "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+      "src": "联邦公报新发现",
+      "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emergency-information-and-apparatus-requirements-for-emergency-information-and-video"
+    }
+  ],
   "removed": [],
   "stale": [],
   "changed": []

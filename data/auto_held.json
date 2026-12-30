@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-30T10:55:34+0800",
- "count": 269,
+ "generated_at": "2026-12-30T15:30:32+0800",
+ "count": 273,
  "items": [
   {
    "day": "2026-12-27",
@@ -452,122 +452,45 @@
   },
   {
    "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
-   "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
+   "src": "DE_BGBl",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/435/VO.html",
+   "title": "Erste Anordnung zur Änderung der Anordnung des Bundesministeriums für Digitales und Verkehr zur Übertragung von Zuständigkeiten in Angelegenheiten der Beihilfe auf die Postbeamtenkrankenkasse",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "DE_BGBl",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/434/VO.html",
+   "title": "Vierte Verordnung zur Änderung der Steueroasen-Abwehrverordnung",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "DE_BGBl",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/433/VO.html",
+   "title": "Gesetz für Bürokratierückbau im Bereich des Bundesministeriums für Landwirtschaft, Ernährung und Heimat sowie in weiteren Bereichen",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "DE_BGBl",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/432/VO.html",
+   "title": "Gesetz für mehr Gerechtigkeit durch die Stärkung der Zollverwaltung und die Bekämpfung der Finanzkriminalität",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8680785",
+   "title": "On introducing amendments and additions to certain decisions of the Government of the Republic of Uzbekistan",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8680785?type=doc",
+   "title": "(无标题)",
    "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02025R0202-20270101",
-   "title": "Council Regulation (EU) 2025/202 of 30 January 2025 fixing for 2025 and 2026 the fishing opportunities for certain fish stocks, applicable in Union waters and, for Union fishing vessels, in certain non-Union waters, and ",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02025R2347-20261216",
-   "title": "Commission Implementing Regulation (EU) 2025/2347 of 21 November 2025 on the fees and charges levied by the European Union Aviation Safety Agency, and repealing Implementing Regulation (EU) 2019/2153",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02011R0010-20261118",
-   "title": "Commission Regulation (EU) No 10/2011 of 14 January 2011 on plastic materials and articles intended to come into contact with food (Text with EEA relevance)",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02012D0119-20261120",
-   "title": "Commission Implementing Decision of 10 February 2012 laying down rules concerning guidance on the collection of data and on the drawing up of BAT reference documents and on their quality assurance referred to in Directiv",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014R0909-20271011",
-   "title": "Regulation (EU) No 909/2014 of the European Parliament and of the Council of 23 July 2014 on improving securities settlement in the European Union and on central securities depositories and amending Directives 98/26/EC a",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02019R0452-20261207",
-   "title": "Regulation (EU) 2019/452 of the European Parliament and of the Council of 19 March 2019 establishing a framework for the screening of foreign direct investments into the Union",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02015R1998-20261112",
-   "title": "Commission Implementing Regulation (EU) 2015/1998 of 5 November 2015 laying down detailed measures for the implementation of the common basic standards on aviation security (Text with EEA relevance)",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02022D0911-20261114",
-   "title": "Decision (EU) 2022/911 of the European Central Bank of 19 April 2022 concerning the terms and conditions of TARGET-ECB and repealing Decision ECB/2007/7 (ECB/2022/22)",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02023D0740-20280314",
-   "title": "Commission Implementing Decision (EU) 2023/740 of 4 April 2023 on harmonised standards for toys drafted in support of Directive 2009/48/EC of the European Parliament and of the Council",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D1641-20261105",
-   "title": "Council Implementing Decision (EU) 2024/1641 of 24 May 2024 authorising Romania to apply special measures derogating from Article 26(1), point (a), and Article 168 of Directive 2006/112/EC on the common system of value a",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02023R1542-20261111",
-   "title": "Regulation (EU) 2023/1542 of the European Parliament and of the Council of 12 July 2023 concerning batteries and waste batteries, amending Directive 2008/98/EC and Regulation (EU) 2019/1020 and repealing Directive 2006/6",
-   "reason": "no_duty:未检出明确企业义务"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D2207-20261113",
-   "title": "Commission Implementing Decision (EU) 2024/2207 of 29 August 2024 concerning certain emergency measures relating to sheep pox and goat pox in Greece (notified under document C(2024) 6222) (Only the Greek text is authenti",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02009L0065-20270416",
-   "title": "Directive 2009/65/EC of the European Parliament and of the Council of 13 July 2009 on the coordination of laws, regulations and administrative provisions relating to undertakings for collective investment in transferable",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02018D0485-20261104",
-   "title": "Council Implementing Decision (EU) 2018/485 of 19 March 2018 authorising Denmark to apply a special measure derogating from Article 75 of Directive 2006/112/EC on the common system of value added tax",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021R0404-20261221",
-   "title": "Commission Implementing Regulation (EU) 2021/404 of 24 March 2021 laying down the lists of third countries, territories or zones thereof from which the entry into the Union of animals, germinal products and products of a",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
-   "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
-   "reason": "out_of_scope:命中硬排除题材"
   },
   {
    "day": "2026-12-30",
@@ -747,8 +670,8 @@
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D2840-20261109",
-   "title": "Council Decision (CFSP) 2024/2840 of 5 November 2024 on an assistance measure under the European Peace Facility to strengthen the capacities of the Navy of the Republic of the Congo in the framework of the Yaoundé Archit",
+   "url": "https://publications.europa.eu/resource/celex/02014R0806-20270130",
+   "title": "Regulation (EU) No 806/2014 of the European Parliament and of the Council of 15 July 2014 establishing uniform rules and a uniform procedure for the resolution of credit institutions and certain investment firms in the f",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
@@ -761,8 +684,8 @@
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014R0806-20270130",
-   "title": "Regulation (EU) No 806/2014 of the European Parliament and of the Council of 15 July 2014 establishing uniform rules and a uniform procedure for the resolution of credit institutions and certain investment firms in the f",
+   "url": "https://publications.europa.eu/resource/celex/02021D1143-20261123",
+   "title": "Council Decision (CFSP) 2021/1143 of 12 July 2021 European Union Military Assistance Mission in Mozambique (EUMAM Mozambique)",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
@@ -775,8 +698,8 @@
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021D1143-20261123",
-   "title": "Council Decision (CFSP) 2021/1143 of 12 July 2021 European Union Military Assistance Mission in Mozambique (EUMAM Mozambique)",
+   "url": "https://publications.europa.eu/resource/celex/02024D2840-20261109",
+   "title": "Council Decision (CFSP) 2024/2840 of 5 November 2024 on an assistance measure under the European Peace Facility to strengthen the capacities of the Navy of the Republic of the Congo in the framework of the Yaoundé Archit",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
@@ -785,13 +708,6 @@
    "url": "https://publications.europa.eu/resource/celex/02022R0123-20281224",
    "title": "Regulation (EU) 2022/123 of the European Parliament and of the Council of 25 January 2022 on a reinforced role for the European Medicines Agency in crisis preparedness and management for medicinal products and medical de",
    "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02025R1155-20261112",
-   "title": "Commission Delegated Regulation (EU) 2025/1155 of 12 June 2025 supplementing Regulation (EU) No 600/2014 of the European Parliament and of the Council with regard to regulatory technical standards specifying the input an",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
    "day": "2026-12-30",
@@ -810,9 +726,9 @@
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02010L0063-20261204",
-   "title": "Directive 2010/63/EU of the European Parliament and of the Council of 22 September 2010 on the protection of animals used for scientific purposes (Text with EEA relevance)",
-   "reason": "out_of_scope:命中硬排除题材"
+   "url": "https://publications.europa.eu/resource/celex/02025R1155-20261112",
+   "title": "Commission Delegated Regulation (EU) 2025/1155 of 12 June 2025 supplementing Regulation (EU) No 600/2014 of the European Parliament and of the Council with regard to regulatory technical standards specifying the input an",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
    "day": "2026-12-30",
@@ -831,13 +747,6 @@
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02020R0194-20270101",
-   "title": "Commission Implementing Regulation (EU) 2020/194 of 12 February 2020 laying down detailed rules for the application of Council Regulation (EU) No 904/2010 as regards the special schemes for taxable persons supplying serv",
-   "reason": "no_dim:未检出六维证据"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02005R1183-20261028",
    "title": "Council Regulation (EC) No 1183/2005 of 18 July 2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
@@ -845,16 +754,23 @@
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02020R1998-20261203",
-   "title": "Council Regulation (EU) 2020/1998 of 7 December 2020 concerning restrictive measures against serious human rights violations and abuses",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+   "url": "https://publications.europa.eu/resource/celex/02020R0194-20270101",
+   "title": "Commission Implementing Regulation (EU) 2020/194 of 12 February 2020 laying down detailed rules for the application of Council Regulation (EU) No 904/2010 as regards the special schemes for taxable persons supplying serv",
+   "reason": "no_dim:未检出六维证据"
   },
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02025L2205-20291126",
-   "title": "Directive (EU) 2025/2205 of the European Parliament and of the Council of 22 October 2025 on driving licences, amending Regulation (EU) 2018/1724 of the European Parliament and of the Council and Directive (EU) 2022/2561",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+   "url": "https://publications.europa.eu/resource/celex/02010L0063-20261204",
+   "title": "Directive 2010/63/EU of the European Parliament and of the Council of 22 September 2010 on the protection of animals used for scientific purposes (Text with EEA relevance)",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02020R1998-20261203",
+   "title": "Council Regulation (EU) 2020/1998 of 7 December 2020 concerning restrictive measures against serious human rights violations and abuses",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
   },
   {
    "day": "2026-12-30",
@@ -880,8 +796,134 @@
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025L2205-20291126",
+   "title": "Directive (EU) 2025/2205 of the European Parliament and of the Council of 22 October 2025 on driving licences, amending Regulation (EU) 2018/1724 of the European Parliament and of the Council and Directive (EU) 2022/2561",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
+   "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025R0202-20270101",
+   "title": "Council Regulation (EU) 2025/202 of 30 January 2025 fixing for 2025 and 2026 the fishing opportunities for certain fish stocks, applicable in Union waters and, for Union fishing vessels, in certain non-Union waters, and ",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025R2347-20261216",
+   "title": "Commission Implementing Regulation (EU) 2025/2347 of 21 November 2025 on the fees and charges levied by the European Union Aviation Safety Agency, and repealing Implementing Regulation (EU) 2019/2153",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02011R0010-20261118",
+   "title": "Commission Regulation (EU) No 10/2011 of 14 January 2011 on plastic materials and articles intended to come into contact with food (Text with EEA relevance)",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02012D0119-20261120",
+   "title": "Commission Implementing Decision of 10 February 2012 laying down rules concerning guidance on the collection of data and on the drawing up of BAT reference documents and on their quality assurance referred to in Directiv",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02014R0909-20271011",
+   "title": "Regulation (EU) No 909/2014 of the European Parliament and of the Council of 23 July 2014 on improving securities settlement in the European Union and on central securities depositories and amending Directives 98/26/EC a",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02019R0452-20261207",
+   "title": "Regulation (EU) 2019/452 of the European Parliament and of the Council of 19 March 2019 establishing a framework for the screening of foreign direct investments into the Union",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02015R1998-20261112",
+   "title": "Commission Implementing Regulation (EU) 2015/1998 of 5 November 2015 laying down detailed measures for the implementation of the common basic standards on aviation security (Text with EEA relevance)",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02022D0911-20261114",
+   "title": "Decision (EU) 2022/911 of the European Central Bank of 19 April 2022 concerning the terms and conditions of TARGET-ECB and repealing Decision ECB/2007/7 (ECB/2022/22)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02023D0740-20280314",
+   "title": "Commission Implementing Decision (EU) 2023/740 of 4 April 2023 on harmonised standards for toys drafted in support of Directive 2009/48/EC of the European Parliament and of the Council",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D1641-20261105",
+   "title": "Council Implementing Decision (EU) 2024/1641 of 24 May 2024 authorising Romania to apply special measures derogating from Article 26(1), point (a), and Article 168 of Directive 2006/112/EC on the common system of value a",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02023R1542-20261111",
+   "title": "Regulation (EU) 2023/1542 of the European Parliament and of the Council of 12 July 2023 concerning batteries and waste batteries, amending Directive 2008/98/EC and Regulation (EU) 2019/1020 and repealing Directive 2006/6",
+   "reason": "no_duty:未检出明确企业义务"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D2207-20261113",
+   "title": "Commission Implementing Decision (EU) 2024/2207 of 29 August 2024 concerning certain emergency measures relating to sheep pox and goat pox in Greece (notified under document C(2024) 6222) (Only the Greek text is authenti",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02009L0065-20270416",
+   "title": "Directive 2009/65/EC of the European Parliament and of the Council of 13 July 2009 on the coordination of laws, regulations and administrative provisions relating to undertakings for collective investment in transferable",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02012R0965-20261203",
    "title": "Commission Regulation (EU) No 965/2012 of 5 October 2012 laying down technical requirements and administrative procedures related to air operations pursuant to Regulation (EC) No 216/2008 of the European Parliament and o",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02018D0485-20261104",
+   "title": "Council Implementing Decision (EU) 2018/485 of 19 March 2018 authorising Denmark to apply a special measure derogating from Article 75 of Directive 2006/112/EC on the common system of value added tax",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021R0404-20261221",
+   "title": "Commission Implementing Regulation (EU) 2021/404 of 24 March 2021 laying down the lists of third countries, territories or zones thereof from which the entry into the Union of animals, germinal products and products of a",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
+   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
@@ -894,8 +936,8 @@
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014R0139-20280327",
-   "title": "Commission Regulation (EU) No 139/2014 of 12 February 2014 laying down requirements and administrative procedures related to aerodromes pursuant to Regulation (EC) No 216/2008 of the European Parliament and of the Counci",
+   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
+   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
@@ -908,9 +950,9 @@
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02017R0394-20261103",
-   "title": "Commission Implementing Regulation (EU) 2017/394 of 11 November 2016 laying down implementing technical standards with regard to standard forms, templates and procedures for authorisation, review and evaluation of centra",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+   "url": "https://publications.europa.eu/resource/celex/02021D1195-20261110",
+   "title": "Commission Implementing Decision (EU) 2021/1195 of 19 July 2021 on the harmonised standards for in vitro diagnostic medical devices drafted in support of Regulation (EU) 2017/746 of the European Parliament and of the Cou",
+   "reason": "out_of_scope:命中硬排除题材"
   },
   {
    "day": "2026-12-30",
@@ -936,6 +978,13 @@
   {
    "day": "2026-12-30",
    "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
+   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02024R0386-20261116",
    "title": "Council Regulation (EU) 2024/386 of 19 January 2024 establishing restrictive measures against Hamas and Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
@@ -946,13 +995,6 @@
    "url": "https://publications.europa.eu/resource/celex/02025R2643-20251229",
    "title": "Regulation (EU) 2025/2643 of the European Parliament and of the Council of 16 December 2025 establishing the European Defence Industry Programme and a framework of measures to ensure the timely availability and supply of",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D0385-20261116",
-   "title": "Council Decision (CFSP) 2024/385 of 19 January 2024 establishing restrictive measures against Hamas and the Palestinian Islamic Jihad and those who support, facilitate or enable their violent actions",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
   },
   {
    "day": "2026-12-30",
@@ -971,29 +1013,15 @@
   {
    "day": "2026-12-30",
    "src": "DE_BGBl",
-   "url": "https://www.recht.bund.de/bgbl/1/2026/435/VO.html",
-   "title": "Erste Anordnung zur Änderung der Anordnung des Bundesministeriums für Digitales und Verkehr zur Übertragung von Zuständigkeiten in Angelegenheiten der Beihilfe auf die Postbeamtenkrankenkasse",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/438/VO.html",
+   "title": "Gesetz zur Neuordnung der Pflegeversicherung",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
    "day": "2026-12-30",
    "src": "DE_BGBl",
-   "url": "https://www.recht.bund.de/bgbl/1/2026/434/VO.html",
-   "title": "Vierte Verordnung zur Änderung der Steueroasen-Abwehrverordnung",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "DE_BGBl",
-   "url": "https://www.recht.bund.de/bgbl/1/2026/433/VO.html",
-   "title": "Gesetz für Bürokratierückbau im Bereich des Bundesministeriums für Landwirtschaft, Ernährung und Heimat sowie in weiteren Bereichen",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "DE_BGBl",
-   "url": "https://www.recht.bund.de/bgbl/1/2026/432/VO.html",
-   "title": "Gesetz für mehr Gerechtigkeit durch die Stärkung der Zollverwaltung und die Bekämpfung der Finanzkriminalität",
+   "url": "https://www.recht.bund.de/bgbl/1/2026/436/VO.html",
+   "title": "Gesetz zur Modernisierung des Städtebau- und Raumordnungsrechts",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
@@ -1552,6 +1580,20 @@
   {
    "day": "2026-12-30",
    "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8705510",
+   "title": "On establishment of additional non-working days during celebration of official dates and transfer of the day off in 2027",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
+   "url": "https://www.lex.uz/en/docs/8705510?type=doc",
+   "title": "(无标题)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-30",
+   "src": "UZ_LEX",
    "url": "https://www.lex.uz/en/docs/8697930",
    "title": "On introducing additions and amendments to certain legislative acts of the Republic of Uzbekistan in connection with the strengthening of anti-corruption measures",
    "reason": "case_by_case:标题非普遍适用法规题名"
@@ -1616,20 +1658,6 @@
    "day": "2026-12-30",
    "src": "UZ_LEX",
    "url": "https://www.lex.uz/en/docs/8692139?type=doc",
-   "title": "(无标题)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "UZ_LEX",
-   "url": "https://www.lex.uz/en/docs/8680785",
-   "title": "On introducing amendments and additions to certain decisions of the Government of the Republic of Uzbekistan",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "UZ_LEX",
-   "url": "https://www.lex.uz/en/docs/8680785?type=doc",
    "title": "(无标题)",
    "reason": "case_by_case:标题非普遍适用法规题名"
   },

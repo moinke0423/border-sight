@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-30T02:56:50+0000",
+ "probed_at": "2026-12-30T07:31:45+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1482,13 +1482,19 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.mfat.govt.nz"
+  },
+  "https://www.recht.bund.de/bgbl/1/2026/437/VO.html": {
+   "url": "https://cn.bing.com/search?q=BGBl.%202026%20I%20Nr.%20437",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.recht.bund.de"
   }
  },
  "stats": {
-  "total_urls": 613,
-  "bad": 247,
+  "total_urls": 614,
+  "bad": 248,
   "eping": 1,
-  "other": 246,
+  "other": 247,
   "official": 0
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"

@@ -1,12 +1,12 @@
 {
  "meta": {
   "snapshot": "2026.12.30",
-  "generated_at": "2026-12-30T14:19:28+0800",
+  "generated_at": "2026-12-30T15:31:47+0800",
   "rule_version": "1.23",
   "days_of_pipeline": 10,
-  "auto_rule_count": 149,
+  "auto_rule_count": 150,
   "auto_rule_breakdown": {
-   "auto_ingest": 10,
+   "auto_ingest": 11,
    "fedreg_daily": 50,
    "eping_daily": 89
   },
@@ -30,9 +30,9 @@
    "D2": 60.0
   },
   "cond_cap": 70,
-  "hits_total": 1218,
+  "hits_total": 1219,
   "dim_hits": {
-   "D5": 283,
+   "D5": 284,
    "D3": 71,
    "D2": 130,
    "D1": 532,
@@ -6283,11 +6283,11 @@
     "D2": 80.0,
     "D3": 72.2,
     "D4": 74.6,
-    "D5": 53.1,
+    "D5": 54.5,
     "D6": 49.4
    },
-   "score": 67.9,
-   "score_dest": 68.5,
+   "score": 68.0,
+   "score_dest": 68.7,
    "home_index": 64.2,
    "home_mix": 0.15,
    "partial_score": null,
@@ -6337,7 +6337,8 @@
      "EU-GPSR",
      "GLOBAL-INCOTERM",
      "DE-BGB-312G",
-     "DE-MARKENG-4"
+     "DE-MARKENG-4",
+     "AUTO-DE-1BAE1AE248"
     ],
     "D6": [
      "DE-ASTG-1",
@@ -6407,7 +6408,7 @@
     ]
    },
    "basis_scope": "local",
-   "local_rules": 23,
+   "local_rules": 24,
    "coverage": {
     "target": 22,
     "actual": 6,
@@ -6425,7 +6426,7 @@
     "D2": 75.0,
     "D3": 70.1,
     "D4": 69.6,
-    "D5": 53.1,
+    "D5": 54.5,
     "D6": 49.4
    },
    "news_delta": {
@@ -24115,14 +24116,39 @@
   "counts": {
    "today": 493,
    "prev": 493,
-   "added": 0,
+   "added": 4,
    "added_parsed": 0,
-   "added_ext": 0,
+   "added_ext": 4,
    "removed": 0,
    "changed": 0,
    "stale": 0
   },
-  "added": [],
+  "added": [
+   {
+    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-techno",
+    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+    "src": "联邦公报新发现",
+    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26381/promoting-technological-solutions-to-combat-contraband-wireless-device-use-in-correctional"
+   },
+   {
+    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-",
+    "title": "联邦公报新规 · 运输部 · 49 CFR",
+    "src": "联邦公报新发现",
+    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26384/pipeline-safety-adjust-annual-report-deadlines"
+   },
+   {
+    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-polici",
+    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+    "src": "联邦公报新发现",
+    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26473/numbering-policies-for-modern-communications"
+   },
+   {
+    "uid": "fr:https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emerg",
+    "title": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
+    "src": "联邦公报新发现",
+    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emergency-information-and-apparatus-requirements-for-emergency-information-and-video"
+   }
+  ],
   "removed": [],
   "changed": [],
   "news": [
