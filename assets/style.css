@@ -124,7 +124,8 @@ b, strong { font-weight: 600; }
 /* ── 左侧导航 ── */
 .nav {
   position: relative;
-  z-index: 2;
+  /* 40 而非 2：侧栏页脚的版权浮层要能盖到主内容上（同为 z-index:2 时会被 main 压住） */
+  z-index: 40;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -215,9 +216,9 @@ b, strong { font-weight: 600; }
   margin-top: auto;
   margin-left: auto;
   margin-right: auto;
-  /* 62px 放不下「15547318461@163.com」，会被折成两行、跟上面的学号挤成一团；
-     加到 92px 后邮箱能单行走完，整块仍居中在导航里，不顶到两侧边线。 */
-  width: 92px;
+  /* 88px 栏宽内留 84px 内容宽：深圳大学·经济学院 8.8px 一行放得下，
+     邮箱 8.2px 单行走完，整块居中不顶边线。 */
+  width: 84px;
   padding-top: 14px;
   display: flex;
   flex-direction: column;
@@ -241,7 +242,7 @@ b, strong { font-weight: 600; }
   margin-bottom: 3px;
 }
 .nav-sign .ns-line {
-  font-size: 9px;
+  font-size: 8.8px;
   letter-spacing: .2px;
   line-height: 1.6;
   color: #839AA1;
@@ -250,14 +251,15 @@ b, strong { font-weight: 600; }
 .nav-sign .ns-id {
   margin-top: 5px;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 8.4px;
   letter-spacing: .2px;
   color: #7CF7DB;            /* 学号用亮绿，和页面薄荷青同一色系 */
   text-shadow: 0 0 10px rgba(124, 247, 219, .22);
 }
 .nav-sign .ns-mail {
+  position: relative;
   font-family: var(--mono);
-  font-size: 7.6px;
+  font-size: 8.2px;
   letter-spacing: 0;
   line-height: 1.5;
   color: #8CFFE6;            /* 邮箱同为亮绿，悬停再亮一档 */
@@ -266,14 +268,41 @@ b, strong { font-weight: 600; }
   transition: color .2s var(--ease);
 }
 .nav-sign .ns-mail:hover { color: #DCFFF9; text-shadow: 0 0 12px rgba(124, 247, 219, .40); }
-.nav-sign .ns-cc {
-  font-size: 7.2px;
-  line-height: 1.55;
-  letter-spacing: .1px;
-  color: #5C757F;
-  white-space: nowrap;
+
+/* 版权提示：悬停/聚焦邮箱时从右侧弹出，不占侧栏版面。
+   侧栏只有 88px 宽，浮层必须绝对定位并允许溢出（nav 不得 overflow:hidden）。 */
+.nav-sign .ns-tip {
+  position: absolute;
+  left: calc(100% + 14px);
+  bottom: -10px;
+  width: 208px;
+  padding: 10px 12px 11px;
+  font: 10px/1.7 var(--sans);
+  font-style: normal;
+  letter-spacing: .25px;
+  text-align: left;
+  color: #B9CFC9;
+  white-space: normal;
+  background: rgba(8, 20, 22, .97);
+  border: 1px solid rgba(124, 253, 230, .20);
+  border-radius: 9px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .55), 0 0 22px rgba(63, 217, 176, .10);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-7px);
+  transition: opacity .18s var(--ease), transform .18s var(--ease);
+  z-index: 90;
 }
-.nav-sign .ns-mail + .ns-cc { margin-top: 8px; }
+.nav-sign .ns-tip b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .7px;
+  color: #EAF9FD;
+}
+.nav-sign .ns-mail:hover .ns-tip,
+.nav-sign .ns-mail:focus-visible .ns-tip { opacity: 1; transform: none; }
 
 /* ── 顶栏 ── */
 .main { position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; }
@@ -2050,7 +2079,7 @@ b, strong { font-weight: 600; }
   #v-overview .ov-1 > .card { margin-bottom: 9px; overflow: visible; }
   #v-overview .map-wrap { position: relative; height: 196px; flex: none; }
   /* ── 署名卡：小屏专用。桌面端署名在左侧导航页脚，这里 display:none 不参与布局 ── */
-  .au-card { display: block; margin: 0 0 9px; padding: 12px 14px 13px; }
+  .au-card { display: block; margin: 0 0 9px; padding: 12px 14px 13px; overflow: visible; }
   .au-card .au-h { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
   .au-card .au-seal {
     width: 23px; height: 23px; display: grid; place-items: center; flex: 0 0 auto;
@@ -2073,7 +2102,8 @@ b, strong { font-weight: 600; }
   .au-card .au-dot { font-style: normal; color: #5E7A76; margin: 0 3px; }
   .au-card .au-cc {
     margin-top: 9px; padding-top: 8px; border-top: 1px solid rgba(124, 253, 230, .10);
-    font-size: 10px; line-height: 1.6; color: #5C757F; letter-spacing: .2px;
+    font-size: 9.6px; line-height: 1.7; color: #5C757F; letter-spacing: .2px;
+    white-space: normal; word-break: break-word;
   }
   #v-overview .ov-2 { display: grid; grid-template-columns: 1fr; gap: 9px; flex: none; margin-bottom: 9px; }
   #v-overview .ov-2 > .card { min-height: 232px; }
