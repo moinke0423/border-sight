@@ -1,7 +1,7 @@
 {
  "meta": {
   "day": "2026.12.30",
-  "generated_at": "2026-12-30T10:56:50+0800",
+  "generated_at": "2026-12-30T11:15:47+0800",
   "mode": "gdelt",
   "rules_version": "1.0",
   "scoring": {
@@ -27,20 +27,20 @@
     "history_recap": 0.3
    }
   },
-  "queries_ok": 3,
-  "queries_fail": 7,
+  "queries_ok": 1,
+  "queries_fail": 9,
   "stale": false,
   "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"
  },
  "stats": {
-  "raw": 750,
-  "kept": 17,
-  "dropped": 733,
-  "clusters": 10,
+  "raw": 250,
+  "kept": 0,
+  "dropped": 250,
+  "clusters": 0,
   "verified": 2,
-  "observe": 8,
+  "observe": 0,
   "countries": 191,
-  "new_verified": 2
+  "new_verified": 0
  },
  "by_country": {
   "中国": {
@@ -2445,340 +2445,13 @@
    "capped": true
   }
  ],
- "observe": [
-  {
-   "day": "2026.12.30",
-   "family": "D2-06",
-   "family_name": "政变与政权非正常更迭",
-   "dim": "D2",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "source_countries": [
-    "Colombia"
-   ],
-   "countries": [],
-   "title": "Fenavi tendrá un asiento en la Junta Directiva de ProColombia para impulsar las exportaciones del sector avícola",
-   "url": "https://www.elheraldo.co/colombia/2026/12/29/fenavi-tendra-un-asiento-en-la-junta-directiva-de-procolombia-para-impulsar-las-exportaciones-del-sector-avicola/",
-   "domain": "elheraldo.co",
-   "lang": "Spanish",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Fenavi tendrá un asiento en la Junta Directiva de ProColombia para impulsar las exportaciones del sector avícola",
-     "url": "https://www.elheraldo.co/colombia/2026/12/29/fenavi-tendra-un-asiento-en-la-junta-directiva-de-procolombia-para-impulsar-las-exportaciones-del-sector-avicola/",
-     "domain": "elheraldo.co"
-    }
-   ],
-   "tags": [
-    "政变与政权非正常更迭",
-    "D2"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.30",
-   "family": "D2-01",
-   "family_name": "武装冲突爆发与升级",
-   "dim": "D2",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 3,
-   "n_countries": 1,
-   "source_countries": [
-    "Canada"
-   ],
-   "countries": [
-    "CAN",
-    "CUB"
-   ],
-   "title": "Shares in Canadian mining company with ties to Cuba spike after U . S . airstrikes",
-   "url": "https://ottawasun.com/business/canadian-mining-company-shares-spike-cuba-airstrikes/",
-   "domain": "ottawasun.com",
-   "lang": "English",
-   "n_articles": 3,
-   "links": [
-    {
-     "title": "Shares in Canadian mining company with ties to Cuba spike after U . S . airstrikes",
-     "url": "https://ottawasun.com/business/canadian-mining-company-shares-spike-cuba-airstrikes/",
-     "domain": "ottawasun.com"
-    },
-    {
-     "title": "Shares in Canadian mining company with ties to Cuba spike after U . S . airstrikes",
-     "url": "https://edmontonsun.com/business/canadian-mining-company-shares-spike-cuba-airstrikes/",
-     "domain": "edmontonsun.com"
-    },
-    {
-     "title": "Shares in Canadian mining company with ties to Cuba spike after U . S . airstrikes",
-     "url": "https://calgarysun.com/business/canadian-mining-company-shares-spike-cuba-airstrikes/",
-     "domain": "calgarysun.com"
-    }
-   ],
-   "tags": [
-    "武装冲突爆发与升级",
-    "D2"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.30",
-   "family": "D2-01",
-   "family_name": "武装冲突爆发与升级",
-   "dim": "D2",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "source_countries": [
-    "Canada"
-   ],
-   "countries": [
-    "CUB",
-    "USA"
-   ],
-   "title": "Shares in mining company with Cuba ties spike after US airstrikes",
-   "url": "https://torontosun.com/business/canadian-mining-company-shares-spike-cuba-airstrikes/",
-   "domain": "torontosun.com",
-   "lang": "English",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Shares in mining company with Cuba ties spike after US airstrikes",
-     "url": "https://torontosun.com/business/canadian-mining-company-shares-spike-cuba-airstrikes/",
-     "domain": "torontosun.com"
-    }
-   ],
-   "tags": [
-    "武装冲突爆发与升级",
-    "D2"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.30",
-   "family": "D3-07",
-   "family_name": "关键矿产出口管制",
-   "dim": "D3",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 3,
-   "n_countries": 1,
-   "source_countries": [
-    "United States"
-   ],
-   "countries": [
-    "USA"
-   ],
-   "title": "Why united states Rare Earth Stock Is Gaining Today",
-   "url": "https://www.fool.com/investing/2026/12/29/why-usa-rare-earth-stock-is-gaining-today/?source=iedfolrf0000001",
-   "domain": "fool.com",
-   "lang": "English",
-   "n_articles": 3,
-   "links": [
-    {
-     "title": "Why united states Rare Earth Stock Is Gaining Today",
-     "url": "https://www.fool.com/investing/2026/12/29/why-usa-rare-earth-stock-is-gaining-today/?source=iedfolrf0000001",
-     "domain": "fool.com"
-    },
-    {
-     "title": "United States Antimony ( UAMY ) Stock Price , News & Analysis",
-     "url": "https://247wallst.com/companies/uamy/",
-     "domain": "247wallst.com"
-    },
-    {
-     "title": "Why united states Rare Earth Stock Is Gaining Today",
-     "url": "https://www.aol.com/articles/why-usa-rare-earth-stock-203601000.html",
-     "domain": "aol.com"
-    }
-   ],
-   "tags": [
-    "关键矿产出口管制",
-    "D3"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.30",
-   "family": "D3-07",
-   "family_name": "关键矿产出口管制",
-   "dim": "D3",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "source_countries": [
-    "United States"
-   ],
-   "countries": [
-    "CHN"
-   ],
-   "title": "Critical Metals Jumps 17 % as Trump Lets a China Chip Ban Become Law and Rare - Earth Fears Rise . The Stock Is Still Down 41 % This Year",
-   "url": "https://247wallst.com/investing/2026/12/29/critical-metals-jumps-17-as-trump-lets-a-china-chip-ban-become-law-and-rare-earth-fears-rise-the-stock-is-still-down-41-this-year/",
-   "domain": "247wallst.com",
-   "lang": "English",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Critical Metals Jumps 17 % as Trump Lets a China Chip Ban Become Law and Rare - Earth Fears Rise . The Stock Is Still Do",
-     "url": "https://247wallst.com/investing/2026/12/29/critical-metals-jumps-17-as-trump-lets-a-china-chip-ban-become-law-and-rare-earth-fears-rise-the-stock-is-still-down-41-this-year/",
-     "domain": "247wallst.com"
-    }
-   ],
-   "tags": [
-    "关键矿产出口管制",
-    "D3"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.30",
-   "family": "D3-07",
-   "family_name": "关键矿产出口管制",
-   "dim": "D3",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "source_countries": [
-    "Russia"
-   ],
-   "countries": [],
-   "title": "The Alat Hub : A New Link in Eurasia Critical Minerals Supply Chains",
-   "url": "http://www.cacianalyst.org/publications/analytical-articles/item/14017-the-alat-hub-a-new-link-in-eurasias-critical-minerals-supply-chains.html",
-   "domain": "cacianalyst.org",
-   "lang": "English",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "The Alat Hub : A New Link in Eurasia Critical Minerals Supply Chains",
-     "url": "http://www.cacianalyst.org/publications/analytical-articles/item/14017-the-alat-hub-a-new-link-in-eurasias-critical-minerals-supply-chains.html",
-     "domain": "cacianalyst.org"
-    }
-   ],
-   "tags": [
-    "关键矿产出口管制",
-    "D3"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.30",
-   "family": "D2-01",
-   "family_name": "武装冲突爆发与升级",
-   "dim": "D2",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "source_countries": [
-    "United States"
-   ],
-   "countries": [
-    "CUB",
-    "IRN"
-   ],
-   "title": "REPORT : Cuba Is Mulling A Military Strike Against U . S ., With Help From Iran | NewsRadio 740 KTRH",
-   "url": "https://ktrh.iheart.com/featured/houston-texas-news/content/2026-12-29-report-cuba-is-mulling-a-military-strike-against-us-with-help-from-iran/",
-   "domain": "ktrh.iheart.com",
-   "lang": "English",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "REPORT : Cuba Is Mulling A Military Strike Against U . S ., With Help From Iran | NewsRadio 740 KTRH",
-     "url": "https://ktrh.iheart.com/featured/houston-texas-news/content/2026-12-29-report-cuba-is-mulling-a-military-strike-against-us-with-help-from-iran/",
-     "domain": "ktrh.iheart.com"
-    }
-   ],
-   "tags": [
-    "武装冲突爆发与升级",
-    "D2"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.30",
-   "family": "D2-01",
-   "family_name": "武装冲突爆发与升级",
-   "dim": "D2",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "source_countries": [
-    "United States"
-   ],
-   "countries": [
-    "CUB"
-   ],
-   "title": "Portlanders rally in Monument Square following U . S . military strike in Cuba",
-   "url": "https://wgme.com/news/local/portlanders-rally-in-monument-square-following-us-military-strike-in-cuba",
-   "domain": "wgme.com",
-   "lang": "English",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Portlanders rally in Monument Square following U . S . military strike in Cuba",
-     "url": "https://wgme.com/news/local/portlanders-rally-in-monument-square-following-us-military-strike-in-cuba",
-     "domain": "wgme.com"
-    }
-   ],
-   "tags": [
-    "武装冲突爆发与升级",
-    "D2"
-   ],
-   "note": ""
-  }
- ],
+ "observe": [],
  "dropped_sample": [
+  {
+   "uid": "525a3b33e8bec172",
+   "why": "G1 无产业共现",
+   "title": "Gerdau Shares Rise 2 . 05 % While CSN Stays Weak"
+  },
   {
    "uid": "e18f98fbafc9c1a6",
    "why": "G1 无产业共现",
@@ -2921,11 +2594,6 @@
   },
   {
    "uid": "eb724884a9c5ceff",
-   "why": "无事件族命中",
-   "title": "Report : Warriors acquire Anthony Davis , send Draymond Gree"
-  },
-  {
-   "uid": "78ceb33a87cabf16",
    "why": "无事件族命中",
    "title": "Report : Warriors acquire Anthony Davis , send Draymond Gree"
   }
