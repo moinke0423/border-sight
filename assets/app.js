@@ -102,11 +102,17 @@ async function boot() {
     }
     Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg, hist, flags: flags || {}, urlfix: urlfix || {} });
     S.rulesTotal = (doc && doc.n_rules) || 0;
-    /* 新闻国名映射（ISO3 → 中文名，16KB）：不挡首屏，晚到就重填一次「最新异动」，
-       让新闻行的中文主标题从「CUB · 武装冲突」变成「古巴 · 武装冲突」。 */
+    /* 两份映射都不挡首屏（国名 16KB、关键词 8KB），晚到就重填一次「最新异动」：
+       国名让「CUB · 武装冲突」变成「古巴 · 武装冲突」，关键词让标签从英文变中文。 */
     S.ncn = {};
-    jget("data/news_country_names.json").then((x) => {
-      if (x && Object.keys(x).length) { S.ncn = x; if (typeof reflowTimeline === "function") reflowTimeline(); }
+    S.kwzh = {};
+    Promise.all([
+      jget("data/news_country_names.json").catch(() => null),
+      jget("data/news_kw_zh.json").catch(() => null),
+    ]).then(([a, b]) => {
+      if (a && Object.keys(a).length) S.ncn = a;
+      if (b && Object.keys(b).length) S.kwzh = b;
+      if (typeof reflowTimeline === "function") reflowTimeline();
     }).catch(() => {});
   } catch (e) {
     document.querySelector(".views").innerHTML =
@@ -1552,33 +1558,42 @@ function todayTimeline(limit) {
     return a.sk < b.sk ? 1 : a.sk > b.sk ? -1 : 0;
   });
 
-  /* 新闻异动：与法条同一条时间轴，但用另一套颜色（薄荷青）与另一类标签。
-     只收 snapshot.changes.news —— 那些过了 G2 闸（≥2 国独立源交叉，或有官方源背书）的事件；
-     单源事件留在后端观察池，不上首屏，避免一条未经证实的报道就改分数。 */
-  /* 新闻行与法条行共用一套版式：左列「日期 / 国家码」，右列「中文主标题 / 英文原题 /
-     关键词标签 / 元信息」。差别只在颜色（薄荷青整条）与原文角标常显，不再另起一套大标题样式。 */
+  /* 新闻异动：与法条同一条时间轴。只收 snapshot.changes.news —— 过 G2 闸（≥2 源交叉或官方背书）
+     的事件；单源事件留在后端观察池。版式与法条同骨架：左列「日期 / 国家码」，右列「中文主标题 /
+     英文原题 / 元信息」，不加边框和底色，只靠薄荷青字色区分；关键词标签并入元信息行。 */
+  const STR_PTS = { 5: 7.0, 4: 5.0, 3: 3.5, 2: 2.0, 1: 1.0 };
   const nwRow = (ev, d) => {
     const dstr = String(ev.day || "").replace(/\./g, "-");
     const mmdd = dstr ? dstr.slice(5, 7) + "." + dstr.slice(8, 10) : "";
     const t = mmdd || "—";
     const up = (ev.direction || 0) > 0;
     const pts = Math.abs(ev.points || 0).toFixed(1).replace(/\.0$/, "");
-    const cc = (ev.countries || [])[0] || "";
     /* 中文主标题 = 涉及国中文名 + 事件族名，和法条「美国 · FCC 最终规则」同一句式。
        国名走 data/news_country_names.json 的 ISO3→中文映射，缺映射时退回三字代码；
        没有涉及国的全球性事件（关税、苏伊士附加费）左列写 GLOBAL，标题写「全球」。 */
-    const cc0 = cc || "GLOBAL";
+    const cc0 = (ev.countries || [])[0] || "GLOBAL";
     const cnName = (k) => (k === "GLOBAL" ? "全球" : (k && S.ncn && S.ncn[k] && S.ncn[k].cn) || k || "");
     const zh = cnName(cc0) + " · " + (ev.family_name || "");
-    /* 关键词标签：命中的触发词（后端 match_families 记录），最多 4 个；
-       老快照没有 kw 字段时不显示标签行，不拿族名充数 */
-    const kw = (ev.kw || []).slice(0, 4);
-    const verify = (ev.n_countries || 0) + " 国 " + (ev.n_domains || 0) + " 源交叉";
-    /* 交叉验证条数与关键词标签同行并列：法条的元信息行只有三段（日期/维度/分值），
-       新闻若把「N 国 N 源交叉」也压在那一行，窄栏里必然被截断。 */
-    const kwHTML = '<span class="nw-tags">' +
-      (kw.length ? kw.map((x) => '<i class="nw-tag">' + esc(x) + "</i>").join("") : "") +
-      '<em class="nw-ver">' + esc(verify) + "</em></span>";
+    /* 关键词标签：命中词走 data/news_kw_zh.json 换成中文再上屏（英文只在管道内部用），
+       最多两个；没收进映射表的词跳过，全都没收进时退回事件族名，保证标签始终是中文。 */
+    const kwMap = (w) => (S.kwzh && S.kwzh[String(w).toLowerCase()]) || "";
+    let kwZh = (ev.kw || []).slice(0, 3).map(kwMap).filter(Boolean).slice(0, 2);
+    if (!kwZh.length && ev.family_name) kwZh = [ev.family_name];
+    const kwHTML = kwZh.map((x) => '<i class="nw-tag">' + esc(x) + "</i>").join("");
+    /* 分值算式：points = 强度基准 × 源权重 × 语调 × 措辞。式子放在分值悬停浮层里，
+       行内只留「风险 +7 分」，点上去能看见这 7 分是乘出来的、不是拍的。 */
+    const w = ev.weight, tw = ev.tone_w, hw = ev.hedge_w;
+    const base = STR_PTS[ev.strength] != null ? STR_PTS[ev.strength]
+      : (w && tw && hw ? Math.abs(ev.points || 0) / (w * tw * hw) : null);
+    const n1 = (x) => (x == null ? "—" : String(Math.round(x * 100) / 100));
+    const calc = (base != null && w != null)
+      ? (up ? "风险 +" : "利好 −") + pts + " 分 = 基准 " + n1(base) + " × 源权重 " + n1(w) +
+        " × 语调 " + n1(tw) + " × 措辞 " + n1(hw)
+      : "";
+    const calcNote = calc
+      ? "基准按强度五档取（5→7、4→5、3→3.5、2→2、1→1）；源权重按交叉取证（官方源 1.2、多源 1.0、单源不入分）；" +
+        "情绪词偏多时语调减到 0.4，假设语气或历史回顾措辞减到 0.5 / 0.3。落到国家某一维时另按单日 ±5、30 日 ±12 封顶。"
+      : "";
     const tip = esc(ev.title || "");
     const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
     return '<a class="tl-i tl-nw"' + ad + ' href="' + esc(ev.url || "#") + '" target="_blank" rel="noopener" title="' + tip + '">' +
@@ -1586,11 +1601,13 @@ function todayTimeline(limit) {
       '<b title="' + tip + '">' + esc(zh) + "</b>" +
       '<i class="rl-tag nw">原文 ↗</i>' +
       '<span class="en">' + esc(ev.title || "") + "</span>" +
-      kwHTML +
       '<u class="mt"><span class="m0">' + esc(mmdd ? mmdd + " 发布" : "") + "</span>" +
+      (kwHTML ? '<span class="sep">·</span><span class="m1 nw-kw">' + kwHTML + "</span>" : "") +
       '<span class="sep">·</span><span class="m1">' + esc(((DIM[ev.dim] || {}).s) || ((DIM[ev.dim] || {}).n) || ev.dim || "") + "</span>" +
-      '<span class="sep">·</span><span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + '">' +
-      (up ? "风险 +" : "利好 −") + pts + " 分</i></span></u></p></a>";
+      '<span class="sep">·</span><span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + (calc ? " has-tip" : "") + '">' +
+      (up ? "风险 +" : "利好 −") + pts + " 分" +
+      (calc ? '<span class="sc-tip">' + esc(calc) + "<b>" + esc(calcNote) + "</b></span>" : "") +
+      "</i></span></u></p></a>";
   };
   const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || []).slice(0, 10)
     .map((ev) => ({ news: ev, sk: String(ev.day || "").replace(/\./g, "-") }));

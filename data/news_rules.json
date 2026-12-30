@@ -2713,7 +2713,19 @@
         "stockholder alert",
         "律师广告",
         "投资者提醒",
-        "股东提醒"
+        "股东提醒",
+        "candle",
+        "cosmetic",
+        "skincare",
+        "food",
+        "beverage",
+        "apparel",
+        "furniture",
+        "mattress",
+        "pet food",
+        "email discount",
+        "coupon",
+        "grocer"
       ],
       "anchors": [
         "2024 电池起火集体诉讼"

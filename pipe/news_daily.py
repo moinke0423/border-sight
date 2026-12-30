@@ -692,6 +692,10 @@ def build(rules, names, raw_arts, today):
             "points": pts,
             "decay": round(dec, 3),
             "weight": weight,
+            # 语调与措辞减权也落盘：前端要把「+7 分」拆成算式给用户看，
+            # 只写一个结果分，读者没法判断这 7 分是怎么来的。
+            "tone_w": round(cl["tone_w"], 3),
+            "hedge_w": round(cl["hedge_w"], 3),
             "gate": gate,
             "verified": weight > 0,
             "n_domains": n_dom,
@@ -915,6 +919,9 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
         "dim": e["dim"], "direction": e["direction"], "points": e["points"],
         "day": e["day"], "tags": e["tags"], "countries": e["countries"],
         "kw": e.get("kw") or [],
+        # 算式四要素：强度档、源权重、语调、措辞；前端据此把分值拆开显示
+        "strength": e.get("strength"), "weight": e.get("weight"),
+        "decay": e.get("decay"), "tone_w": e.get("tone_w"), "hedge_w": e.get("hedge_w"),
         "n_domains": e["n_domains"], "n_countries": e["n_countries"],
         "gate": e["gate"], "verified": e["verified"],
     } for e in events if e.get("first_seen") == today][:40]

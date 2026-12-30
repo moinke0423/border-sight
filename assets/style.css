@@ -2797,23 +2797,17 @@ b, strong { font-weight: 600; }
   .dt-bar > i { transition: none; }
 }
 
-/* ── 新闻异动（v5.103）：与法条共用同一套行版式（日期/国家码 + 中文主标题/英文原题/元信息），
-   整条走薄荷青，比法条的暖金描边更淡一档，两种条目并排也不打架 ── */
+/* ── 新闻异动（v5.107）：与法条完全同一套行版式，去掉绿框与底色，只靠薄荷青的
+   日期码 / 分值 / 标签区分两类条目；关键词标签并入「MM.DD 发布」那一行 ── */
 .tl-i.tl-nw {
   text-decoration: none;
   color: inherit;
-  border-radius: 8px;
-  padding: 6px 9px 7px;
-  background: rgba(63, 211, 198, .038);
-  border: 1px solid rgba(63, 211, 198, .15);
-  border-left: 2px solid rgba(63, 211, 198, .58);
-  transition: background .16s, border-color .16s;
+  border-radius: 7px;
+  padding: 2px 0;
+  transition: background .16s;
 }
-.tl-i.tl-nw:hover {
-  background: rgba(63, 211, 198, .075);
-  border-color: rgba(63, 211, 198, .30);
-  border-left-color: #3FD3C6;
-}
+.tl-i.tl-nw:hover { background: rgba(255, 255, 255, .05); }
+.tl-i.tl-nw:hover p { color: #EAF6FC; }
 /* 左列国家码走绿色（法条那列是蓝色法域码），日期仍是白色粗体；
    日期与国家码顶部对齐中文主标题（新闻行比法条多一行，居中会显得日期往下掉） */
 .tl-i.tl-nw > .tl-l { align-items: flex-start; justify-content: flex-start; padding-top: 2px; }
@@ -2831,28 +2825,47 @@ b, strong { font-weight: 600; }
 /* 分值一律用薄荷青：利好与风险都靠符号（+/−）区分，不再用橙色与绿色两套 */
 .tl-i.tl-nw > p .mt .sc.nw-up,
 .tl-i.tl-nw > p .mt .sc.nw-down { color: #3FD3C6; }
-/* 关键词标签：命中的触发词，淡青描边小胶囊，一行不换行；行末带交叉验证条数 */
-.nw-tags { display: block; margin-top: 3px; white-space: nowrap; overflow: hidden; }
-.nw-tags .nw-ver {
-  font-style: normal;
-  font-size: 9px;
-  letter-spacing: .2px;
-  color: #6E8A87;
-  margin-left: 2px;
+/* 关键词标签：命中词的中文译名，缩成小胶囊塞在元信息行里，最多两个；
+   宽度不够时这一格先收（flex 0 1 auto），日期、维度、分值三段不受影响 */
+.nw-kw {
+  display: inline-flex; align-items: baseline; gap: 3px;
+  flex: 0 1 auto; min-width: 0; overflow: hidden; vertical-align: baseline;
 }
 .nw-tag {
   display: inline-block;
-  margin-right: 4px;
-  padding: 0 6px;
-  border-radius: 7px;
-  font-size: 9px;
+  padding: 0 4px;
+  border-radius: 5px;
+  font-size: 8.5px;
   font-style: normal;
   font-weight: 600;
-  line-height: 1.55;
+  line-height: 1.35;
+  letter-spacing: .2px;
   color: #9BFBE7;
   background: rgba(63, 211, 198, .10);
-  border: 1px solid rgba(63, 211, 198, .26);
+  border: 1px solid rgba(63, 211, 198, .24);
+  white-space: nowrap;
 }
-/* 新闻行是四行（中文题/英文题/标签/元信息），比法条多一行，单列里放宽裁切 */
+/* 分值算式：行内只写「风险 +7 分」，悬停弹出乘式，说明这 7 分怎么来的。
+   浮层向上弹（最新异动靠近卡片上沿，向下会被裁） */
+.sc.has-tip { position: relative; cursor: help; }
+.sc.has-tip .sc-tip {
+  display: none;
+  position: absolute; right: -2px; bottom: calc(100% + 6px);
+  width: 236px; padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(9, 26, 30, .96);
+  border: 1px solid rgba(63, 211, 198, .30);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .45);
+  font-size: 10.5px; font-weight: 400; line-height: 1.6;
+  letter-spacing: 0; white-space: normal; text-align: left;
+  color: #CFEDE7; z-index: 30;
+}
+.sc.has-tip .sc-tip b {
+  display: block; margin-top: 4px; padding-top: 4px;
+  border-top: 1px solid rgba(63, 211, 198, .18);
+  font-size: 10px; font-weight: 400; color: #8FB7B1;
+}
+.sc.has-tip:hover .sc-tip { display: block; }
+/* 新闻行是四行（中文题/英文题/元信息，标签已并进第三行），比法条多一行，单列里放宽裁切 */
 .ov-side .tl-i.tl-nw p { -webkit-line-clamp: 4; }
 .eff-meta .ef-nw { color: #3FD3C6; font-size: 12px; text-shadow: 0 0 10px rgba(63, 211, 198, .45); }
