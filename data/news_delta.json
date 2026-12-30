@@ -1,19 +1,5033 @@
 {
-  "meta": {
-    "day": "",
-    "generated_at": "",
-    "mode": "",
-    "rules_version": null,
-    "scoring": null,
-    "queries_ok": 0,
-    "queries_fail": 0,
-    "stale": true,
-    "note": "空壳：已被 news_rollback 整段回退，等下一趟新闻重跑"
+ "meta": {
+  "day": "2026.12.30",
+  "generated_at": "2026-12-30T11:50:19+0800",
+  "mode": "google_rss",
+  "rules_version": "1.0",
+  "scoring": {
+   "strength_to_points": {
+    "5": 7.0,
+    "4": 5.0,
+    "3": 3.5,
+    "2": 2.0,
+    "1": 1.0
+   },
+   "clamp_dim_country_day": 5.0,
+   "clamp_dim_country_30d": 12.0,
+   "decay_shock_halflife_days": 21,
+   "cooldown_same_event_days": 7,
+   "weights": {
+    "official_source": 1.2,
+    "multi_country": 1.0,
+    "single_source": 0.0,
+    "tone_neutral": 1.0,
+    "tone_emotional": 0.4,
+    "tone_extreme_cut": -1.0,
+    "hedge_word": 0.5,
+    "history_recap": 0.3
+   }
   },
-  "stats": {},
-  "by_country": {},
-  "today_by_country": {},
-  "events": [],
-  "observe": [],
-  "dropped_sample": []
+  "queries_ok": 69,
+  "queries_fail": 1,
+  "stale": false,
+  "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"
+ },
+ "stats": {
+  "raw": 5681,
+  "kept": 407,
+  "dropped": 5273,
+  "clusters": 380,
+  "verified": 0,
+  "observe": 380,
+  "countries": 0,
+  "new_verified": 0
+ },
+ "by_country": {},
+ "today_by_country": {},
+ "events": [],
+ "observe": [
+  {
+   "day": "2026.12.30",
+   "family": "D1-06",
+   "family_name": "自贸协定签署与生效",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "ARG",
+    "MEX"
+   ],
+   "title": "Mexico and Argentina Extend Zero Tariffs for Pending Vehicles",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdEZLWEhFa0RBQk5jNG1tQTgxdTV1NWpRcFpmTVk4Qm5NM1JYeVVJS0Q2UmJldjN0OGVGU09JTWpRR2pSeEp3czEtb24xbVVLdEJuWl9QZDNLZUx1bGpMaW1NSmZuNVV5T2tqYWVUYlUtX0liN3lMMGJwN2pTN1NvQ0EzLURsdjg0NUpRNUVhUjhEWVF3amhUVDRGY0ZjcG1lTlJr?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Mexico and Argentina Extend Zero Tariffs for Pending Vehicles",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdEZLWEhFa0RBQk5jNG1tQTgxdTV1NWpRcFpmTVk4Qm5NM1JYeVVJS0Q2UmJldjN0OGVGU09JTWpRR2pSeEp3czEtb24xbVVLdEJuWl9QZDNLZUx1bGpMaW1NSmZuNVV5T2tqYWVUYlUtX0liN3lMMGJwN2pTN1NvQ0EzLURsdjg0NUpRNUVhUjhEWVF3amhUVDRGY0ZjcG1lTlJr?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "自贸协定签署与生效",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "IRN",
+    "USA"
+   ],
+   "title": "American AI chips found inside Iranian attack drones despite an export ban",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONUpXY1NoRF92ZDV5QlZJYVZNYXNXTTV4REpGa1I4UUo3RHdiUW84LTZ0RDV6SWFNRG9SUjA2WmgxVXFPT1VSY2ZrbzYzQ2YwY3ZXWWdUNExXQ1J1M1pQMmMxSG56WGhZME1LZnVVbzZ1VFNRNlA2c3pCbnRaMXhXeWxid2MyZWJ0ZEFmeA?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "American AI chips found inside Iranian attack drones despite an export ban",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxONUpXY1NoRF92ZDV5QlZJYVZNYXNXTTV4REpGa1I4UUo3RHdiUW84LTZ0RDV6SWFNRG9SUjA2WmgxVXFPT1VSY2ZrbzYzQ2YwY3ZXWWdUNExXQ1J1M1pQMmMxSG56WGhZME1LZnVVbzZ1VFNRNlA2c3pCbnRaMXhXeWxid2MyZWJ0ZEFmeA?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "Nvidia lower with export control risk as US law limits chip access to China",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNaDB1TjhXQjhsMHhPWkh3RW1aNUFFazV6bjNOVzJlbVQ0V1doMjNjQ1hiTHFFWldsVno0QU9lalhkUFB0TEt4NFZZRzJUeUVQdXNNU2JNR2l6OFZpaUlNdGZzWDV3OFJwUXhmMTJqc05xai0yaWNubzRLTEs4WGpoSm53?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Nvidia lower with export control risk as US law limits chip access to China",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNaDB1TjhXQjhsMHhPWkh3RW1aNUFFazV6bjNOVzJlbVQ0V1doMjNjQ1hiTHFFWldsVno0QU9lalhkUFB0TEt4NFZZRzJUeUVQdXNNU2JNR2l6OFZpaUlNdGZzWDV3OFJwUXhmMTJqc05xai0yaWNubzRLTEs4WGpoSm53?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D1-07",
+   "family_name": "技术性贸易壁垒与强制认证",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "JPN"
+   ],
+   "title": "How Japan got 10 times more of a key rare earth than China says it exported",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSUJCcWlMQlhkUUNYamM2eVdsQmpHQU1pMldMT0lsR1NfMTV1QVpRTmhBcm9qQTB3T0s3cFZCWWRBb2o4RDdHWE1Mbnd4U3FHMl9BYndyYnBmSWdsMi1MOHlOU1diaVlva2pzU0FnY1RmNFk2eXh4SXZoellUSlU1LS1Ibjh3VFVWYmtzU0VjOWZkNjUwNnJRNGdEeEpfZTBTRUhjaW16djNjYlFka2pTNVg1TEw0TVpyVmxPdFFHXzVNZmZGWUHSAcYBQVVfeXFMTjVXbm43X2dzeXhneXV5TlIzbE90QnBJNFhwMlc0YVlqcGllUml6cU9hN2wxb3ZIMEU4X2pSZFNhSXREWUdoeEdWOVZBMS1fVjAyVW9SVzIxNXBnNG9UQ0Jvd1l0cDI1R1J4MmJXTktUZ3U3NjM2US00bklUT0FaR0wxQ3duc2FGNEVENDF2NW16QUxJblBqMFM4Skt0Z1l0T1hxQ3RGMENRTHVSNDM4X2p6bVNZZkVhazUtb3lJSm9GTG92ZnFR?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "How Japan got 10 times more of a key rare earth than China says it exported",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSUJCcWlMQlhkUUNYamM2eVdsQmpHQU1pMldMT0lsR1NfMTV1QVpRTmhBcm9qQTB3T0s3cFZCWWRBb2o4RDdHWE1Mbnd4U3FHMl9BYndyYnBmSWdsMi1MOHlOU1diaVlva2pzU0FnY1RmNFk2eXh4SXZoellUSlU1LS1Ibjh3VFVWYmtzU0VjOWZkNjUwNnJRNGdEeEpfZTBTRUhjaW16djNjYlFka2pTNVg1TEw0TVpyVmxPdFFHXzVNZmZGWUHSAcYBQVVfeXFMTjVXbm43X2dzeXhneXV5TlIzbE90QnBJNFhwMlc0YVlqcGllUml6cU9hN2wxb3ZIMEU4X2pSZFNhSXREWUdoeEdWOVZBMS1fVjAyVW9SVzIxNXBnNG9UQ0Jvd1l0cDI1R1J4MmJXTktUZ3U3NjM2US00bklUT0FaR0wxQ3duc2FGNEVENDF2NW16QUxJblBqMFM4Skt0Z1l0T1hxQ3RGMENRTHVSNDM4X2p6bVNZZkVhazUtb3lJSm9GTG92ZnFR?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "技术性贸易壁垒与强制认证",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D5-06",
+   "family_name": "强迫劳动与供应链尽职",
+   "dim": "D5",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Why USA Rare Earth Stock Is Gaining Today",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMnNHYXZ1aFBrZ1BUMWc3QjRXQ0dLWW9DU0VZcnpQVjhBcC11TWFDdWRJN1dCZ2dVYWZ4dTlSY1hBelBvSnEtRzQ1Y3JPc2dZMUk0TXdjWEMwQnRVRkZ0YzZneU40Wjc3aV9RdUthQWRoWmVIclM4MjR0TTZXb0FnaGt4cFQyVk1qd1dXUkJPckZJLVE?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Why USA Rare Earth Stock Is Gaining Today",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMnNHYXZ1aFBrZ1BUMWc3QjRXQ0dLWW9DU0VZcnpQVjhBcC11TWFDdWRJN1dCZ2dVYWZ4dTlSY1hBelBvSnEtRzQ1Y3JPc2dZMUk0TXdjWEMwQnRVRkZ0YzZneU40Wjc3aV9RdUthQWRoWmVIclM4MjR0TTZXb0FnaGt4cFQyVk1qd1dXUkJPckZJLVE?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "EYPT DEADLINE: ROSEN, SKILLED TRIAL ATTORNEYS, Encourages",
+     "url": "https://news.google.com/rss/articles/CBMi1gJBVV95cUxOYlV1eWNqdlBUWllBZlV2bmJXUjhwOVhralE4ZWRoMkhzUGtyWnhOZjBCOUR6OEc1c3lBQVNMSHBCUTFSOGNNc3I4b3RBZ3JqcXFnal82SGVYTzJSZTdrbXlzWGJvM0xUclJGUmpyZEdlY2ltUzVKRnhzMUhraDJkMGpvMFExbXloS3BrakozNXRaVl9YRWQ4OXZCd0VwMF9yQmF1RjJSb1pnZ3NlN29VSHM5VlltTDlKbHlCNWpud3ZqLUR3dUd4TU5jcHlDMWpJYjE5SHVUNzNFUW02eFNnbENhOTN2T2FqZy10SHVqNlhyQWM4azcyd2NkT1J3Qm5xd1VDV1FjdnlESUdDaHFPTFdDWjN0MzNtXzB1UHlZSkdXVm54NXJqOWZMVmp3T2QwVE4xdm5VMXlOaXYtMlJGdGpPZm1OYkxFd3FpUWZhdkp6d1pJUGc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "强迫劳动与供应链尽职",
+    "D5"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "China Could Retaliate Against US Chip Restrictions With Rare Earth Export Curbs",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTGtQTnFTbEFGSmx0cEp3dVItR1RuVy02b0g5TVVXM3htbXZjVjBjV2syWHBscFMwb01uOEZVZm10X0NOcGI0MGdZRU5oM1JLU1VpZ1U1M19yRG9kV3RSNXFWRHpjV01KSXFsUnBjWklsb3Z0QUdsZ2ZPY0tFdW5LNEV5eDRZRUFZSENOZXFHTVBxMkJVNHk0MkY5QTJGODRZVjUzcGNfQ0o5aWc?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "China Could Retaliate Against US Chip Restrictions With Rare Earth Export Curbs",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNTGtQTnFTbEFGSmx0cEp3dVItR1RuVy02b0g5TVVXM3htbXZjVjBjV2syWHBscFMwb01uOEZVZm10X0NOcGI0MGdZRU5oM1JLU1VpZ1U1M19yRG9kV3RSNXFWRHpjV01KSXFsUnBjWklsb3Z0QUdsZ2ZPY0tFdW5LNEV5eDRZRUFZSENOZXFHTVBxMkJVNHk0MkY5QTJGODRZVjUzcGNfQ0o5aWc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "note": "假设语气:could"
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "title": "USA Rare Earth stock rises as investors weigh Chinese rare-earth export curbs",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZkRQbWlDNmw1NmlHWmlUYUFfeTBhVGlLQk5qdWZxc2gtLUp0X2w2cmdELTNwV042T0lSWG9vOEZkdnpVaTZIeWFrZnVTZjVtWmMtMDRneV82eHJiQWV4by1ud1hwYlE4RmZBbHJUM0syLV9sMEFVdGg4QVJkNkVIeE9IeWRxTC1XUVhEYTNhQkxKSE0yS1M5dHFJTTdTcXBHWEJMRkh6TQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "USA Rare Earth stock rises as investors weigh Chinese rare-earth export curbs",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZkRQbWlDNmw1NmlHWmlUYUFfeTBhVGlLQk5qdWZxc2gtLUp0X2w2cmdELTNwV042T0lSWG9vOEZkdnpVaTZIeWFrZnVTZjVtWmMtMDRneV82eHJiQWV4by1ud1hwYlE4RmZBbHJUM0syLV9sMEFVdGg4QVJkNkVIeE9IeWRxTC1XUVhEYTNhQkxKSE0yS1M5dHFJTTdTcXBHWEJMRkh6TQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CUB",
+    "USA"
+   ],
+   "title": "U.S. strikes on Cuba recall the failed 1961 Bay of Pigs invasion",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5wTExOWFp4UUJhcV9nd0VLb0VIWG1iUzFrNy0zYnBxR25MTU1GNW9nVS1hYnRGQlpBWWxWZ1hNMm0ySGpUSExWMXY5Tk9VeExhNFpMQXdNdk1UdTJTb0liNHc2TTZaYWc?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 3,
+   "links": [
+    {
+     "title": "U.S. strikes on Cuba recall the failed 1961 Bay of Pigs invasion",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5wTExOWFp4UUJhcV9nd0VLb0VIWG1iUzFrNy0zYnBxR25MTU1GNW9nVS1hYnRGQlpBWWxWZ1hNMm0ySGpUSExWMXY5Tk9VeExhNFpMQXdNdk1UdTJTb0liNHc2TTZaYWc?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Portlanders rally in Monument Square following U.S. military strike in Cuba",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPX1RGTHVtcTZ6Wmw0Q1I0anByWTZGYklJUzFqa2lta0RLRldNODVTc2pxcmpIVXQ2bU4xZGhLQURJSHcyWHZkNXh4TmZkWF9BRGRMbGxIbl9wU01NUXhKQkpXSWdZTGxyQ2VRdWwzVWV0LTMzWTRnTm9ZUExWcHB2SFVweFJwNC1ORnlmLWdmRDNYOWhoNzNhSkFGdGxTQXJNakdJ?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "[U.S. Attack on Cuba] ② 10,000 Tons of Steel Bound for Cuba Vanish... Exports Halted Before Airstrikes",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAzVWdQMXNlV3JKV2x6aldsaU05UEdETU5FU0VvMzlDY3VlM254QUlMYi1yVmpLbmtJNnpPXy1faktyT3BxRHRQTHNPVTh0em9PZVQtV3FjdVVOTUtWdS1kUVhCcGU?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "No charges filed yet in deadly Boise home invasion as experts explain self-defense law",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaGoxSnI4Ukt2ZkdkRzR5T2s3elBEaFNPMjY1SHJKT2FQbFAzcElsbXU0XzRhOTFTYnJXOFdDM2NPdWNzRzE2d1hHY1FnNWlnQmVvdE8yMFVJWUIzNW5mU0N5S0w4RGNjdnZlamdObC1oT25xWWx2X3Nra29qa1cwLWNGN25KOHFBMXNEazRJdzhyS0pObXRuTERZdjRqZjd1b1AxT29qaFM3ak43VGMxNldYMERmWGJqRkJMSkhkVnBuMkk?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 3,
+   "links": [
+    {
+     "title": "No charges filed yet in deadly Boise home invasion as experts explain self-defense law",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNaGoxSnI4Ukt2ZkdkRzR5T2s3elBEaFNPMjY1SHJKT2FQbFAzcElsbXU0XzRhOTFTYnJXOFdDM2NPdWNzRzE2d1hHY1FnNWlnQmVvdE8yMFVJWUIzNW5mU0N5S0w4RGNjdnZlamdObC1oT25xWWx2X3Nra29qa1cwLWNGN25KOHFBMXNEazRJdzhyS0pObXRuTERZdjRqZjd1b1AxT29qaFM3ak43VGMxNldYMERmWGJqRkJMSkhkVnBuMkk?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Alton Police Charge Wood River Woman With Home Invasion, Aggravated Battery",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPUnVsTU43bm9XQ25RUjFoV1dGOXBOSmN3VTRmeWtoN1p0SjJ3S25CaWJ1b29lSFdZaWwxdTdsZ21seThwYXdpVEtuRXlkUUhGdlh2NWl6ckJXcVh2R0x4VFpGS3YwZ0k4MDlBVkt5X1BtaUtNYWVhX2FFUjJ4SWhNNkJ5OFhtZ2xqdTVlTGhaTWkyTENQZXdOM19yRzBfWmM1dWVlMVhONlhvUXZkc1U4cExJMmlNclB5ZFdITEpFeXhydjQ?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Delaware County man strangled, attempted to sexually assault woman during Cherry Hill home invasion, police say",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPY0tTTUVkbHptUWJCVjd0NWQ2aUlWUFlPbmE3VUpDamM5Z0FwVF9neTJheTJUNm1BbkE5Y25NZGVWYXFISzVRT05lYkhPVGRlZzBWMGpNazJmX1pCdkZGUXMwZEpHMWllSHdRZUE3aEpSblJncTlPdzlVWGRpZmdoYXNkWTU3MzFTdWlV?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CUB"
+   ],
+   "title": "Cuba airstrike brings flight cancellations",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYkl2VThXZEtNeFRRUkl2ZUtleGIxX3I4YTA0N2xqOE5oM2dfTDdqYk5YVDQ2RTEydndILVhuanozN0djbXhmNlNkaUNzSHJ6NkZmNm5fc0pPTmJHaGV0MG5objVDOWtYay0wa3ktc3d4U3hFQWYtb0FNTWwweUlTREhFWnBnYWVTNXBwNHU4ZGZmZnc?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Cuba airstrike brings flight cancellations",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYkl2VThXZEtNeFRRUkl2ZUtleGIxX3I4YTA0N2xqOE5oM2dfTDdqYk5YVDQ2RTEydndILVhuanozN0djbXhmNlNkaUNzSHJ6NkZmNm5fc0pPTmJHaGV0MG5objVDOWtYay0wa3ktc3d4U3hFQWYtb0FNTWwweUlTREhFWnBnYWVTNXBwNHU4ZGZmZnc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D4-06",
+   "family_name": "空域关闭与航班取消",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CUB"
+   ],
+   "title": "Cuba airstrike brings flight cancellations",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYkl2VThXZEtNeFRRUkl2ZUtleGIxX3I4YTA0N2xqOE5oM2dfTDdqYk5YVDQ2RTEydndILVhuanozN0djbXhmNlNkaUNzSHJ6NkZmNm5fc0pPTmJHaGV0MG5objVDOWtYay0wa3ktc3d4U3hFQWYtb0FNTWwweUlTREhFWnBnYWVTNXBwNHU4ZGZmZnc?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Cuba airstrike brings flight cancellations",
+     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPYkl2VThXZEtNeFRRUkl2ZUtleGIxX3I4YTA0N2xqOE5oM2dfTDdqYk5YVDQ2RTEydndILVhuanozN0djbXhmNlNkaUNzSHJ6NkZmNm5fc0pPTmJHaGV0MG5objVDOWtYay0wa3ktc3d4U3hFQWYtb0FNTWwweUlTREhFWnBnYWVTNXBwNHU4ZGZmZnc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "空域关闭与航班取消",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "BRA",
+    "CUB",
+    "USA"
+   ],
+   "title": "Cuban and Brazilian presidents condemn US military strike on Havana",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVEFZNklwQUFkekJKaXg5cEFzVE9Ia2diSlZOOHlIZlhKbGZMMVp6bWU2eDVZQ0ZKclA3ejctTzJsY1IxYlYzWUtIX01nUnBGVnZzMjhfZUp5dlBMZlRscDlSVUgtemJZUDJpUnlaNERNNzFlYVBaWWNRVEZiVXlqTnJYMjJzUDlxSjdQR2VXRkxEcEZHbDJXTjIxQTNUZ3haS2lXSUxaUzLSAbgBQVVfeXFMTzd2UERfdmlnelctbnpvRTc2UVQzSy1oTzl3VlBNMVJZaTR6REFQUVdhNzMxT1hRYTl1ckVXZ3V0d0I4T2hiWFR6M0UzRWNKOVpPbjBTT1BJdWZmdUhaOE91M3RsdVFITDJ5NkdNWENSWHdnN1g3dGdqQm80S1hGSnNWRFNUUEVJbXdlcEwxZkN6WFdWU2w3bTBiaFdFdHFkUFZsdl9zd3dEQy1RZUJ1ZW14UmRyZy1oRg?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Cuban and Brazilian presidents condemn US military strike on Havana",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVEFZNklwQUFkekJKaXg5cEFzVE9Ia2diSlZOOHlIZlhKbGZMMVp6bWU2eDVZQ0ZKclA3ejctTzJsY1IxYlYzWUtIX01nUnBGVnZzMjhfZUp5dlBMZlRscDlSVUgtemJZUDJpUnlaNERNNzFlYVBaWWNRVEZiVXlqTnJYMjJzUDlxSjdQR2VXRkxEcEZHbDJXTjIxQTNUZ3haS2lXSUxaUzLSAbgBQVVfeXFMTzd2UERfdmlnelctbnpvRTc2UVQzSy1oTzl3VlBNMVJZaTR6REFQUVdhNzMxT1hRYTl1ckVXZ3V0d0I4T2hiWFR6M0UzRWNKOVpPbjBTT1BJdWZmdUhaOE91M3RsdVFITDJ5NkdNWENSWHdnN1g3dGdqQm80S1hGSnNWRFNUUEVJbXdlcEwxZkN6WFdWU2w3bTBiaFdFdHFkUFZsdl9zd3dEQy1RZUJ1ZW14UmRyZy1oRg?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CUB",
+    "TUR",
+    "USA"
+   ],
+   "title": "U.S. Pressured Cuba's Castro to Accept Exile in Turkey Before Airstrike",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRUhfUmxneDV5NnhQQWE0c0tUUlRXX3FBTnBieE5LS0ZJMGJlRUJmY2RKeGU1eVdRQzlPakhucS14M1NoemJubUpLZHdqS0JHU0N4S2w1YjJVZTVMamt5UU1uNmdXTUJwakl5ajdIMkFodWRWUEtQSlpJR2dldUNTOFp0Rzg?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "U.S. Pressured Cuba's Castro to Accept Exile in Turkey Before Airstrike",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRUhfUmxneDV5NnhQQWE0c0tUUlRXX3FBTnBieE5LS0ZJMGJlRUJmY2RKeGU1eVdRQzlPakhucS14M1NoemJubUpLZHdqS0JHU0N4S2w1YjJVZTVMamt5UU1uNmdXTUJwakl5ajdIMkFodWRWUEtQSlpJR2dldUNTOFp0Rzg?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D2-13",
+   "family_name": "领空与海峡关闭",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CUB",
+    "USA"
+   ],
+   "title": "Travellers Stranded At Cuba Airport As Airspace Closed After US Strikes",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcUdKWHZzZWtuN213SWhleEQ3MW5vNm1rOGMwaWprc3hIQlYwOWdXVmxBRzl0Qm9HQjBZanNheF9aOXAzTGNHd1FybmtmZnJVc2VFejJVQzZYWWVPYzhXTzM2NUoxUDFLeHh2MjlrdGluZkc3X0NuclpHWnVsMUNVRzFrUUpEMDU4cmJHSTZDbFBvQjhOMnBpT0x2ZFFjbEUtZGtQWkZETWxXNzJnWDF1QVRR0gG6AUFVX3lxTE5wZm5qYW1abDZONU1GUnNMWTVFNUxSWDU0TVBfUGhwMkk2c1VOU0l2ODFTSWVEZU5uMzZlM2V6SDl6WDhZT2xaOF9nYnpidFRfakNuM1puTUh3eU40Uk11OHJaUGNpMXZVSThJYkdJZEdEeTVUdkg1R3dyeXV1WDc3NXZ1VndGYVFaMmpxQWNBaHVYUlpndEgyeDVMMUE2V000QzhDbnhEMGk0OWkxNWsxbS1EczB6bGZ5Zw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Travellers Stranded At Cuba Airport As Airspace Closed After US Strikes",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNcUdKWHZzZWtuN213SWhleEQ3MW5vNm1rOGMwaWprc3hIQlYwOWdXVmxBRzl0Qm9HQjBZanNheF9aOXAzTGNHd1FybmtmZnJVc2VFejJVQzZYWWVPYzhXTzM2NUoxUDFLeHh2MjlrdGluZkc3X0NuclpHWnVsMUNVRzFrUUpEMDU4cmJHSTZDbFBvQjhOMnBpT0x2ZFFjbEUtZGtQWkZETWxXNzJnWDF1QVRR0gG6AUFVX3lxTE5wZm5qYW1abDZONU1GUnNMWTVFNUxSWDU0TVBfUGhwMkk2c1VOU0l2ODFTSWVEZU5uMzZlM2V6SDl6WDhZT2xaOF9nYnpidFRfakNuM1puTUh3eU40Uk11OHJaUGNpMXZVSThJYkdJZEdEeTVUdkg1R3dyeXV1WDc3NXZ1VndGYVFaMmpxQWNBaHVYUlpndEgyeDVMMUE2V000QzhDbnhEMGk0OWkxNWsxbS1EczB6bGZ5Zw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "领空与海峡关闭",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "SAU",
+    "YEM"
+   ],
+   "title": "Houthis say 35 dead in Saudi airstrikes on Yemen's Red Sea port city",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTmUxQXN5U1J2RTVaYWt6VkJrQlU2dEdjTDdLT2pwRTJoSXg4OUUyUE5NdDlzS0dCdk9fV09yVEZoRGxBaE5JLVpZNzRldnJUSHpsSk1lSGRaREdJOTNXZ1JOV2JmbUhZZ0p4bjVLaEhlbXNKVDZHbEplYjhTaUJOMlZ2a3l1U29mUWR5WWNXUGFwd05rQkRneWM5Yzd5d0FlVlFYTXlOVW5ZQnotSlVEYUFHZmk4MDlqRG1ydVlFV1RzSUc2?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 4,
+   "links": [
+    {
+     "title": "Houthis say 35 dead in Saudi airstrikes on Yemen's Red Sea port city",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTmUxQXN5U1J2RTVaYWt6VkJrQlU2dEdjTDdLT2pwRTJoSXg4OUUyUE5NdDlzS0dCdk9fV09yVEZoRGxBaE5JLVpZNzRldnJUSHpsSk1lSGRaREdJOTNXZ1JOV2JmbUhZZ0p4bjVLaEhlbXNKVDZHbEplYjhTaUJOMlZ2a3l1U29mUWR5WWNXUGFwd05rQkRneWM5Yzd5d0FlVlFYTXlOVW5ZQnotSlVEYUFHZmk4MDlqRG1ydVlFV1RzSUc2?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Yemen's Houthis say Saudi airstrikes kill 26 in Red Sea port city",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE14R1lzVkE2eVBDazNCaXcweUZaNHloelU2bWZ1ZENhUkZtUDVqLU03N0x4X1pWekJHZk1neU5JdW9rWGI1TUZxV3BQaGZNRlBFUmdfXzFPc3g?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Houthis Saudi Airstrike Kills at Least 35 in Red Sea Port City",
+     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOQTdTQUR3ZWlKMmJUVm1hUWliblAxdTMxUzZVbWxZMWRERGY5N0ZueEpMWHg3YjBSdTVhVXhsVmwwcm90a0dUcEF2c2NpUGlvdGZUb3d0TUdVNENVY1hmem1uQnNxVVg0SHh5M1JQX1NBNW4zcmxrYXd5cG1vdkV6NkZEbm02Y2NYZElwNkVOZllySDAxZWZqUURjUXpqR1VQX1djQmpFLVJ3TFlkeUhHM28tc09ScjdFclHSAb8BQVVfeXFMTW1iNTVMWDNud2NqWW9NS3J3ZEw5dUhPUmEwRjlzcWdiNWNkYkFMQlMxSVV0QkhLS1NvWDBLVkpOckxUTVhaNnZSd1NNd2ZUaDBVRkw3ai03THY5eEVubXZLN25YUzNMcUtlSVhGS0xuVUFSX0ZBcVVGM1k5Ry1HandRV1lCbHl3dDhseTNvWTd0eDVZc0JDR1BDZjZBMGtackQ0YU1leDVIMjF3eWExY2RDcWJYWDdpOWxZVThTSTg?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Yemen: the Houthi-run Humanitarian Operations Coordination Centre says Saudi Red Sea ports will become a 'theatre of mil",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQelhjczNUTXV5OTVkS0RuQmVKSlh4WTQ2QW9rSjlMX2QxMGhoYy1FT2dtUEN6aFpTamVRaTNDQ2xKX3FoZHI4RkpwVUgwX3VYMWFWVlNNQ0M4cHZ2Tl9PV2NmZWYxSlUyU3lXMmhiM2NDNXRxUVNZZVFjMXMta1Rpb1VCbThXNUpEcThUM1EtSlU1OUM5ZmFRU2VNOXA0el9yVzhGN19xYW8zeHBTYS1NUUpZcVJxQWlwYmR3UkVRSDdiR0lId0dsR0VZVGh1YTNSU3lwRHhzNFJiaHdYb0FzXzNpSHBlajg?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D5-05",
+   "family_name": "产品责任与消费者诉讼",
+   "dim": "D5",
+   "direction": 1,
+   "strength": 3,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "A new class action claims Yankee Candle's 'limited time' email discounts are fake.",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTUc5MENxTlVtTktiRUliSjhjck9qVXdBdHM2bWNFN0pTOUp0enZ1UWhkQkJOdmw0UXl2VExJbmZPS1hjV0RLbWx3WXdYSDlqLThLZGVpM2EwRy1SNDRZV2psN0RscTBVSlJpbG54YmdSaUwtNUZDclZZMng2RXBTNWJPdmZyazdlVFYyWWMzY3k0SjloZkFzbkpxQkszM3lweHFlYzNFR25xUlZ5X0E?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 3,
+   "links": [
+    {
+     "title": "A new class action claims Yankee Candle's 'limited time' email discounts are fake.",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTUc5MENxTlVtTktiRUliSjhjck9qVXdBdHM2bWNFN0pTOUp0enZ1UWhkQkJOdmw0UXl2VExJbmZPS1hjV0RLbWx3WXdYSDlqLThLZGVpM2EwRy1SNDRZV2psN0RscTBVSlJpbG54YmdSaUwtNUZDclZZMng2RXBTNWJPdmZyazdlVFYyWWMzY3k0SjloZkFzbkpxQkszM3lweHFlYzNFR25xUlZ5X0E?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "A new class action alleges Bose sold S1 Pro and S1 Pro+ speakers without disclosing a battery fire risk.",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBpdVV0S09ZYjlfMm1BWDZUSkQyZXB0WDUwYUZITms0MWFuVERSY3M3cnZFWG1relVwUDl2N3lHbWJyLWNzeFZvMlNQeTNyRFZZZWFGMHFKb2dPWERvWmhVYmFZWVB3MDhiUlJ4R1ZETG5wRkhKcGtaSnNiSTY?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "AADX INVESTOR ALERT: Class Action Lawsuit Filed on Behalf",
+     "url": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxPdDhkQVdwOVllTXQ5WU9CVkJCdE9sZW1qUG1GdkpuUHZuQm05YkZ0b1hSNlRkU09BelF1SFRVdE9aS21JVFpERW5ZNGJKTjZTWThoLWVwMm54bnBQU1M5MkxaeFRaRnZRUXh2SHcybXZvTXh2RXlwT0ZmMTA1YVVvWWJQbkhCbG9IemFiT3lZTEk4bFZ2eTNoT2NIbFQyWUxobzd0YlFsc2pwWEktTEQ2VTJhQngyekZUUnpFeG9yV1dQRWN5Vkg2dkNqM2lublVwbXhsc084Ql80dXJMR2NDQmtINmxCVHhuN2JHRno4SmZOTFBoM1JBaHdjTTFYYzRyeHJwWEdlVWhUUm5tM0RGb3JtcXJWZkJ0UlZFWm5PVzlESmQ4eEFlb3U1WGVqTEUzQVR3ekVSN24zeE1FSHhyS3hEb3hKNWNSQ3UzS3dJdGVYS2FuV1YzejdSVDBhdTA?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "产品责任与消费者诉讼",
+    "D5"
+   ],
+   "note": "假设语气:claims"
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D4-04",
+   "family_name": "运价飙升与附加费",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "CBRS Class Action Notice: Cerebras Sued for Securities Violations After Short Seller Report Leads to 6% Stock Drop – Investors Urged to Contact BFA Law by Febru",
+   "url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxQeXhoSDZBRmZBLVhuQkJZMDFmYVN2anRxSGtMb0txOWJaN0ZNUXZ5Z2RmXzhxdzhiUEY1M19na0hRQmg2S3FwOUFCbUpNT2V2aDJpaVBSMkFlemFteHdpb0ExcXlVQTJvSml1dUsyNF9yN2M2bnNIbEg1bVBKV0M4YkpVMlhqVzVHNHVZU0laYmQyemR1QzRpRkFIT054N0toajZmZHIwZDJ0cWoyU1huN2J5cU50WDJ0SURQRTUyZjNrTlBmbGRrblRUOGxpemVmUnNaSTB3Q1c1M1dVaDZJbkJwbFg1eFhhUDhDQzJmRmNjZ1RncDRDSnVwUzZHWm0tWGdXZXZORDRxTnFWWDlnWldlOWxfZTlZakhuN0VYSERaalpoa3ZYcFNqOVd0V0FjWXltdkplbHRhVUduYUpnODFYOFJLTmVydHN2dw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "CBRS Class Action Notice: Cerebras Sued for Securities Violations After Short Seller Report Leads to 6% Stock Drop – Inv",
+     "url": "https://news.google.com/rss/articles/CBMizAJBVV95cUxQeXhoSDZBRmZBLVhuQkJZMDFmYVN2anRxSGtMb0txOWJaN0ZNUXZ5Z2RmXzhxdzhiUEY1M19na0hRQmg2S3FwOUFCbUpNT2V2aDJpaVBSMkFlemFteHdpb0ExcXlVQTJvSml1dUsyNF9yN2M2bnNIbEg1bVBKV0M4YkpVMlhqVzVHNHVZU0laYmQyemR1QzRpRkFIT054N0toajZmZHIwZDJ0cWoyU1huN2J5cU50WDJ0SURQRTUyZjNrTlBmbGRrblRUOGxpemVmUnNaSTB3Q1c1M1dVaDZJbkJwbFg1eFhhUDhDQzJmRmNjZ1RncDRDSnVwUzZHWm0tWGdXZXZORDRxTnFWWDlnWldlOWxfZTlZakhuN0VYSERaalpoa3ZYcFNqOVd0V0FjWXltdkplbHRhVUduYUpnODFYOFJLTmVydHN2dw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "运价飙升与附加费",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "UniUni winding down business, owes Gofo over $34M",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTERZam1pWUoybWE0bHMwU3V0MFNWbUpoLW41QXB2UWFqaUxlYzEtR0lfYi1YaDZsdHc5Rjg2bThYOElxaHluU20xQmF3LWJjVlVXSkdTVUdYcER0cUp6b2RHZ212amsxdTdud294Szc3NHllanlPYkd3amdtdWdSTWsyQUgtaUQ0bC1WQ1lBc0duVU40UXhv?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 3,
+   "links": [
+    {
+     "title": "UniUni winding down business, owes Gofo over $34M",
+     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTERZam1pWUoybWE0bHMwU3V0MFNWbUpoLW41QXB2UWFqaUxlYzEtR0lfYi1YaDZsdHc5Rjg2bThYOElxaHluU20xQmF3LWJjVlVXSkdTVUdYcER0cUp6b2RHZ212amsxdTdud294Szc3NHllanlPYkd3amdtdWdSTWsyQUgtaUQ0bC1WQ1lBc0duVU40UXhv?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Huron County extends solar, battery moratorium to March",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQaVFLS0tEUk4zOEVqbWF6TXBvd2MzS3ctUFktbDk3UlF0MGVwc0lUVDRTUVpCaTFiYUZsLVdUcGFVdzRxdUVhYXAxaEJyOEdYaGMxZ082Ry1Hd3h6cExSaWJ0MksyX3RMNlJCb1RrbHVlNnlvS0NxYWFVNnN0NmdRNGgxb0pncTlzWTZzdjNOM0JGQUNTUTVBNF9yTTJZdWZtaHRKaHFRUjc3b00?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Selenium Vacancies Dim Light in Gated Semiconductor Monolayers",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMFo0c1RIMy0tUzFYc19xd0E1dkdxYm9xZE1sRVFwYTN4ZS03eklacnV3aUx5U2JWQUF3M0hCc2ZuRFZ3bGhGN1lmSkNRSlA3dC05MXBEeTdOX1lGSTJEZmdlNG1Xc09CdDh5OVZfMV9QUDdfXzVfd1RvV3ZpWmRUeGswOW5rdUVlQk9UQUlmU08?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D3-01",
+   "family_name": "实体清单新增",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "New smart ring promises 21-day battery life, while slimmer sibling measures just 2 mm",
+   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOaThJMUVlazBBUjI2VXY2SlEzbHVzblhmYlZVaEZScEFPRWtPakpSNXBDaUZEaU5zRVF2WGt1NHMyVEZxdEo0SjNzNEpOZjlvWkxhdTFDc2dBZlRCcnRKbmdfWjZXNUZRRzA4UUgzOWlLM0otLW9lTmxsc3p0ajJiSjQ2Y3lqd0V3WjBWZFVsRVM0WTRLRHZOMk85NkxzbTRUcHJWRXoyXzZFWG1McVpsQjNORWxiUGoyR2RTbzhjOUtXLTM2alBkbQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "New smart ring promises 21-day battery life, while slimmer sibling measures just 2 mm",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOaThJMUVlazBBUjI2VXY2SlEzbHVzblhmYlZVaEZScEFPRWtPakpSNXBDaUZEaU5zRVF2WGt1NHMyVEZxdEo0SjNzNEpOZjlvWkxhdTFDc2dBZlRCcnRKbmdfWjZXNUZRRzA4UUgzOWlLM0otLW9lTmxsc3p0ajJiSjQ2Y3lqd0V3WjBWZFVsRVM0WTRLRHZOMk85NkxzbTRUcHJWRXoyXzZFWG1McVpsQjNORWxiUGoyR2RTbzhjOUtXLTM2alBkbQ?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Selenium Vacancies Dim Light in Gated Semiconductor Monolayers",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMFo0c1RIMy0tUzFYc19xd0E1dkdxYm9xZE1sRVFwYTN4ZS03eklacnV3aUx5U2JWQUF3M0hCc2ZuRFZ3bGhGN1lmSkNRSlA3dC05MXBEeTdOX1lGSTJEZmdlNG1Xc09CdDh5OVZfMV9QUDdfXzVfd1RvV3ZpWmRUeGswOW5rdUVlQk9UQUlmU08?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "实体清单新增",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "USA"
+   ],
+   "title": "Section 232 Drone Tariff Relief: How U.S. Manufacturers Can Apply",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPVjdpb3VzODNZYVZBQWprM2RCcGxXZjduWjhGT2U5R1hIYmt1WWVYNUJsbWI0bC1wXzdUQzFUNWQ2bnNBZEpKLVUyaWlvakxGUDlDM29xSU9xNTJnUnRSU1BudVUwSVk1WVVpbVliMUlocnV5NUlrQkdjOEVZQno3SkpyYlFCeW1KRnc?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Section 232 Drone Tariff Relief: How U.S. Manufacturers Can Apply",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPVjdpb3VzODNZYVZBQWprM2RCcGxXZjduWjhGT2U5R1hIYmt1WWVYNUJsbWI0bC1wXzdUQzFUNWQ2bnNBZEpKLVUyaWlvakxGUDlDM29xSU9xNTJnUnRSU1BudVUwSVk1WVVpbVliMUlocnV5NUlrQkdjOEVZQno3SkpyYlFCeW1KRnc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "加征关税与附加税",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "US, China agree to extend tariff truce to July 2027",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOSFYtUU1nV3hLczZId0FhZzNnb3N3N3BmOVRmdTFIa1YtNjh0TUNKWER1X1NpcWx4TG5nQXFfdkJMVFRCYkdhcEQ0c3UxVWlHUHQxeWRqekNpQld3Rjd5NXV6RVZteEE3ZW1KOEc5SU9RQjgxeU9relVGODJGdWNnc2dOZUpJT0N4SGFOYUpCRQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "US, China agree to extend tariff truce to July 2027",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOSFYtUU1nV3hLczZId0FhZzNnb3N3N3BmOVRmdTFIa1YtNjh0TUNKWER1X1NpcWx4TG5nQXFfdkJMVFRCYkdhcEQ0c3UxVWlHUHQxeWRqekNpQld3Rjd5NXV6RVZteEE3ZW1KOEc5SU9RQjgxeU9relVGODJGdWNnc2dOZUpJT0N4SGFOYUpCRQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关税豁免/排除/下调",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "New year brings potential for new tariffs",
+   "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxORDZMajBlN25hay0zQnFnWFlUdGNZRC1mYnhyd1lOeHdWa2hWZTlWSURLUkp5ZHdkMF9rRkRqaGlkOEZFdGY3dUprSGhHWGRXeTI5OERBS0hObFdGTkZpR0xqTE9hX0hVTDdSNy14UWJkUUlKRmEtaUEwZU95MTVQOExzVC03WEV6ckxEaENWcC1kMjZKNXJINnM5cEhOVXN0bkpCNw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "New year brings potential for new tariffs",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxORDZMajBlN25hay0zQnFnWFlUdGNZRC1mYnhyd1lOeHdWa2hWZTlWSURLUkp5ZHdkMF9rRkRqaGlkOEZFdGY3dUprSGhHWGRXeTI5OERBS0hObFdGTkZpR0xqTE9hX0hVTDdSNy14UWJkUUlKRmEtaUEwZU95MTVQOExzVC03WEV6ckxEaENWcC1kMjZKNXJINnM5cEhOVXN0bkpCNw?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Trade court opens door to $30 billion in additional tariff refunds",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPck0yQnNWZXJ1eFNPUjdDNkIxdF9mSjhkc1lvWWttQmxXN0xlOXhRWHpKMVBrSVpIdkpFSkk4ZTZ0cGhaRFM4RFRtZHlOMnhZcHNwb0ozZUNpYWxDS1p6b0JCUjZnejVwOFlEdFBhdjlQcTFzelZTTnhFRk5Yd1JBZjJKLTZEMkNFRDNCc2tnNF9wajJGSFBDMC1rZFIzbGVvRXdRSVVRWVE?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "加征关税与附加税",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D4-04",
+   "family_name": "运价飙升与附加费",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.968,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "2027 Tariff Adjustment Plan: Detailed Rules for Import and Export Tariff Adjustments on Lead-Related Products [SMM Analysis]",
+   "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQOWZGQ3Q1d1FpQXFNUTFjS3hQcnNHN00wTl9fWWxHcXRSWDFHSENOal9KYzlCOGVRYkk4c3BnS0lybFhCYmdlcjY2d242cjIzc3MwMU04dVNfRUhJWnNZeVk1dGdDLW5pZW9BSnpLMnkyTlpiNWNoZkt3Szg3cVlNY1BibHpZSUlpbWV6R2hGbTlqWGpQem1MdHUwdUJ2NndZc1VIM2NQZWN2RVF4MmJyWlRKOTd5MGJkaUlha3lXZ0I2NkZEZkdKV2VHbm15S1YyMHVxcEUtOENWb3JJeFMzYi1vSGRrNWtCUnVWOEV5X3lmWXVzMEVabF9zUHNKSXpHVGNRQTlWOE5uZkc3b2VqUTRWWmlpZlJkMnBJMS1EOGp3dw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "2027 Tariff Adjustment Plan: Detailed Rules for Import and Export Tariff Adjustments on Lead-Related Products [SMM Analy",
+     "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxQOWZGQ3Q1d1FpQXFNUTFjS3hQcnNHN00wTl9fWWxHcXRSWDFHSENOal9KYzlCOGVRYkk4c3BnS0lybFhCYmdlcjY2d242cjIzc3MwMU04dVNfRUhJWnNZeVk1dGdDLW5pZW9BSnpLMnkyTlpiNWNoZkt3Szg3cVlNY1BibHpZSUlpbWV6R2hGbTlqWGpQem1MdHUwdUJ2NndZc1VIM2NQZWN2RVF4MmJyWlRKOTd5MGJkaUlha3lXZ0I2NkZEZkdKV2VHbm15S1YyMHVxcEUtOENWb3JJeFMzYi1vSGRrNWtCUnVWOEV5X3lmWXVzMEVabF9zUHNKSXpHVGNRQTlWOE5uZkc3b2VqUTRWWmlpZlJkMnBJMS1EOGp3dw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "运价飙升与附加费",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-06",
+   "family_name": "自贸协定签署与生效",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "title": "China Zero Tariff Trade Could Lift Grindrod Stock And African Exporters",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMzV3Ym9ScnhLTENpS2I2cnBwbzA1M2JtSHVyTk1uZWowX2pXY3hCTk8zYl9GVHZva3Vnd1VyWHlldUJJeHI5SldHMmcyVnFDcnd4ZmJ1Wm8yME4weWtKN2NoVGxsVGxiek1TZ2Vyb0xfRmNxTHNDZ2R1dWFLV1RxcjVXMWdGVGZxVHBXSWZIN3dvcENUV3QzSGJB?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "China Zero Tariff Trade Could Lift Grindrod Stock And African Exporters",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMzV3Ym9ScnhLTENpS2I2cnBwbzA1M2JtSHVyTk1uZWowX2pXY3hCTk8zYl9GVHZva3Vnd1VyWHlldUJJeHI5SldHMmcyVnFDcnd4ZmJ1Wm8yME4weWtKN2NoVGxsVGxiek1TZ2Vyb0xfRmNxTHNDZ2R1dWFLV1RxcjVXMWdGVGZxVHBXSWZIN3dvcENUV3QzSGJB?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "自贸协定签署与生效",
+    "D1"
+   ],
+   "note": "假设语气:could"
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-06",
+   "family_name": "自贸协定签署与生效",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "IND"
+   ],
+   "title": "Modi discusses how free trade agreements could expand India’s exports",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNckkwT3hOSmJJWGZnMVFWYWkxaHAxZXhJNTRNRlAzeDBja3V2Z1g1UEFyZXF1SU1lTUc5WG92Z0l3WWhQUFg1YlJBdnJZeG9RTGtxZDV6TFQ3aDZScmp4R2hyMmhPaFV1clJXZ0RtMmZXVEI4eHVOdFowSG1aN3dlaE0tSDdnV2FOcnJnWQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Modi discusses how free trade agreements could expand India’s exports",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNckkwT3hOSmJJWGZnMVFWYWkxaHAxZXhJNTRNRlAzeDBja3V2Z1g1UEFyZXF1SU1lTUc5WG92Z0l3WWhQUFg1YlJBdnJZeG9RTGtxZDV6TFQ3aDZScmp4R2hyMmhPaFV1clJXZ0RtMmZXVEI4eHVOdFowSG1aN3dlaE0tSDdnV2FOcnJnWQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "自贸协定签署与生效",
+    "D1"
+   ],
+   "note": "假设语气:could"
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CUB",
+    "USA"
+   ],
+   "title": "Stocks under pressure from strikes on Cuba, US chip export ban",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS0hPTjNaSFEtQ3hBeHU0aVpqN3dRRUxldVZlVG1wZjlVZjJtTnNickFPSkNoX3BoY1Q3OEpSUU50eUw4b3pnamJrWmFvRFNDRGhfSnllSW12SmpnZ0ROWnVQYnVwcHJxVi1tUnV3U1dmSGZYdkF3UTFlTkNNNDJqdi1R?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Stocks under pressure from strikes on Cuba, US chip export ban",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS0hPTjNaSFEtQ3hBeHU0aVpqN3dRRUxldVZlVG1wZjlVZjJtTnNickFPSkNoX3BoY1Q3OEpSUU50eUw4b3pnamJrWmFvRFNDRGhfSnllSW12SmpnZ0ROWnVQYnVwcHJxVi1tUnV3U1dmSGZYdkF3UTFlTkNNNDJqdi1R?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Stocks under pressure from strikes on Cuba, US chip export ban",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQQ05ndy14SHR1ZUxDWmVpZVFsaE5yeTVDc1pudWhlUTBXT0N4TUdrY1k1UFNsRHJQaXR6SUItZUM4d2dRakluQzI5NUpZTk9VMmdxZ1o4RVBSRG5wTmRIRXAzaWhXcGZHbzA1bEQ4TzdrdVVZUGRaOWNiem5jUnR1N005ZEQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "title": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMVVHVTBkV3NOR3h6WElFV2M3Zkw3V18yUDV6UlN3MmI3M0lDczZ6QVZQYnBqc0RySEhoVHctY2lnNmJSckN5eF9MR3ZqNGZvN2tnaHZUOFFsWEV5c2Z4X2VuamxzNExmUG1DVGFYTEhvb1huNl93Unk1TVhnd1BibWJyMVgzaGkwU1U3SmdRMG12NTQ5UzdyMDNhTzlacm1acXY2WGFHelgwVHBaTExzU3FFQm1Sd3pXb3ZlejlmRERUVWRvSExnamVtVXozVzJGSDVxczljVQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMVVHVTBkV3NOR3h6WElFV2M3Zkw3V18yUDV6UlN3MmI3M0lDczZ6QVZQYnBqc0RySEhoVHctY2lnNmJSckN5eF9MR3ZqNGZvN2tnaHZUOFFsWEV5c2Z4X2VuamxzNExmUG1DVGFYTEhvb1huNl93Unk1TVhnd1BibWJyMVgzaGkwU1U3SmdRMG12NTQ5UzdyMDNhTzlacm1acXY2WGFHelgwVHBaTExzU3FFQm1Sd3pXb3ZlejlmRERUVWRvSExnamVtVXozVzJGSDVxczljVQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "title": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMVVHVTBkV3NOR3h6WElFV2M3Zkw3V18yUDV6UlN3MmI3M0lDczZ6QVZQYnBqc0RySEhoVHctY2lnNmJSckN5eF9MR3ZqNGZvN2tnaHZUOFFsWEV5c2Z4X2VuamxzNExmUG1DVGFYTEhvb1huNl93Unk1TVhnd1BibWJyMVgzaGkwU1U3SmdRMG12NTQ5UzdyMDNhTzlacm1acXY2WGFHelgwVHBaTExzU3FFQm1Sd3pXb3ZlejlmRERUVWRvSExnamVtVXozVzJGSDVxczljVQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Rare earth stocks jump on China's threat of an export ban. History has a 2027 warning.",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNMVVHVTBkV3NOR3h6WElFV2M3Zkw3V18yUDV6UlN3MmI3M0lDczZ6QVZQYnBqc0RySEhoVHctY2lnNmJSckN5eF9MR3ZqNGZvN2tnaHZUOFFsWEV5c2Z4X2VuamxzNExmUG1DVGFYTEhvb1huNl93Unk1TVhnd1BibWJyMVgzaGkwU1U3SmdRMG12NTQ5UzdyMDNhTzlacm1acXY2WGFHelgwVHBaTExzU3FFQm1Sd3pXb3ZlejlmRERUVWRvSExnamVtVXozVzJGSDVxczljVQ?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gai",
+     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOX0RMS3V1eDZxWnJNVmUwcVJIYlFaSV95Z1F0NmVqWnhjLS14M1NZOExNcFg1eFJZaVVYbXl0dTBHb0p0VXJCenpORmNja1VibFZlNW4wUEQ1QzdBT3JEQjBubF9sc01kRW9UdmI3LU9HSEZJVkdFTncwcVVxMVY1ZnJoR0s1S0VzVXU5S21wcjVzdk9haW1ZNWxUS2NIT3Zia0w3XzFDZXlIU1NCc1FBQVZBYU1XRzRJeE45OGNwWXVrU2Y2dVR5X2RyNnVMMkFtTnp5aDFwd2ZkU016NkM5czlBWUhDQUJRZzVTRmtocjQ2M3FWNTBmOWQ3MGhXWDBn?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "Chinese State Media Vows US Will ‘Feel the Pain’ After AI Chip Export Ban",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQm93TkdHZzIxcFdsTHRSNlA2Ulg1bVkzZ3dwRmZTbnFVcGd5a3JhWTVMOGdZSkE1QzJWNVpZUmw3Rk1BQnd6YmR1TmhDOVplbmkybXlyRzJqRms4WGhHNTBDZFlpSjJpazAtZ3JRY05vMVZkLUJQMDNZWWJoUXNaVWtnYzhjcG0tLWRpQnNwNVNsZ1ZKSjE0MDFVaUxNcVZ3NEk4?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Chinese State Media Vows US Will ‘Feel the Pain’ After AI Chip Export Ban",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQm93TkdHZzIxcFdsTHRSNlA2Ulg1bVkzZ3dwRmZTbnFVcGd5a3JhWTVMOGdZSkE1QzJWNVpZUmw3Rk1BQnd6YmR1TmhDOVplbmkybXlyRzJqRms4WGhHNTBDZFlpSjJpazAtZ3JRY05vMVZkLUJQMDNZWWJoUXNaVWtnYzhjcG0tLWRpQnNwNVNsZ1ZKSjE0MDFVaUxNcVZ3NEk4?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-07",
+   "family_name": "技术性贸易壁垒与强制认证",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "President Trump says he won’t sign the chips export control bill, but it will become law without him",
+   "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQUDVrQktuVVNObEQxNzBMUGlzckY1OFZoX256TURHbmNQaW1LSDJYZUxVUmsxanFvVjRlNDNpNHdsb1RtbnNTX2lWNmYzZDBqZ2NzVDZQcmFDdDlYZ0RSZldkNFczVWNRaml6Qy0wOXNnek9iSEE1Njk3OTdfUm9hSUNsY2hWTEg4RzJKdGlQRldKdmJJSV9Qamxna1JtNnB0TkIwR1U1Yk90M0VCVTI0V1NVYjZkc2psNWN3WTc4bW9XMHJ3NGJ1UmZwZVB6b0Jta3FpTHgzQUlkTVlKZ3lYRUNFVC0wSU85RVQzcVZkU0tYY1FtWXZEOWxrSWstbTdLb1RzYlNsckxzcDRD?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "President Trump says he won’t sign the chips export control bill, but it will become law without him",
+     "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQUDVrQktuVVNObEQxNzBMUGlzckY1OFZoX256TURHbmNQaW1LSDJYZUxVUmsxanFvVjRlNDNpNHdsb1RtbnNTX2lWNmYzZDBqZ2NzVDZQcmFDdDlYZ0RSZldkNFczVWNRaml6Qy0wOXNnek9iSEE1Njk3OTdfUm9hSUNsY2hWTEg4RzJKdGlQRldKdmJJSV9Qamxna1JtNnB0TkIwR1U1Yk90M0VCVTI0V1NVYjZkc2psNWN3WTc4bW9XMHJ3NGJ1UmZwZVB6b0Jta3FpTHgzQUlkTVlKZ3lYRUNFVC0wSU85RVQzcVZkU0tYY1FtWXZEOWxrSWstbTdLb1RzYlNsckxzcDRD?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "USA Rare Earth Stock Jumps 20% in a Week and Is Still 80% Below Its June High",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSms1SVlnZVllYUx3Yk5ZQWhVLWM4UmZwa1AxekFNUGdpbUpoVFd3ZG9wX1RKYkFoV1ZtYmZsd3BQSVpTVHA5X1ppLXNjakZxak1jVFRvcTFSYVAwU3Q4T3pqU3A1Rl9MMkNmN1J6SlJHUE1lVWhDZm4xZTgwQVgwc214dDZPTllCSzk5WTBtZ2xjajBXNlByMTVrOGdGTGVBU2JzYjc4dEVmNG9fSENkOU55ZF8yNXdXUktN?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "技术性贸易壁垒与强制认证",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "RUS"
+   ],
+   "title": "Russia Extends Sulphur Export Ban into 2027, Adding Pressure to Global Supply Chains",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNExkN3F3TVRGSks1RmpLQWx6U1dXY0hndXAwQTA5UjBSTGtPTGszdVJTS1ctSTBMdjdYajVqVTJ1QnFPWTBFMENzVlZGclFkS1ROTDVzMW9jNlViVjY5UTRocnp4ZGVMd0VNUzAwclRXSFZfWVFnUnBSM2ZBc3NxbThaT3FtMWRXYUNxTGxIRUVQLU9GN1ZqXzgwc19kaURYMEtuTTkzOUl3Njc4SWc?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Russia Extends Sulphur Export Ban into 2027, Adding Pressure to Global Supply Chains",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPNExkN3F3TVRGSks1RmpLQWx6U1dXY0hndXAwQTA5UjBSTGtPTGszdVJTS1ctSTBMdjdYajVqVTJ1QnFPWTBFMENzVlZGclFkS1ROTDVzMW9jNlViVjY5UTRocnp4ZGVMd0VNUzAwclRXSFZfWVFnUnBSM2ZBc3NxbThaT3FtMWRXYUNxTGxIRUVQLU9GN1ZqXzgwc19kaURYMEtuTTkzOUl3Njc4SWc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "USA"
+   ],
+   "title": "United States Antimony: It's About Trade (Or Embargo) News, Not Fundamental Numbers (UAMY)",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNa0xYQUhaTDBBb1NQclBzc2l2UXU4Q0RzbE5TX3VXdVRsVFBnNTFYOEozNU8xLW5IVEhBa1JkS1YwV1ExYVU0czYtZjRvVktUQnJvNFhSZXdBNHpuMFU5Z0xFOTdCcDBGR1FQVHFlUW9fckdGMm5XR2ltcFk0OHRqTV90V1VhYndHd0RuYk45d0xWU1BfeU5RQmQ5TjBvbWJXV0NGY1pZVkt6YzJ2ODlFQ1NhZ2NqUndFcV9V?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "United States Antimony: It's About Trade (Or Embargo) News, Not Fundamental Numbers (UAMY)",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNa0xYQUhaTDBBb1NQclBzc2l2UXU4Q0RzbE5TX3VXdVRsVFBnNTFYOEozNU8xLW5IVEhBa1JkS1YwV1ExYVU0czYtZjRvVktUQnJvNFhSZXdBNHpuMFU5Z0xFOTdCcDBGR1FQVHFlUW9fckdGMm5XR2ltcFk0OHRqTV90V1VhYndHd0RuYk45d0xWU1BfeU5RQmQ5TjBvbWJXV0NGY1pZVkt6YzJ2ODlFQ1NhZ2NqUndFcV9V?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "USA"
+   ],
+   "title": "Lower Antimony Prices and Delayed Deliveries Weighed on United States Antimony (UAMY)",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcUstYUxxZ3FFVUNUaldtRVVpOXFNLVpRNU1TcDc4emtGRHVOZjJ0Y3JRSTBuSnF1ZVc5aWlKTjlfWXYwNms4OHA5RjVnUmpSbGRVVG9yc3c1a1RCYkdISzJRdks5ZVpFZWdfNk91V010bDVnSFZJeUVXcUdNZ1hrcThwcko0UmRUc3BhU0d6d19Xbjdha0RkNWQtTlRDODExMlRRb1RjSWM?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Lower Antimony Prices and Delayed Deliveries Weighed on United States Antimony (UAMY)",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNcUstYUxxZ3FFVUNUaldtRVVpOXFNLVpRNU1TcDc4emtGRHVOZjJ0Y3JRSTBuSnF1ZVc5aWlKTjlfWXYwNms4OHA5RjVnUmpSbGRVVG9yc3c1a1RCYkdISzJRdks5ZVpFZWdfNk91V010bDVnSFZJeUVXcUdNZ1hrcThwcko0UmRUc3BhU0d6d19Xbjdha0RkNWQtTlRDODExMlRRb1RjSWM?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "DEU"
+   ],
+   "title": "Energy Fuels (TSX:EFR) Eyes Doubling Rare Earth Magnet Capacity In Germany",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVUFGSTJnX195MFIxOGhQaE1ib0haSkt5MkNHR3prXy1XMnpkMi1rWU1IdUVTMXM5XzBZUXBaTzFvQm9BYk0ta3Y4akNEWklzeW9NOHRsaWNFM3hCWFVSMjlDVWFNWmJaQ1lOdmRtNGEzVGxsNlR5dkdyVFNWMUY1VmQxaVZXV3hzV3c?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Energy Fuels (TSX:EFR) Eyes Doubling Rare Earth Magnet Capacity In Germany",
+     "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOVUFGSTJnX195MFIxOGhQaE1ib0haSkt5MkNHR3prXy1XMnpkMi1rWU1IdUVTMXM5XzBZUXBaTzFvQm9BYk0ta3Y4akNEWklzeW9NOHRsaWNFM3hCWFVSMjlDVWFNWmJaQ1lOdmRtNGEzVGxsNlR5dkdyVFNWMUY1VmQxaVZXV3hzV3c?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.968,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CUB",
+    "USA"
+   ],
+   "title": "Support in Tampa is mixed after the U.S. military strike on Cuba",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUHUtZUFudm9ENVU0QjEtRWNNeWx0WFpQWU5uQmdRNnFvS2pRbVMzT2xBR2VBb3I4ZThqWFVvemZhX2REMGhuZkxreXIwQWcyTTk4NU1QWFdnUU9RU0JiVkRTVzhfdG1kYjJqNjNpQWU4U0ZPSm1KaHBKNlFQTWlMaUljRlNQemt1d1d1M3RQS0JxX1hySHIzQzVJN19uZTUxVkp2OVd0WDRDWHUtRURRVw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Support in Tampa is mixed after the U.S. military strike on Cuba",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUHUtZUFudm9ENVU0QjEtRWNNeWx0WFpQWU5uQmdRNnFvS2pRbVMzT2xBR2VBb3I4ZThqWFVvemZhX2REMGhuZkxreXIwQWcyTTk4NU1QWFdnUU9RU0JiVkRTVzhfdG1kYjJqNjNpQWU4U0ZPSm1KaHBKNlFQTWlMaUljRlNQemt1d1d1M3RQS0JxX1hySHIzQzVJN19uZTUxVkp2OVd0WDRDWHUtRURRVw?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "American Airlines Has a Boeing 737 Stuck in Cuba After U.S. Airstrike That Cleared Airspace Over the Island",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOM1VpYWExWUw0Wm9MSnMzTERJMGZXQmp1aEZpRm9FYWUxRDd1aWJFREtCUzVQOFR0M1dLdmM0bjdKY1YzeFROYl9SeFd2UDFZOXVJUTJTWHdlYTA4UVdtZ0JoUEJvRUE3YlJsVlRxbTVmUXBlRWlOOEFCMm9qR0c1ZEhfOEMyMGFXMERtbm1BWVNLZmdxaGN4TDBhbnZsQnN1Y1J0VWZWOWpzMDVJbFNhTDFFb1BCWVpMRDhXSzZlWnFpYWlHZ2lOMmppZjNZX2dxWGlTb1JWYjZzbHhOcXFoeTB2dXdpSXZi?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D2-03",
+   "family_name": "经济与金融制裁",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "ISR"
+   ],
+   "title": "Can Sanctions on Israel Stop Illegal West Bank Settlements?",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWlFudkF6NnVCSGNscjIya19uTl9oanVGZmczVTE5Xzg1ZHRPYTF2NHBlMS1nZllfaHVsMGQ4M212VkZKVUlLUE9ab3NveFVLT0Y3dVBPWXByZHQ0TXFkeEhOaXFSTjJFbGRZRHFWcVltdFhxcVVkYWFObW41a3hGTE5maHNrXzZmVXkxc3d3?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Can Sanctions on Israel Stop Illegal West Bank Settlements?",
+     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPWlFudkF6NnVCSGNscjIya19uTl9oanVGZmczVTE5Xzg1ZHRPYTF2NHBlMS1nZllfaHVsMGQ4M212VkZKVUlLUE9ab3NveFVLT0Y3dVBPWXByZHQ0TXFkeEhOaXFSTjJFbGRZRHFWcVltdFhxcVVkYWFObW41a3hGTE5maHNrXzZmVXkxc3d3?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "经济与金融制裁",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D4-02",
+   "family_name": "港口罢工与拥堵",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.968,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Chattogram Port Congestion triggers new penalty warning",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOX1hIUVUzUmNtXzNiYTQ5NmI0LWE2M2kzZHVYREpQZ3U5NGJxVE81ODFsQS1vRFUzSThnN19vbkYyUXlZRmZzVzlDOHJpeFhSMnlTTnpLbGl5dG9MZEt5clU5MlFGcVBEcmFxMi1yQ0J6UlFEZW80ZmhTaFUtdkFYei1OV0pQOGZIZXgtUHJ6d2Y2c1ByUkJQVlA2T3NheXg2cFBrLVJ2cDJBOGVKT0E?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Chattogram Port Congestion triggers new penalty warning",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOX1hIUVUzUmNtXzNiYTQ5NmI0LWE2M2kzZHVYREpQZ3U5NGJxVE81ODFsQS1vRFUzSThnN19vbkYyUXlZRmZzVzlDOHJpeFhSMnlTTnpLbGl5dG9MZEt5clU5MlFGcVBEcmFxMi1yQ0J6UlFEZW80ZmhTaFUtdkFYei1OV0pQOGZIZXgtUHJ6d2Y2c1ByUkJQVlA2T3NheXg2cFBrLVJ2cDJBOGVKT0E?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "港口罢工与拥堵",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D5-05",
+   "family_name": "产品责任与消费者诉讼",
+   "dim": "D5",
+   "direction": 1,
+   "strength": 3,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.968,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "CTVA INVESTOR ALERT: Class Action Lawsuit Filed on Behalf",
+   "url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQbTRtRmtDbWVHVTMydjFGYmtaWWhFRllyRk5MblN3WmgxZkhEQWEtREFGVUZ0MTZxVGw5R1gzSUtUNmxHNHc3eEQxODh5UWtWNEdiVjYxNlROWDVlbzg5dlNJeWs5ck5ZdENxVFpsOGhsc3QxWkhEcmkxWl9QaURWUDB0TE56ZmEzWWhwYm1nQnYtWDBSS0JCUkJGLXB0dk9wSTZ6UERpYU5LZVpfckc5eHZkY2xNQXpBU0gxTGUtNXhjZmFJb3JqeFVIeENTVlNJTVdfTnU0TjlSaHc0MTBxNWNHaENRcnFyUjdybFFFRzk4MHlrSkJhUUNhY0FiRWZTVU9lZHdhOU1EWGt5OXZNX3I4MlFPUzVneThfLXdfemRqTko2MXZkQ3pwWWQzZ1hoQ1RHY3BmTlBsLVFlbzhNSXZjYlRfN1k?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "CTVA INVESTOR ALERT: Class Action Lawsuit Filed on Behalf",
+     "url": "https://news.google.com/rss/articles/CBMixwJBVV95cUxQbTRtRmtDbWVHVTMydjFGYmtaWWhFRllyRk5MblN3WmgxZkhEQWEtREFGVUZ0MTZxVGw5R1gzSUtUNmxHNHc3eEQxODh5UWtWNEdiVjYxNlROWDVlbzg5dlNJeWs5ck5ZdENxVFpsOGhsc3QxWkhEcmkxWl9QaURWUDB0TE56ZmEzWWhwYm1nQnYtWDBSS0JCUkJGLXB0dk9wSTZ6UERpYU5LZVpfckc5eHZkY2xNQXpBU0gxTGUtNXhjZmFJb3JqeFVIeENTVlNJTVdfTnU0TjlSaHc0MTBxNWNHaENRcnFyUjdybFFFRzk4MHlrSkJhUUNhY0FiRWZTVU9lZHdhOU1EWGt5OXZNX3I4MlFPUzVneThfLXdfemRqTko2MXZkQ3pwWWQzZ1hoQ1RHY3BmTlBsLVFlbzhNSXZjYlRfN1k?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Robbins LLP Urges TCOM Stockholders Who Lost Money Investing in Trip.com to Contact the Firm for Information About Leadi",
+     "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxPY04wVFlnUFVSWDk2Zk9NNlN5Nk1yV2o4YkFpVHdBTjZNWGpuZ3NJWDBrNGE2b2xFQzBEV2p3S2dmdkxtN0JSamZnUUZYQzE2MEdjakhvWXlJMHVKU2o5aEVJREo1QUJteWhndVJ5LUFOUXhOdmY2Y0lSd3NVOVJfdEZjOGZrU3k3VFQ3UnJFMERMZF9MSUVCdmRDOERxdlRQTXEzV0wzc0wxekVpZXZUM2p2eGpwd05tX3JLVHhvMnE4T1lOVGg0a0FIb3lsdi1VWjl0VXBaVnFvdTNmb0FPaG02MUZEcXlHbTRGcTMxQ3VSSGdESy1PSGlLZXo5R0ZjdldHalhqUjMxZjRLOE5MNFNJRzB0RndHNVlVTURYTDNHUXdKMVE?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "产品责任与消费者诉讼",
+    "D5"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D5-06",
+   "family_name": "强迫劳动与供应链尽职",
+   "dim": "D5",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "5 Smartphone Releases You Can Expect In 2027",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5oeEZnSlczN3dQdFBRU2Y5TDl5a2MtR0p3U3kzV0RHTDZHdTFxM3BUdG5lcGRiV2YtcV9jUE01RjVDaUhLRGFPRXgybm5yWWtaMEY0QnlEelFBLWROclpNY2JzRTdoMUJaWGc1ZTBYZXlpR2FtM2owRnpR?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "5 Smartphone Releases You Can Expect In 2027",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5oeEZnSlczN3dQdFBRU2Y5TDl5a2MtR0p3U3kzV0RHTDZHdTFxM3BUdG5lcGRiV2YtcV9jUE01RjVDaUhLRGFPRXgybm5yWWtaMEY0QnlEelFBLWROclpNY2JzRTdoMUJaWGc1ZTBYZXlpR2FtM2owRnpR?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "强迫劳动与供应链尽职",
+    "D5"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "3 Top-Ranked Semiconductor Equipment Stocks to Buy in 2027",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSHNxekRwWDBMaHBZTmkzTTl2Z1otY3dLMnU2dHRpbDFpZ0t4bkdKaGsycFQyOUZRQW1yQ3dlMmNycWRTYjAtYkpGMURmR2RraTBYSk5PcUwxaXkwa2lEX1FIR2FsaW5XNnZrWVRyaTU2ZHlIYXlfekRUM2ZOeE84SnJxZUdSdUtyT3VORQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 4,
+   "links": [
+    {
+     "title": "3 Top-Ranked Semiconductor Equipment Stocks to Buy in 2027",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPSHNxekRwWDBMaHBZTmkzTTl2Z1otY3dLMnU2dHRpbDFpZ0t4bkdKaGsycFQyOUZRQW1yQ3dlMmNycWRTYjAtYkpGMURmR2RraTBYSk5PcUwxaXkwa2lEX1FIR2FsaW5XNnZrWVRyaTU2ZHlIYXlfekRUM2ZOeE84SnJxZUdSdUtyT3VORQ?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "How our throwaway society is creating a ‘mounting wave’ of toxic battery waste",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOME1aWGNiSVBBWURWRFpXRndkR0hndHpoNTlSLU50dlNlQ2pBS05mRGZVcmVkOFJwYmQxWGJEeUVDRWJEazVObmZwRGl1WEE5Q1RkdmhoYm9yVjJBcE5VRExnSURyQ2Y4bUxrQUFSbnpXQ01wa3puNk95Q3JIMW1tZkhPMlRNcXlGVmx5VkliS0RRVW9rSHZFcGJRSGh0Qk5WcmlyNDR3?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "1414 Degrees advances silicon anode material toward battery cell production",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdDl2U3paSERMN19fRG91MU9kdmxxTXRvZl9QY0JyMk0yNEd2ZlFDalhuRW1mekhVZlY4VGxKWmN0N1dPdklkSmthaVdsNHl4MENkdUVOb19zSVNYNnpjOS1DSVdXcTFVSVlRYy1ab1UwYUNwUzBpMTlJTEdub1lZOTBnOXlTdDlrV2tyekdITXp2MEdUN2VXWkRJM0EzdFN0RENjaHFVLVlMVUhNWFljT043MjFTUQ?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Honor X6f launches with a screen on the back and a 7,000 mAh battery - GSMArena.com news",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOOXBKY2tnMDFYbXZXX3NLcXg4d082RURmeGVPS3JzcTdhQUw3RmF2N2I1NVVKNTMyWEtZNzhoMjdIenJYdE92ZHFTOG96bDVWZEMzdUMwWU9DWk9BMzhvdHZ1T25LUVVydXc5S3hnRDVfTDVPSXdDQnVPMExaR1lPSW04TjBkS1JncUg3Q0ZMZXhFOC1vSWx0QkpMdXpuTWp0RWF6bTZZQkowSTDSAacBQVVfeXFMUDNGQTlhQmRVNlMtOWJZVHh2NWZrSHl3b2V1RHBGTkdzdWtqYUNyeFhiRmxreWxwZE8xOXA4UzZEUVdFbmFaYkNfQ2k1RHJvVkMwSzZqcTJjbEk5eV9OV3NId1YtN2IwcmEwLVZrV010cVpmeHdJNi1rcXROLUZpbTdJMGQ2dmQtMEdqT216UWR6ekVmNFJLZXVsLTFJWV82M0oyUXI2Mmc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D1-03",
+   "family_name": "进口禁令与配额",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "BRA",
+    "USA"
+   ],
+   "title": "Philippines Extends Pork Import Ban, Putting Brazil and U.S. Sales at Risk",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOOElOU1JlQWdETzNqdjhZT0NxdWJrRlhWaUJwYWNnVW9ZSXRVTEJGekpGb1hZb0tsOUR6dml4ZTZGQnlEb3YtLUU2SV9ZMjNRN2UyRm14ZERZVUl0WTliZFYtbTV0dnFNU2xxdWdpOFFCelpqV0RQdnlBRWk2QkZVRHAwMkU3YjhDY09lclREdkU5dHJKZ1ZMaWlmcy0?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Philippines Extends Pork Import Ban, Putting Brazil and U.S. Sales at Risk",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOOElOU1JlQWdETzNqdjhZT0NxdWJrRlhWaUJwYWNnVW9ZSXRVTEJGekpGb1hZb0tsOUR6dml4ZTZGQnlEb3YtLUU2SV9ZMjNRN2UyRm14ZERZVUl0WTliZFYtbTV0dnFNU2xxdWdpOFFCelpqV0RQdnlBRWk2QkZVRHAwMkU3YjhDY09lclREdkU5dHJKZ1ZMaWlmcy0?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "进口禁令与配额",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D1-06",
+   "family_name": "自贸协定签署与生效",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "ARG"
+   ],
+   "title": "Argentina Assigns 50,000 Tariff-Free EV and Hybrid Imports for 2027",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE85U1diX3FtZ2ttdE1OSUVoU2I2SmppalJYMldNOEFFZTYtbW5UMHRaWTN0cS1vMjFaU0xjZVlkdjZGbm1ZanJrYk05ZWVac0Ezc0tHQW9nZjVNbGFlQ19hZFNBaTNtR1JZWXN6RndZYjJsV0lJ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Argentina Assigns 50,000 Tariff-Free EV and Hybrid Imports for 2027",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE85U1diX3FtZ2ttdE1OSUVoU2I2SmppalJYMldNOEFFZTYtbW5UMHRaWTN0cS1vMjFaU0xjZVlkdjZGbm1ZanJrYk05ZWVac0Ezc0tHQW9nZjVNbGFlQ19hZFNBaTNtR1JZWXN6RndZYjJsV0lJ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "自贸协定签署与生效",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D3-01",
+   "family_name": "实体清单新增",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Trump says he won’t sign chips export control bill but it can become law without him",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQzBOVl9BaVREdUVLYXZhT3E2d0V6YXZqWUVJTi1iQ1lxeTBfTk9JRjRHcm9xWEZLOWZVZXBfa1FDNThUdUhPQlJoazZ1alBQNmR1aGFNQTMxY1FobFhqbnJRTmtRd0RTS29Iejd5a21odXMwUDlWQUY3R3pQaDY3TmxFQjB0X0I3NUdHSG9qZm9qdjh2WjlBZDZQY2RTYW8?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Trump says he won’t sign chips export control bill but it can become law without him",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQzBOVl9BaVREdUVLYXZhT3E2d0V6YXZqWUVJTi1iQ1lxeTBfTk9JRjRHcm9xWEZLOWZVZXBfa1FDNThUdUhPQlJoazZ1alBQNmR1aGFNQTMxY1FobFhqbnJRTmtRd0RTS29Iejd5a21odXMwUDlWQUY3R3pQaDY3TmxFQjB0X0I3NUdHSG9qZm9qdjh2WjlBZDZQY2RTYW8?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "实体清单新增",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Trump says he won’t sign chips export control bill but it can become law without him",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQzBOVl9BaVREdUVLYXZhT3E2d0V6YXZqWUVJTi1iQ1lxeTBfTk9JRjRHcm9xWEZLOWZVZXBfa1FDNThUdUhPQlJoazZ1alBQNmR1aGFNQTMxY1FobFhqbnJRTmtRd0RTS29Iejd5a21odXMwUDlWQUY3R3pQaDY3TmxFQjB0X0I3NUdHSG9qZm9qdjh2WjlBZDZQY2RTYW8?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Trump says he won’t sign chips export control bill but it can become law without him",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQzBOVl9BaVREdUVLYXZhT3E2d0V6YXZqWUVJTi1iQ1lxeTBfTk9JRjRHcm9xWEZLOWZVZXBfa1FDNThUdUhPQlJoazZ1alBQNmR1aGFNQTMxY1FobFhqbnJRTmtRd0RTS29Iejd5a21odXMwUDlWQUY3R3pQaDY3TmxFQjB0X0I3NUdHSG9qZm9qdjh2WjlBZDZQY2RTYW8?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "Trump won't sign chip export control bill, saying it 'does serious damage' to US-China relations",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNOVFsZzlUeHd5b2VsSlVtNC1ITE4zTU94U2xQODVWbEtUek9IWTFCUU9kaF9ScU9YbnVQVktoaEdvcFluZVZWdlhmWVpHQVliVVFQUzAzcXhmbFh5WHVxNTJfNHFnNG8zcXgycTRBNHZpZGxVcDVGam9PZzJSX0R3QUlVcW9iLUtCUEV4OW5zNXlLWmJzdWhyTnJPQkxHblN4LXYwLWktN0dXamtlWC1nQW9oN0dkQVJGV0ZqVEN3QUFjeUVYYXlJdU9OQ3p2TFJQZnk4Z01WaUxlVTVZYl9XbmduOA?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Trump won't sign chip export control bill, saying it 'does serious damage' to US-China relations",
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNOVFsZzlUeHd5b2VsSlVtNC1ITE4zTU94U2xQODVWbEtUek9IWTFCUU9kaF9ScU9YbnVQVktoaEdvcFluZVZWdlhmWVpHQVliVVFQUzAzcXhmbFh5WHVxNTJfNHFnNG8zcXgycTRBNHZpZGxVcDVGam9PZzJSX0R3QUlVcW9iLUtCUEV4OW5zNXlLWmJzdWhyTnJPQkxHblN4LXYwLWktN0dXamtlWC1nQW9oN0dkQVJGV0ZqVEN3QUFjeUVYYXlJdU9OQ3p2TFJQZnk4Z01WaUxlVTVZYl9XbmduOA?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D3-09",
+   "family_name": "反制与对等管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "China vows resolute countermeasures if US chip export control bill is implemented",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBtbkFvQUo4ZHhpZTZkZ2xLMlpHdjBvQ0d4RzZrbVJPeE50aDZqWHVxSW9kRVRya0pnaDh3OUxXV0F2d093WXVQbXVOQ0YtbUpMenNscGx5TWxsQjA4ZnVBMld3?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "China vows resolute countermeasures if US chip export control bill is implemented",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBtbkFvQUo4ZHhpZTZkZ2xLMlpHdjBvQ0d4RzZrbVJPeE50aDZqWHVxSW9kRVRya0pnaDh3OUxXV0F2d093WXVQbXVOQ0YtbUpMenNscGx5TWxsQjA4ZnVBMld3?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "反制与对等管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Rare Earth Stocks Rise As Trump Says He'll Sign Export Control Bill",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTzh0T0VhOGRESG1IRW9BeVRLTjVtUEYzTEdhQTRwYXNtaFRrMXBwX1ZCaV9WWHJ0dkwwcmd3SW15ZW14SXFLbFlkRWFTVFBmOTdrSUxCTU1MOEN3d2lrTHJTV3Z6MFRWNG40RE4wVnN2SHlhcFlxakxuZGxDQldwdlVQRENHN2Y5UFU0NjQ4LVVGS1RqTWdWMm8xZHFQVHBxZ0VELWdGVnl2Zy1RaGc?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Rare Earth Stocks Rise As Trump Says He'll Sign Export Control Bill",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTzh0T0VhOGRESG1IRW9BeVRLTjVtUEYzTEdhQTRwYXNtaFRrMXBwX1ZCaV9WWHJ0dkwwcmd3SW15ZW14SXFLbFlkRWFTVFBmOTdrSUxCTU1MOEN3d2lrTHJTV3Z6MFRWNG40RE4wVnN2SHlhcFlxakxuZGxDQldwdlVQRENHN2Y5UFU0NjQ4LVVGS1RqTWdWMm8xZHFQVHBxZ0VELWdGVnl2Zy1RaGc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "CUB"
+   ],
+   "title": "Cuba strikes and a China chip export ban are threatening to crush the year-end rally",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNbjdEd2Q2WnZWUEJEYTZfOGp4RUFHX242Y25pNmo4TDI3NVdCeW55bDJmMHYwV2VhbnRFdHc5Zzl1V1lOeEVnSjRuV2hKZ0hmazI0MWhrWVZoLWNvWHZTTktNaE1oQ0F0dmtSOGZkWnYzcnVsR0tpZlB6QnRXa1RXbFVXOGd2OW1CT2JocUgyTmRRWFhITWRSQnBBVGxjcVByenQxdUFKRlNvUGlKX1AyYkhjbFltMGUxc0dudFhUWlVmVG9fdF9ocDZSeUlnS29OdUVTSkdBTXk?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Cuba strikes and a China chip export ban are threatening to crush the year-end rally",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNbjdEd2Q2WnZWUEJEYTZfOGp4RUFHX242Y25pNmo4TDI3NVdCeW55bDJmMHYwV2VhbnRFdHc5Zzl1V1lOeEVnSjRuV2hKZ0hmazI0MWhrWVZoLWNvWHZTTktNaE1oQ0F0dmtSOGZkWnYzcnVsR0tpZlB6QnRXa1RXbFVXOGd2OW1CT2JocUgyTmRRWFhITWRSQnBBVGxjcVByenQxdUFKRlNvUGlKX1AyYkhjbFltMGUxc0dudFhUWlVmVG9fdF9ocDZSeUlnS29OdUVTSkdBTXk?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "CUB"
+   ],
+   "title": "Cuba strikes and a China chip export ban are threatening to crush the year-end rally",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNbjdEd2Q2WnZWUEJEYTZfOGp4RUFHX242Y25pNmo4TDI3NVdCeW55bDJmMHYwV2VhbnRFdHc5Zzl1V1lOeEVnSjRuV2hKZ0hmazI0MWhrWVZoLWNvWHZTTktNaE1oQ0F0dmtSOGZkWnYzcnVsR0tpZlB6QnRXa1RXbFVXOGd2OW1CT2JocUgyTmRRWFhITWRSQnBBVGxjcVByenQxdUFKRlNvUGlKX1AyYkhjbFltMGUxc0dudFhUWlVmVG9fdF9ocDZSeUlnS29OdUVTSkdBTXk?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Cuba strikes and a China chip export ban are threatening to crush the year-end rally",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNbjdEd2Q2WnZWUEJEYTZfOGp4RUFHX242Y25pNmo4TDI3NVdCeW55bDJmMHYwV2VhbnRFdHc5Zzl1V1lOeEVnSjRuV2hKZ0hmazI0MWhrWVZoLWNvWHZTTktNaE1oQ0F0dmtSOGZkWnYzcnVsR0tpZlB6QnRXa1RXbFVXOGd2OW1CT2JocUgyTmRRWFhITWRSQnBBVGxjcVByenQxdUFKRlNvUGlKX1AyYkhjbFltMGUxc0dudFhUWlVmVG9fdF9ocDZSeUlnS29OdUVTSkdBTXk?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "title": "MP Materials Stock Climbs as China Weighs Rare Earth Export Ban",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOUhCY1d6dlEzRXQxeWtJOEo2SE1oVUU0dE5sOWZxQjNJbllQdktaZjFod1dpdVU5QWRnUDJDREdLRmE1dmtHR2JNazJuNTk5T1ZJdy1wSzVhX0NXZUp3VzRQazhNYjBkR2NZOEFtX1JWajhGeFA3Z1FWVDdLUUM5UG5rNExsenMtRlMtclQxWW5ZNHdmNUtPUWdBbC16X25ZYlRYSUJselpYLU9KMDZWWGRrdG1saFExOW94em1RZw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "MP Materials Stock Climbs as China Weighs Rare Earth Export Ban",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOUhCY1d6dlEzRXQxeWtJOEo2SE1oVUU0dE5sOWZxQjNJbllQdktaZjFod1dpdVU5QWRnUDJDREdLRmE1dmtHR2JNazJuNTk5T1ZJdy1wSzVhX0NXZUp3VzRQazhNYjBkR2NZOEFtX1JWajhGeFA3Z1FWVDdLUUM5UG5rNExsenMtRlMtclQxWW5ZNHdmNUtPUWdBbC16X25ZYlRYSUJselpYLU9KMDZWWGRrdG1saFExOW94em1RZw?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "MP Materials Stock Climbs as China Weighs Rare Earth Export Ban",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSk1nTE1UZTVhdFFhZ3FYdHMyZ194RWQ4MjVQU29tTHZHU1FUZ2s5cDdoNVJqZnAzdzRlT0lqd2ZHaUZCNHNVa0xxczhiMnhvempaODlXc3N4d19CRmNJdVhLdjVadlFFZldabGlzNWQ0S3FQMkZDZHhiQVZOZlJCZG9yYklZRnlZU3FtUFJibmdibXJsbkF1QWl6dHktNVlkcExCWFZkZ3N5MFh5Zm9oak9qazBjMU0tdUxUV3VoeG5jUQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "title": "MP Materials Stock Climbs as China Weighs Rare Earth Export Ban",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOUhCY1d6dlEzRXQxeWtJOEo2SE1oVUU0dE5sOWZxQjNJbllQdktaZjFod1dpdVU5QWRnUDJDREdLRmE1dmtHR2JNazJuNTk5T1ZJdy1wSzVhX0NXZUp3VzRQazhNYjBkR2NZOEFtX1JWajhGeFA3Z1FWVDdLUUM5UG5rNExsenMtRlMtclQxWW5ZNHdmNUtPUWdBbC16X25ZYlRYSUJselpYLU9KMDZWWGRrdG1saFExOW94em1RZw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "MP Materials Stock Climbs as China Weighs Rare Earth Export Ban",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOUhCY1d6dlEzRXQxeWtJOEo2SE1oVUU0dE5sOWZxQjNJbllQdktaZjFod1dpdVU5QWRnUDJDREdLRmE1dmtHR2JNazJuNTk5T1ZJdy1wSzVhX0NXZUp3VzRQazhNYjBkR2NZOEFtX1JWajhGeFA3Z1FWVDdLUUM5UG5rNExsenMtRlMtclQxWW5ZNHdmNUtPUWdBbC16X25ZYlRYSUJselpYLU9KMDZWWGRrdG1saFExOW94em1RZw?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "MP Materials Stock Climbs as China Weighs Rare Earth Export Ban",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQSk1nTE1UZTVhdFFhZ3FYdHMyZ194RWQ4MjVQU29tTHZHU1FUZ2s5cDdoNVJqZnAzdzRlT0lqd2ZHaUZCNHNVa0xxczhiMnhvempaODlXc3N4d19CRmNJdVhLdjVadlFFZldabGlzNWQ0S3FQMkZDZHhiQVZOZlJCZG9yYklZRnlZU3FtUFJibmdibXJsbkF1QWl6dHktNVlkcExCWFZkZ3N5MFh5Zm9oak9qazBjMU0tdUxUV3VoeG5jUQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D4-04",
+   "family_name": "运价飙升与附加费",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.936,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "title": "MP Materials Stock Climbs as China Weighs Rare Earth Export Ban",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOUhCY1d6dlEzRXQxeWtJOEo2SE1oVUU0dE5sOWZxQjNJbllQdktaZjFod1dpdVU5QWRnUDJDREdLRmE1dmtHR2JNazJuNTk5T1ZJdy1wSzVhX0NXZUp3VzRQazhNYjBkR2NZOEFtX1JWajhGeFA3Z1FWVDdLUUM5UG5rNExsenMtRlMtclQxWW5ZNHdmNUtPUWdBbC16X25ZYlRYSUJselpYLU9KMDZWWGRrdG1saFExOW94em1RZw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "MP Materials Stock Climbs as China Weighs Rare Earth Export Ban",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOUhCY1d6dlEzRXQxeWtJOEo2SE1oVUU0dE5sOWZxQjNJbllQdktaZjFod1dpdVU5QWRnUDJDREdLRmE1dmtHR2JNazJuNTk5T1ZJdy1wSzVhX0NXZUp3VzRQazhNYjBkR2NZOEFtX1JWajhGeFA3Z1FWVDdLUUM5UG5rNExsenMtRlMtclQxWW5ZNHdmNUtPUWdBbC16X25ZYlRYSUJselpYLU9KMDZWWGRrdG1saFExOW94em1RZw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "运价飙升与附加费",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CUB",
+    "USA"
+   ],
+   "title": "Stocks hit after strikes on Cuba, US chip export ban",
+   "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNLXJ0R21aUGlPVjRWZTFRTXl4UTJfdFZJZFJkdW9YRzh4OWQyMzBXclVJeDFreEtuRkFmSkc2TkdHMDlaZ3ZtSkFVWHJoTzlvc2MzU1ZUd004NjBaVWdxeVNGQ2w0bVJrMDhnVUVFZU8wMndqWXFWZUljNW1kUV9GMmRLdHJnU0E?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Stocks hit after strikes on Cuba, US chip export ban",
+     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNLXJ0R21aUGlPVjRWZTFRTXl4UTJfdFZJZFJkdW9YRzh4OWQyMzBXclVJeDFreEtuRkFmSkc2TkdHMDlaZ3ZtSkFVWHJoTzlvc2MzU1ZUd004NjBaVWdxeVNGQ2w0bVJrMDhnVUVFZU8wMndqWXFWZUljNW1kUV9GMmRLdHJnU0E?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Stocks hit after strikes on Cuba, US chip export ban",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBhM1R0bTFMTklyWExYOWpGM1d4RzBBZTM0cFdrZ3FueDl1cjFnbDRMbHpsQ1BOVndTNzc0dHNGa1k3WTd1VkVfeGNhWmoxc2lPMjdvTVpKSVBqMDJZNUtJNWNrT19uY0hKbEo1bjh4aFlHcFRrdHRwMVFiUQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D1-07",
+   "family_name": "技术性贸易壁垒与强制认证",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "LAO"
+   ],
+   "title": "‘Why are the fish dying?’: anger in Laos over rare earth mine pollution",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQejhZUjZyT0RpeG1ud1B0UjdFcHZHOXRmVFFSUngyVl9GeXYydlhGOGZRY0h6a253YVByUHpNTnRDb3hCSzdtRFljRTlvSXRqVU5BbmM3cGdnV1JnUkZHb3dnVUpEOWRFcGQ4YndvTmYtNV9XYzcxaUZVRlgyc011QUJlTkFSTjhOc1lFb2N2MWVsYUlldmlLT0E4YjhnNkpGVG15RUpEaHpZUkE0THZzQTJ2eG5OVGx6dE92eGJLY9IBvwFBVV95cUxNdDU0VnlxbC1GbXVRQkJfZ1hTR0NFdTBpbFY5RU95U1BSQUNuMVdyUjgyMnBRLUZSMTQ4VDctV2xtOU1rOEpEZnV3aUxaSkg5NWZNM3JybUE1b2lVMWd1VDFSZEJHNzM5Z196cjR6ekVIdnJ2Rm1hY1pCSEczQkhkTXFrUUVqQnpIRk1CRHQxdktZMTNTbTNPMHhkRkl3ckhjUHFzdGZteVhmejlPanBFU2pPU3FBS1pBTXZQRTdfMA?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "‘Why are the fish dying?’: anger in Laos over rare earth mine pollution",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQejhZUjZyT0RpeG1ud1B0UjdFcHZHOXRmVFFSUngyVl9GeXYydlhGOGZRY0h6a253YVByUHpNTnRDb3hCSzdtRFljRTlvSXRqVU5BbmM3cGdnV1JnUkZHb3dnVUpEOWRFcGQ4YndvTmYtNV9XYzcxaUZVRlgyc011QUJlTkFSTjhOc1lFb2N2MWVsYUlldmlLT0E4YjhnNkpGVG15RUpEaHpZUkE0THZzQTJ2eG5OVGx6dE92eGJLY9IBvwFBVV95cUxNdDU0VnlxbC1GbXVRQkJfZ1hTR0NFdTBpbFY5RU95U1BSQUNuMVdyUjgyMnBRLUZSMTQ4VDctV2xtOU1rOEpEZnV3aUxaSkg5NWZNM3JybUE1b2lVMWd1VDFSZEJHNzM5Z196cjR6ekVIdnJ2Rm1hY1pCSEczQkhkTXFrUUVqQnpIRk1CRHQxdktZMTNTbTNPMHhkRkl3ckhjUHFzdGZteVhmejlPanBFU2pPU3FBS1pBTXZQRTdfMA?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "技术性贸易壁垒与强制认证",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.936,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "title": "Taiwan rejects reported remarks from Trump on an 'inevitable' Chinese invasion",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcE9IT290SkhnZU1DN3RjLUktX3hyMjdLRm1sMTIycENZRVZwc2VHVV9pOURqZk14dk1fbVBqZkZWMl8xWU5HM3dyZjlFb3A0bzVsOHRvVW9BQkRDUjVwd0VDNDhhYklCM3NxZUV6anQwV0ZZZXMzRGNhTWozRmdjZGZUOUd1UjBQNTBfTnl0MmhEaGtiZkdZOVQ1YWYyZzBLelY2LUFzZmNBT29ZQV9mellMaUJtd3Y1cjVaTGNoWTdiWFdHRkIzMTNGWHdQcG5OdnFpY3lWXzA3U3FuWENNM3RJWXM?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Taiwan rejects reported remarks from Trump on an 'inevitable' Chinese invasion",
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcE9IT290SkhnZU1DN3RjLUktX3hyMjdLRm1sMTIycENZRVZwc2VHVV9pOURqZk14dk1fbVBqZkZWMl8xWU5HM3dyZjlFb3A0bzVsOHRvVW9BQkRDUjVwd0VDNDhhYklCM3NxZUV6anQwV0ZZZXMzRGNhTWozRmdjZGZUOUd1UjBQNTBfTnl0MmhEaGtiZkdZOVQ1YWYyZzBLelY2LUFzZmNBT29ZQV9mellMaUJtd3Y1cjVaTGNoWTdiWFdHRkIzMTNGWHdQcG5OdnFpY3lWXzA3U3FuWENNM3RJWXM?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.936,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "IRQ",
+    "TUR"
+   ],
+   "title": "A new trade route bypassing the Suez Canal – Turkey and Iraq have agreed to finance the project",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSHVGeDBVWWE2VXVCTGVCeTVuVzFUZnM5Ykt2LVltMkwtRXVKZ2xUR3RCWXFxRXFvbjJqRW1tWThkUzBrWGNDN05xT3YxcnJzN0hJR2xCWkRjaC1zTXRBWS1MaWVZdkswaC1Wek4xaFkwM0pTcDd1SXNOSDR0NUVhVGFoM2VfVWZDelNJbktFdWQ3UDBSR1VHRFZZU21VODl4Si1mYU9ZY2k0Y3RnRkN0T2R3RjFrM2vSAbYBQVVfeXFMT3lvaUJ2N3BqeVMwNTZJcnFhYl9nY21TVmdWeXNPV3pBU2lKZVZNSkREaGRvZ2FkYzViNzgzY1dMOUxObmRtNUJZWlJzczFPc1BpelFPOWtUOThBVUlDWkRMRHZRb0lEVkZBZkZoX2ZXMHk4ZC11YWdkN1NvbkNOTWR4TlRaWklRcWhFMnNuN3BMcU54ZUVHenFMTEJXQ3d1Y3dOcmgyZ3N2emxBVHN3S2VROUNTb1E?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "A new trade route bypassing the Suez Canal – Turkey and Iraq have agreed to finance the project",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOSHVGeDBVWWE2VXVCTGVCeTVuVzFUZnM5Ykt2LVltMkwtRXVKZ2xUR3RCWXFxRXFvbjJqRW1tWThkUzBrWGNDN05xT3YxcnJzN0hJR2xCWkRjaC1zTXRBWS1MaWVZdkswaC1Wek4xaFkwM0pTcDd1SXNOSDR0NUVhVGFoM2VfVWZDelNJbktFdWQ3UDBSR1VHRFZZU21VODl4Si1mYU9ZY2k0Y3RnRkN0T2R3RjFrM2vSAbYBQVVfeXFMT3lvaUJ2N3BqeVMwNTZJcnFhYl9nY21TVmdWeXNPV3pBU2lKZVZNSkREaGRvZ2FkYzViNzgzY1dMOUxObmRtNUJZWlJzczFPc1BpelFPOWtUOThBVUlDWkRMRHZRb0lEVkZBZkZoX2ZXMHk4ZC11YWdkN1NvbkNOTWR4TlRaWklRcWhFMnNuN3BMcU54ZUVHenFMTEJXQ3d1Y3dOcmgyZ3N2emxBVHN3S2VROUNTb1E?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D3-01",
+   "family_name": "实体清单新增",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "SAU",
+    "YEM"
+   ],
+   "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVjVRQzRTb2RUVlB0SGhKemcwTmNIN2NYRkZyS2loYW1LazVuU1RNWFpLSm1nOWd0M0dxQmxOVThlSVpEeHJZb1h6T1MwWS1RbGJHd1NKRng3ZV94ZnZQTFh3dmZLVmh6UDRiWVA5QmF5ZjVsOXVueFpNTnh0MnFid3hsYUZtVEJPTGdHaEpiVTdkZm1CV19SeElR?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Saudi-Led Coalition Targets Four More Ships Accused of Supplying Houthis",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPVjVRQzRTb2RUVlB0SGhKemcwTmNIN2NYRkZyS2loYW1LazVuU1RNWFpLSm1nOWd0M0dxQmxOVThlSVpEeHJZb1h6T1MwWS1RbGJHd1NKRng3ZV94ZnZQTFh3dmZLVmh6UDRiWVA5QmF5ZjVsOXVueFpNTnh0MnFid3hsYUZtVEJPTGdHaEpiVTdkZm1CV19SeElR?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "实体清单新增",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.936,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Suez Canal pushes for full return of shipping lines as monthly revenue more than doubles to $780 million",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOOWl4WTJBUGJMM1lNbzVUYUsyYWlmS1ZNb25yUkdQUHA4RzdIeWljYl9XZW0wQS1mQzRiRUNNTnF4aEUtdkluVU1QeTJoSEUtNDRSbDlYSnlHYnpCOXhPakQ3LTBFeEF0cFAzQVRVSHJOQXpWd2RTaDh0TVlHc21jN2s2UlBNejZWdHZBR2VHYlgxcFc5NlpFQzNIRC1zaENyMXd6N1IxcmphLTZ2c1l6VEh0Sy1lQm14bzk2TzB3OWMydHVIRmVWSzhTZm8tV0dvc0E?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Suez Canal pushes for full return of shipping lines as monthly revenue more than doubles to $780 million",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOOWl4WTJBUGJMM1lNbzVUYUsyYWlmS1ZNb25yUkdQUHA4RzdIeWljYl9XZW0wQS1mQzRiRUNNTnF4aEUtdkluVU1QeTJoSEUtNDRSbDlYSnlHYnpCOXhPakQ3LTBFeEF0cFAzQVRVSHJOQXpWd2RTaDh0TVlHc21jN2s2UlBNejZWdHZBR2VHYlgxcFc5NlpFQzNIRC1zaENyMXd6N1IxcmphLTZ2c1l6VEh0Sy1lQm14bzk2TzB3OWMydHVIRmVWSzhTZm8tV0dvc0E?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.936,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "EGY"
+   ],
+   "title": "Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZmZTYlNBNDhuRWhpMlIxT045NVhxNl9LdmlVZHFlWUJuS1llT3pMV2Jhal9KM1JVUEM2WVNiWmdHZkJWMndUSG11WUxHc0R0SUk4bGRpM014RkFXWWY3d29QRmtiUmlIamtuTlUwbTdPWkpoczVMLTRybWlPQTYwdkx6ZFd2a3A5ZE53LWdSLU01YVVmMTBGekxtelZtbVNSR3pOU2RhR2YtQmRiR3NvQUlsVVNzNzJ6Q3ZnM3I4SnV2N1dhUnoxQUxibFdyQQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZmZTYlNBNDhuRWhpMlIxT045NVhxNl9LdmlVZHFlWUJuS1llT3pMV2Jhal9KM1JVUEM2WVNiWmdHZkJWMndUSG11WUxHc0R0SUk4bGRpM014RkFXWWY3d29QRmtiUmlIamtuTlUwbTdPWkpoczVMLTRybWlPQTYwdkx6ZFd2a3A5ZE53LWdSLU01YVVmMTBGekxtelZtbVNSR3pOU2RhR2YtQmRiR3NvQUlsVVNzNzJ6Q3ZnM3I4SnV2N1dhUnoxQUxibFdyQQ?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "East Port Said receives record 2,819-vehicle shipment at Suez Canal automotive terminal - Urban & Transport - Egypt",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ2NRdnRHUkh1NmE4MkZtUlMwUDFJZjBMbXBtOUxnV0t3R3RwdDFSU1oxRUR1dWxacFV6eXJodHlMOXhaa2U4VFgyNmItV25sczBoMVJNa21EY2ZNaVVXVGFpU1M1cHNfUVd6M0hlSEF3ZnlTamh1eWJyZk45NTdsdGtnTDF4RjM5RmNqMVZPbHpndHVGZHl0OVQ1Z05MSTlOeFNwb0xwR2E2TUpreVdkUUtR?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D4-04",
+   "family_name": "运价飙升与附加费",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.936,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "EGY"
+   ],
+   "title": "Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
+   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZmZTYlNBNDhuRWhpMlIxT045NVhxNl9LdmlVZHFlWUJuS1llT3pMV2Jhal9KM1JVUEM2WVNiWmdHZkJWMndUSG11WUxHc0R0SUk4bGRpM014RkFXWWY3d29QRmtiUmlIamtuTlUwbTdPWkpoczVMLTRybWlPQTYwdkx6ZFd2a3A5ZE53LWdSLU01YVVmMTBGekxtelZtbVNSR3pOU2RhR2YtQmRiR3NvQUlsVVNzNzJ6Q3ZnM3I4SnV2N1dhUnoxQUxibFdyQQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Suez Canal to raise crude oil tanker surcharges by 10% from March 2027 - Urban & Transport - Egypt",
+     "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZmZTYlNBNDhuRWhpMlIxT045NVhxNl9LdmlVZHFlWUJuS1llT3pMV2Jhal9KM1JVUEM2WVNiWmdHZkJWMndUSG11WUxHc0R0SUk4bGRpM014RkFXWWY3d29QRmtiUmlIamtuTlUwbTdPWkpoczVMLTRybWlPQTYwdkx6ZFd2a3A5ZE53LWdSLU01YVVmMTBGekxtelZtbVNSR3pOU2RhR2YtQmRiR3NvQUlsVVNzNzJ6Q3ZnM3I4SnV2N1dhUnoxQUxibFdyQQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "运价飙升与附加费",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.27",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "China could wield rare earth, chip leverage against US curbs: Experts | Daily Sabah",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNS2dXSERYRUZjenhxQnhhMl9uMTN6a0ZqbnhCRmpPTFRsZW9ET0RGQW5rS201SE5JT1MySVNWaFl2NUFPYTZuY2tXQnhzSW1kMmpPT3Fsa0dIeUxnTmdrNlBSM3hteEI4ZktuMnZibVpUdGZaU2FxLU9Eajh2N2k1dzNrM0NHS1ZZQWpTamZTOEhoRU1zdkNGVGplQWxrc3Q1bXc3WDdFTDdmRzAyZUhkbNIBtgFBVV95cUxOMGNBWmVnQ0QzWHZIQjYtel90NDdocXV4cXBmU3Z0UlBSRGlmQWZaODBUWXcyRldnYlVDenZWcm5fTW9qRDBSeVdtLTdMNUs5S1lpMDluUzR2VHFqOUFId2lfQlVGbzRpazIxOTB6alk2a0Z4TmRsZGNSZkoyS2o2WDJ5cmZGT2JINWdvWGRwU1NVOE1ZdWdWb0ZJRUhSVWdLczBwNjRWbzd3YlpjSlRGR3NnWHU2UQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "China could wield rare earth, chip leverage against US curbs: Experts | Daily Sabah",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNS2dXSERYRUZjenhxQnhhMl9uMTN6a0ZqbnhCRmpPTFRsZW9ET0RGQW5rS201SE5JT1MySVNWaFl2NUFPYTZuY2tXQnhzSW1kMmpPT3Fsa0dIeUxnTmdrNlBSM3hteEI4ZktuMnZibVpUdGZaU2FxLU9Eajh2N2k1dzNrM0NHS1ZZQWpTamZTOEhoRU1zdkNGVGplQWxrc3Q1bXc3WDdFTDdmRzAyZUhkbNIBtgFBVV95cUxOMGNBWmVnQ0QzWHZIQjYtel90NDdocXV4cXBmU3Z0UlBSRGlmQWZaODBUWXcyRldnYlVDenZWcm5fTW9qRDBSeVdtLTdMNUs5S1lpMDluUzR2VHFqOUFId2lfQlVGbzRpazIxOTB6alk2a0Z4TmRsZGNSZkoyS2o2WDJ5cmZGT2JINWdvWGRwU1NVOE1ZdWdWb0ZJRUhSVWdLczBwNjRWbzd3YlpjSlRGR3NnWHU2UQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "note": "假设语气:could"
+  },
+  {
+   "day": "2026.12.27",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.906,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Suez Canal Authority accelerates efforts to restore full shipping traffic",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUGNweUFlN3RmS21NN2NldEFVdk9VWmJQUUlUeWtCVnJ4NE9zM3lzV2Ztc2NhZzdtZGtTcHhDdVBzbGxiY25Wd2Q1T0dBR29jQ3hzZUNuZ2xvcndnaHJEM243UWw2bGZjamJfX2QxM3daby1hSlN6MDY4amZ0UG1BZGIwYkN4RjJGcnZmUEdxQ3BmRjY5UjRfN1pXekZybFN6OWdV?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 3,
+   "links": [
+    {
+     "title": "Suez Canal Authority accelerates efforts to restore full shipping traffic",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUGNweUFlN3RmS21NN2NldEFVdk9VWmJQUUlUeWtCVnJ4NE9zM3lzV2Ztc2NhZzdtZGtTcHhDdVBzbGxiY25Wd2Q1T0dBR29jQ3hzZUNuZ2xvcndnaHJEM243UWw2bGZjamJfX2QxM3daby1hSlN6MDY4amZ0UG1BZGIwYkN4RjJGcnZmUEdxQ3BmRjY5UjRfN1pXekZybFN6OWdV?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Suez Canal raises temporary surcharges on 12 vessel classes from 15 March 2027",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQemo0VmN6ZE40OTdaRDFoZmhkTjlPdXpieXJ2YU1qbEYwcXV3OWxScnE0VTd3cFoxeUZjZ2hTeEJLYUtVRk5hMWZYVmhnRndjWGM5Ym1BNFhQQlh0cUhHR0ZnOGVBdjlVeVBrMkQ3alBEdERMYWZaX09kV3BJVjlJUnA0RmxhTnVCZUpsZkctUjUtYTM1Z2JjUWJETkpJdEQxbUlPaEZmQVMxT0pDa0xQZ1FoZml1ekQ3Ymkyb0VB?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Suez Canal Raises Surcharges on 12 Vessel Categories Starting March 2027",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOcXB6MVlMOHViYmVHRHB4Skt3YjhNUGJUY29nVDN2aHhxYUg1ZmR3MTdlbXZIcnhEMzVOdFhwUjg5Nkh4S244MWQ4WFdYTFlqUjYtcFFsdFBUa0hoYkFKVXVPMmwxU2o5TXlkNFQzbVNzYk9xSXZnazhxTGxHa3RzSlVGdlFSZFYtMUVhX2owZHQxMGdxU1FMcU54SVJlR2JSM3ptelRJQ0FFUTZ2cTRKY09kMA?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.27",
+   "family": "D4-04",
+   "family_name": "运价飙升与附加费",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.906,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Suez Canal raises temporary surcharges on 12 vessel classes from 15 March 2027",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQemo0VmN6ZE40OTdaRDFoZmhkTjlPdXpieXJ2YU1qbEYwcXV3OWxScnE0VTd3cFoxeUZjZ2hTeEJLYUtVRk5hMWZYVmhnRndjWGM5Ym1BNFhQQlh0cUhHR0ZnOGVBdjlVeVBrMkQ3alBEdERMYWZaX09kV3BJVjlJUnA0RmxhTnVCZUpsZkctUjUtYTM1Z2JjUWJETkpJdEQxbUlPaEZmQVMxT0pDa0xQZ1FoZml1ekQ3Ymkyb0VB?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Suez Canal raises temporary surcharges on 12 vessel classes from 15 March 2027",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQemo0VmN6ZE40OTdaRDFoZmhkTjlPdXpieXJ2YU1qbEYwcXV3OWxScnE0VTd3cFoxeUZjZ2hTeEJLYUtVRk5hMWZYVmhnRndjWGM5Ym1BNFhQQlh0cUhHR0ZnOGVBdjlVeVBrMkQ3alBEdERMYWZaX09kV3BJVjlJUnA0RmxhTnVCZUpsZkctUjUtYTM1Z2JjUWJETkpJdEQxbUlPaEZmQVMxT0pDa0xQZ1FoZml1ekQ3Ymkyb0VB?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Suez Canal Raises Surcharges on 12 Vessel Categories Starting March 2027",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOcXB6MVlMOHViYmVHRHB4Skt3YjhNUGJUY29nVDN2aHhxYUg1ZmR3MTdlbXZIcnhEMzVOdFhwUjg5Nkh4S244MWQ4WFdYTFlqUjYtcFFsdFBUa0hoYkFKVXVPMmwxU2o5TXlkNFQzbVNzYk9xSXZnazhxTGxHa3RzSlVGdlFSZFYtMUVhX2owZHQxMGdxU1FMcU54SVJlR2JSM3ptelRJQ0FFUTZ2cTRKY09kMA?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "运价飙升与附加费",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.27",
+   "family": "D4-02",
+   "family_name": "港口罢工与拥堵",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.906,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Decoupling alone will not solve port congestion – Borderless Alliance",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMnI4anBkQ3dHYXIwLUw4NDZ4OUo2RXZuTmZFQjI0dlZjR2lyTWJkSUdReUlUUHhFa3hMSlNxV3ZsQUFfUG44aHo1Q0FpWHhVN0laUm51djNFUXZNR3UwLWRkY21fLVdveUI0b2w1MUVQR1RiUXlGV1VNZ3dfZGxibDhtSjNfekYtd1Z4d2VkcUt4d3diWHRDYVp2V3hiVXEzQ1ZNWXZjM0MycU1RYTMtMVJwVQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Decoupling alone will not solve port congestion – Borderless Alliance",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMnI4anBkQ3dHYXIwLUw4NDZ4OUo2RXZuTmZFQjI0dlZjR2lyTWJkSUdReUlUUHhFa3hMSlNxV3ZsQUFfUG44aHo1Q0FpWHhVN0laUm51djNFUXZNR3UwLWRkY21fLVdveUI0b2w1MUVQR1RiUXlGV1VNZ3dfZGxibDhtSjNfekYtd1Z4d2VkcUt4d3diWHRDYVp2V3hiVXEzQ1ZNWXZjM0MycU1RYTMtMVJwVQ?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Chattogram Port congestion prompts push for faster container clearance",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdmVqWTdkNUxRRENCbmF2WWJUUEpjcFFjTDRCN01PRVdLdE5HZkNOMkpfaXhqVlRIQWxaWmMzLW9NZUNqQWdSQzk4NEVra2dtWDRTRmgtNURRLXhQcVFUZ2dJUVp4b0dNdEVxc21ZWXg1TFF6bUNJdGd1M0FBN3lramllcHIyY0ltRDkxYWZtRGxoeGlmV3hzOWE0VEQyWC1pcFRTMkg1YXhzZw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "港口罢工与拥堵",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.27",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Jeddah Winter Wonderland set for December 28, Frozen Cards for December 30",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOemJqTmVKWk5KMVhvN0ZLaFJrTDNxblVBNmtJTkpwVXNqYlFpR3Iwa1Y4YjU3Sml3bER1ekprUzNzSG5XeUVvLUp5elhUd2lDX08ybkJUUHJwZEJPZFU1Rk9iMFktNnZ3UEFTQldCY0NLT1h2dXpNN0d2T2xyMUZ2UHFB?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Jeddah Winter Wonderland set for December 28, Frozen Cards for December 30",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOemJqTmVKWk5KMVhvN0ZLaFJrTDNxblVBNmtJTkpwVXNqYlFpR3Iwa1Y4YjU3Sml3bER1ekprUzNzSG5XeUVvLUp5elhUd2lDX08ybkJUUHJwZEJPZFU1Rk9iMFktNnZ3UEFTQldCY0NLT1h2dXpNN0d2T2xyMUZ2UHFB?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.27",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "As tariff hike looms over auto market, experts advise against rushing to buy new cars",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5hTjlMTmYwbGZyRUgta2hUdFJWOXN1TTdsejJWdlFaeU56UktIY1o2WVYwSmVRUHJkdnNydktHSldXYk1NclNOTjViazZaN0JDRVJza1dkZ1ZHZ1VscjdfSjVORGk?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "As tariff hike looms over auto market, experts advise against rushing to buy new cars",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5hTjlMTmYwbGZyRUgta2hUdFJWOXN1TTdsejJWdlFaeU56UktIY1o2WVYwSmVRUHJkdnNydktHSldXYk1NclNOTjViazZaN0JDRVJza1dkZ1ZHZ1VscjdfSjVORGk?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "加征关税与附加税",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.26",
+   "family": "D1-07",
+   "family_name": "技术性贸易壁垒与强制认证",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "title": "China to retaliate over Trump’s AI chips export control bill",
+   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPa182RDhkaUtpN1BRN2VxOXZnNk54MDJPcnR4eXd4cnZsWnVOU19ibHM5Y2otNEJ2bHNTc0VEend0ejJfVWd6REpoeGptWDFPdXdRREsyN2wtRXVuM1RYb0JJWk55Z0JYc1ZqODFnTld6QUtsQTAxMGhwSzNtZkZCbDNFYkVCeTZSZFZNQzh5RnFrLURQNklSclJZMTBTN2d4QS1v?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "China to retaliate over Trump’s AI chips export control bill",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPa182RDhkaUtpN1BRN2VxOXZnNk54MDJPcnR4eXd4cnZsWnVOU19ibHM5Y2otNEJ2bHNTc0VEend0ejJfVWd6REpoeGptWDFPdXdRREsyN2wtRXVuM1RYb0JJWk55Z0JYc1ZqODFnTld6QUtsQTAxMGhwSzNtZkZCbDNFYkVCeTZSZFZNQzh5RnFrLURQNklSclJZMTBTN2d4QS1v?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "技术性贸易壁垒与强制认证",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.26",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.876,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "YEM"
+   ],
+   "title": "Houthis say airstrikes targeted two Red Sea ports in Yemen | Middle East News",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb3hiLVYtYmlFNDRjWnlPM2J4SDJoSlI4Q0JOTjZ2X3VlOWdycHljNU9TNmxRTnBnaExrX1RON1dselQ4eU5iX3NwVEk5Rzd4VTVOd3pIeC1WLXUtY0xkZ3BGQk84R1o5NEJ2SDZBZ2NDbmMzNjdxU2VfLVJETTZFRVZJcXRkRF9CYnh4Tk12V0paNXlLTFdqY2ZxVTFlUQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Houthis say airstrikes targeted two Red Sea ports in Yemen | Middle East News",
+     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQb3hiLVYtYmlFNDRjWnlPM2J4SDJoSlI4Q0JOTjZ2X3VlOWdycHljNU9TNmxRTnBnaExrX1RON1dselQ4eU5iX3NwVEk5Rzd4VTVOd3pIeC1WLXUtY0xkZ3BGQk84R1o5NEJ2SDZBZ2NDbmMzNjdxU2VfLVJETTZFRVZJcXRkRF9CYnh4Tk12V0paNXlLTFdqY2ZxVTFlUQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.26",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CPV"
+   ],
+   "title": "EU ends Cabo Verde fishery tariff waiver early amid legal overhaul",
+   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQ3Bjc3hxTkZTeVNRZUhGV3pRSUgxWVQzTDA5VDliM2VpQlB4NkxDTVNTSS1ZMjlnZXZQeWEtdFBWV3hwYkxNcWNWMzU1Z0NhcWhLRTNtZ1BTTmJTZUMxeFJxWmxZdlVkell1WWFPb3RKZ0piTGFLZ1hqNDdEZVZKYUt6dEpMb3lMMWx1MzRTUS1RbE5RVVY3b0VUX0djdFVYOE8zRnhLVQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "EU ends Cabo Verde fishery tariff waiver early amid legal overhaul",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQ3Bjc3hxTkZTeVNRZUhGV3pRSUgxWVQzTDA5VDliM2VpQlB4NkxDTVNTSS1ZMjlnZXZQeWEtdFBWV3hwYkxNcWNWMzU1Z0NhcWhLRTNtZ1BTTmJTZUMxeFJxWmxZdlVkell1WWFPb3RKZ0piTGFLZ1hqNDdEZVZKYUt6dEpMb3lMMWx1MzRTUS1RbE5RVVY3b0VUX0djdFVYOE8zRnhLVQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关税豁免/排除/下调",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.25",
+   "family": "D4-04",
+   "family_name": "运价飙升与附加费",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.848,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "IND",
+    "USA"
+   ],
+   "title": "US to cap tariff on Indian imports at 17% if trade deal reached, says USTR",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQVVdjT2h5YzlPd2E2dkxKRVRYUG5nUTFKV1dnT1BURTdnY0JwY2tTaFBKV1lnNmQ4QVN5R0gtbTh1bXdwZlMtdjNLMDIzQ0J3dGpnaTdidHdhVzM5Z3RJdVFOMlpaRFJkM2hNalhpMFNocEpORVAycjJURkhoVGd1MVRXR3d2U0xCckx6b1gyZG9FNGRrMm9hcUN4TXM3U0ZwUzJBNWJMMVNCN1XSAbABQVVfeXFMTktnWG1uWTFmaGFTQW9RaXNoLTFRU2phdU92WmtITEV6Q1dKbHh2WlYwM3htNEpRUW9jSkVtY1dQUlVCU1d5VUgyVnVuSmRnMkNlV1VpUXdGaDBPMUJ3eVc1cGxPd2NHYkdRTEhKSkJncTVFUU41UENxcjltbzlHSkE1MWpZdTFpLUdISGpGYm1FM2JEd0pZMlRtVFBxM3BGMlBDV05ldk14bmhxQk1ka1A?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "US to cap tariff on Indian imports at 17% if trade deal reached, says USTR",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQVVdjT2h5YzlPd2E2dkxKRVRYUG5nUTFKV1dnT1BURTdnY0JwY2tTaFBKV1lnNmQ4QVN5R0gtbTh1bXdwZlMtdjNLMDIzQ0J3dGpnaTdidHdhVzM5Z3RJdVFOMlpaRFJkM2hNalhpMFNocEpORVAycjJURkhoVGd1MVRXR3d2U0xCckx6b1gyZG9FNGRrMm9hcUN4TXM3U0ZwUzJBNWJMMVNCN1XSAbABQVVfeXFMTktnWG1uWTFmaGFTQW9RaXNoLTFRU2phdU92WmtITEV6Q1dKbHh2WlYwM3htNEpRUW9jSkVtY1dQUlVCU1d5VUgyVnVuSmRnMkNlV1VpUXdGaDBPMUJ3eVc1cGxPd2NHYkdRTEhKSkJncTVFUU41UENxcjltbzlHSkE1MWpZdTFpLUdISGpGYm1FM2JEd0pZMlRtVFBxM3BGMlBDV05ldk14bmhxQk1ka1A?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "运价飙升与附加费",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.25",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Trump says he will sign AI chip export control bill into law",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQendZazhSbzJGUUxmVHlrRHZFY2w2VWZqWXJiYVN3N3VrTldSV1c3czM0aXFJdG9MdXRYemFiUHdWNGEtOEhTTlpGNktEQ3NwM1JzcGtTWll5Nk1xRmRZdTNWRU1nUTVkQk5TSXloUWstRGdSWDhmMHdtYUowSU16eTVPVDEzVGxySWZMUjhGUkJobURXT0ZuLdIBngFBVV95cUxPdElaT2pYZlhkdWZidEk1dDU3NThINGJORXpDdlRmdElCeUVJS25HY2JCS1VzSVFidG9oejNpdXdqOEdETXlIXzd3RkpQclJRVUE5RWo3dUFYZE5TdU9ZczFCREduZGJQRVZCbk1BaWtINko1RURmNUlVM0ViZWxyWmFKNnVVbFRDc3VIcGF1RlJ4VXZ6ODFBbWYyN2h6UQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Trump says he will sign AI chip export control bill into law",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQendZazhSbzJGUUxmVHlrRHZFY2w2VWZqWXJiYVN3N3VrTldSV1c3czM0aXFJdG9MdXRYemFiUHdWNGEtOEhTTlpGNktEQ3NwM1JzcGtTWll5Nk1xRmRZdTNWRU1nUTVkQk5TSXloUWstRGdSWDhmMHdtYUowSU16eTVPVDEzVGxySWZMUjhGUkJobURXT0ZuLdIBngFBVV95cUxPdElaT2pYZlhkdWZidEk1dDU3NThINGJORXpDdlRmdElCeUVJS25HY2JCS1VzSVFidG9oejNpdXdqOEdETXlIXzd3RkpQclJRVUE5RWo3dUFYZE5TdU9ZczFCREduZGJQRVZCbk1BaWtINko1RURmNUlVM0ViZWxyWmFKNnVVbFRDc3VIcGF1RlJ4VXZ6ODFBbWYyN2h6UQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.25",
+   "family": "D4-02",
+   "family_name": "港口罢工与拥堵",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.848,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Asia-Europe shipping costs surge 39% in a month as port congestion, demand push rates up: Emkay",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUktIVVdfLVFraFNuSkJhRnlmWHd3NUJnajZDUUxTQjI4VnhiSlp3d2ZEeDlsNENuZmpvV1dId0g1ZXBDQnFJUU90VnNZdlJRcklBSXdJRE9rUkcyazk3U2k4WEdXZllDS0JKaVAyZjJ5Q0pMNjE1aU5wQkFWbWJBRWF3aHN0TFU2bC1Kd2tPaG9aVWszMnpRRlZ2R29vWjNFNnE3amxvU0ZSczhua0FQYWJlWTFlLTNUVjlhVEZZNGlXNFFEZW9YZnpnWFNVbmPSAd8BQVVfeXFMTTdTTndFQ3NNcGNCNjVCSlVUOEFVVDQwbERmYmduR2FQRmRmTHB2NUtHNVo4LXIycXc5aURzOFdMeG1zZDRYM0dSd1BoMjM0UU9HT3ZTUmhzWXRaSWZ2SWh5bV9EMnJqckRtWW83cWtKeE5qeEpkd1JLeXJjUzdkNkJFZGg4RVJpV0xDVUFJMThqcDYtd3JoOFVueEhkVXZ4a2tjRXp6dW9JWG1DZkR1QlVURWhoVHFiOGpuVVZIM2psb3h4S1NJMG11S3JSYWh1NkhvRGtCZUlycUdkOUR1Yw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Asia-Europe shipping costs surge 39% in a month as port congestion, demand push rates up: Emkay",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPUktIVVdfLVFraFNuSkJhRnlmWHd3NUJnajZDUUxTQjI4VnhiSlp3d2ZEeDlsNENuZmpvV1dId0g1ZXBDQnFJUU90VnNZdlJRcklBSXdJRE9rUkcyazk3U2k4WEdXZllDS0JKaVAyZjJ5Q0pMNjE1aU5wQkFWbWJBRWF3aHN0TFU2bC1Kd2tPaG9aVWszMnpRRlZ2R29vWjNFNnE3amxvU0ZSczhua0FQYWJlWTFlLTNUVjlhVEZZNGlXNFFEZW9YZnpnWFNVbmPSAd8BQVVfeXFMTTdTTndFQ3NNcGNCNjVCSlVUOEFVVDQwbERmYmduR2FQRmRmTHB2NUtHNVo4LXIycXc5aURzOFdMeG1zZDRYM0dSd1BoMjM0UU9HT3ZTUmhzWXRaSWZ2SWh5bV9EMnJqckRtWW83cWtKeE5qeEpkd1JLeXJjUzdkNkJFZGg4RVJpV0xDVUFJMThqcDYtd3JoOFVueEhkVXZ4a2tjRXp6dW9JWG1DZkR1QlVURWhoVHFiOGpuVVZIM2psb3h4S1NJMG11S3JSYWh1NkhvRGtCZUlycUdkOUR1Yw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "港口罢工与拥堵",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.25",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "DZA"
+   ],
+   "title": "Géant Electronics Puts After-Sales Support in the Spotlight at Algeria’s Production Fair",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQWF2WWp6VHJtZnZEbUZvak53OFFaS1RmR0lQMDUtR0hCekUzaW9MeE56eW42RVdrX2R0Y0ZHVXN0cGJTSnVmTUVfaDViTXhqT3hSZWRXeVJ1emVyRVdfQ0NaWW43OFFkZjZHRk5aQWxyYVFTY1lMNTVPbHY4NjNnMGc1T3c5aTBmTVVkNzRYQ2h5d2p4VVVjaEttZHc3Z1BhNkduVDBKczNWNjViWTI3c2pBazZkaFZp?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Géant Electronics Puts After-Sales Support in the Spotlight at Algeria’s Production Fair",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQWF2WWp6VHJtZnZEbUZvak53OFFaS1RmR0lQMDUtR0hCekUzaW9MeE56eW42RVdrX2R0Y0ZHVXN0cGJTSnVmTUVfaDViTXhqT3hSZWRXeVJ1emVyRVdfQ0NaWW43OFFkZjZHRk5aQWxyYVFTY1lMNTVPbHY4NjNnMGc1T3c5aTBmTVVkNzRYQ2h5d2p4VVVjaEttZHc3Z1BhNkduVDBKczNWNjViWTI3c2pBazZkaFZp?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.24",
+   "family": "D3-01",
+   "family_name": "实体清单新增",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Congress Sends AI Chip Export Control Package to the President: What…",
+   "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPWFZGX3RTcTkyR0toeXFqT1JPeUJTLXFheHBOVVo5Y05RMG5pa0FWMzVybG1BWWNnZjc3RUJMU21uTmZkemFaMmJoUEI1SWZESHVESGkyMkdfMjlvbnNZTGd4Vk1WcmZtT3E4ZW1RaTlnd2hqd0N4amtUYTJpOGQ2RzA5YWgwa3VlOUpLaldnNTRWNU13ZUt1ZnVSejZWX0FWUUtraGtWWGkxNjZTUDlqQlhuVlRWeXJpeHdNRk96bVN3TEV6WmtRX1l5MnN1YUlJRGFHRXNEYzhmNTNkRmFwc1o0cFVJRnkzMEs5UUhrR0hYdlRJbHdybzZZc2pUdnEyTVUyMGVNU29CeHVmQ2tnNVlFWQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Congress Sends AI Chip Export Control Package to the President: What…",
+     "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPWFZGX3RTcTkyR0toeXFqT1JPeUJTLXFheHBOVVo5Y05RMG5pa0FWMzVybG1BWWNnZjc3RUJMU21uTmZkemFaMmJoUEI1SWZESHVESGkyMkdfMjlvbnNZTGd4Vk1WcmZtT3E4ZW1RaTlnd2hqd0N4amtUYTJpOGQ2RzA5YWgwa3VlOUpLaldnNTRWNU13ZUt1ZnVSejZWX0FWUUtraGtWWGkxNjZTUDlqQlhuVlRWeXJpeHdNRk96bVN3TEV6WmtRX1l5MnN1YUlJRGFHRXNEYzhmNTNkRmFwc1o0cFVJRnkzMEs5UUhrR0hYdlRJbHdybzZZc2pUdnEyTVUyMGVNU29CeHVmQ2tnNVlFWQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "实体清单新增",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.24",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "China Eyes Rare Earth Export Ban as U.S. Chip War Escalates",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYlY4MGVUTHpkMFlXWVVibTlKZlUzSTVoR1pOcHFqZk53Z3lmRXNXd2YtS3F0Q0ZfUE5zV0hYTTdobGxoTlhrSzJsU3VpNVpEQktnbm9xVGRTZ0dLZExNUXNNZElaR3lVRzJfYjVTdzBadE1MSGdRa0tZNDhiTjhfT1d4bG5WdmJCcExfQURzZ2t5QmlKRE0xUG9hb3A0R2lHQU5hajhDdlTSAa4BQVVfeXFMT05sRnYyQ2xkNVZhYXFmN3Z3S3FtUFZQS0NxN0x0VUlpZEFmX1lJQlJtd25xWEFjX243MU5IYW4wRFA1aWxXTldCWTJmOWUtUi11dF9NYjlYQ19ON09DZzNvYmp4U0JXVkpkTFdxTGpGSFhNb3VHLXd2LThNeGRzQmg1WTNCME91VVZldG1OZ01peXFZZU1oQlo4WUFvRHowd3RiUjJ2MFVjVEdyRF9B?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "China Eyes Rare Earth Export Ban as U.S. Chip War Escalates",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYlY4MGVUTHpkMFlXWVVibTlKZlUzSTVoR1pOcHFqZk53Z3lmRXNXd2YtS3F0Q0ZfUE5zV0hYTTdobGxoTlhrSzJsU3VpNVpEQktnbm9xVGRTZ0dLZExNUXNNZElaR3lVRzJfYjVTdzBadE1MSGdRa0tZNDhiTjhfT1d4bG5WdmJCcExfQURzZ2t5QmlKRE0xUG9hb3A0R2lHQU5hajhDdlTSAa4BQVVfeXFMT05sRnYyQ2xkNVZhYXFmN3Z3S3FtUFZQS0NxN0x0VUlpZEFmX1lJQlJtd25xWEFjX243MU5IYW4wRFA1aWxXTldCWTJmOWUtUi11dF9NYjlYQ19ON09DZzNvYmp4U0JXVkpkTFdxTGpGSFhNb3VHLXd2LThNeGRzQmg1WTNCME91VVZldG1OZ01peXFZZU1oQlo4WUFvRHowd3RiUjJ2MFVjVEdyRF9B?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.24",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "China Eyes Rare Earth Export Ban as U.S. Chip War Escalates",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYlY4MGVUTHpkMFlXWVVibTlKZlUzSTVoR1pOcHFqZk53Z3lmRXNXd2YtS3F0Q0ZfUE5zV0hYTTdobGxoTlhrSzJsU3VpNVpEQktnbm9xVGRTZ0dLZExNUXNNZElaR3lVRzJfYjVTdzBadE1MSGdRa0tZNDhiTjhfT1d4bG5WdmJCcExfQURzZ2t5QmlKRE0xUG9hb3A0R2lHQU5hajhDdlTSAa4BQVVfeXFMT05sRnYyQ2xkNVZhYXFmN3Z3S3FtUFZQS0NxN0x0VUlpZEFmX1lJQlJtd25xWEFjX243MU5IYW4wRFA1aWxXTldCWTJmOWUtUi11dF9NYjlYQ19ON09DZzNvYmp4U0JXVkpkTFdxTGpGSFhNb3VHLXd2LThNeGRzQmg1WTNCME91VVZldG1OZ01peXFZZU1oQlo4WUFvRHowd3RiUjJ2MFVjVEdyRF9B?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "China Eyes Rare Earth Export Ban as U.S. Chip War Escalates",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYlY4MGVUTHpkMFlXWVVibTlKZlUzSTVoR1pOcHFqZk53Z3lmRXNXd2YtS3F0Q0ZfUE5zV0hYTTdobGxoTlhrSzJsU3VpNVpEQktnbm9xVGRTZ0dLZExNUXNNZElaR3lVRzJfYjVTdzBadE1MSGdRa0tZNDhiTjhfT1d4bG5WdmJCcExfQURzZ2t5QmlKRE0xUG9hb3A0R2lHQU5hajhDdlTSAa4BQVVfeXFMT05sRnYyQ2xkNVZhYXFmN3Z3S3FtUFZQS0NxN0x0VUlpZEFmX1lJQlJtd25xWEFjX243MU5IYW4wRFA1aWxXTldCWTJmOWUtUi11dF9NYjlYQ19ON09DZzNvYmp4U0JXVkpkTFdxTGpGSFhNb3VHLXd2LThNeGRzQmg1WTNCME91VVZldG1OZ01peXFZZU1oQlo4WUFvRHowd3RiUjJ2MFVjVEdyRF9B?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.24",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "EXCLUSIVE: China weighs broader rare earth export curbs in showdown over US chip bill, sources say",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOQ3BseWtsOFN5NzhOcW1UMzVnMXE4RmlUWHluSlhweWtDMGNpOUQxaGRnYkJNUHpid2JmSldSeUV1SDBkWFVDZ1JfNnBWOGFCMzJwS1k4UHJjY2YwR3BaN3EweU9FbnVhSXl5SW9YMGNoamdhV3BvNE9JWjF0WVdXaDhLR1cwbEJrcjNEVVFZWDFIeGMzYlFJTDhEUzhwak9odEtBYno4akY0TGtmQTA1NWZRUl9MUWlCbjZCalFraTJGd19hMnc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.24",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "ARM"
+   ],
+   "title": "Armenia Extends Wheat Export Ban Outside EAEU Through July 2027",
+   "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA1QlE1bHJOS1NpZ0xuOFRyc0hFY0ZySDQwM0ZMcW42VVJic1B1Vzc1RmoxUkJyajRBbFk5ZHpjblpwQnlzY2kxVw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Armenia Extends Wheat Export Ban Outside EAEU Through July 2027",
+     "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA1QlE1bHJOS1NpZ0xuOFRyc0hFY0ZySDQwM0ZMcW42VVJic1B1Vzc1RmoxUkJyajRBbFk5ZHpjblpwQnlzY2kxVw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.23",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "China reportedly considering rare earth export ban after US curbs on AI chips",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNN1JMRFhNaGpaYms4X1U3QndJejJLX05CaFlkQzFEcjB3LTRQMDJEYWFWaF9pckVVUm04RWNla2ozS001RVMxT3dVWWF1REs3R3lyd0hIdkpSQ1lXRWVHSjNnRmF3NlJWbW56a1IwUm5Ha2FTcTM4RUphQld6bVJ5c3AwUFA3WGhibkFMa1FfYk5yUQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "China reportedly considering rare earth export ban after US curbs on AI chips",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNN1JMRFhNaGpaYms4X1U3QndJejJLX05CaFlkQzFEcjB3LTRQMDJEYWFWaF9pckVVUm04RWNla2ozS001RVMxT3dVWWF1REs3R3lyd0hIdkpSQ1lXRWVHSjNnRmF3NlJWbW56a1IwUm5Ha2FTcTM4RUphQld6bVJ5c3AwUFA3WGhibkFMa1FfYk5yUQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": "假设语气:reportedly"
+  },
+  {
+   "day": "2026.12.23",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "USA"
+   ],
+   "title": "China reportedly considering rare earth export ban after US curbs on AI chips",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNN1JMRFhNaGpaYms4X1U3QndJejJLX05CaFlkQzFEcjB3LTRQMDJEYWFWaF9pckVVUm04RWNla2ozS001RVMxT3dVWWF1REs3R3lyd0hIdkpSQ1lXRWVHSjNnRmF3NlJWbW56a1IwUm5Ha2FTcTM4RUphQld6bVJ5c3AwUFA3WGhibkFMa1FfYk5yUQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "China reportedly considering rare earth export ban after US curbs on AI chips",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNN1JMRFhNaGpaYms4X1U3QndJejJLX05CaFlkQzFEcjB3LTRQMDJEYWFWaF9pckVVUm04RWNla2ozS001RVMxT3dVWWF1REs3R3lyd0hIdkpSQ1lXRWVHSjNnRmF3NlJWbW56a1IwUm5Ha2FTcTM4RUphQld6bVJ5c3AwUFA3WGhibkFMa1FfYk5yUQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "note": "假设语气:reportedly"
+  },
+  {
+   "day": "2026.12.23",
+   "family": "D4-02",
+   "family_name": "港口罢工与拥堵",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.794,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "News Asian port congestion restricts capacity released by Suez transit returns",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSnZadTlBZTN2NzZxeEd5MzQyLWdPRTY1WkNoMFhJN0NPcEFzRHBmS0R5dnctQkszZ3BudzFqVnhkMlhIZl9KYm5Oa1AtbnBnaUhnaE1YbVUtLW5CMXI2QmM3cURmSDBqNDhpaE82VHZqRE5EeTVPbnl4RU9lYjQ4bkZLMFplSUNHcFp0cWVsZFdZYUtENzRKemV4NVFabDQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "News Asian port congestion restricts capacity released by Suez transit returns",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSnZadTlBZTN2NzZxeEd5MzQyLWdPRTY1WkNoMFhJN0NPcEFzRHBmS0R5dnctQkszZ3BudzFqVnhkMlhIZl9KYm5Oa1AtbnBnaUhnaE1YbVUtLW5CMXI2QmM3cURmSDBqNDhpaE82VHZqRE5EeTVPbnl4RU9lYjQ4bkZLMFplSUNHcFp0cWVsZFdZYUtENzRKemV4NVFabDQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "港口罢工与拥堵",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.23",
+   "family": "D1-03",
+   "family_name": "进口禁令与配额",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHE",
+    "FRA"
+   ],
+   "title": "French foie gras lovers get goosebumps ahead of Swiss referendum on import ban",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVC15UmREbGY0UU5sRGpQY2M3MEpsRy1ZZUtlQzRnNXdFVGlrb09ReDlmYVJCbXpzaTd3emJRMVIxQ3dvWURmOHFWUFJyODgzbDQ2U1pTenlObTdpQWpkakhCZTRaZXkxbzdkakUxSmZ3YVVBQS1CZ3RnSkVabXFLYmI4dw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "French foie gras lovers get goosebumps ahead of Swiss referendum on import ban",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOVC15UmREbGY0UU5sRGpQY2M3MEpsRy1ZZUtlQzRnNXdFVGlrb09ReDlmYVJCbXpzaTd3emJRMVIxQ3dvWURmOHFWUFJyODgzbDQ2U1pTenlObTdpQWpkakhCZTRaZXkxbzdkakUxSmZ3YVVBQS1CZ3RnSkVabXFLYmI4dw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "进口禁令与配额",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.23",
+   "family": "D1-03",
+   "family_name": "进口禁令与配额",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "COL",
+    "IDN",
+    "USA"
+   ],
+   "title": "Daily recap: Indonesia plans shrimp import ban; US-Colombia trade deal widens tilapia tariff gap",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQVW1Wb3g0dGVpQzVtSkVlWll5eVFUTmJMYm9QOGtma1NsMjhYQTVvM2FzTmdiZnR3NTVTYjNzUmZVd0FuNzVsVnJTNTRiT0RlSG11Tl9Pc19LQmp1N2s2TWVzbDQ3Z0NyUXoxcG9Yck5BX0ZXWkRjNzMxelJ5ekNLbGNZdzZDT29VeVVSdmZ5dzI0TVplcENtanBGQlRxc0lWVjM2VXA3eXNNT2RRWWFyRDZaZGRnQ3lyVzU2NkJic0hueXJNeHU3U1NZUzcxZlBTU2kxOFJn?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Daily recap: Indonesia plans shrimp import ban; US-Colombia trade deal widens tilapia tariff gap",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQVW1Wb3g0dGVpQzVtSkVlWll5eVFUTmJMYm9QOGtma1NsMjhYQTVvM2FzTmdiZnR3NTVTYjNzUmZVd0FuNzVsVnJTNTRiT0RlSG11Tl9Pc19LQmp1N2s2TWVzbDQ3Z0NyUXoxcG9Yck5BX0ZXWkRjNzMxelJ5ekNLbGNZdzZDT29VeVVSdmZ5dzI0TVplcENtanBGQlRxc0lWVjM2VXA3eXNNT2RRWWFyRDZaZGRnQ3lyVzU2NkJic0hueXJNeHU3U1NZUzcxZlBTU2kxOFJn?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "进口禁令与配额",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.22",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "'We'll see': Trump noncommittal on signing chip export control bill that Congress passed unanimously",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSVhGXzJXamJwSUhxSXd4UDNQeVM5LTB3RUFYaTlVQzhjX0hxTkt4SEtTVDdRVnd0V0tJZVNpOFgwLXJvZ3BoYktEOHJiN2FGZDduaWZEZ3psWml0UllWWUF1SllwZ0tlWFJSbE9EeUVDOElDRDJBRWkwNGtxbVFyOFNQOWc5QV9JMmdDQlVpS3BDZk1xb01GeTBjclJhZWNOeURiSG8yNkM1U1JNdkJnMGNhWGU1akxYc1A2a1NMTXRDd3ltNlFrTldEUlQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "'We'll see': Trump noncommittal on signing chip export control bill that Congress passed unanimously",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPSVhGXzJXamJwSUhxSXd4UDNQeVM5LTB3RUFYaTlVQzhjX0hxTkt4SEtTVDdRVnd0V0tJZVNpOFgwLXJvZ3BoYktEOHJiN2FGZDduaWZEZ3psWml0UllWWUF1SllwZ0tlWFJSbE9EeUVDOElDRDJBRWkwNGtxbVFyOFNQOWc5QV9JMmdDQlVpS3BDZk1xb01GeTBjclJhZWNOeURiSG8yNkM1U1JNdkJnMGNhWGU1akxYc1A2a1NMTXRDd3ltNlFrTldEUlQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.22",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHE",
+    "DEU",
+    "GBR"
+   ],
+   "title": "Not Just Germany—UK Imposes Export Ban On (Swiss!) Giacometti Sculpture",
+   "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPeGZmUjlaNVZRb2NyUUlKNFo3U2JfajJFZm1CWXFRUURIWkhqMVh4QjZweG0wM1NsX3FYQWFQMUdBZVFuSVZ2SHpuZHFVU1ZVVU40SlhUdHFTdmdhY1BTdjRVb1h2NGt6amNPQUlGMHA4VlEwcldoQ2xZVEdvSmlmY1c5U0NTdWM0endhc1F2RGxVY1c2QW5MdHNnVndBMVdJVGFVVjFEWXhKT0VsRTRyUDM0WUgtYVlmUW9vWFVPOUtIbFpCc3AxWkhuTXJnbHlwRDJmRGhYd1YwczI2Rm5xQ1BwMWt5bFND?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Not Just Germany—UK Imposes Export Ban On (Swiss!) Giacometti Sculpture",
+     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPeGZmUjlaNVZRb2NyUUlKNFo3U2JfajJFZm1CWXFRUURIWkhqMVh4QjZweG0wM1NsX3FYQWFQMUdBZVFuSVZ2SHpuZHFVU1ZVVU40SlhUdHFTdmdhY1BTdjRVb1h2NGt6amNPQUlGMHA4VlEwcldoQ2xZVEdvSmlmY1c5U0NTdWM0endhc1F2RGxVY1c2QW5MdHNnVndBMVdJVGFVVjFEWXhKT0VsRTRyUDM0WUgtYVlmUW9vWFVPOUtIbFpCc3AxWkhuTXJnbHlwRDJmRGhYd1YwczI2Rm5xQ1BwMWt5bFND?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.20",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Export ban veto threat more of the same from administration",
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5odC0ycVhmc3BNb21KT1d4enVPUFVQa0UzLWRxLUphNXlPVmFCdUY4dG90ajNMeTZueXVKTzcxc0d1RzB5X2IteklvMUxOam5ZUjdPd2V1NlVhUC1OUEdyLWxHZFp1UlVwUFFKSGpnNVY2U1dWU3pnaE9UbjI2RkU?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Export ban veto threat more of the same from administration",
+     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5odC0ycVhmc3BNb21KT1d4enVPUFVQa0UzLWRxLUphNXlPVmFCdUY4dG90ajNMeTZueXVKTzcxc0d1RzB5X2IteklvMUxOam5ZUjdPd2V1NlVhUC1OUEdyLWxHZFp1UlVwUFFKSGpnNVY2U1dWU3pnaE9UbjI2RkU?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.19",
+   "family": "D2-03",
+   "family_name": "经济与金融制裁",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CUB"
+   ],
+   "title": "OFAC Increases Cuba Sanctions With Cap On Family Remittances",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTzQ2QUhNcngwakpMeTloWDZoY2tuMnZ1N2NXWlRMVEtuM2FkVl9DaDAyN2xsNUtTZ3VrMURqaUFHNldveGZjNnE1TzBxVUIxUy1PN0gyR2plYkR3dWVDMmlMY0NCZ2JRb0VfRF9tY2d4RGtmOGdpcGJKbXkzcnlBVlp1aXZMMnQtdlh1dVRJX3p1NHNWZF9pemlvM0Vsd214Zm9lTGlUcEJZRWJPSTRzTW1aQUdoeGxvS3BFWXZOU0J4aGFrWURLdkNn?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "OFAC Increases Cuba Sanctions With Cap On Family Remittances",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTzQ2QUhNcngwakpMeTloWDZoY2tuMnZ1N2NXWlRMVEtuM2FkVl9DaDAyN2xsNUtTZ3VrMURqaUFHNldveGZjNnE1TzBxVUIxUy1PN0gyR2plYkR3dWVDMmlMY0NCZ2JRb0VfRF9tY2d4RGtmOGdpcGJKbXkzcnlBVlp1aXZMMnQtdlh1dVRJX3p1NHNWZF9pemlvM0Vsd214Zm9lTGlUcEJZRWJPSTRzTW1aQUdoeGxvS3BFWXZOU0J4aGFrWURLdkNn?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "经济与金融制裁",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.18",
+   "family": "D1-06",
+   "family_name": "自贸协定签署与生效",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN",
+    "ZAF"
+   ],
+   "title": "Zero tariffs, shared prosperity_Embassy of the People's Republic of China in the Republic of South Africa",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9Wam5uYjhwSE5qeUhsbzEyMkNJQVFhQVcxQ2ZLeTZzN1VQTGtGWDRkdVdObDlaVGlDWGU2SnJxYnJodVFzRUplZkxCeUVaOGJCaXh0aVlzb2FTZHJ0bkl3UlVyOTB2UlNrWWRDaWNJNG9wZjVyaXRZSWln?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Zero tariffs, shared prosperity_Embassy of the People's Republic of China in the Republic of South Africa",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9Wam5uYjhwSE5qeUhsbzEyMkNJQVFhQVcxQ2ZLeTZzN1VQTGtGWDRkdVdObDlaVGlDWGU2SnJxYnJodVFzRUplZkxCeUVaOGJCaXh0aVlzb2FTZHJ0bkl3UlVyOTB2UlNrWWRDaWNJNG9wZjVyaXRZSWln?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "自贸协定签署与生效",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.18",
+   "family": "D2-14",
+   "family_name": "关系正常化与复交",
+   "dim": "D2",
+   "direction": -1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CMR"
+   ],
+   "title": "Made in Cameroon Products: Government on move to Accelerate Normalization and Certification - CRTV",
+   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRzdXaDBUU3VNTk5ZaGppcm1UUHlXcXhLRC1aLTFwdHBLQlo3Q2lSZ1k5dzVvUjZOamF2aGlzXzJwWEpZcW1iMy1OVEEtZkZ3M2E5TFc5YlZTVWRlTzNDMnJKM0doU1lnWGQxSTk2V2lYeVpreUp4YWRMSlZ5d043c3dMZ3pNdGNBT3RuYzJHSGtDNktwdE1iOHpjTlczcTkyUVRLQ01hWk5ZQjlwUm5GcVAxaXpnZnR5cGYyaFFkQQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Made in Cameroon Products: Government on move to Accelerate Normalization and Certification - CRTV",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNRzdXaDBUU3VNTk5ZaGppcm1UUHlXcXhLRC1aLTFwdHBLQlo3Q2lSZ1k5dzVvUjZOamF2aGlzXzJwWEpZcW1iMy1OVEEtZkZ3M2E5TFc5YlZTVWRlTzNDMnJKM0doU1lnWGQxSTk2V2lYeVpreUp4YWRMSlZ5d043c3dMZ3pNdGNBT3RuYzJHSGtDNktwdE1iOHpjTlczcTkyUVRLQ01hWk5ZQjlwUm5GcVAxaXpnZnR5cGYyaFFkQQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关系正常化与复交",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.17",
+   "family": "D3-01",
+   "family_name": "实体清单新增",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Mass-manufacturable 448-Gbps-class monolithic germanium photodetectors",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9xZkhXekw5QklLQkgtV2RuZGVZNnJHR21zdmZCb3VwMGxaX0c4R1d6QXpqNjhUSU00M3VEVlNUVl9aY2pRVEd0amN5VFRNc21NcEFFWXdOS2hmZ19iUEg0?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Mass-manufacturable 448-Gbps-class monolithic germanium photodetectors",
+     "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9xZkhXekw5QklLQkgtV2RuZGVZNnJHR21zdmZCb3VwMGxaX0c4R1d6QXpqNjhUSU00M3VEVlNUVl9aY2pRVEd0amN5VFRNc21NcEFFWXdOS2hmZ19iUEg0?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "实体清单新增",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.17",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "ARM",
+    "RUS"
+   ],
+   "title": "Russia’s export ban unlikely to have a major negative impact on Armenia’s LPG market at this stage, economist says",
+   "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5TRW5kNmExdEFsb0xIRW8xSWJLSDJFX3FyLWRxWS1zNHRNS2hSY0MxS294cDJGWnM2WW1mZ3lPNm1HR3JFbS15dU81VDVXZEZqNUHSAVdBVV95cUxNdXJTdGl0Ymt0QW5yU3R1bElObWFrb1lmVm9iYnRPbHNBWnR5Wk9FRWJxYXZCT1QxblJLUkZTdGtkWkZlRnpXSzloMHE3T2xGbmQxUHljeUk?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Russia’s export ban unlikely to have a major negative impact on Armenia’s LPG market at this stage, economist says",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5TRW5kNmExdEFsb0xIRW8xSWJLSDJFX3FyLWRxWS1zNHRNS2hSY0MxS294cDJGWnM2WW1mZ3lPNm1HR3JFbS15dU81VDVXZEZqNUHSAVdBVV95cUxNdXJTdGl0Ymt0QW5yU3R1bElObWFrb1lmVm9iYnRPbHNBWnR5Wk9FRWJxYXZCT1QxblJLUkZTdGtkWkZlRnpXSzloMHE3T2xGbmQxUHljeUk?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.17",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "AUS"
+   ],
+   "title": "EU–Australia trade deal promises tariff cuts but raises farmer protection concerns",
+   "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOblpUSEJ4aVI1UEpmMWNXNFJLdFlUSTBYVHlTcnlSXzFvbVdFZzBsWDRqMlVHTVdhNG9LLUdTU1BFUG9MbHE4V1NNZTBzcTVhNGVUR2tQWHV2b3JGNEgxcFhiNEVFY1pQY0dGZkpmRDBIR3Npd0ZzMjkxZnNNeWlLbm5WYkV5aHBvbE5xc1lHZGZJT3l4X3B4ZVZKcGtiODA3U3VheHpiM0FndDlRMVBtdm9UQW5HRDcxb0NqYkJPdmdzbThLMHJPUnpwcw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "EU–Australia trade deal promises tariff cuts but raises farmer protection concerns",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOblpUSEJ4aVI1UEpmMWNXNFJLdFlUSTBYVHlTcnlSXzFvbVdFZzBsWDRqMlVHTVdhNG9LLUdTU1BFUG9MbHE4V1NNZTBzcTVhNGVUR2tQWHV2b3JGNEgxcFhiNEVFY1pQY0dGZkpmRDBIR3Npd0ZzMjkxZnNNeWlLbm5WYkV5aHBvbE5xc1lHZGZJT3l4X3B4ZVZKcGtiODA3U3VheHpiM0FndDlRMVBtdm9UQW5HRDcxb0NqYkJPdmdzbThLMHJPUnpwcw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关税豁免/排除/下调",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.17",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "BRA",
+    "USA"
+   ],
+   "title": "Brazil weighs rare earth export curbs in US tariff retaliation",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA2TUV4N0dDSWd5Y1VHVUxHVVZPVzJxNmJCWENWeGpGc2tnS2JrdGxZWGEzR2JrRkJuNUxnYXFlM3hhUS1OUi0wZ0tBQnpwenpsYTRBMWtPLTVqOXlGc3gwUTFEaHJNOVFxTzhTZUF0cUVvbTNkOU1UeEt2SQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Brazil weighs rare earth export curbs in US tariff retaliation",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFA2TUV4N0dDSWd5Y1VHVUxHVVZPVzJxNmJCWENWeGpGc2tnS2JrdGxZWGEzR2JrRkJuNUxnYXFlM3hhUS1OUi0wZ0tBQnpwenpsYTRBMWtPLTVqOXlGc3gwUTFEaHJNOVFxTzhTZUF0cUVvbTNkOU1UeEt2SQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.17",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "RWA"
+   ],
+   "title": "Sanctions relief for Rwanda is not a bargaining chip — it must be earned",
+   "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQaHV0VFRMZWhUUTQwTklDSzV6Qk13TkV1SDh5VTFnSWo0NjE4T1NEUVNERTZiRFRadDNCMGgtQlVDN2NVQUV4cVk3bW56TDRydGFpOFNMZXMxTlNFdHFJUG5UM0RkQUg1VlRaS2Z6SXh4SzNvVTM2bHcxVy1oNGZMVkxhMC1Yb3YySVJWVNIBkgFBVV95cUxNWU0xYWNEQzhxTGphQlBXbm02NzVkMXd4N25EZjFueUd3bGJlQ3cyU2lSMnpqd0xPTzlGSlpwWXhkMEpySHExQ0w4VzUzLUlXYkVDdnlhdjdvQVhMM0xTa2tNN1NTNGJLWnctNXdCM1VnaVlOUEVqSHhIeEdMaVNLYld5ZzluYTEycGQ2XzN3aThtUQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Sanctions relief for Rwanda is not a bargaining chip — it must be earned",
+     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQaHV0VFRMZWhUUTQwTklDSzV6Qk13TkV1SDh5VTFnSWo0NjE4T1NEUVNERTZiRFRadDNCMGgtQlVDN2NVQUV4cVk3bW56TDRydGFpOFNMZXMxTlNFdHFJUG5UM0RkQUg1VlRaS2Z6SXh4SzNvVTM2bHcxVy1oNGZMVkxhMC1Yb3YySVJWVNIBkgFBVV95cUxNWU0xYWNEQzhxTGphQlBXbm02NzVkMXd4N25EZjFueUd3bGJlQ3cyU2lSMnpqd0xPTzlGSlpwWXhkMEpySHExQ0w4VzUzLUlXYkVDdnlhdjdvQVhMM0xTa2tNN1NTNGJLWnctNXdCM1VnaVlOUEVqSHhIeEdMaVNLYld5ZzluYTEycGQ2XzN3aThtUQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.17",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "USA"
+   ],
+   "title": "US Scraps 12.5% Additional Tariff on Colombian Goods, Covering About ¥340 Billion in Flowers, Apparel and More",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1RamlwMmNjUlUtOFFZUVR3dUtQRnVOX21XVzE4b3FFbTZHZXdFT0o3czJjdmlZVmlRTm85TXpTSWRNZXBzTUFuVFhjZTFieVJOQS0ybWYzUS1rVk9KcFlIdnhfa0lhVGJTYkNWajFpMjY4d3A0SFE?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "US Scraps 12.5% Additional Tariff on Colombian Goods, Covering About ¥340 Billion in Flowers, Apparel and More",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1RamlwMmNjUlUtOFFZUVR3dUtQRnVOX21XVzE4b3FFbTZHZXdFT0o3czJjdmlZVmlRTm85TXpTSWRNZXBzTUFuVFhjZTFieVJOQS0ybWYzUS1rVk9KcFlIdnhfa0lhVGJTYkNWajFpMjY4d3A0SFE?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "加征关税与附加税",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.17",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "COL",
+    "USA"
+   ],
+   "title": "US and Colombia reach trade deal lifting tariff exemptions to 81% of exports",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPYWxNQUpzWi10SGpmcmt3YTJrZktlRzRKWlhFT3ZVeHFCNmVIY0gyUnQzWl9hVXQxdVhKS0pQckZScDdKb25HVXZ5Qm9vNWJXYXN6Sm9TeXNoalBjUy1PcnpfYVFNdjlEcTFNR0s4am9rX0lBS28yU2FEdS1kZHZJNnFLbTVZaGpicUV5djJ6MmNDeUo1aTNxVS0xMl8?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "US and Colombia reach trade deal lifting tariff exemptions to 81% of exports",
+     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPYWxNQUpzWi10SGpmcmt3YTJrZktlRzRKWlhFT3ZVeHFCNmVIY0gyUnQzWl9hVXQxdVhKS0pQckZScDdKb25HVXZ5Qm9vNWJXYXN6Sm9TeXNoalBjUy1PcnpfYVFNdjlEcTFNR0s4am9rX0lBS28yU2FEdS1kZHZJNnFLbTVZaGpicUV5djJ6MmNDeUo1aTNxVS0xMl8?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关税豁免/排除/下调",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.13",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CAN",
+    "IND"
+   ],
+   "title": "Canada clinches India trade deal with farm tariff concessions, investment pledges",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbVNmLUJjUUJFcHdEVEVDQ3JFRWtFNEZRUHpXUTRRWnZNRXhNMmxsRExFMXhsZkVGeVk4STA3d2JNaFpYbmxydHI5MDBXMm9IOHJxVWF6LWNRUktuU21fY1RSMWJ4cVJVc1loeFdrUTVWVzEtNWlNY3VxaFY3cmxzUTVZbG8wMERUUmVmS3RPa2lHd2NwMzB6amllclUwSkXSAaQBQVVfeXFMTUkzcUdIMnk3bTFxTHQyM0MzMVFMU1hUU0ZBQ1VlNW1ncV9FdVVIcjhBYW11c25UZHZOQzFTaTQ0RXFFTFZoSFNBdVJUaXFTa1dGZXZqRUIwNkQwV3pnU3ZkODEtWGJGdWRrejdoSTFYWnk3aVN1N1JzUXFJeHlIdGctQ1RVcnZMeU04Tl9qMG5kX0h6RUNTM3Y1eUVfdlg4VUw5dEU?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Canada clinches India trade deal with farm tariff concessions, investment pledges",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNbVNmLUJjUUJFcHdEVEVDQ3JFRWtFNEZRUHpXUTRRWnZNRXhNMmxsRExFMXhsZkVGeVk4STA3d2JNaFpYbmxydHI5MDBXMm9IOHJxVWF6LWNRUktuU21fY1RSMWJ4cVJVc1loeFdrUTVWVzEtNWlNY3VxaFY3cmxzUTVZbG8wMERUUmVmS3RPa2lHd2NwMzB6amllclUwSkXSAaQBQVVfeXFMTUkzcUdIMnk3bTFxTHQyM0MzMVFMU1hUU0ZBQ1VlNW1ncV9FdVVIcjhBYW11c25UZHZOQzFTaTQ0RXFFTFZoSFNBdVJUaXFTa1dGZXZqRUIwNkQwV3pnU3ZkODEtWGJGdWRrejdoSTFYWnk3aVN1N1JzUXFJeHlIdGctQ1RVcnZMeU04Tl9qMG5kX0h6RUNTM3Y1eUVfdlg4VUw5dEU?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.12",
+   "family": "D3-01",
+   "family_name": "实体清单新增",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CAN",
+    "IND"
+   ],
+   "title": "Trump's tariff war fuels Canada’s reset with India",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOemw1TW9uaUd5alp2eHdFdXJ1U2J4REMwd1hSbFdCVDBIQXhpOWg1N1hLZ3E2N0ZDTnJwNGpGVHhRek0wYmFkWk1RTnhWM2xKakEzZXJLal9CVzRzR04zT3VqUnJnTmJyRks5NlpfQlZ4T2pSZUVLWFNodkFrMGVCaXl3ZXJIbFI2N2QtSFNpM3BYZw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Trump's tariff war fuels Canada’s reset with India",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOemw1TW9uaUd5alp2eHdFdXJ1U2J4REMwd1hSbFdCVDBIQXhpOWg1N1hLZ3E2N0ZDTnJwNGpGVHhRek0wYmFkWk1RTnhWM2xKakEzZXJLal9CVzRzR04zT3VqUnJnTmJyRks5NlpfQlZ4T2pSZUVLWFNodkFrMGVCaXl3ZXJIbFI2N2QtSFNpM3BYZw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "实体清单新增",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.11",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.534,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "RUS"
+   ],
+   "title": "Russian Cargo Fleet Exits the Mediterranean Through the Suez Canal",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOEticEZDU1M4bjBBTmZKUHFBRy1uajV0ZGJnSW5NbVptVE92VFV2TFRmTlVVVll4NVdTTlNldDBVQ2FIWWtRQnBKeU5jY2RPbDczWWIxaFlIaXNBTFlKMGtpWUZuYkRoUXBCdjRuV0tjUHJZdHUzVnhDNmZVNHA2NklRbmhPLVZtSDBwdi1JUk41MHFPX2JQa2d3bllVVjhlaHhsbDZRX04?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Russian Cargo Fleet Exits the Mediterranean Through the Suez Canal",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNOEticEZDU1M4bjBBTmZKUHFBRy1uajV0ZGJnSW5NbVptVE92VFV2TFRmTlVVVll4NVdTTlNldDBVQ2FIWWtRQnBKeU5jY2RPbDczWWIxaFlIaXNBTFlKMGtpWUZuYkRoUXBCdjRuV0tjUHJZdHUzVnhDNmZVNHA2NklRbmhPLVZtSDBwdi1JUk41MHFPX2JQa2d3bllVVjhlaHhsbDZRX04?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.10",
+   "family": "D1-03",
+   "family_name": "进口禁令与配额",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "AGO",
+    "BEL",
+    "NGA",
+    "QAT",
+    "RUS",
+    "USA"
+   ],
+   "title": "Belgium resumes buying Russian gas weeks before EU import ban despite alternatives from the US, Qatar, Nigeria and Angola",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNNEQ5Q2NMT0RnUnE1UFYzQlM5TlE1aDRjNldqR1hhUG8xUS04RmIxUFVrNm44cGpObl9YendnRjZ3VFE0bjJORE90UjEwT0xVckYyS29hRjViNGZQdURkU2FKR01Qc2w5NHNHUUVDVFd1VURQaHc1TmhSTG94UWVtUjZkdG1yS2UzYVdlbXZTQ2NDVWRuSU1YR0I5bTFFQ203eGYzVWkzU2hCc2E0NHI2bC1YRGYyaWEtOEh3ZHpKSEVMMS0xSFY4cmhtVmN0eFJXTkxLcWl3?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Belgium resumes buying Russian gas weeks before EU import ban despite alternatives from the US, Qatar, Nigeria and Angol",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNNEQ5Q2NMT0RnUnE1UFYzQlM5TlE1aDRjNldqR1hhUG8xUS04RmIxUFVrNm44cGpObl9YendnRjZ3VFE0bjJORE90UjEwT0xVckYyS29hRjViNGZQdURkU2FKR01Qc2w5NHNHUUVDVFd1VURQaHc1TmhSTG94UWVtUjZkdG1yS2UzYVdlbXZTQ2NDVWRuSU1YR0I5bTFFQ203eGYzVWkzU2hCc2E0NHI2bC1YRGYyaWEtOEh3ZHpKSEVMMS0xSFY4cmhtVmN0eFJXTkxLcWl3?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "进口禁令与配额",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.10",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Rational tariff cuts can boost revenue, GDP growth: Muktadir",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE4xVGhwc3RoOWRUSGRvSTU5TldUS3dNSVVsWmN6MTVhWXkzUkxWQURaRVBYSFBuTndNOHlNSVNhMk1GaFk2UjhmRUJodw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Rational tariff cuts can boost revenue, GDP growth: Muktadir",
+     "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE4xVGhwc3RoOWRUSGRvSTU5TldUS3dNSVVsWmN6MTVhWXkzUkxWQURaRVBYSFBuTndNOHlNSVNhMk1GaFk2UjhmRUJodw?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Lower tariffs can boost revenue, GDP growth: Muktadir",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZHdZWVhYa2xzSjVYX1BUZVU4RHVsRW1jeFFJMFlpUHV4Qi12NG1HN3FjOHVubzJzR0MxOHBVNm9sWVUtUG1oZ1JaMUhLbkdJc25CY2Juc1JlZmR3Rld4NXdCV1gxOVcwZkFZZThpMmdKM1RheE1oR2t5WktHZGt4M1BZX1hjaHVueTlONlVFVHI5V1RDZzRacjZR?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关税豁免/排除/下调",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.09",
+   "family": "D4-02",
+   "family_name": "港口罢工与拥堵",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.5,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "GBR"
+   ],
+   "title": "Customer advisory: UK port congestion and Christmas delivery disruption",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOb0lvQVBzc1pxQ0lCR2c5bXNUMUVvYjl5WEdIWWllWm1EQlZPR3psY1FDSUVQTFJfajFFay03dGdtbkhBc2NIOHZrZU53VERaRDUybUpGNDlQcktXYnZmR1kxRFZfTUlqMWhCbzVydDRIekwtZXZOdk5YSnVMSDdWaWZVR2I5RTB6SWVweTlua0dYcXJrNFoxZUJJaS1lTEt6NVZYcHFZZWdObEE?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Customer advisory: UK port congestion and Christmas delivery disruption",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOb0lvQVBzc1pxQ0lCR2c5bXNUMUVvYjl5WEdIWWllWm1EQlZPR3psY1FDSUVQTFJfajFFay03dGdtbkhBc2NIOHZrZU53VERaRDUybUpGNDlQcktXYnZmR1kxRFZfTUlqMWhCbzVydDRIekwtZXZOdk5YSnVMSDdWaWZVR2I5RTB6SWVweTlua0dYcXJrNFoxZUJJaS1lTEt6NVZYcHFZZWdObEE?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "港口罢工与拥堵",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.09",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "BEN"
+   ],
+   "title": "Benin — a VAT and customs duty exemption for local online purchases in 2027",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOR3BIRDJOTUI5NEE1bTgySUtGeFlBbmdBS0pEQkh6RnJndmZUSzhIbzFlREVFUFM2NWxOQzFjTDRrMU5MWUdDZXdDTTlrYjh2ODNjakZJVUtpcm9hbHM0akpMektOQlpTZE1ZQ21VTUN1VlRfb19WNElCT0dpOFJJUFNCVGgwMFdKM2Ewb2E2QVdUUWQwRVlnTnQ5ZEJmVXhxTHc?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Benin — a VAT and customs duty exemption for local online purchases in 2027",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOR3BIRDJOTUI5NEE1bTgySUtGeFlBbmdBS0pEQkh6RnJndmZUSzhIbzFlREVFUFM2NWxOQzFjTDRrMU5MWUdDZXdDTTlrYjh2ODNjakZJVUtpcm9hbHM0akpMektOQlpTZE1ZQ21VTUN1VlRfb19WNElCT0dpOFJJUFNCVGgwMFdKM2Ewb2E2QVdUUWQwRVlnTnQ5ZEJmVXhxTHc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关税豁免/排除/下调",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.09",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "COG"
+   ],
+   "title": "Congo juggles cobalt prices and politics with renewed export ban",
+   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZkVLaDZhckVSYjJaSjJNWTRLTnRtNFZXRndTS256RWhrRE01X1ByZzgySlo3WnhXSTB6TzRrSHRSOUtQS3Z6YVo5N19yWC1UMnVKWjdxeC15M2lwNDhORS1vY1dYaWEwQzlGLU1UM0gyVFFFdlAzNGxWekE5aEctelhCUnFMZV9JLXpaLWpCU1l2OUxZX2VOU1RGeXZ4QjlNeUF5WWRhUE8xcmh0UnVmY3ljQTlGVmN2MnRR?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Congo juggles cobalt prices and politics with renewed export ban",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZkVLaDZhckVSYjJaSjJNWTRLTnRtNFZXRndTS256RWhrRE01X1ByZzgySlo3WnhXSTB6TzRrSHRSOUtQS3Z6YVo5N19yWC1UMnVKWjdxeC15M2lwNDhORS1vY1dYaWEwQzlGLU1UM0gyVFFFdlAzNGxWekE5aEctelhCUnFMZV9JLXpaLWpCU1l2OUxZX2VOU1RGeXZ4QjlNeUF5WWRhUE8xcmh0UnVmY3ljQTlGVmN2MnRR?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.08",
+   "family": "D4-02",
+   "family_name": "港口罢工与拥堵",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.484,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "BRA"
+   ],
+   "title": "News Airport congestion forces air cargo detours – from Brazil to Asia",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkN3WFRncDdzV19WbUlER2JZVFc1cG01VHpIaTUyeGV1ZnJVSk1DUHBXTUFBZ1BpZ1JKcDlJRWZkWTBRbmZmRmJqRlZYUDRXeDU1SUc4VEx0NjdsSUdqZ091YXVsckFfS3lQem1yS2dNUUlEX2paTkRta1hTQlRHTW1kYU9jWDNyQXpzamljSklaZw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "News Airport congestion forces air cargo detours – from Brazil to Asia",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNkN3WFRncDdzV19WbUlER2JZVFc1cG01VHpIaTUyeGV1ZnJVSk1DUHBXTUFBZ1BpZ1JKcDlJRWZkWTBRbmZmRmJqRlZYUDRXeDU1SUc4VEx0NjdsSUdqZ091YXVsckFfS3lQem1yS2dNUUlEX2paTkRta1hTQlRHTW1kYU9jWDNyQXpzamljSklaZw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "港口罢工与拥堵",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.08",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "COG"
+   ],
+   "title": "Congo Reimposes Full Cobalt Export Ban as Prices Slide Below $20 a Pound",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5KNVFNRTA0dWdvMEFMMDR6azR4YzhkZktDaXZySEFoM0dxbGZ2b2Z3UjE1ZnM0TFVlcHI1ZFg1cmdKSldnTmlRVmFQNjllcEV2TTdwemFnbENPUlBFaWlCUGVlbjVsNU1KSVNDd3J4ajNMaFlOMFE?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Congo Reimposes Full Cobalt Export Ban as Prices Slide Below $20 a Pound",
+     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5KNVFNRTA0dWdvMEFMMDR6azR4YzhkZktDaXZySEFoM0dxbGZ2b2Z3UjE1ZnM0TFVlcHI1ZFg1cmdKSldnTmlRVmFQNjllcEV2TTdwemFnbENPUlBFaWlCUGVlbjVsNU1KSVNDd3J4ajNMaFlOMFE?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.07",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "COG"
+   ],
+   "title": "Congo juggles cobalt prices and politics with renewed export ban: Andy Home",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOU0w5VEtKcG83YW4ybThqNVFhOEtYS2hma2xYNXd4QkQ4OEtIbHhMQno4TFRUMTd1MWVSR0RoN1RsZndJbm01M0dGOXVqaFN5ZHI1R3BjTnMyYk5xWVhvdmhkeHZCTW1JS2o1Y1RNcmRhbl9DTlNKVjQtTWJoNUFaSGlKY045ZXg1ckpWTlNPTlRjcFhSQ1djcm1valNMN0Y2OGJ1YzBlckpOa1JZQXdTXzRLM0xFb2dybDBnV3dPMFZSRkYzaHRrZGViYlNJUWZ6VXNnMVZNR0RjbHNP?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Congo juggles cobalt prices and politics with renewed export ban: Andy Home",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOU0w5VEtKcG83YW4ybThqNVFhOEtYS2hma2xYNXd4QkQ4OEtIbHhMQno4TFRUMTd1MWVSR0RoN1RsZndJbm01M0dGOXVqaFN5ZHI1R3BjTnMyYk5xWVhvdmhkeHZCTW1JS2o1Y1RNcmRhbl9DTlNKVjQtTWJoNUFaSGlKY045ZXg1ckpWTlNPTlRjcFhSQ1djcm1valNMN0Y2OGJ1YzBlckpOa1JZQXdTXzRLM0xFb2dybDBnV3dPMFZSRkYzaHRrZGViYlNJUWZ6VXNnMVZNR0RjbHNP?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Congo Reinstates Cobalt Export Ban to Support Prices, Facing Inventory and Geopolitical Challenges",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPUWRUUEhXZUxrVEllbUVJdFJTNGZKTUhVeHBBSVEzUEhzaUtqUUxMQWx2YS1uVGUxbEVfcmg0MC1hQlNRX1RJX2hJazJiQjdLc3E0N3NsOVROaEt3QzNiYTlZNkVCWG54dTVoYTkxLUhnNzhmNVZUbWNzVmx6UDdqMDFTV2ZYVXBoQ0psMkEtT0NQSEdyT2NPRlB5TC10QWFiVG00Tmc0R0Rsamp2YU1lWWF3bW81eU5Id0FRQWM0dVZBVC01RzEyT3J3?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.04",
+   "family": "D4-02",
+   "family_name": "港口罢工与拥堵",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.424,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Seaborne trade to flatline in 2026 on geopolitics, port congestion, UNCTAD warns",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUDlRVzlUQS15WnRhMGFxZ1lCOG9qRUhQS2UwMGs3UXdzMEFpYlVZVXpVb1FKZEQ5WnhGSTN6UjUtV19lVnRQdS1MeElNdUdDRzFwX0J4WTBsLTVIZGFNM1NwT09URkRSbFVxODBSZzlvSnBxV1JyazB4WkVtZnpTMXVUVTlmZm4tR1BzMzRWYVhnMFVpS0JPZnVrY1pVOE9iZ1dCT0tLU3ByOHZxbWJEV1Z3?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Seaborne trade to flatline in 2026 on geopolitics, port congestion, UNCTAD warns",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUDlRVzlUQS15WnRhMGFxZ1lCOG9qRUhQS2UwMGs3UXdzMEFpYlVZVXpVb1FKZEQ5WnhGSTN6UjUtV19lVnRQdS1MeElNdUdDRzFwX0J4WTBsLTVIZGFNM1NwT09URkRSbFVxODBSZzlvSnBxV1JyazB4WkVtZnpTMXVUVTlmZm4tR1BzMzRWYVhnMFVpS0JPZnVrY1pVOE9iZ1dCT0tLU3ByOHZxbWJEV1Z3?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "港口罢工与拥堵",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.03",
+   "family": "D5-05",
+   "family_name": "产品责任与消费者诉讼",
+   "dim": "D5",
+   "direction": 1,
+   "strength": 3,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.41,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Liberty Justice Center Files Class Action to Preserve Businesses’ Rights to Refunds of Unlawful Section 122 Tariffs",
+   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPUXBDYWNwVnhMX1RiNUtmQVlwc3l5QU5kWEtHSmJDWG5BXzg4cThDOUJpVS05dGlHWjZiWlNERmtBYkJTeVdZQVB0X2pYbEhYYkVaTmVlVFJVWWdLYlFHeUhFMnhlNlVVNFJwa3ZrX0o0Q3BmUmgwX2x5d3pmTUd2Z29DLTQ3SDBuTjhSMl85VkVxNGVoYWs3Skh4LWhhNERsd0hHYk1ocjdHdEREdWRWVUU2elprbm9JUTJpNkpNZ3g5UTlxQVo5VExXRzlLS1Q4Q1pvYTJVZXZWRFk4bk1KOW5YQ2NDcGJYZk1HRkI5b3hLVW8?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Liberty Justice Center Files Class Action to Preserve Businesses’ Rights to Refunds of Unlawful Section 122 Tariffs",
+     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPUXBDYWNwVnhMX1RiNUtmQVlwc3l5QU5kWEtHSmJDWG5BXzg4cThDOUJpVS05dGlHWjZiWlNERmtBYkJTeVdZQVB0X2pYbEhYYkVaTmVlVFJVWWdLYlFHeUhFMnhlNlVVNFJwa3ZrX0o0Q3BmUmgwX2x5d3pmTUd2Z29DLTQ3SDBuTjhSMl85VkVxNGVoYWs3Skh4LWhhNERsd0hHYk1ocjdHdEREdWRWVUU2elprbm9JUTJpNkpNZ3g5UTlxQVo5VExXRzlLS1Q4Q1pvYTJVZXZWRFk4bk1KOW5YQ2NDcGJYZk1HRkI5b3hLVW8?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "产品责任与消费者诉讼",
+    "D5"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.03",
+   "family": "D5-03",
+   "family_name": "反垄断与竞争调查",
+   "dim": "D5",
+   "direction": 1,
+   "strength": 3,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.41,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "BRA"
+   ],
+   "title": "CADE recommends sanctions in first antitrust case involving Brazil’s labour market",
+   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMWxJa0ZqbmtOVUViWVdXVE5rSFBsZmowcG1NVGtsX0Q1RzMwZEJzTjg3UXRlSmJkMG00bnU0VzgtV2ducW1wTkxUckJwSEtrOEM1WUVPd3BNQ0JxTERKLWstWGhLN1psTi1YZmUzN2FpOExDTVZGR1RXZnlyNmZla3Ixc2ctcE10Q0dFMU1JLTNkMklNa3RVdWZtaHRFQWZrdjVNaWFpSzh5UWx4a2paalgtMjZuM3B4bWdOc1RHbDV0b0U?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "CADE recommends sanctions in first antitrust case involving Brazil’s labour market",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPMWxJa0ZqbmtOVUViWVdXVE5rSFBsZmowcG1NVGtsX0Q1RzMwZEJzTjg3UXRlSmJkMG00bnU0VzgtV2ducW1wTkxUckJwSEtrOEM1WUVPd3BNQ0JxTERKLWstWGhLN1psTi1YZmUzN2FpOExDTVZGR1RXZnlyNmZla3Ixc2ctcE10Q0dFMU1JLTNkMklNa3RVdWZtaHRFQWZrdjVNaWFpSzh5UWx4a2paalgtMjZuM3B4bWdOc1RHbDV0b0U?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "反垄断与竞争调查",
+    "D5"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.02",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "ARG",
+    "CHN"
+   ],
+   "title": "Chinese EV Makers Reap Biggest Gains From Argentina Tariff Cuts",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWFp1WVFLcnREb2JQYV9lSE0zY0g1LTFqNUdNajNtQTJTa2R4cGV0NzVhM0QzSXNTZk8xZDhGUTh1c2pGWHhkclo4S3pibDdoSWRMSDJqQ1RkY1EzWVZLSVJVLWNURmltb0hGaW5YQU84OUZCNFIySndrZ0hGdVdnbXBjUFJFQjlBdzRNN1R1cW93ZlpKSmRoNnU5c24tWmM?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Chinese EV Makers Reap Biggest Gains From Argentina Tariff Cuts",
+     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNWFp1WVFLcnREb2JQYV9lSE0zY0g1LTFqNUdNajNtQTJTa2R4cGV0NzVhM0QzSXNTZk8xZDhGUTh1c2pGWHhkclo4S3pibDdoSWRMSDJqQ1RkY1EzWVZLSVJVLWNURmltb0hGaW5YQU84OUZCNFIySndrZ0hGdVdnbXBjUFJFQjlBdzRNN1R1cW93ZlpKSmRoNnU5c24tWmM?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "关税豁免/排除/下调",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.02",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "COG"
+   ],
+   "title": "Congo artisanal cobalt miners fear deeper hardship after export ban takes effect",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSEpsYk1Lc0RxbmVLUy11dDlrQllacFVVLUd6VEZZUFFhU1J3SlJmbHNGd09wcWtuUjVlYzk1SjEyR00zbVFuNnpCSTJnTUo2a05GM3hvdEF4SWdfOVBjNElZOUpYdTRrZ1lYMVpKVVk0UjViRTZ1ajhOa2pvZjlkb3hrdVVRdTVsRnZab3FXZHFXeXhzTGZmSDhnZ2dzdlFpMmF6MEdvRU9WM3l4?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 2,
+   "links": [
+    {
+     "title": "Congo artisanal cobalt miners fear deeper hardship after export ban takes effect",
+     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSEpsYk1Lc0RxbmVLUy11dDlrQllacFVVLUd6VEZZUFFhU1J3SlJmbHNGd09wcWtuUjVlYzk1SjEyR00zbVFuNnpCSTJnTUo2a05GM3hvdEF4SWdfOVBjNElZOUpYdTRrZ1lYMVpKVVk0UjViRTZ1ajhOa2pvZjlkb3hrdVVRdTVsRnZab3FXZHFXeXhzTGZmSDhnZ2dzdlFpMmF6MEdvRU9WM3l4?oc=5",
+     "domain": "news.google.com"
+    },
+    {
+     "title": "Congo export ban fires ASX cobalt hopefuls onto the radar",
+     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaXFuMi1JQWtXX1pxZ09SSGZhUmp4anVRa1d4MDlKNllackFzdnFJNmdHSFdUR21SWlJYSVgxSHJBTzE4dWkyZnNXN2RIaWlIU2llbFRVSC1Ea2VxdllTd1FYWVBTY0JGV0NwSWQ4cWUzWEduMGw5ejB6TUJEZS1JMmNTTUNKNEwtbU96amVyeEdFWmpSVHlyNw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.11.30",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.371,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "European ports see delays as ships return to the Suez Canal",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaXdWZ1BHTlZTVTg0cEI0LUEyN2hGY0JMYTZqRVpnbFhsYVVGTjdGajBicC1jNlJWcm1idXhTN1Bfd3dmTmtZdVFCazAtSmtEZ0poV25KYURxMlB4N1NRbW42N3RncU54QXljWUYxMDRvbF9oNVFrME0wdEpNVW1uT2RMcXhHYlVzOXNEeXFaT0VNbGhXZ1pEZkN4VzBGRTNyV08zQWlmX1ljQklqTXlpcldmcmZGZTQ?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "European ports see delays as ships return to the Suez Canal",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaXdWZ1BHTlZTVTg0cEI0LUEyN2hGY0JMYTZqRVpnbFhsYVVGTjdGajBicC1jNlJWcm1idXhTN1Bfd3dmTmtZdVFCazAtSmtEZ0poV25KYURxMlB4N1NRbW42N3RncU54QXljWUYxMDRvbF9oNVFrME0wdEpNVW1uT2RMcXhHYlVzOXNEeXFaT0VNbGhXZ1pEZkN4VzBGRTNyV08zQWlmX1ljQklqTXlpcldmcmZGZTQ?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.11.30",
+   "family": "D3-05",
+   "family_name": "半导体设备与 EDA 管制",
+   "dim": "D3",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Ohio voters said 'no' to Trump's tariff war — and it cost his allies control of Congress",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxON25qejhlTG9WV1pvWlNxTmVsTVR0V3VnOWZORzBfb1h2eUR0c0tsc1JaMmt2Q3o1ZmtERlpZcTNmNW01OHYyTGl0NDRMZFBFeWNSZkRadlBKSWxvSl95MFlreWxzc1dzTF9xSG52QUpCbDRUZmhUODNSVm54Y05IVHFRVVRXUkJHZkZFbmhram92NmpINGlueUVhUmRHMjUzSC1CVjE2TlhRakc3WHc?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Ohio voters said 'no' to Trump's tariff war — and it cost his allies control of Congress",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxON25qejhlTG9WV1pvWlNxTmVsTVR0V3VnOWZORzBfb1h2eUR0c0tsc1JaMmt2Q3o1ZmtERlpZcTNmNW01OHYyTGl0NDRMZFBFeWNSZkRadlBKSWxvSl95MFlreWxzc1dzTF9xSG52QUpCbDRUZmhUODNSVm54Y05IVHFRVVRXUkJHZkZFbmhram92NmpINGlueUVhUmRHMjUzSC1CVjE2TlhRakc3WHc?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "半导体设备与 EDA 管制",
+    "D3"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.11.30",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "COD",
+    "COG"
+   ],
+   "title": "DR Congo cobalt export ban takes effect as Dangote refinery raises $2.05 billion",
+   "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNcURGWW8wWUhPTk96dEY1eEVLV291bkZKaFJXajB1OVg2cng1X2JYTUhsazVObjVFc3AxeW45VUExQ0g2Mmpwc0ozQ3J5ZWdIcDFfVVBGTDg4dVhya1lWc2tCdWxBYTlHeTFrS2Y2M09nWjlGTGhjNDVBNjF6eHVPeE51Q291bTJ0S2tnR2RUelV0dTdmeFM0NUEtMUpHQnR5UDZ3QmtVOXMxdmdqekRKcHJvNGU1ajJvNk55ZzhXY3I5bXFQb3d1aF9zdklUZnVBbGY1bGtxaDJBLWRveXI2LTBTa2pNOUNZUXFrSmx4c3E0ZzBHU2dTRElQQWRlVlJwYjJTRFVzdHo0ZVk?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "DR Congo cobalt export ban takes effect as Dangote refinery raises $2.05 billion",
+     "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNcURGWW8wWUhPTk96dEY1eEVLV291bkZKaFJXajB1OVg2cng1X2JYTUhsazVObjVFc3AxeW45VUExQ0g2Mmpwc0ozQ3J5ZWdIcDFfVVBGTDg4dVhya1lWc2tCdWxBYTlHeTFrS2Y2M09nWjlGTGhjNDVBNjF6eHVPeE51Q291bTJ0S2tnR2RUelV0dTdmeFM0NUEtMUpHQnR5UDZ3QmtVOXMxdmdqekRKcHJvNGU1ajJvNk55ZzhXY3I5bXFQb3d1aF9zdklUZnVBbGY1bGtxaDJBLWRveXI2LTBTa2pNOUNZUXFrSmx4c3E0ZzBHU2dTRElQQWRlVlJwYjJTRFVzdHo0ZVk?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.11.30",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.371,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Francesca Albanese, UN rapporteur: ‘Accusing me of being a terrorist is a declaration of war on my mandate and my reputation’",
+   "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNc0VtREMwQzJEeUEwNDNxc0VaS0xxT0J4UlNnMS0ydkgzcUVGMkxlUXFWdTNXUHpFNE5UTkt5ZzJ0RHl1U1dOOWFqTXE5dUhYa255WGJtTWN1QXRrSUtYRnhfRng1d2dfeGZJc01jc2dhdUtzY0tKSklDbm80RFBueU5LN3JGNVExLVA3XzB3eHIxTDc1Um5SN1dCNzVHZnZLNENzSGZQMmxxX0N1eTdWUGw1WWJDWWZrV01UQ1BWYWoxdUlkRDlWS3JQVG5XdzhicXR0VnIzSjZSM0ZoZGttWUFBUl9aM0pEdHBsSTd1bUYzM1NiTHZvRFZqZGdwdDBVcGhFVWxHSGJlZ9IBngJBVV95cUxONFgtYWNGRHJSSTNXR1dhSGZSWFR5Vk1JM3VtLUpieDZYVktSQ0x5Z2RPTDFyLS15dFFQWnN1cGU2TENxQk9NNDBVLXNaN3NBWXNyTkRMRmNhZ29aYTZuU3hPNWFaamJvVERuY1dvbWI0MkRYMnR3RGYxRldlU1dnOWozeHB4Wm1tdVVya2NjZ29OWnRYUTZhMm1YWk5ZTVpHRlNPTy1GMmt0V1NUMVNwYXZDRlZ3YU95TlRLUWN0UW9uU3lNRFZndE9ZcG5ZTzhVX2hPam1MY3Y2eEtlOGkxVkE2eC1ob0xTNW9jU2p2Y3Z3NmhyYzJFVnpkNWJVUkdWREx6UXVMeHBLdHlKUUdHMVJHalFiUkx1cHQ5Mm1B?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Francesca Albanese, UN rapporteur: ‘Accusing me of being a terrorist is a declaration of war on my mandate and my reputa",
+     "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNc0VtREMwQzJEeUEwNDNxc0VaS0xxT0J4UlNnMS0ydkgzcUVGMkxlUXFWdTNXUHpFNE5UTkt5ZzJ0RHl1U1dOOWFqTXE5dUhYa255WGJtTWN1QXRrSUtYRnhfRng1d2dfeGZJc01jc2dhdUtzY0tKSklDbm80RFBueU5LN3JGNVExLVA3XzB3eHIxTDc1Um5SN1dCNzVHZnZLNENzSGZQMmxxX0N1eTdWUGw1WWJDWWZrV01UQ1BWYWoxdUlkRDlWS3JQVG5XdzhicXR0VnIzSjZSM0ZoZGttWUFBUl9aM0pEdHBsSTd1bUYzM1NiTHZvRFZqZGdwdDBVcGhFVWxHSGJlZ9IBngJBVV95cUxONFgtYWNGRHJSSTNXR1dhSGZSWFR5Vk1JM3VtLUpieDZYVktSQ0x5Z2RPTDFyLS15dFFQWnN1cGU2TENxQk9NNDBVLXNaN3NBWXNyTkRMRmNhZ29aYTZuU3hPNWFaamJvVERuY1dvbWI0MkRYMnR3RGYxRldlU1dnOWozeHB4Wm1tdVVya2NjZ29OWnRYUTZhMm1YWk5ZTVpHRlNPTy1GMmt0V1NUMVNwYXZDRlZ3YU95TlRLUWN0UW9uU3lNRFZndE9ZcG5ZTzhVX2hPam1MY3Y2eEtlOGkxVkE2eC1ob0xTNW9jU2p2Y3Z3NmhyYzJFVnpkNWJVUkdWREx6UXVMeHBLdHlKUUdHMVJHalFiUkx1cHQ5Mm1B?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.11.29",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "COG"
+   ],
+   "title": "Congo's Cobalt Export Ban Starts Monday: What It Means for Howmet, ATI and GM",
+   "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNRV9DVDl6TjNUR1ZsODBmdjlrc0F1dEVhaW0zdTdaZFpPVkhtV3NndnF6OXdpRHV2X2tFa1hjbV9qSVhiS1NDQlZuNjllQlJJVi1WYWZERFQ3MVFyNmpaSnFxZU9CSC1HYzd4NlRCa083NU02a19weWNQM1FwZWQ4ZGpoVjBaZnV5OC1SRVRXb1Zidk5ST0sxS3RvdndKbXVhNjRNOExjYU8wMVgxMXFyNVdLUHZUdGxHcFBNRi1waHR0MXl1SnJ1R0ZmeERKV3M?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Congo's Cobalt Export Ban Starts Monday: What It Means for Howmet, ATI and GM",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNRV9DVDl6TjNUR1ZsODBmdjlrc0F1dEVhaW0zdTdaZFpPVkhtV3NndnF6OXdpRHV2X2tFa1hjbV9qSVhiS1NDQlZuNjllQlJJVi1WYWZERFQ3MVFyNmpaSnFxZU9CSC1HYzd4NlRCa083NU02a19weWNQM1FwZWQ4ZGpoVjBaZnV5OC1SRVRXb1Zidk5ST0sxS3RvdndKbXVhNjRNOExjYU8wMVgxMXFyNVdLUHZUdGxHcFBNRi1waHR0MXl1SnJ1R0ZmeERKV3M?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.11.27",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "BRA",
+    "USA"
+   ],
+   "title": "US Section 301 tariffs: what Brazilian exporters need to know",
+   "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQT2pEYjZXYkVWaUN0NjhidnZoMHBsYXFHM0FvXy1WdmZQRmpJeDdUak9JeHA4TURhNUlrYmlwVkFVamVJOWZYZS1qSHFISVIzWXQ1V1o0WTVYQkFEUFpyU1NsdGxKbDNhbVR6TGZjTjg1bWY5dXdzUDQtRzJQTEFIVGlDekRtT2plQnFj?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "US Section 301 tariffs: what Brazilian exporters need to know",
+     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQT2pEYjZXYkVWaUN0NjhidnZoMHBsYXFHM0FvXy1WdmZQRmpJeDdUak9JeHA4TURhNUlrYmlwVkFVamVJOWZYZS1qSHFISVIzWXQ1V1o0WTVYQkFEUFpyU1NsdGxKbDNhbVR6TGZjTjg1bWY5dXdzUDQtRzJQTEFIVGlDekRtT2plQnFj?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "加征关税与附加税",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.11.26",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "COG"
+   ],
+   "title": "Cobalt price jumps 33% ahead of Congo export ban",
+   "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbDZoSUoyYmR6UVFhNjFqb2hFZkxXNUppWHU0MDhyRW5rVjNCdllXel9hUkNHekpSVXoxMVpoblB2bGZ6dENoYVlDTGtlNXo4TnFUN216OGc1WHlPcHFNb2VuYktuWnFJbGdNZHJPR2Z1RzJfWGIxalNXcjdUSlNMUWFCbHh6WHh5RlFja09qYkJ4Zw?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Cobalt price jumps 33% ahead of Congo export ban",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPbDZoSUoyYmR6UVFhNjFqb2hFZkxXNUppWHU0MDhyRW5rVjNCdllXel9hUkNHekpSVXoxMVpoblB2bGZ6dENoYVlDTGtlNXo4TnFUN216OGc1WHlPcHFNb2VuYktuWnFJbGdNZHJPR2Z1RzJfWGIxalNXcjdUSlNMUWFCbHh6WHh5RlFja09qYkJ4Zw?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.11.26",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "COD",
+    "COG"
+   ],
+   "title": "Cobalt export ban returns in DR Congo as prices nearly halve",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05RmRGRTQ0dEU5MTNFcHRybF9hVzdBelZVamtRZ3dtTldpN0c2S3dLdnJtLWZUaUJNZzFzZWY4QXpqNkZ1RlMwNTNYV0dwOEZmU3RyLUx6ZWoyc05FeGMzNl9SLXBjdU0?oc=5",
+   "domain": "news.google.com",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Cobalt export ban returns in DR Congo as prices nearly halve",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05RmRGRTQ0dEU5MTNFcHRybF9hVzdBelZVamtRZ3dtTldpN0c2S3dLdnJtLWZUaUJNZzFzZWY4QXpqNkZ1RlMwNTNYV0dwOEZmU3RyLUx6ZWoyc05FeGMzNl9SLXBjdU0?oc=5",
+     "domain": "news.google.com"
+    }
+   ],
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "note": ""
+  }
+ ],
+ "dropped_sample": [
+  {
+   "uid": "c8fb30dcd8613939",
+   "why": "无事件族命中",
+   "title": "Carmakers taking in billions in tariff refunds—will drivers "
+  },
+  {
+   "uid": "da002c2dd0bc8650",
+   "why": "无事件族命中",
+   "title": "China's tariff rejig to bring more benefits"
+  },
+  {
+   "uid": "1f458d3555696710",
+   "why": "无事件族命中",
+   "title": "Elizabeth Warren Slams Amazon, Other Retailers for Keeping B"
+  },
+  {
+   "uid": "cecd67811440b345",
+   "why": "无事件族命中",
+   "title": "Costco drops prices on popular products after receiving tari"
+  },
+  {
+   "uid": "17255b6d4b698ec3",
+   "why": "无事件族命中",
+   "title": "Where is your tariff refund?"
+  },
+  {
+   "uid": "e9b1345daabbd649",
+   "why": "G4 评论分析稿:opinion",
+   "title": "Opinion | Trump’s tariffs report card is even worse than you"
+  },
+  {
+   "uid": "8bf1afbf460749ec",
+   "why": "无事件族命中",
+   "title": "China Releases Tariff Adjustment Plan for 2027"
+  },
+  {
+   "uid": "b3b33b517deeecc6",
+   "why": "无事件族命中",
+   "title": "Trump could soon double Canada's auto tariff. Why is no one "
+  },
+  {
+   "uid": "070eb5ceb731e5e5",
+   "why": "无事件族命中",
+   "title": "Christmas coal: Trump signs 100% tariff on anthracite import"
+  },
+  {
+   "uid": "a151a8278be9bba0",
+   "why": "无事件族命中",
+   "title": "Meet the fossil museum director who sued the government over"
+  },
+  {
+   "uid": "7d703082d68e4ce6",
+   "why": "无事件族命中",
+   "title": "Ford and GM Get Billions Back from Tariff Refunds"
+  },
+  {
+   "uid": "45d17928803ae074",
+   "why": "无事件族命中",
+   "title": "2026 Year-End Tariff Review and a Look at What the Optical I"
+  },
+  {
+   "uid": "8b0700ccc6705fec",
+   "why": "无事件族命中",
+   "title": "Asia-US West Coast container rates climb for second week on "
+  },
+  {
+   "uid": "42f518c2464ca4b8",
+   "why": "无事件族命中",
+   "title": "China's 2027 tariff revision covers aluminium, advanced manu"
+  },
+  {
+   "uid": "33d639a18233c802",
+   "why": "无事件族命中",
+   "title": "Shoe Firms Get China Tariff Reprieve Following Truce Extensi"
+  },
+  {
+   "uid": "3f5ad1487e7d8f6b",
+   "why": "无事件族命中",
+   "title": "Major Tax and Tariff Changes Coming January 1"
+  },
+  {
+   "uid": "4ef3c11c69088d4d",
+   "why": "G4 评论分析稿:editorial",
+   "title": "Tariff adjustments represent balanced approach to domestic a"
+  },
+  {
+   "uid": "6200b1fbc6a33d31",
+   "why": "无事件族命中",
+   "title": "The Fed just revealed how many companies are passing their $"
+  },
+  {
+   "uid": "48f05104918cb3e1",
+   "why": "无事件族命中",
+   "title": "China 2027 Tariff Adjustments and What They Mean for Inudust"
+  },
+  {
+   "uid": "e494f061a916ecc3",
+   "why": "无事件族命中",
+   "title": "Just 11 of 69 companies surveyed plan or use tariff refunds "
+  },
+  {
+   "uid": "5fe1e544a54c42ba",
+   "why": "无事件族命中",
+   "title": "San Diego County farmers face rising costs, tariff disruptio"
+  },
+  {
+   "uid": "00ea06baccf816b1",
+   "why": "无事件族命中",
+   "title": "US to impose 100% tariff on anthracite coal imports"
+  },
+  {
+   "uid": "5f7d75ac4a4e69a0",
+   "why": "无事件族命中",
+   "title": "Tariff refund battle set for potential resolution after US t"
+  },
+  {
+   "uid": "47b336da20e34e70",
+   "why": "无事件族命中",
+   "title": "Trump could hike tariffs on Canadian vehicles and auto parts"
+  },
+  {
+   "uid": "d96377fd7a8675ff",
+   "why": "无事件族命中",
+   "title": "How 2026 reshaped US politics: Maduro's capture, a tariff sh"
+  },
+  {
+   "uid": "8f34c58e62a5b8de",
+   "why": "无事件族命中",
+   "title": "What Mexico's Parts Sales to Tesla, Rivian and Lucid Reveal "
+  },
+  {
+   "uid": "3aa432b1ec7228f0",
+   "why": "无事件族命中",
+   "title": "How to Apply for Small Business Tariff Refunds"
+  },
+  {
+   "uid": "8e59f96b6524a456",
+   "why": "无事件族命中",
+   "title": "Costco uses tariff refunds to discount customer favorites"
+  },
+  {
+   "uid": "561af25266ec2e49",
+   "why": "无事件族命中",
+   "title": "House Ag Committee member eyes tariff and fertilizer relief "
+  },
+  {
+   "uid": "6a858de5c69a68be",
+   "why": "无事件族命中",
+   "title": "Elyse Lipman Takes IFPA Chair as Produce Industry Faces Cost"
+  }
+ ]
 }
