@@ -87,6 +87,23 @@ COUNTRY_Q = ('"{name}" (tariff OR "export control" OR "export ban" OR sanctions 
              'OR "customs duty" OR "type approval" OR certification OR shipping OR freight OR electronics)')
 COUNTRIES_PER_ROUND = 60
 
+# 主流媒体白名单：这类机构有编辑部与事实核查，单条报道的可信度高于普通站点。
+# 只给 0.8 权重（低于"2 家以上独立媒体"的 1.0、官方源的 1.2），
+# 用来兜住"事件确实发生了、但当天只有一家权威媒体先报"的情况——
+# 没有这一条，首日新闻会全部停在单源、分数一动不动（2026-12-30 实测 350 簇 0 过闸）。
+TRUSTED_DOMAINS = {
+    "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "cnbc.com", "nytimes.com",
+    "wsj.com", "cn.wsj.com", "ft.com", "bloomberg.com", "scmp.com", "aljazeera.com",
+    "theguardian.com", "cnn.com", "dw.com", "france24.com", "nikkei.com",
+    "asia.nikkei.com", "japantimes.co.jp", "koreaherald.com", "yna.co.kr",
+    "straitstimes.com", "channelnewsasia.com", "economictimes.indiatimes.com",
+    "thehindu.com", "zaobao.com", "yicai.com", "caixin.com", "thepaper.cn",
+    "gulfnews.com", "khaleejtimes.com", "thenationalnews.com", "arabnews.com",
+    "haaretz.com", "elpais.com", "lemonde.fr", "spiegel.de", "faz.net",
+    "batimes.com", "eluniversal.com.mx", "channelstv.com",
+}
+TRUSTED_WEIGHT = 0.8
+
 EMOTION_WORDS = ["slams", "blasts", "fury", "outrage", "propaganda", "regime", "tyranny",
                  "shocking", "bombshell", "hails", "triumph", "humiliated", "crushing",
                  "怒斥", "炮轰", "震惊", "强烈谴责", "傲慢", "霸凌", "别有用心"]
@@ -611,6 +628,8 @@ def build(rules, names, raw_arts, today):
         # 两家以上独立媒体同报一个事件，本身就是新闻学的交叉验证标准。
         elif n_dom >= 2:
             weight, gate = opts["weights"]["multi_country"], "%d 源交叉（%d 国）" % (n_dom, n_cty)
+        elif any(d in TRUSTED_DOMAINS for d in doms):
+            weight, gate = TRUSTED_WEIGHT, "主流媒体单源 %s" % sorted(doms)[0]
         else:
             weight, gate = opts["weights"]["single_source"], "单源，仅入观察池"
         # 单源簇也先把"见过哪些域"记下来，但不写 last（不能启动冷却）。
