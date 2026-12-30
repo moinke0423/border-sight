@@ -18,7 +18,9 @@
         抓不到就沿用上次 news_delta、记 stale 小时数，仍然 return 0。
 """
 
+import email.utils
 import hashlib
+import html
 import json
 import math
 import re
@@ -26,7 +28,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -58,6 +60,32 @@ QUERIES = [
 
 OFFICIAL_HINT = (".gov", "gov.", "government", "ministry", "customs", "europa.eu", "wto.org",
                  "oecd.org", "un.org", "imf.org", "bis.org", "federalregister.gov", "eur-lex")
+
+# 主通道：Google News RSS。2026-12-30 在 Actions 出口实测：6 条查询全部 200、每次约 100 条，
+# 中文查询与小国（斐济、纳米比亚）查询都有真实条目；同一时刻 GDELT 连单条都返回 429。
+# 所以 GDELT 只保留函数、默认关闭（USE_GDELT=False），需要交叉核对时再打开。
+GOOGLE_NEWS = "https://news.google.com/rss/search"
+USE_GDELT = False
+
+# 主题宽查询：每条只负责"把可能相关的稿子捞回来"，判不判由本地词库决定（宽抓严筛）。
+RSS_TOPIC_QUERIES = [
+    ("trade", '(tariff OR "import duty" OR "customs duty" OR "anti-dumping" OR "countervailing duty")'),
+    ("trade2", '("free trade" OR "tariff cut" OR "trade deal" OR "customs union")'),
+    ("export", '("export control" OR "export ban" OR "entity list" OR "dual-use" OR "export restriction" OR "licensing requirement")'),
+    ("critical", '(gallium OR germanium OR "rare earth" OR graphite OR antimony OR "critical minerals")'),
+    ("geo", '(airstrike OR "military strike" OR invasion OR "airspace closed" OR "no-fly zone")'),
+    ("geo2", '(sanctions OR "asset freeze" OR OFAC OR embargo OR coup OR "martial law" OR nationalization)'),
+    ("logistics", '("Red Sea" OR "Suez Canal" OR "port congestion" OR "freight rate" OR "shipping disruption" OR "port strike")'),
+    ("legal", '("product recall" OR "product liability" OR "class action" OR "contract dispute" OR "type approval" OR "conformity assessment")'),
+    ("finance", '("capital control" OR "foreign exchange" OR "currency crisis" OR "payment blocked" OR "bank sanctions")'),
+    ("industry", '(semiconductor OR "chip shortage" OR "supply chain" OR smartphone OR battery)'),
+]
+
+# 逐国查询：国名 + 六维关键词。每趟抽 60 个关境轮转，四趟一天覆盖 190 关境一遍，
+# 这样"小国也有新闻"不靠运气，而是排队轮到。
+COUNTRY_Q = ('"{name}" (tariff OR "export control" OR "export ban" OR sanctions OR "import ban" '
+             'OR "customs duty" OR "type approval" OR certification OR shipping OR freight OR electronics)')
+COUNTRIES_PER_ROUND = 60
 
 EMOTION_WORDS = ["slams", "blasts", "fury", "outrage", "propaganda", "regime", "tyranny",
                  "shocking", "bombshell", "hails", "triumph", "humiliated", "crushing",
@@ -346,6 +374,77 @@ def fetch_query(sess, q, timespan="2d", maxrecords=250, tries=2, verbose=False):
     return [], last
 
 
+def parse_rss(text, gl="US"):
+    """把 Google News RSS 的 <item> 拆成统一文章字段，交给 norm_article。
+
+    RSS 只给 title / link / pubDate / source，没有 tone、没有国家码，
+    所以 sourcecountry 填查询用的 gl（只用它判"是不是同一个国家出的稿"）。
+    """
+    out = []
+    for m in re.finditer(r"<item>(.*?)</item>", text, re.S):
+        blk = m.group(1)
+
+        def grab(tag):
+            mm = re.search(r"<%s[^>]*>(.*?)</%s>" % (tag, tag), blk, re.S)
+            if not mm:
+                return ""
+            v = mm.group(1).strip()
+            if v.startswith("<![CDATA["):
+                v = v[9:]
+            v = v.replace("]]>", "")
+            v = re.sub(r"<[^>]+>", "", v)
+            return html.unescape(v).strip()
+
+        title = grab("title")
+        link = grab("link")
+        pub = grab("pubDate")
+        src = re.search(r'<source url="([^"]+)"', blk)
+        src_url = src.group(1) if src else ""
+        dt = None
+        try:
+            dt = email.utils.parsedate_to_datetime(pub)
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+        except Exception:
+            dt = None
+        if not title or not link or dt is None:
+            continue
+        # 标题结尾常带" - 媒体名"，去掉后只留事实本身（也避免媒体名里的词误触发词库）
+        tail = re.search(r"\s+-\s+([^-]{2,45})$", title)
+        if tail:
+            title = title[:tail.start()]
+        out.append({
+            "url": link,
+            "title": title,
+            "seendate": dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+            "language": "zh" if gl == "CN" else "en",
+            "sourcecountry": gl,
+            "domain": root_domain(src_url) if src_url else "",
+        })
+    return out
+
+
+def fetch_rss(sess, q, hl="en-US", gl="US", ceid=None, tries=2, verbose=False):
+    """单条 Google News RSS 查询。返回 (articles, err)。"""
+    ceid = ceid or ("%s:%s" % (gl, "zh-Hans" if gl == "CN" else "en"))
+    url = "%s?q=%s&hl=%s&gl=%s&ceid=%s" % (GOOGLE_NEWS, quote(q), hl, gl, ceid)
+    last = None
+    for i in range(tries):
+        try:
+            r = sess.get(url, headers={"User-Agent": UA}, timeout=30)
+            if r.status_code == 200:
+                return parse_rss(r.text, gl), None
+            last = "HTTP %s" % r.status_code
+            if r.status_code in (429, 500, 502, 503, 504):
+                time.sleep(20 + 15 * i)
+                continue
+            return [], last
+        except Exception as e:
+            last = "%s: %s" % (type(e).__name__, e)
+            time.sleep(5 + 5 * i)
+    return [], last or "失败"
+
+
 def collect(rules, names, sample_dir=None, verbose=True):
     """返回 (articles, report)。sample_dir 非空时走离线样本，不联网。"""
     arts = []
@@ -361,35 +460,66 @@ def collect(rules, names, sample_dir=None, verbose=True):
 
     import requests
     sess = requests.Session()
-    # 整个新闻段最多花 12 分钟：接口一旦持续限流，宁可本轮只拿到几条，
-    # 也不能把 40 分钟的日更预算吃光、让法条主链路因超时整轮失败
+    report["mode"] = "google_rss"
     t0 = time.time()
-    budget = 600
-    # 实测 Actions 出口每趟只有 3~4 条查询能拿到 200，其余被 429 挡回。
-    # 如果每趟都从第 1 条问起，后面几条永远拿不到。所以按小时错开起点轮转，
-    # 一天四趟分别从不同位置开始，10 条问句每天都能被至少问一次。
-    qlist = list(QUERIES)
-    off = (now_cst().hour // 3) % len(qlist)
-    qlist = qlist[off:] + qlist[:off]
-    # 实测 Actions 出口一趟只放行 1 条左右，10 条全问必然把预算烧光（2026-12-30 实测 990s 只成 1 条）。
-    # 所以每趟只问 4 条，间隔放大到 25s；四趟轮转，10 条问句一天能覆盖一遍。
-    qlist = qlist[:4]
-    if verbose:
-        print("本轮查询起点：%s（第 %d 条起，本趟问 %d 条，共 %d 条）" % (qlist[0][0], off + 1, len(qlist), len(QUERIES)))
-    for label, q in qlist:
+    # 全段最多 15 分钟：源是外部依赖，宁可本轮少拿几条，也不把日更预算吃光。
+    budget = 900
+    per_req = 3
+
+    # 第一段：10 条主题宽查询。Google News RSS 实测不 429，全部问一遍。
+    for label, q in RSS_TOPIC_QUERIES:
         if time.time() - t0 > budget:
-            report["queries"].append({"label": label, "q": q, "n": 0, "err": "时间预算耗尽，本轮跳过"})
+            report["queries"].append({"label": label, "q": q, "n": 0, "err": "时间预算耗尽"})
             report["fail"] += 1
             continue
-        got, err = fetch_query(sess, q, timespan="2d", maxrecords=250, verbose=verbose)
+        got, err = fetch_rss(sess, q, verbose=verbose)
         report["queries"].append({"label": label, "q": q, "n": len(got), "err": err})
         if got:
             arts.extend(got)
             report["ok"] += 1
         else:
             report["fail"] += 1
-        time.sleep(25)
-    return arts, report
+        time.sleep(per_req)
+
+    # 第二段：逐国轮转。每趟 60 个关境，一天四趟正好覆盖 190 关境一遍，
+    # 小国的新闻不是"碰运气"，而是排到它就一定问一次。
+    codes = sorted(names.keys())
+    if codes:
+        start = ((now_cst().hour // 3) * COUNTRIES_PER_ROUND) % len(codes)
+        picked = [codes[(start + i) % len(codes)] for i in range(min(COUNTRIES_PER_ROUND, len(codes)))]
+        if verbose:
+            print("逐国轮转：本轮 %d 个关境，从 %s 起" % (len(picked), picked[0]))
+        for c in picked:
+            if time.time() - t0 > budget:
+                report["queries"].append({"label": "country:%s" % c, "n": 0, "err": "时间预算耗尽"})
+                report["fail"] += 1
+                continue
+            info = names.get(c) or {}
+            en = (info.get("en") or [""])[0] or info.get("cn") or ""
+            if not en:
+                continue
+            gl = "CN" if c == "CHN" else "US"
+            hl = "zh-CN" if gl == "CN" else "en-US"
+            got, err = fetch_rss(sess, COUNTRY_Q.format(name=en), hl=hl, gl=gl, verbose=verbose)
+            report["queries"].append({"label": "country:%s" % c, "q": en, "n": len(got), "err": err})
+            if got:
+                arts.extend(got)
+                report["ok"] += 1
+            else:
+                report["fail"] += 1
+            time.sleep(per_req)
+
+    # 同一条稿子会被多条查询同时捞到，按 url 去重再进筛
+    seen, uniq = set(), []
+    for a in arts:
+        u = a.get("url") or ""
+        if not u or u in seen:
+            continue
+        seen.add(u)
+        uniq.append(a)
+    if verbose:
+        print("抓取去重：%d → %d 篇" % (len(arts), len(uniq)))
+    return uniq, report
 
 
 # ---------------------------------------------------------------- 主流程
