@@ -56,7 +56,7 @@ jobs:
         run: |
           git config user.name  border-sight-bot
           git config user.email bot@users.noreply.github.com
-          git add data/news_delta.json data/news_seen.json data/snapshot.json data/boot.json
+          git add data/news_delta.json data/news_seen.json data/news_sources_status.json data/snapshot.json data/boot.json
           if git diff --staged --quiet; then
             echo "这一趟没有变化，不提交"
             exit 0
@@ -88,6 +88,15 @@ jobs:
               print("   [%s|%s] %s (+%s) %s" % (
                   e.get("family"), e.get("dim"), (e.get("title") or "")[:60],
                   e.get("points"), ",".join(e.get("countries") or [])))
+          # 官方源本轮状态：在册几个、几个有条目、几个报错，日志里直接可查
+          if os.path.exists("data/news_sources_status.json"):
+              st = json.load(open("data/news_sources_status.json", encoding="utf-8"))
+              srcs = st.get("sources") or []
+              ok = [s for s in srcs if s.get("n_window")]
+              bad = [s for s in srcs if s.get("err")]
+              print("官方源 %d 个在册，%d 个 21 天内有条目，%d 个报错" % (len(srcs), len(ok), len(bad)))
+              for s in bad:
+                  print("   报错 %s %s" % (s.get("jur"), s.get("err")))
           PY
 
       - uses: actions/upload-artifact@v4

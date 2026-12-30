@@ -488,6 +488,129 @@ def fetch_rss(sess, q, hl="en-US", gl="US", ceid=None, tries=2, verbose=False):
     return [], last or "失败"
 
 
+# ---------------------------------------------------------------- L0b 官方源
+# 官方公报 / 监管机构 / 政府部门的 RSS、Atom、RDF 三种写法混在一起，
+# 标签前缀（rss、atom、dc、content）也各家不同，所以按"本地名"匹配，
+# 不认命名空间前缀。条目缺日期的一律丢——没有日期就落不了"哪一天的新增"。
+FEED_UA = "BorderSight/1.0 (+compliance research; 15547318461@163.com)"
+FEED_ACCEPT = "application/rss+xml, application/atom+xml, application/rdf+xml, application/xml, text/xml, */*"
+OFFICIAL_WINDOW_DAYS = 21     # 公报更新慢，21 天内的条目都算"最近"
+
+
+def _lname(tag):
+    return tag.rsplit("}", 1)[-1].lower()
+
+
+def _child(el, names):
+    for ch in list(el):
+        if _lname(ch.tag) in names:
+            return ch
+    return None
+
+
+def _flat(el):
+    if el is None:
+        return ""
+    return re.sub(r"\s+", " ", (el.text or "")).strip()
+
+
+def feed_date(s):
+    """RSS 的 RFC822、Atom 的 ISO8601、部分站点的 YYYY-MM-DD，全部收下。"""
+    s = (s or "").strip()
+    if not s:
+        return None
+    try:
+        dt = email.utils.parsedate_to_datetime(s)
+        if dt is not None:
+            return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        pass
+    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%M:%S",
+                "%Y-%m-%d", "%Y/%m/%d", "%d.%m.%Y"):
+        try:
+            dt = datetime.strptime(s.replace("Z", "+0000") if fmt.endswith("%z") else s, fmt)
+            return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+    return None
+
+
+def parse_feed_generic(content, jur="", lang="", limit=80):
+    """解析官方源 feed，字段与 parse_rss 保持一致，额外带 description 摘要。
+
+    摘要是给词库匹配用的（很多公报标题只有一个法令编号，正文说明里才有
+    「battery」「customs」「recall」这些词），不进前端标题。
+    """
+    out = []
+    if not content:
+        return out
+    try:
+        root = ET.fromstring(content)
+    except Exception:
+        return out
+    for it in root.iter():
+        if _lname(it.tag) not in ("item", "entry"):
+            continue
+        title = _flat(_child(it, ("title",)))
+        link = ""
+        lk = _child(it, ("link",))
+        if lk is not None:
+            link = (lk.text or "").strip() or (lk.get("href") or "")
+        if not link:
+            for ch in list(it):
+                if _lname(ch.tag) == "link" and (ch.get("rel") or "alternate") == "alternate":
+                    link = (ch.get("href") or "") or (ch.text or "").strip()
+                    if link:
+                        break
+        dt = None
+        for n in ("pubdate", "published", "updated", "date", "created", "issued", "lastmod"):
+            e = _child(it, (n,))
+            if e is not None:
+                dt = feed_date(_flat(e))
+                if dt:
+                    break
+        desc = ""
+        for n in ("description", "summary", "content", "encoded"):
+            e = _child(it, (n,))
+            if e is not None:
+                desc = _flat(e)
+                if desc:
+                    break
+        if not title or not link or dt is None:
+            continue
+        out.append({
+            "url": link,
+            "title": html.unescape(re.sub(r"<[^>]+>", "", title))[:300],
+            "seendate": dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+            "language": lang,
+            "sourcecountry": jur,
+            "domain": root_domain(link) or (jur or "").lower(),
+            "extra": html.unescape(re.sub(r"<[^>]+>", " ", desc))[:400],
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
+def fetch_source(sess, src, tries=2, verbose=False):
+    """单个官方源。返回 (articles, err)。"""
+    last = ""
+    for i in range(tries):
+        try:
+            r = sess.get(src["url"], headers={"User-Agent": FEED_UA, "Accept": FEED_ACCEPT}, timeout=20)
+            if r.status_code == 200:
+                return parse_feed_generic(r.content, src.get("jur") or "", src.get("lang") or ""), ""
+            last = "HTTP %d" % r.status_code
+            if r.status_code >= 500:
+                time.sleep(6 + 6 * i)
+                continue
+            return [], last
+        except Exception as e:
+            last = "%s: %s" % (type(e).__name__, e)
+            time.sleep(4 + 4 * i)
+    return [], last or "失败"
+
+
 def collect(rules, names, sample_dir=None, verbose=True):
     """返回 (articles, report)。sample_dir 非空时走离线样本，不联网。"""
     arts = []
@@ -552,16 +675,57 @@ def collect(rules, names, sample_dir=None, verbose=True):
                 report["fail"] += 1
             time.sleep(per_req)
 
-    # 同一条稿子会被多条查询同时捞到，按 url 去重再进筛
-    seen, uniq = set(), []
+    # 第三段：官方源台账（data/news_sources.json）。
+    # 只把 mode=score 的条目送进计分；mode=index 的照样拉一次并记状态，但不进 build ——
+    # 公报期号索引（volume 160, number 52）与外文本地语言标题里没有可匹配的内容，
+    # 硬塞进来只会占满"无事件族命中"的丢弃日志，还容易用编号误撞词库。
+    srcs = load_json(DATA / "news_sources.json", {}) or {}
+    srcs = (srcs.get("sources") if isinstance(srcs, dict) else srcs) or []
+    status = []
+    for src in srcs:
+        if time.time() - t0 > budget + 300:
+            status.append({"jur": src.get("jur"), "mode": src.get("mode"), "err": "时间预算耗尽"})
+            continue
+        got, err_i = fetch_source(sess, src, verbose=verbose)
+        keep = []
+        win = now_cst()
+        for a in got:
+            dt = parse_seendate(a.get("seendate"))
+            if dt is None or (win - dt).days > OFFICIAL_WINDOW_DAYS:
+                continue
+            # 官方源自报法域：公报写的法规就是该法域的事，标题里不一定会再写国名
+            a["official_hint"] = True
+            a["hint_codes"] = [src["jur"]] if src.get("jur") else []
+            a["source_org"] = src.get("org") or ""
+            keep.append(a)
+        status.append({"jur": src.get("jur"), "org": src.get("org"), "url": src.get("url"),
+                       "mode": src.get("mode"), "n": len(got), "n_window": len(keep), "err": err_i})
+        if src.get("mode") == "score" and keep:
+            arts.extend(keep)
+            report["ok"] += 1
+        elif err_i:
+            report["fail"] += 1
+        time.sleep(1)
+    report["official"] = status
+
+    # 同一条稿子会被多条查询同时捞到，按 url 去重再进筛。
+    # 官方源与 Google News 撞同一条时保留官方那条——它带 official_hint，
+    # 过闸时会拿到 1.2 的官方背书权重，扔掉就白丢了。
+    seen, order, uniq = set(), {}, []
     for a in arts:
         u = a.get("url") or ""
-        if not u or u in seen:
+        if not u:
+            continue
+        if u in seen:
+            if a.get("official_hint"):
+                uniq[order[u]] = a
             continue
         seen.add(u)
+        order[u] = len(uniq)
         uniq.append(a)
     if verbose:
-        print("抓取去重：%d → %d 篇" % (len(arts), len(uniq)))
+        print("抓取去重：%d → %d 篇（含官方源 %d 篇）" % (
+            len(arts), len(uniq), sum(1 for a in uniq if a.get("official_hint"))))
     return uniq, report
 
 
@@ -583,10 +747,16 @@ def build(rules, names, raw_arts, today):
         art = norm_article(a)
         if art is None:
             continue
+        # 官方源自带的两个字段：法域提示（公报即该法域的事）与摘要正文
+        # （公报标题常只有一个法令编号，真正能匹配的词在摘要里）
+        art["hint_codes"] = a.get("hint_codes") or []
+        art["official_hint"] = bool(a.get("official_hint"))
+        art["extra"] = a.get("extra") or ""
         if art["uid"] in seen_urls:
             dropped.append({"uid": art["uid"], "why": "已收录过", "title": art["title"][:60]})
             continue
-        low = (art["title"] + " " + urlparse(art["url"]).path.replace("/", " ").replace("-", " ")).lower()
+        low = (art["title"] + " " + urlparse(art["url"]).path.replace("/", " ").replace("-", " ")
+               + " " + art["extra"]).lower()
         if not industry_any(low, packs):
             dropped.append({"uid": art["uid"], "why": "G1 无产业共现", "title": art["title"][:60]})
             continue
@@ -600,12 +770,16 @@ def build(rules, names, raw_arts, today):
             continue
         tone_w, tone_note = tone_weight(low)
         hg_w, hg_notes = hedge_weight(low, rules)
-        codes = detect_countries(art["title"], idx, short)
+        codes = set(detect_countries(art["title"], idx, short) or [])
+        # 官方源补上自报法域：一份阿曼苏丹谕令不必在标题里再写"阿曼"才算阿曼的事
+        for c in art["hint_codes"]:
+            if c in names:
+                codes.add(c)
         # 报道国不等于事件发生国：只用来判"有没有跨国交叉"，不并进事件涉及国，
         # 否则同一事件会因为两国媒体各报一遍而被拆成两个单源簇、永远过不了闸
         sc_code = find_code_by_name(art["source_country"], names)
-        if not codes:
-            codes = set()
+        if sc_code is None and art["hint_codes"]:
+            sc_code = art["hint_codes"][0]
         art.update({
             "families": [{"id": f["id"], "dim": f["dim"], "direction": f["direction"],
                           "strength": f["strength"], "type": f["event_type"], "name": f["name_cn"],
@@ -617,7 +791,7 @@ def build(rules, names, raw_arts, today):
             "source_code": sc_code,
             "tone_w": tone_w, "tone_note": tone_note,
             "hedge_w": hg_w, "hedge_note": ";".join(hg_notes),
-            "official": is_official(art["domain"], art["source_country"]),
+            "official": is_official(art["domain"], art["source_country"]) or art["official_hint"],
         })
         kept.append(art)
 
@@ -976,6 +1150,9 @@ def main(argv=None):
         if a == "--offline" and i + 1 < len(argv):
             sample = argv[i + 1]
     probe = "--probe" in argv
+    # --dry：只跑抓取与筛选，打印结果，不写 news_delta / snapshot / boot。
+    # 调规则、验新源时用它，避免把半成品分数推到线上。
+    dry = "--dry" in argv
 
     if probe:
         import requests
@@ -992,6 +1169,20 @@ def main(argv=None):
     for q in report["queries"]:
         if q.get("err"):
             print("  失败 %-10s %s" % (q.get("label"), q["err"]))
+    off = report.get("official") or []
+    if off:
+        ok_n = sum(1 for s in off if s.get("n_window"))
+        print("官方源：%d 个在册，%d 个本轮有条目（21 天窗口）" % (len(off), ok_n))
+        for s in off:
+            if s.get("err"):
+                print("  源 %-3s %-26s %s" % (s.get("jur"), (s.get("org") or "")[:26], s["err"]))
+        # 每次跑都把官方源状态落盘，前端「数据与方法」页与日更自检都读它
+        if not dry:
+            write_json(DATA / "news_sources_status.json", {
+                "checked_at": today.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                "window_days": OFFICIAL_WINDOW_DAYS,
+                "sources": off,
+            })
 
     if not raw:
         print("这一趟一篇都没抓到（多半是接口限流），沿用上次新闻增量，不改分")
@@ -1020,11 +1211,18 @@ def main(argv=None):
         "observe": res["observe"],
         "dropped_sample": res["dropped_sample"],
     }
-    write_json(DATA / "news_delta.json", out)
-    got = apply_to_snapshot(res["by_country"], res["today_by_country"], res["events"], res["stats"])
-    print("事件簇 %d 个，过闸 %d 个、观察池 %d 个；影响 %d 个关境，今日新事件 %d 条；用时 %.1fs" % (
+    if dry:
+        got = {}
+    else:
+        write_json(DATA / "news_delta.json", out)
+        got = apply_to_snapshot(res["by_country"], res["today_by_country"], res["events"], res["stats"])
+    print("事件簇 %d 个，过闸 %d 个、观察池 %d 个；影响 %d 个关境，今日新事件 %d 条；用时 %.1fs%s" % (
         res["stats"]["clusters"], res["stats"]["verified"], res["stats"]["observe"],
-        got.get("applied", 0), got.get("news_today", 0), time.time() - t0))
+        got.get("applied", 0), got.get("news_today", 0), time.time() - t0,
+        "（--dry 未写盘）" if dry else ""))
+    for e in res["events"][:8]:
+        cty = ",".join(e["countries"]) or "GLOBAL"
+        print("  %s %-8s %-3s %+5.1f 分  %s" % (e["day"], e["family"], cty, e["points"], e["gate"]))
     return 0
 
 
