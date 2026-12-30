@@ -1607,17 +1607,20 @@ function todayTimeline(limit) {
       ? '<i class="nw-dim" style="--pc:' + PILL_COLOR[ev.dim] + '">' +
         esc(ev.dim + " " + (((DIM[ev.dim] || {}).s) || ((DIM[ev.dim] || {}).n) || "")) + "</i>"
       : esc(((DIM[ev.dim] || {}).s) || ((DIM[ev.dim] || {}).n) || ev.dim || "");
+    /* 元信息行：左侧日期列已经是当天发布日，这里不再重复「MM.DD 发布」小字；
+       只留 关键词 / 维度胶囊 / 风险分值，分隔点按实际存在的片段拼，避免行首多一个点。 */
+    const mparts = [];
+    if (kwHTML) mparts.push('<span class="m1 nw-kw">' + kwHTML + "</span>");
+    mparts.push('<span class="m1 nw-dimw">' + dimHTML + "</span>");
+    mparts.push('<span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + (calc ? " has-tip" : "") + '"' +
+      (calc ? ' data-calc="' + calc + '"' : "") + ">" +
+      (up ? "风险 +" : "利好 −") + pts + " 分</i></span>");
     return '<a class="tl-i tl-nw"' + ad + ' href="' + esc(ev.url || "#") + '" target="_blank" rel="noopener" title="' + tip + '">' +
       '<span class="tl-l"><time>' + esc(t) + "</time><em>" + esc(cc0) + "</em></span><p>" +
       '<b title="' + tip + '">' + esc(zh) + "</b>" +
       '<i class="rl-tag">原文 ↗</i>' +
       '<span class="en">' + esc(ev.title || "") + "</span>" +
-      '<u class="mt"><span class="m0">' + esc(mmdd ? mmdd + " 发布" : "") + "</span>" +
-      (kwHTML ? '<span class="sep">·</span><span class="m1 nw-kw">' + kwHTML + "</span>" : "") +
-      '<span class="sep">·</span><span class="m1 nw-dimw">' + dimHTML + "</span>" +
-      '<span class="sep">·</span><span class="m2"><i class="sc ' + (up ? "nw-up" : "nw-down") + (calc ? " has-tip" : "") + '"' +
-      (calc ? ' data-calc="' + calc + '"' : "") + '>' +
-      (up ? "风险 +" : "利好 −") + pts + " 分</i></span></u></p></a>";
+      '<u class="mt">' + mparts.join('<span class="sep">·</span>') + "</u></p></a>";
   };
   const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || []).slice(0, 10)
     .map((ev) => ({ news: ev, sk: String(ev.day || "").replace(/\./g, "-") }));
