@@ -73,7 +73,8 @@ def main():
                 continue
             cur[rid] = {"src": label, "title": (r.get("name") or r.get("title") or "")[:90],
                         "url": r.get("source") or r.get("url") or "",
-                        "date": best_date(r, day)}
+                        "date": best_date(r, day),
+                        "eff": str(r.get("effective_from") or "")[:10]}
 
     reg_p = DATA / "rules_seen.json"
     reg = load(reg_p)
@@ -96,25 +97,16 @@ def main():
                  if (seen.get(rid) or {}).get("first_seen") == day]
         print("入库登记：当日新入库 %d 条（当日累计）" % len(added))
 
-    # 当日转入生效：施行日到当日到期的条目，同样属于「今天库里多了一条可用的规则」，
-    # 与首次入库不重复计，页面照旧用周口径展示。
-    sp = RAW / day / "status_sync.json"
-    if sp.exists():
-        try:
-            flips = json.loads(sp.read_text(encoding="utf-8")).get("flips") or []
-        except Exception:
-            flips = []
-        n_eff = 0
-        for f in flips:
-            rid = str(f.get("id") or "")
-            if not rid or f.get("to") != "in-force" or f.get("from") == "in-force":
-                continue
-            v = cur.get(rid) or {}
-            added.append({"uid": "eff:" + rid, "title": str(v.get("title") or "")[:90],
-                          "url": v.get("url") or "", "src": "当日生效"})
-            n_eff += 1
-        if n_eff:
-            print("入库登记：当日转入生效 %d 条" % n_eff)
+    # 当日转入生效：施行日就是当日的条目，属于「今天库里多了一条能用的规则」。
+    # 按施行日本身判定而不是按状态翻转判定——翻转只在第一次跑批出现，同日补跑会归零。
+    n_eff = 0
+    for rid, v in cur.items():
+        if v.get("eff") != day:
+            continue
+        added.append({"uid": "eff:" + rid, "title": v["title"], "url": v["url"], "src": "当日生效"})
+        n_eff += 1
+    if n_eff:
+        print("入库登记：当日施行生效 %d 条" % n_eff)
 
     # 近 7 日（含当日）新出现条数：页面按周口径展示的兜底数
     since = (date(*[int(x) for x in day.split("-")]) - timedelta(days=6)).isoformat()
