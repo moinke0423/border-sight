@@ -242,7 +242,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAQ2",
-      "hash": "dfe494d7e05a"
+      "hash": "dfe494d7e05a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:9520",
@@ -255,7 +256,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "fb6324b28412"
+      "hash": "fb6324b28412",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:9750",
@@ -268,7 +270,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "a77cbf2adc89"
+      "hash": "a77cbf2adc89",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:10128",
@@ -281,7 +284,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "702f5a583d47"
+      "hash": "702f5a583d47",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:10129",
@@ -294,7 +298,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "1c2d488324f2"
+      "hash": "1c2d488324f2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:11183",
@@ -307,7 +312,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "4cf613730549"
+      "hash": "4cf613730549",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:11184",
@@ -320,7 +326,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR] [IRAN-TRA",
-      "hash": "8288f4dc0ff5"
+      "hash": "8288f4dc0ff5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:11533",
@@ -333,7 +340,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "5fc5ea060e63"
+      "hash": "5fc5ea060e63",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:11615",
@@ -346,7 +354,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN",
-      "hash": "cc1de3efe170"
+      "hash": "cc1de3efe170",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:11616",
@@ -359,7 +368,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN",
-      "hash": "8fe12c066232"
+      "hash": "8fe12c066232",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:12547",
@@ -372,7 +382,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "c8f52663fe33"
+      "hash": "c8f52663fe33",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:12584",
@@ -385,7 +396,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "4a6d089e5839"
+      "hash": "4a6d089e5839",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:12941",
@@ -398,7 +410,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "aa4cab6e6479"
+      "hash": "aa4cab6e6479",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:12979",
@@ -411,7 +424,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "e4750cee7e87"
+      "hash": "e4750cee7e87",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:13062",
@@ -424,7 +438,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "060f6bdcad47"
+      "hash": "060f6bdcad47",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:13116",
@@ -437,7 +452,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT] [NPWMD] [IRGC] [IFSR",
-      "hash": "03c280b0734b"
+      "hash": "03c280b0734b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:13119",
@@ -450,7 +466,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "HRIT-IR",
-      "hash": "e230027358d5"
+      "hash": "e230027358d5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:13152",
@@ -463,7 +480,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "25202fad6402"
+      "hash": "25202fad6402",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:15098",
@@ -476,7 +494,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "202f23f98ee7"
+      "hash": "202f23f98ee7",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:15148",
@@ -489,7 +508,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR] [IRAN-CON-ARMS-EO",
-      "hash": "76048a571856"
+      "hash": "76048a571856",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:15666",
@@ -502,7 +522,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "90d05f6d3aac"
+      "hash": "90d05f6d3aac",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:16520",
@@ -515,7 +536,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "383ecf42d21f"
+      "hash": "383ecf42d21f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:16868",
@@ -528,7 +550,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "UKRAINE-EO13661] [RUSSIA-EO14024",
-      "hash": "084076581acf"
+      "hash": "084076581acf",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:17586",
@@ -541,7 +564,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-TRA",
-      "hash": "a3540a3561ad"
+      "hash": "a3540a3561ad",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:18661",
@@ -554,7 +578,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "5dca67ba1a1e"
+      "hash": "5dca67ba1a1e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:18770",
@@ -567,7 +592,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
-      "hash": "9b5970d581e0"
+      "hash": "9b5970d581e0",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:20202",
@@ -580,7 +606,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "UKRAINE-EO13685",
-      "hash": "fd03be0e2f2b"
+      "hash": "fd03be0e2f2b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:21332",
@@ -593,7 +620,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "CYBER2",
-      "hash": "f8dcb796fed4"
+      "hash": "f8dcb796fed4",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:22255",
@@ -606,7 +634,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "c3075e2b2a9a"
+      "hash": "c3075e2b2a9a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:22905",
@@ -619,7 +648,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SOUTH SUDAN",
-      "hash": "fe5d5a5e0f26"
+      "hash": "fe5d5a5e0f26",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:23305",
@@ -632,7 +662,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "GLOMAG",
-      "hash": "f6f4cac517ae"
+      "hash": "f6f4cac517ae",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:23465",
@@ -645,7 +676,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "571aeed7a434"
+      "hash": "571aeed7a434",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:23519",
@@ -658,7 +690,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "DPRK4",
-      "hash": "6d34fc12cf44"
+      "hash": "6d34fc12cf44",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:23763",
@@ -671,7 +704,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "DPRK4",
-      "hash": "daed0d935db2"
+      "hash": "daed0d935db2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:24744",
@@ -684,7 +718,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "f20795a9b7c0"
+      "hash": "f20795a9b7c0",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:24750",
@@ -697,7 +732,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "2011ce33c683"
+      "hash": "2011ce33c683",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:24755",
@@ -710,7 +746,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "83ae90a4c00b"
+      "hash": "83ae90a4c00b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:24977",
@@ -723,7 +760,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "DPRK3] [DPRK4",
-      "hash": "85ed736377c1"
+      "hash": "85ed736377c1",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:25477",
@@ -736,7 +774,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN",
-      "hash": "91ccbdcba325"
+      "hash": "91ccbdcba325",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:25647",
@@ -749,7 +788,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN] [NPWMD] [IFSR",
-      "hash": "54df6dfe88de"
+      "hash": "54df6dfe88de",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:25662",
@@ -762,7 +802,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN] [NPWMD] [IFSR",
-      "hash": "fdd70fc56644"
+      "hash": "fdd70fc56644",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:26325",
@@ -775,7 +816,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "31ed53a9c773"
+      "hash": "31ed53a9c773",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:26465",
@@ -788,7 +830,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "9d79cab3f16a"
+      "hash": "9d79cab3f16a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:26468",
@@ -801,7 +844,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "0ef6bd0d3524"
+      "hash": "0ef6bd0d3524",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:26529",
@@ -814,7 +858,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT] [IRGC] [IFSR",
-      "hash": "b32fb639ed82"
+      "hash": "b32fb639ed82",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:26557",
@@ -827,7 +872,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "23f45911daeb"
+      "hash": "23f45911daeb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:26561",
@@ -840,7 +886,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "cce979a60034"
+      "hash": "cce979a60034",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:26604",
@@ -853,7 +900,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "dd1149fdd9d2"
+      "hash": "dd1149fdd9d2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:27248",
@@ -866,7 +914,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "VENEZUELA-EO13850",
-      "hash": "b500e43c3df4"
+      "hash": "b500e43c3df4",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:27646",
@@ -879,7 +928,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "86690dd4f3a1"
+      "hash": "86690dd4f3a1",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:27989",
@@ -892,7 +942,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDNTK",
-      "hash": "76c06cb8e15a"
+      "hash": "76c06cb8e15a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:29060",
@@ -905,7 +956,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "VENEZUELA-EO13850",
-      "hash": "f2d375b09cd6"
+      "hash": "f2d375b09cd6",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:29063",
@@ -918,7 +970,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "VENEZUELA-EO13850",
-      "hash": "ac65743e8d75"
+      "hash": "ac65743e8d75",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:29605",
@@ -931,7 +984,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13846",
-      "hash": "0d95fe6d31ce"
+      "hash": "0d95fe6d31ce",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:29794",
@@ -944,7 +998,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT] [IFSR",
-      "hash": "5f10cf10e811"
+      "hash": "5f10cf10e811",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:30287",
@@ -957,7 +1012,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "8df475ba989a"
+      "hash": "8df475ba989a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:30390",
@@ -970,7 +1026,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13876",
-      "hash": "77e3de0a41ac"
+      "hash": "77e3de0a41ac",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:30723",
@@ -983,7 +1040,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "f647bb10204b"
+      "hash": "f647bb10204b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:30754",
@@ -996,7 +1054,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IFCA] [IRAN-EO13871",
-      "hash": "1b6f35e81097"
+      "hash": "1b6f35e81097",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:30852",
@@ -1009,7 +1068,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13876",
-      "hash": "ac2b59eff1b9"
+      "hash": "ac2b59eff1b9",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:32312",
@@ -1022,7 +1082,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "1ad02209ce68"
+      "hash": "1ad02209ce68",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:32391",
@@ -1035,7 +1096,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT",
-      "hash": "632034955b5f"
+      "hash": "632034955b5f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:34179",
@@ -1048,7 +1110,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "738fc6bbb8c7"
+      "hash": "738fc6bbb8c7",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:34760",
@@ -1061,7 +1124,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "a03ffd0dce32"
+      "hash": "a03ffd0dce32",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:35137",
@@ -1074,7 +1138,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ac72b6115880"
+      "hash": "ac72b6115880",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:35259",
@@ -1087,7 +1152,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "c2bdb3321bac"
+      "hash": "c2bdb3321bac",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:35937",
@@ -1100,7 +1166,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "8a0c0edc3261"
+      "hash": "8a0c0edc3261",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:36369",
@@ -1113,7 +1180,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "482a9ad1844b"
+      "hash": "482a9ad1844b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:36410",
@@ -1126,7 +1194,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "606d1d8bef95"
+      "hash": "606d1d8bef95",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:36423",
@@ -1139,7 +1208,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "72216fe11fb2"
+      "hash": "72216fe11fb2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:36428",
@@ -1152,7 +1222,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "a86231144cdf"
+      "hash": "a86231144cdf",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:37662",
@@ -1165,7 +1236,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "804176a6f2d6"
+      "hash": "804176a6f2d6",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:37685",
@@ -1178,7 +1250,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ca61f4586f9b"
+      "hash": "ca61f4586f9b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:37689",
@@ -1191,7 +1264,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "1f976cb95dce"
+      "hash": "1f976cb95dce",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:37791",
@@ -1204,7 +1278,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "2ef6f495af97"
+      "hash": "2ef6f495af97",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:37877",
@@ -1217,7 +1292,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRGC] [IFSR] [CYBER2",
-      "hash": "4ced916e0275"
+      "hash": "4ced916e0275",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:38097",
@@ -1230,7 +1306,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "7b91db0b2d41"
+      "hash": "7b91db0b2d41",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:38136",
@@ -1243,7 +1320,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "179499c7ffc8"
+      "hash": "179499c7ffc8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:38139",
@@ -1256,7 +1334,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "8546ec19582f"
+      "hash": "8546ec19582f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:38160",
@@ -1269,7 +1348,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "58e522ffe1be"
+      "hash": "58e522ffe1be",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:38222",
@@ -1282,7 +1362,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "595b624e3dfd"
+      "hash": "595b624e3dfd",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:38316",
@@ -1295,7 +1376,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
-      "hash": "956e276bcceb"
+      "hash": "956e276bcceb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:38641",
@@ -1308,7 +1390,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "f931c30404ba"
+      "hash": "f931c30404ba",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:38796",
@@ -1321,7 +1404,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "181e974686c4"
+      "hash": "181e974686c4",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39139",
@@ -1334,7 +1418,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
-      "hash": "de2d754831bb"
+      "hash": "de2d754831bb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39147",
@@ -1347,7 +1432,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "be5be28d19af"
+      "hash": "be5be28d19af",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39148",
@@ -1360,7 +1446,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "4acc0d511ffc"
+      "hash": "4acc0d511ffc",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39178",
@@ -1373,7 +1460,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "8f64796639b8"
+      "hash": "8f64796639b8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39180",
@@ -1386,7 +1474,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "25cbb2e3a952"
+      "hash": "25cbb2e3a952",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39182",
@@ -1399,7 +1488,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "04604c9d7545"
+      "hash": "04604c9d7545",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39186",
@@ -1412,7 +1502,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "cb503b923a51"
+      "hash": "cb503b923a51",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39187",
@@ -1425,7 +1516,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "a749fdcb0914"
+      "hash": "a749fdcb0914",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39188",
@@ -1438,7 +1530,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9e6db3909bcd"
+      "hash": "9e6db3909bcd",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39702",
@@ -1451,7 +1544,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT",
-      "hash": "814f87754594"
+      "hash": "814f87754594",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:39817",
@@ -1464,7 +1558,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13846",
-      "hash": "8c2905acd97f"
+      "hash": "8c2905acd97f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:40477",
@@ -1477,7 +1572,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "8e6ef4d246c8"
+      "hash": "8e6ef4d246c8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:40499",
@@ -1490,7 +1586,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "8d0d3e5224e6"
+      "hash": "8d0d3e5224e6",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:40914",
@@ -1503,7 +1600,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "6885566fbf40"
+      "hash": "6885566fbf40",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41046",
@@ -1516,7 +1614,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "8e2ba2176733"
+      "hash": "8e2ba2176733",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41068",
@@ -1529,7 +1628,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "cfbd4dfe50ec"
+      "hash": "cfbd4dfe50ec",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41121",
@@ -1542,7 +1642,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "05233ea79536"
+      "hash": "05233ea79536",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41127",
@@ -1555,7 +1656,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "55eadf075c9b"
+      "hash": "55eadf075c9b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41134",
@@ -1568,7 +1670,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "e6c898882654"
+      "hash": "e6c898882654",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41299",
@@ -1581,7 +1684,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "263261738edb"
+      "hash": "263261738edb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41376",
@@ -1594,7 +1698,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "5d84d6f30b2e"
+      "hash": "5d84d6f30b2e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41380",
@@ -1607,7 +1712,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "3c67a006e1a5"
+      "hash": "3c67a006e1a5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41481",
@@ -1620,7 +1726,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "8d298c9eca90"
+      "hash": "8d298c9eca90",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41861",
@@ -1633,7 +1740,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "6789d96c5a37"
+      "hash": "6789d96c5a37",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41921",
@@ -1646,7 +1754,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9ad39b67e22d"
+      "hash": "9ad39b67e22d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:41966",
@@ -1659,7 +1768,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "b77656e36425"
+      "hash": "b77656e36425",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42004",
@@ -1672,7 +1782,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "0294fdac4be5"
+      "hash": "0294fdac4be5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42031",
@@ -1685,7 +1796,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "f4f2c81f8d2b"
+      "hash": "f4f2c81f8d2b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42034",
@@ -1698,7 +1810,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "a4f9ec8aa24a"
+      "hash": "a4f9ec8aa24a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42035",
@@ -1711,7 +1824,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "3e4db2155181"
+      "hash": "3e4db2155181",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42068",
@@ -1724,7 +1838,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "1e5603102d13"
+      "hash": "1e5603102d13",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42075",
@@ -1738,7 +1853,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "624747591052"
+      "hash": "624747591052",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42084",
@@ -1751,7 +1867,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "750402aba184"
+      "hash": "750402aba184",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42326",
@@ -1764,7 +1881,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "0372deb78e79"
+      "hash": "0372deb78e79",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42328",
@@ -1777,7 +1895,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "e57d2ea82ca5"
+      "hash": "e57d2ea82ca5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42356",
@@ -1790,7 +1909,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "d61c61799086"
+      "hash": "d61c61799086",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42723",
@@ -1803,7 +1923,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9c4e45e92781"
+      "hash": "9c4e45e92781",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:42942",
@@ -1816,7 +1937,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "27fe409a6d91"
+      "hash": "27fe409a6d91",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:43121",
@@ -1829,7 +1951,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "48238820e92d"
+      "hash": "48238820e92d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:43144",
@@ -1842,7 +1965,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "bb38f34021bd"
+      "hash": "bb38f34021bd",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:43195",
@@ -1855,7 +1979,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "fc2e31f87281"
+      "hash": "fc2e31f87281",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:43196",
@@ -1868,7 +1993,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "1620106274f4"
+      "hash": "1620106274f4",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:43286",
@@ -1881,7 +2007,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "82219c5da1fa"
+      "hash": "82219c5da1fa",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:43287",
@@ -1894,7 +2021,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "f8788258865e"
+      "hash": "f8788258865e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:43379",
@@ -1907,7 +2035,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "DPRK2",
-      "hash": "7cebf5fc3267"
+      "hash": "7cebf5fc3267",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:43522",
@@ -1920,7 +2049,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13846",
-      "hash": "3c208190a739"
+      "hash": "3c208190a739",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:43537",
@@ -1933,7 +2063,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SUDAN-EO14098",
-      "hash": "cf3dfed8a876"
+      "hash": "cf3dfed8a876",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:43999",
@@ -1946,7 +2077,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "7c9222080341"
+      "hash": "7c9222080341",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:44018",
@@ -1959,7 +2091,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "51157a44568f"
+      "hash": "51157a44568f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:44081",
@@ -1972,7 +2105,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "a87cc5fa2e60"
+      "hash": "a87cc5fa2e60",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:44083",
@@ -1985,7 +2119,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "a2a2e10d6775"
+      "hash": "a2a2e10d6775",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:44298",
@@ -1998,7 +2133,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "e6d44c55c705"
+      "hash": "e6d44c55c705",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:44320",
@@ -2011,7 +2147,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "05f2df70fce4"
+      "hash": "05f2df70fce4",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:44521",
@@ -2024,7 +2161,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT",
-      "hash": "5dc010cb815e"
+      "hash": "5dc010cb815e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45348",
@@ -2037,7 +2175,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "0afa2ace6e08"
+      "hash": "0afa2ace6e08",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45351",
@@ -2050,7 +2189,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "4025a01144aa"
+      "hash": "4025a01144aa",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45357",
@@ -2063,7 +2203,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "8c1d313fa408"
+      "hash": "8c1d313fa408",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45358",
@@ -2076,7 +2217,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "8587ced3cb2e"
+      "hash": "8587ced3cb2e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45379",
@@ -2089,7 +2231,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "66a6e9452750"
+      "hash": "66a6e9452750",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45380",
@@ -2102,7 +2245,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "432599dcb2d8"
+      "hash": "432599dcb2d8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45396",
@@ -2115,7 +2259,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "b12b01a62e8f"
+      "hash": "b12b01a62e8f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45408",
@@ -2128,7 +2273,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "ILLICIT-DRUGS-EO14059",
-      "hash": "0bebfe211969"
+      "hash": "0bebfe211969",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45589",
@@ -2141,7 +2287,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "27f427fcad60"
+      "hash": "27f427fcad60",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45591",
@@ -2154,7 +2301,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "b590e5bbede1"
+      "hash": "b590e5bbede1",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45701",
@@ -2167,7 +2315,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "1d2f245a660b"
+      "hash": "1d2f245a660b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45706",
@@ -2180,7 +2329,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "d16e3a056cba"
+      "hash": "d16e3a056cba",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45716",
@@ -2193,7 +2343,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "8e1de23a2492"
+      "hash": "8e1de23a2492",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45717",
@@ -2206,7 +2357,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "695cd1b0a5af"
+      "hash": "695cd1b0a5af",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45753",
@@ -2219,7 +2371,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "6e0db402989b"
+      "hash": "6e0db402989b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45761",
@@ -2232,7 +2385,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "7c8ad602c886"
+      "hash": "7c8ad602c886",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45768",
@@ -2245,7 +2399,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "b911aef3349a"
+      "hash": "b911aef3349a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45769",
@@ -2258,7 +2413,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ac861dd1d4f8"
+      "hash": "ac861dd1d4f8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45771",
@@ -2271,7 +2427,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "0a218b24047e"
+      "hash": "0a218b24047e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45784",
@@ -2284,7 +2441,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9c0abfd6c328"
+      "hash": "9c0abfd6c328",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45829",
@@ -2298,7 +2456,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "8f83c5f35366"
+      "hash": "8f83c5f35366",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45891",
@@ -2311,7 +2470,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "207567339bf2"
+      "hash": "207567339bf2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45892",
@@ -2324,7 +2484,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "c4ef8fdc06cf"
+      "hash": "c4ef8fdc06cf",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45920",
@@ -2337,7 +2498,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ca4b235118e3"
+      "hash": "ca4b235118e3",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45933",
@@ -2350,7 +2512,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "a8c7192473d0"
+      "hash": "a8c7192473d0",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45936",
@@ -2363,7 +2526,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "d16030230681"
+      "hash": "d16030230681",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45943",
@@ -2376,7 +2540,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ca8e70f3ffb6"
+      "hash": "ca8e70f3ffb6",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45950",
@@ -2389,7 +2554,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "8ffa71de6ffa"
+      "hash": "8ffa71de6ffa",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:45975",
@@ -2402,7 +2568,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "bdb219850788"
+      "hash": "bdb219850788",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46022",
@@ -2415,7 +2582,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "2189885ddc9f"
+      "hash": "2189885ddc9f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46028",
@@ -2428,7 +2596,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "2f006592cb01"
+      "hash": "2f006592cb01",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46054",
@@ -2441,7 +2610,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "58319f772273"
+      "hash": "58319f772273",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46592",
@@ -2454,7 +2624,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "a5b4284567db"
+      "hash": "a5b4284567db",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46627",
@@ -2467,7 +2638,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "6bb679f5d917"
+      "hash": "6bb679f5d917",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46633",
@@ -2480,7 +2652,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "81009f626386"
+      "hash": "81009f626386",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46650",
@@ -2493,7 +2666,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "c0cd5fef39bd"
+      "hash": "c0cd5fef39bd",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46659",
@@ -2506,7 +2680,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "24b65b3daf64"
+      "hash": "24b65b3daf64",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46669",
@@ -2519,7 +2694,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-CON-ARMS-EO] [RUSSIA-EO14024",
-      "hash": "4808b3e7c984"
+      "hash": "4808b3e7c984",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46677",
@@ -2532,7 +2708,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "fa18dc72d8f5"
+      "hash": "fa18dc72d8f5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46680",
@@ -2545,7 +2722,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ebf272da4dcb"
+      "hash": "ebf272da4dcb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46692",
@@ -2558,7 +2736,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "28b07c3d009b"
+      "hash": "28b07c3d009b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46695",
@@ -2571,7 +2750,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "5b8df6dc521c"
+      "hash": "5b8df6dc521c",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46697",
@@ -2584,7 +2764,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "d3f20f8e6069"
+      "hash": "d3f20f8e6069",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46700",
@@ -2597,7 +2778,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "97cf1e45f01a"
+      "hash": "97cf1e45f01a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46712",
@@ -2610,7 +2792,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "e3b23db2f42f"
+      "hash": "e3b23db2f42f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46718",
@@ -2623,7 +2806,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "169b42c396ae"
+      "hash": "169b42c396ae",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46719",
@@ -2636,7 +2820,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "4ec09f0faefb"
+      "hash": "4ec09f0faefb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46721",
@@ -2649,7 +2834,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "e2245ad3d23e"
+      "hash": "e2245ad3d23e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46724",
@@ -2662,7 +2848,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "6a6fa5a8f976"
+      "hash": "6a6fa5a8f976",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46725",
@@ -2675,7 +2862,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "e7d6bcb8251f"
+      "hash": "e7d6bcb8251f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46730",
@@ -2688,7 +2876,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "3966a357f5af"
+      "hash": "3966a357f5af",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46733",
@@ -2701,7 +2890,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "37aa5d4bc58c"
+      "hash": "37aa5d4bc58c",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46736",
@@ -2714,7 +2904,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "84da6fc411e0"
+      "hash": "84da6fc411e0",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46779",
@@ -2727,7 +2918,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "206dd04706fb"
+      "hash": "206dd04706fb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46809",
@@ -2740,7 +2932,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "6d2dd043cdbf"
+      "hash": "6d2dd043cdbf",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46823",
@@ -2753,7 +2946,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "bbfd54abc662"
+      "hash": "bbfd54abc662",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46913",
@@ -2766,7 +2960,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IRGC] [IFSR",
-      "hash": "26e9b13ae5d2"
+      "hash": "26e9b13ae5d2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46920",
@@ -2779,7 +2974,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IRGC] [IFSR",
-      "hash": "1dbd56928673"
+      "hash": "1dbd56928673",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:46921",
@@ -2792,7 +2988,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IRGC] [IFSR",
-      "hash": "1718795a6935"
+      "hash": "1718795a6935",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47356",
@@ -2805,7 +3002,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "2ea4ef6ad1ac"
+      "hash": "2ea4ef6ad1ac",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47368",
@@ -2818,7 +3016,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "400786e2407a"
+      "hash": "400786e2407a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47392",
@@ -2831,7 +3030,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "a1c1890dab6f"
+      "hash": "a1c1890dab6f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47393",
@@ -2844,7 +3044,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "358f2c963ca0"
+      "hash": "358f2c963ca0",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47514",
@@ -2857,7 +3058,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "94efc6826da8"
+      "hash": "94efc6826da8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47544",
@@ -2870,7 +3072,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "d109eac0cec3"
+      "hash": "d109eac0cec3",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47546",
@@ -2883,7 +3086,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9366004ed41f"
+      "hash": "9366004ed41f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47565",
@@ -2896,7 +3100,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "904e5b7ec79f"
+      "hash": "904e5b7ec79f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47575",
@@ -2909,7 +3114,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "50ae00ae1e47"
+      "hash": "50ae00ae1e47",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47593",
@@ -2922,7 +3128,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "0cede8b45ca6"
+      "hash": "0cede8b45ca6",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47615",
@@ -2935,7 +3142,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "95252ae3f896"
+      "hash": "95252ae3f896",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47677",
@@ -2948,7 +3156,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ff006b5b8010"
+      "hash": "ff006b5b8010",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47687",
@@ -2961,7 +3170,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ab4d39695aca"
+      "hash": "ab4d39695aca",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47697",
@@ -2974,7 +3184,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "76aa4df7217a"
+      "hash": "76aa4df7217a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47700",
@@ -2987,7 +3198,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "d540c42bc7d5"
+      "hash": "d540c42bc7d5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47703",
@@ -3000,7 +3212,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "b4460a5358f2"
+      "hash": "b4460a5358f2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47717",
@@ -3013,7 +3226,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
-      "hash": "212ac34a4209"
+      "hash": "212ac34a4209",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47758",
@@ -3026,7 +3240,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ce049777e45a"
+      "hash": "ce049777e45a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47761",
@@ -3039,7 +3254,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "5cd4d12e805d"
+      "hash": "5cd4d12e805d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47800",
@@ -3052,7 +3268,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "CYBER2",
-      "hash": "7f8545536e5a"
+      "hash": "7f8545536e5a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47844",
@@ -3065,7 +3282,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "304b0caa6ced"
+      "hash": "304b0caa6ced",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47857",
@@ -3078,7 +3296,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "361ab2cafbb6"
+      "hash": "361ab2cafbb6",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47862",
@@ -3091,7 +3310,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ef57afafd3a8"
+      "hash": "ef57afafd3a8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47902",
@@ -3104,7 +3324,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "70e6ecb95f1e"
+      "hash": "70e6ecb95f1e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47926",
@@ -3117,7 +3338,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "f0b8b0deb196"
+      "hash": "f0b8b0deb196",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47949",
@@ -3130,7 +3352,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "882fa70f5ba5"
+      "hash": "882fa70f5ba5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47981",
@@ -3143,7 +3366,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "5439f0e7fd30"
+      "hash": "5439f0e7fd30",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:47998",
@@ -3156,7 +3380,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "584669a7461a"
+      "hash": "584669a7461a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48019",
@@ -3169,7 +3394,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "19ac78e5dd09"
+      "hash": "19ac78e5dd09",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48381",
@@ -3182,7 +3408,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9fe8b95875ea"
+      "hash": "9fe8b95875ea",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48430",
@@ -3195,7 +3422,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "eedd51f5d29c"
+      "hash": "eedd51f5d29c",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48438",
@@ -3208,7 +3436,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "32f7075d82d9"
+      "hash": "32f7075d82d9",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48440",
@@ -3221,7 +3450,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "4e1f1b00be43"
+      "hash": "4e1f1b00be43",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48484",
@@ -3234,7 +3464,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "d9e1a245db4a"
+      "hash": "d9e1a245db4a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48485",
@@ -3247,7 +3478,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "b3a96fda6dce"
+      "hash": "b3a96fda6dce",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48505",
@@ -3260,7 +3492,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9cf1dffb8be6"
+      "hash": "9cf1dffb8be6",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48507",
@@ -3273,7 +3506,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "3dcb74ba9dc8"
+      "hash": "3dcb74ba9dc8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48589",
@@ -3286,7 +3520,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "362068ed27e0"
+      "hash": "362068ed27e0",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48590",
@@ -3299,7 +3534,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "47ebbabc7c58"
+      "hash": "47ebbabc7c58",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48620",
@@ -3312,7 +3548,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "f417dbf1aa75"
+      "hash": "f417dbf1aa75",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48654",
@@ -3325,7 +3562,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "593d4e86014b"
+      "hash": "593d4e86014b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48660",
@@ -3338,7 +3576,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "65871e2a72fe"
+      "hash": "65871e2a72fe",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48729",
@@ -3351,7 +3590,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "af2c00bcf3f5"
+      "hash": "af2c00bcf3f5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48741",
@@ -3364,7 +3604,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "5b84935b978e"
+      "hash": "5b84935b978e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48755",
@@ -3377,7 +3618,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ea284a26d303"
+      "hash": "ea284a26d303",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48759",
@@ -3390,7 +3632,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "468b82d25eb8"
+      "hash": "468b82d25eb8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48781",
@@ -3403,7 +3646,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9deca94a06e1"
+      "hash": "9deca94a06e1",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48782",
@@ -3416,7 +3660,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "54b6d6be768d"
+      "hash": "54b6d6be768d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48807",
@@ -3429,7 +3674,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "beb67f425912"
+      "hash": "beb67f425912",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48808",
@@ -3442,7 +3688,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "6c4f36fed74a"
+      "hash": "6c4f36fed74a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48825",
@@ -3455,7 +3702,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "2655cb92ece1"
+      "hash": "2655cb92ece1",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:48949",
@@ -3468,7 +3716,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "67a7a42f956c"
+      "hash": "67a7a42f956c",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49102",
@@ -3481,7 +3730,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ac3de7a52d0d"
+      "hash": "ac3de7a52d0d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49126",
@@ -3494,7 +3744,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "fd1243d7c014"
+      "hash": "fd1243d7c014",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49128",
@@ -3507,7 +3758,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "82d6edbfebfd"
+      "hash": "82d6edbfebfd",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49136",
@@ -3520,7 +3772,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "a1ed39e2c746"
+      "hash": "a1ed39e2c746",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49181",
@@ -3533,7 +3786,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9486b8db5735"
+      "hash": "9486b8db5735",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49183",
@@ -3546,7 +3800,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "c8c1b7d2d2a6"
+      "hash": "c8c1b7d2d2a6",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49188",
@@ -3559,7 +3814,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "6a8b8290d387"
+      "hash": "6a8b8290d387",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49209",
@@ -3572,7 +3828,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "092e7fdcde83"
+      "hash": "092e7fdcde83",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49277",
@@ -3585,7 +3842,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "804ba6267b67"
+      "hash": "804ba6267b67",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49279",
@@ -3598,7 +3856,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ffdfa0088238"
+      "hash": "ffdfa0088238",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49305",
@@ -3611,7 +3870,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "233f307df777"
+      "hash": "233f307df777",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49310",
@@ -3624,7 +3884,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "5067db25f5ac"
+      "hash": "5067db25f5ac",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49311",
@@ -3637,7 +3898,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "7314a6d4e6db"
+      "hash": "7314a6d4e6db",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49327",
@@ -3650,7 +3912,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "5e514c4dce2e"
+      "hash": "5e514c4dce2e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49329",
@@ -3663,7 +3926,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "603e4803baee"
+      "hash": "603e4803baee",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49356",
@@ -3676,7 +3940,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "49845f2e3a31"
+      "hash": "49845f2e3a31",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49357",
@@ -3689,7 +3954,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "789f9efd0a17"
+      "hash": "789f9efd0a17",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49401",
@@ -3702,7 +3968,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "190566d7a288"
+      "hash": "190566d7a288",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49412",
@@ -3715,7 +3982,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "c3353865b9bf"
+      "hash": "c3353865b9bf",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49446",
@@ -3728,7 +3996,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "32a5639469bb"
+      "hash": "32a5639469bb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49451",
@@ -3741,7 +4010,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "5d2c7057d9a5"
+      "hash": "5d2c7057d9a5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49528",
@@ -3754,7 +4024,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "d274b1188a09"
+      "hash": "d274b1188a09",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49753",
@@ -3767,7 +4038,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "81fe685d91fa"
+      "hash": "81fe685d91fa",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49754",
@@ -3780,7 +4052,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "863e92096d2f"
+      "hash": "863e92096d2f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49755",
@@ -3793,7 +4066,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "6c89fa470449"
+      "hash": "6c89fa470449",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49764",
@@ -3806,7 +4080,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD",
-      "hash": "299d6ff7874e"
+      "hash": "299d6ff7874e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49783",
@@ -3819,7 +4094,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "768dcd122e8e"
+      "hash": "768dcd122e8e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49786",
@@ -3832,7 +4108,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "11da95ba79c8"
+      "hash": "11da95ba79c8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49857",
@@ -3845,7 +4122,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "dee0d0bfa64a"
+      "hash": "dee0d0bfa64a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49876",
@@ -3858,7 +4136,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "bed55cc8e998"
+      "hash": "bed55cc8e998",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49877",
@@ -3871,7 +4150,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "d9939a9064e5"
+      "hash": "d9939a9064e5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49924",
@@ -3884,7 +4164,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT] [NPWMD] [IFSR",
-      "hash": "4d3d7d4f81ce"
+      "hash": "4d3d7d4f81ce",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49926",
@@ -3897,7 +4178,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "0af232715dc3"
+      "hash": "0af232715dc3",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49927",
@@ -3910,7 +4192,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "85c137cadf50"
+      "hash": "85c137cadf50",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49929",
@@ -3923,7 +4206,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "662c9615e3b2"
+      "hash": "662c9615e3b2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49930",
@@ -3936,7 +4220,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "acafd64f70d7"
+      "hash": "acafd64f70d7",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49933",
@@ -3949,7 +4234,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "127db5bff98d"
+      "hash": "127db5bff98d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49935",
@@ -3962,7 +4248,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "b57a70a021a2"
+      "hash": "b57a70a021a2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:49979",
@@ -3975,7 +4262,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ecfb2f66a521"
+      "hash": "ecfb2f66a521",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50000",
@@ -3988,7 +4276,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "1f98ed524fef"
+      "hash": "1f98ed524fef",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50001",
@@ -4001,7 +4290,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "37a1e8a7b76a"
+      "hash": "37a1e8a7b76a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50080",
@@ -4014,7 +4304,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT",
-      "hash": "3e67766c3b6d"
+      "hash": "3e67766c3b6d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50116",
@@ -4027,7 +4318,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "4e2df51a0076"
+      "hash": "4e2df51a0076",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50224",
@@ -4040,7 +4332,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "BELARUS-EO14038",
-      "hash": "c2664216e4b5"
+      "hash": "c2664216e4b5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50244",
@@ -4053,7 +4346,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "e5b5e954821e"
+      "hash": "e5b5e954821e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50286",
@@ -4066,7 +4360,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "e6157041b528"
+      "hash": "e6157041b528",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50300",
@@ -4079,7 +4374,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "3a64571192a0"
+      "hash": "3a64571192a0",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50303",
@@ -4092,7 +4388,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "4cb755231309"
+      "hash": "4cb755231309",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50354",
@@ -4105,7 +4402,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "2a9396a31577"
+      "hash": "2a9396a31577",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50355",
@@ -4118,7 +4416,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "1ac3574faa7c"
+      "hash": "1ac3574faa7c",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50358",
@@ -4131,7 +4430,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "42f643c0463e"
+      "hash": "42f643c0463e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50372",
@@ -4144,7 +4444,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "47019dcbf8aa"
+      "hash": "47019dcbf8aa",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50420",
@@ -4157,7 +4458,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "b49edd8ce51d"
+      "hash": "b49edd8ce51d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50425",
@@ -4170,7 +4472,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9b295128e6de"
+      "hash": "9b295128e6de",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50432",
@@ -4183,7 +4486,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "c71e50c2ef46"
+      "hash": "c71e50c2ef46",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50433",
@@ -4196,7 +4500,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "cbfc072a3f01"
+      "hash": "cbfc072a3f01",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50499",
@@ -4209,7 +4514,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "5df5814474e7"
+      "hash": "5df5814474e7",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50543",
@@ -4222,7 +4528,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "CYBER2",
-      "hash": "d051742064c0"
+      "hash": "d051742064c0",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50624",
@@ -4235,7 +4542,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT",
-      "hash": "3b258e7b115b"
+      "hash": "3b258e7b115b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50700",
@@ -4248,7 +4556,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "686b7088ce1d"
+      "hash": "686b7088ce1d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50743",
@@ -4261,7 +4570,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "578ecd1163c6"
+      "hash": "578ecd1163c6",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50746",
@@ -4274,7 +4584,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "2821d9e2bc00"
+      "hash": "2821d9e2bc00",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50763",
@@ -4287,7 +4598,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "e0f8d3f56721"
+      "hash": "e0f8d3f56721",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50767",
@@ -4300,7 +4612,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "258bdcb79bd5"
+      "hash": "258bdcb79bd5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50776",
@@ -4313,7 +4626,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "2bce02220fbb"
+      "hash": "2bce02220fbb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50777",
@@ -4326,7 +4640,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "fb240cc543b8"
+      "hash": "fb240cc543b8",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50884",
@@ -4339,7 +4654,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "5a44fdc65c39"
+      "hash": "5a44fdc65c39",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50894",
@@ -4352,7 +4668,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "1ef310286260"
+      "hash": "1ef310286260",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50896",
@@ -4365,7 +4682,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "29d81bbae659"
+      "hash": "29d81bbae659",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50907",
@@ -4378,7 +4696,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "c450d16bde83"
+      "hash": "c450d16bde83",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50922",
@@ -4391,7 +4710,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "65472c90722f"
+      "hash": "65472c90722f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50925",
@@ -4404,7 +4724,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "48ebf9d0f894"
+      "hash": "48ebf9d0f894",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50939",
@@ -4417,7 +4738,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "0399865027c7"
+      "hash": "0399865027c7",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50941",
@@ -4430,7 +4752,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9e4ef2e47a8b"
+      "hash": "9e4ef2e47a8b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50943",
@@ -4443,7 +4766,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "bdc7032d6f6e"
+      "hash": "bdc7032d6f6e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50946",
@@ -4456,7 +4780,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "d6f5b12835aa"
+      "hash": "d6f5b12835aa",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:50996",
@@ -4469,7 +4794,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "967ca2f06d53"
+      "hash": "967ca2f06d53",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51090",
@@ -4482,7 +4808,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "4b9176c11fea"
+      "hash": "4b9176c11fea",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51126",
@@ -4496,7 +4823,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ba013d143316"
+      "hash": "ba013d143316",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51144",
@@ -4509,7 +4837,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "9f24d165e0f3"
+      "hash": "9f24d165e0f3",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51165",
@@ -4522,7 +4851,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "07507234d88f"
+      "hash": "07507234d88f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51169",
@@ -4535,7 +4865,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "1a985d5847cf"
+      "hash": "1a985d5847cf",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51172",
@@ -4548,7 +4879,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "293014084eda"
+      "hash": "293014084eda",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51173",
@@ -4561,7 +4893,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "559c64f16a52"
+      "hash": "559c64f16a52",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51216",
@@ -4574,7 +4907,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "aec60ba3fcce"
+      "hash": "aec60ba3fcce",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51220",
@@ -4587,7 +4921,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "ef6443e24cdc"
+      "hash": "ef6443e24cdc",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51225",
@@ -4600,7 +4935,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "b525e8cd0015"
+      "hash": "b525e8cd0015",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51226",
@@ -4613,7 +4949,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "7eafabce1721"
+      "hash": "7eafabce1721",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51249",
@@ -4626,7 +4963,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "f9689f8581d2"
+      "hash": "f9689f8581d2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51342",
@@ -4639,7 +4977,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "f58df4be2344"
+      "hash": "f58df4be2344",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51345",
@@ -4652,7 +4991,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "47c2adf6c272"
+      "hash": "47c2adf6c272",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51431",
@@ -4665,7 +5005,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "e864f6e1680b"
+      "hash": "e864f6e1680b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51516",
@@ -4678,7 +5019,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
-      "hash": "913cd2ff88da"
+      "hash": "913cd2ff88da",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:51563",
@@ -4691,7 +5033,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "UKRAINE-EO13662] [RUSSIA-EO14024",
-      "hash": "8c85f5fd6d75"
+      "hash": "8c85f5fd6d75",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52112",
@@ -4704,7 +5047,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "CYBER2",
-      "hash": "b2b32f7219c3"
+      "hash": "b2b32f7219c3",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52187",
@@ -4717,7 +5061,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "917112c06604"
+      "hash": "917112c06604",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52195",
@@ -4730,7 +5075,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "1e87e06d954a"
+      "hash": "1e87e06d954a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52198",
@@ -4743,7 +5089,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "397798abd870"
+      "hash": "397798abd870",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52214",
@@ -4756,7 +5103,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "cb058cc220be"
+      "hash": "cb058cc220be",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52215",
@@ -4769,7 +5117,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "92008405a588"
+      "hash": "92008405a588",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52217",
@@ -4782,7 +5131,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "3173b9a5455e"
+      "hash": "3173b9a5455e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52225",
@@ -4795,7 +5145,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "00668e317d7c"
+      "hash": "00668e317d7c",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52500",
@@ -4808,7 +5159,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13902",
-      "hash": "6147d376ac9a"
+      "hash": "6147d376ac9a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52599",
@@ -4821,7 +5173,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "c35f7122c039"
+      "hash": "c35f7122c039",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52605",
@@ -4834,7 +5187,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "4f6441ddc06e"
+      "hash": "4f6441ddc06e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52617",
@@ -4847,7 +5201,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "RUSSIA-EO14024",
-      "hash": "8bcd318e53eb"
+      "hash": "8bcd318e53eb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52749",
@@ -4860,7 +5215,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "CYBER3",
-      "hash": "5478a3206094"
+      "hash": "5478a3206094",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52753",
@@ -4873,7 +5229,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "f8ea8993d4ac"
+      "hash": "f8ea8993d4ac",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:52829",
@@ -4886,7 +5243,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "CYBER3",
-      "hash": "aa6188c589f2"
+      "hash": "aa6188c589f2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:53834",
@@ -4899,7 +5257,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "a74e723a088a"
+      "hash": "a74e723a088a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:53835",
@@ -4912,7 +5271,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "2665abf9ec81"
+      "hash": "2665abf9ec81",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:53953",
@@ -4925,7 +5285,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "CYBER3",
-      "hash": "06f7639c32fb"
+      "hash": "06f7639c32fb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:54153",
@@ -4938,7 +5299,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "3ea52126116d"
+      "hash": "3ea52126116d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:54160",
@@ -4951,7 +5313,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "27b63ba7bc15"
+      "hash": "27b63ba7bc15",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:54165",
@@ -4964,7 +5327,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "137085ec2b63"
+      "hash": "137085ec2b63",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:54166",
@@ -4977,7 +5341,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "8260502b8f6f"
+      "hash": "8260502b8f6f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:54493",
@@ -4990,7 +5355,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT",
-      "hash": "f324c7874a4d"
+      "hash": "f324c7874a4d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:54977",
@@ -5003,7 +5369,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13902",
-      "hash": "cf4ced820aa2"
+      "hash": "cf4ced820aa2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55010",
@@ -5016,7 +5383,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13902",
-      "hash": "f7dab6036c2b"
+      "hash": "f7dab6036c2b",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55014",
@@ -5029,7 +5397,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13902",
-      "hash": "4e9eceff9bab"
+      "hash": "4e9eceff9bab",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55015",
@@ -5042,7 +5411,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13902",
-      "hash": "09baa2a8a003"
+      "hash": "09baa2a8a003",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55016",
@@ -5055,7 +5425,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13902",
-      "hash": "7f7accb352fb"
+      "hash": "7f7accb352fb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55062",
@@ -5068,7 +5439,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "DPRK2",
-      "hash": "e53fc204632f"
+      "hash": "e53fc204632f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55403",
@@ -5081,7 +5453,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "9f2729e06947"
+      "hash": "9f2729e06947",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55406",
@@ -5094,7 +5467,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "dac5892b47ab"
+      "hash": "dac5892b47ab",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55407",
@@ -5107,7 +5481,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "7b896d7e9580"
+      "hash": "7b896d7e9580",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55408",
@@ -5120,7 +5495,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "a4ec0f1d6cdd"
+      "hash": "a4ec0f1d6cdd",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55443",
@@ -5133,7 +5509,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "ef18f9c477af"
+      "hash": "ef18f9c477af",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55456",
@@ -5146,7 +5523,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "7c32fbea8293"
+      "hash": "7c32fbea8293",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55458",
@@ -5159,7 +5537,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "569c649f32fd"
+      "hash": "569c649f32fd",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55606",
@@ -5172,7 +5551,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "09275f483107"
+      "hash": "09275f483107",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55861",
@@ -5185,7 +5565,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "TCO",
-      "hash": "9d259cdfa308"
+      "hash": "9d259cdfa308",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:55980",
@@ -5198,7 +5579,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "TCO",
-      "hash": "bad84a59db03"
+      "hash": "bad84a59db03",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:56044",
@@ -5211,7 +5593,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "DPRK4",
-      "hash": "a4239ceeeb43"
+      "hash": "a4239ceeeb43",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:56303",
@@ -5224,7 +5607,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "CAATSA - RUSSIA] [CYBER4",
-      "hash": "39bd288cfc9a"
+      "hash": "39bd288cfc9a",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:56427",
@@ -5237,7 +5621,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT] [IFSR",
-      "hash": "d89d462c9a6e"
+      "hash": "d89d462c9a6e",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:56992",
@@ -5250,7 +5635,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "CAATSA - RUSSIA] [CYBER4] [PAIPA",
-      "hash": "ec8836778976"
+      "hash": "ec8836778976",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:57056",
@@ -5263,7 +5649,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "DPRK4",
-      "hash": "6726dfa2bad5"
+      "hash": "6726dfa2bad5",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:57558",
@@ -5276,7 +5663,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT",
-      "hash": "89ed611329b2"
+      "hash": "89ed611329b2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:57593",
@@ -5289,7 +5677,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-CON-ARMS-EO",
-      "hash": "d6f578fe8c23"
+      "hash": "d6f578fe8c23",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:57861",
@@ -5302,7 +5691,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "TCO",
-      "hash": "fa4a2e75f9cb"
+      "hash": "fa4a2e75f9cb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:57868",
@@ -5315,7 +5705,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "TCO",
-      "hash": "f1a2eece2910"
+      "hash": "f1a2eece2910",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:57871",
@@ -5328,7 +5719,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "TCO",
-      "hash": "da75b5a2345d"
+      "hash": "da75b5a2345d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58280",
@@ -5341,7 +5733,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "9336a5c0ace2"
+      "hash": "9336a5c0ace2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58288",
@@ -5354,7 +5747,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT",
-      "hash": "a6b6a4b9987f"
+      "hash": "a6b6a4b9987f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58334",
@@ -5367,7 +5761,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "3f9816e6811f"
+      "hash": "3f9816e6811f",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58336",
@@ -5380,7 +5775,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "8d31fab0920d"
+      "hash": "8d31fab0920d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58348",
@@ -5393,7 +5789,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "60b874777386"
+      "hash": "60b874777386",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58360",
@@ -5406,7 +5803,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "081a41c7e879"
+      "hash": "081a41c7e879",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58362",
@@ -5419,7 +5817,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "TCO",
-      "hash": "fdc2c9ac198d"
+      "hash": "fdc2c9ac198d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58365",
@@ -5432,7 +5831,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "TCO",
-      "hash": "c7aeec56c2d2"
+      "hash": "c7aeec56c2d2",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58561",
@@ -5445,7 +5845,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "SDGT",
-      "hash": "bc5d958ffc2d"
+      "hash": "bc5d958ffc2d",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58573",
@@ -5458,7 +5859,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "TCO",
-      "hash": "393f80ffcac1"
+      "hash": "393f80ffcac1",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58597",
@@ -5471,7 +5873,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "TCO",
-      "hash": "4165509eacbb"
+      "hash": "4165509eacbb",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58599",
@@ -5484,7 +5887,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "NPWMD] [IFSR",
-      "hash": "bc268795092c"
+      "hash": "bc268795092c",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58638",
@@ -5497,7 +5901,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "TCO",
-      "hash": "6de95e6e7b60"
+      "hash": "6de95e6e7b60",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:58917",
@@ -5510,7 +5915,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "CUBA-EO14404",
-      "hash": "e91b9aef70f0"
+      "hash": "e91b9aef70f0",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "ofac_sdn:59055",
@@ -5523,7 +5929,8 @@
       "kind": "清单命中",
       "date": null,
       "program": "IRAN-EO13902",
-      "hash": "86bbb5c0ec0c"
+      "hash": "86bbb5c0ec0c",
+      "reused_from": "2026-12-31"
     },
     {
       "uid": "fcc_covered:FCC-CL-01",
@@ -6974,18 +7381,12 @@
       "mapped": true
     }
   ],
-  "review": [
-    {
-      "line": [
-        "\u001a"
-      ],
-      "why": "列数不足"
-    }
-  ],
+  "review": [],
   "stats": {
     "ustr301": 20,
-    "ofac_sdn_total": 19635,
+    "ofac_sdn_total": null,
     "ofac_sdn": 407,
+    "ofac_sdn_reused_from": "2026-12-31",
     "fcc_covered": 18,
     "fcc_note": {
       "from": "兜底清单",

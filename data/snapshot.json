@@ -1,7 +1,7 @@
 {
  "meta": {
   "snapshot": "2027.01.01",
-  "generated_at": "2027-01-01T04:03:16+0800",
+  "generated_at": "2027-01-01T05:06:40+0800",
   "rule_version": "1.27",
   "days_of_pipeline": 12,
   "auto_rule_count": 150,
@@ -23546,9 +23546,9 @@
   "counts": {
    "today": 493,
    "prev": 493,
-   "added": 1,
+   "added": 2,
    "added_parsed": 0,
-   "added_ext": 0,
+   "added_ext": 1,
    "removed": 0,
    "changed": 0,
    "stale": 0,
@@ -23556,6 +23556,12 @@
    "added_7d": 11
   },
   "added": [
+   {
+    "uid": "fr:https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-str",
+    "title": "联邦公报新规 · 商务部 · 15 CFR",
+    "src": "联邦公报新发现",
+    "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-streamlining-the-regulations-governing-the-award-of-attorneys-fees-and-other-expenses"
+   },
    {
     "uid": "eff:EPING-G-TBT-N-CHE-306",
     "title": "瑞士 · 电信设施条例修订（OFCOM）",

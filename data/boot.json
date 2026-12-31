@@ -2,7 +2,7 @@
  "snap": {
   "meta": {
    "snapshot": "2027.01.01",
-   "generated_at": "2027-01-01T04:03:16+0800",
+   "generated_at": "2027-01-01T05:06:40+0800",
    "rule_version": "1.27",
    "days_of_pipeline": 12,
    "auto_rule_count": 150,
@@ -23547,9 +23547,9 @@
    "counts": {
     "today": 493,
     "prev": 493,
-    "added": 1,
+    "added": 2,
     "added_parsed": 0,
-    "added_ext": 0,
+    "added_ext": 1,
     "removed": 0,
     "changed": 0,
     "stale": 0,
@@ -23557,6 +23557,12 @@
     "added_7d": 11
    },
    "added": [
+    {
+     "uid": "fr:https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-str",
+     "title": "联邦公报新规 · 商务部 · 15 CFR",
+     "src": "联邦公报新发现",
+     "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-streamlining-the-regulations-governing-the-award-of-attorneys-fees-and-other-expenses"
+    },
     {
      "uid": "eff:EPING-G-TBT-N-CHE-306",
      "title": "瑞士 · 电信设施条例修订（OFCOM）",
@@ -26786,20 +26792,10 @@
   ]
  },
  "hist": {
-  "updated_at": "2026-12-31T15:39:08+0800",
-  "today": "2026-12-31",
+  "updated_at": "2027-01-01T03:16:09+0800",
+  "today": "2027-01-01",
   "note": "每条都取自当日快照与法条生效日，没有模拟值",
   "points": [
-   {
-    "date": "2026-12-26",
-    "ver": "1.22",
-    "n_total": 191,
-    "coverage": 191,
-    "hits": 1079,
-    "complete": 179,
-    "global": 63.7,
-    "moves": 10
-   },
    {
     "date": "2026-12-27",
     "ver": "1.23",
@@ -26847,6 +26843,16 @@
     "coverage": 191,
     "hits": 1220,
     "complete": 180,
+    "global": 64.5,
+    "moves": 8
+   },
+   {
+    "date": "2027-01-01",
+    "ver": "1.27",
+    "n_total": 191,
+    "coverage": 191,
+    "hits": 1220,
+    "complete": 180,
     "global": 68.1,
     "moves": 8
    }
@@ -26854,14 +26860,14 @@
  },
  "chg": {
   "day": "2027-01-01",
-  "updated_at": "2027-01-01T03:16:07+0800",
+  "updated_at": "2027-01-01T05:06:39+0800",
   "first_run": false,
   "counts": {
    "today": 493,
    "prev": 493,
-   "added": 1,
+   "added": 2,
    "added_parsed": 0,
-   "added_ext": 0,
+   "added_ext": 1,
    "removed": 0,
    "changed": 0,
    "stale": 0,
@@ -26869,9 +26875,16 @@
    "added_7d": 11
   },
   "by_src": {
+   "联邦公报新发现": 1,
    "当日生效": 1
   },
   "added": [
+   {
+    "uid": "fr:https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-str",
+    "title": "联邦公报新规 · 商务部 · 15 CFR",
+    "src": "联邦公报新发现",
+    "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-streamlining-the-regulations-governing-the-award-of-attorneys-fees-and-other-expenses"
+   },
    {
     "uid": "eff:EPING-G-TBT-N-CHE-306",
     "title": "瑞士 · 电信设施条例修订（OFCOM）",
@@ -26880,6 +26893,12 @@
    }
   ],
   "added_ext": [
+   {
+    "uid": "fr:https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-str",
+    "title": "联邦公报新规 · 商务部 · 15 CFR",
+    "src": "联邦公报新发现",
+    "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-streamlining-the-regulations-governing-the-award-of-attorneys-fees-and-other-expenses"
+   },
    {
     "uid": "eff:EPING-G-TBT-N-CHE-306",
     "title": "瑞士 · 电信设施条例修订（OFCOM）",
@@ -26893,10 +26912,10 @@
  },
  "health": {
   "day": "2027-01-01",
-  "checked_at": "2027-01-01T03:16:07+0800",
+  "checked_at": "2027-01-01T05:06:39+0800",
   "total": 23,
-  "ok": 22,
-  "fail": 1,
+  "ok": 20,
+  "fail": 3,
   "items": [
    {
     "id": "ustr301",
@@ -26906,7 +26925,7 @@
     "http": 200,
     "bytes": 40082,
     "sha256": "8bd7cde43cf8702c7bda002e73a6db58bf26685d07925563bc6583ed401f23ad",
-    "fetched_at": "2027-01-01T03:11:54+0800",
+    "fetched_at": "2027-01-01T05:00:05+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -26916,15 +26935,15 @@
     "id": "ofac_sdn",
     "name": "OFAC 特别指定国民与被封锁人员名单",
     "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
-    "ok": true,
-    "http": 200,
-    "bytes": 5873521,
-    "sha256": "067395a42033cca889fc746155a93f79a566d625c94673ae0e34c12714ceb0f8",
-    "fetched_at": "2027-01-01T03:11:55+0800",
-    "stale_hours": 0,
+    "ok": false,
+    "http": null,
+    "bytes": 0,
+    "sha256": null,
+    "fetched_at": "2027-01-01T05:03:11+0800",
+    "stale_hours": null,
     "reused": false,
-    "note": "",
-    "error": ""
+    "note": "从未成功取到，进待核",
+    "error": "ConnectionError: HTTPSConnectionPool(host='sanctionslistservice.ofac.treas.gov', port=443): Max retries exceeded with url: /api/Publicati"
    },
    {
     "id": "cn_gov_policy",
@@ -26934,7 +26953,7 @@
     "http": 200,
     "bytes": 21484,
     "sha256": "7d01c2245a23adbe70e1c1fd6fd78ca9be7f6cfd3d101eaa5456c7ee3abc5880",
-    "fetched_at": "2027-01-01T03:11:55+0800",
+    "fetched_at": "2027-01-01T05:00:06+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -26948,7 +26967,7 @@
     "http": 200,
     "bytes": 20588,
     "sha256": "3fb4237a47ced7b24ed6aadc4605528d937063ddb09f4d01f57051f39f974533",
-    "fetched_at": "2027-01-01T03:11:55+0800",
+    "fetched_at": "2027-01-01T05:00:06+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -26962,7 +26981,7 @@
     "http": 200,
     "bytes": 30844,
     "sha256": "d35b03bae15de7e334c41638f6f615af5d17b2d3fb2526b50c682418606c8956",
-    "fetched_at": "2027-01-01T03:11:54+0800",
+    "fetched_at": "2027-01-01T05:00:05+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -26976,7 +26995,7 @@
     "http": 200,
     "bytes": 43255,
     "sha256": "e3119906743a7e387fa0c610242c80620f942db33c563f5d187514440884df5f",
-    "fetched_at": "2027-01-01T03:11:54+0800",
+    "fetched_at": "2027-01-01T05:00:05+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -26989,8 +27008,8 @@
     "ok": true,
     "http": 200,
     "bytes": 38078,
-    "sha256": "f9b0534605a871062be55fdef83524ef823df87df1d2a9636bc7f05503391804",
-    "fetched_at": "2027-01-01T03:11:55+0800",
+    "sha256": "28302eef059910f74f9860320606e0bd6d4b325af87ce93f9c198e54d4be5781",
+    "fetched_at": "2027-01-01T05:00:06+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27004,7 +27023,7 @@
     "http": null,
     "bytes": 0,
     "sha256": null,
-    "fetched_at": "2027-01-01T03:12:01+0800",
+    "fetched_at": "2027-01-01T05:00:12+0800",
     "stale_hours": null,
     "reused": false,
     "note": "从未成功取到，进待核",
@@ -27017,8 +27036,8 @@
     "ok": true,
     "http": 200,
     "bytes": 18637,
-    "sha256": "5be5fc2121b4d38c83bacc28d45ba424dd1a2b6bcd89ee08277fec9071d03b8d",
-    "fetched_at": "2027-01-01T03:11:55+0800",
+    "sha256": "4da4976cc79dbcf8d55b5f9645ffe45639ec7db8aa330c1ad80ca800fa49983c",
+    "fetched_at": "2027-01-01T05:00:06+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27030,9 +27049,9 @@
     "url": "https://www.resmigazete.gov.tr/",
     "ok": true,
     "http": 200,
-    "bytes": 210909,
-    "sha256": "eedaeb9ec811284bd62616a28f574459c0d10082117f0c644d6e58cb758eb65b",
-    "fetched_at": "2027-01-01T03:11:57+0800",
+    "bytes": 197738,
+    "sha256": "fdcd9ddd9dc5e2804eaa0bf0b20a631d8eefc23a5be9dcb46048649e1a0d0edb",
+    "fetched_at": "2027-01-01T05:00:08+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27044,9 +27063,9 @@
     "url": "http://publication.pravo.gov.ru/",
     "ok": true,
     "http": 200,
-    "bytes": 27951,
-    "sha256": "13cabf5f60ad5c2f7e444f4a1e8dbfc2b19f3afb365519fadfe7abbec7fbd143",
-    "fetched_at": "2027-01-01T03:11:56+0800",
+    "bytes": 27923,
+    "sha256": "7794d2e322f5cf92ce5e1198be03dde9c891aa0e44dd1fae13954b8d3afc5254",
+    "fetched_at": "2027-01-01T05:00:07+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27059,8 +27078,8 @@
     "ok": true,
     "http": 200,
     "bytes": 277608,
-    "sha256": "ef03bc31210f533090cf1c5e2e78907d14167e736f787c7c74898a2c0296b7b1",
-    "fetched_at": "2027-01-01T03:12:00+0800",
+    "sha256": "5392de35f7bc795988306e7b5cdcf435a12060cd1b2749b6aa6b43795508876f",
+    "fetched_at": "2027-01-01T05:00:10+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27073,8 +27092,8 @@
     "ok": true,
     "http": 200,
     "bytes": 14766,
-    "sha256": "849db3ffeb2c69c69c0b15e604cde7aeb3f2f75b7e6ee95724a85075579abae1",
-    "fetched_at": "2027-01-01T03:11:56+0800",
+    "sha256": "1d5a729de34fd610b7e798173d3668f1f64c1d80a7335f32426c8e856bd14139",
+    "fetched_at": "2027-01-01T05:00:07+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27088,7 +27107,7 @@
     "http": 200,
     "bytes": 52717,
     "sha256": "c9ff2547fac6abad1ee8a9138ce38e55377c96af968fa0d434c3153af403b2db",
-    "fetched_at": "2027-01-01T03:11:58+0800",
+    "fetched_at": "2027-01-01T05:00:09+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27098,15 +27117,15 @@
     "id": "kr_law",
     "name": "韩国法制处 国家法令信息中心",
     "url": "https://www.law.go.kr/main.html",
-    "ok": true,
-    "http": 200,
-    "bytes": 177982,
-    "sha256": "408b526c269c42c56ccc8aa8e0a3399b8e84870b9ac41c0ca309ef19ed4ad426",
-    "fetched_at": "2027-01-01T03:11:57+0800",
-    "stale_hours": 0,
+    "ok": false,
+    "http": null,
+    "bytes": 0,
+    "sha256": null,
+    "fetched_at": "2027-01-01T05:03:16+0800",
+    "stale_hours": null,
     "reused": false,
-    "note": "",
-    "error": ""
+    "note": "从未成功取到，进待核",
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.law.go.kr', port=443): Max retries exceeded with url: /main.html (Caused by ConnectTimeout"
    },
    {
     "id": "sg_gov",
@@ -27116,7 +27135,7 @@
     "http": 200,
     "bytes": 279787,
     "sha256": "e1c88dbe88a6dd71b94758956699dd005802a2f78a3101c102ae274cda8b617b",
-    "fetched_at": "2027-01-01T03:11:57+0800",
+    "fetched_at": "2027-01-01T05:00:08+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27128,9 +27147,9 @@
     "url": "https://www.uqn.gov.sa/",
     "ok": true,
     "http": 200,
-    "bytes": 857811,
-    "sha256": "b25e43ce3e7fdb80fd42c667eb06d9a1c07f4cb76b2b1689ec229afe7ceed5a2",
-    "fetched_at": "2027-01-01T03:11:59+0800",
+    "bytes": 857807,
+    "sha256": "5659e696100d49b78dcf352e93acf0dd6398a25e6547cbaada53ea96a613cbad",
+    "fetched_at": "2027-01-01T05:00:10+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27142,9 +27161,9 @@
     "url": "https://wetten.overheid.nl/",
     "ok": true,
     "http": 200,
-    "bytes": 8038,
-    "sha256": "e8a4d4889bca108560dd50003b529d65bab1eaa6ce35595eb14bea18986bea5a",
-    "fetched_at": "2027-01-01T03:11:58+0800",
+    "bytes": 8037,
+    "sha256": "c136ae435d3f978852aaf2ac2b037eb081edef6a2644b0a7d9eef9b075138736",
+    "fetched_at": "2027-01-01T05:00:10+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27158,7 +27177,7 @@
     "http": 200,
     "bytes": 43334,
     "sha256": "de71674875c354ed132ab794a971ec0d0efd1eb8d5ee18331d956973fa436e43",
-    "fetched_at": "2027-01-01T03:12:02+0800",
+    "fetched_at": "2027-01-01T05:00:13+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27172,7 +27191,7 @@
     "http": 200,
     "bytes": 23169,
     "sha256": "5f112397c55cd7cf69642d3d48cad21af859a8b3fa9ef6b81d24a781411ee052",
-    "fetched_at": "2027-01-01T03:11:59+0800",
+    "fetched_at": "2027-01-01T05:00:11+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27185,8 +27204,8 @@
     "ok": true,
     "http": 200,
     "bytes": 77651,
-    "sha256": "dad8821b1dfb4c654e40f1f3adacd038fa6c5477bc3ef89fb63b497195854f65",
-    "fetched_at": "2027-01-01T03:11:59+0800",
+    "sha256": "5cb00b2108eab1c767bbd53401048bab954227b539cc0e522c48c1f6a022a029",
+    "fetched_at": "2027-01-01T05:00:11+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27200,7 +27219,7 @@
     "http": 200,
     "bytes": 55338,
     "sha256": "e3d21aa09f15931a9d39569644eb942af3438f4fddfb5549e252304f40204264",
-    "fetched_at": "2027-01-01T03:12:01+0800",
+    "fetched_at": "2027-01-01T05:00:13+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -27213,8 +27232,8 @@
     "ok": true,
     "http": 200,
     "bytes": 107416,
-    "sha256": "66d67eb4b80a23df04a2995bea349fa63a97589ab17f7cb225269e93409fb418",
-    "fetched_at": "2027-01-01T03:12:01+0800",
+    "sha256": "00b5967ec55c5bd22e1e9fb1cdee76bf8c6efe4c9e5264a55b595f9f960a9dde",
+    "fetched_at": "2027-01-01T05:00:14+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -29011,6 +29030,78 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.mofa.gov.qa"
+  },
+  "https://sanctionssearch.ofac.treas.gov/": {
+   "url": "https://cn.bing.com/search?q=SDN%20%E5%88%B6%E8%A3%81%E5%90%8D%E5%8D%95",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "sanctionssearch.ofac.treas.gov"
+  },
+  "https://www.legislation.gov.uk/ukpga/2025/20": {
+   "url": "https://cn.bing.com/search?q=%E8%8B%B1%E5%9B%BD%E4%BA%A7%E5%93%81%E8%A7%84%E5%88%B6%E4%B8%8E%E8%AE%A1%E9%87%8F%E6%B3%952025",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.legislation.gov.uk"
+  },
+  "https://www.legislation.gov.uk/uksi/2016/1101": {
+   "url": "https://cn.bing.com/search?q=%E8%8B%B1%E5%9B%BD%E7%94%B5%E6%B0%94%E8%AE%BE%E5%A4%87%E5%AE%89%E5%85%A8%E6%B3%95%E8%A7%84",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.legislation.gov.uk"
+  },
+  "https://www.legislation.gov.uk/uksi/2017/1206": {
+   "url": "https://cn.bing.com/search?q=%E8%8B%B1%E5%9B%BD%E6%97%A0%E7%BA%BF%E7%94%B5%E8%AE%BE%E5%A4%87%E6%B3%95%E8%A7%84",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.legislation.gov.uk"
+  },
+  "https://www.legislation.gov.uk/uksi/2016/1091": {
+   "url": "https://cn.bing.com/search?q=%E8%8B%B1%E5%9B%BD%E7%94%B5%E7%A3%81%E5%85%BC%E5%AE%B9%E6%B3%95%E8%A7%84",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.legislation.gov.uk"
+  },
+  "https://www.legislation.gov.uk/uksi/2019/758": {
+   "url": "https://cn.bing.com/search?q=%E8%8B%B1%E5%9B%BDUK%20REACH%E5%8C%96%E5%AD%A6%E5%93%81%E6%B3%A8%E5%86%8C",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.legislation.gov.uk"
+  },
+  "https://www.legislation.gov.uk/uksi/2008/2164": {
+   "url": "https://cn.bing.com/search?q=%E8%8B%B1%E5%9B%BD%E7%94%B5%E6%B1%A0%E6%8A%95%E6%94%BE%E5%B8%82%E5%9C%BA%E6%B3%95%E8%A7%84",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.legislation.gov.uk"
+  },
+  "https://www.legislation.gov.uk/uksi/2009/890": {
+   "url": "https://cn.bing.com/search?q=%E8%8B%B1%E5%9B%BD%E5%BA%9F%E7%94%B5%E6%B1%A0%E4%B8%8E%E8%93%84%E7%94%B5%E6%B1%A0%E6%B3%95%E8%A7%84",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.legislation.gov.uk"
+  },
+  "https://www.legislation.gov.uk/uksi/2013/3113": {
+   "url": "https://cn.bing.com/search?q=%E8%8B%B1%E5%9B%BD%E5%BA%9F%E5%BC%83%E7%94%B5%E6%B0%94%E7%94%B5%E5%AD%90%E8%AE%BE%E5%A4%87%E6%B3%95%E8%A7%84",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.legislation.gov.uk"
+  },
+  "https://www.legislation.gov.uk/uksi/2024/696": {
+   "url": "https://cn.bing.com/search?q=%E8%8B%B1%E5%9B%BD%E6%89%BF%E8%AE%A4CE%E6%A0%87%E5%BF%97",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.legislation.gov.uk"
+  },
+  "https://www.gov.br/inmetro/": {
+   "url": "https://cn.bing.com/search?q=%E5%B7%B4%E8%A5%BFINMETRO%E9%9F%B3%E8%A7%86%E9%A2%91%E4%BA%A7%E5%93%81SNI%E7%B1%BB%E8%A6%81%E6%B1%82",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.gov.br"
+  },
+  "https://www.gov.br/siscomex/pt-br/noticias/noticias-siscomex-exportacao/comunicados/exportacao-no-2021-029": {
+   "url": "https://cn.bing.com/search?q=%E5%B7%B4%E8%A5%BF%E5%9B%BD%E9%98%B2%E9%83%A8%E5%87%BA%E5%8F%A3%E8%A1%8C%E6%94%BF%E7%AE%A1%E5%88%B6%E6%B8%85%E5%8D%95",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.gov.br"
   }
  },
  "nw": [
