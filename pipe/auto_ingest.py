@@ -346,6 +346,14 @@ KW_OUT_HARD = [
     "discapacidad", "estatuto", "funcionario", "subvención", "sanidad animal",
     "pruebas de selección", "convocatoria", "nombramiento", "catedrático",
     "universidad", "vigilante de seguridad", "aseguradora", "seguros y reaseguros",
+    # 药品与医疗题材：与 3C 出海义务无对应关系。2026-12-16 加拿大公报的
+    # 《受管制药物与物质法》附表修订（Zuranolone）曾因标题未命中旧词表而入库，
+    # 落到 D6 把加拿大分数抬高；这里按题材名硬拦，宁少收不错收。
+    "controlled drug", "controlled substance", "drugs and substances",
+    "narcotic", "psychotropic", "cannabis", "zuranolone", "medicinal product",
+    "medicine", "medicines", "prescription drug", "vaccine", "blood product",
+    "organ transplant", "pharmacopoeia", "therapeutic product",
+    "药品", "药物", "麻醉药品", "精神药品", "医疗器械", "医用耗材", "疫苗", "血液制品",
 ]
 
 # 普遍适用法规题名信号（个案许可/项目核准一律不入库）

@@ -248,6 +248,18 @@ def main():
     }
     (RAW / day / "compiled.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
+    # 版本号单一来源：参数真改了就写回规则库版本，否则 changelog 升到 1.24、
+    # rules_meta 仍停在 1.23，快照与库对不上（2026-12-31 修正）。
+    if out["rule_version"] != base:
+        meta["version"] = out["rule_version"]
+        meta["version_note"] = "由 compile.py 于 %s 按参数改动递增，本文件为唯一版本来源" % day
+        raw = (ROOT / "data" / "rules_meta.json").read_text(encoding="utf-8")
+        ind = 2 if "\n  " in raw[:200] else None
+        (ROOT / "data" / "rules_meta.json").write_text(
+            json.dumps(meta, ensure_ascii=False, indent=ind,
+                       **({} if ind else {"separators": (",", ":")})), encoding="utf-8")
+        print("规则库版本写回 %s" % meta["version"])
+
     print("编译：命中规则 %d 条，规则版本 %s" % (len(hits), out["rule_version"]))
     for h in hits:
         print("  %-20s %s%s 分 %s  证据 %d 条" % (h["rule"], h["country"], h["dim"], h["severity"], h["n_evidence"]))

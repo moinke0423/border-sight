@@ -31,6 +31,8 @@ STEPS = [
     ("compile_eping", "通报编译"),
     ("fedreg_daily", "联邦公报多维日更"),
     ("auto_ingest", "官报自动条目化"),
+    ("sync_status", "施行状态同步"),
+    ("intake_registry", "入库登记"),
     ("score", "重算"),
     ("url_fix", "原文链接修复"),
     ("publish", "发布"),

@@ -70,6 +70,13 @@ jobs:
           print("自动入库规则总数 %s，分路 %s" % (
               snap.get("meta", {}).get("auto_rule_count"),
               snap.get("meta", {}).get("auto_rule_breakdown")))
+          chg = json.load(open("data/changelog.json", encoding="utf-8"))
+          c = chg.get("counts", {})
+          print("今日新增 %s 条（解析源 %s + 全渠道登记 %s），近 7 日新增 %s 条，来源 %s" % (
+              c.get("added"), c.get("added_parsed"), c.get("added_store"),
+              c.get("added_7d"), chg.get("by_src")))
+          if not c.get("added"):
+              print("提示：本趟没有新增条目。若连续多趟为 0，检查抓取健康表与入库登记。")
           PY
 
       - name: 提交当天快照

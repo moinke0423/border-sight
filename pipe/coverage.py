@@ -207,6 +207,14 @@ def main():
                             "非 WTO 成员·无此源"),
         })
 
+    # 近 7 日新通报：上游分发日每天都有，单日「今日新增」常为 0（当天上游未发），
+    # 页面按周口径展示，避免被读成「没在更新」（2026-12-31 增加）。
+    ep_new_7d = 0
+    if day:
+        from datetime import date, timedelta
+        cut = (date(*[int(x) for x in day.split("-")]) - timedelta(days=6)).isoformat()
+        ep_new_7d = sum(1 for it in ep_items if str(it.get("distributed") or "")[:10] >= cut)
+
     ep_stats = {}
     if day and (RAW / day / "eping_compiled.json").exists():
         try:
@@ -227,6 +235,7 @@ def main():
         "jurisdictions_with_rules": len(rule_n),
         "eping_members": len(ep_by_country),
         "eping_new_today": len(ep_new),
+        "eping_new_7d": ep_new_7d,
         "eping_items_window": len(ep_items),
         "eping_latest_distributed": ep_meta.get("latest_distributed"),
         "eping_gap_days": ep_meta.get("gap_days"),
