@@ -3954,22 +3954,107 @@ function renderTime() {
   const histP = ((S.hist && S.hist.points) || []).slice();
   const gSer = histP.length ? histP.map((p) => p.global) : [(S.snap.index || {}).global, (S.snap.index || {}).global];
 
-  $("#v-time").innerHTML =
-    '<div class="ent-hero"><div class="ent-hero-l">' +
-      '<div class="eh-k">REGULATORY TIME · 时间轴</div>' +
-      '<h2 class="eh-t">法规生效时点与综合评分的联动</h2>' +
-      '<p class="eh-p">左侧按月份列出已生效规则，右侧列出尚未到施行日的未生效条目，' +
-        '下方为逐日快照序列，呈现全球综合评分与六维均值的变化轨迹。管道逐日运行，条目到达施行日即由“待生效”转入“生效”并计入六维。</p>' +
-    '</div><div class="ent-hero-r cal-q">' +
-      '<div class="q-k">快照日 · ' + esc(day) + '</div>' +
-      '<div class="cal-kpi"><div><u>待生效</u><b>' + future.length + '</b></div>' +
-      '<div><u>近 30 天生效</u><b>' + dated.filter((r) => r.ef <= day && r.ef >= shiftDay(day, -30)).length + '</b></div>' +
-      '<div><u>带施行日</u><b>' + dated.length + '</b></div></div>' +
-      '<div class="cal-kpi2"><div><u>无施行日</u><b>' + noDate + '</b><span>按长期有效计分</span></div></div>' +
-    '</div></div>' +
+  const curM = day.slice(0, 7);
+  const dayDiff = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
+  const addM = (ym, n) => {
+    let y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + n;
+    y += Math.floor(m / 12); m = ((m % 12) + 12) % 12;
+    return y + "-" + String(m + 1).padStart(2, "0");
+  };
+  const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : 0);
+  /* 法域代码反查：rules_meta 的 jur 是 "US"/"CH" 这种 ISO2 代码，
+     通过 iso_map（中文→ISO3）与 flags（ISO3→ISO2 国旗文件名）反推中文名与国旗 */
+  const iso2Name = {};
+  Object.keys(S.iso || {}).forEach((n) => {
+    const i3 = String(S.iso[n] || "").toUpperCase();
+    const i2 = (S.flags || {})[i3];
+    if (i2 && !iso2Name[String(i2).toUpperCase()]) iso2Name[String(i2).toUpperCase()] = n;
+  });
+  const jurName = (j) => iso2Name[String(j || "").toUpperCase()] || countryOfJur(j) || j;
 
-    '<div class="card" style="margin-top:12px"><div class="card-h"><b>筛选</b><span>FILTER</span>' +
-      '<span class="sp"></span><span class="nh">维度、窗口与关键词一改就重排，两侧同时生效</span></div>' +
+
+  const flagOf = (nameOrCode) => {
+    const k = String(nameOrCode || "");
+    const a3 = (S.iso || {})[k] || "";
+    let a2 = a3 ? ((S.flags || {})[a3] || "") : "";
+    if (!a2 && /^[A-Za-z]{2}$/.test(k)) a2 = k.toLowerCase();
+    if (!a2) return "";
+    return '<img class="flag fl-mini" src="assets/flags/' + a2 + '.svg" data-fb="https://flagcdn.com/w20/' +
+      a2 + '.png" alt="" width="16" height="11" loading="lazy" decoding="async">';
+  };
+
+  const pastDated = dated.filter((r) => r.ef <= day);
+  const recent30 = pastDated.filter((r) => r.ef >= shiftDay(day, -30));
+  const jurN = new Set(recent30.map((r) => r.jur)).size;
+  const nx = future[0];
+  const nxD = nx ? dayDiff(day, nx.ef) : null;
+  const nxC = nxD == null ? "#5CF2C8" : nxD <= 14 ? "#FF7A6B" : nxD <= 45 ? "#FFB458" : "#5CF2C8";
+  const n90 = future.filter((r) => dayDiff(day, r.ef) <= 90).length;
+
+  /* 18 个月窗口：过去 12 + 未来 6，用来画页首那条「施行日分布」带 */
+  const winM = [];
+  for (let i = -11; i <= 6; i += 1) winM.push(addM(curM, i));
+  const cntM = {};
+  winM.forEach((m) => { cntM[m] = 0; });
+  pastDated.concat(future).forEach((r) => { const k = r.ef.slice(0, 7); if (k in cntM) cntM[k] += 1; });
+  const mxM = Math.max(1, winM.reduce((a, m) => Math.max(a, cntM[m]), 0));
+  const bars = winM.map((m) => {
+    const n = cntM[m];
+    const isFut = m > curM;
+    return '<div class="ct-b' + (m === curM ? " now" : "") + (isFut ? " fut" : "") +
+      '" title="' + esc(m) + " · " + n + ' 条"><i style="height:' + (n ? Math.max(7, Math.round((n / mxM) * 100)) : 0) + '%"></i>' +
+      ((m === curM || isFut) && n ? "<b>" + n + "</b>" : "") + "</div>";
+  }).join("");
+
+  const kpi = (label, en, val, sub, color, bar) => '<div class="ct-k" style="--kc:' + color + '">' +
+    '<u><b>' + label + '</b><i>' + en + '</i></u>' +
+    '<div class="ct-kv">' + val + '</div>' +
+    '<div class="ct-ks">' + sub + '</div>' +
+    '<div class="ct-kb"><i style="width:' + Math.max(3, Math.min(100, Math.round(bar))) + '%"></i></div></div>';
+
+  $("#v-time").innerHTML =
+    '<div class="ent-hero ct-hero">' +
+      '<div class="ent-hero-l">' +
+        '<div class="eh-k">REGULATORY TIME · 生效日历</div>' +
+        '<h2 class="eh-t">哪一天，规则开始计分</h2>' +
+        '<p class="eh-p">规则库里每一条都有一个开始计分的日子。右上那条带子把全库施行日按月排开——青色是已经落地的、亮青是本月、琥珀是还没到期；' +
+          '下面是最近一条到期的倒计时、四张口径牌，再往下才是逐月时间线与逐日快照。管道每天跑一趟，条目一到施行日就从“待生效”翻进“生效”，六维随之重算。</p>' +
+        '<div class="ct-chips">' +
+          '<i class="ct-c">规则库 v' + esc((S.snap.meta || {}).rule_version || "—") + ' · ' + rs.length + ' 条</i>' +
+          '<i class="ct-c">数据日 ' + esc(day.replace(/-/g, ".")) + '</i>' +
+          '<i class="ct-c hi">带施行日 ' + dated.length + ' 条</i>' +
+          '<i class="ct-c">无施行日 ' + noDate + ' 条 · 按长期有效计分</i>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ent-hero-r ct-band">' +
+        '<div class="ct-band-h"><b>施行日分布</b><span>PAST 12M → NEXT 6M</span></div>' +
+        '<div class="ct-band-b">' + bars + '</div>' +
+        '<div class="ct-band-x"><span>' + esc(winM[0].replace("-", ".")) + '</span>' +
+          '<span class="now">本月 ' + esc(curM.replace("-", ".")) + '</span>' +
+          '<span>' + esc(winM[winM.length - 1].replace("-", ".")) + '</span></div>' +
+        '<div class="ct-band-l"><i class="p"></i>已生效 <b>' + pastDated.length + '</b>' +
+          '<i class="f"></i>待生效 <b>' + future.length + '</b>' +
+          '<i class="c"></i>本月 <b>' + (cntM[curM] || 0) + '</b></div>' +
+      '</div>' +
+    '</div>' +
+
+    (nx ? '<div class="ct-next" style="--nc:' + nxC + '">' +
+      '<span class="ct-next-k">下一条落地</span>' +
+      '<span class="ct-next-d">' + esc(nx.ef.slice(5).replace("-", ".")) + '</span>' +
+      '<span class="ct-next-j">' + flagOf(nx.jur) + esc(jurName(nx.jur)) + '</span>' +
+      '<span class="ct-next-t">' + esc(nx.dim) + " " + esc(DIM_SHORT[nx.dim] || "") + '</span>' +
+      '<span class="ct-next-n">' + esc(nx.name) + '</span>' +
+      '<span class="ct-next-c">剩 <b>' + nxD + '</b> 天</span></div>' : "") +
+
+    '<div class="ct-kpis">' +
+      kpi("待生效", "NOT YET", future.length, "未来 90 天到期 " + n90 + " 条", "#FFB458", pct(future.length, Math.max(1, dated.length))) +
+      kpi("近 30 天生效", "LAST 30D", recent30.length, "涉及 " + jurN + " 个法域", "#5CF2C8", pct(recent30.length, Math.max(1, dated.length))) +
+      kpi("带施行日", "DATED", dated.length, "占规则库 " + pct(dated.length, rs.length) + "%", "#7FD8FF", pct(dated.length, Math.max(1, rs.length))) +
+      kpi("无施行日", "UNDATED", noDate, "按长期有效计分", "#9C8CFF", pct(noDate, Math.max(1, rs.length))) +
+    '</div>' +
+
+    '<div class="card ct-filter" style="margin-top:12px"><div class="card-h"><b>筛选</b><span>FILTER</span>' +
+      '<span class="sp"></span><span class="nh">维度、窗口与关键词一改就重排，时间线与待生效同时生效</span></div>' +
       '<div class="tm-filter">' +
         '<div class="t-seg" id="timDim">' + ["ALL"].concat(DKEYS).map((k) =>
           '<span class="pill' + (T.dim === k ? " on" : "") + '" data-d="' + k + '">' +
@@ -3983,15 +4068,13 @@ function renderTime() {
       '<div class="card tm-main"><div class="card-h"><b>生效时间线</b><span>TIMELINE</span><span class="sp"></span>' +
         '<span class="nh" id="timMeta"></span></div>' +
         '<div class="cal-months tm-months" id="timMonths"></div></div>' +
-      '<div class="tm-col"><div class="card tm-side"><div class="card-h"><b>待生效</b><span>NOT YET IN FORCE</span><span class="sp"></span>' +
+      '<div class="tm-col"><div class="card tm-side"><div class="card-h"><b>待生效</b><span>NOT YET IN FORCE</span>' +
+        '<span class="sp"></span>' + (nx ? '<span class="ct-hot">最近到期 ' + esc(nx.ef.slice(5).replace("-", ".")) + '</span>' : "") +
         '<span class="nh" id="timFutMeta"></span></div>' +
-        '<div class="tm-fut" id="timFut"></div></div>' +
-      '<div class="card tm-side" style="margin-top:10px"><div class="card-h"><b>近 30 天已生效</b><span>LAST 30 DAYS</span>' +
-        '<span class="sp"></span><span class="nh" id="timRecentMeta"></span></div>' +
-        '<div class="tm-fut" id="timRecent"></div></div></div>' +
+        '<div class="tm-fut ct-fut" id="timFut"></div></div></div>' +
     '</div>' +
 
-    '<div class="tm-grid" style="margin-top:10px">' +
+    '<div class="tm-grid tm-grid-b">' +
       '<div class="card"><div class="card-h"><b>全球综合分 · 按日快照</b><span>SNAPSHOT SERIES</span><span class="sp"></span>' +
         '<span class="nh">' + (histP.length ? histP.length + " 个快照日" : "序列待积累") + '</span></div>' +
         timeCurve(gSer, "#3FD9B0") +
@@ -4004,8 +4087,8 @@ function renderTime() {
         "</tbody></table>" +
         '<div class="note" style="margin-top:8px">历史快照按日期一份存于 data/snapshot/。深度不足时只列真实快照，不做两点连线冒充长期趋势。</div></div>' +
 
-      '<div class="card"><div class="card-h"><b>分维走势与敏感性</b><span>BY DIMENSION</span><span class="sp"></span>' +
-        '<span class="nh">单维加权后排序是否翻位</span></div>' +
+      '<div class="card"><div class="card-h"><b>分维走势</b><span>BY DIMENSION</span><span class="sp"></span>' +
+        '<span class="nh">六维各自的全球均值与极值</span></div>' +
         '<table class="tb"><thead><tr><th>维</th><th>名称</th><th>权重</th><th>全球均值</th><th>最高</th><th>最低</th></tr></thead><tbody>' +
         DKEYS.map((k) => {
           const vs = S.snap.countries.filter((c) => c.dims[k] != null).sort((a, b) => b.dims[k] - a.dims[k]);
@@ -4014,8 +4097,13 @@ function renderTime() {
             "</td><td class='mono'>" + S.cfg.weights[k].toFixed(2) + "</td><td class='mono'>" + num(avg) +
             "</td><td>" + (vs[0] ? esc(vs[0].country) + " " + num(vs[0].dims[k]) : "—") +
             "</td><td>" + (vs.length ? esc(vs[vs.length - 1].country) + " " + num(vs[vs.length - 1].dims[k]) : "—") + "</td></tr>";
-        }).join("") + "</tbody></table></div>" +
+        }).join("") + "</tbody></table>" +
+        '<div class="note">权重取自 data/scoring_config.json（v' + esc((S.cfg || {}).version || "1.27") +
+        '"）的六维配置；均值与极值只统计已评分国别，未评分不入榜。</div></div>' +
     '</div>' +
+    '<div class="card" style="margin-top:10px"><div class="card-h"><b>近 30 天已生效</b><span>LAST 30 DAYS</span>' +
+      '<span class="sp"></span><span class="nh" id="timRecentMeta"></span></div>' +
+      '<div class="ct-recent" id="timRecent"></div></div>' +
     '<div class="card" style="margin-top:10px"><div class="card-h"><b>敏感性</b><span>SENSITIVITY</span><span class="sp"></span>' +
       '<span class="nh">逐次把某一维权重上调三成、其余按比例缩减后重算，看结论会不会翻</span></div>' +
       '<div class="tm-sens" id="timSens"></div></div>';
@@ -4042,23 +4130,49 @@ function renderTime() {
       r.name.toLowerCase().indexOf(T.q.trim().toLowerCase()) >= 0 ||
       countryOfJur(r.jur).toLowerCase().indexOf(T.q.trim().toLowerCase()) >= 0);
 
-  const rowHTML = (r, withDay) =>
-    '<div class="cal-it"><span class="cal-d">' + (withDay ? r.ef.slice(8) : r.ef.slice(5).replace("-", ".")) + "</span>" +
-    '<span class="cal-j">' + esc(countryOfJur(r.jur) || r.jur) + "</span>" +
-    '<span class="cal-dm">' + esc(r.dim) + "</span>" +
-    '<span class="cal-n"><b>' + esc(r.name) + "</b><u>" + esc(r.basis) + "</u></span>" +
-    '<span class="cal-s" style="color:' + bandColor(bandOf(r.sev)) + '">' + (r.sev == null ? "—" : r.sev) + "</span></div>";
+  const rowHTML = (r, mode) => {
+    const jur = jurName(r.jur);
+    const nm = (jur && r.name.indexOf(jur) === 0)
+      ? r.name.slice(jur.length).replace(/^\s*[·・∙]\s*/, "")
+      : r.name;
+    const dd = dayDiff(day, r.ef);
+    if (mode === "recent") {
+      const back = Math.abs(dd);
+      return '<div class="ct-mini">' +
+        '<span class="cm-h"><span class="cm-d"><b>' + esc(r.ef.slice(8)) + '</b><u>' + esc(r.ef.slice(5, 7)) + ' 月</u></span>' +
+        '<span class="cm-a">' + (back === 0 ? "今日生效" : back + " 天前") + '</span></span>' +
+        '<span class="cm-t">' + esc(nm) + '</span>' +
+        '<span class="cm-m">' + flagOf(r.jur) + esc(jur) + '<i>' + esc(r.dim) + '</i></span></div>';
+    }
+    let cd = "";
+    if (mode === "future" && dd > 0) {
+      const c = dd <= 14 ? "#FF7A6B" : dd <= 45 ? "#FFB458" : "#5CF2C8";
+      cd = '<span class="ct-cd" style="--cc:' + c + '"><b>' + dd + '</b><u>天后</u></span>';
+    } else if (mode === "recent") {
+      const back = Math.abs(dd);
+      cd = '<span class="ct-cd" style="--cc:#7CFDE6"><b>' + (back === 0 ? "今" : back) + '</b><u>' +
+        (back === 0 ? "日" : "日前") + '</u></span>';
+    }
+    return '<div class="ct-row' + (mode === "future" ? " fut" : "") + '">' +
+      '<span class="ct-rd"><b>' + esc(r.ef.slice(8)) + '</b><u>' + esc(r.ef.slice(5, 7)) + ' 月</u></span>' +
+      '<span class="ct-rf">' + flagOf(r.jur) + '</span>' +
+      '<span class="ct-rj">' + esc(jur) + '</span>' +
+      '<span class="ct-rt" style="--tc:' + bandColor(bandOf(r.sev)) + '">' + esc(r.dim) + '</span>' +
+      '<span class="ct-rn"><b>' + esc(nm) + '</b><u>' + esc(r.basis) + '</u></span>' +
+      cd +
+      '<span class="ct-rs" style="--sc:' + bandColor(bandOf(r.sev)) + '">' + (r.sev == null ? "—" : r.sev) + '</span></div>';
+  };
 
   function paintTime() {
     const futList = future.filter(pass);
-    mountStream($("#timFut"), futList, (r) => rowHTML(r, false), {
+    mountStream($("#timFut"), futList, (r) => rowHTML(r, "future"), {
       step: 20, meta: "#timFutMeta",
       empty: '<div class="empty">规则库目前没有落在当前筛选里的未施行条目。</div>'
     });
     if (!$("#timFutMeta").textContent) $("#timFutMeta").textContent = futList.length + " 条";
 
     const recent = dated.filter((r) => r.ef <= day && r.ef >= shiftDay(day, -30) && pass(r));
-    mountStream($("#timRecent"), recent, (r) => rowHTML(r, false), {
+    mountStream($("#timRecent"), recent, (r) => rowHTML(r, "recent"), {
       step: 20, meta: "#timRecentMeta",
       empty: '<div class="empty">近 30 天没有新施行的条目。</div>'
     });
@@ -4069,8 +4183,12 @@ function renderTime() {
     list.forEach((r) => { (byMonth[r.ef.slice(0, 7)] = byMonth[r.ef.slice(0, 7)] || []).push(r); });
     const months = Object.keys(byMonth).sort().reverse();
     $("#timMeta").textContent = list.length + " 条 · " + months.length + " 个月";
-    const block = (m) => '<div class="cal-m"><div class="cal-mh"><b>' + m.replace("-", " 年 ") + " 月</b>" +
-      "<u>" + byMonth[m].length + " 条</u></div>" + byMonth[m].map((r) => rowHTML(r, true)).join("") + "</div>";
+    const maxN = months.reduce((a, m) => Math.max(a, byMonth[m].length), 1);
+    const block = (m) => '<div class="cal-m ct-month">' +
+      '<div class="ct-mh"><b>' + esc(m.slice(0, 4)) + '</b><u>' + Number(m.slice(5, 7)) + ' 月</u>' +
+      '<span class="ct-mbar"><i style="width:' + Math.round((byMonth[m].length / maxN) * 100) + '%"></i></span>' +
+      '<em>' + byMonth[m].length + ' 条</em></div>' +
+      byMonth[m].map((r) => rowHTML(r, "past")).join("") + '</div>';
     mountStream($("#timMonths"), months, block, { step: 4, empty: '<div class="empty">这个窗口里没有已生效条目，换个维度或把窗口放宽。</div>' });
   }
 
