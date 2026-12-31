@@ -1352,12 +1352,13 @@
   };
 
   /* ── 切换按钮 ──────────────────────────────────────────────────────────
-     平面 / 3D 两段式胶囊：滑块弹簧式滑过去，3D 那侧一颗青点常亮呼吸；
-     首次进页时整枚控件做两下轻微放大 + 外发光，明确告诉用户这里能点。
+     平面 / 3D 两段式胶囊：滑块弹簧式滑过去，3D 那侧一颗青点常亮呼吸。
+     首次进页不再整枚放大（旧版 attn 会 scale 两下，页面重画时又被重新挂上，
+     看着就是「突然变大一下」并拖慢合成），提示只走地图页那圈绕边流光。
      键盘也能用（Tab 到胶囊上按回车切换）。 */
   function buildToggle(ctrl) {
     const el = document.createElement("div");
-    el.className = "g3-tog attn";
+    el.className = "g3-tog";
     el.setAttribute("role", "tablist");
     el.setAttribute("aria-label", "地图视图切换");
     el.innerHTML =
@@ -1398,7 +1399,6 @@
     });
 
     requestAnimationFrame(layout);
-    setTimeout(() => el.classList.remove("attn"), 3600);
     ctrl.toggle = el;
     ctrl.setMode = set;
     return el;

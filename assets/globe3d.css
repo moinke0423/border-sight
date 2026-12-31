@@ -71,21 +71,19 @@
   border-radius: 50%;
   background: #8CF3DC;
   vertical-align: 1px;
+  /* 光晕改成静态，只让透明度呼吸：每帧只合成、不重绘阴影 */
+  box-shadow: 0 0 7px rgba(140, 243, 220, .78);
   animation: g3-breathe 2.6s ease-in-out infinite;
 }
 
 @keyframes g3-breathe {
-  0%, 100% { opacity: .5; box-shadow: 0 0 4px rgba(140, 243, 220, .45); }
-  50% { opacity: 1; box-shadow: 0 0 9px rgba(140, 243, 220, .95); }
+  0%, 100% { opacity: .5; }
+  50% { opacity: 1; }
 }
 
-/* 首次进页：整枚控件两下轻微放大 + 外发光，明确告诉用户这里能点 */
-.g3-tog.attn { animation: g3-attn 1.7s ease-in-out 2; }
-@keyframes g3-attn {
-  0%, 100% { transform: scale(1); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 0 0 0 rgba(63, 217, 176, 0); }
-  32% { transform: scale(1.035); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 0 0 3px rgba(63, 217, 176, .14), 0 0 16px rgba(63, 217, 176, .30); }
-  64% { transform: scale(1.008); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px rgba(63, 217, 176, .10); }
-}
+/* 首次进页不再做「整枚放大 + 外发光」：那圈缩放动画在页面重画时会被重新挂上，
+   表现出来就是按钮忽大忽小地跳，且每帧都要重算三层 box-shadow，是这枚控件最贵的一笔。
+   现在只在 .g3-map 那一枚上跑绕边流光（见下方 g3run），静态时按钮完全不动。 */
 
 /* ── 球面舞台：叠在平面地图之上，同一块画框 ──
    底色不再是一层渐变到底（那样静看像块暗玻璃），改成分四层，全部压在球体之下：
@@ -327,10 +325,12 @@
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-  filter: drop-shadow(0 0 5px rgba(255, 255, 255, .55));
-  animation: g3run 2.7s linear infinite;
+  /* 不再挂 filter: drop-shadow——那层 5px 模糊每帧都要重算，是这枚环最卡的一处；
+     亮度改由渐变自身的白点 + 下方静态外发光承担，肉眼看不出差别 */
+  animation: g3run 3.4s linear infinite;
   pointer-events: none;
 }
+.g3-tog.g3-map { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 1px 8px rgba(0, 0, 0, .30), 0 0 9px -2px rgba(255, 255, 255, .22); }
 @keyframes g3run { to { --g3run: 360deg; } }
 @media (prefers-reduced-motion: reduce) {
   .g3-tog.g3-map::after { animation: none; opacity: .55; }
@@ -517,7 +517,7 @@
 
 /* 尊重系统「减少动态效果」：入场、呼吸、提示动画全部停掉，只留静态色 */
 @media (prefers-reduced-motion: reduce) {
-  .g3-stage.in, .g3-tog.attn, .g3-dot, .g3-thumb { animation: none !important; transition: none !important; }
+  .g3-stage.in, .g3-dot, .g3-thumb { animation: none !important; transition: none !important; }
   .g3-tr > i { transition: none !important; }
   .g3-fi { transition: none !important; }
 }
