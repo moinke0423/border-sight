@@ -1175,7 +1175,7 @@ function frStrip(frw) {
 /* 产品安全召回线索：只做展示，明写「未计入算分」 */
 function recStrip(rec) {
   if (!rec || !rec.items || !rec.items.length) return "";
-  const cut = rec.items.slice(0, 3);
+  const cut = rec.items.slice(0, 1);
   const more = (rec.count || rec.items.length) - cut.length;
   const short = (s) => String(s || "").replace(/Recalls? /g, "").replace(/ Due to Risk.*$/, "")
     .replace(/^Expands Recall of /, "").slice(0, 42);
