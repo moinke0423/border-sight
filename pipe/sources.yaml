@@ -101,7 +101,8 @@ sources:
     name: 印度对外贸易总局 政策通告
     kind: 法规原文
     ext: html
-    url: https://www.dgft.gov.in/CP/
+    url: https://www.dgft.gov.in/CP/?opt=notification
+    url_alt: https://www.dgft.gov.in/CP/
     frequency: daily
     jur: IN
     license: 印度政府公开信息
@@ -110,7 +111,8 @@ sources:
     name: 德国联邦法律公报
     kind: 法规原文
     ext: html
-    url: https://www.recht.bund.de/
+    url: https://www.bgbl.de/
+    url_alt: https://www.gesetze-im-internet.de/
     ua: plain
     frequency: daily
     jur: DE

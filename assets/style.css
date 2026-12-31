@@ -4682,3 +4682,36 @@ html, body { background-attachment: scroll; }
   border: 1px solid rgba(124, 253, 230, .28); border-radius: 5px; padding: 0 4px; margin-left: 5px; white-space: nowrap; }
 #v-methoddata .rule-tb .md2-basis { font-size: 9.5px; line-height: 1.6; color: rgba(196, 224, 218, .82);
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+
+/* ═══════════ v5.176 顶栏窄屏不被切字 ═══════════ */
+@media (max-width: 1440px) {
+  .top { gap: 12px; padding: 0 16px 0 20px; }
+  .top-page { min-width: 0; }
+}
+@media (max-width: 1360px) {
+  .top-brand .sub { display: none; }
+  .top-brand .en { letter-spacing: 4.2px; }
+}
+@media (max-width: 1260px) {
+  .top-brand b { font-size: 18.5px; letter-spacing: 2.4px; }
+  .top-brand .en { font-size: 12px; letter-spacing: 3px; }
+  .top-brand em { font-size: 11.5px; padding: 3px 8px; }
+  .top-page span { display: none; }
+  .top-meta { font-size: 10px; gap: 6px; }
+}
+@media (max-width: 1120px) {
+  .top-brand em, .top-brand u { display: none; }
+  .top-brand b { letter-spacing: 1.6px; }
+  .top-meta .top-src { display: none; }
+}
+
+
+/* v5.176 窄屏顶栏：先让「已评分 / 源正常」两段让位，主标题不再被两侧挤压切字 */
+@media (max-width: 1260px) {
+  #topTime .top-src { display: none; }
+  .top-brand { justify-content: flex-start; padding-left: 4px; }
+}
+@media (max-width: 1120px) {
+  #topTime { display: none; }
+}

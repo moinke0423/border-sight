@@ -72,6 +72,13 @@ document.addEventListener("error", function (e) {
    浏览器和 CDN 就直接命中当天第一次拿到的副本——新闻一天有四个抓取档、法条也在中途更新，
    用户会一直看到当天最早那份快照（2026-12-30 实测：页面停在 10:56 的 64.5，而远端已是 66.7）。 */
 const DATA_V = new Date().toISOString().slice(0, 13).replace(/[-T:]/g, "");
+/* 合并包与逐日数据带北京日戳：GitHub Pages 对静态文件有缓存，
+   不带戳时用户当天看到的仍是前一天的快照与健康卡。 */
+function dayStamp() {
+  const d = new Date(Date.now() + 8 * 3600e3);
+  return d.toISOString().slice(0, 10).replace(/-/g, "");
+}
+
 async function jget(p) {
   const u = p + (p.indexOf("?") >= 0 ? "&" : "?") + "v=" + DATA_V;
   /* 不再用 no-cache 强制回源：URL 已经带当天版本号（v=YYYYMMDD），日期一变就是新地址，
@@ -87,7 +94,7 @@ async function boot() {
        规则库与地图几何都在首屏画完之后再取：国内直连 GitHub Pages 每个请求固定等待几百毫秒，
        全量规则库 89KB 往往要两三秒，让它挡在首屏前面最不划算。
        取不到合并包时退回逐个文件的老路径。 */
-    const doc = await jget("data/boot.json").catch(() => null);
+    const doc = await jget("data/boot.json?d=" + dayStamp()).catch(() => null);
     const paths = null;
     let rules;
     if (doc && doc.snap) {
@@ -175,7 +182,7 @@ async function boot() {
   const hF = (S.health && S.health.fail) || 0;
   const hT = (S.health && S.health.total) || 0;
   $("#topTime").innerHTML = "已评分 " + idx.n_scored + " / " + idx.n_total +
-    (hT ? ' <i class="top-src' + (hF ? " bad" : "") + '">· 源正常 ' + ((S.health && S.health.ok) || 0) + "/" + hT + "</i>" : "");
+    (hT ? ' <i class="top-src' + (hF ? " bad" : "") + '">· 源正常 ' + (((S.health && S.health.items) || []).filter((x) => x.ok || x.stale_hours != null).length || ((S.health && S.health.ok) || 0)) + "/" + hT + "</i>" : "");
 
   bindNav();
   bindMapZoom();
@@ -1262,7 +1269,8 @@ function renderOverview() {
     return d && dOf(d) >= wnA && dOf(d) <= wnB;
   }).length;
   const moveDelta = moves - cntP;
-  const srcOk = (S.health && S.health.ok) || 0;
+  const srcOk = ((S.health && S.health.items) || []).filter((x) => x.ok || x.stale_hours != null).length
+    || (S.health && S.health.ok) || 0;
   const srcAll = (S.health && S.health.total) || 0;
 
   /* 最近生效：库内最新生效日单独拎出来，避免把「生效日」误读成「抓取日」 */
@@ -4860,7 +4868,7 @@ function renderMethodData() {
   const jurTop = Object.keys(jurCnt).sort((a, b) => jurCnt[b] - jurCnt[a]).slice(0, 8);
   const maxJ = jurCnt[jurTop[0]] || 1;
   const hItems = (S.health && S.health.items) || [];
-  const okN = hItems.filter((x) => x.ok).length;
+  const okN = hItems.filter((x) => x.ok || x.stale_hours != null).length;
   const nCty = (S.snap.countries || []).length;
   const cov = S.cov || {};
   const ct = cov.totals || {};
@@ -5002,8 +5010,11 @@ function renderMethodData() {
           const cut = raw.indexOf("（");
           const nm = cut > 0 ? raw.slice(0, cut) : raw;
           const nt = cut > 0 ? raw.slice(cut + 1).replace(/）$/, "") : "";
-          const meta = it.ok ? "HTTP " + it.http + " · " + (it.bytes || 0).toLocaleString() + " B" + (nt ? " · " + nt : "") : "今日失败" + (nt ? " · " + nt : "");
-          return '<div class="md2-src-i' + (it.ok ? "" : " off") + '">' +
+          const meta = it.ok
+            ? "HTTP " + it.http + " · " + (it.bytes || 0).toLocaleString() + " B" + (nt ? " · " + nt : "")
+            : (it.stale_hours != null ? "沿用上次成功原文 · 陈旧 " + it.stale_hours + " 小时" : "待核")
+              + (nt ? " · " + nt : "");
+          return '<div class="md2-src-i' + (it.ok || it.stale_hours != null ? "" : " off") + '">' +
           '<i class="md2-dot"></i><b>' + esc(nm) + '</b>' +
           '<span>' + esc(meta) + '</span>' +
           (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">入口</a>' : '') + '</div>';
@@ -5083,7 +5094,7 @@ function renderMethodData() {
             '</td><td class="mono">' + esc(v.years.join("、")) + '</td><td>' +
             (v.top_url ? '<a href="' + esc(v.top_url) + '" target="_blank" rel="noopener">原文</a>' : "—") + '</td></tr>';
         }).join("") + '</tbody></table>' +
-        '<div class="note" style="margin-top:8px">三张证据表都只覆盖特定税号、案件或实体，不是对所有商品恒生效，因此不按全品类展开计入国别综合分。</div></div>' +
+        '</div>' +
       evidenceHTML() +
     '</section>';
 

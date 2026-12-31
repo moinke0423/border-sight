@@ -96,7 +96,8 @@ def last_ok(sid, skip_day=None):
 def fetch_one(src, day, day_dir):
     sid = src["id"]
     ext = src.get("ext", "html")
-    url = src["url"]
+    urls = [src["url"]] + ([src["url_alt"]] if src.get("url_alt") else [])
+    url = urls[0]
     body_path = day_dir / ("%s.%s" % (sid, ext))
     prev_day, prev = last_ok(sid, skip_day=day)
 
@@ -113,7 +114,8 @@ def fetch_one(src, day, day_dir):
 
     started = now()
     err = ""
-    for attempt in range(RETRY):
+    tries = [(u, a) for u in urls for a in range(RETRY if u == urls[0] else 1)]
+    for attempt, (url, sub) in enumerate(tries):
         try:
             r = requests.get(url, headers=headers, timeout=TIMEOUT, stream=True, allow_redirects=True)
             if r.status_code == 304 and prev and prev_day:
@@ -147,13 +149,13 @@ def fetch_one(src, day, day_dir):
                 "bytes": len(body), "sha256": sha256_bytes(body),
                 "etag": r.headers.get("ETag"), "last_modified": r.headers.get("Last-Modified"),
                 "reused": False, "stale_hours": 0, "prev_day": prev_day,
-                "attempts": attempt + 1, "note": "",
+                "attempts": attempt + 1, "note": ("" if url == urls[0] else "备用入口"),
             }
             return body_path, meta
         except Exception as e:
             err = "%s: %s" % (type(e).__name__, str(e)[:120])
-            if attempt < RETRY - 1:
-                time.sleep(2 * (2 ** attempt))
+            if sub < (RETRY - 1) and url == urls[0]:
+                time.sleep(2 * (2 ** sub))
 
     # 全失败
     stale = None
