@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T09:29:57+0800",
+ "generated_at": "2026-12-31T10:11:58+0800",
  "count": 347,
  "items": [
   {
@@ -1054,13 +1054,6 @@
   },
   {
    "day": "2026-12-31",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27418",
-   "title": "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesione",
-   "reason": "no_dim:未检出六维证据"
-  },
-  {
-   "day": "2026-12-31",
    "src": "TR_RESMI",
    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-1.pdf",
    "title": "–– Türkiye Cumhuriyeti Adına 14 Aralık 2026 Tarihinde Ankara'da İmzalanan Ekli Türkiye Cumhuriyeti Hükümeti ve Avrupa Komisyonu Arasında Türkiye İçin 2025-2027 Çok Yıllı Programına Yönelik IPA III Finansman Anlaşmasının ",
@@ -1499,6 +1492,13 @@
    "url": "https://publications.europa.eu/resource/celex/02012R0965-20261203",
    "title": "Commission Regulation (EU) No 965/2012 of 5 October 2012 laying down technical requirements and administrative procedures related to air operations pursuant to Regulation (EC) No 216/2008 of the European Parliament and o",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27418",
+   "title": "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesione",
+   "reason": "no_dim:未检出六维证据"
   },
   {
    "day": "2026-12-31",
