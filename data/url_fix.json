@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-31T01:15:21+0000",
+ "probed_at": "2026-12-31T01:31:01+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1494,14 +1494,32 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.cbm.gov.mm"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2015-1762": {
+   "url": "https://cn.bing.com/search?q=%E8%A5%BF%E7%8F%AD%E7%89%99WEEE%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0%20RII-AEE",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.boe.es"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2008-2387": {
+   "url": "https://cn.bing.com/search?q=%E8%A5%BF%E7%8F%AD%E7%89%99%E7%94%B5%E6%B1%A0%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0%20RII-PyA",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.boe.es"
+  },
+  "https://www.boe.es/buscar/act.php?id=BOE-A-2022-22690": {
+   "url": "https://cn.bing.com/search?q=%E8%A5%BF%E7%8F%AD%E7%89%99%E5%8C%85%E8%A3%85%E7%94%9F%E4%BA%A7%E8%80%85%E7%99%BB%E8%AE%B0%20RPP",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.boe.es"
   }
  },
  "stats": {
   "total_urls": 614,
-  "bad": 249,
+  "bad": 252,
   "eping": 1,
-  "other": 248,
-  "official": 143
+  "other": 251,
+  "official": 0
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
 }
