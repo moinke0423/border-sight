@@ -1,0 +1,51 @@
+{
+ "day": "2026-12-31",
+ "fetched_at": "2026-12-31T10:28:40+0800",
+ "window_from": "2026-12-01",
+ "source": "美国消费品安全委员会（CPSC）召回接口",
+ "note": "近 30 天、与 3C 相关的召回；未计入算分",
+ "count": 4,
+ "new_today": 0,
+ "items": [
+  {
+   "rid": "11110",
+   "date": "2026-12-17",
+   "manufacturer": "",
+   "product": "",
+   "hazard": "",
+   "hazard_cn": "电池误吞",
+   "title": "Arbor Scientific Recalls Digital Timers and Calipers Due to Risk of Serious Injury or Death from Battery Ingestion; Violate Mandatory Standard for Consumer Prod",
+   "url": "https://www.cpsc.gov/Recalls/2027/Arbor-Scientific-Recalls-Digital-Timers-and-Calipers-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Mandatory-Standard-for-Consumer-Products-with-Button-Cell-Batteries"
+  },
+  {
+   "rid": "11102",
+   "date": "2026-12-17",
+   "manufacturer": "",
+   "product": "",
+   "hazard": "",
+   "hazard_cn": "起火与烧伤",
+   "title": "CLAM Outdoors Recalls Rechargeable Hand Warmers Due to Risk of Serious Injury or Death from Fire and Burn Hazards",
+   "url": "https://www.cpsc.gov/Recalls/2027/CLAM-Outdoors-Recalls-Rechargeable-Hand-Warmers-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-and-Burn-Hazards"
+  },
+  {
+   "rid": "11105",
+   "date": "2026-12-17",
+   "manufacturer": "{'Name': 'Guangzhou Lichengbei Battery Technology Co., Ltd., dba LiCB, of China'",
+   "product": "",
+   "hazard": "",
+   "hazard_cn": "电池误吞",
+   "title": "LiCB Expands Recall of Button Cell and Coin Batteries Due to Risk of Serious Injury or Death from Battery Ingestion; Violate Federal Statute for Child-Resistant",
+   "url": "https://www.cpsc.gov/Recalls/2027/LiCB-Expands-Recall-of-Button-Cell-and-Coin-Batteries-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Federal-Statute-for-Child-Resistant-Packaging-of-Button-Cell-and-Coin-Batteries"
+  },
+  {
+   "rid": "11114",
+   "date": "2026-12-17",
+   "manufacturer": "",
+   "product": "",
+   "hazard": "",
+   "hazard_cn": "电池误吞",
+   "title": "There For You Recalls Light-Up Party Banners Due to Risk of Serious Injury or Death from Battery Ingestion; Violate Mandatory Standard for Consumer Products wit",
+   "url": "https://www.cpsc.gov/Recalls/2027/There-For-You-Recalls-Light-Up-Party-Banners-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Mandatory-Standard-for-Consumer-Products-with-Coin-Batteries"
+  }
+ ]
+}

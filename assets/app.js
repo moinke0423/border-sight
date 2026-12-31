@@ -157,7 +157,7 @@ async function boot() {
   /* 首屏只等上面这一批：快照、地图几何、规则库、健康与历史。
      命中明细（snap_hits，约 1.5MB）连同覆盖表、证据表、指标明细、跨源规则一起放后台取：
      地图和 KPI 先出来，用户点进详情页之前通常已经就位。 */
-  S.cov = null; S.eping = null; S.fed = null; S.frw = null; S.hitsReady = false;
+  S.cov = null; S.eping = null; S.fed = null; S.frw = null; S.rec = null; S.hitsReady = false;
   S.orig = {}; S.indMeta = {}; S.indVal = {}; S.measures = {}; S.evidence = null; S.flags = {};
   /* 首屏画完再补其余数据；idle 与定时器双保险，哪个先到用哪个（只跑一次） */
   setTimeout(loadExtras, 900);
@@ -251,12 +251,13 @@ async function loadExtras() {
   if (EXTRAS_ONCE) return;
   EXTRAS_ONCE = true;
   try {
-    const [ind, meas, evd, flg, frw, orig, cov, eping, fed] = await Promise.all([
+    const [ind, meas, evd, flg, frw, rec, orig, cov, eping, fed] = await Promise.all([
       jget("data/indicators.json").catch(() => null),
       jget("data/measures_index.json").catch(() => null),
       jget("data/evidence.json").catch(() => null),
       jget("data/flag_map.json").catch(() => null),
       jget("data/fr_watch.json").catch(() => null),
+      jget("data/recall_watch.json").catch(() => null),
       jget("data/rules_orig.json").catch(() => null),
       jget("data/coverage.json").catch(() => null),
       jget("data/eping_rules.json").catch(() => null),
@@ -273,6 +274,8 @@ async function loadExtras() {
        否则同一部法规会出现「通报 D1」与「公报 D2」两条，看上去像重复记录。 */
     mergeAutoRules();
     S.frw = frw || null;
+    /* CPSC 召回（近 30 天、3C 相关）：只作执法线索展示，不进规则库、不改分。 */
+    S.rec = rec || null;
     S.orig = orig || {};
     S.indMeta = (ind && ind.indicators) || {};
     S.indVal = (ind && ind.values) || {};
@@ -327,6 +330,12 @@ function reflowExtras() {
 
     reflowTimeline();
     patchMovesCard();
+    /* 召回线索随补数一起到；首屏画的是骨架，这里把条带补进时间线末尾 */
+    const side = document.querySelector(".ov-side .card");
+    if (side && !side.querySelector(".rec-strip")) {
+      const tl = side.querySelector(".tl");
+      if (tl) tl.insertAdjacentHTML("afterend", recStrip(S.rec));
+    }
     refreshMapLabels();
   } else {
     const keep = p === "country" ? curCty : null;
@@ -1163,6 +1172,22 @@ function frStrip(frw) {
     (more > 0 ? '<div class="fr-more">另有 ' + more + " 条，见数据页证据表</div>" : "") + "</div>";
 }
 
+/* 产品安全召回线索：只做展示，明写「未计入算分」 */
+function recStrip(rec) {
+  if (!rec || !rec.items || !rec.items.length) return "";
+  const cut = rec.items.slice(0, 3);
+  const more = (rec.count || rec.items.length) - cut.length;
+  const short = (s) => String(s || "").replace(/Recalls? /g, "").replace(/ Due to Risk.*$/, "")
+    .replace(/^Expands Recall of /, "").slice(0, 42);
+  return '<div class="fr-strip rec-strip"><div class="fr-h"><span class="fr-tag">CPSC 召回</span><b>' +
+    "近 30 天与 3C 相关 " + (rec.count || rec.items.length) + ' 条</b><u>未计入算分</u></div>' +
+    cut.map((it) => '<a class="fr-i" href="' + esc(it.url) + '" target="_blank" rel="noopener"><time>' +
+      esc(String(it.date || "").slice(5).replace("-", ".")) + "</time><p>" + esc(short(it.title)) + "</p><em>" +
+      esc(it.hazard_cn || "安全风险") + (it.product ? " · " + esc(String(it.product).slice(0, 24)) : "") +
+      "</em></a>").join("") +
+    (more > 0 ? '<div class="fr-more">另有 ' + more + " 条，见数据页证据表</div>" : "") + "</div>";
+}
+
 function renderOverview() {
   const s = S.snap, idx = s.index;
   /* 命中条目：母国规则在每个国家或地区都挂一次，统计时只计一次，避免把 13 条重复 190 次 */
@@ -1337,6 +1362,7 @@ function renderOverview() {
         '<span class="eff-hint">点击跳转原文</span></div>' +
         effMeta(cnt, chg, moves) +
         '<div class="tl" id="effList"></div>' +
+        recStrip(S.rec) +
       '</div>' +
     "</div>";
 
