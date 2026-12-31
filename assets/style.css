@@ -4109,3 +4109,21 @@ html, body { background-attachment: scroll; }
       提升成独立合成层后不再随内容重画：企业页滚动 p50 33→16.7ms、掉帧 49→2。
       像素完全一样，只是把这层缓存起来。 */
 .app::before { will-change: opacity; }
+/* ═════════ v5.170 · 企业页②出口国家或地区：一行放 6 个 ═════════
+   之前 v5.163 为了「块大一点」改成一行 4 个，结果每行只占掉卡片的 3/4，右边空一条；
+   这里恢复成 6 列，同时把块高/字号留在比 v5.162 更舒服的档位（46px 行高、11.5px 国名）。
+   行高与 max-height 取整行：46×5 + 6×4 = 254，正好 5 整行，底部不会切半行。 */
+#v-enterprise .mk-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 46px; gap: 6px; max-height: 254px; padding-right: 4px;
+}
+#v-enterprise .mk-t { padding: 0 9px; border-radius: 9px; }
+#v-enterprise .mk-th { gap: 6px; }
+#v-enterprise .mk-f { width: 17px; height: 17px; }
+#v-enterprise .mk-n { font-size: 12px; }
+#v-enterprise .mk-ck { font-size: 10px; }
+#v-enterprise .mk-v { font-size: 11.5px; padding-left: 23px; letter-spacing: 0; }
+/* 中屏收到 5 列（左栏被右栏挤压时不至于挤成一条），≤1180 变单栏后回到 6 列 */
+@media (max-width: 1300px) { #v-enterprise .mk-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 1180px) { #v-enterprise .mk-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 900px) { #v-enterprise .mk-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
