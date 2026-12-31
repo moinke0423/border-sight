@@ -2720,6 +2720,12 @@ function renderEnterprise() {
     setTimeout(() => nx.classList.remove("fold-new"), 1600);
   }
   const WL_T = { none: "无射频", bt: "蓝牙单模", dual: "蓝牙＋WiFi 双模" };
+  /* 术语悬停解释（v5.165 补回）：认证名 → 术语库 key，命中即做成带下划线的 gl 词条 */
+  const CERT_TERM = { "FCC ID": "FCC ID / Part 15", "CE-RED": "CE / CE-RED", "CE": "CE / CE-RED",
+    "CCC": "CCC 认证", "UN38.3": "UN38.3", "UKCA": "UKCA", "DoE VI": "能效 DoE VI / ErP", "ErP": "能效 DoE VI / ErP" };
+  const certHTML = (list) => (list && list.length
+    ? list.map((c) => (CERT_TERM[c] ? gl(CERT_TERM[c], c) : esc(c))).join(" / ")
+    : "待核");
   const SH_T = { fob: "整柜 FOB", ddp: "整柜 DDP", mail: "小包直邮" };
   function attrSummary() {
     const A = E.attrs || {};
@@ -2846,25 +2852,24 @@ function renderEnterprise() {
           '<em id="entFold4">' + attrSummary() + '</em><i class="fold-ic">▾</i></summary>' +
         '<div class="at-wrap">' +
           '<div class="at-l">' +
-            '<div class="at-r"><label for="atWh">电池容量（Wh）</label>' +
+            '<div class="at-r"><label for="atWh">' + gl("UN38.3", "电池容量（Wh）") + '</label>' +
               '<input type="number" class="at-in" id="atWh" min="0" max="2000" step="1" value="' + Number((E.attrs || {}).wh || 0) + '">' +
               '<u>&gt;100Wh 取不利档 ΔD4 +6</u></div>' +
             '<div class="at-r"><label>无线制式</label><div class="at-seg" id="atWL">' +
               [["none", "无射频"], ["bt", "蓝牙单模"], ["dual", "蓝牙＋WiFi 双模"]].map((x) =>
                 '<span class="pill' + (((E.attrs || {}).wireless || "none") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
               '</div><u>双模取不利档 ΔD1 +3</u></div>' +
-            '<div class="at-r"><label>含加密模块</label><div class="at-seg" id="atCR">' +
+            '<div class="at-r"><label>' + gl("ECCN 编码", "含加密模块") + '</label><div class="at-seg" id="atCR">' +
               [["no", "否"], ["yes", "是（含加密算法）"]].map((x) =>
                 '<span class="pill' + (((E.attrs || {}).crypto || "no") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
               '</div><u>是取不利档 ΔD3 +6</u></div>' +
-            '<div class="at-r"><label for="atUS">美国原产技术占比（%）</label>' +
+            '<div class="at-r"><label for="atUS">' + gl("原产地规则", "美国原产技术占比") + '（%）</label>' +
               '<input type="number" class="at-in" id="atUS" min="0" max="100" step="1" value="' + Number((E.attrs || {}).usTech || 0) + '">' +
               '<u>&gt;0% 取不利档 ΔD3 +4</u></div>' +
-            '<div class="at-r"><label>出口模式</label><div class="at-seg" id="atSH">' +
-              [["fob", "整柜 FOB"], ["ddp", "整柜 DDP"], ["mail", "小包直邮"]].map((x) =>
+            '<div class="at-r"><label>出口模式</label><div class="at-seg" id="atSH">' +              [["fob", "整柜 FOB"], ["ddp", "整柜 DDP"], ["mail", "小包直邮"]].map((x) =>
                 '<span class="pill' + (((E.attrs || {}).ship || "fob") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
-              '</div><u>小包直邮取不利档 ΔD1 +4、ΔD4 +3</u></div>' +
-            '<div class="at-r at-r-tm"><label>目标国商标状态</label><div class="at-tm" id="atTm"></div>' +
+              '</div><u>小包直邮取不利档 ΔD1 +4、ΔD4 +3 · 涉' + gl("最低限度", "最低限度（De Minimis）") + "</u></div>" +
+            '<div class="at-r at-r-tm"><label>' + gl("商标马德里体系", "目标国商标状态") + '</label><div class="at-tm" id="atTm"></div>' +
               '<u>未注册 ΔD5 +8，已注册有利档 ΔD5 −4，审查中记 0</u></div>' +
           "</div>" +
         "</div></details>" +
@@ -2875,16 +2880,16 @@ function renderEnterprise() {
           '<span class="sp"></span><span class="ent-fl opt" id="entSt5">选填</span>' +
           '<em id="entFold5">' + trigSummary() + '</em><i class="fold-ic">▾</i></summary>' +
         '<div class="tg-wrap" id="entTrig">' +
-          [["listed", "交易对手或本方被列入制裁 / 实体清单", "OFAC SDN、BIS 实体清单 · D2、D3 顶格 100"],
+          [["listed", "交易对手或本方被列入制裁 / " + gl("实体清单"), gl("SDN 名单") + " OFAC、BIS 实体清单 · D2、D3 顶格 100"],
            ["router", "产品属消费级路由器", "FCC 外国产路由器类别禁令 · D2 顶格 98"],
            ["uas", "产品属无人机及关键部件", "FCC 外国产无人机禁令 · D2 顶格 92"],
-           ["telecom", "产品属电信 / 视频监控设备", "NDAA §889 与 FCC Covered List · D2 顶格 85"]].map((x) =>
-            '<div class="tg-r"><span class="tg-l">' + esc(x[1]) + '</span>' +
-            '<span class="tg-s">' + esc(x[2]) + '</span>' +
+           ["telecom", "产品属电信 / 视频监控设备", gl("NDAA §889") + " 与 FCC Covered List · D2 顶格 85"]].map((x) =>
+            '<div class="tg-r"><span class="tg-l">' + x[1] + '</span>' +
+            '<span class="tg-s">' + x[2] + '</span>' +
             '<div class="tg-b"><span class="pill' + (((E.trig || {})[x[0]] === "no") ? " on" : "") + '" data-tg="' + x[0] + '" data-v="no">未命中</span>' +
             '<span class="pill' + (((E.trig || {})[x[0]] === "yes") ? " on" : "") + '" data-tg="' + x[0] + '" data-v="yes">命中</span></div></div>').join("") +
         "</div>" +
-        '<div class="note" style="margin-top:6px">未命中时按“机制存在”计 70（清单本身构成尽调义务），命中时按法定后果顶格。</div></details>' +
+        '<div class="note" style="margin-top:6px">未命中时按“机制存在”计 70（清单本身构成尽调义务），命中时按法定后果顶格；确有不适用情形的，按' + gl("清单许可例外", "许可例外") + '举证。</div></details>' +
 
       /* ⑥ 权重与国家系数（高级，折叠） */
       '<details class="card ent-card ent-fold" data-step="6"' + foldAttr("6", false) + ">" +
@@ -2958,8 +2963,8 @@ function renderEnterprise() {
     $("#catL2").innerHTML = cur2.length ? cur2.map((n) => {
       const n3 = l3under(n.id).length;
       return '<div class="cat-i' + (n.id === E.l2 ? " on" : "") + '" data-l2="' + n.id + '">' +
-        '<div class="ci-t"><b>' + esc(nmOf(n)) + "</b><u>" + n.id + " · HTS " + esc(n.hts_us || "待核") + "</u></div>" +
-        '<div class="ci-d">' + n3 + " 个末级形态 · 常见认证 " + esc((n.certs || []).join(" / ") || "待核") +
+        '<div class="ci-t"><b>' + esc(nmOf(n)) + "</b><u>" + n.id + " · " + gl("HS 编码", "HTS " + (n.hts_us || "待核")) + "</u></div>" +
+        '<div class="ci-d">' + n3 + " 个末级形态 · 常见认证 " + certHTML(n.certs) +
         " · 绑定 " + ((n.rules || []).length) + ' 条规则</div></div>';
     }).join("") : '<div class="empty">该大类暂无中类</div>';
     $("#catN3").textContent = cur3.length + " 个";
@@ -2968,15 +2973,15 @@ function renderEnterprise() {
       const hitN = (S.byName[E.markets[0]] || {}).hits ? (S.byName[E.markets[0]].hits.filter((h) => (n.rules || []).indexOf(h.rule) >= 0)).length : 0;
       return '<div class="cat-i cat-l3i' + (n.id === E.pick ? " on" : "") + '" data-l3="' + n.id + '">' +
         '<div class="ci-t"><b>' + esc(nmOf(n)) + "</b><u>" + (hitN ? "关联 " + hitN + " / " + nr + " 条" : nr + " 条规则") + "</u></div>" +
-        '<div class="ci-d">HTS ' + esc(n.hts_us || "待核") + " · 常见认证 " + esc((n.certs || []).join(" / ") || "待核") +
+        '<div class="ci-d">' + gl("HS 编码", "HTS " + (n.hts_us || "待核")) + " · 常见认证 " + certHTML(n.certs) +
         "</div></div>";
     }).join("") : '<div class="empty">该中类暂无末级形态</div>';
 
     const pn = nodes.find((n) => n.id === E.pick);
     $("#catPick").innerHTML = pn
       ? '<span class="pick-tag">' + esc(pn.id + " " + nmOf(pn)) + "</span>" +
-        '<span class="pick-note">HTS ' + esc(pn.hts_us || "待核") + " · 常见认证 " +
-        esc((pn.certs || []).join("、") || "待核") + " · 绑定 " + (pn.rules || []).length + " 条规则</span>"
+        '<span class="pick-note">' + gl("HS 编码", "HTS " + (pn.hts_us || "待核")) + " · 常见认证 " +
+        certHTML(pn.certs) + " · 绑定 " + (pn.rules || []).length + " 条规则</span>"
       : '<span class="pick-note">还没选末级形态，从右列挑一个</span>';
 
     /* 已选市场：与右栏同一口径（含属性 Δ 与国家系数），只列前 4 个，其余折叠成 +N */
