@@ -2,7 +2,7 @@
  "snap": {
   "meta": {
    "snapshot": "2026.12.31",
-   "generated_at": "2026-12-31T10:37:02+0800",
+   "generated_at": "2026-12-31T10:58:21+0800",
    "rule_version": "1.27",
    "days_of_pipeline": 11,
    "auto_rule_count": 150,
@@ -12,10 +12,10 @@
     "eping_daily": 89
    },
    "news": {
-    "events_total": 97,
+    "events_total": 103,
     "events_today": 40,
     "countries_moved": 191,
-    "sources": 25
+    "sources": 162
    }
   },
   "index": {
@@ -23952,6 +23952,37 @@
    "changed": [],
    "news": [
     {
+     "title": "Digital creation of helicopter patrol falsely portrayed as Trump's 'Cuba invasion'",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5UNC10QjBabFNGcF9iZXgwelhvVlRYeEpXbkY5WXNXcHdmbGh4M29ROVRzRzdqYUFFc3pNYUhoU2NwbnFQNW5XajdFSmFlT0F1ZkNwUy1xWnA?oc=5",
+     "domain": "afp fact check",
+     "family": "D2-01",
+     "family_name": "武装冲突爆发与升级",
+     "dim": "D2",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.31",
+     "tags": [
+      "武装冲突爆发与升级",
+      "D2"
+     ],
+     "countries": [
+      "CUB"
+     ],
+     "kw": [
+      "invasion",
+      "military strike"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
      "title": "Iran-linked flights grounded in Thailand, leaving IRGC associates 'stranded' in Phuket: Bessent",
      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZy1zSnlIOEFYYXM0VFJ5R0RtSGhDRmp5OG9NNTlFbXc1RndSMUJ3VWQtZUtQT09WQS1NVnRqNHhUYnJkMUJNWU9BTW14bmNRZE9lV3A3UjdmMDd0QjJ3RmZoWVpsWU5SYVRCWUVwTkE5NWFyOTM5a0lFZktYUFBTQzczcXhXTmxSODV1X1ZtU1hlWUYtbUcxeDFGdS0wWmhUU3pUeEZyUmhCQUJqbFBqU1FmRFNBU3M4Umlra0ZYTGRPbExpNVhDNWVpMEF1d1Zq0gHjAUFVX3lxTE5UTUV1SkFieko4V0hyX1VUWDJkdUNiSXdzcmNXanV5Rko5NzJkR3hRYm9MaGc0a1B2Y2Z1clNrSFdZZFdCeGJpYjEzUkZMWFMxT1JyYWE3SlFCWjZLZWRsXzdNV3dMQzdGTGtaUnBpRllfZjZBeXJqbE1WUFM1X0tncUppZWFZbFV1ZWNtUF9objdyRi1ydlRYRlBQWDFvSndMRHpHUEQtUkFQVzcxa1VZYlZ4OVpITWRHcVZtWmFseE4xS2hfQXdkdnlReUhFWGhmZEFqZXRvUVo3d0hhMG15VVVR?oc=5",
      "domain": "gulf news",
@@ -24033,6 +24064,36 @@
      "strength": 3,
      "weight": 1.0,
      "decay": 0.968,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Houthis report airstrikes on 2 Red Sea ports in western Yemen",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWTBLTDZkWVFCU1RtTFpLWGpPMjhuUGRZb3N4S1EzdzZhOHpBUWQ2X0xxQjZoZ3RkVHZNNDZveFVZcW42TkJ4MnlvYWdwMGpoclpNbnc2ZjlRT2dockE1M1RmNllBT0dQUzJaUGwzbzFoangwZlZDN3lYaGZQNllTZzUyYTkyU1FfTU85YVpoRDBwY3p3eThOeTUzazZKd0pQRmhmNnd3RTVKdw?oc=5",
+     "domain": "anadolu ajansı",
+     "family": "D2-01",
+     "family_name": "武装冲突爆发与升级",
+     "dim": "D2",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.26",
+     "tags": [
+      "武装冲突爆发与升级",
+      "D2"
+     ],
+     "countries": [
+      "YEM"
+     ],
+     "kw": [
+      "airstrike"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.848,
      "tone_w": 1.0,
      "hedge_w": 1.0,
      "n_domains": 2,
@@ -24897,6 +24958,67 @@
      "verified": true
     },
     {
+     "title": "Iran-backed Houthis seize near control of vital Bab el-Mandeb shipping lane",
+     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYTM0ejFrX29LNHdadU9TNDktR3pta1E2SmRUb3pSMndHT3FOZ3B6ZDR4N1BKOC1FQXNGMEgwRW5wVnBtUUc5WDJzZ2p0QXZ4cUpWWmxpLXlEM2s5ZnhjQVpPOGR4b1dCSno2NEJfR1A3MmdaRGJjWUs4ZnBXRzJ1WDMzR2FaTHBqVUFLdTk2Qk42aFhhVEtFQTFYZGctVDlUR29ZS01ncFViT2lIU1ZiT0dGVnhPczRvZnJwdUJ0czV4QQ?oc=5",
+     "domain": "france 24",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 5.6,
+     "day": "2026.09.11",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "IRN",
+      "YEM"
+     ],
+     "kw": [
+      "bab el-mandeb"
+     ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 france 24",
+     "verified": true
+    },
+    {
+     "title": "Yemen's Houthis close in on Bab el-Mandeb Strait in new threat to shipping",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSUNHSEc4V2xmVVpPcmx6cE1GaF85MVB3Tnl5ZzdyWVBlYy0zcnNzOTQ1R2ZyNFdzbmp6c2xodVlOallDQTAyeUFodEUwa0dkOFFCN3ZIcmg0V3Iyc0NiUGczTklDSzhUOGNkUUd5ZWlRME5LRGhBdHFvSDdVUm9WdjZacC0zcFdkM0xZY09LUHFDR3lua1ZXMW1GN0NxT21CTFRYNkFOVGRNMzFsTjJXS1hnejFfVTdUZHBvMEJoMmJGU2xLQnc?oc=5",
+     "domain": "reuters",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 5.6,
+     "day": "2026.09.10",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "YEM"
+     ],
+     "kw": [
+      "bab el-mandeb"
+     ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 reuters",
+     "verified": true
+    },
+    {
      "title": "Why Israel Reacted With Fury to U.K. Sanctions on West Bank Settlements",
      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNY0QzZm5WUGd3WFd4dzM0ak00QnpWSlRHVXRqNXEzcmNMaUxjNlQyMUNDUlZJSXNUd0xWUmRxaWZFZ29KT0lxS1lqM1VCSWF5Sm56WTBDa0h5YVFtNFh2ZXBDZ2l4cEVKdk5obVJJcEMwaHYwcGVTcFE0enhEOFpVTENIcVYzNnM4aVlqby1Ocw?oc=5",
      "domain": "new york times",
@@ -25044,129 +25166,6 @@
       "sanctions"
      ],
      "strength": 4,
-     "weight": 1.0,
-     "decay": 0.0,
-     "tone_w": 1.0,
-     "hedge_w": 1.0,
-     "n_domains": 2,
-     "n_countries": 1,
-     "gate": "2 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "Japanese automakers seen facing blow from Trump’s Canada tariff hike",
-     "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5ROV93aGd2YTBDZFZxQUdqZmsxb3NjNnVpY0pHNEdoTnZ3aW5paXZHNjZGa09jeFVEV0NGVjlIeHh2aGdHSXRNMFktelVZUFU3TnRLekZWU3l5a0NBdFN6M0ZkbldwMUNiXzZETHdiZl96dmhhOWhaUXBvblNRalk?oc=5",
-     "domain": "japan times",
-     "family": "D1-01",
-     "family_name": "加征关税与附加税",
-     "dim": "D1",
-     "direction": 1,
-     "points": 4.0,
-     "day": "2026.08.26",
-     "tags": [
-      "加征关税与附加税",
-      "D1"
-     ],
-     "countries": [
-      "CAN",
-      "JPN"
-     ],
-     "kw": [
-      "tariff hike"
-     ],
-     "strength": 4,
-     "weight": 0.8,
-     "decay": 0.0,
-     "tone_w": 1.0,
-     "hedge_w": 1.0,
-     "n_domains": 1,
-     "n_countries": 1,
-     "gate": "主流媒体单源 japan times",
-     "verified": true
-    },
-    {
-     "title": "Report: Britain Weighs Sanctions Regime Banning Trade With Israeli Settlements",
-     "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPSWE1cmJ6VnJaSWpNUGdzN0lCeGpNaVBVMElCU1NaOGdNTHhPdE5BZE43aGlaMm5tN01uYVRiTFhxd2VKelVpakFKd1N3MGpqbVd5WEJCTTVMa2FOS1N6MXZFUDZsMFBQeklDMmQ5aWI0dkVjR09XeEhSS0FRS2d5UmY4M2NjRTQ5Mzl0TFExVHMzNHZJYm44NzdDZVF4amhzVWk0dkt2TzVjWWF0Mm1BU0FHVk5iMUxvbmp4bk5lZEJtTHA1QXRXdlBZVmxTZ2g3bzJfWXZaS0pHNmFMbGdSSWtaU1N4OGEwQ2JnQmlKcTQwWko3MENMOUNVMzRUREZubVp0UG4zNVc2eTluTHNaenpIcjlIdw?oc=5",
-     "domain": "haaretz",
-     "family": "D2-03",
-     "family_name": "经济与金融制裁",
-     "dim": "D2",
-     "direction": 1,
-     "points": 4.0,
-     "day": "2026.08.22",
-     "tags": [
-      "经济与金融制裁",
-      "D2"
-     ],
-     "countries": [
-      "GBR",
-      "ISR"
-     ],
-     "kw": [
-      "sanctions"
-     ],
-     "strength": 4,
-     "weight": 0.8,
-     "decay": 0.0,
-     "tone_w": 1.0,
-     "hedge_w": 1.0,
-     "n_domains": 1,
-     "n_countries": 1,
-     "gate": "主流媒体单源 haaretz",
-     "verified": true
-    },
-    {
-     "title": "Panama Canal to reduce shipping over El Nino-fueled drought",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQVdRZFJsb2x0cVlWVTF0VzA1ZlNEbDFqVXBKamhadEtVaUlQUHpZQldTM1JDVnd0N05pc2J6TWRiT1ZqWk1FbG1GRVA3bVRZQTg0aTlRRF8tVUJISjEwNHVydzBjOGNkaFNmZDRPRkc3MHZtRWVUa1lQQkJIdk5uVDhiUnBDWlpQRzhMb3BZa05aMFpuLWtWT0ZURQ?oc=5",
-     "domain": "jamaica observer",
-     "family": "D4-01",
-     "family_name": "航道受阻与封锁",
-     "dim": "D4",
-     "direction": 1,
-     "points": 7.0,
-     "day": "2026.08.20",
-     "tags": [
-      "航道受阻与封锁",
-      "D4"
-     ],
-     "countries": [
-      "PAN"
-     ],
-     "kw": [
-      "panama canal"
-     ],
-     "strength": 5,
-     "weight": 1.0,
-     "decay": 0.0,
-     "tone_w": 1.0,
-     "hedge_w": 1.0,
-     "n_domains": 2,
-     "n_countries": 1,
-     "gate": "2 源交叉（1 国）",
-     "verified": true
-    },
-    {
-     "title": "Danish Shipping: Renewed piracy activity raises security concerns off Somalia",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWDRqUVoyTkVTel9hUWsxRGhUXzIxWC1GNzVRWHFoM2paQWFYQXpxUXNSXzFhOEJCNnZrWS1uMFByQTdKR3FPbnRHNl9ObEJxbldsbi1sQ2s0bkxSOTRBUEJ2eThHREdSc2lDUDVCN2djc09mQjFKU25fYW9HLTNKVlpQWGRhdUwyWGpSMUVZdmp4b1dZcWZFS2ZqREVHenVWZmc?oc=5",
-     "domain": "safety4sea",
-     "family": "D4-03",
-     "family_name": "商船遇袭与海盗劫持",
-     "dim": "D4",
-     "direction": 1,
-     "points": 7.0,
-     "day": "2026.08.19",
-     "tags": [
-      "商船遇袭与海盗劫持",
-      "D4"
-     ],
-     "countries": [
-      "DNK",
-      "SOM"
-     ],
-     "kw": [
-      "piracy"
-     ],
-     "strength": 5,
      "weight": 1.0,
      "decay": 0.0,
      "tone_w": 1.0,
@@ -30477,6 +30476,37 @@
  },
  "nw": [
   {
+   "title": "Digital creation of helicopter patrol falsely portrayed as Trump's 'Cuba invasion'",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5UNC10QjBabFNGcF9iZXgwelhvVlRYeEpXbkY5WXNXcHdmbGh4M29ROVRzRzdqYUFFc3pNYUhoU2NwbnFQNW5XajdFSmFlT0F1ZkNwUy1xWnA?oc=5",
+   "domain": "afp fact check",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.31",
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "countries": [
+    "CUB"
+   ],
+   "kw": [
+    "invasion",
+    "military strike"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
    "title": "Iran-linked flights grounded in Thailand, leaving IRGC associates 'stranded' in Phuket: Bessent",
    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZy1zSnlIOEFYYXM0VFJ5R0RtSGhDRmp5OG9NNTlFbXc1RndSMUJ3VWQtZUtQT09WQS1NVnRqNHhUYnJkMUJNWU9BTW14bmNRZE9lV3A3UjdmMDd0QjJ3RmZoWVpsWU5SYVRCWUVwTkE5NWFyOTM5a0lFZktYUFBTQzczcXhXTmxSODV1X1ZtU1hlWUYtbUcxeDFGdS0wWmhUU3pUeEZyUmhCQUJqbFBqU1FmRFNBU3M4Umlra0ZYTGRPbExpNVhDNWVpMEF1d1Zq0gHjAUFVX3lxTE5UTUV1SkFieko4V0hyX1VUWDJkdUNiSXdzcmNXanV5Rko5NzJkR3hRYm9MaGc0a1B2Y2Z1clNrSFdZZFdCeGJpYjEzUkZMWFMxT1JyYWE3SlFCWjZLZWRsXzdNV3dMQzdGTGtaUnBpRllfZjZBeXJqbE1WUFM1X0tncUppZWFZbFV1ZWNtUF9objdyRi1ydlRYRlBQWDFvSndMRHpHUEQtUkFQVzcxa1VZYlZ4OVpITWRHcVZtWmFseE4xS2hfQXdkdnlReUhFWGhmZEFqZXRvUVo3d0hhMG15VVVR?oc=5",
    "domain": "gulf news",
@@ -30558,6 +30588,36 @@
    "strength": 3,
    "weight": 1.0,
    "decay": 0.968,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Houthis report airstrikes on 2 Red Sea ports in western Yemen",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWTBLTDZkWVFCU1RtTFpLWGpPMjhuUGRZb3N4S1EzdzZhOHpBUWQ2X0xxQjZoZ3RkVHZNNDZveFVZcW42TkJ4MnlvYWdwMGpoclpNbnc2ZjlRT2dockE1M1RmNllBT0dQUzJaUGwzbzFoangwZlZDN3lYaGZQNllTZzUyYTkyU1FfTU85YVpoRDBwY3p3eThOeTUzazZKd0pQRmhmNnd3RTVKdw?oc=5",
+   "domain": "anadolu ajansı",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.26",
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "countries": [
+    "YEM"
+   ],
+   "kw": [
+    "airstrike"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.848,
    "tone_w": 1.0,
    "hedge_w": 1.0,
    "n_domains": 2,
@@ -31422,6 +31482,67 @@
    "verified": true
   },
   {
+   "title": "Iran-backed Houthis seize near control of vital Bab el-Mandeb shipping lane",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOYTM0ejFrX29LNHdadU9TNDktR3pta1E2SmRUb3pSMndHT3FOZ3B6ZDR4N1BKOC1FQXNGMEgwRW5wVnBtUUc5WDJzZ2p0QXZ4cUpWWmxpLXlEM2s5ZnhjQVpPOGR4b1dCSno2NEJfR1A3MmdaRGJjWUs4ZnBXRzJ1WDMzR2FaTHBqVUFLdTk2Qk42aFhhVEtFQTFYZGctVDlUR29ZS01ncFViT2lIU1ZiT0dGVnhPczRvZnJwdUJ0czV4QQ?oc=5",
+   "domain": "france 24",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 5.6,
+   "day": "2026.09.11",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "IRN",
+    "YEM"
+   ],
+   "kw": [
+    "bab el-mandeb"
+   ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 france 24",
+   "verified": true
+  },
+  {
+   "title": "Yemen's Houthis close in on Bab el-Mandeb Strait in new threat to shipping",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSUNHSEc4V2xmVVpPcmx6cE1GaF85MVB3Tnl5ZzdyWVBlYy0zcnNzOTQ1R2ZyNFdzbmp6c2xodVlOallDQTAyeUFodEUwa0dkOFFCN3ZIcmg0V3Iyc0NiUGczTklDSzhUOGNkUUd5ZWlRME5LRGhBdHFvSDdVUm9WdjZacC0zcFdkM0xZY09LUHFDR3lua1ZXMW1GN0NxT21CTFRYNkFOVGRNMzFsTjJXS1hnejFfVTdUZHBvMEJoMmJGU2xLQnc?oc=5",
+   "domain": "reuters",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 5.6,
+   "day": "2026.09.10",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "YEM"
+   ],
+   "kw": [
+    "bab el-mandeb"
+   ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 reuters",
+   "verified": true
+  },
+  {
    "title": "Why Israel Reacted With Fury to U.K. Sanctions on West Bank Settlements",
    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNY0QzZm5WUGd3WFd4dzM0ak00QnpWSlRHVXRqNXEzcmNMaUxjNlQyMUNDUlZJSXNUd0xWUmRxaWZFZ29KT0lxS1lqM1VCSWF5Sm56WTBDa0h5YVFtNFh2ZXBDZ2l4cEVKdk5obVJJcEMwaHYwcGVTcFE0enhEOFpVTENIcVYzNnM4aVlqby1Ocw?oc=5",
    "domain": "new york times",
@@ -31569,129 +31690,6 @@
     "sanctions"
    ],
    "strength": 4,
-   "weight": 1.0,
-   "decay": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "n_domains": 2,
-   "n_countries": 1,
-   "gate": "2 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "Japanese automakers seen facing blow from Trump’s Canada tariff hike",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5ROV93aGd2YTBDZFZxQUdqZmsxb3NjNnVpY0pHNEdoTnZ3aW5paXZHNjZGa09jeFVEV0NGVjlIeHh2aGdHSXRNMFktelVZUFU3TnRLekZWU3l5a0NBdFN6M0ZkbldwMUNiXzZETHdiZl96dmhhOWhaUXBvblNRalk?oc=5",
-   "domain": "japan times",
-   "family": "D1-01",
-   "family_name": "加征关税与附加税",
-   "dim": "D1",
-   "direction": 1,
-   "points": 4.0,
-   "day": "2026.08.26",
-   "tags": [
-    "加征关税与附加税",
-    "D1"
-   ],
-   "countries": [
-    "CAN",
-    "JPN"
-   ],
-   "kw": [
-    "tariff hike"
-   ],
-   "strength": 4,
-   "weight": 0.8,
-   "decay": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "n_domains": 1,
-   "n_countries": 1,
-   "gate": "主流媒体单源 japan times",
-   "verified": true
-  },
-  {
-   "title": "Report: Britain Weighs Sanctions Regime Banning Trade With Israeli Settlements",
-   "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxPSWE1cmJ6VnJaSWpNUGdzN0lCeGpNaVBVMElCU1NaOGdNTHhPdE5BZE43aGlaMm5tN01uYVRiTFhxd2VKelVpakFKd1N3MGpqbVd5WEJCTTVMa2FOS1N6MXZFUDZsMFBQeklDMmQ5aWI0dkVjR09XeEhSS0FRS2d5UmY4M2NjRTQ5Mzl0TFExVHMzNHZJYm44NzdDZVF4amhzVWk0dkt2TzVjWWF0Mm1BU0FHVk5iMUxvbmp4bk5lZEJtTHA1QXRXdlBZVmxTZ2g3bzJfWXZaS0pHNmFMbGdSSWtaU1N4OGEwQ2JnQmlKcTQwWko3MENMOUNVMzRUREZubVp0UG4zNVc2eTluTHNaenpIcjlIdw?oc=5",
-   "domain": "haaretz",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
-   "direction": 1,
-   "points": 4.0,
-   "day": "2026.08.22",
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "countries": [
-    "GBR",
-    "ISR"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "strength": 4,
-   "weight": 0.8,
-   "decay": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "n_domains": 1,
-   "n_countries": 1,
-   "gate": "主流媒体单源 haaretz",
-   "verified": true
-  },
-  {
-   "title": "Panama Canal to reduce shipping over El Nino-fueled drought",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQVdRZFJsb2x0cVlWVTF0VzA1ZlNEbDFqVXBKamhadEtVaUlQUHpZQldTM1JDVnd0N05pc2J6TWRiT1ZqWk1FbG1GRVA3bVRZQTg0aTlRRF8tVUJISjEwNHVydzBjOGNkaFNmZDRPRkc3MHZtRWVUa1lQQkJIdk5uVDhiUnBDWlpQRzhMb3BZa05aMFpuLWtWT0ZURQ?oc=5",
-   "domain": "jamaica observer",
-   "family": "D4-01",
-   "family_name": "航道受阻与封锁",
-   "dim": "D4",
-   "direction": 1,
-   "points": 7.0,
-   "day": "2026.08.20",
-   "tags": [
-    "航道受阻与封锁",
-    "D4"
-   ],
-   "countries": [
-    "PAN"
-   ],
-   "kw": [
-    "panama canal"
-   ],
-   "strength": 5,
-   "weight": 1.0,
-   "decay": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "n_domains": 2,
-   "n_countries": 1,
-   "gate": "2 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "Danish Shipping: Renewed piracy activity raises security concerns off Somalia",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNWDRqUVoyTkVTel9hUWsxRGhUXzIxWC1GNzVRWHFoM2paQWFYQXpxUXNSXzFhOEJCNnZrWS1uMFByQTdKR3FPbnRHNl9ObEJxbldsbi1sQ2s0bkxSOTRBUEJ2eThHREdSc2lDUDVCN2djc09mQjFKU25fYW9HLTNKVlpQWGRhdUwyWGpSMUVZdmp4b1dZcWZFS2ZqREVHenVWZmc?oc=5",
-   "domain": "safety4sea",
-   "family": "D4-03",
-   "family_name": "商船遇袭与海盗劫持",
-   "dim": "D4",
-   "direction": 1,
-   "points": 7.0,
-   "day": "2026.08.19",
-   "tags": [
-    "商船遇袭与海盗劫持",
-    "D4"
-   ],
-   "countries": [
-    "DNK",
-    "SOM"
-   ],
-   "kw": [
-    "piracy"
-   ],
-   "strength": 5,
    "weight": 1.0,
    "decay": 0.0,
    "tone_w": 1.0,

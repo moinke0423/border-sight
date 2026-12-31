@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T04:56:37+0800",
+ "checked_at": "2026-12-31T10:51:53+0800",
  "window_days": 21,
  "sources": [
   {
@@ -25,9 +25,9 @@
    "org": "密克罗尼西亚联邦政府",
    "url": "https://gov.fm/feed",
    "mode": "score",
-   "n": 10,
-   "n_window": 10,
-   "err": ""
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 415"
   },
   {
    "jur": "BRN",
@@ -61,9 +61,9 @@
    "org": "Stjórnartíðindi B 部（法规公报）",
    "url": "https://api.stjornartidindi.is/api/v1/rss/b-deild",
    "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "HTTP 403"
+   "n": 80,
+   "n_window": 80,
+   "err": ""
   },
   {
    "jur": "NOR",
@@ -162,7 +162,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f1fb4c42c60>, 'Connection to gov.za timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7fd47ae2e5d0>, 'Connection to gov.za timed out. (connect timeout=20)'))"
   },
   {
    "jur": "NAM",
@@ -171,7 +171,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f1fb4c43440>, 'Connection to parliament.na timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7fd47ae2ea50>, 'Connection to parliament.na timed out. (connect timeout=20)'))"
   }
  ]
 }
