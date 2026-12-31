@@ -4017,3 +4017,72 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
   60%  { box-shadow: 0 0 0 1px rgba(124, 253, 230, .45), 0 0 34px -6px rgba(124, 253, 230, .85); }
   100% { box-shadow: 0 0 0 1px rgba(124, 253, 230, .12), 0 0 20px -14px rgba(124, 253, 230, .5); }
 }
+/* ═══════════════════ v5.166 · 企业页 ④ 属性卡满宽排版 + 明细区（规则逐条判定 / 认证与单证 / 该国全部规则）回归 ═══════════════════ */
+/* ④ 属性：旧版是 at-l + at-r2 两栏，重做后 at-r2 移进右栏，at-wrap 仍是 1.05fr/1fr → 内容被塞在左半栏、右半空
+   这里改成单列满宽，行内三列：标签 | 控件 | 口径说明，说明留足够宽度不再挤成竖条 */
+#v-enterprise .at-wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+#v-enterprise .at-l { gap: 8px; }
+/* 左栏卡内宽实测约 780px：口径说明放右侧一列会被压成竖条、贴着卡片边缘折行。
+   改成两列 + 说明落在控件下方第二行，任何卡宽都不会挤、不会叠。 */
+#v-enterprise .at-r {
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 3px 16px; padding: 8px 12px; align-items: center;
+}
+#v-enterprise .at-r > label { grid-column: 1; grid-row: 1; }
+#v-enterprise .at-r > input, #v-enterprise .at-r > .at-seg, #v-enterprise .at-r > .at-tm { grid-column: 2; grid-row: 1; }
+#v-enterprise .at-r > u { grid-column: 2; grid-row: 2; font-size: 10px; line-height: 1.4; }
+#v-enterprise .at-r label { font-size: 11.5px; line-height: 1.4; }
+#v-enterprise .at-in { max-width: 220px; }
+#v-enterprise .at-seg .pill { font-size: 10.5px; padding: 4px 10px; }
+#v-enterprise .at-r-tm { grid-template-columns: 196px minmax(0, 1fr); align-items: start; }
+#v-enterprise .at-r-tm .at-tm { min-width: 0; grid-column: 2; }
+#v-enterprise .at-r-tm u { grid-column: 2; grid-row: auto; margin-top: 5px; }
+#v-enterprise .tm-row { grid-template-columns: 92px repeat(3, minmax(0, 1fr)); gap: 6px; }
+#v-enterprise .tm-row b { font-size: 10.5px; }
+#v-enterprise .tm-row .pill { font-size: 10.5px; padding: 4px 8px; }
+@media (max-width: 1180px) {
+  #v-enterprise .at-r { grid-template-columns: 150px minmax(0, 1fr); }
+  #v-enterprise .at-r-tm { grid-template-columns: 150px minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  #v-enterprise .at-r { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  #v-enterprise .at-r > label { grid-column: 1; grid-row: auto; }
+  #v-enterprise .at-r > input, #v-enterprise .at-r > .at-seg, #v-enterprise .at-r > .at-tm { grid-column: 1; grid-row: auto; }
+  #v-enterprise .at-r > u { grid-column: 1; grid-row: auto; }
+  #v-enterprise .tm-row { grid-template-columns: 76px repeat(3, minmax(0, 1fr)); }
+}
+
+/* 明细区：三块并排（逐条判定占左、认证占右、全部规则横跨），长表卡内滚动 */
+#v-enterprise .ent-detail { margin-top: 14px; }
+#v-enterprise .ed-grid {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  gap: 12px; align-items: start; margin-top: 8px;
+}
+#v-enterprise .ed-b {
+  border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px;
+  background: rgba(255, 255, 255, .02); min-width: 0;
+}
+#v-enterprise .ed-b-all { grid-column: 1 / -1; }
+#v-enterprise .ed-h { display: flex; align-items: baseline; gap: 9px; margin-bottom: 7px; }
+#v-enterprise .ed-h b { font-size: 12px; color: var(--txt); }
+#v-enterprise .ed-h span { font-size: 10px; color: var(--mute); }
+#v-enterprise .ed-sc { max-height: 330px; overflow: auto; }
+#v-enterprise .ed-sc table { font-size: 10px; }
+#v-enterprise .ed-sc th {
+  position: sticky; top: 0; z-index: 2; background: rgba(8, 20, 22, .96);
+  backdrop-filter: blur(6px); font-size: 9.5px;
+}
+#v-enterprise .ed-sc td { padding: 5px 6px; vertical-align: top; }
+/* 明细表列宽：表头首行决定 fixed 布局，必须给 th 定宽（只给 td 会被表头撑开） */
+#v-enterprise .ed-sc .rl-tb th:nth-child(1) { width: 34%; }
+#v-enterprise .ed-sc .rl-tb th:nth-child(2) { width: 44px; }
+#v-enterprise .ed-sc .rl-tb th:nth-child(3) { width: 62px; }
+#v-enterprise .ed-sc .al-tb th:nth-child(1) { width: 96px; }
+#v-enterprise .ed-sc .al-tb th:nth-child(3) { width: 58px; text-align: right; }
+#v-enterprise .ed-sc a { color: #8FF6DC; text-decoration: none; border-bottom: 1px dotted rgba(143, 246, 220, .45); }
+#v-enterprise .ed-sc::-webkit-scrollbar { width: 6px; height: 6px; }
+#v-enterprise .ed-sc::-webkit-scrollbar-thumb { background: rgba(124, 253, 230, .22); border-radius: 6px; }
+#v-enterprise .cty-dyn { color: var(--dim); }
+@media (max-width: 1080px) {
+  #v-enterprise .ed-grid { grid-template-columns: minmax(0, 1fr); }
+}

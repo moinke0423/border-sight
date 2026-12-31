@@ -2790,7 +2790,10 @@ function renderEnterprise() {
       /* ① 品类 */
       '<section class="card ent-card" data-step="1">' +
         '<div class="card-h ent-h"><span class="ent-no">1</span><b>品类</b>' +
-          '<span class="ent-en">PRODUCT</span><span class="sp"></span>' +
+          '<span class="ent-en">PRODUCT</span>' +
+          '<span class="nh">品类树 ' + l1.length + ' 大类 / ' + nodes.filter((n) => n.level === 2).length +
+            ' 中类 / ' + nodes.filter((n) => n.level === 3).length + ' 末级 · 点大类看中类，点中类看末级</span>' +
+          '<span class="sp"></span>' +
           '<span class="ent-fl req" id="entSt1">必填</span></div>' +
         '<div class="ef-lab"><i></i>企业名称 / 经营范围（选填，用于识别品类）</div>' +
         '<div class="ef-row">' +
@@ -2901,10 +2904,13 @@ function renderEnterprise() {
             '<div class="wt-row"><span class="wt-k">' + k + " " + esc({ D1: "贸易合规", D2: "地缘政治", D3: "出口管制", D4: "物流航运", D5: "合同法务", D6: "资本结算" }[k]) + "</span>" +
             '<input type="range" min="4" max="40" step="1" data-k="' + k + '" value="' + Math.round((E.w[k] || 0.18) * 100) + '">' +
             "<u>" + (E.w[k] || 0).toFixed(2) + "</u></div>").join("") + "</div>" +
+          '<div class="note" style="margin-top:6px">默认值与方法页公布的设计值一致；调高任一维会按比例压低其余维。</div>' +
         '</div><div class="cf-r">' +
           '<div class="cf-h"><b>国家风险系数</b><span>0.80 – 1.20</span></div>' +
           '<div class="cty-cf" id="entCty"></div>' +
-          '<div class="note cty-note" style="margin-top:6px">只影响本次测算与报告，不改平台主库与首页排名。</div>' +
+          '<div class="note cty-note" style="margin-top:6px">系数乘在该国综合分与六维分上，用于表达企业自己的国别判断（例如已知某国近期加严、或已有本地合规团队可下调）。' +
+            '默认 1.00 表示完全采用平台测算值；改动只影响本次测算与报告，不改动平台主库与首页排名。</div>' +
+          '<div class="note cty-dyn" id="entCtyDyn" style="margin-top:4px"></div>' +
         "</div></div></details>" +
 
       "</div>" +
@@ -2914,6 +2920,9 @@ function renderEnterprise() {
         '<section class="card ent-gauge" id="entQuick"></section>' +
       "</aside>" +
     "</div>" +
+
+    /* 明细区：旧版企业页的四张明细卡回归（报告里「完整清单见平台企业页」指着这里） */
+    '<section class="card ent-detail" id="entDetail"></section>' +
 
     /* 示例企业库 */
     '<section class="card ent-cases" id="entCases">' +
@@ -3186,11 +3195,9 @@ function renderEnterprise() {
     paintCtyNote();
   }
   function paintCtyNote() {
-    const host = $("#entCty");
-    if (!host || !host.parentNode) return;
-    const moved = E.markets.filter((m) => ctyCf(m) !== 1);
-    const note = host.parentNode.querySelector(".cty-note");
+    const note = document.getElementById("entCtyDyn");
     if (!note) return;
+    const moved = E.markets.filter((m) => ctyCf(m) !== 1);
     note.textContent = moved.length
       ? "已调整：" + moved.map((m) => m + " ×" + ctyCf(m).toFixed(2)).join("、")
       : "当前全部市场按平台测算值 1.00 计算。";
@@ -3365,6 +3372,71 @@ function renderEnterprise() {
           "第 17 行出口模式、第 26 行目标国商标。</div></details>";
   }
 
+  /* 明细区：规则逐条判定 + 认证与单证 + 该国生效的全部规则（旧版企业页三张卡回归） */
+  function paintDetail(c, node) {
+    const host = $("#entDetail");
+    if (!host) return;
+    if (!c || !node) {
+      host.innerHTML = '<div class="card-h ent-h"><b>明细</b><span class="ent-en">DETAIL</span>' +
+        '<span class="sp"></span><span class="ent-fl adv">随选择生成</span></div>' +
+        '<div class="empty">在第 ② 步选一个出口国家或地区，这里逐条列出规则判定、认证单证与该国全部生效义务。</div>';
+      return;
+    }
+    const pr = node.rules || [];
+    const hitNames = new Set((c.hits || []).map((h) => h.rule));
+    const dcut = String(E.tDate || "").slice(0, 10);
+    const bound = pr.map((rid) => {
+      const m = S.rules.rules.find((r) => r.id === rid) || {};
+      const ef = String((S.ruleMap[rid] || {}).effective_from || m.effective_from || "").slice(0, 10);
+      return { rid: rid, name: m.name || rid, dim: m.dim || "—", sev: m.severity,
+        basis: m.basis || "", source: m.source || "", ef: ef,
+        on: hitNames.has(rid), future: ef && ef > dcut };
+    });
+    const onN = bound.filter((b) => b.on && !b.future).length;
+    const waitN = bound.filter((b) => b.on && b.future).length;
+
+    const rulesTb = '<div class="ed-b"><div class="ed-h"><b>规则逐条判定</b>' +
+        '<span>' + pr.length + ' 条 · 生效 ' + onN + (waitN ? ' · 待生效 ' + waitN : '') + '</span></div>' +
+      '<div class="ed-sc"><table class="tb fit-tb rl-tb"><thead><tr><th>规则</th><th>维</th><th>判定</th><th>法条依据</th></tr></thead><tbody>' +
+      (bound.length ? bound.map((b) =>
+        "<tr><td><b>" + esc(b.name) + "</b><br><span class='muted mono'>" + esc(b.rid) + "</span></td>" +
+        "<td>" + esc(b.dim) + "</td>" +
+        "<td>" + (b.on
+          ? (b.future ? '<span class="rule-pill wait">待生效 ' + esc(b.ef.slice(5).replace("-", ".")) + "</span>" : '<span class="rule-pill">生效</span>')
+          : '<span class="muted">不适用</span>') + "</td>" +
+        "<td>" + esc(b.basis || "—") + (b.source ? ' <a href="' + esc(b.source) + '" target="_blank" rel="noopener">原文</a>' : "") + "</td></tr>").join("")
+        : '<tr><td colspan="4" class="sm">该品类尚未绑定规则。</td></tr>') +
+      "</tbody></table></div></div>";
+
+    const certs = node.certs || [];
+    const certTb = '<div class="ed-b"><div class="ed-h"><b>认证与单证</b><span>' + certs.length + ' 项</span></div>' +
+      (certs.length ? '<div class="ed-sc"><table class="tb"><thead><tr><th>名称</th><th>是什么</th></tr></thead><tbody>' +
+        certs.map((x) => "<tr><td><b class='nowrap'>" + esc(x) + "</b></td><td class='muted'>" +
+          esc(CERT_NOTE[x] || "该品类在出口申报或上架时需提供的资质文件") + "</td></tr>").join("") +
+        "</tbody></table></div>" : '<div class="empty">该品类在品类树里尚未标注认证要求。</div>') +
+      '<div class="note">认证取自品类树节点，与规则判定分开：认证是投放市场的准入要件，规则判定的是该国对该品类实际生效的法规义务。</div></div>';
+
+    const byDim = {};
+    (c.hits || []).forEach((h) => {
+      const d = (S.ruleMap[h.rule] || {}).dim || "—";
+      (byDim[d] = byDim[d] || []).push(h);
+    });
+    const allTb = '<div class="ed-b ed-b-all"><div class="ed-h"><b>该国家生效的全部规则</b>' +
+        '<span>' + (c.hits || []).length + ' 条 · 不限本品类绑定</span></div>' +
+      '<div class="ed-sc"><table class="tb fit-tb al-tb"><thead><tr><th>维</th><th>规则</th><th>分值</th></tr></thead><tbody>' +
+      (Object.keys(byDim).length ? Object.keys(byDim).sort().map((d) =>
+        "<tr><td><b>" + esc(d) + "</b><br><span class='muted'>" + esc((DIM[d] || {}).n || "") + "</span></td><td>" +
+        byDim[d].map((h) => esc(h.name) + (h.home ? " <span class='rule-pill hm'>母国</span>" : "")).join("<br>") + "</td><td class='mono'>" +
+        byDim[d].map((h) => h.severity).join("<br>") + "</td></tr>").join("")
+        : '<tr><td colspan="3" class="sm">该市场当期没有生效规则。</td></tr>') +
+      "</tbody></table></div></div>";
+
+    host.innerHTML = '<div class="card-h ent-h"><b>明细</b><span class="ent-en">DETAIL</span>' +
+      '<span class="nh">主市场 ' + esc(c.country) + ' × ' + esc(node.name || node.id) + ' · 评估日 ' + esc(E.tDate) + '</span>' +
+      '<span class="sp"></span><span class="ent-fl adv">随选择生成</span></div>' +
+      '<div class="ed-grid">' + rulesTb + certTb + allTb + "</div>";
+  }
+
   function weights() {
     let s = 0;
     DKEYS.forEach((k) => { s += E.w[k] || 0; });
@@ -3460,6 +3532,7 @@ function renderEnterprise() {
       _entScShown = null;
       g0.classList.remove("g-enter");
       g0.innerHTML = entEmptyHTML(node);
+      paintDetail(null);
       return;
     }
     const pr = node.rules || [];
@@ -3585,6 +3658,7 @@ function renderEnterprise() {
 
     paintQuick(c, dm, sc);
     paintDelta();
+    paintDetail(c, node);
     /* 读数动画放最后：整块已经画好，再滚数字并触发一次入场 */
     entRoll($("#entQuick"), vc.score);
   }
