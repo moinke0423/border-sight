@@ -113,10 +113,8 @@ async function boot() {
       window.BS_EXAMPLES = (x && x.companies) || [];
       if (typeof initGloss === "function") initGloss();
       if (typeof renderCases === "function") renderCases();
-      /* 首访没填过企业：先把传音控股灌进去，报告页一进去就是完整示例，而不是一张空表 */
-      if (!S.ent || (!S.ent.name && !S.ent.ex && !S.ent.__t)) {
-        if (typeof loadCase === "function" && window.BS_EXAMPLES.length) loadCase(window.BS_EXAMPLES[0].id);
-      }
+      /* 首访不再自动灌示例企业：企业页从零开始，报告页按「未命名企业 + 美/德/日基础预览」
+         出完整报告（见 window.BS_RPT_CTX）。点示例卡片才换成那一家的参数。 */
     }).catch(() => {});
     /* 两份映射都不挡首屏（国名 16KB、关键词 8KB），晚到就重填一次「最近异动」：
        国名让「CUB · 武装冲突」变成「古巴 · 武装冲突」，关键词让标签从英文变中文。 */
@@ -577,6 +575,8 @@ function route() {
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + p));
   $("#pageName").textContent = PAGE[p][0];
   $("#pageEn").textContent = PAGE[p][1];
+  /* 报告页每次进入都重算一遍：企业页改了市场/品类/时间窗口，回来必须立刻看到新结果 */
+  if (p === "report") RENDERED.report = false;
   ensureRendered(p);
   if (p === "map" || p === "country" || p === "report") ensurePaths();
   document.querySelector(".views").scrollTop = 0;
@@ -2342,6 +2342,8 @@ const ENT_KW = [
   [/(打印|墨盒|硒鼓)/, "S3"],
 ];
 const ENT_MK = ["美国", "德国", "英国", "法国", "日本", "韩国", "印度", "越南", "墨西哥", "巴西", "阿联酋", "沙特阿拉伯", "印度尼西亚", "泰国", "荷兰", "波兰"];
+/* 报告页在「企业页什么都没填」时用的基础预览市场：三个代表性目的地 */
+const RPT_PREVIEW_MK = ["美国", "德国", "日本"];
 
 /* CCC 强制认证目录码：只列能确认到目录大类的，其余显示待核，不猜编号 */
 const CCC_OF = {
@@ -2685,8 +2687,11 @@ function loadCase(id) {
   E2.tDate = E2.tDate || isoToday();
   E2.tMode = "day";
   renderEnterprise();
-  /* 点案例即进报告页：参数已灌好，报告按新参数重算 */
-  location.hash = "#report";
+  /* 点案例即进报告页：参数已灌好，报告按新参数重算。
+     报告页按需渲染只跑一次，这里把缓存标记清掉，已经在报告页时再手动重绘一次。 */
+  RENDERED.report = false;
+  if (location.hash === "#report") renderReport();
+  else location.hash = "#report";
   window.scrollTo(0, 0);
 }
 
@@ -3664,16 +3669,13 @@ function renderEnterprise() {
   }
 
   _dOutFn = drawOut; _dRepFn = drawReport;
-  function drawReport() {
-    const node = curNode();
+  /* 报告口径：给定市场列表算出分市场行与摘要。企业页与报告页共用这一份，
+     报告页不再依赖「刚才是否刚好算过一遍」，避免点示例企业跳转时拿到空报告。 */
+  function buildRptCtx(markets, node, d0, d1) {
+    if (!node || !markets || !markets.length) return null;
     const w = weights();
-    if (!node) return;
-    /* 还没选市场就不出报告：否则会生成一份 0 个市场的空报告，比没有更糟 */
-    if (!E.markets.length) { S.rptCtx = null; window.BS_RPT_PRINT = null; return; }
     const pr = node.rules || [];
-    const d0 = E.tDate || isoToday();
-    const d1 = E.tMode === "range" ? (E.tEnd || d0) : d0;
-    const rows = E.markets.map((m) => {
+    const rows = markets.map((m) => {
       const c = S.byName[m];
       if (!c) return null;
       const dm0 = cfDims(c.country, dimsAdj(c, d0, m)), dm1 = cfDims(c.country, dimsAdj(c, d1, m));
@@ -3698,17 +3700,29 @@ function renderEnterprise() {
     const avg0 = valid.length ? num(valid.reduce((a, b) => a + (b.s0 == null ? b.s1 : b.s0), 0) / valid.length) : "—";
     const avg1 = valid.length ? num(valid.reduce((a, b) => a + b.s1, 0) / valid.length) : "—";
     const head = valid.length
-      ? "在 " + E.markets.length + " 个目标市场里，" + valid.length + " 个能给出完整系数。" +
+      ? "在 " + markets.length + " 个目标市场里，" + valid.length + " 个能给出完整系数。" +
         (E.tMode === "range"
           ? "从 " + d0 + " 到 " + d1 + "，组合均值由 " + avg0 + " 变为 " + avg1 + "，期间共计 " +
             rows.reduce((a, b) => a + b.born.length, 0) + " 条规则新开始施行。"
           : "评估日 " + d0 + " 的组合均值 " + avg1 + " 分，最高的市场是 " +
             esc(valid.slice().sort((a, b) => b.s1 - a.s1)[0].m) + "。")
       : "所选市场六维不全，暂不出综合系数。";
-
-    S.rptCtx = { node: node, rows: rows, d0: d0, d1: d1, head: head };
-    window.BS_RPT_PRINT = () => exportPDF(S.rptCtx);
+    return { node: node, rows: rows, d0: d0, d1: d1, head: head, mk: markets.length };
   }
+  function drawReport() {
+    const d0 = E.tDate || isoToday();
+    const d1 = E.tMode === "range" ? (E.tEnd || d0) : d0;
+    S.rptCtx = buildRptCtx(E.markets, curNode(), d0, d1);
+    window.BS_RPT_PRINT = S.rptCtx ? () => exportPDF(S.rptCtx) : null;
+  }
+  /* 报告页取数：企业页填了市场就按它算；一个都没选就给一份基础预览（默认品类 × 三个代表市场） */
+  window.BS_RPT_CTX = function () {
+    const d0 = E.tDate || isoToday();
+    const d1 = E.tMode === "range" ? (E.tEnd || d0) : d0;
+    const mk = E.markets.length ? E.markets : RPT_PREVIEW_MK.filter((m) => !!S.byName[m]);
+    return buildRptCtx(mk, curNode(), d0, d1);
+  };
+  window.BS_PDF_OF = function (ctx) { exportPDF(ctx); };
 
   function buildMD(node, rows) {
     const L = [];
@@ -4405,12 +4419,16 @@ function fitRep() {
 function renderReport() {
   ensureRendered("enterprise");
   const view = $("#v-report");
-  const ctx = S.rptCtx;
+  /* 以当前企业页配置实时算一份；一个市场都没选时退回基础预览，报告页永远不空手 */
+  const ctx = (typeof window.BS_RPT_CTX === "function" ? window.BS_RPT_CTX() : null) || S.rptCtx;
   if (!ctx) {
-    view.innerHTML = '<div class="card"><div class="empty">先到企业页填一次企业与市场信息，报告会自动生成。</div></div>';
+    view.innerHTML = '<div class="card"><div class="empty">规则库还没载入，刷新页面后报告会自动生成。</div></div>';
     return;
   }
+  S.rptCtx = ctx;
+  if (typeof window.BS_PDF_OF === "function") window.BS_RPT_PRINT = function () { window.BS_PDF_OF(S.rptCtx); };
   const E = S.ent;
+  const prev = !(S.ent && S.ent.markets && S.ent.markets.length);
   const head = ctx.head || "";
   const rows = ctx.rows || [];
   const valid = rows.filter((r) => r.s1 != null);
@@ -4436,6 +4454,8 @@ function renderReport() {
         '<span class="rc"><u>规则库</u>v' + esc(S.snap.meta.rule_version) + " · " + esc(S.snap.meta.snapshot) + "</span>" +
         '<span class="rc' + (E.ex ? " ex" : "") + '"><u>' + (E.ex ? "示例企业" : "自填企业") + "</u>" +
           (E.ex ? esc((exs.find((x) => x.id === E.ex) || {}).en || "") : "实时测算") + "</span>" +
+        (prev ? '<span class="rc prev" title="企业页未选市场时，按默认品类与美/德/日三个代表市场出预览">' +
+          "<u>基础预览</u>默认品类 × 美 · 德 · 日</span>" : "") +
       "</div></div>" +
       '<div class="rep-head-r">' +
         '<label class="rep-sel"><u>示例企业</u><select id="repEx"><option value="">— 自填企业 —</option>' +
@@ -4523,7 +4543,15 @@ function renderReport() {
   });
   const sel = $("#repEx");
   if (sel) sel.addEventListener("change", () => {
-    if (!sel.value) return;
+    if (!sel.value) {
+      /* 选「自填企业」：摘掉示例标记；名字若是上一家示例带进来的，一并清掉，回到基础预览 */
+      const old = (S.ent || {}).ex;
+      const oc = old ? (window.BS_EXAMPLES || []).find((x) => x.id === old) : null;
+      if (S.ent) S.ent.ex = "";
+      if (oc && S.ent && S.ent.name === oc.name) S.ent.name = "";
+      renderReport();
+      return;
+    }
     loadCase(sel.value);
     renderReport();
   });
