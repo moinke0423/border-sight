@@ -588,6 +588,8 @@ function route() {
     let second = "";
     try { second = decodeURIComponent(location.hash.slice(1).split("/")[1] || ""); } catch (e) { second = ""; }
     if (second && S.byName[second]) selectCountry(second);
+    /* 国别页真正显示出来才有可量的栏宽：在这里补一次装箱，后台画好的也能摆正 */
+    requestAnimationFrame(packCtyGrid);
   }
 }
 
@@ -1997,7 +1999,7 @@ function selectCountry(name) {
 
   /* ── 六维分解：六块读数瓦片，分值取当维分档色，条长按真值长出来 ── */
   const dimsCard =
-    '<div class="card"><div class="card-h"><b>六维分解</b><span>DIMENSIONS</span><span class="sp"></span>' +
+    '<div class="card" data-mc="dims"><div class="card-h"><b>六维分解</b><span>DIMENSIONS</span><span class="sp"></span>' +
       '<span class="nh">权重加权求和，单维 0–100</span></div><div class="dim-tiles">' +
       DKEYS.map((k) => {
         const v = c.dims[k];
@@ -2009,8 +2011,8 @@ function selectCountry(name) {
       }).join("") + "</div></div>";
 
   const makeCard =
-    '<div class="card"><div class="card-h"><b>分维构成</b><span>WHAT MAKES THE NUMBER</span>' +
-      '<span class="sp"></span><span class="nh">同维最高项定底，其余溢出式抬高</span></div>' +
+    '<div class="card" data-mc="make"><div class="card-h"><b>分维构成</b><span>WHAT MAKES THE NUMBER</span>' +
+      '<span class="sp"></span><span class="nh">同维最高项定底，其余溢出式抬高</span></div><div class="cty-scroll">' +
       '<table class="tb"><thead><tr><th>维</th><th>命中规则</th><th>指标观测（原始值 → 折算分）</th><th>定底</th></tr></thead><tbody>' +
       DKEYS.map((k) => {
         const rs = (c.rules_used || {})[k] || [];
@@ -2022,27 +2024,33 @@ function selectCountry(name) {
         const dshort = DIM[k].n.replace("出口管制与两用物项", "出口管制").replace("资本与结算", "资本结算");
         return "<tr><td style='min-width:92px'><b>" + k + "</b><br><span class='muted' style='white-space:nowrap'>" + dshort + "</span></td><td>" + rt + "</td><td>" + it +
           "</td><td class='mono' style='color:" + bandColor(bandOf(c.dims[k])) + "'>" + num(c.dims[k]) + "</td></tr>";
-      }).join("") + "</tbody></table></div>";
+      }).join("") + "</tbody></table></div></div>";
 
   const hitsCard =
-    '<div class="card"><div class="card-h"><b>命中规则</b><span id="ctyHitsN">' + hits.length + " 条</span>" +
+    '<div class="card" data-mc="hits"><div class="card-h"><b>命中规则</b><span id="ctyHitsN">' + hits.length + " 条</span>" +
       '<span class="sp"></span><span class="nh">该法域生效中的法规环境强度信号，不等同于逐条触发判定</span></div>' +
-      '<div class="cty-hits"><table class="tb"><thead><tr><th>规则</th><th>维度</th><th>分值</th><th>法条依据</th><th>原文</th></tr></thead>' +
+      '<div class="cty-hits cty-scroll scroll-y"><table class="tb"><thead><tr><th>规则</th><th>维度</th><th>分值</th><th>法条依据</th><th>原文</th></tr></thead>' +
       '<tbody id="ctyHitsBody"></tbody></table></div></div>';
 
-  const tailCard = '<div class="card">' + ctyTail(c, hits) + "</div>";
+  const tailCard = '<div class="card" data-mc="tail">' + ctyTail(c, hits) + "</div>";
+
+  /* ── 卡片清单：语义顺序固定，左右分栏交给 packCtyGrid() 按实测高度装箱 ──
+     1 六维分解 · 2 风险画像 = 首屏两张读数卡，必须分列首行；
+     3 分维构成 · 4 指标观测 = 明细；5 命中规则 · 6 该市场速读 = 清单与结论。
+     哪一栏内容偏少，就把另一栏的卡提上来补位，两栏收尾尽量齐平，不再出现一大片空白。 */
+  const profCard =
+    '<div class="card" data-mc="profile"><div class="card-h"><b>风险画像</b><span>PROFILE</span>' +
+      '<span class="sp"></span><span class="nh">' + esc(c.band.name) + " · 0–100</span></div>" + profHTML(c) + "</div>";
+
+  const indCard =
+    '<div class="card" data-mc="ind"><div class="card-h"><b>该国家的指标观测</b><span>INDICATORS</span>' +
+      '<span class="sp"></span><span class="nh">原始值可直接回查数据页</span></div>' +
+      '<div class="note cty-scroll">' + indList(c) + "</div></div>";
 
   const html =
-    hero + '<div class="cty-grid">' +
-      '<div class="cty-col">' + dimsCard + makeCard + hitsCard + "</div>" +
-      '<div class="cty-col">' +
-        '<div class="card"><div class="card-h"><b>风险画像</b><span>PROFILE</span>' +
-          '<span class="sp"></span><span class="nh">' + esc(c.band.name) + " · 0–100</span></div>" + profHTML(c) + "</div>" +
-        '<div class="card"><div class="card-h"><b>该国家的指标观测</b><span>INDICATORS</span>' +
-          '<span class="sp"></span><span class="nh">原始值可直接回查数据页</span></div>' +
-          '<div class="note scroll-y" style="max-height:392px;padding-right:4px">' + indList(c) + "</div></div>" +
-        tailCard +
-      "</div></div>";
+    hero + '<div class="cty-grid" id="ctyGrid">' +
+      dimsCard + profCard + makeCard + indCard + hitsCard + tailCard +
+      "</div>";
 
   const box = $("#ctyDetail");
   box.innerHTML = html;
@@ -2068,7 +2076,119 @@ function selectCountry(name) {
     meta: "#ctyHitsN",
     empty: "<tr><td colspan='5'><span class='muted'>该法域当前无生效命中条目</span></td></tr>",
   });
+
+  /* 卡片落位：先把命中表铺出来再装箱，否则量到的是空表高度，装完还会再长一截 */
+  packCtyGrid();
+  ctyFade($("#ctyGrid"));
+  requestAnimationFrame(packCtyGrid);
 }
+
+/* 卡内滚动的提示：内容没到底时底部淡出，告诉用户这张卡还能往下翻 */
+function ctyFade(grid) {
+  if (!grid) return;
+  Array.prototype.forEach.call(grid.querySelectorAll(".cty-scroll"), (el) => {
+    if (el.__fade) { el.__fade(); return; }
+    const upd = () => {
+      const rest = el.scrollHeight - el.scrollTop - el.clientHeight;
+      el.classList.toggle("more", rest > 8);
+    };
+    el.addEventListener("scroll", upd, { passive: true });
+    el.__fade = upd;
+    upd();
+  });
+}
+
+/* ── 国别页自适应双栏 ──────────────────────────────────────────────
+   旧版左右栏是写死的：左栏 六维分解＋分维构成＋命中规则，右栏 画像＋指标＋速读。
+   可内容量因国而异：命中只有 1 条时左栏早早收尾，右栏指标表顶到屏幕外，
+   页面就出现「左边一大片空白、右边堆成一坨」。这一版改成按实测高度装箱：
+   ① 六张卡先按语义顺序排（见 selectCountry 注释）；
+   ② 在当前栏宽下逐张量出真实高度；
+   ③ 枚举分栏方案，取「两栏高度差最小、且尽量贴近默认分栏」的那一版，栏内保持语义顺序；
+   ④ 长表在卡内滚动（.cty-scroll 限高），内容再多也不会把一栏撑开、把另一栏甩下。
+   结果：不管哪一国、内容多少，两栏收尾都尽量齐平，没有悬空的半截栏。 */
+const MC_ORDER = { dims: 0, make: 1, hits: 2, profile: 3, ind: 4, tail: 5 };
+const MC_DEFAULT = { dims: 0, make: 0, hits: 0, profile: 1, ind: 1, tail: 1 };
+function packCtyGrid() {
+  const grid = document.getElementById("ctyGrid");
+  if (!grid) return;
+  const W = grid.clientWidth;
+  /* 视图还没显示时（在别的页后台重画）栏宽是 0，量不出高度，等 route() 切到国别页再装 */
+  if (W < 40) return;
+  const two = W >= 900;
+  grid.classList.toggle("cty-two", two);
+  if (two && grid.dataset.packW === String(W) && grid.querySelector(":scope > .cty-col")) return;
+  const cards = Array.prototype.slice.call(grid.querySelectorAll("[data-mc]"))
+    .sort((a, b) => (MC_ORDER[a.dataset.mc] || 0) - (MC_ORDER[b.dataset.mc] || 0));
+  if (!cards.length) return;
+  grid.style.gridTemplateColumns = two ? "minmax(0,1fr) minmax(0,1fr)" : "minmax(0,1fr)";
+  let A = grid.querySelector(":scope > .cty-col[data-c='a']");
+  let B = grid.querySelector(":scope > .cty-col[data-c='b']");
+  if (!two) {
+    /* 单栏（窄屏/手机）：拆掉包装，按语义顺序直铺，不再装箱 */
+    if (A || B) {
+      cards.forEach((c) => grid.appendChild(c));
+      if (A) A.remove();
+      if (B) B.remove();
+    }
+    grid.dataset.packW = "";
+    return;
+  }
+  if (!A) {
+    A = document.createElement("div");
+    A.className = "cty-col";
+    A.dataset.c = "a";
+    grid.insertBefore(A, grid.firstChild);
+  }
+  if (!B) {
+    B = document.createElement("div");
+    B.className = "cty-col";
+    B.dataset.c = "b";
+    grid.appendChild(B);
+  }
+  /* 先全部放回 a 栏量高：两栏等宽，量到的就是最终高度 */
+  cards.forEach((c) => A.appendChild(c));
+  B.innerHTML = "";
+  const H = cards.map((c) => c.offsetHeight);
+  const GAP = 11;
+  const n = cards.length;
+  const free = [];
+  for (let i = 0; i < n; i += 1) {
+    if (cards[i].dataset.mc !== "dims" && cards[i].dataset.mc !== "profile") free.push(i);
+  }
+  /* 枚举（free 最多 4 张，16 种）：高度差最小优先，其次尽量贴合默认分栏，避免同页跳来跳去 */
+  let best = null;
+  const combos = Math.min(1 << free.length, 256);
+  for (let m = 0; m < combos; m += 1) {
+    const side = new Array(n).fill(0);
+    cards.forEach((c, i) => { side[i] = MC_DEFAULT[c.dataset.mc] || 0; });
+    for (let j = 0; j < free.length; j += 1) side[free[j]] = (m >> j) & 1;
+    let hA = 0, hB = 0, na = 0, nb = 0;
+    for (let i = 0; i < n; i += 1) {
+      if (side[i]) { hB += H[i]; nb += 1; } else { hA += H[i]; na += 1; }
+    }
+    if (na) hA += GAP * (na - 1);
+    if (nb) hB += GAP * (nb - 1);
+    let moves = 0;
+    for (let i = 0; i < n; i += 1) if (side[i] !== (MC_DEFAULT[cards[i].dataset.mc] || 0)) moves += 1;
+    /* 两栏都非空，且不会出现「一栏孤零零一张卡」的失衡组合 */
+    if (!na || !nb || na > 4 || nb > 4) continue;
+    const score = Math.abs(hA - hB) + moves * 26;
+    if (!best || score < best.score) best = { side: side, score: score };
+  }
+  const side = best ? best.side : cards.map((c) => MC_DEFAULT[c.dataset.mc] || 0);
+  const cols = [A, B];
+  cards.forEach((c, i) => cols[side[i] ? 1 : 0].appendChild(c));
+  grid.dataset.packW = String(W);
+  ctyFade(grid);
+}
+
+/* 窗口宽度一变，栏宽和卡片高度都跟着变，重新装箱一次（只在国别页有 grid 时才干活） */
+let ctyPackTO = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(ctyPackTO);
+  ctyPackTO = setTimeout(packCtyGrid, 170);
+}, { passive: true });
 
 function hitRow(h) {
   const meta = S.ruleMap[h.rule] || {};

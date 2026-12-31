@@ -3879,3 +3879,46 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
 
 /* 品类三列原来 min-height 244，企业页只有 6 行选项，底下空出一大片；压到 196 更贴预览图的紧凑感 */
 #v-enterprise .cat3 .cat-c { min-height: 196px; }
+
+/* ═══════════════════ v5.159 · 国别页自适应双栏 ═══════════════════
+   思路：左右栏不再写死卡片，改由 app.js 的 packCtyGrid() 按实测高度装箱。
+   CSS 这边只做三件事：两栏等宽、列内纵向排列、长表卡内滚动（限高后每张卡高度可预期，
+   装箱才可能把两栏收尾摆齐）。栏内卡片顺序、谁在哪一栏，全由 JS 决定。 */
+#v-country .cty-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 11px;
+  align-items: start;
+}
+#v-country .cty-grid > .cty-col { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+#v-country .cty-grid > .cty-col > .card { min-width: 0; }
+#v-country .cty-grid > .cty-col > .card + .card { margin-top: 0; }
+
+/* 长内容在卡内滚动：命中规则、分维构成、指标观测三张表都套 .cty-scroll */
+#v-country .cty-scroll {
+  max-height: 420px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-right: 4px;
+  margin-top: 2px;
+}
+#v-country .cty-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+#v-country .cty-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .12); border-radius: 3px; }
+#v-country .cty-scroll::-webkit-scrollbar-track { background: transparent; }
+/* 表头钉在滚动区顶部，长表往下翻也不丢列名 */
+#v-country .cty-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: rgba(9, 18, 20, .95);
+  backdrop-filter: blur(4px);
+}
+#v-country .cty-hits.cty-scroll { padding-right: 2px; }
+#v-country .note.cty-scroll { line-height: 1.8; }/* 六维瓦片：双栏时栏宽只有一半，一列三个会把「出口管制与两用物项」截断，改两列；
+   单栏（窄屏）时仍按原三列铺，别白白拉高卡片。.cty-two 由 packCtyGrid() 挂上 */
+#v-country .cty-grid.cty-two .dim-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+/* 卡内还有内容没到底：底部淡出，代替「被一刀切」的生硬断行 */
+#v-country .cty-scroll.more {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), rgba(0, 0, 0, .06));
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), rgba(0, 0, 0, .06));
+}
