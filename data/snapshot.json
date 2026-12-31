@@ -1,8 +1,8 @@
 {
  "meta": {
   "snapshot": "2026.12.31",
-  "generated_at": "2026-12-31T09:02:58+0800",
-  "rule_version": "1.25",
+  "generated_at": "2026-12-31T09:10:53+0800",
+  "rule_version": "1.26",
   "days_of_pipeline": 11,
   "auto_rule_count": 150,
   "auto_rule_breakdown": {
@@ -23930,16 +23930,35 @@
   "counts": {
    "today": 493,
    "prev": 493,
-   "added": 0,
+   "added": 3,
    "added_parsed": 0,
    "added_ext": 0,
    "removed": 0,
    "changed": 0,
    "stale": 0,
-   "added_store": 0,
-   "added_7d": 14
+   "added_store": 3,
+   "added_7d": 17
   },
-  "added": [],
+  "added": [
+   {
+    "uid": "eff:EPING-G-TBT-N-EGY-605",
+    "title": "埃及 · 电力法修正（2026 年第 164 号）",
+    "src": "当日生效",
+    "url": "https://eping.wto.org/en/Notification/Details/122448"
+   },
+   {
+    "uid": "eff:FR-2026-23812",
+    "title": "美国 · 物联网网络安全标签",
+    "src": "当日生效",
+    "url": "https://www.federalregister.gov/documents/2026/11/23/2026-23812/cybersecurity-labeling-for-internet-of-things"
+   },
+   {
+    "uid": "eff:FR-2026-18282",
+    "title": "美国 · 手机直连卫星频谱",
+    "src": "当日生效",
+    "url": "https://www.federalregister.gov/documents/2026/09/08/2026-18282/unleashing-unlicensed-spectrum-for-direct-to-device"
+   }
+  ],
   "removed": [],
   "changed": [],
   "news": [
