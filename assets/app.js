@@ -1083,7 +1083,7 @@ function bindMap(root) {
     } else if (cur !== c.country) {
       const bd = bandOf(c.score);
       const miss = DKEYS.filter((k) => c.dims[k] == null);
-      let html = "<b>" + esc(c.country) + "</b> <span class='r'>" + esc(S.iso[c.country] || "") + "</span><br>";
+      let html = "<b>" + esc(c.country) + "</b> <span class='r'>" + esc(iso2Of(c.country)) + "</span><br>";
       if (c.score == null) {
         html += "<span class='tipw'>六维缺 " + miss.map((k) => DIM_SHORT[k] + "（" + k + "）").join("、") +
           "，未计入综合排名：该维既无规则命中也无指标观测值，平台不拿区域均值或估计值凑数。</span>";
@@ -1960,7 +1960,7 @@ function drawCtyList(q) {
   mountStream(box, filt, (c) =>
     '<div class="cty-i' + (curCty === c.country ? " on" : "") + '" data-c="' + esc(c.country) + '">' +
     '<span class="nm">' + flagImg(c.country) + "<b>" + esc(c.country) +
-    "</b><small>" + esc(S.iso[c.country] || "") + "</small></span>" +
+    "</b><small>" + esc(iso2Of(c.country)) + "</small></span>" +
     '<span class="sc" style="color:' + bandColor(c.band) + '">' + num(c.score) + "</span></div>",
     { step: 30, scroller: ".cty-list", meta: "#ctyMeta",
       empty: '<div class="empty">没有匹配的国家或地区，换个写法再试。</div>' });
@@ -4295,37 +4295,150 @@ function rescoreW(bump) {
   return { global: g, top: rows.slice(0, 3), us: pick("美国"), ind: pick("印度"), de: pick("德国") };
 }
 
-/* ── 检索页 ── */
-function srIdle() {
-  const hot = ["301", "232 钢铝", "UFLPA", "电池", "UN38.3", "FCC", "阿联酋", "越南", "反倾销", "两用物项", "服务器", "对讲机"];
-  return '<div class="sr-idle"><div class="sr-tip">输入关键词开始检索，或点下列常用词。</div>' +
-    '<div class="pills" id="srHot">' + hot.map((h) =>
-      '<span class="pill" data-q="' + esc(h) + '">' + esc(h) + "</span>").join("") + "</div></div>";
+/* ── 检索页：三类对象同框；初始态给「现成词组 + 真结果示例」，不搜索也看得出用途 ── */
+function jurZh(jur) {
+  const code = String(jur || "").toUpperCase();
+  if (!code) return "—";
+  if (!S.jurRev) {
+    const iso = S.iso || {}, flg = S.flags || {};
+    const m = {};
+    Object.keys(iso).forEach((zh) => { m[String(iso[zh]).toUpperCase()] = zh; });
+    Object.keys(iso).forEach((zh) => {
+      const a2 = flg[String(iso[zh]).toUpperCase()];
+      if (a2) m[String(a2).toUpperCase()] = zh;
+    });
+    Object.keys(flg).forEach((a3) => { if (!m[String(flg[a3]).toUpperCase()]) m[String(flg[a3]).toUpperCase()] = a3; });
+    S.jurRev = m;
+  }
+  return S.jurRev[code] || code;
 }
-
+function iso2Of(country) {
+  const a3 = (S.iso || {})[country];
+  const a2 = (a3 && (S.flags || {})[a3]) || a3 || "—";
+  return String(a2).toUpperCase();
+}
+function srHits(c) {
+  const ru = c.rules_used || {};
+  let n = 0;
+  Object.keys(ru).forEach((k) => { n += (ru[k] || []).length; });
+  return n || (c.hits ? c.hits.length : 0);
+}
+function srSeedHit(kind, q) {
+  const s = String(q).toLowerCase();
+  if (kind === "rule") return ((S.rules && S.rules.rules) || []).filter((r) => (r.name + r.id + (r.basis || "")).toLowerCase().includes(s));
+  if (kind === "cty") return (S.snap.countries || []).filter((c) => c.country.indexOf(q) >= 0 || String(S.iso[c.country] || "").toLowerCase().includes(s));
+  return ((S.prod && S.prod.nodes) || []).filter((n) => n.name.toLowerCase().includes(s));
+}
+function srExample(kind, q) {
+  const hit = srSeedHit(kind, q);
+  const n = hit.length;
+  const t = hit[0];
+  if (!t) return "";
+  let head = "", body = "";
+  if (kind === "rule") {
+    head = '<i class="t-rule">规则</i><em>RULES</em>';
+    body = '<b class="sr2-ex-t">' + esc(t.name) + '</b>' +
+      '<span class="sr2-ex-p">' + esc(t.basis || "依据待补") + '</span>' +
+      '<span class="sr2-ex-m"><i>' + esc(t.dim) + " " + esc((DIM_SHORT || {})[t.dim] || "") + '</i>' +
+      '<i>分值 ' + (t.severity == null ? "—" : t.severity) + '</i><i>' + esc(jurZh(t.jur)) + '</i></span>';
+  } else if (kind === "cty") {
+    head = '<i class="t-cty">国家</i><em>COUNTRIES</em>';
+    body = '<b class="sr2-ex-t">' + esc(t.country) + ' <span class="rule-pill">' + esc(iso2Of(t.country)) + '</span></b>' +
+      '<span class="sr2-ex-p">综合 ' + num(t.score) + ' · ' + esc(t.band.name) + ' · 命中 ' + srHits(t) + ' 条规则</span>' +
+      '<span class="sr2-ex-m"><i>D1 ' + num(t.dims.D1) + '</i><i>D3 ' + num(t.dims.D3) + '</i><i>D5 ' + num(t.dims.D5) + '</i></span>';
+  } else {
+    head = '<i class="t-prod">品类</i><em>PRODUCTS</em>';
+    body = '<b class="sr2-ex-t">' + esc(t.name) + '</b>' +
+      '<span class="sr2-ex-p">HTS ' + esc(t.hts_us || "待核") + ' · 关联规则 ' + (t.rules || []).length + ' 条 · 认证 ' +
+      esc((t.certs || []).join("、") || "—") + '</span>' +
+      '<span class="sr2-ex-m"><i>L3 末级</i><i>上级 ' + esc(t.parent || "—") + '</i></span>';
+  }
+  return '<div class="sr2-ex" data-q="' + esc(q) + '" tabindex="0" role="button">' +
+    '<span class="sr2-ex-h">' + head + '<u>命中 ' + n + ' 条</u></span>' + body +
+    '<span class="sr2-ex-go">检索「' + esc(q) + '」看全部 ' + n + ' 条 <b>→</b></span></div>';
+}
+function srIdle() {
+  const groups = [
+    ["贸易救济", "#FFB458", ["301", "232 钢铝", "反倾销", "双反"]],
+    ["认证准入", "#5CF2C8", ["UN38.3", "FCC", "CE", "电池"]],
+    ["国家", "#7FD8FF", ["美国", "越南", "阿联酋", "墨西哥"]],
+    ["品类", "#B7A8FF", ["对讲机", "笔记本", "充电器", "无人机"]]
+  ];
+  return '<div class="sr2-idle">' +
+    '<div class="sr2-lead"><b>不用先想关键词</b><span>下面四组是现成检索词，点一下就出结果；再往下一排是三条真实命中示例，说明每条结果里能看到什么。</span></div>' +
+    '<div class="sr2-groups">' + groups.map((g) =>
+      '<div class="sr2-g" style="--gk:' + g[1] + '"><span class="sr2-gk">' + g[0] + '</span>' +
+      '<div class="pills">' + g[2].map((w) => '<span class="pill" data-q="' + esc(w) + '">' + esc(w) + '</span>').join("") + '</div></div>').join("") +
+    '</div>' +
+    '<div class="sr2-sec"><b>示例结果</b><span>SAMPLE HITS</span><span class="sp"></span><span class="nh">点示例卡＝执行该检索</span></div>' +
+    '<div class="sr2-exs">' + srExample("rule", "301") + srExample("cty", "越南") + srExample("prod", "对讲机") + '</div>' +
+    '</div>';
+}
 function renderSearch() {
   const rl = (S.rules && S.rules.rules) || [];
+  const ns = (S.snap && S.snap.countries) || [];
+  const pn = (S.prod && S.prod.nodes) || [];
+  const nL3 = pn.filter((n) => n.level === 3).length;
   const jurCnt = {};
   rl.forEach((r) => { if (r.jur) jurCnt[r.jur] = (jurCnt[r.jur] || 0) + 1; });
-  const jurTop = Object.keys(jurCnt).sort((a, b) => jurCnt[b] - jurCnt[a]).slice(0, 6)
-    .map((k) => k + " " + jurCnt[k]).join(" · ");
   const nWide = Object.keys(jurCnt).length;
+  const jurTop = Object.keys(jurCnt).sort((a, b) => jurCnt[b] - jurCnt[a]).slice(0, 8);
+  const maxJ = jurCnt[jurTop[0]] || 1;
+  const ms = S.measures || {};
+  let evN = 0;
+  Object.keys(ms).forEach((k) => { evN += ms[k].n || 0; });
+  const mk = [["US-232-STEEL", "232 钢铝", "#FFB458"], ["US-232-AUTO", "232 整车", "#FFB458"],
+    ["US-301-FL", "301 清单", "#5CF2C8"], ["US-UFLPA", "UFLPA 实体", "#7FD8FF"],
+    ["US-232-CHIP", "232 芯片", "#B7A8FF"], ["US-AD-CVD", "双反案件", "#FF8FA3"]];
+  const ev = S.evidence || {};
+  const mkc = {};
+  ((ev.adcvd && ev.adcvd.rows) || []).forEach((r) => { const k = r["国家"]; if (k) mkc[k] = (mkc[k] || 0) + 1; });
+  ((ev.tariff && ev.tariff.rows) || []).forEach((r) => { const k = r["市场"]; if (k) mkc[k] = (mkc[k] || 0) + 1; });
+  const mkList = Object.keys(mkc).sort((a, b) => mkc[b] - mkc[a]);
+  const mkChips = mkList.map((k) => '<div class="sr2-mk-i"><span>' + esc(k) + '</span><b>' + mkc[k] + '</b></div>').join("");
+  const evRows = mk.filter((x) => ms[x[0]]).map((x) =>
+    '<div class="sr2-ev" style="--ek:' + x[2] + '"><i></i><span>' + x[1] + '</span><b>' + ms[x[0]].n + '</b><u>' + esc(ms[x[0]].unit || "条") + '</u></div>').join("");
+
   const html =
-    '<div class="card"><div class="card-h"><b>检索</b><span>SEARCH</span><span class="sp"></span>' +
-      '<span class="nh">规则名称、法条依据、国家、品类</span></div>' +
-      '<input class="search" id="srInput" placeholder="输入关键词，例如 301、电池、阿联酋、UN38.3">' +
-      '<div class="pills" id="srScope" style="margin-bottom:10px">' +
-        '<span class="pill on" data-s="all">全部</span><span class="pill" data-s="rule">规则</span>' +
-        '<span class="pill" data-s="cty">国家</span><span class="pill" data-s="prod">品类</span></div>' +
-      '<div id="srOut">' + srIdle() + "</div></div>" +
-    '<div class="card" id="srCovCard" style="margin-top:10px"><div class="card-h"><b>可检索范围</b><span>COVERAGE</span></div>' +
-      '<div class="sr-cov">' + [
-        [String(rl.length), "条规则", nWide + " 个法域 · " + jurTop],
-        ["190", "个国家", "六维齐全 178 个，待精算 12 个"],
-        ["71", "个末级品类", "分属 22 中类、6 大类"],
-        ["941", "条税号级证据", "232 钢铝 480 · 汽车 147 · UFLPA 210 等"],
-      ].map((x) => '<div class="sr-cov-i"><b>' + x[0] + "</b><span>" + x[1] + "</span><u>" + x[2] + "</u></div>").join("") +
-      "</div></div>";
+    '<div class="ent-hero" id="srHero"><div class="eh-k">SEARCH · 检索台</div>' +
+      '<div class="eh-t">三类对象，一条检索框</div>' +
+      '<div class="eh-p">规则 / 国家 / 品类同框检索：规则按名称与法条依据命中，国家可再点进六维拆解，品类带 HTS 与常见认证。</div>' +
+      '<div class="sr2-stats">' + [
+        [String(rl.length), "条规则", nWide + " 个法域"],
+        [String(ns.length), "个国家", "六维评分"],
+        [String(nL3), "个末级品类", "6 大类 / 22 中类"],
+        [String(evN), "条税号级证据", "6 组措施逐条挂官方原文"]
+      ].map((x) => '<div class="sr2-stat"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
+      '</div></div>' +
+    '<div class="sr2-grid">' +
+      '<div class="sr2-main">' +
+        '<div class="card sr2-box"><div class="card-h"><b>检索</b><span>SEARCH</span><span class="sp"></span>' +
+          '<span class="nh">规则名称 · 法条依据 · 国家 · 品类</span></div>' +
+          '<div class="sr2-field"><span class="sr2-ic">⌕</span>' +
+            '<input class="sr2-input" id="srInput" placeholder="输入关键词，例如 301、电池、阿联酋、UN38.3">' +
+            '<span class="sr2-keys"><i>Enter</i> 检索 <i>Esc</i> 清空 <i>/</i> 聚焦</span></div>' +
+          '<div class="pills" id="srScope"><span class="pill on" data-s="all">全部</span><span class="pill" data-s="rule">规则</span>' +
+            '<span class="pill" data-s="cty">国家</span><span class="pill" data-s="prod">品类</span>' +
+            '<span class="sr2-scope-note">作用域切换后立即重查</span></div>' +
+          '<div id="srOut">' + srIdle() + '</div>' +
+          '<div class="sr2-how3">' + [["分值", "规则分值是命中后的加权分（越大越严），不是发生概率"], ["国家", "点国家行进国别页，看六维拆解与命中清单"], ["品类", "带 HTS 与常见认证，规则按适用面挂载"]]
+            .map((x) => '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join("") + '</div></div>' +
+      '</div>' +
+      '<div class="sr2-rail">' +
+        '<div class="card"><div class="card-h"><b>检索范围分布</b><span>COVERAGE</span><span class="sp"></span>' +
+          '<span class="nh">' + nWide + " 个法域</span></div>" +
+          '<div class="sr2-blk"><div class="sr2-blk-h"><b>规则集中在哪</b><span>TOP 8 JURISDICTIONS</span></div>' +
+          jurTop.map((k) => '<div class="sr2-bar"><span>' + esc(jurZh(k)) + '</span><span class="sr2-bar-t"><i style="width:' +
+            (jurCnt[k] / maxJ * 100).toFixed(1) + '%"></i></span><b>' + jurCnt[k] + '</b></div>').join("") + '</div>' +
+          '<div class="sr2-blk"><div class="sr2-blk-h"><b>品类分三层</b><span>PRODUCT TREE</span></div>' +
+            '<div class="sr2-lv"><div><b>6</b><span>大类</span></div><div><b>22</b><span>中类</span></div><div><b>' + nL3 + '</b><span>末级</span></div></div></div>' +
+          '<div class="sr2-blk"><div class="sr2-blk-h"><b>税号级证据 ' + evN + ' 条</b><span>LINE-LEVEL</span></div>' +
+            evRows + '</div>' +
+          '<div class="sr2-blk"><div class="sr2-blk-h"><b>证据落在这些市场</b><span>MARKETS · ' + mkList.length + '</span></div>' +
+            '<div class="sr2-mk">' + mkChips + '</div>' +
+            '<div class="sr2-mk-n">逐条挂官方域名，采集日 ' + esc(ev.generated_at || "—") + '</div></div>' +
+          '</div></div>' +
+      '</div></div>';
   $("#v-search").innerHTML = html;
   let scope = "all";
   $("#srScope").addEventListener("click", (e) => {
@@ -4337,47 +4450,66 @@ function renderSearch() {
     run();
   });
   $("#srInput").addEventListener("input", run);
+  $("#srInput").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { $("#srInput").value = ""; run(); }
+    if (e.key === "Enter") run();
+  });
+  if (!S.srSlash) {
+    S.srSlash = true;
+    document.addEventListener("keydown", (e) => {
+      const v = $("#v-search");
+      if (!v || !v.classList.contains("on")) return;
+      const inp = $("#srInput");
+      if (!inp) return;
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA") { e.preventDefault(); inp.focus(); }
+    });
+  }
   $("#srOut").addEventListener("click", (e) => {
-    const p = e.target.closest("#srHot .pill");
-    if (!p) return;
-    $("#srInput").value = p.dataset.q;
-    run();
+    const q = e.target.closest("[data-q]");
+    if (q && q.dataset.q) { $("#srInput").value = q.dataset.q; run(); $("#srInput").focus(); return; }
+    const c = e.target.closest("[data-c]");
+    if (c && c.dataset.c) location.hash = "#country/" + encodeURIComponent(c.dataset.c);
   });
 
   function run() {
-    const q = $("#srInput").value.trim().toLowerCase();
+    const qv = $("#srInput").value.trim();
+    const q = qv.toLowerCase();
     if (!q) { $("#srOut").innerHTML = srIdle(); return; }
     let html = "";
+    let tot = 0;
     if (scope === "all" || scope === "rule") {
-      const rs = S.rules.rules.filter((r) =>
-        (r.name + r.id + (r.basis || "")).toLowerCase().includes(q));
-      html += sec("规则", rs.length, rs.slice(0, 10).map((r) =>
-        '<div class="sr-item"><h4>' + esc(r.name) + " <span class='rule-pill'>" + esc(r.id) + "</span></h4>" +
-        "<p>" + esc(r.basis || "—") + "</p><div class='meta'><span>维度 " + esc(r.dim) + "</span><span>分值 " + r.severity +
-        "</span><span>法域 " + esc(r.jur) + "</span>" +
-        (r.source ? '<a href="' + esc(ufix(r.source).url) + '" target="_blank" rel="noopener">' + ufixLabel(r.source, "原文") + "</a>" : "") + "</div></div>"));
+      const rs = rl.filter((r) => (r.name + r.id + (r.basis || "")).toLowerCase().includes(q));
+      tot += rs.length;
+      html += srSec("规则", "RULES", "#5CF2C8", rs.length, rs.slice(0, 10).map((r) =>
+        '<div class="sr-item sr2-row"><h4>' + esc(r.name) + ' <span class="rule-pill">' + esc(r.id) + '</span></h4>' +
+        '<p>' + esc(r.basis || "—") + '</p><div class="meta"><span>' + esc(r.dim) + " " + esc((DIM_SHORT || {})[r.dim] || "") + '</span>' +
+        '<span>分值 ' + r.severity + '</span><span>' + esc(jurZh(r.jur)) + '</span>' +
+        (r.source ? '<a href="' + esc(ufix(r.source).url) + '" target="_blank" rel="noopener">' + ufixLabel(r.source, "原文") + '</a>' : "") + '</div></div>'));
     }
     if (scope === "all" || scope === "cty") {
-      const cs = S.snap.countries.filter((c) => c.country.toLowerCase().includes(q) || (S.iso[c.country] || "").toLowerCase().includes(q));
-      html += sec("国家", cs.length, cs.slice(0, 10).map((c) =>
-        '<div class="sr-item" data-c="' + esc(c.country) + '"><h4>' + esc(c.country) + " <span class='rule-pill'>" +
-        esc(S.iso[c.country] || "") + "</span></h4><p>综合 " + num(c.score) + " · " + esc(c.band.name) +
-        " · 命中 " + c.hits.length + " 条</p></div>"));
+      const cs = ns.filter((c) => c.country.toLowerCase().includes(q) || String(S.iso[c.country] || "").toLowerCase().includes(q));
+      tot += cs.length;
+      html += srSec("国家", "COUNTRIES", "#7FD8FF", cs.length, cs.slice(0, 10).map((c) =>
+        '<div class="sr-item sr2-row" data-c="' + esc(c.country) + '"><h4>' + esc(c.country) + ' <span class="rule-pill">' +
+        esc(iso2Of(c.country)) + '</span></h4><p>综合 ' + num(c.score) + " · " + esc(c.band.name) + " · 命中 " + srHits(c) + ' 条规则</p>' +
+        '<div class="meta">' + ["D1", "D2", "D3", "D4", "D5", "D6"].map((d) => '<span>' + d + " " + num(c.dims[d]) + '</span>').join("") +
+        '<span class="sr2-go">进国别页 →</span></div></div>'));
     }
     if (scope === "all" || scope === "prod") {
-      const ps = S.prod.nodes.filter((n) => n.name.toLowerCase().includes(q));
-      html += sec("品类", ps.length, ps.slice(0, 10).map((n) =>
-        '<div class="sr-item"><h4>' + esc(n.name) + "</h4><p>HTS " + esc(n.hts_us || "待核") +
-        " · 关联规则 " + (n.rules || []).length + " 条 · 认证 " + (n.certs || []).join("、") + "</p></div>"));
+      const ps = pn.filter((n) => n.name.toLowerCase().includes(q));
+      tot += ps.length;
+      html += srSec("品类", "PRODUCTS", "#B7A8FF", ps.length, ps.slice(0, 10).map((n) =>
+        '<div class="sr-item sr2-row"><h4>' + esc(n.name) + '</h4><p>HTS ' + esc(n.hts_us || "待核") + " · 关联规则 " +
+        (n.rules || []).length + " 条 · 认证 " + esc((n.certs || []).join("、") || "—") + '</p>' +
+        '<div class="meta"><span>' + (n.level === 3 ? "L3 末级" : "L" + n.level) + '</span><span>上级 ' + esc(n.parent || "—") + '</span></div></div>'));
     }
-    $("#srOut").innerHTML = html || '<div class="empty">没有找到匹配项。</div>';
-    $("#srOut").querySelectorAll("[data-c]").forEach((el) => {
-      el.style.cursor = "pointer";
-      el.addEventListener("click", () => { location.hash = "#country/" + encodeURIComponent(el.dataset.c); });
-    });
+    $("#srOut").innerHTML = tot ? html : '<div class="sr2-none"><b>没有匹配项</b><span>换个更短的词试试，例如「电池」「越南」「301」；也可以点上面四组现成检索词。</span></div>';
   }
-  function sec(t, n, arr) {
-    return '<div class="card-h" style="margin:6px 0"><b>' + t + "</b><span>" + n + " 条</span></div>" + (arr.join("") || "");
+  function srSec(t, en, col, n, arr) {
+    return '<div class="sr2-grp" style="--sc:' + col + '"><div class="sr2-sec sr2-sec-r"><b>' + t + '</b><span>' + en + '</span>' +
+      '<span class="sr2-sec-n">' + n + ' 条' + (n > 10 ? " · 列前 10" : "") + '</span>' +
+      '<span class="sp"></span></div>' + (arr.join("") || '<div class="empty">无匹配</div>') + '</div>';
   }
 }
 
