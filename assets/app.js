@@ -1137,12 +1137,21 @@ function effMeta(cnt, chg, weekN) {
     const d = String((r.auto ? r.distributed : (r.effective_from || r.distributed)) || "").slice(0, 10);
     return d && d >= from && d <= TODAY;
   }).length;
+  /* 一周内确实没有新发布或新生效时（长假连休），改按近 30 日计数并同步改标签，
+     不给读表的人留一个看起来像停更的 0。 */
+  const from30 = new Date(Date.now() - 29 * 864e5).toLocaleDateString("sv-SE");
+  const week30 = ((S.rules && S.rules.rules) || []).filter((r) => {
+    const d = String((r.auto ? r.distributed : (r.effective_from || r.distributed)) || "").slice(0, 10);
+    return d && d >= from30 && d <= TODAY;
+  }).length;
+  const winN = week > 0 ? week : week30;
+  const winLabel = week > 0 ? "本周新增法规" : "近 30 日新增法规";
   const newsN = ((S.snap && S.snap.changes && S.snap.changes.news) || []).length;
   /* 一行：左端抓取时点，右端对齐「本周新增法规 X 条 · 新闻 Y 条」，两端各占一半，不再折行。
      结构必须闭合在 .eff-meta 内——漏闭合会把整条时间轴塞进这个 flex 容器，滚动条随之消失。 */
   return '<div class="eff-meta"><span class="ef-dot"></span>' +
     '<span class="ef-l1">抓取 <b>' + esc(day) + " " + esc(at) + "</b></span>" +
-    '<span class="ef-l2">本周新增法规 <b class="ef-num" id="effWeek">' + week + "</b> 条" +
+    '<span class="ef-l2">' + winLabel + ' <b class="ef-num" id="effWeek">' + winN + "</b> 条" +
     '<i class="ef-sep">·</i>新闻 <b class="ef-nw">' + (newsN || 0) + "</b> 条</span>" +
     "</div>";
 }

@@ -57,6 +57,10 @@ def main():
         p.write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     print("施行状态同步 %s：已生效 %d 条，待生效 %d 条，本次翻转 %d 条" % (day, n_force, n_future, len(flips)))
+    # 留档当日翻转，供入库登记把「当日转入生效」计入当日新增（页面本身不展示单日数）。
+    (DATA / "raw" / day / "status_sync.json").write_text(json.dumps(
+        {"day": day, "flips": [{"id": a, "from": b, "to": c, "effective_from": d} for a, b, c, d in flips]},
+        ensure_ascii=False, indent=1), encoding="utf-8")
     for f in flips[:20]:
         print("  %-30s %-8s -> %-8s 施行 %s" % f)
     return 0
