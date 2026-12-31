@@ -113,6 +113,7 @@ def main():
     # ePing 通报规则同样是规则、同样按关境计分。数据页若只数手写规则，
     # 「规则 404 条」就会和首页「最近生效」列表里的条数对不上，所以一并计入。
     ep_rules_n = 0
+    ep_r = []
     ep_p = DATA / "eping_rules.json"
     if ep_p.exists():
         try:
@@ -207,13 +208,17 @@ def main():
                             "非 WTO 成员·无此源"),
         })
 
-    # 近 7 日新通报：上游分发日每天都有，单日「今日新增」常为 0（当天上游未发），
-    # 页面按周口径展示，避免被读成「没在更新」（2026-12-31 增加）。
+    # 新通报计数：上游按批次分发（一批可空十几天），单日「今日新增」常为 0，
+    # 页面改按近 30 日口径展示，取通报库全量按分发日统计，不再受 10 天回看窗限制。
     ep_new_7d = 0
+    ep_new_30d = 0
     if day:
         from datetime import date, timedelta
-        cut = (date(*[int(x) for x in day.split("-")]) - timedelta(days=6)).isoformat()
-        ep_new_7d = sum(1 for it in ep_items if str(it.get("distributed") or "")[:10] >= cut)
+        d0 = date(*[int(x) for x in day.split("-")])
+        cut7 = (d0 - timedelta(days=6)).isoformat()
+        cut30 = (d0 - timedelta(days=29)).isoformat()
+        ep_new_7d = sum(1 for it in ep_items if str(it.get("distributed") or "")[:10] >= cut7)
+        ep_new_30d = sum(1 for r in ep_r if str(r.get("distributed") or "")[:10] >= cut30)
 
     ep_stats = {}
     if day and (RAW / day / "eping_compiled.json").exists():
@@ -236,6 +241,7 @@ def main():
         "eping_members": len(ep_by_country),
         "eping_new_today": len(ep_new),
         "eping_new_7d": ep_new_7d,
+        "eping_new_30d": ep_new_30d,
         "eping_items_window": len(ep_items),
         "eping_latest_distributed": ep_meta.get("latest_distributed"),
         "eping_gap_days": ep_meta.get("gap_days"),
@@ -257,7 +263,7 @@ def main():
         "rows": rows,
     }
     (DATA / "coverage.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("覆盖表：%d 关境｜日更+法包 %d｜仅法包 %d｜仅日更 %d｜空缺 %d｜日更源 %d｜规则 %d 条 / %d 法域" % (
+    print("覆盖表：%d 个国家或地区｜日更+法包 %d｜仅法包 %d｜仅日更 %d｜空缺 %d｜日更源 %d｜规则 %d 条 / %d 法域" % (
         tot["countries"], tot["daily_and_pack"], tot["pack_only"], tot["daily_only"], tot["none"],
         tot["daily_sources"], tot["rules"], tot["jurisdictions_with_rules"]))
     print("空缺样例：", [r["country"] for r in rows if r["mode"] == "空缺"][:12])

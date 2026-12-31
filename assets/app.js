@@ -4278,7 +4278,7 @@ function dataBody() {
         '<span class="nh">编排时间 ' + esc((cov.generated_at || "").slice(0, 16).replace("T", " ")) + "</span></div>" +
       '<div class="cov-kpis">' +
         '<div class="cov-k"><b>' + (t.eping_members || 0) + "</b><span>有 WTO 通报源</span></div>" +
-        '<div class="cov-k hl2"><b>' + (t.eping_new_7d != null ? t.eping_new_7d : (t.eping_new_today || 0)) + "</b><span>近 7 日新增通报</span></div>" +
+        '<div class="cov-k hl2"><b>' + (t.eping_new_30d != null ? t.eping_new_30d : (t.eping_new_7d || 0)) + "</b><span>近 30 日新增通报</span></div>" +
         '<div class="cov-k"><b>' + (t.eping_scored || 0) + "</b><span>今日入分</span></div>" +
         '<div class="cov-k"><b>' + (t.eping_pending || 0) + "</b><span>待生效</span></div>" +
         '<div class="cov-k"><b>' + (t.eping_evidence || 0) + "</b><span>仅作证据</span></div>" +
@@ -4287,8 +4287,7 @@ function dataBody() {
       '<div class="cov-wrap"><table class="tb"><thead><tr><th>国家或地区</th><th>法域</th><th>通报日检</th><th>今日</th><th>本地法包</th><th>日更源</th><th>覆盖态</th></tr></thead><tbody id="mdCovBody"></tbody></table></div>' +
       '<div class="note" style="margin-top:8px">' +
         "每个国家或地区每天都查同一件事：世界贸易组织通报系统（ePing）里，该成员今天有没有新的 TBT／SPS 通报。窗口回看 10 天，按通报编号去重，" +
-        "最新分发日一般滞后三到四天，所以「今日新增」是相对上一份快照的新编号，不是按日历日硬切；" +
-        "上方计数按近 7 日口径，单日为零不代表停更，看周口径即可。" +
+        "最新分发日一般滞后三到四天，通报按批次发布，因此上方计数取近 30 日口径，不以单日为零判定停更。" +
         "全库 191 个国家或地区里，" + (t.eping_members || 0) + " 个可查到通报，其余 " + (t.countries - (t.eping_members || 0)) + " 个不是世贸成员或不在成员名单，标「无此源」，不冒充已检查。" +
         "</div>" +
       '<div class="note" style="margin-top:6px">三档落地，口径不混：① 与 3C 有关的通报折算成 D1 风险规则入分，' +

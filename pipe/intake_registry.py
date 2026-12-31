@@ -87,11 +87,14 @@ def main():
         added = []
         print("入库登记：首次建档 %d 条（不回填今日新增）" % len(seen))
     else:
-        added = [dict(v, uid="reg:" + rid) for rid, v in cur.items() if rid not in seen]
         for rid, v in cur.items():
             if rid not in seen:
                 seen[rid] = {"first_seen": day, "src": v["src"]}
-        print("入库登记：全渠道新出现 %d 条" % len(added))
+        # 当日新增按「首次出现日等于跑批日」取，而不是「本次跑批比上次多了什么」：
+        # 同一天补跑第二次时前者仍有值，后者必然归零，面板会被误读成停更。
+        added = [dict(v, uid="reg:" + rid) for rid, v in cur.items()
+                 if (seen.get(rid) or {}).get("first_seen") == day]
+        print("入库登记：当日新入库 %d 条（当日累计）" % len(added))
 
     # 近 7 日（含当日）新出现条数：页面按周口径展示的兜底数
     since = (date(*[int(x) for x in day.split("-")]) - timedelta(days=6)).isoformat()
@@ -111,7 +114,8 @@ def main():
     counts = diff.setdefault("counts", {})
     counts["added"] = len(diff.get("added") or [])
     counts["added_store"] = len(fresh)
-    counts["added_7d"] = len(week) + len([x for x in fresh if x["uid"][4:] not in week])
+    counts["added_7d"] = max(len(week) + len([x for x in fresh if x["uid"][4:] not in week]),
+                             counts["added"])
     dump(dp, diff)
     dump(reg_p, {"version": 1, "updated": day, "count": len(seen), "ids": seen})
 
