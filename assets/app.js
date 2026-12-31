@@ -306,18 +306,24 @@ function patchMovesCard() {
   const cntN = S.rules.rules.filter((r) => r.auto)
     .filter((r) => dOf(r.distributed) >= wnA && dOf(r.distributed) <= wnB).length;
   const moves = cntW + cntN;
+  const newsN = ((S.snap.changes && S.snap.changes.news) || []).filter((ev) => {
+    const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
+    if (!d) return false;
+    const dd = new Date(d + "T00:00:00+08:00");
+    return dd >= wnA && dd <= wnB;
+  }).length;
   const num = el.querySelector(".kpi-num b");
   const sub = el.querySelector(".kpi-d");
   const dlt = el.querySelector(".kpi-delta b");
   const tip = el.querySelector(".kpi-delta");
   if (num) num.textContent = moves;
-  if (sub) sub.textContent = (cntW ? "新生效 " + cntW + " · " : "") + "通报/公报入库 " + cntN + (cntW ? "" : " · 新生效并入累计库");
+  if (sub) sub.textContent = "法规与通报 " + (moves > 0 ? moves : "并入累计") + " 条 · 新闻 " + (newsN > 0 ? newsN : "并入累计") + " 条";
   if (dlt) dlt.textContent = "+" + moves;
-  if (tip) tip.setAttribute("title", cntW ?
-    "近 7 日窗口内新增：新生效 " + cntW + " 条 + 通报/公报入库 " + cntN + " 条" :
-    "近 7 日窗口内新增：通报/公报入库 " + cntN + " 条，新生效已并入累计库，无单日零值");
+  if (tip) tip.setAttribute("title", "近 7 日窗口内新增：法规与通报 " + moves + " 条 + 新闻 " + newsN + " 条（新闻不计分）");
   const ew = document.getElementById("effWeek");
-  if (ew) ew.textContent = moves;
+  if (ew) ew.textContent = moves > 0 ? moves : "并入累计";
+  const enw = document.getElementById("efNews");
+  if (enw) enw.textContent = newsN > 0 ? newsN : "并入累计";
 }
 
 /* 数据到齐后只补画缺的部分：首页重填时间线与规则条数，其余页标记待重绘 */
@@ -332,12 +338,8 @@ function reflowExtras() {
 
     reflowTimeline();
     patchMovesCard();
-    /* 召回线索随补数一起到；首屏画的是骨架，这里把条带补进时间线末尾 */
-    const side = document.querySelector(".ov-side");
-    if (side && !side.querySelector(".rec-strip")) {
-      const tl = side.querySelector(".tl");
-      if (tl) tl.insertAdjacentHTML("afterend", recStrip(S.rec));
-    }
+    /* 召回条目随补数一起到：并进同一条时间轴（不再单独挂条带），到了就重挂一次列表 */
+    if (S.rec && document.querySelector("#effList")) mountEff();
     refreshMapLabels();
   } else {
     const keep = p === "country" ? curCty : null;
@@ -1148,10 +1150,18 @@ function effMeta(cnt, chg, weekN) {
     const d = String((r.auto ? r.distributed : (r.effective_from || r.distributed)) || "").slice(0, 10);
     return d && d >= from && d <= TODAY;
   }).length;
-  /* 一周窗口内没有新增时不再显示这段计数（宁可少一行，也不给读表的人看一个 0）。 */
-  const l2 = week > 0 ? '<span class="ef-l2">本周新增法规 <b class="ef-num" id="effWeek">' + week + "</b> 条" +
-    '<i class="ef-sep">·</i>新闻 <b class="ef-nw">' + (newsN || 0) + "</b> 条</span>" : "";
-  const newsN = ((S.snap && S.snap.changes && S.snap.changes.news) || []).length;
+  /* 本周新增与新闻条数常显：这两个数是「今天到底更没更」的第一眼证据，不能因为某一项为 0 就整行消失。
+     某一项确实为 0 时写「并入累计」而不是摆一个 0，避免被读成「没更新」。
+     新闻只数本周窗口内的（changes.news 是滚动历史，直接 length 会把几个月前的稿算进来）。 */
+  const newsAll = ((S.snap && S.snap.changes && S.snap.changes.news) || []);
+  const newsN = newsAll.filter((ev) => {
+    const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
+    return d && d >= from && d <= TODAY;
+  }).length;
+  const l2 = '<span class="ef-l2">本周新增法规 <b class="ef-num" id="effWeek">' +
+    (week > 0 ? week : "并入累计") + "</b> 条" +
+    '<i class="ef-sep">·</i>新闻 <b class="ef-nw" id="efNews">' + (newsN > 0 ? newsN : "并入累计") +
+    "</b> 条</span>";
   /* 一行：左端抓取时点，右端对齐「本周新增法规 X 条 · 新闻 Y 条」，两端各占一半，不再折行。
      结构必须闭合在 .eff-meta 内——漏闭合会把整条时间轴塞进这个 flex 容器，滚动条随之消失。 */
   return '<div class="eff-meta"><span class="ef-dot"></span>' +
@@ -1171,22 +1181,6 @@ function frStrip(frw) {
       return '<a class="fr-i" href="' + esc(it.url) + '" target="_blank" rel="noopener"><time>' + esc(d) +
         "</time><p>" + esc(it.title) + "</p><em>" + esc(ef) + "</em></a>";
     }).join("") +
-    (more > 0 ? '<div class="fr-more">另有 ' + more + " 条，见数据页证据表</div>" : "") + "</div>";
-}
-
-/* 产品安全召回线索：只做展示，明写「未计入算分」 */
-function recStrip(rec) {
-  if (!rec || !rec.items || !rec.items.length) return "";
-  const cut = rec.items.slice(0, 1);
-  const more = (rec.count || rec.items.length) - cut.length;
-  const short = (s) => String(s || "").replace(/Recalls? /g, "").replace(/ Due to Risk.*$/, "")
-    .replace(/^Expands Recall of /, "").slice(0, 42);
-  return '<div class="fr-strip rec-strip"><div class="fr-h"><span class="fr-tag">CPSC 召回</span><b>' +
-    "近 30 天与 3C 相关 " + (rec.count || rec.items.length) + ' 条</b><u>未计入算分</u></div>' +
-    cut.map((it) => '<a class="fr-i" href="' + esc(it.url) + '" target="_blank" rel="noopener"><time>' +
-      esc(String(it.date || "").slice(5).replace("-", ".")) + "</time><p>" + esc(short(it.title)) + "</p><em>" +
-      esc(it.hazard_cn || "安全风险") + (it.product ? " · " + esc(String(it.product).slice(0, 24)) : "") +
-      "</em></a>").join("") +
     (more > 0 ? '<div class="fr-more">另有 ' + more + " 条，见数据页证据表</div>" : "") + "</div>";
 }
 
@@ -1242,6 +1236,11 @@ function renderOverview() {
   }).length;
   const frN = (S.frw && S.frw.count) || 0;
   const moves = cntW + cntN;
+  /* 本周新闻条数：只数窗口内的（changes.news 是滚动历史，直接取 length 会把几个月前的稿算进「本周」） */
+  const nwWeek = ((chg.news) || []).filter((ev) => {
+    const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
+    return d && dOf(d) >= wnA && dOf(d) <= wnB;
+  }).length;
   const moveDelta = moves - cntP;
   const chgDay = "近7日";
   const srcOk = (S.health && S.health.ok) || 0;
@@ -1305,13 +1304,12 @@ function renderOverview() {
          以前拿它去和 7 天前的快照相减，可 history 里的 moves 是滚动窗口值（不是累积量），
          相减没有意义，还会出现「本周异动 10 条、本周新增 +0」的自相矛盾。 */
       '<div class="card kpi k4"><div class="kpi-lab">本周异动 <span class="badge b4">' + esc(chgDay) + '</span>' +
-        '<span class="sp"></span><span class="kpi-delta" title="' + (cntW ?
-          "近 7 日窗口内新增：新生效 " + cntW + " 条 + 通报/公报入库 " + cntN + " 条" :
-          "近 7 日窗口内新增：通报/公报入库 " + cntN + " 条，新生效已并入累计库，无单日零值") + '"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
+        '<span class="sp"></span><span class="kpi-delta" title="近 7 日窗口内新增：法规与通报 ' + moves +
+          ' 条 + 新闻 ' + nwWeek + ' 条（新闻不计分）"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d">' + (cntW ? "新生效 " + cntW + " · " : "") + "通报/公报入库 " + cntN +
-            (cntW ? "" : " · 新生效并入累计库") + '</div></div>' +
+          '<div class="kpi-d">法规与通报 ' + (moves > 0 ? moves : "并入累计") + ' 条 · 新闻 ' +
+            (nwWeek > 0 ? nwWeek : "并入累计") + ' 条</div></div>' +
           '<div class="kpi-side">' + sparkline(hasSeries("moves") ? ser("moves") : [moves, moves], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
@@ -1366,7 +1364,6 @@ function renderOverview() {
         '<span class="eff-hint">点击跳转原文</span></div>' +
         effMeta(cnt, chg, moves) +
         '<div class="tl" id="effList"></div>' +
-        recStrip(S.rec) +
       '</div>' +
     "</div>";
 
@@ -1677,15 +1674,45 @@ function todayTimeline(limit) {
     .sort((a, b) => (a.sk < b.sk ? 1 : a.sk > b.sk ? -1 : 0))
     .slice(0, 10);
   rows.push(...nwRows);
+  /* 产品安全召回（CPSC 近 30 天、与 3C 相关）：按用户要求并进这条时间轴，不再单独吊在卡片下面。
+     召回不进规则库、不计分，所以行内只写「召回 · 不计分」标签、不给分值，用一枚独立颜色与其他行区分。 */
+  const recRows = (((S.rec && S.rec.items) || []).slice(0, 6))
+    .map((it) => ({ rec: it, sk: String(it.date || "").slice(0, 10) }))
+    .filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.sk));
+  rows.push(...recRows);
   rows.sort((a, b) => {
     if (!a.sk && !b.sk) return 0;
     if (!a.sk) return 1;
     if (!b.sk) return -1;
     if (a.sk !== b.sk) return a.sk < b.sk ? 1 : -1;
-    return (a.news ? 1 : 0) - (b.news ? 1 : 0);
+    return (a.news || a.rec ? 1 : 0) - (b.news || b.rec ? 1 : 0);
   });
 
+  /* 召回行：与新闻行同一骨架（左列日期/国家码，右列中文标题＋英文原题＋元信息），
+     只把颜色换成召回专用色，分值位改成「召回 · 不计分」标签——不进规则库，就不该在分值和口径上和法条混为一谈。 */
+  const rcRow = (it, d) => {
+    const dstr = String(it.date || "").slice(0, 10);
+    const t = dstr ? dstr.slice(5, 7) + "." + dstr.slice(8, 10) : "—";
+    const shortEN = (s2) => String(s2 || "").replace(/ Due to Risk.*$/, "").replace(/;.*$/, "").slice(0, 96);
+    const brand = (() => {
+      const m2 = String(it.title || "").match(/^(.+?) (?:Recalls|Expands Recall)/);
+      return m2 ? m2[1].trim() : "";
+    })();
+    const zh = "美国 · CPSC 召回" + (brand ? " · " + brand : "");
+    const tip = esc(it.title || "");
+    const ad = d ? ' style="--ad:' + (d > 320 ? 320 : d) + 'ms"' : "";
+    const m0 = dstr ? dstr.replace(/-/g, ".") + " 发布" : "发布日待补";
+    const meta = '<u class="mt"><span class="m0">' + esc(m0) + '</span><span class="sep">·</span>' +
+      '<span class="m1"><i class="rec-badge">' + esc(it.hazard_cn || "产品安全") + " · 召回</i></span>" +
+      '<span class="sep">·</span><span class="m2"><i class="rec-noscore">不计分</i></span></u>';
+    return '<a class="tl-i tl-rec"' + ad + ' href="' + esc(it.url || "#") + '" target="_blank" rel="noopener" title="' + tip + '">' +
+      '<span class="tl-l"><time>' + esc(t) + "</time><em>USA</em></span><p>" +
+      '<b title="' + tip + '">' + esc(zh) + '</b><i class="rl-tag">原文 ↗</i>' +
+      '<span class="en">' + esc(shortEN(it.title)) + "</span>" + meta + "</p></a>";
+  };
+
   const row = (it, d) => {
+    if (it.rec) return rcRow(it.rec, d);
     if (it.news) return nwRow(it.news, d);
     const r = it.r;
     const eif = String(r.effective_from || "").slice(0, 10);

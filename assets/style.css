@@ -3709,3 +3709,24 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
   content: ""; width: 4px; height: 4px; border-radius: 50%; margin-right: 2px;
   background: rgba(124, 253, 230, .8); box-shadow: 0 0 6px rgba(124, 253, 230, .8);
 }
+
+/* ── 召回行（v5.150）：与新闻行同一套骨架，只换一套玫红色系，把「召回」与法条/新闻分开；
+   召回不进规则库、不计分，所以不给分值位，只在元信息行放「不计分」标签 ── */
+.tl-i.tl-rec { text-decoration: none; color: inherit; border-radius: 7px; transition: background .16s; }
+.tl-i.tl-rec:hover { background: rgba(255, 127, 168, .07); }
+.tl-i.tl-rec:hover p { color: #FFE9F0; }
+.tl-i.tl-rec > .tl-l { align-items: center; justify-content: flex-start; padding-top: 2px; text-align: center; }
+.tl-i.tl-rec > .tl-l em { color: #FF7FA8; text-shadow: 0 0 8px rgba(255, 127, 168, .45); }
+.tl-i.tl-rec > p { position: relative; }
+.tl-i.tl-rec > p b { color: #FFE1EA; padding-right: 32px; }
+.tl-i.tl-rec > p .rl-tag {
+  position: absolute; right: 0; top: 0; font-style: normal; font-size: 9px;
+  color: #7A5A66; letter-spacing: .2px; opacity: 0; transition: opacity .16s;
+}
+.tl-i.tl-rec:hover > p .rl-tag { opacity: 1; }
+.tl-i.tl-rec > p .en { color: #A98B96; }
+.rec-badge {
+  font-style: normal; font-size: 9.5px; color: #FFB3C7; padding: 1px 6px; border-radius: 999px;
+  background: rgba(255, 127, 168, .12); border: 1px solid rgba(255, 127, 168, .32); white-space: nowrap;
+}
+.rec-noscore { font-style: normal; font-size: 9.5px; color: rgba(255, 179, 199, .78); letter-spacing: .3px; }
