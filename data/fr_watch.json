@@ -1,11 +1,22 @@
 {
- "day": "2026-12-31",
- "fetched_at": "2026-12-31T15:39:07+08:00",
- "window_from": "2026-12-27",
+ "day": "2027-01-01",
+ "fetched_at": "2027-01-01T03:16:08+08:00",
+ "window_from": "2026-12-28",
  "source": "美国联邦公报 Federal Register · 最终规则（RULE）· CFR 15/47/19/10/49/16",
  "note": "仅作当日新增线索展示，未计入规则库与算分",
- "count": 7,
+ "count": 8,
  "items": [
+  {
+   "document_number": "2026-26656",
+   "first_seen": "2027-01-01",
+   "title": "Updating and Streamlining the Regulations Governing the Award of Attorneys' Fees and Other Expenses for Administrative P",
+   "title_cn": "联邦公报新规 · 商务部 · 15 CFR",
+   "agency": "Commerce Department",
+   "cfr": "15 CFR",
+   "published": "2026-12-31",
+   "effective_on": "2026-12-31",
+   "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-streamlining-the-regulations-governing-the-award-of-attorneys-fees-and-other-expenses"
+  },
   {
    "document_number": "2026-26381",
    "first_seen": "2026-12-30",
