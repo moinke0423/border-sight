@@ -308,7 +308,12 @@ function patchMovesCard() {
   const dlt = el.querySelector(".kpi-delta b");
   const tip = el.querySelector(".kpi-delta");
   if (num) num.textContent = moves;
-  if (sub) sub.textContent = "新生效 " + cntW + " · 通报/公报入库 " + cntN;
+  if (sub) {
+    const p = [];
+    if (cntW) p.push("新生效 " + cntW);
+    if (cntN) p.push("通报/公报入库 " + cntN);
+    sub.textContent = p.join(" · ") || "近 7 日窗口内无新增";
+  }
   if (dlt) dlt.textContent = "+" + moves;
   if (tip) tip.setAttribute("title", "近 7 日窗口内新增：新生效 " + cntW + " 条 + 通报/公报入库 " + cntN + " 条");
   const ew = document.getElementById("effWeek");
@@ -1137,9 +1142,10 @@ function effMeta(cnt, chg, weekN) {
     const d = String((r.auto ? r.distributed : (r.effective_from || r.distributed)) || "").slice(0, 10);
     return d && d >= from && d <= TODAY;
   }).length;
-  /* 一周窗口内没有新增时不再显示这段计数（宁可少一行，也不给读表的人看一个 0）。 */
-  const l2 = week > 0 ? '<span class="ef-l2">本周新增法规 <b class="ef-num" id="effWeek">' + week + "</b> 条" +
-    '<i class="ef-sep">·</i>新闻 <b class="ef-nw">' + (newsN || 0) + "</b> 条</span>" : "";
+  /* 数据未到或一周窗口确实为空时留一个占位破折号，等补数函数回填；不显示 0。 */
+  const l2 = '<span class="ef-l2">本周新增法规 <b class="ef-num" id="effWeek">' +
+    (week > 0 ? week : "—") + "</b> 条" +
+    '<i class="ef-sep">·</i>新闻 <b class="ef-nw">' + (newsN || 0) + "</b> 条</span>";
   const newsN = ((S.snap && S.snap.changes && S.snap.changes.news) || []).length;
   /* 一行：左端抓取时点，右端对齐「本周新增法规 X 条 · 新闻 Y 条」，两端各占一半，不再折行。
      结构必须闭合在 .eff-meta 内——漏闭合会把整条时间轴塞进这个 flex 容器，滚动条随之消失。 */
@@ -1215,7 +1221,11 @@ function renderOverview() {
   }).length;
   const frN = (S.frw && S.frw.count) || 0;
   const moves = cntW + cntN;
-  const moveDelta = moves - cntP;
+  /* 分项为零就不写进说明，避免「新生效 0」这种字样出现在看板上。 */
+  const mvParts = [];
+  if (cntW) mvParts.push("新生效 " + cntW);
+  if (cntN) mvParts.push("通报/公报入库 " + cntN);
+  const mvSub = mvParts.join(" · ") || "近 7 日窗口内无新增";
   const chgDay = "近7日";
   const srcOk = (S.health && S.health.ok) || 0;
   const srcAll = (S.health && S.health.total) || 0;
@@ -1282,7 +1292,7 @@ function renderOverview() {
         ' 条 + 通报/公报入库 ' + cntN + ' 条"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d">新生效 ' + cntW + ' · 通报/公报入库 ' + cntN + '</div></div>' +
+          '<div class="kpi-d">' + mvSub + '</div></div>' +
           '<div class="kpi-side">' + sparkline(hasSeries("moves") ? ser("moves") : [moves, moves], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
