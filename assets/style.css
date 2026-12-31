@@ -3796,7 +3796,9 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
   --tint: 0, 255, 163; --tint2: 150, 120, 255; --ti: .17;
   --ea: rgba(124, 253, 230, .52); --eb: rgba(150, 120, 255, .40); --eg: rgba(0, 255, 163, .14);
   padding: 12px 13px 11px; border-radius: 14px;
-  max-width: 400px; margin-left: auto; width: 100%;
+  /* v5.162：取消 400px 上限与 margin-left:auto——右栏宽于 400 时卡片会缩在右侧、
+     左侧留一条空带（用户反馈「没有铺满整个区域，只集中在右边」），改为跟随右栏满宽 */
+  max-width: none; margin-left: 0; width: 100%;
 }
 #v-enterprise .g-live.idle {
   color: #9FBCB6; background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12);
