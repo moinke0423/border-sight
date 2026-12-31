@@ -2555,6 +2555,14 @@ function renderEnterprise() {
     .sort((a, b) => (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score))
     .map((c) => c.country);
   const scoreOfCountry = (m) => { const c = S.byName[m]; return c && c.score != null ? c.score : null; };
+  /* 企业口径读数：与右栏主分同一套算法（含属性 Δ、母国叠加 15%、国家系数） */
+  const entScoreOf = (m) => {
+    const c2 = S.byName[m];
+    if (!c2) return null;
+    const d2 = cfDims(c2.country, dimsAdj(c2, E.tDate, m));
+    const raw = mixHome(scoreWithDims(d2, weights()), E.tDate, c2.country) * ctyCf(c2.country);
+    return raw == null ? null : Math.round(Math.max(0, Math.min(100, raw)) * 10) / 10;
+  };
   const html = [
 
     /* ── 页首：说明 + 必填四项 ── */
@@ -2580,23 +2588,27 @@ function renderEnterprise() {
       '<div class="ent-cfg">' +
 
       /* ① 品类与市场 */
-      '<section class="card ent-card" data-step="1"><div class="card-h"><b>① 品类与国家或地区</b><span>PRODUCT × MARKET</span>' +
-        '<span class="sp"></span><span class="req">必填</span></div>' +
+      '<section class="card ent-card ent-step" data-step="1"><div class="card-h ent-h">' +
+        '<span class="ent-no">①</span><b>品类与国家或地区</b><span class="ent-en">PRODUCT × MARKET</span>' +
+        '<span class="sp"></span><span class="ent-st ok" id="entSt1">必填 · 已完成</span></div>' +
+        '<div class="ent-sum"><span class="es-k">已选品类</span><div class="cat-pick" id="catPick"></div></div>' +
+        '<div class="ent-sum ent-sum-mk"><span class="es-k">已选市场</span><div class="es-mk" id="esMk"></div>' +
+          '<em id="entMkN">' + E.markets.length + ' 个已选</em>' +
+          '<button class="btn btn-mini" id="entMkAll">全部 ' + allMk.length + ' 个国家或地区 ▾</button></div>' +
+        '<details class="ent-cat-fold" open><summary><b>品类树</b><span>大类 → 中类 → 末级</span><i class="fold-ic">▾</i></summary>' +
         '<div class="cat">' +
           '<div class="cat-c cat-c1"><div class="cat-h2"><b>大类</b><u>6</u></div><div class="cat-list" id="catL1"></div></div>' +
           '<div class="cat-c cat-c2"><div class="cat-h2"><b>中类</b><u id="catN2">—</u></div><div class="cat-list" id="catL2"></div></div>' +
           '<div class="cat-c cat-c3"><div class="cat-h2"><b>末级</b><u id="catN3">—</u></div><div class="cat-list" id="catL3"></div></div>' +
-        '</div>' +
-        '<div class="cat-foot"><span class="cf-lab">已选品类</span><div class="cat-pick" id="catPick"></div></div>' +
-        '<div class="mk-head"><span class="cf-lab">目标国家或地区</span>' +
-          '<em id="entMkN">' + E.markets.length + ' 个已选</em>' +
-          '<button class="btn btn-mini" id="entMkAll">全部 ' + allMk.length + ' 个国家或地区 ▾</button></div>' +
-        '<div class="sel-row" id="entMK" style="margin:0">' +
-          ENT_MK.map((m) => '<span class="pill mk' + (E.markets.indexOf(m) >= 0 ? " on" : "") + '" data-m="' + esc(m) + '">' + esc(m) + "</span>").join("") +
+        '</div></details>' +
+        '<div class="sel-row" id="entMK" style="margin:8px 0 0">' +
+          ENT_MK.map((m) => { const s0 = entScoreOf(m);
+            return '<span class="pill mk' + (E.markets.indexOf(m) >= 0 ? " on" : "") + '" data-m="' + esc(m) + '" title="企业口径读数（含母国叠加 15%）">' + esc(m) +
+              (s0 == null ? "" : '<i class="mk-s" style="color:' + bandColor(bandOf(s0)) + '">' + num(s0) + "</i>") + "</span>"; }).join("") +
         '</div>' +
         '<div class="mk-panel" id="entMkPanel" hidden>' +
           '<div class="mk-p-h"><input class="search" id="entMkSearch" placeholder="输入国家或地区名称筛选，例如 尼日利亚"><span class="muted" id="entMkCnt"></span></div>' +
-          '<div class="mk-p-tools"><span class="mk-tool-l">按综合系数由高到低排列，标签内为该国当期系数</span>' +
+          '<div class="mk-p-tools"><span class="mk-tool-l">按国家系数由高到低排列，标签为国家当期系数；选入后右栏按企业口径重算</span>' +
             '<button class="btn btn-mini" id="entMkTop">选入高负担前 8 个</button>' +
             '<button class="btn btn-mini" id="entMkReset">清空重选</button></div>' +
           '<div class="mk-list" id="entMkList">' + allMk.map((m) =>
@@ -2607,8 +2619,10 @@ function renderEnterprise() {
       '</section>' +
 
       /* ② 出口时点 */
-      '<section class="card ent-card" data-step="2"><div class="card-h"><b>② 出口时点</b><span>TIME WINDOW</span>' +
-        '<span class="sp"></span><span class="req">必填</span><span class="nh">按施行日判定：出口当天已生效的法条才计分</span></div>' +
+      '<section class="card ent-card ent-step" data-step="2"><div class="card-h ent-h">' +
+        '<span class="ent-no">②</span><b>出口时点</b><span class="ent-en">TIME WINDOW</span>' +
+        '<span class="sp"></span><span class="ent-st ok" id="entSt2">必填 · 已完成</span>' +
+        '<span class="nh">按施行日判定：出口当天已生效的法条才计分</span></div>' +
         '<div class="tw">' +
           '<div class="tw-c tw-m"><span class="tw-k">评估口径</span>' +
             '<div class="t-seg tw-seg" id="entTMode">' +
@@ -2626,8 +2640,9 @@ function renderEnterprise() {
         '</div></section>' +
 
       /* ③ 产品属性（选填） */
-      '<details class="card ent-card ent-fold" data-step="3"' + (E.fold3 === false ? " open" : "") + '>' +
-        '<summary><b>③ 产品属性</b><span>ATTRIBUTES × Δ</span><span class="sp"></span><em id="entFold3">' + attrSummary() + '</em><i class="fold-ic">▾</i></summary>' +
+      '<details class="card ent-card ent-fold ent-step" data-step="3"' + (E.fold3 === false ? " open" : "") + '>' +
+        '<summary><span class="ent-no">③</span><b>产品属性</b><span class="ent-en">ATTRIBUTES × Δ</span>' +
+        '<span class="sp"></span><span class="ent-st" id="entSt3">选填</span><em id="entFold3">' + attrSummary() + '</em><i class="fold-ic">▾</i></summary>' +
         '<div class="at-wrap">' +
           '<div class="at-l">' +
             '<div class="at-r"><label for="atWh">电池容量（Wh）</label>' +
@@ -2655,8 +2670,9 @@ function renderEnterprise() {
         '</div></details>' +
 
       /* ④ 清单触发（选填） */
-      '<details class="card ent-card ent-fold" data-step="4"' + (E.fold4 ? " open" : "") + '>' +
-        '<summary><b>④ 清单与类目触发</b><span>LIST &amp; CATEGORY</span><span class="sp"></span><em id="entFold4">' + trigSummary() + '</em><i class="fold-ic">▾</i></summary>' +
+      '<details class="card ent-card ent-fold ent-step" data-step="4"' + (E.fold4 ? " open" : "") + '>' +
+        '<summary><span class="ent-no">④</span><b>清单与类目触发</b><span class="ent-en">LIST &amp; CATEGORY</span>' +
+        '<span class="sp"></span><span class="ent-st" id="entSt4">选填</span><em id="entFold4">' + trigSummary() + '</em><i class="fold-ic">▾</i></summary>' +
         '<div class="tg-wrap" id="entTrig">' +
           [["listed", "交易对手或本方被列入制裁 / 实体清单", "OFAC SDN、BIS 实体清单 · D2、D3 顶格 100"],
            ["router", "产品属消费级路由器", "FCC 外国产路由器类别禁令 · D2 顶格 98"],
@@ -2670,8 +2686,9 @@ function renderEnterprise() {
         '<div class="note" style="margin-top:6px">未命中时按"机制存在"计 70（清单本身构成尽调义务），命中时按法定后果顶格。</div></details>' +
 
       /* ⑤ 权重与国家系数（高级） */
-      '<details class="card ent-card ent-fold" data-step="5">' +
-        '<summary><b>⑤ 权重与国家系数</b><span>COEFFICIENTS · 高级</span><span class="sp"></span><em>默认即平台设计值，一般不用动</em><i class="fold-ic">▾</i></summary>' +
+      '<details class="card ent-card ent-fold ent-step" data-step="5">' +
+        '<summary><span class="ent-no">⑤</span><b>权重与国家系数</b><span class="ent-en">COEFFICIENTS · 高级</span>' +
+        '<span class="sp"></span><span class="ent-st adv">高级</span><em>默认即平台设计值，一般不用动</em><i class="fold-ic">▾</i></summary>' +
         '<div class="cf-grid"><div class="cf-l">' +
           '<div class="cf-h"><b>维度权重</b><span>六维合计归一</span></div>' +
           '<div class="wt-grid" id="entW">' + DKEYS.map((k) =>
@@ -2690,8 +2707,11 @@ function renderEnterprise() {
       '<aside class="ent-rail">' +
         '<div class="ent-gauge" id="entQuick"></div>' +
         '<div class="ent-cta">' +
-          '<button class="btn btn-primary" id="entGoRep">生成完整报告 →</button>' +
-          '<button class="btn" id="entDl">导出 Markdown</button>' +
+          '<button class="btn btn-primary ent-go" id="entGoRep"><span>生成完整报告</span><i>→</i></button>' +
+          '<div class="ent-cta-2">' +
+            '<button class="ent-link" id="entDl">导出 Markdown</button>' +
+            '<button class="ent-link" id="entJumpDelta">口径与 Δ 明细</button>' +
+          '</div>' +
         '</div>' +
         '<p class="rail-note">分数是"按公开规则应承担的合规负担"，不是违法概率。填得越细，越接近实际。</p>' +
       '</aside>' +
@@ -2765,6 +2785,18 @@ function renderEnterprise() {
         '<span class="pick-note">' + esc(pn.id) + " · HTS " + esc(pn.hts_us || "待核") + " · 常见认证 " +
         esc((pn.certs || []).join("、") || "待核") + " · 绑定 " + (pn.rules || []).length + " 条规则</span>"
       : '<span class="pick-note">还没选末级形态，从右列挑一个</span>';
+
+    /* 已选市场：与右栏同一口径（含属性 Δ 与国家系数），只列前 4 个，其余折叠成 +N */
+    const esMk = $("#esMk");
+    if (esMk) {
+      const scOf = entScoreOf;
+      const show = E.markets.slice(0, 4);
+      esMk.innerHTML = show.map((m) => {
+        const s = scOf(m);
+        return '<span class="mk-chip' + (m === E.markets[0] ? " on" : "") + '">' + esc(m) +
+          (s == null ? "" : '<i style="color:' + bandColor(bandOf(s)) + '">' + num(s) + "</i>") + "</span>";
+      }).join("") + (E.markets.length > 4 ? '<span class="mk-more">+' + (E.markets.length - 4) + "</span>" : "");
+    }
   }
 
   const trigHost = $("#entTrig");
@@ -2872,6 +2904,12 @@ function renderEnterprise() {
   });
   /* 出口：生成报告 / 导出 Markdown；示例企业一键灌参 */
   if ($("#entGoRep")) $("#entGoRep").addEventListener("click", () => { location.hash = "#report"; });
+  if ($("#entJumpDelta")) $("#entJumpDelta").addEventListener("click", () => {
+    const d = document.querySelector('.ent-step[data-step="3"]');
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
   if ($("#entDl")) $("#entDl").addEventListener("click", () => {
     drawReport();
     const node = curNode();
@@ -3166,33 +3204,47 @@ function renderEnterprise() {
     }).filter(Boolean).sort((a, b) => b.sc - a.sc);
     const avgAll = all.length ? Math.round(all.reduce((a, b) => a + b.sc, 0) / all.length * 10) / 10 : null;
 
+    /* 顶部主分与差值：同一屏里先看分，再看构成 */
+    const dd = (avgAll == null || vc.score == null) ? null : Math.round((vc.score - avgAll) * 10) / 10;
+    let topDimK = null;
+    DKEYS.forEach((k) => { if (dm[k] != null && (!topDimK || dm[k] > dm[topDimK])) topDimK = k; });
     $("#entQuick").innerHTML =
       '<div class="g-top"><span class="g-k">主市场 · ' + esc(c.country) + "</span>" +
         '<span class="g-ex">' + (E.ex ? "示例企业" : "实时测算") + "</span></div>" +
-      '<div class="g-main">' +
+      '<div class="g-hero">' +
         '<div class="g-score"><b style="color:' + bandColor(vc.band) + '">' + num(vc.score) + "</b>" +
-          '<em>' + esc(vc.band.name) + " · 0–100</em></div>" +
-        '<div class="g-ring" style="--p:' + num(vc.score) + ';--c:' + bandColor(vc.band) + '">' +
-          '<span>综合</span></div>' +
+          '<em>' + esc(vc.band.name) + "区间 · 0–100</em></div>" +
+        '<div class="g-side">' +
+          '<span class="g-bandchip" style="--c:' + bandColor(vc.band) + '">' + esc(vc.band.name) + "</span>" +
+          '<span class="g-delta' + (dd == null ? "" : dd > 0 ? " up" : dd < 0 ? " dn" : " fl") + '">' +
+            (dd == null ? "—" : (dd > 0 ? "▲ +" : dd < 0 ? "▼ " : "") + num(dd)) +
+            " 较组合均值</span>" +
+        "</div>" +
       "</div>" +
       '<div class="g-band">' + ["极低", "较低", "中等", "较高", "极高"].map((nm, i) => {
         const lo = [0, 20, 40, 60, 78][i], hi = [20, 40, 60, 78, 100][i];
         const on = vc.band.name === nm;
         return '<i class="' + (on ? "on" : "") + '" style="--c:' + (window.BS_MAC || {})[nm] + '" title="' + nm + " " + lo + "–" + hi + '"></i>';
       }).join("") + "</div>" +
-      '<div class="g-dims">' + DKEYS.map((k) => {
+      '<div class="g-key">' +
+        '<div><u>组合均值</u><b>' + num(avgAll) + ' <i>分 · ' + all.length + " 国</i></b></div>" +
+        '<div><u>生效规则</u><b>' + (onN - futN) + ' <i>/ ' + pr.length + " 条" + (futN ? " · 待生效 " + futN : "") + "</i></b></div>" +
+      "</div>" +
+      '<div class="g-topdim"><u>最重维度</u>' +
+        '<b>' + (topDimK ? topDimK + " " + esc(DIM[topDimK] ? DIM[topDimK].n : "") : "—") + "</b>" +
+        (topDimK && dm[topDimK] != null ? '<i style="color:' + bandColor(bandOf(dm[topDimK])) + '">' + num(dm[topDimK]) + "</i>" : "") +
+      "</div>" +
+      '<div class="g-chips">' +
+        '<span title="' + esc(node.id) + '"><u>品类</u>' + esc(node.name || node.id) + "</span>" +
+        '<span><u>市场</u>' + E.markets.length + " 个</span>" +
+        '<span><u>评估日</u>' + esc(E.tDate) + (E.tMode === "range" ? " 至 " + esc(E.tEnd) : "") + "</span>" +
+        '<span><u>口径</u>含母国叠加 15%</span>' +
+      "</div>" +
+      '<div class="g-dims g-dims2">' + DKEYS.map((k) => {
         const v = dm[k];
         return '<div class="g-d"><span>' + k + '</span><span class="track"><span class="fill" style="width:' + num(v || 0) +
           "%;background:" + bandColor(bandOf(v)) + '"></span></span><u style="color:' + bandColor(bandOf(v)) + '">' + num(v) + "</u></div>";
       }).join("") + "</div>" +
-      '<div class="g-facts">' +
-        '<div><u>品类</u><b>' + esc(node.name) + "</b></div>" +
-        '<div><u>评估日</u><b>' + esc(E.tDate) + "</b></div>" +
-        '<div><u>已生效规则</u><b>' + (onN - futN) + " / " + pr.length + " 条</b></div>" +
-        '<div><u>待生效</u><b>' + futN + " 条</b></div>" +
-        '<div><u>组合均值</u><b>' + num(avgAll) + " 分 · " + all.length + " 国</b></div>" +
-        '<div><u>HTS</u><b>' + esc(node.hts_us || "待核") + "</b></div>" +
-      "</div>" +
       (function () {
         const dl = attrDelta(c.country);
         const seg = DKEYS.filter((k) => dl[k]).map((k) =>
@@ -3204,7 +3256,8 @@ function renderEnterprise() {
         all.map((r) => '<button class="g-cr' + (r.m === c.country ? " on" : "") + '" data-mk="' + esc(r.m) + '">' +
           '<span class="g-cn">' + esc(r.m) + "</span>" +
           '<span class="g-ct"><i style="width:' + num(r.sc) + "%;background:" + bandColor(bandOf(r.sc)) + '"></i></span>' +
-          "<b style=" + '"color:' + bandColor(bandOf(r.sc)) + '">' + num(r.sc) + "</b></button>").join("") +
+          '<b style="' + "color:" + bandColor(bandOf(r.sc)) + '">' + num(r.sc) + "</b>" +
+          '<i class="g-dot" style="background:' + bandColor(bandOf(r.sc)) + '"></i></button>').join("") +
         "</div>" : "") +
       '<div class="g-tip">六维为目的地口径（已含属性 Δ）；综合分另按 15% 混合母国出口侧指数 ' + num(homeIndexAt(E.tDate)) + "。</div>";
     const gc = $("#entQuick");
@@ -3219,6 +3272,22 @@ function renderEnterprise() {
 
     if ($("#entFold3")) $("#entFold3").textContent = attrSummary();
     if ($("#entFold4")) $("#entFold4").textContent = trigSummary();
+    /* 步骤状态随填写变化：③ 动过任一属性即“已填”，④ 命中清单即标命中数 */
+    const st3 = $("#entSt3");
+    if (st3) {
+      const A2 = E.attrs || {};
+      const dirty = Number(A2.wh || 0) > 0 || (A2.wireless || "none") !== "none" || A2.crypto === "yes" ||
+        Number(A2.usTech || 0) > 0 || (A2.ship || "fob") !== "fob" ||
+        Object.keys(A2.tm || {}).some((k) => A2.tm[k] === "ok" || A2.tm[k] === "none");
+      st3.textContent = dirty ? "选填 · 已填" : "选填";
+      st3.className = "ent-st" + (dirty ? " ok" : "");
+    }
+    const st4 = $("#entSt4");
+    if (st4) {
+      const n4 = ["listed", "router", "uas", "telecom"].filter((k) => (E.trig || {})[k] === "yes").length;
+      st4.textContent = n4 ? "选填 · 命中 " + n4 + " 项" : "选填";
+      st4.className = "ent-st" + (n4 ? " hit" : "");
+    }
 
     paintQuick(c, dm, sc);
     paintDelta();
