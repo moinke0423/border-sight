@@ -4845,166 +4845,249 @@ function renderReport() {
   $("#repGo").addEventListener("click", () => { location.hash = "#enterprise"; });
 }
 
-/* ── 方法页正文（由「方法与数据」页调用，不再单独成页） ── */
-function methodBody() {
-  const ind = S.cfg.indicators;
-  const rules = S.rules.rules;
-  const byJur = {};
-  rules.forEach((r) => (byJur[r.jur] = (byJur[r.jur] || 0) + 1));
-  const lv = { direct: 0, homepage: 0, none: 0 };
-  rules.forEach((r) => (lv[r.source_level || "none"] = (lv[r.source_level || "none"] || 0) + 1));
-  const html =
-    '<div class="mt-grid"><div class="card"><div class="card-h"><b>合成分规则</b><span>AGGREGATION</span></div>' +
-      '<div class="formula">E_c = Σ w_d · clip( m_d,c × ( S_d,c + Δ_d ), 0, 100 )</div>' +
-      '<div class="note">六个维度各自合成原始信号 S_d,c，用户抽屉里的倍数 m_d,c 在 0.5–1.5 之间，默认 1.00，' +
-      "乘的是分值不是权重；属性调节量 Δ_d 每维上限 ±12。最终按维度权重加权求和并截到 0–100。" +
-      '<div class="formula" style="margin:8px 0">S_d = max(s_i) + 0.30 × (100 − max(s_i)) × (1 − ∏(1 − s_i/100))</div>' +
-      '<ul><li>同一维内的多条规则与指标观测，先取最高项定底，再用其余项的溢出量抬高，抬高幅度上限为该维剩余空间的三成</li>' +
-      "<li>这样一条满分规则不会被几条轻规则稀释，也不会因为并列多条就直接顶到 100</li>" +
-      "<li>某维既无规则命中也无指标观测时，该维记空，综合分不出，进入待精算清单</li>" +
-      "<li>规则按法域展开：法域有该部法规，对进入该法域的商品恒生效，不依赖条目源当日命中</li></ul>" +
-      '<div class="card-h" style="margin-top:12px"><b>口径 v5.02 · 四件事说清</b><span>CALIBRATION</span></div>' +
-      '<div class="note"><ul>' +
-      "<li><b>六维只算目的地</b>：中国出口侧 13 条（出口管制法与两用物项条例、清单、技术进出口、商用密码、数据安全与出境、反外国制裁法、不可靠实体清单、阻断办法、对外关系法）不再逐维挂到 191 个国家或地区，改为独立母国指数 " +
-        num((S.snap.index || {}).home_index) + "，按 15% 混合进综合分；中国本身不叠加。</li>" +
-      "<li><b>法规环境强度，不是逐条触发</b>：规则命中表示该法域生效中存在这部法，构成合规成本与尽调义务，不判断你的产品是否落入具体条款；个案触发靠企业页的品类、HS、属性与清单开关判定。</li>" +
-      "<li><b>点名实体与品类禁令按条件项</b>：SDN、实体清单、FCC 路由器与无人机禁令、NDAA §889 共 6 条，未指定企业时按机制存在封顶 " +
-        num((S.snap.index || {}).cond_cap) + " 计，企业页勾选命中后按法定后果顶格。</li>" +
-      "<li><b>分值连续</b>：规则与维度都是 0–100 连续取值，五档锚点 20 / 40 / 60 / 78 / 90 只用于指标折算与分档参考，不限制规则分值只能取这五个数。</li>" +
-      "<li><b>WTO 通报怎么折分</b>：每日自动抓世界贸易组织 TBT／SPS 通报，与 3C 有关的按四要素折成 D1 分值——" +
-        "已通报但未给生效安排记 30（监管在动，尚未执行）；已给拟生效日的基数 40；含合格评定 +10、涉无线电／电池／能效／EMC／网络安全 +10、含禁止或限值 +10，封顶 70。" +
-        "同一国家或地区同类通报只取最高一条，条数不叠乘；拟生效日未到的先标「待生效」，到日当天转正计分。与 3C 无关的通报只进证据、不改分；成员不在 191 国家或地区内的进待建池。</li>" +
-      "<li><b>通报规则是自动规则</b>：手工核校规则 " + num(rules.filter((r) => !r.auto).length) + " 条，" +
-        "通报累积规则 " + num(rules.filter((r) => r.auto).length) + " 条，两者在同一条算分链上，前者可逐条读到法条原文，后者可逐条读到通报编号与折分依据。</li>" +
-      "</ul></div></div>" +
-      '<div class="card-h" style="margin-top:10px"><b>维度权重</b><span>WEIGHTS</span></div>' +
-      '<table class="tb"><thead><tr><th>维</th><th>名称</th><th>权重</th><th>说明</th></tr></thead><tbody>' +
-      DKEYS.map((k) => "<tr><td><b>" + k + "</b></td><td>" + DIM[k].n + "</td><td class='mono'>" + S.cfg.weights[k].toFixed(2) +
-        "</td><td class='muted'>" + DIM[k].e + "</td></tr>").join("") +
-      "</tbody></table>" +
-      '<div class="card-h" style="margin-top:10px"><b>五档区间</b><span>BANDS</span></div>' +
-      (function () {
-        const q = cutList();
-        if (!q) return '<div class="empty">快照未加载，区间待出。</div>';
-        const rows = [["极低", null, q.c1], ["较低", q.c1, q.c2], ["中等", q.c2, q.c3], ["较高", q.c3, q.c4], ["极高", q.c4, null]];
-        return '<table class="tb"><thead><tr><th>档位</th><th>区间（当期分位）</th><th>国家或地区数</th><th>色值</th></tr></thead><tbody>' +
-          rows.map((r, i) => {
-            const n = S.snap.countries.filter((c) => c.score != null && bandOf(c.score).name === r[0]).length;
-            const txt = r[1] == null ? "≤ " + num(r[2]) : r[2] == null ? "> " + num(r[1]) : num(r[1]) + " – " + num(r[2]);
-            return "<tr><td><b style='color:" + BAND_COLOR[r[0]] + "'>" + r[0] + "</b></td><td class='mono'>" + txt +
-              "</td><td class='mono'>" + n + "</td><td class='mono muted'><i class='swatch' style='background:" +
-              BAND_COLOR[r[0]] + ";box-shadow:0 0 8px " + BAND_COLOR[r[0]] + "'></i>" + BAND_COLOR[r[0]] + "</td></tr>";
-          }).join("") + "</tbody></table>";
-      })() +
-      '<div class="note" style="margin-top:7px">五档按当期 191 个国家或地区的分值分位切：15% / 35% / 65% / 85% 四个切点，' +
-      "区间随每日快照移动。评分、榜单、国别页、报告与树图用的是同一组切点，图例随时给出当期真实区间。</div>" +
-      "</div>" +
-
-      '<div class="card"><div class="card-h"><b>二十四项二级指标</b><span>INDICATORS</span><span class="sp"></span>' +
-        '<span class="nh">六维 · 24 项 · 源与切点详见数据页</span></div>' +
-      '<table class="tb ind1"><thead><tr><th>编号</th><th>指标</th><th>维</th><th>切点</th><th>来源与口径</th></tr></thead><tbody id="mdIndBody"></tbody></table></div>' +
-    "</div>" +
-
-    '<div class="card" style="margin-top:10px"><div class="card-h"><b>维度边界与分值口径</b><span>TAXONOMY</span><span class="sp"></span>' +
-      '<span class="nh">同一部法律只落一个维度</span></div>' +
-      '<div class="note">六维不是六个行业，是六类合规义务。一条规则归哪一维，只看管制发生在哪一端：货物进入目的地市场的前置义务归 D1 与 D2，从母国或第三国出境时的许可归 D3，路上运输归 D4，合同与知识产权归 D5，货款怎么收怎么汇归 D6。同一部法律只落一维，不因它同时带来两种后果就拆成两条。</div>' +
-      '<table class="tb" style="margin-top:8px"><thead><tr><th>维</th><th>计入本维</th><th>不记在本维</th></tr></thead><tbody>' +
-      [["D1", "进口关税与加征、原产地、强制认证与标签、生产者责任登记申报", "出口端许可归 D3，点名清单归 D2"],
-       ["D2", "制裁与实体清单、设备与品类准入禁令、外资与国家安全审查、数据本地化", "单纯税则与税率归 D1"],
-       ["D3", "出口管制法与两用物项清单、技术出口、加密物项、再出口与最低含量规则", "进口关税归 D1，进口准入禁令归 D2"],
-       ["D4", "危险品运输、港口与航线、旺季附加费与码头操作费", "关税率与许可证分别归 D1 与 D3"],
-       ["D5", "合同与仲裁、知识产权边境保护、商标与专利", "罚款金额按被罚的那条义务归维"],
-       ["D6", "外汇与结算、预提税、投资准入与税务", "关税归 D1，不带进本维"]].map((r) =>
-        "<tr><td><b>" + r[0] + "</b> " + esc(DIM[r[0]].n) + "</td><td class='muted'>" + esc(r[1]) +
-        "</td><td class='muted'>" + esc(r[2]) + "</td></tr>").join("") +
-      "</tbody></table>" +
-      '<div class="note" style="margin-top:7px">同一法律工具不拆维度：232 条款下的钢铝铜、汽车、半导体、多晶硅同在 D1；实体清单与含清单实体组件、路由器与无人机类别禁令、§889 清单同在 D2，出口侧的许可留在 D3。</div>' +
-
-      '<div class="card-h" style="margin-top:12px"><b>一条规则的分值怎么定</b><span>SEVERITY</span></div>' +
-      '<div class="note">规则分值是 0 至 100 的粗判，看三件事：法律后果有多硬、触发有多确定、补救成本有多高。不按税率高低排，也不按行业杀伤力排，所以同一条 232 条款下，钢铝铜 75 分与半导体 45 分差在后果与补救，不差在 50% 与 25%。分值只用于维度合成与排序，任一分值都不构成对具体交易的判断，个案触发走企业页的品类、属性与清单开关。</div>' +
-      '<div class="note" style="margin-top:6px">分值五段：90 至 100 为禁止性后果，清单点名与类别禁令；70 至 89 为高额附加成本或强审批；40 至 69 为登记、申报与常规认证；20 至 39 为成本项或已期满措施；20 以下只作记录备查。</div>' +
-      '<table class="tb" style="margin-top:8px"><thead><tr><th>档位</th><th>区间</th><th>对应动作</th></tr></thead><tbody>' +
-      S.cfg.bands.map((b, i) => "<tr><td><b style='color:" + b.color + "'>" + b.name + "</b></td><td class='mono'>" +
-        b.lo + "–" + b.hi + "</td><td class='muted'>" + esc([
-          "变更型号或新增市场前先取得许可，或先落替代供应方案",
-          "申报、认证与合同条款在首单前跑完，不压到出货前",
-          "纳入季度复核，随公报与新规更新",
-          "年度复核一次，随年报口径核对",
-          "留档备查，不进当期行动清单"][i]) + "</td></tr>").join("") +
-      "</tbody></table>" +
-      '<div class="note" style="margin-top:7px">动作建议按综合分所在档位给，不按单一维度；国别页与榜单用绝对区间，地图页按当期分位切档，两套口径只影响配色，不改分数。</div>' +
-
-      '<div class="card-h" style="margin-top:12px"><b>版本与溯源</b><span>PROVENANCE</span></div>' +
-      '<div class="note">规则库 v' + esc(S.rules.version) + "，快照日 " + esc((S.snap.meta || {}).snapshot || "—") +
-      "。快照日是管道运行日，不是逐条复核日；逐条复核按库版本记录在 rule_note，不冒充每条都有当日核验。" +
-      "溯源分三档：<b>" + lv.direct + "</b> 条核到条号并给直链，<b>" + lv.homepage + "</b> 条只到官方法域入口页并在页面标注未核到条号，<b>" +
-      lv.none + "</b> 条无公开链接（港口旺季附加费与码头操作费无统一法定文本）。</div></div>" +
-
-    '<div class="card" style="margin-top:10px"><div class="card-h"><b>' + rules.length + ' 条元规则</b><span>RULE BOOK</span>' +
-      '<span class="sp"></span><span class="nh">' + Object.keys(byJur).map((k) => k + " " + byJur[k]).join(" · ") + "</span></div>" +
-      '<div class="scroll-y" style="max-height:460px"><table class="tb rule-tb"><thead><tr><th>编号</th><th>名称</th><th>法域</th><th>维</th>' +
-      "<th>分值</th><th>证据</th><th>法条依据</th><th>原文</th></tr></thead><tbody id=\"mdRuleBody\"></tbody></table></div>" +
-      '<div class="note" style="margin-top:8px">依据与链接逐条实测：先按官方地址请求，返回 4xx 或超时的换替代地址再试，' +
-      "只保留实测可达的链接；港口旺季附加费与码头操作费无统一法定文本，该条不填链接。</div></div>" +
-
-    '<div class="card" style="margin-top:10px"><div class="card-h"><b>口径与免责</b><span>NOTES</span></div>' +
-      '<div class="note"><ul>' +
-      "<li>191 国家或地区按 A 层 81 与 B 层 110 分层，含中国大陆；六维只算目的地口径，母国出口侧 13 条规则按 15% 混合进综合分</li>" +
-      "<li>命中条目按国家与规则的对应关系逐条计，不是法规数量；母国规则在每个国家或地区重复出现，统计时只计一次</li>" +
-      "<li>指标观测缺值时不上报估算值，该维留空并进待精算清单</li>" +
-      "<li>原产地规则统一以 HS 8517.62（路由器）为代表品目，只对核到逐字条款的协定打分</li>" +
-      "<li>预提税（F-03）已完成取数但未进综合分：它是成本项不是障碍项，叠加最不利项定底会把发达国家 D6 整体顶高</li>" +
-      "<li>214 条规则的 source 只到官方法域首页，国别页与规则表标为「入口页 · 未核到条号」，不冒充法条直链</li>" +
-      "<li>233 条规则缺施行日，按「已在效」参与当期计分并在日历页单列；历史日期倒推时这部分标为日期待核；" +
-        "199 条原缺 status 的记录同样按在效推定，无施行日的 195 条标 status_basis=assumed</li>" +
-      "</ul>本平台为课程作品，结论用于教学演示，不构成法律意见。任何申报与合规决策应以官方原文与执业意见为准。</div></div>";
-  return html;
-}
-
-/* ── 方法与数据页：两页合并 ──
-   上半是方法（分数怎么算），下半是数据（数字从哪来）。
-   三个大表（24 项指标 / 706 条元规则 / 191 国家或地区覆盖对表）全部改成流式分片渲染，
-   以前一口气插进 DOM，光 706 行的规则表就能让页面停半秒。 */
+/* ── 数据与方法页（v5.174 重做）──
+   设计原则：一页只答三个问题——分怎么算、分值怎么定、数从哪来。
+   删掉重复的「防怀疑式」说明，把可核对的表与读数做成主角；三张长表仍走流式分片。 */
 function renderMethodData() {
   const rules = (S.rules && S.rules.rules) || [];
   const ind = (S.cfg && S.cfg.indicators) || [];
-  const meta = S.snap.meta || {};
+  const meta = (S.snap && S.snap.meta) || {};
   const jurSet = {};
   rules.forEach((r) => { if (r.jur) jurSet[r.jur] = 1; });
   const jurN = Object.keys(jurSet).length;
-  const autoN = rules.filter((r) => r.auto).length;
+  const jurCnt = {};
+  rules.forEach((r) => { if (r.jur) jurCnt[r.jur] = (jurCnt[r.jur] || 0) + 1; });
+  const jurTop = Object.keys(jurCnt).sort((a, b) => jurCnt[b] - jurCnt[a]).slice(0, 8);
+  const maxJ = jurCnt[jurTop[0]] || 1;
   const hItems = (S.health && S.health.items) || [];
   const okN = hItems.filter((x) => x.ok).length;
+  const nCty = (S.snap.countries || []).length;
+  const cov = S.cov || {};
+  const ct = cov.totals || {};
+  const evN = Object.keys(S.measures || {}).reduce((a, k) => a + (S.measures[k].n || 0), 0);
 
-  const chips = [["m1", "合成分规则"], ["d1", "数据与覆盖"]];
+  const anchors = [["m1", "01", "评分主干"], ["m2", "02", "分值分档"], ["m3", "03", "数据源与覆盖"],
+    ["m4", "04", "规则库"], ["m5", "05", "证据库"]];
 
   $("#v-methoddata").innerHTML =
-    '<div class="ent-hero"><div class="ent-hero-l">' +
+    '<div class="md2-hero"><div class="md2-hero-l">' +
       '<div class="eh-k">METHOD &amp; DATA · 数据与方法</div>' +
-      '<h2 class="eh-t">评分口径与数据来源的一体说明</h2>' +
-      '<p class="eh-p">本页合并方法与数据两部分：上半部为合成规则、维度权重、五档分值与打分口径，' +
-        '下半部为日更源清单、191 个国家或地区的覆盖对表、快照产物与证据库。任一处结论均可由此回溯至底层法条与官方链接。</p>' +
-      '<div class="md-kpi"><div><u>元规则</u><b>' + rules.length + '</b><i>手工 ' + (rules.length - autoN) + ' · 自动 ' + autoN + '</i></div>' +
-        '<div><u>法域</u><b>' + jurN + '</b><i>国家或地区 ' + (S.snap.countries || []).length + '</i></div>' +
-        '<div><u>指标</u><b>' + ind.length + '</b><i>六维 · 切点可查</i></div>' +
-        '<div><u>日更源</u><b>' + okN + '<i>/' + hItems.length + '</i></b><i>快照 ' + esc(meta.snapshot || "—") + '</i></div></div>' +
-    '</div><div class="ent-hero-r md-nav">' +
-      '<div class="q-k">页内速达</div>' +
-      '<div class="md-chips">' + chips.map((c) => '<span class="pill" data-to="' + c[0] + '">' + c[1] + "</span>").join("") + "</div>" +
-      '<div class="q-r"><span>规则版本</span><b>v' + esc(meta.rule_version || "—") + '</b></div>' +
-      '<div class="q-r"><span>管道天数</span><b>' + esc(meta.days_of_pipeline || "—") + '</b></div>' +
-      '<div class="q-r"><span>口径</span><b>目的地六维 + 母国 15%</b></div>' +
+      '<h2 class="eh-t">分怎么算，数从哪来</h2>' +
+      '<p class="eh-p">一页两件事：六维如何合成一个国家或地区的分值，每条规则与观测又从哪个官方源落入快照。' +
+        '每个数字都能在下方表里逐条回查。</p>' +
+    '</div><div class="md2-kpis">' + [
+      [String(rules.length), "条元规则", "手工 " + rules.filter((r) => !r.auto).length + " · 自动 " + rules.filter((r) => r.auto).length],
+      [String(jurN), "个法域", nCty + " 个国家或地区"],
+      [String(ind.length), "项二级指标", "分挂六维"],
+      [okN + "/" + hItems.length, "日更源正常", esc((S.health || {}).checked_at || "").slice(5, 16).replace("T", " ")],
+      [String(evN), "条税号级证据", "6 组措施 · 逐条挂原文"],
+      ["v" + (meta.rule_version || "—"), "规则版本", "快照 " + esc(meta.snapshot || "—")]
+    ].map((x) => '<div class="md2-kpi"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
     '</div></div>' +
 
-    '<section class="md-sec" id="md-m1"><div class="md-h"><span class="md-n">01</span>' +
-      '<div><b>合成分与口径</b><i>AGGREGATION</i></div>' +
-      '<u>六维怎么合成、母国怎么叠加、自动规则怎么折分</u></div>' + methodBody() + "</section>" +
+    '<div class="md2-anchor">' + anchors.map((a) =>
+      '<span class="md2-anchor-i" data-to="' + a[0] + '"><i>' + a[1] + '</i>' + a[2] + '</span>').join("") +
+      '<span class="sp"></span><span class="md2-anchor-n">三张长表（24 指标 / ' + rules.length + ' 规则 / ' + nCty + ' 覆盖）均为滚动分片加载</span></div>' +
 
-    '<section class="md-sec" id="md-d1"><div class="md-h"><span class="md-n">02</span>' +
-      '<div><b>数据来源与覆盖</b><i>SOURCES &amp; COVERAGE</i></div>' +
-      '<u>每天抓哪些源、191 个国家或地区各自查到什么、快照怎么落盘</u></div>' + dataBody() + "</section>";
+    /* ── 01 评分主干 ── */
+    '<section class="md2-sec" id="md-m1"><div class="md-h"><span class="md-n">01</span>' +
+      '<div><b>评分主干</b><i>AGGREGATION</i></div>' +
+      '<u>维度合成 → 权重加权 → 母国叠加</u></div>' +
+      '<div class="md2-row">' +
+        '<div class="card"><div class="card-h"><b>两步合成</b><span>FORMULA</span><span class="sp"></span>' +
+          '<span class="nh">每维先合成，再按权重求和</span></div>' +
+          '<div class="md2-f"><i>维度分</i><code>S_d = max(s_i) + 0.30 × (100 − max(s_i)) × (1 − ∏(1 − s_i/100))</code></div>' +
+          '<div class="md2-f"><i>综合分</i><code>E_c = Σ w_d · clip( m_d,c × ( S_d,c + Δ_d ), 0, 100 )</code></div>' +
+          '<div class="md2-tips">' + [
+            ["同维多条取最高定底", "其余项按剩余空间三成抬升：满分不被稀释，并列也不会直接顶到 100。"],
+            ["缺维不出分", "某维既无规则命中也无指标观测时留空，进待精算清单，不补零不推估。"],
+            ["六维只算目的地", "中国出口侧 13 条（出口管制、两用物项、数据出境等）独立成母国指数 " +
+              num((S.snap.index || {}).home_index) + "，按 15% 混合进综合分；中国本身不叠加。"]
+          ].map((t) => '<div class="md2-tip"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>').join("") + '</div></div>' +
+        '<div class="card"><div class="card-h"><b>六维权重</b><span>WEIGHTS</span><span class="sp"></span>' +
+          '<span class="nh">合计 1.00</span></div>' +
+          '<div class="md2-dims">' + DKEYS.map((k) => {
+            const w = (S.cfg.weights[k] || 0);
+            const maxW = Math.max.apply(null, DKEYS.map((d) => S.cfg.weights[d] || 0));
+            return '<div class="md2-dim"><span class="md2-dim-k">' + k + '</span>' +
+              '<span class="md2-dim-n">' + DIM[k].n + '</span>' +
+              '<span class="md2-dim-b"><i style="width:' + (w / maxW * 100).toFixed(0) + '%"></i></span>' +
+              '<b>' + w.toFixed(2) + '</b></div>';
+          }).join("") + '</div>' +
+          '<div class="md2-bound">' + [["D1", "进口关税、原产地、准入认证", "出口许可归 D3"],
+            ["D2", "制裁清单、设备禁令、外资审查", "税率归 D1"],
+            ["D3", "出口管制、两用物项、再出口", "进口准入归 D2"],
+            ["D4", "危险品运输、航线与附加费", "关税与许可分归 D1/D3"],
+            ["D5", "合同仲裁、知识产权边境", "罚款按义务归维"],
+            ["D6", "结算、预提税、投资准入", "关税归 D1"]].map((r) =>
+            '<div class="md2-bound-r"><b>' + r[0] + '</b><span>' + esc(r[1]) + '</span><u>' + esc(r[2]) + '</u></div>').join("") +
+          '</div></div>' +
+      '</div>' +
+      '<div class="card" style="margin-top:11px"><div class="card-h"><b>二十四项二级指标</b><span>INDICATORS</span><span class="sp"></span>' +
+        '<span class="nh">' + ind.length + ' 项 · 六维各落其位</span></div>' +
+        '<table class="tb ind1"><thead><tr><th>编号</th><th>指标</th><th>维</th><th>切点</th><th>来源与口径</th></tr></thead>' +
+        '<tbody id="mdIndBody"></tbody></table></div>' +
+    '</section>' +
 
-  $("#v-methoddata").querySelectorAll(".md-chips .pill").forEach((p) => {
+    /* ── 02 分值分档 ── */
+    '<section class="md2-sec" id="md-m2"><div class="md-h"><span class="md-n">02</span>' +
+      '<div><b>分值分档</b><i>SEVERITY &amp; BANDS</i></div>' +
+      '<u>0–100 是风险强度，不是概率，也不是扣分</u></div>' +
+      '<div class="md2-row">' +
+        '<div class="card"><div class="card-h"><b>规则分值五段</b><span>SEVERITY</span><span class="sp"></span>' +
+          '<span class="nh">按后果硬度、触发确定性、补救成本判</span></div>' +
+          '<div class="md2-sev">' + [
+            ["90–100", "禁止性后果", "清单点名、类别禁令", "#FF6B7A"],
+            ["70–89", "高额附加成本", "加征关税、强审批", "#FFA23C"],
+            ["40–69", "登记与认证", "申报、认证、常规审批", "#F5D68E"],
+            ["20–39", "成本项", "常规费用、已期满措施", "#7CFDE6"],
+            ["0–19", "留档备查", "记录类、低强度提示", "#7FD8FF"]
+          ].map((r) => '<div class="md2-sev-r" style="--sc:' + r[3] + '"><i></i><b>' + r[0] + '</b><span>' + r[1] +
+            '</span><u>' + r[2] + '</u></div>').join("") + '</div>' +
+          (function () {
+            const rs = (S.rules && S.rules.rules) || [];
+            if (!rs.length) return "";
+            const bs = [[90, 101], [70, 90], [40, 70], [20, 40], [0, 20]];
+            const cs = [0, 0, 0, 0, 0], col = ["#FF6B7A", "#FFA23C", "#F5D68E", "#7CFDE6", "#7FD8FF"];
+            rs.forEach((r) => {
+              const v = Number(r.severity);
+              if (!isFinite(v)) return;
+              for (let k = 0; k < 5; k++) if (v >= bs[k][0] && v < bs[k][1]) { cs[k]++; break; }
+            });
+            const tot = cs.reduce((a, b) => a + b, 0);
+            if (!tot) return "";
+            const lab = ["90+", "70–89", "40–69", "20–39", "0–19"];
+            return '<div class="md2-sevbar"><div class="md2-sevbar-b">' + cs.map((n, k) =>
+              '<i style="flex:' + n + ';background:' + col[k] + '" title="' + lab[k] + ' ' + n + '"></i>').join("") +
+              '</div><div class="md2-sevbar-l"><span>' + tot + ' 条规则落位</span>' +
+              cs.map((n, k) => '<u style="--sc:' + col[k] + '">' + lab[k] + ' <b>' + n + '</b></u>').join("") + '</div></div>';
+          })() + '</div>' +
+        '<div class="card"><div class="card-h"><b>综合分五档</b><span>BANDS</span><span class="sp"></span>' +
+          '<span class="nh">按当期 ' + nCty + ' 国分位 15 / 35 / 65 / 85 切</span></div>' +
+          (function () {
+            const q = cutList();
+            if (!q) return '<div class="empty">快照未加载，区间待出。</div>';
+            const rows = [["极高", q.c4, null, "变更型号或市场前先取许可，或落替代供应"],
+              ["较高", q.c3, q.c4, "首单前跑完申报、认证与合同条款"],
+              ["中等", q.c2, q.c3, "纳入季度复核，随公报更新"],
+              ["较低", q.c1, q.c2, "年度复核一次"],
+              ["极低", null, q.c1, "留档备查"]];
+            return '<table class="tb md2-band"><thead><tr><th>档位</th><th>区间</th><th>动作</th></tr></thead><tbody>' +
+              rows.map((r) => {
+                const n = (S.snap.countries || []).filter((c) => c.score != null && bandOf(c.score).name === r[0]).length;
+                const txt = r[1] == null ? "≤ " + num(r[2]) : r[2] == null ? "> " + num(r[1]) : num(r[1]) + " – " + num(r[2]);
+                return '<tr><td><b style="color:' + BAND_COLOR[r[0]] + '">' + r[0] + ' <i class="md2-cnt">' + n + '</i></b></td>' +
+                  '<td class="mono nowrap">' + txt + '</td><td class="muted">' + esc(r[3]) + '</td></tr>';
+              }).join("") + '</tbody></table>';
+          })() + '</div>' +
+      '</div>' +
+    '</section>' +
+
+    /* ── 03 数据源与覆盖 ── */
+    '<section class="md2-sec" id="md-m3"><div class="md-h"><span class="md-n">03</span>' +
+      '<div><b>数据源与覆盖</b><i>SOURCES &amp; COVERAGE</i></div>' +
+      '<u>每天抓什么、覆盖到哪、快照怎么落盘</u></div>' +
+      '<div class="md2-k4">' + [
+        [okN + "/" + hItems.length, "自动源正常", "逐条核对 HTTP"],
+        [(ct.eping_members || 0), "有 WTO 通报源", "TBT / SPS 逐日"],
+        [(ct.eping_new_30d != null ? ct.eping_new_30d : (ct.eping_new_7d || 0)), "近 30 日新通报", "已入证据或计分"],
+        [nCty, "覆盖国家或地区", "A 层 81 · B 层 110"]
+      ].map((x) => '<div class="md2-k4-i"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
+      '</div>' +
+      '<div class="card" style="margin-top:11px"><div class="card-h"><b>自动管道源</b><span>PIPELINE SOURCES</span><span class="sp"></span>' +
+        '<span class="nh">' + okN + " / " + hItems.length + " 正常 · " + esc((S.health || {}).checked_at || "").slice(5, 16).replace("T", " ") + '</span></div>' +
+        '<div class="md2-srcg">' +
+        hItems.map((it) => {
+          const raw = String(it.name || "");
+          const cut = raw.indexOf("（");
+          const nm = cut > 0 ? raw.slice(0, cut) : raw;
+          const nt = cut > 0 ? raw.slice(cut + 1).replace(/）$/, "") : "";
+          const meta = it.ok ? "HTTP " + it.http + " · " + (it.bytes || 0).toLocaleString() + " B" + (nt ? " · " + nt : "") : "今日失败" + (nt ? " · " + nt : "");
+          return '<div class="md2-src-i' + (it.ok ? "" : " off") + '">' +
+          '<i class="md2-dot"></i><b>' + esc(nm) + '</b>' +
+          '<span>' + esc(meta) + '</span>' +
+          (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">入口</a>' : '') + '</div>';
+        }).join("") +
+        '</div></div>' +
+
+      '<div class="md2-row" style="margin-top:11px">' +
+        '<div class="card"><div class="card-h"><b>管道六步</b><span>PIPELINE</span><span class="sp"></span>' +
+          '<span class="nh">单轮 4–6 分钟，抓取占九成</span></div>' +
+          '<div class="md2-steps">' + [["1", "抓取", "条件请求 + 三次退避"], ["2", "解析", "按源分派抽取"],
+            ["3", "比对", "记新增、移除、变更"], ["4", "编译", "规则对齐与法域展开"],
+            ["5", "重算", "六维合成与加权"], ["6", "发布", "写快照、更新日志与健康"]].map((s) =>
+            '<div class="md2-step"><i>' + s[0] + '</i><b>' + s[1] + '</b><span>' + esc(s[2]) + '</span></div>').join("") +
+          '</div></div>' +
+        '<div class="card"><div class="card-h"><b>快照产物</b><span>FILES</span><span class="sp"></span>' +
+          '<span class="nh">7 个公开文件可直接下载</span></div>' +
+          '<div class="md2-files">' + [["snapshot.json", "191 国六维分值与命中"],
+            ["rules_meta.json", "元规则与原文链接"], ["indicators.json", "指标观测原始值"],
+            ["products.json", "品类树 6 / 22 / 71"], ["scoring_config.json", "权重、切点、锚点"],
+            ["changelog.json", "条目增删改"], ["health.json", "源连通性"]].map((f) =>
+            '<a class="md2-file" href="data/' + f[0] + '" target="_blank" rel="noopener"><b>' + f[0] + '</b><span>' + esc(f[1]) + '</span></a>').join("") +
+          '</div></div>' +
+      '</div>' +
+
+      '<div class="card" style="margin-top:11px"><div class="card-h"><b>采集覆盖 · 国家或地区日检对表</b><span>COVERAGE</span><span class="sp"></span>' +
+        '<span class="nh">' + (ct.countries || nCty) + " 行 · 编排 " + esc((cov.generated_at || "").slice(0, 16).replace("T", " ")) + '</span></div>' +
+        '<div class="cov-wrap"><table class="tb"><thead><tr><th>国家或地区</th><th>法域</th><th>通报日检</th><th>本地法包</th><th>日更源</th><th>覆盖态</th></tr></thead><tbody id="mdCovBody"></tbody></table></div>' +
+        '<div class="note" style="margin-top:8px">每个国家或地区每天查同一件事：WTO 通报系统里该成员今天有没有新的 TBT／SPS 通报，窗口回看 10 天、按编号去重；' +
+          '通报按批次发布、分发日一般滞后三到四天，故计数取近 30 日口径。' +
+          (ct.eping_members || 0) + ' 个成员可查到通报，其余不是世贸成员或不在名单，标「无此源」。</div></div>' +
+
+      '<div class="card" style="margin-top:11px"><div class="card-h"><b>一次性源与数据许可</b><span>ONE-OFF &amp; LICENSES</span><span class="sp"></span>' +
+        '<span class="nh">18 项批量源 + 9 项引用</span></div>' +
+        '<div class="md2-chips">' + [["World Bank WGI 2026", "G-04 / C-02 / F-02"], ["World Bank LPI", "L-01 物流绩效"],
+          ["WDI 最惠国税率", "T-01 · 177 国"], ["WDI 班轮连通性", "L-02 · 146 国"],
+          ["BIS 合并筛查清单", "G-02 · 3474 条"], ["eCFR 15 CFR 740", "E-02 出口管制"],
+          ["PwC 预提税速查", "F-03 · 117 国"], ["RCEP 附件三-A", "T-04 · 13 国"],
+          ["USMCA GN 11(o)", "T-04 · 3 国"], ["PEM 附件二", "T-04 · 26 国"],
+          ["FCC 涵盖清单", "四项设备规则"], ["包A 十四国准入", "D1 · 82 条"],
+          ["包E 六国 EPR", "D1 · 53 条"], ["包B 反倾销反补贴", "D1 · 17 行"],
+          ["包F 双用途清单", "D3 · 32 行"], ["包G 关税对照", "D1 · 15 行有值"],
+          ["Natural Earth", "国界 · 公有领域"], ["UNCTADstat", "班轮连通性"]].map((x) =>
+          '<div class="md2-chip"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>').join("") +
+        '</div>' +
+        '<div class="note" style="margin-top:8px">World Bank / UNCTAD 按 CC BY 4.0 与使用条款署名；美国政府作品属公有领域；PwC 速查表只作事实引用、不转分发。' +
+          '抓取原文存于本地 raw 目录，不随仓库发布。</div></div>' +
+    '</section>' +
+
+    /* ── 04 规则库 ── */
+    '<section class="md2-sec" id="md-m4"><div class="md-h"><span class="md-n">04</span>' +
+      '<div><b>规则库</b><i>RULE BOOK</i></div>' +
+      '<u>' + rules.length + ' 条元规则 · 逐条可读依据与原文</u></div>' +
+      '<div class="card"><div class="card-h"><b>' + rules.length + ' 条元规则</b><span>RULE BOOK</span><span class="sp"></span>' +
+        '<span class="nh">' + jurTop.map((k) => jurZh(k) + " " + jurCnt[k]).join(" · ") + '</span></div>' +
+        '<div class="md2-jurb">' + jurTop.map((k) => '<div class="md2-jur"><span>' + esc(jurZh(k)) + '</span>' +
+          '<span class="md2-jur-b"><i style="width:' + (jurCnt[k] / maxJ * 100).toFixed(1) + '%"></i></span><b>' + jurCnt[k] + '</b></div>').join("") +
+        '</div>' +
+        '<div class="scroll-y" style="max-height:460px"><table class="tb rule-tb"><thead><tr><th>编号</th><th>名称</th><th>法域</th><th>维</th>' +
+        '<th>分值</th><th>法条依据</th><th>原文</th></tr></thead><tbody id="mdRuleBody"></tbody></table></div>' +
+        '<div class="note" style="margin-top:8px">溯源三档：核到条号给直链 ' + rules.filter((r) => r.source_level === "direct").length +
+          ' 条，只到官方法域入口页 ' + rules.filter((r) => r.source_level === "homepage").length + ' 条，无公开链接 ' +
+          rules.filter((r) => !r.source_level || r.source_level === "none").length + ' 条（港口附加费等无统一定价文本）。</div></div>' +
+    '</section>' +
+
+    /* ── 05 证据库 ── */
+    '<section class="md2-sec" id="md-m5"><div class="md-h"><span class="md-n">05</span>' +
+      '<div><b>证据库</b><i>EVIDENCE</i></div>' +
+      '<u>' + evN + ' 条税号级 / 案件级 / 实体级证据，只作逐条引用</u></div>' +
+      '<div class="card"><div class="card-h"><b>税号级措施</b><span>MEASURES</span><span class="sp"></span>' +
+        '<span class="nh">' + evN + ' 行 · 6 组措施</span></div>' +
+        '<table class="tb ev-tb"><thead><tr><th>措施</th><th>规则</th><th>规模</th><th>税率</th><th>年份</th><th>原文</th></tr></thead><tbody>' +
+        Object.keys(S.measures || {}).map((rid) => {
+          const v = S.measures[rid];
+          return '<tr><td><b>' + esc((S.ruleMap[rid] || {}).name || rid) + '</b></td><td class="mono">' + esc(rid) + '</td><td class="mono">' +
+            v.n + " " + esc(v.unit) +
+            '</td><td class="mono">' + (v.values && v.values.length && v.unit !== "实体" ? esc(v.values.join(" / ")) + "%" : '<span class="muted">—</span>') +
+            '</td><td class="mono">' + esc(v.years.join("、")) + '</td><td>' +
+            (v.top_url ? '<a href="' + esc(v.top_url) + '" target="_blank" rel="noopener">原文</a>' : "—") + '</td></tr>';
+        }).join("") + '</tbody></table>' +
+        '<div class="note" style="margin-top:8px">三张证据表都只覆盖特定税号、案件或实体，不是对所有商品恒生效，因此不按全品类展开计入国别综合分。</div></div>' +
+      evidenceHTML() +
+    '</section>';
+
+  $("#v-methoddata").querySelectorAll(".md2-anchor-i").forEach((p) => {
     p.addEventListener("click", () => {
       const el = document.getElementById("md-" + p.dataset.to);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -5014,192 +5097,41 @@ function renderMethodData() {
   });
 
   mountStream($("#mdIndBody"), ind, (i) =>
-    "<tr><td class='mono'>" + esc(i.id) + "</td><td><b>" + esc(i.name) + "</b></td><td>" + esc(i.dim) +
-    "</td><td class='muted'>" + esc(i.cut || "—") + "</td><td class='muted'>" +
-    esc(i.src || i.source || "见数据页") + "</td></tr>", { step: 24 });
+    "<tr><td class='mono'>" + esc(i.id) + "</td><td><b>" + esc(i.name) + "</b></td><td><span class='md2-dimk'>" + esc(i.dim) +
+    "</span></td><td class='muted mono'>" + esc(i.cut || "—") + "</td><td class='muted'>" +
+    esc(i.src || i.source || "—") + "</td></tr>", { step: 24 });
 
   mountStream($("#mdRuleBody"), rules, (r) => {
     const ev = (S.measures || {})[r.id];
-    return "<tr><td class='mono'>" + esc(r.id) + "</td><td>" + esc(r.name) + "</td><td>" + esc(r.jur) +
-      "</td><td>" + esc(r.dim) + "</td><td class='mono'>" + r.severity + "</td><td class='mono nowrap'>" +
-      (ev ? '<span title="' + esc(ev.values.join(" / ")) + '">' + ev.n + " " + esc(ev.unit) + "</span>" : "<span class='muted'>—</span>") +
-      "</td><td>" + esc(r.basis || "—") + "</td><td>" +
+    return "<tr><td class='mono nowrap'>" + esc(r.id) + "</td><td>" + esc(r.name) +
+      (ev ? ' <i class="md2-evt">' + ev.n + " " + esc(ev.unit) + "</i>" : "") +
+      "</td><td>" + esc(jurZh(r.jur)) +
+      "</td><td>" + esc(r.dim) + "</td><td class='mono'>" + r.severity +
+      "</td><td class='md2-basis'>" + esc(r.basis || "—") + "</td><td>" +
       (r.source ? '<a href="' + esc(ufix(r.source).url) + '" target="_blank" rel="noopener">' +
         ufixLabel(r.source, r.source_level === "homepage" ? "入口页" : "原文") + "</a>" : "<span class='muted'>—</span>") + "</td></tr>";
   }, { step: 40 });
 
-  if (S.cov && S.cov.rows) {
-    mountStream($("#mdCovBody"), S.cov.rows, (r) =>
+  if (cov.rows) {
+    mountStream($("#mdCovBody"), cov.rows, (r) =>
       "<tr><td><b>" + esc(r.country) + "</b></td><td class='mono'>" + esc(r.jur || "—") + "</td>" +
       "<td class='" + (r.eping_state === "今日有新增" ? "hl" : r.eping_state === "已检查·无新增" ? "ok2" : "muted") + "'>" +
-      esc(r.eping_state) + "</td><td class='mono" + (r.eping_today ? " hl" : "") + "'>" +
-      (r.eping_today ? "+" + r.eping_today : "—") + "</td><td class='mono'>" + (r.rules || "—") +
+      esc(r.eping_state) + "</td><td class='mono'>" + (r.rules || "—") +
       "</td><td class='muted'>" + (r.daily.length ? r.daily.length + " 个" : "—") + "</td><td>" +
       (r.mode === "日更+法包" ? "<span class='hl'>日更+法包</span>" : r.mode === "仅法包" ? "<span class='muted'>仅法包</span>" :
         r.mode === "仅日更" ? "<span class='muted'>仅日更</span>" : "<span class='muted'>空缺</span>") + "</td></tr>", { step: 30 });
   }
 }
 
-/* ── 数据页正文（同上，并入「方法与数据」页） ── */
-function dataBody() {
-  const srcNote = {
-    ustr301: "USTR Section 301 调查公告，逐日核对更新",
-    ofac_sdn: "OFAC 特别指定国民与被封锁人员名单，逐日核对更新",
-    fcc_covered: "FCC 涵盖清单，逐日核对；官网对本地出口拒绝时读年度留档",
-  };
-  const cov = S.cov;
-  const t = (cov && cov.totals) || {};
-  const epStateCls = (s) => (s === "今日有新增" ? "hl" : s === "已检查·无新增" ? "ok2" : "muted");
-  const covCard = cov ? (
-    '<div class="card">' +
-      '<div class="card-h"><b>采集覆盖 · 国家或地区日检对表</b><span>' + t.countries + " 国家或地区</span><span class='sp'></span>" +
-        '<span class="nh">编排时间 ' + esc((cov.generated_at || "").slice(0, 16).replace("T", " ")) + "</span></div>" +
-      '<div class="cov-kpis">' +
-        '<div class="cov-k"><b>' + (t.eping_members || 0) + "</b><span>有 WTO 通报源</span></div>" +
-        '<div class="cov-k hl2"><b>' + (t.eping_new_30d != null ? t.eping_new_30d : (t.eping_new_7d || 0)) + "</b><span>近 30 日新增通报</span></div>" +
-        '<div class="cov-k"><b>' + (t.eping_scored || 0) + "</b><span>今日入分</span></div>" +
-        '<div class="cov-k"><b>' + (t.eping_pending || 0) + "</b><span>待生效</span></div>" +
-        '<div class="cov-k"><b>' + (t.eping_evidence || 0) + "</b><span>仅作证据</span></div>" +
-        '<div class="cov-k"><b>' + t.rules + "+" + (t.eping_rules_store || 0) + "</b><span>手工+通报规则</span></div>" +
-      "</div>" +
-      '<div class="cov-wrap"><table class="tb"><thead><tr><th>国家或地区</th><th>法域</th><th>通报日检</th><th>今日</th><th>本地法包</th><th>日更源</th><th>覆盖态</th></tr></thead><tbody id="mdCovBody"></tbody></table></div>' +
-      '<div class="note" style="margin-top:8px">' +
-        "每个国家或地区每天都查同一件事：世界贸易组织通报系统（ePing）里，该成员今天有没有新的 TBT／SPS 通报。窗口回看 10 天，按通报编号去重，" +
-        "最新分发日一般滞后三到四天，通报按批次发布，因此上方计数取近 30 日口径，不以单日为零判定停更。" +
-        "全库 191 个国家或地区里，" + (t.eping_members || 0) + " 个可查到通报，其余 " + (t.countries - (t.eping_members || 0)) + " 个不是世贸成员或不在成员名单，标「无此源」，不冒充已检查。" +
-        "</div>" +
-      '<div class="note" style="margin-top:6px">三档落地，口径不混：① 与 3C 有关的通报折算成 D1 风险规则入分，' +
-        "只通报、未给生效安排的 30 分；已给生效日的基数 40 分，合格评定 +10、涉无线电／电池／能效／EMC／网络安全 +10、含禁止或限值 +10，封顶 70；" +
-        "拟生效日未到的标「待生效」，到期当天自动转正计分。② 与 3C 无关的通报只进证据，不改分。③ 成员不在 191 国家或地区内的进待建池。" +
-        "同一国家或地区同类通报只取最高一条计分，条数不叠乘。通报绝大多数是技术法规与合格评定程序，因此默认落 D1 贸易合规；" +
-        "原文出现出口管制词（实体清单、两用物项、出口许可、加密）、地缘政治词（制裁、国家安全、供应链）、结算词、物流词时按证据改挂 D3／D2／D6／D4，逐条在依据里注明命中词。" +
-        "D5 合同法务与其余维度来自手写规则库。分值 0–100 是风险强度档，不是扣分。</div>" +
-      '<div class="note" style="margin-top:6px">多维日更：仅靠 WTO 通报，「最近生效」会清一色 D1。所以另开一路按机构抓美国联邦公报——' +
-        "工业与安全局（出口管制、实体清单、半导体与量子、关键矿产）、联邦通信委员会（设备认证与供应链安全、物联网安全标签、频谱）、" +
-        "消费品安全委员会（电池与儿童产品安全标准、罚款）、海关与边境保护局（舱单、小额免税、清关流程）、贸易代表办公室（301 关税与排除清单）、能源部（能效标准与测试程序）。" +
-        "制裁名单逐日增列个人与 3C 出海无对应关系，一律不录；天然气储运、水电环境评估、广播执照这类程序性文件也一律不录。" +
-        "条目按机构与原文证据分流到 D2–D5，同样计入分、同样进「最近生效」，中国出口侧的通报不受美国国内法约束，这类规则只挂美国目的地。</div>" +
-      '<div class="note" style="margin-top:6px">本地法包与专项日更源（美国 301／OFAC／FCC、中国政策、德国立法、澳洲立法等）仍然照抓，' +
-        "规则库里 " + t.rules + " 条为手工核校规则、" + (t.eping_rules_store || 0) + " 条为通报自动累积规则；" +
-        "两者都缺的 " + t.none + " 个国家或地区仍在六维上只吃指标观测，进待精算时不补零、不推估。</div></div>"
-  ) : "";
-
-  const html =
-    covCard +
-    '<div class="card"' + (cov ? ' style="margin-top:10px"' : "") + '><div class="card-h"><b>自动管道源</b><span>' + S.health.total + " 条</span><span class='sp'></span>" +
-      '<span class="nh">' + esc(S.health.checked_at) + "</span></div>" +
-      '<table class="tb"><thead><tr><th>源</th><th>说明</th><th>状态</th><th>字节</th><th>核对时间</th><th>入口</th></tr></thead><tbody>' +
-      S.health.items.map((it) => "<tr><td><b>" + esc(it.name) + "</b></td><td class='muted'>" + esc(srcNote[it.id] || "") +
-        "</td><td class='" + (it.ok ? "hl" : "bad") + "'>" + (it.ok ? "正常 HTTP " + it.http : "失败") +
-        "</td><td class='mono'>" + (it.bytes || 0).toLocaleString() + "</td><td class='mono muted'>" + esc((it.fetched_at || "").slice(5, 16)) +
-        "</td><td>" + (it.url ? '<a href="' + esc(it.url) + '" target="_blank" rel="noopener">打开</a>' : "—") + "</td></tr>").join("") +
-      "</tbody></table>" +
-      '<div class="note" style="margin-top:8px">' +
-      "这是按站点逐条抓取的十五个专项源，覆盖中国、美国、德国、澳大利亚、印度、土耳其、俄罗斯、越南八个法域，另有 2 条全球源。" +
-      "此外还有第十六路：世界贸易组织通报接口（ePing），覆盖 " + ((S.cov && S.cov.totals.eping_members) || 0) + " 个国家或地区，由「通报抓取」单独一步跑，" +
-      "结果在上方覆盖卡与总览「最近生效」里。" +
-      "FCC 与印度 DGFT 两个站点对境外地址不稳：FCC 长期 403 且零字节，改读年度留档清单（已入库随仓库走）；" +
-      "DGFT 今日连接被重置，按退避重试后失败则沿用上一次成功原文，并在「陈旧小时数」里记明，不写零、不推估。</div></div>" +
-
-    '<div class="mt-grid" style="margin-top:10px">' +
-      '<div class="card"><div class="card-h"><b>快照与产物</b><span>FILES</span></div>' +
-        '<table class="tb"><thead><tr><th>文件</th><th>内容</th><th>取用</th></tr></thead><tbody>' +
-        [["snapshot.json", "191 国家或地区六维分值、命中规则、条数", 1],
-         ["rules_meta.json", "元规则含法条依据、生效日与原文链接", 1],
-         ["indicators.json", "指标观测原始值", 1],
-         ["products.json", "品类树 6 / 22 / 71，含 HTS 与认证", 1],
-         ["scoring_config.json", "权重、切点、锚点与调节量", 1],
-         ["changelog.json", "条目增删改与规则版本", 1],
-         ["health.json", "源连通性与摘要", 1],
-         ["raw/", "当日抓取原文，不随仓库分发", 0]].map((r) =>
-          "<tr><td class='mono'>" + r[0] + "</td><td class='muted'>" + r[1] + "</td><td>" +
-          (r[2] ? '<a href="data/' + r[0].replace("/", "") + '" target="_blank" rel="noopener">下载</a>' : "<span class='muted'>本地</span>") +
-          "</td></tr>").join("") + "</tbody></table></div>" +
-
-      '<div class="card"><div class="card-h"><b>管道六步</b><span>PIPELINE</span></div>' +
-        '<div class="note"><ul>' +
-        "<li><b>抓取</b> 条件请求，三次指数退避，当日重复运行直接复用</li>" +
-        "<li><b>解析</b> 按源分派抽取，字段不合 schema 转人工不进快照</li>" +
-        "<li><b>比对</b> 与上期条目比对，记新增、移除与变更</li>" +
-        "<li><b>编译</b> 条目与元规则对齐，法规存在性规则按法域展开</li>" +
-        "<li><b>重算</b> 六维合成与加权求和，输出分值与档位</li>" +
-        "<li><b>发布</b> 写快照、留历史、更新变更日志与健康页</li></ul>" +
-        '单轮九步约四到六分钟，抓取占九成；单源失败不阻断整轮，失败源在健康卡标红。<br><br><b>口径</b> 缺值一律留空，不做插补与区域均值顶替。</div></div>' +
-    "</div>" +
-
-    '<div class="mt-grid" style="margin-top:10px">' +
-      '<div class="card"><div class="card-h"><b>待精算清单</b><span>' + ((S.snap.pending || {}).total || 0) + " 个国家</span>" +
-        '<span class="sp"></span><span class="nh">缺维不补零、不推估</span></div>' +
-        ((S.snap.pending || {}).total ?
-          '<table class="tb"><thead><tr><th>国家</th><th>层</th><th>缺失维度</th><th>原因</th></tr></thead><tbody>' +
-          ((S.snap.pending.sample || []).map((p) => "<tr><td><b>" + esc(p.country) + "</b></td><td>" + esc(p.tier) +
-            "</td><td class='mono'>" + esc((p.dims || []).join(" ")) + "</td><td class='muted'>" + esc(p.reason) + "</td></tr>").join("")) +
-          "</tbody></table>" : '<div class="empty">所有国家六维齐全。</div>') + "</div>" +
-      '<div class="card"><div class="card-h"><b>一次性源</b><span>ONE-OFF · 18 项</span></div>' +
-        '<table class="tb"><thead><tr><th>源</th><th>用于</th><th>状态</th></tr></thead><tbody>' +
-        [["World Bank WGI 2026", "G-04 政治稳定、C-02 法治、F-02 反腐", "已入库"],
-         ["World Bank LPI", "L-01 物流绩效指数", "已入库"],
-         ["WDI TM.TAX.MRCH.SM.AR.ZS", "T-01 平均最惠国税率", "已入库 177 国家"],
-         ["WDI IS.SHP.GCNW.XQ", "L-02 班轮连通性", "已入库 146 国家"],
-         ["BIS 合并筛查清单", "G-02 实体清单", "已入库 3474 条"],
-         ["eCFR 15 CFR 740 补编一", "E-02 出口管制强度", "已入库"],
-         ["PwC 全球预提税速查", "F-03 预提税", "已入库 117 国家"],
-         ["RCEP 附件三-A", "T-04 原产地规则", "已入库 13 国"],
-         ["USMCA GN 11(o)", "T-04 原产地规则", "已核到 3 国"],
-         ["PEM 附件二", "T-04 原产地规则", "已入库 26 国"],
-         ["FCC 涵盖清单", "四项设备类规则", "已入库 18 行"],
-         ["USTR 301 公告", "八条 301 规则", "逐日更新"],
-         ["OFAC SDN", "SDN 制裁名单", "逐日更新"],
-         ["包A 十四国准入", "D1 本国强制准入义务", "入算分 82 条"],
-         ["包E 六国 EPR", "D1 成员国登记与回收", "入算分 53 条"],
-         ["包B 反倾销反补贴", "D1 案件税率", "证据表 17 行"],
-         ["包F 双用途清单", "D3 出口许可条文", "证据表 32 行"],
-         ["包G 关税对照", "D1 税号级进口税率", "有值 15 行"]].map((r) =>
-          "<tr><td><b>" + esc(r[0]) + "</b></td><td class='muted'>" + esc(r[1]) + "</td><td class='hl'>" + esc(r[2]) + "</td></tr>").join("") +
-        "</tbody></table></div></div>" +
-
-    '<div class="mt-grid" style="margin-top:10px">' +
-      '<div class="card"><div class="card-h"><b>税号级证据库</b><span>LINE-LEVEL EVIDENCE</span><span class="sp"></span>' +
-        '<span class="nh">' + Object.values(S.measures || {}).reduce((a, b) => a + b.n, 0) + " 行</span></div>" +
-        '<table class="tb ev-tb"><thead><tr><th>措施</th><th>规则</th><th>规模</th><th>年份</th><th>原文</th></tr></thead><tbody>' +
-        Object.keys(S.measures || {}).map((rid) => {
-          const v = S.measures[rid];
-          return "<tr><td><b>" + esc((S.ruleMap[rid] || {}).name || rid) + "</b><br><span class='muted mono'>" +
-            esc(v.values.join(" / ")) + "</span></td><td class='mono'>" + esc(rid) + "</td><td class='mono nowrap'>" +
-            v.n + " " + esc(v.unit) + "</td><td class='mono'>" + esc(v.years.join("、")) + "</td><td>" +
-            (v.top_url ? '<a href="' + esc(v.top_url) + '" target="_blank" rel="noopener">原文</a>' : "—") + "</td></tr>";
-        }).join("") + "</tbody></table>" +
-        '<div class="note" style="margin-top:8px">这些行是逐条可引的税则号、实体名或案件税率，用来把定性规则坐实到条目级。' +
-        "它们只覆盖特定税号或特定实体，不是对所有商品恒生效，因此不按全品类展开计入国别综合分，避免系统性高估。</div></div>" +
-
-      '<div class="card"><div class="card-h"><b>数据来源与许可</b><span>LICENSES</span></div>' +
-        '<table class="tb"><thead><tr><th>来源</th><th>许可</th><th>获取方式</th><th>时间范围</th></tr></thead><tbody>' +
-        [["World Bank WGI / LPI / WDI", "CC BY 4.0", "官方接口批量下载", "2022–2025"],
-         ["UNCTADstat 班轮连通性", "UNCTAD 使用条款，署名", "统计库导出", "2021–2025"],
-         ["BIS 合并筛查清单", "美国政府作品，公有领域", "官方 CSV 直取", "当期，逐日核对"],
-         ["eCFR 与联邦公报", "美国政府作品，公有领域", "官方页面抓取", "截至 2026-12-10"],
-         ["DHS 实体清单", "美国政府作品，公有领域", "官方页面逐条解析", "截至 2026-10-29"],
-         ["USTR 301 公告", "美国政府作品，公有领域", "官方页面抓取", "逐日核对"],
-         ["PwC 全球预提税速查表", "版权保留，仅作引用", "公开页面读取，不转分发", "2026 版"],
-         ["RCEP / USMCA / PEM 协定文本", "公开协定文本", "官方附件逐条读取", "现行版本"],
-         ["Natural Earth 国界数据", "公有领域", "官方仓库取用", "110m 尺度"]].map((r) =>
-          "<tr><td><b>" + esc(r[0]) + "</b></td><td class='muted'>" + esc(r[1]) + "</td><td class='muted'>" +
-          esc(r[2]) + "</td><td class='mono nowrap'>" + esc(r[3]) + "</td></tr>").join("") +
-        "</tbody></table>" +
-        '<div class="note" style="margin-top:8px">版权保留的来源只做事实引用与署名，不复制原表、不再分发。' +
-        "抓取原文存于本地 raw 目录，不随仓库发布。</div></div></div>";
-  return html + evidenceHTML();
-}
 
 /* 跨包证据表：包 B 反倾销、包 F 双用途、包 G 关税。三包都不进算分，
    适用面各自不同：对特定案件、特定物项、特定税号生效，不按全品类展开。 */
 function evidenceHTML() {
   const ev = S.evidence;
   if (!ev) return "";
-  const jurN = Object.keys(ev.dualuse.by_jur || {}).length;
-  const markets = ev.tariff.by_market || {};
+  const jurN = Object.keys((ev.dualuse && ev.dualuse.by_jur) || {}).length;
+  const markets = (ev.tariff && ev.tariff.by_market) || {};
   const valued = Object.keys(markets).filter((m) => markets[m] > 0);
-  const blank = Object.keys(markets).filter((m) => !markets[m]);
 
   const du = ev.dualuse.rows.map((r) =>
     "<tr><td><b>" + esc(r["法域"]) + "</b></td><td>" + esc(r["清单名称"]) +
@@ -5210,7 +5142,11 @@ function evidenceHTML() {
 
   const ad = ev.adcvd.rows.map((r) =>
     "<tr><td><b>" + esc(r["国家"]) + "</b></td><td>" + esc(r["涉案产品"]) +
-    "<br><span class='muted mono'>" + esc(r["案件号"]) + "</span></td><td class='mono'>" + esc(r["对应HS码"]) +
+    "<br><span class='muted mono'>" + esc(r["案件号"]) + "</span></td><td class='mono hs-cell'>" +
+    (function (h) {
+      const a = String(h || "").split(/[、，,；;]+/).filter(Boolean);
+      return esc(a.slice(0, 2).join(" / ")) + (a.length > 2 ? " <span class='muted'>+" + (a.length - 2) + "</span>" : "");
+    })(r["对应HS码"]) +
     "</td><td>" + (r.is_3c_related ? "<span class='hl'>是</span>" : "<span class='muted'>否</span>") +
     "</td><td class='muted'>" + esc(r["状态"]) + "</td><td>" +
     (r["官方URL"] ? '<a href="' + esc(r["官方URL"]) + '" target="_blank" rel="noopener">原文</a>' : "—") +
@@ -5222,42 +5158,27 @@ function evidenceHTML() {
       : (v === 0 ? "<span class='hl'>0 免税</span>" : "<b>" + v + "%</b>");
     return "<tr><td>" + esc(r["市场"]) + "</td><td class='mono nowrap'>" + esc(r["八位税号"]) +
       "</td><td class='muted'>" + esc(r["商品名"]) + "</td><td class='mono nowrap'>" + cell +
-      "</td><td class='muted'>" + esc(r["税率类型"]) + "</td><td>" +
+      "</td><td class='muted'>" + esc(r["税率类型"]) + "</td><td class='muted basis-cell'>" + esc(r["basis"] || "—") + "</td><td>" +
       (r["官方URL"] ? '<a href="' + esc(r["官方URL"]) + '" target="_blank" rel="noopener">入口</a>' : "—") +
       "</td></tr>";
   }).join("");
 
-  return '<div class="mt-grid" style="margin-top:10px">' +
-      '<div class="card"><div class="card-h"><b>双用途清单条目</b><span>' + ev.dualuse.n + " 条</span>" +
-        '<span class="sp"></span><span class="nh">' + jurN + " 个法域</span></div>" +
-        '<div class="scroll-y"><table class="tb ev-du"><thead><tr><th>法域</th><th>清单与条目</th><th>管制编码</th><th>分值</th><th>原文</th></tr></thead><tbody>' +
-        du + "</tbody></table></div>" +
-        '<div class="note" style="margin-top:8px">' + esc(ev.dualuse.note) + "</div></div>" +
-
-      '<div class="card"><div class="card-h"><b>反倾销与反补贴案件</b><span>' + ev.adcvd.n + " 条</span>" +
-        '<span class="sp"></span><span class="nh">属 3C ' + ev.adcvd.n_3c + " 条</span></div>" +
+  return '<div class="md2-row" style="margin-top:11px">' +
+      '<div class="card"><div class="card-h"><b>反倾销与反补贴案件</b><span>' + ev.adcvd.n + ' 条</span>' +
+        '<span class="sp"></span><span class="nh">属 3C ' + ev.adcvd.n_3c + ' 条</span></div>' +
         '<div class="scroll-y"><table class="tb ev-ad"><thead><tr><th>国别</th><th>涉案产品与案件号</th><th>HS 码</th><th>3C</th><th>状态</th><th>原文</th></tr></thead><tbody>' +
-        ad + "</tbody></table></div>" +
-        '<div class="note" style="margin-top:8px">' + esc(ev.adcvd.note) + "</div></div>" +
-    "</div>" +
-
-    '<div class="mt-grid" style="margin-top:10px"><div class="card"><div class="card-h"><b>关税对照表</b><span>' +
-      ev.tariff.n + " 行</span><span class='sp'></span><span class='nh'>" + ev.tariff.n_valued + " 行有值" +
-      (valued.length ? "（" + valued.map((m) => m + " " + ev.tariff.by_market[m]).join(" / ") + "）" : "") +
-      " · " + blank.length + " 个市场未逐号核实</span></div>" +
-      '<div class="scroll-y"><table class="tb ev-tf"><thead><tr><th>市场</th><th>八位税号</th><th>商品</th><th>进口税率</th><th>税率类型</th><th>原文</th></tr></thead><tbody>' +
-      tf + "</tbody></table></div>" +
-      '<div class="note" style="margin-top:8px">' + esc(ev.tariff.note) +
-      "<br>已逐号读到：" + esc(valued.join("、")) + "。未核到：" + esc(blank.join("、")) + "。</div></div>" +
-    '<div class="card"><div class="card-h"><b>证据层口径</b><span>WHY NOT SCORED</span></div>' +
-      '<div class="note"><ul>' +
-      "<li><b>反倾销</b> 征税对象是案件列明的税号与生产商，不构成对全部 3C 品类的准入门槛，计入会把单一案件放大成国别风险</li>" +
-      "<li><b>双用途</b> 触发条件是物项参数与最终用途，消费品绝大多数落在清单之外，按法域展开会让所有出口都背上许可风险</li>" +
-      "<li><b>关税</b> 是成本项不是障碍项，MFN 税率已在 D1 通过 T-01 指标参与折算，逐号税率只作查询与报价依据</li>" +
-      "<li><b>共同点</b> 三张表都可逐条回查原文，缺值保持空白，不用区域均值或邻国税率顶替</li></ul></div></div>" +
-    "</div>";
+        ad + '</tbody></table></div></div>' +
+      '<div class="card"><div class="card-h"><b>双用途清单条目</b><span>' + ev.dualuse.n + ' 条</span>' +
+        '<span class="sp"></span><span class="nh">' + jurN + ' 个法域</span></div>' +
+        '<div class="scroll-y"><table class="tb ev-du"><thead><tr><th>法域</th><th>清单与条目</th><th>管制编码</th><th>分值</th><th>原文</th></tr></thead><tbody>' +
+        du + '</tbody></table></div></div>' +
+    '</div>' +
+    '<div class="card" style="margin-top:11px"><div class="card-h"><b>关税对照表</b><span>' + ev.tariff.n + ' 行</span>' +
+      '<span class="sp"></span><span class="nh">' + ev.tariff.n_valued + ' 行有值' +
+      (valued.length ? " · " + valued.map((m) => m + " " + markets[m]).join(" / ") : "") + '</span></div>' +
+      '<div class="scroll-y"><table class="tb ev-tf"><thead><tr><th>市场</th><th>八位税号</th><th>商品</th><th>进口税率</th><th>税率类型</th><th>依据</th><th>原文</th></tr></thead><tbody>' +
+      tf + '</tbody></table></div></div>';
 }
-
 
 /* ── 卡片标题配色（2026-12-28 重做）────────────────────────
    规则：每个卡标题拆成两段，前半保持白字，后半（重点词）取该卡自己的主色。
