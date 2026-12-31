@@ -2458,6 +2458,8 @@ const CASE_LOGO = {
   roborock: "assets/logos/roborock.png", ugreen: "assets/logos/ugreen.png",
   dji: "assets/logos/dji.png", insta360: "assets/logos/insta360.png",
 };
+/* 报告封面要用同一套标识：挂到 window 上，供 report2.js 取用 */
+window.CASE_LOGO = CASE_LOGO;
 /* 示例卡上的组合均值：临时把企业参数换成该示例，按与报告完全相同的算法算一遍 */
 function caseScore(c) {
   const date = isoToday();

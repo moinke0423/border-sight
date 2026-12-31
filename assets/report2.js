@@ -119,7 +119,13 @@
     add({
       lv: 0, title: "封面与摘要", cls: "cover",
       html: '<div class="cov-k">BORDER SIGHT · 全球合规风险报告</div>' +
+        '<div class="cov-head">' +
         '<h1>' + esc(E.name || "未填写企业名称") + " 出海法律合规风险报告</h1>" +
+        (function () {
+          const lg = (window.CASE_LOGO || {})[E.ex];
+          if (!lg) return "";
+          return '<div class="cov-logo"><img src="' + lg + '" alt="' + esc(E.name || "") + '"></div>';
+        })() + "</div>" +
         '<div class="cov-sub">关境之间 BORDER SIGHT · 3C 消费电子企业出海法律合规风险平台　〔法务咨询版〕</div>' +
         '<div class="cov-line"></div>' +
         '<table class="kv"><tbody>' +
@@ -707,6 +713,17 @@ body.rep-dark tbody tr:nth-child(even) td{background:rgba(255,255,255,.025)}
 .kv th{width:30mm;background:var(--soft);font-weight:400;color:var(--mut)}
 .lead{background:var(--accl);border-left:3.6px solid var(--acc);padding:2.6mm 3.4mm;font-size:10.2pt;line-height:1.66;border-radius:0 1.5mm 1.5mm 0}
 .cov-k{font-size:9.4pt;letter-spacing:3px;color:var(--acc);margin-bottom:3mm;font-weight:600}
+/* 封面标题右侧空地放企业标识：标题吃满余量，标识固定宽度靠右，导出与打印同样保留 */
+.cov-head{display:flex;align-items:flex-start;gap:7mm}
+.cov-head h1{flex:1 1 auto;min-width:0;margin-bottom:2.4mm}
+.cov-logo{flex:0 0 34mm;display:flex;flex-direction:column;align-items:flex-end;gap:1.6mm;
+  padding:1.2mm 0 0;border-right:2.6px solid var(--acc);padding-right:3mm}
+.cov-logo img{height:11mm;width:auto;max-width:32mm;object-fit:contain;
+  filter:grayscale(1) contrast(1.15);opacity:.92}
+.cov-logo u{text-decoration:none;font-size:7.6pt;letter-spacing:.4px;color:var(--mut);white-space:nowrap}
+body.rep-dark .cov-logo{border-right:0}
+body.rep-dark .cov-logo img{background:#fff;padding:2mm;border-radius:1.8mm;opacity:1;
+  box-shadow:0 0 0 1px rgba(255,255,255,.16)}
 .cov-sub{font-size:9.6pt;color:var(--mut);margin-bottom:5mm}
 .cov-line{height:3px;background:linear-gradient(90deg,var(--acc),#9fd9c8 42%,transparent);margin:0 0 4mm;border-radius:2px}
 .cov-nums{display:flex;margin:3.5mm 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
