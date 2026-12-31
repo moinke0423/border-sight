@@ -331,7 +331,7 @@ function reflowExtras() {
     reflowTimeline();
     patchMovesCard();
     /* 召回线索随补数一起到；首屏画的是骨架，这里把条带补进时间线末尾 */
-    const side = document.querySelector(".ov-side .card");
+    const side = document.querySelector(".ov-side");
     if (side && !side.querySelector(".rec-strip")) {
       const tl = side.querySelector(".tl");
       if (tl) tl.insertAdjacentHTML("afterend", recStrip(S.rec));
