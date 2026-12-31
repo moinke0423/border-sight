@@ -1,8 +1,8 @@
 {
  "meta": {
   "snapshot": "2026.12.31",
-  "generated_at": "2026-12-31T08:53:03+0800",
-  "rule_version": "1.24",
+  "generated_at": "2026-12-31T09:02:58+0800",
+  "rule_version": "1.25",
   "days_of_pipeline": 11,
   "auto_rule_count": 150,
   "auto_rule_breakdown": {

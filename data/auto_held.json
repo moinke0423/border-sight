@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T08:51:54+0800",
- "count": 321,
+ "generated_at": "2026-12-31T09:02:10+0800",
+ "count": 347,
  "items": [
   {
    "day": "2026-12-27",
@@ -421,34 +421,6 @@
    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-7.pdf",
    "title": "–– Danıştay Dördüncü Dairesine Ait Karar",
    "reason": "empty_body:183"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
-   "title": "Click Here to View Details",
-   "reason": "no_title:标题为泛链接或空标题"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/Advertisement_Hyd.pdf",
-   "title": "Click Here to View Details",
-   "reason": "empty_body:6"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/dgftprod/35cb697b-1e6f-4f20-a1dd-6dbe0b90758f/Trade%20Notice%2007%20PAN%20Validation%20Services.pdf",
-   "title": "Click here to view the Trade Notice.",
-   "reason": "no_title:标题为泛链接或空标题"
-  },
-  {
-   "day": "2026-12-30",
-   "src": "IN_DGFT",
-   "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
-   "title": "Import of Pets",
-   "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
    "day": "2026-12-30",
@@ -967,6 +939,216 @@
    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261230-15.pdf",
    "title": "–– Kamu Gözetimi, Muhasebe ve Denetim Standartları Kurulunun 28/12/2026 Tarihli ve 75935942-050.01.04-[01/48700] Sayılı Kararı",
    "reason": "empty_body:50"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-1.pdf",
+   "title": "–– Türkiye Cumhuriyeti Adına 14 Aralık 2026 Tarihinde Ankara'da İmzalanan Ekli Türkiye Cumhuriyeti Hükümeti ve Avrupa Komisyonu Arasında Türkiye İçin 2025-2027 Çok Yıllı Programına Yönelik IPA III Finansman Anlaşmasının ",
+   "reason": "empty_body:154"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-2.pdf",
+   "title": "–– 2022 Yılı İçin Türkiye'ye Yönelik Yıllık Eylem Programına Ait Finansman Anlaşmasında Değişiklik Yapılmasına İlişkin Olarak Türkiye Cumhuriyeti Hükümeti ile Avrupa Komisyonu Arasında 17/11/2026 ve 2/12/2026 Tarihli Mek",
+   "reason": "empty_body:0"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-3.pdf",
+   "title": "–– 4760 Sayılı Özel Tüketim Vergisi Kanununa Ekli (III) Sayılı Listenin (B) Cetvelinde Yer Alan Bazı Mallara Uygulanan Özel Tüketim Vergisi Oranları ve Maktu Vergi Tutarlarının Yeniden Belirlenmesi Hakkında Karar (Karar ",
+   "reason": "empty_body:140"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-4.pdf",
+   "title": "–– 4760 Sayılı Özel Tüketim Vergisi Kanununa Ekli (I) Sayılı Listede Yer Alan Mallar İçin Belirlenen Maktu Vergi Tutarları Hakkında Aynı Kanunun 12 nci Maddesinin (5) Numaralı Fıkrası Hükmünün 2027 Yılı Ocak-Haziran Döne",
+   "reason": "empty_body:140"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-5.pdf",
+   "title": "–– 193 Sayılı Gelir Vergisi Kanununun Geçici 67 nci Maddesinde Yer Alan Tevkifat Oranları Hakkında Karar (Karar Sayısı: 12187)",
+   "reason": "empty_body:140"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-6.pdf",
+   "title": "–– 5520 Sayılı Kurumlar Vergisi Kanununun 5 inci Maddesinin Birinci Fıkrasının (e) Bendinde Yer Alan İstisna Oranının Değiştirilmesi Hakkında Karar (Karar Sayısı: 12188)",
+   "reason": "empty_body:140"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-7.pdf",
+   "title": "–– Teknoloji Geliştirme Bölgeleri ile Ar-Ge veya Tasarım Merkezlerinde Çalışan Personelin Gelir Vergisi Stopajı Teşvikine Konu Edilmek Üzere Söz Konusu Bölge ve Merkezler Dışında Geçirebilecekleri Süreler Hakkında Karar ",
+   "reason": "empty_body:140"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-8.pdf",
+   "title": "–– T.C. Ziraat Bankası A.Ş. ve Tarım Kredi Kooperatiflerince Tarımsal Üretime Dair Hazine Faiz Destekli Yatırım ve İşletme Kredisi Kullandırılmasına İlişkin Karar (Karar Sayısı: 12190)",
+   "reason": "empty_body:150"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-9.pdf",
+   "title": "–– Ziraat Katılım Bankası A.Ş. Tarafından Tarımsal Üretime Dair Hazine Kâr Payı Destekli Yatırım ve İşletme Finansmanı Kullandırılmasına İlişkin Karar (Karar Sayısı: 12191)",
+   "reason": "empty_body:150"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-10.pdf",
+   "title": "–– Türkiye Halk Bankası Anonim Şirketince Esnaf ve Sanatkârlara Hazine Faiz Destekli Yatırım ve İşletme Kredisi Kullandırılmasına İlişkin Kararda Değişiklik Yapılmasına Dair Karar (Karar Sayısı: 12192)",
+   "reason": "empty_body:141"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-11.pdf",
+   "title": "–– 4458 Sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Kararda Değişiklik Yapılmasına Dair Karar (Karar Sayısı: 12193)",
+   "reason": "empty_body:141"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-12.pdf",
+   "title": "–– Birleşmiş Milletler Güvenlik Konseyinin 1267 (1999), 1988 (2011), 1989 (2011) ve 2253 (2015) Sayılı Kararlarıyla Listelenen Kişi, Kuruluş veya Organizasyonların Tasarrufunda Bulunan Malvarlığının Dondurulması Hakkında",
+   "reason": "empty_body:141"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-13.pdf",
+   "title": "–– Kırsal Kalkınma Desteklerine İlişkin Karar (Karar Sayısı: 12195)",
+   "reason": "empty_body:144"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-14.pdf",
+   "title": "–– Kuzey Kıbrıs Türk Cumhuriyeti’ne Yapılacak Yolculuklarda Verilecek Gündeliklere Dair Karar ile Yurtdışı Gündeliklerine Dair Karar (Karar Sayısı: 12196)",
+   "reason": "empty_body:146"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-15.pdf",
+   "title": "–– Anayasa Mahkemesi Üyeliğine, Danıştay Üyesi Şükran DOĞAN’ın Seçilmesine Dair Karar (Karar: 2026/447)",
+   "reason": "empty_body:178"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-16.htm",
+   "title": "–– İşyerlerinde Acil Durumlar Hakkında Yönetmelikte Değişiklik Yapılmasına Dair Yönetmelik",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-17.htm",
+   "title": "–– Otomotiv Ürünlerine İlişkin Piyasa Gözetimi ve Denetimi Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-18.htm",
+   "title": "–– Elektrik Dağıtım Şirketlerinin Satın Alma ve Satış İşlemleri Uygulama Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-19.htm",
+   "title": "–– Hukuk Muhakemeleri Kanunu Hakem Ücret Tarifesi",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-20.htm",
+   "title": "–– İthalatta Gözetim Uygulanmasına İlişkin Tebliğ (Tebliğ No: 2020/8)’in Yürürlükten Kaldırılmasına Dair Tebliğ",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-21.htm",
+   "title": "–– İthalatta Gözetim Uygulanmasına İlişkin Tebliğ (Tebliğ No: 2022/1)’de Değişiklik Yapılmasına Dair Tebliğ",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-22.htm",
+   "title": "–– İthalatta Haksız Rekabetin Önlenmesine İlişkin Tebliğ (Tebliğ No: 2026/17)'de Değişiklik Yapılmasına Dair Tebliğ",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-23.pdf",
+   "title": "–– Sosyal Güvenlik Kurumu Sağlık Uygulama Tebliğinde Değişiklik Yapılmasına Dair Tebliğ",
+   "reason": "empty_body:0"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-24.pdf",
+   "title": "–– Sağlık Hizmetleri Fiyatlandırma Komisyonu Kararı",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-25.pdf",
+   "title": "–– Enerji Piyasası Düzenleme Kurulunun 30/12/2026 Tarihli ve 15199, 15201, 15210, 15211, 15212, 15213, 15214, 15215, 15216, 15217 (1-3, 5-13), 15221, 15222, 15223, 15224 ve 15230 Sayılı Kararları",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-26.pdf",
+   "title": "–– Yargıtay 3. Hukuk Dairesine Ait Karar",
+   "reason": "empty_body:50"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
+   "title": "Click Here to View Details",
+   "reason": "no_title:标题为泛链接或空标题"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/Advertisement_Hyd.pdf",
+   "title": "Click Here to View Details",
+   "reason": "empty_body:6"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/dgftprod/35cb697b-1e6f-4f20-a1dd-6dbe0b90758f/Trade%20Notice%2007%20PAN%20Validation%20Services.pdf",
+   "title": "Click here to view the Trade Notice.",
+   "reason": "no_title:标题为泛链接或空标题"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "IN_DGFT",
+   "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
+   "title": "Import of Pets",
+   "reason": "case_by_case:标题非普遍适用法规题名"
   },
   {
    "day": "2026-12-31",
