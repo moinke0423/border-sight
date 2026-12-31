@@ -118,7 +118,7 @@ async function boot() {
         if (typeof loadCase === "function" && window.BS_EXAMPLES.length) loadCase(window.BS_EXAMPLES[0].id);
       }
     }).catch(() => {});
-    /* 两份映射都不挡首屏（国名 16KB、关键词 8KB），晚到就重填一次「最新异动」：
+    /* 两份映射都不挡首屏（国名 16KB、关键词 8KB），晚到就重填一次「最近异动」：
        国名让「CUB · 武装冲突」变成「古巴 · 武装冲突」，关键词让标签从英文变中文。 */
     S.ncn = {};
     S.kwzh = {};
@@ -290,9 +290,9 @@ async function loadExtras() {
 }
 
 
-/* 第 4 卡「本周异动」依赖自动累积规则（ePing / 联邦公报 / 官报引擎）。
-   首屏渲染时这些还在后台取，算出来会是 0；数据到齐后按同一口径重算并原位回填，
-   不整页重画，避免地图缩放状态被重置。 */
+/* 第 4 卡「新闻采集」= 新闻库累计条数，同样依赖后台补数（首屏时 changes.news 还没到）。
+   数据到齐后按同一口径原位回填，不整页重画，避免地图缩放状态被重置。
+   近 7 日的那部分只作副行与悬停提示，主数字始终是累计量。 */
 function patchMovesCard() {
   const el = document.querySelector(".kpi.k4");
   if (!el || !S.snap.changes) return;
@@ -306,9 +306,8 @@ function patchMovesCard() {
   const cntN = S.rules.rules.filter((r) => r.auto)
     .filter((r) => dOf(r.distributed) >= wnA && dOf(r.distributed) <= wnB).length;
   const moves = cntW + cntN;
-  /* 新闻条数 = 近 7 日窗口内的事件条数（与「本周新增法规」同一窗口，用户确认口径）：
-     库里 40 条含很久以前的旧闻，直接摆 40 会被读成「本周 40 条」。旧闻仍留在时间轴之外，
-     悬停提示里写明库内总数，数字与窗口口径一一对应，不再出现「40 条但列表只有 5 条」的错位。 */
+  /* 新闻采集卡：主数字是累计条数（含 7 天前旧闻），近 7 日只写在副行与角标。
+     与右侧「最近异动」的 7 日窗口分工明确：那边是本周能看到什么，这边是库有多大。 */
   const newsAllN = ((S.snap.changes && S.snap.changes.news) || []).length;
   const newsWeekN = ((S.snap.changes && S.snap.changes.news) || []).filter((ev) => {
     const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
@@ -321,11 +320,11 @@ function patchMovesCard() {
   const sub = el.querySelector(".kpi-d");
   const dlt = el.querySelector(".kpi-delta b");
   const tip = el.querySelector(".kpi-delta");
-  if (num) num.textContent = moves;
-  if (sub) sub.textContent = "法规与通报 " + (moves > 0 ? moves : "并入累计") + " 条 · 新闻 " + (newsN > 0 ? newsN : "并入累计") + " 条";
-  if (dlt) dlt.textContent = "+" + moves;
-  if (tip) tip.setAttribute("title", "近 7 日窗口内新增：法规与通报 " + moves + " 条；新闻库共 " + newsAllN +
-    " 条（其中近 7 日 " + newsWeekN + " 条），新闻不计分");
+  if (num) num.textContent = newsAllN > 0 ? newsAllN : 0;
+  if (sub) sub.textContent = "自建库起累计采集 · 近 7 日 " + (newsN > 0 ? newsN : "并入累计") + " 条";
+  if (dlt) dlt.textContent = "+" + (newsN > 0 ? newsN : "并入累计");
+  if (tip) tip.setAttribute("title", "新闻库累计 " + newsAllN + " 条（其中近 7 日 " + newsWeekN +
+    " 条），新闻只作情报线索、不计分");
   const ew = document.getElementById("effWeek");
   if (ew) ew.textContent = moves > 0 ? moves : "并入累计";
   const enw = document.getElementById("efNews");
@@ -1151,7 +1150,7 @@ function effMeta(cnt, chg, weekN) {
   const TODAY = new Date().toLocaleDateString("sv-SE");
   const from = new Date(Date.now() - 6 * 864e5).toLocaleDateString("sv-SE");
   /* 与第 4 张 KPI 卡同一口径（近 7 日新生效 + 通报/公报入库），由调用方直接传入，
-     避免这里再算一遍算出 0 与「本周异动 10 条」自相矛盾。 */
+     避免这里再算一遍算出 0 与「近 7 日异动 10 条」自相矛盾。 */
   const week = weekN != null ? weekN : ((S.rules && S.rules.rules) || []).filter((r) => {
     const d = String((r.auto ? r.distributed : (r.effective_from || r.distributed)) || "").slice(0, 10);
     return d && d >= from && d <= TODAY;
@@ -1220,7 +1219,7 @@ function renderOverview() {
     '<div class="kpi-bar"><div style="background:linear-gradient(90deg,' + c1 + "," + c2 +
     ");box-shadow:0 0 6px " + col + ",0 0 13px " + col + '99"></div></div>';
 
-  /* 本周异动 = 本周新生效的手写规则 + 本周分发入库的 WTO 通报。
+  /* 近 7 日异动 = 近 7 日新生效的手写规则 + 本周分发入库的 WTO 通报。
      联邦公报线索不再计入：与 3C 无关的公告不录入，也就不该出现在这里。 */
   const chg = S.chg || {};
   const cnt = chg.counts || {};
@@ -1243,15 +1242,14 @@ function renderOverview() {
   }).length;
   const frN = (S.frw && S.frw.count) || 0;
   const moves = cntW + cntN;
-  /* 新闻条数与第 4 张 KPI 卡、时间线头部同一口径：库内全部新闻异动条目（不按窗口截断，
-     免得同一个「新闻 N 条」在不同位置给出不同数字）；近 7 日那部分只进悬停提示。 */
+  /* 新闻口径分离：nwAll = 新闻库累计条数（第 4 张 KPI 卡「新闻采集」的主数字）；
+     nwWeek = 近 7 日条数（右侧「最近异动」时间线与卡头角标用）。两处文案各自标明口径。 */
   const nwAll = ((chg.news) || []).length;
   const nwWeek = ((chg.news) || []).filter((ev) => {
     const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
     return d && dOf(d) >= wnA && dOf(d) <= wnB;
   }).length;
   const moveDelta = moves - cntP;
-  const chgDay = "近7日";
   const srcOk = (S.health && S.health.ok) || 0;
   const srcAll = (S.health && S.health.total) || 0;
 
@@ -1271,7 +1269,7 @@ function renderOverview() {
     '><u>' + esc(lab) + '</u><b>' + esc(val) + '</b></span>';
   /* 本周新增：只算「从零开始本周进了多少」，不再写「较上周 -2」这种负数环比。
      口径 = 今天快照数与 7 天前快照数相减后取不小于零的部分，
-     没有增量就写 +0，不从上周基数里做减法，避免「本周异动 10 条 / 较上周 -2」自相矛盾。 */
+     没有增量就写 +0，不从上周基数里做减法，避免「近 7 日异动 10 条 / 较上周 -2」自相矛盾。 */
   const dlPlus = (k) => {
     const d = nowP && baseP ? (nowP[k] || 0) - (baseP[k] || 0) : 0;
     /* 增量为 0 就不挂角标：给企业看板上留一个「+0」会被读成没更新。 */
@@ -1301,25 +1299,26 @@ function renderOverview() {
           '<div class="kpi-side">' + sparkline(hasSeries("hits") ? ser("hits") : [hits, hits], "#8FC6FF") + '</div></div>' +
         bar("#2F6FC4", "#8FC6FF", "#8FC6FF") + '</div>' +
 
-      '<div class="card kpi"><div class="kpi-lab">六维齐全 <span class="badge b3">' + (idx.n_total - idx.n_scored) + ' 待精算</span>' +
-        '<span class="sp"></span>' + dlPlus("complete") + '</div>' +
+      /* 第 3 卡：法条收录 = 规则库累计收录条数（全库总量，不是某一天的增量、也不是六维齐全的国数）。
+         颜色与第 3 卡的紫系不变，只把标签、数字口径和说明换掉。 */
+      '<div class="card kpi"><div class="kpi-lab">法条收录 <span class="badge b3">累计</span>' +
+        '<span class="sp"></span></div>' +
         '<div class="kpi-top"><div>' +
-          '<div class="kpi-num"><b>' + idx.n_scored + '</b><i class="r">/ ' + idx.n_total + '</i></div>' +
-          '<div class="kpi-d">缺维不入综合，单列待精算</div></div>' +
-          '<div class="kpi-side">' + sparkline(hasSeries("complete") ? ser("complete") : [idx.n_scored, idx.n_scored], "#C9A6FF") + '</div></div>' +
+          '<div class="kpi-num"><b>' + rulesCount() + '</b><i class="u">条</i></div>' +
+          '<div class="kpi-d">自建库起累计入库 · 按施行日计分</div></div>' +
+          '<div class="kpi-side">' + sparkline([rulesCount(), rulesCount()], "#C9A6FF") + '</div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
-      /* 本周新增就是这张卡本身的窗口值：近 7 日新生效 + 通报/公报入库。
-         以前拿它去和 7 天前的快照相减，可 history 里的 moves 是滚动窗口值（不是累积量），
-         相减没有意义，还会出现「本周异动 10 条、本周新增 +0」的自相矛盾。 */
-      '<div class="card kpi k4"><div class="kpi-lab">本周异动 <span class="badge b4">' + esc(chgDay) + '</span>' +
-        '<span class="sp"></span><span class="kpi-delta" title="近 7 日窗口内新增：法规与通报 ' + moves +
-          ' 条；新闻库共 ' + nwAll + ' 条（其中近 7 日 ' + nwWeek + ' 条），新闻不计分"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
+      /* 第 4 卡：新闻采集 = 新闻库累计条数（含 7 天前的旧闻）。近 7 日那部分只写进副行与悬停提示，
+         与右侧「最近异动」里的 7 日窗口各自说清口径，不再让同一个数字两处含义不同。 */
+      '<div class="card kpi k4"><div class="kpi-lab">新闻采集 <span class="badge b4">累计</span>' +
+        '<span class="sp"></span><span class="kpi-delta" title="新闻库累计 ' + nwAll +
+          ' 条（其中近 7 日 ' + nwWeek + ' 条），新闻只作情报线索、不计分">' +
+          '<u>近 7 日</u><b>+' + (nwWeek > 0 ? nwWeek : "并入累计") + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
-          '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d">法规与通报 ' + (moves > 0 ? moves : "并入累计") + ' 条 · 新闻 ' +
-            (nwAll > 0 ? nwAll : "并入累计") + ' 条</div></div>' +
-          '<div class="kpi-side">' + sparkline(hasSeries("moves") ? ser("moves") : [moves, moves], "#F0A030") + '</div></div>' +
+          '<div class="kpi-num"><b>' + (nwAll > 0 ? nwAll : 0) + '</b><i class="u">条</i></div>' +
+          '<div class="kpi-d">自建库起累计采集 · 近 7 日 ' + (nwWeek > 0 ? nwWeek : "并入累计") + ' 条</div></div>' +
+          '<div class="kpi-side">' + sparkline([nwAll, nwAll], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
       '<div class="kpi-trend">' +
@@ -1367,7 +1366,7 @@ function renderOverview() {
             '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
         '</div>' +
       '</div>' +
-      '<div class="card ov-side"><div class="card-h"><b>最新异动</b><span>MOVES</span><span class="sp"></span>' +
+      '<div class="card ov-side"><div class="card-h"><b>最近异动</b><span>MOVES</span><span class="sp"></span>' +
         /* 口径说明放到卡片头的右端、紧挨在「点击跳转原文」之前，不再占元信息那一行 */
         '<span class="eff-note-inline">分数为该法条的合规负担强度</span>' +
         '<span class="eff-hint">点击跳转原文</span></div>' +
