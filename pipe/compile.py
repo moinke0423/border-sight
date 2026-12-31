@@ -237,13 +237,30 @@ def main():
             })
             base_n += 1
 
+    # 版本号只在「进分的规则集合变了」时才递增：证据每天在变，按证据数递增会让版本
+    # 同日补跑一次涨一位（2026-12-31 一天从 1.23 涨到 1.27），版本号随之失去意义。
+    prev_ids = set()
+    for d in days[:-1][::-1]:
+        p = RAW / d / "compiled.json"
+        if p.exists():
+            try:
+                prev_ids = {h.get("rule") for h in json.loads(p.read_text(encoding="utf-8")).get("hits", [])}
+            except Exception:
+                prev_ids = set()
+            break
+    cur_ids = {h.get("rule") for h in hits}
+    # 同一天已经因集合变化递增过一次，就不再重复递增，否则补跑几次涨几位。
+    already = meta.get("version_day") == day
+    set_changed = bool(prev_ids) and cur_ids != prev_ids and not already
     out = {
         "day": day,
         "rule_version_base": base,
-        "rule_version": new_ver if changed else base,
+        "rule_version": new_ver if set_changed else base,
         "hits": hits,
         "baseline_rules": base_n,
         "changed_params": changed,
+        "rules_entering": sorted(cur_ids - prev_ids)[:40],
+        "rules_leaving": sorted(prev_ids - cur_ids)[:40],
         "note": "白名单自动改；schema 不过转人工，不进快照",
     }
     (RAW / day / "compiled.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -252,6 +269,7 @@ def main():
     # rules_meta 仍停在 1.23，快照与库对不上（2026-12-31 修正）。
     if out["rule_version"] != base:
         meta["version"] = out["rule_version"]
+        meta["version_day"] = day
         meta["version_note"] = "由 compile.py 于 %s 按参数改动递增，本文件为唯一版本来源" % day
         raw = (ROOT / "data" / "rules_meta.json").read_text(encoding="utf-8")
         ind = 2 if "\n  " in raw[:200] else None
