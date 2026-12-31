@@ -3922,3 +3922,46 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), rgba(0, 0, 0, .06));
   mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), rgba(0, 0, 0, .06));
 }
+/* ═══════════════════ v5.161 · 企业页第 6 卡（权重与国家系数）排版修复 ═══════════════════
+   原因：v5.156 把企业页改成 1.2fr / 0.8fr 两栏后，这张卡的内容宽只剩 ~750px，
+   再按 1.25fr / 1fr 分成两块面板，每块只有 ~360px：
+     · 维度权重一行要「标签 92 + 滑杆 + 数值 34」，360px 的 1/3 栏只有 100px，
+       滑杆被压成 0px、数值溢出压到下一列标签上 —— 看起来就是文字叠在一起；
+     · 国家系数行要「国名 92 + 滑杆 + 系数 44 + 基准→调节 118」共 341px + 间距，
+       面板内宽只有 ~293px，滑杆同样被压成 0px —— 那道渐变进度条就"消失"了，只剩一个圆点。
+   修法：权重与系数改为上下两块各自满宽（750px），系数行恢复单行长渐变条。 */
+#v-enterprise .cf-grid { grid-template-columns: minmax(0, 1fr); gap: 11px; }
+#v-enterprise .wt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 18px; }
+#v-enterprise .wt-row { grid-template-columns: 84px minmax(52px, 1fr) 32px; gap: 8px; }
+#v-enterprise .wt-row input[type="range"] { height: 5px; }
+
+/* 国家系数：国名 · 渐变条 · ×系数 · 基准→调节，一条线走完 */
+#v-enterprise .cty-r {
+  grid-template-columns: 126px minmax(0, 1fr) 46px 116px;
+  gap: 10px;
+  padding: 7px 10px;
+}
+#v-enterprise .cty-cf .cty-r input[type="range"] {
+  height: 6px;
+  border-radius: 4px;
+  background-image:
+    linear-gradient(90deg, rgba(242, 96, 80, .78), rgba(239, 208, 78, .78) 50%, rgba(64, 224, 176, .78)),
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(255, 255, 255, .5) calc(50% - 1px),
+      rgba(255, 255, 255, .5) calc(50% + 1px), transparent calc(50% + 1px));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .10), 0 0 12px rgba(239, 208, 78, .10);
+}
+#v-enterprise .cty-cf .cty-r input[type="range"]::-webkit-slider-thumb {
+  width: 13px; height: 13px;
+  background: #0B1A1C; border: 2px solid #F5D68E;
+  box-shadow: 0 0 6px rgba(0, 0, 0, .55), 0 0 12px rgba(245, 214, 142, .6);
+}
+
+@media (max-width: 1180px) {
+  #v-enterprise .wt-grid { grid-template-columns: minmax(0, 1fr); gap: 9px 0; }
+  #v-enterprise .wt-row { grid-template-columns: 84px minmax(0, 1fr) 34px; }
+  #v-enterprise .cty-r { grid-template-columns: 104px minmax(0, 1fr) 44px; }
+  #v-enterprise .cty-r i { grid-column: 1 / -1; text-align: left; padding-left: 2px; }
+}
+@media (max-width: 760px) {
+  #v-enterprise .cty-r { grid-template-columns: 88px minmax(0, 1fr) 40px; }
+}
