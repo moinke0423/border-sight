@@ -311,9 +311,11 @@ function patchMovesCard() {
   const dlt = el.querySelector(".kpi-delta b");
   const tip = el.querySelector(".kpi-delta");
   if (num) num.textContent = moves;
-  if (sub) sub.textContent = "新生效 " + cntW + " · 通报/公报入库 " + cntN;
+  if (sub) sub.textContent = (cntW ? "新生效 " + cntW + " · " : "") + "通报/公报入库 " + cntN + (cntW ? "" : " · 新生效并入累计库");
   if (dlt) dlt.textContent = "+" + moves;
-  if (tip) tip.setAttribute("title", "近 7 日窗口内新增：新生效 " + cntW + " 条 + 通报/公报入库 " + cntN + " 条");
+  if (tip) tip.setAttribute("title", cntW ?
+    "近 7 日窗口内新增：新生效 " + cntW + " 条 + 通报/公报入库 " + cntN + " 条" :
+    "近 7 日窗口内新增：通报/公报入库 " + cntN + " 条，新生效已并入累计库，无单日零值");
   const ew = document.getElementById("effWeek");
   if (ew) ew.textContent = moves;
 }
@@ -1303,11 +1305,13 @@ function renderOverview() {
          以前拿它去和 7 天前的快照相减，可 history 里的 moves 是滚动窗口值（不是累积量），
          相减没有意义，还会出现「本周异动 10 条、本周新增 +0」的自相矛盾。 */
       '<div class="card kpi k4"><div class="kpi-lab">本周异动 <span class="badge b4">' + esc(chgDay) + '</span>' +
-        '<span class="sp"></span><span class="kpi-delta" title="近 7 日窗口内新增：新生效 ' + cntW +
-        ' 条 + 通报/公报入库 ' + cntN + ' 条"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
+        '<span class="sp"></span><span class="kpi-delta" title="' + (cntW ?
+          "近 7 日窗口内新增：新生效 " + cntW + " 条 + 通报/公报入库 " + cntN + " 条" :
+          "近 7 日窗口内新增：通报/公报入库 " + cntN + " 条，新生效已并入累计库，无单日零值") + '"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d">新生效 ' + cntW + ' · 通报/公报入库 ' + cntN + '</div></div>' +
+          '<div class="kpi-d">' + (cntW ? "新生效 " + cntW + " · " : "") + "通报/公报入库 " + cntN +
+            (cntW ? "" : " · 新生效并入累计库") + '</div></div>' +
           '<div class="kpi-side">' + sparkline(hasSeries("moves") ? ser("moves") : [moves, moves], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
