@@ -2702,6 +2702,23 @@ function renderEnterprise() {
       trig: { listed: "no", router: "no", uas: "no", telecom: "no" } };
   }
   const E = S.ent;
+  /* 折叠卡开合状态存在 E.fold 上（3=出口时点必填默认展开），刷新/重绘后不丢 */
+  function foldAttr(n, dflt) {
+    E.fold = E.fold || {};
+    const v = E.fold[n];
+    return (v == null ? dflt : v) ? " open" : "";
+  }
+  /* 填完当前卡 → 展开下一张（只开不收，带一圈亮边提示） */
+  function openNextFold(n) {
+    const nx = document.querySelector('#ent2 .ent-card.ent-fold[data-step="' + (n + 1) + '"]');
+    if (!nx) return;
+    E.fold = E.fold || {};
+    E.fold[n + 1] = true;
+    if (nx.open) return;
+    nx.open = true;
+    nx.classList.add("fold-new");
+    setTimeout(() => nx.classList.remove("fold-new"), 1600);
+  }
   const WL_T = { none: "无射频", bt: "蓝牙单模", dual: "蓝牙＋WiFi 双模" };
   const SH_T = { fob: "整柜 FOB", ddp: "整柜 DDP", mail: "小包直邮" };
   function attrSummary() {
@@ -2768,7 +2785,7 @@ function renderEnterprise() {
       '<section class="card ent-card" data-step="1">' +
         '<div class="card-h ent-h"><span class="ent-no">1</span><b>品类</b>' +
           '<span class="ent-en">PRODUCT</span><span class="sp"></span>' +
-          '<span class="ent-fl" id="entSt1">必填</span></div>' +
+          '<span class="ent-fl req" id="entSt1">必填</span></div>' +
         '<div class="ef-lab"><i></i>企业名称 / 经营范围（选填，用于识别品类）</div>' +
         '<div class="ef-row">' +
           '<input class="search" id="entName" placeholder="例如 安克创新科技股份有限公司" value="' + esc(E.name) + '">' +
@@ -2801,9 +2818,9 @@ function renderEnterprise() {
       "</section>" +
 
       /* ③ 出口时点（折叠） */
-      '<details class="card ent-card ent-fold" data-step="3"' + (E.foldTw ? " open" : "") + ">" +
+      '<details class="card ent-card ent-fold" data-step="3"' + foldAttr("3", true) + ">" +
         '<summary><span class="ent-no">3</span><b>出口时点</b><span class="ent-en">TIME WINDOW</span>' +
-          '<span class="sp"></span><span class="ent-fl">必填</span>' +
+          '<span class="sp"></span><span class="ent-fl req">必填</span>' +
           '<em id="entFoldTW">' + esc(E.tDate) + (E.tMode === "range" ? " 至 " + esc(E.tEnd) : "") + "</em>" +
           '<i class="fold-ic">▾</i></summary>' +
         '<div class="tw">' +
@@ -2823,9 +2840,9 @@ function renderEnterprise() {
         "</div></details>" +
 
       /* ④ 产品属性（选填，折叠） */
-      '<details class="card ent-card ent-fold" data-step="4"' + (E.fold4 === false ? " open" : "") + ">" +
+      '<details class="card ent-card ent-fold" data-step="4"' + foldAttr("4", false) + ">" +
         '<summary><span class="ent-no">4</span><b>产品属性</b><span class="ent-en">ATTRIBUTES × Δ</span>' +
-          '<span class="sp"></span><span class="ent-fl" id="entSt4">选填</span>' +
+          '<span class="sp"></span><span class="ent-fl opt" id="entSt4">选填</span>' +
           '<em id="entFold4">' + attrSummary() + '</em><i class="fold-ic">▾</i></summary>' +
         '<div class="at-wrap">' +
           '<div class="at-l">' +
@@ -2853,9 +2870,9 @@ function renderEnterprise() {
         "</div></details>" +
 
       /* ⑤ 清单与类目触发（选填，折叠） */
-      '<details class="card ent-card ent-fold" data-step="5"' + (E.fold5 ? " open" : "") + ">" +
+      '<details class="card ent-card ent-fold" data-step="5"' + foldAttr("5", false) + ">" +
         '<summary><span class="ent-no">5</span><b>清单与类目触发</b><span class="ent-en">LIST &amp; CATEGORY</span>' +
-          '<span class="sp"></span><span class="ent-fl" id="entSt5">选填</span>' +
+          '<span class="sp"></span><span class="ent-fl opt" id="entSt5">选填</span>' +
           '<em id="entFold5">' + trigSummary() + '</em><i class="fold-ic">▾</i></summary>' +
         '<div class="tg-wrap" id="entTrig">' +
           [["listed", "交易对手或本方被列入制裁 / 实体清单", "OFAC SDN、BIS 实体清单 · D2、D3 顶格 100"],
@@ -2870,7 +2887,7 @@ function renderEnterprise() {
         '<div class="note" style="margin-top:6px">未命中时按“机制存在”计 70（清单本身构成尽调义务），命中时按法定后果顶格。</div></details>' +
 
       /* ⑥ 权重与国家系数（高级，折叠） */
-      '<details class="card ent-card ent-fold" data-step="6">' +
+      '<details class="card ent-card ent-fold" data-step="6"' + foldAttr("6", false) + ">" +
         '<summary><span class="ent-no">6</span><b>权重与国家系数</b><span class="ent-en">COEFFICIENTS</span>' +
           '<span class="sp"></span><span class="ent-fl adv">高级</span><em>默认即平台设计值</em><i class="fold-ic">▾</i></summary>' +
         '<div class="cf-grid"><div class="cf-l">' +
@@ -2975,12 +2992,24 @@ function renderEnterprise() {
     }
   }
 
-  /* 折叠卡：打开一张就收起其他，保持整页不越滚越长 */
+  /* 折叠卡：不再「开一张收其他」（必填卡要能一直展开），改为
+     ① 记下每张开合状态；② 本卡里有实质操作（选pill/改输入/挑日期）即视为填完，
+     自动展开下一张，让人推着一步步往下走 */
   document.querySelectorAll("#ent2 .ent-card.ent-fold").forEach((d) => {
+    const n = Number(d.dataset.step);
     d.addEventListener("toggle", () => {
-      if (!d.open) return;
-      document.querySelectorAll("#ent2 .ent-card.ent-fold").forEach((o) => { if (o !== d) o.open = false; });
+      E.fold = E.fold || {};
+      E.fold[n] = d.open;
     });
+    const stepDone = (e) => {
+      if (!e.target.closest("input, select, button, .pill, .dp-btn, .at-seg, .t-seg, .tw-q, .tg-b, .t-hint")) return;
+      if (E.done && E.done[n]) return;
+      E.done = E.done || {};
+      E.done[n] = true;
+      openNextFold(n);
+    };
+    d.addEventListener("click", stepDone);
+    d.addEventListener("change", stepDone);
   });
 
   const trigHost = $("#entTrig");
@@ -3105,7 +3134,8 @@ function renderEnterprise() {
   function jumpDelta() {
     const d = document.querySelector('.ent-card[data-step="4"]');
     if (!d) return;
-    document.querySelectorAll("#ent2 .ent-card.ent-fold").forEach((o) => { if (o !== d) o.open = false; });
+    E.fold = E.fold || {};
+    E.fold[4] = true;
     d.open = true;
     d.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -3539,13 +3569,13 @@ function renderEnterprise() {
         Number(A2.usTech || 0) > 0 || (A2.ship || "fob") !== "fob" ||
         Object.keys(A2.tm || {}).some((k) => A2.tm[k] === "ok" || A2.tm[k] === "none");
       st3.textContent = dirty ? "选填 · 已填" : "选填";
-      st3.className = "ent-fl" + (dirty ? " ok" : "");
+      st3.className = "ent-fl opt" + (dirty ? " ok" : "");
     }
     const st4 = $("#entSt5");
     if (st4) {
       const n4 = ["listed", "router", "uas", "telecom"].filter((k) => (E.trig || {})[k] === "yes").length;
       st4.textContent = n4 ? "选填 · 命中 " + n4 + " 项" : "选填";
-      st4.className = "ent-fl" + (n4 ? " hit" : "");
+      st4.className = "ent-fl opt" + (n4 ? " hit" : "");
     }
 
     paintQuick(c, dm, sc);
