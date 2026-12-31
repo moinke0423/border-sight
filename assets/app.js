@@ -306,8 +306,9 @@ function patchMovesCard() {
   const cntN = S.rules.rules.filter((r) => r.auto)
     .filter((r) => dOf(r.distributed) >= wnA && dOf(r.distributed) <= wnB).length;
   const moves = cntW + cntN;
-  /* 新闻总数 = 库内全部新闻异动条目（与上午看板一致，不做窗口截断，避免数字忽大忽小）；
-     近 7 日的那部分只写进悬停提示，正文里保持「新闻 N 条」这一个数。 */
+  /* 新闻条数 = 近 7 日窗口内的事件条数（与「本周新增法规」同一窗口，用户确认口径）：
+     库里 40 条含很久以前的旧闻，直接摆 40 会被读成「本周 40 条」。旧闻仍留在时间轴之外，
+     悬停提示里写明库内总数，数字与窗口口径一一对应，不再出现「40 条但列表只有 5 条」的错位。 */
   const newsAllN = ((S.snap.changes && S.snap.changes.news) || []).length;
   const newsWeekN = ((S.snap.changes && S.snap.changes.news) || []).filter((ev) => {
     const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
@@ -315,7 +316,7 @@ function patchMovesCard() {
     const dd = new Date(d + "T00:00:00+08:00");
     return dd >= wnA && dd <= wnB;
   }).length;
-  const newsN = newsAllN;
+  const newsN = newsWeekN;
   const num = el.querySelector(".kpi-num b");
   const sub = el.querySelector(".kpi-d");
   const dlt = el.querySelector(".kpi-delta b");
@@ -1158,7 +1159,12 @@ function effMeta(cnt, chg, weekN) {
   /* 本周新增与新闻条数常显：这两个数是「今天到底更没更」的第一眼证据，不能因为某一项为 0 就整行消失。
      新闻数取库内全部异动条目（与首页 KPI 同一口径），不按窗口截断，避免同一个数字两处不一样。
      某一项确实为 0 时写「并入累计」而不是摆一个 0，避免被读成「没更新」。 */
-  const newsN = ((S.snap && S.snap.changes && S.snap.changes.news) || []).length;
+  /* 新闻数取近 7 日窗口（与第 4 张 KPI 卡、与时间轴列表三处同口径）：
+     旧闻不计数也不进列表，避免同一个「新闻 N 条」在两处对不上。 */
+  const newsN = ((S.snap && S.snap.changes && S.snap.changes.news) || []).filter((ev) => {
+    const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
+    return d && d >= from && d <= TODAY;
+  }).length;
   const l2 = '<span class="ef-l2">本周新增法规 <b class="ef-num" id="effWeek">' +
     (week > 0 ? week : "并入累计") + "</b> 条" +
     '<i class="ef-sep">·</i>新闻 <b class="ef-nw" id="efNews">' + (newsN > 0 ? newsN : "并入累计") +
@@ -1671,9 +1677,12 @@ function todayTimeline(limit) {
   };
   /* 新闻也进同一条轴，但不许整段压在法条上面：并进来以后一律按左列日期（sk）由新到旧重排，
      同日里法条在前、新闻在后。左列写的是 MM.DD，所以排序键也必须与它同源，不能各排各的。 */
+  /* 新闻只取近 7 日：卡头写「新闻 N 条」时，列表要正好能把这 N 条都翻出来。
+     旧闻（7 天之前）留库不动，但不上这条本周时间轴。 */
+  const nwFrom = new Date(Date.now() - 6 * 864e5).toLocaleDateString("sv-SE");
   const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || [])
     .map((ev) => ({ news: ev, sk: String(ev.day || "").replace(/\./g, "-").slice(0, 10) }))
-    .filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.sk))
+    .filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.sk) && x.sk >= nwFrom)
     .sort((a, b) => (a.sk < b.sk ? 1 : a.sk > b.sk ? -1 : 0));
   /* 新闻不再截断成 10 条：卡头写「新闻 40 条」，列表就得能把这 40 条都翻到，
      否则数字与可查条目对不上，像丢了东西。列表本身是懒加载，多出来的是滚动时才画的。 */
@@ -2566,7 +2575,9 @@ function renderEnterprise() {
   const nodes = S.prod.nodes;
   const l1 = nodes.filter((n) => n.level === 1);
   if (!S.ent) {
-    S.ent = { name: "", biz: "", markets: ["美国"], w: Object.assign({}, S.cfg.weights), cty: {},
+    /* 默认一个市场都不选：左栏从零开始，右栏先给初始态；用户在第 ② 步选第一国，
+       右侧才开始出分并播放动画。这样每一步选择都能看到右边真的动了一下。 */
+    S.ent = { name: "", biz: "", markets: [], w: Object.assign({}, S.cfg.weights), cty: {},
       tMode: "day", tDate: isoToday(), tEnd: isoToday(),
       attrs: { wh: 0, wireless: "none", crypto: "no", usTech: 0, ship: "fob", tm: {} },
       trig: { listed: "no", router: "no", uas: "no", telecom: "no" } };
@@ -2634,10 +2645,10 @@ function renderEnterprise() {
     '<div class="ent2" id="ent2">' +
       '<div class="ent2-l">' +
 
-      /* ① 品类与国家或地区 */
+      /* ① 品类 */
       '<section class="card ent-card" data-step="1">' +
-        '<div class="card-h ent-h"><span class="ent-no">1</span><b>品类与国家或地区</b>' +
-          '<span class="ent-en">PRODUCT × MARKET</span><span class="sp"></span>' +
+        '<div class="card-h ent-h"><span class="ent-no">1</span><b>品类</b>' +
+          '<span class="ent-en">PRODUCT</span><span class="sp"></span>' +
           '<span class="ent-fl" id="entSt1">必填</span></div>' +
         '<div class="ef-lab"><i></i>企业名称 / 经营范围（选填，用于识别品类）</div>' +
         '<div class="ef-row">' +
@@ -2654,10 +2665,10 @@ function renderEnterprise() {
         '<div class="cat-pick" id="catPick"></div>' +
       "</section>" +
 
-      /* ② 目标国家或地区 */
+      /* ② 出口国家或地区 */
       '<section class="card ent-card" data-step="2">' +
-        '<div class="card-h ent-h"><span class="ent-no">2</span><b>目标国家或地区</b>' +
-          '<span class="ent-en">MARKET · 组内</span><span class="sp"></span>' +
+        '<div class="card-h ent-h"><span class="ent-no">2</span><b>出口国家或地区</b>' +
+          '<span class="ent-en">MARKET</span><span class="sp"></span>' +
           '<span class="ent-fl on" id="entMkN">' + E.markets.length + " 个已选</span></div>" +
         '<div class="mk-bar">' +
           '<input class="search" id="entMkSearch" placeholder="搜索国家或地区 / ISO 代码">' +
@@ -2900,7 +2911,8 @@ function renderEnterprise() {
   function toggleMk(m) {
     if (!m) return;
     const i = E.markets.indexOf(m);
-    if (i >= 0) { if (E.markets.length === 1) return; E.markets.splice(i, 1); }
+    /* 允许一路取消到 0 个：取消完右栏回到初始态，用户能重新按顺序一项项选 */
+    if (i >= 0) E.markets.splice(i, 1);
     else E.markets.push(m);
     syncMk(); paintCat(); paintTm(); paintCty(); drawOutSoon(); drawReportSoon();
   }
@@ -2919,7 +2931,8 @@ function renderEnterprise() {
       return;
     }
     if (e.target.closest("#entMkReset")) {
-      E.markets = [S.byName && S.byName["美国"] ? "美国" : E.markets[0] || "美国"];
+      /* 清空重选 = 回到初始态（0 个），不再擅自塞一个美国 */
+      E.markets = [];
       syncMk(); paintCat(); paintTm(); paintCty(); drawOutSoon(); drawReportSoon();
     }
   });
@@ -3234,11 +3247,67 @@ function renderEnterprise() {
 
   function curNode() { return nodes.find((n) => n.id === E.pick) || null; }
 
+  /* 右栏读数动画：左侧每改一次选择，主分从上一个值滚到新值，整块淡入上浮一下。
+     只改数字文本，不整块重绘，连续勾选时不掉帧。 */
+  let _entScShown = null;
+  function entRoll(host, val) {
+    if (!host) return;
+    host.classList.remove("g-enter");
+    void host.offsetWidth;
+    host.classList.add("g-enter");
+    const el = host.querySelector(".g-num");
+    if (!el || val == null) { _entScShown = val; return; }
+    const from = _entScShown == null ? 0 : Number(_entScShown);
+    _entScShown = val;
+    if (Math.abs(val - from) < 0.05) { el.textContent = num(val); return; }
+    const t0 = performance.now(), dur = 460;
+    const tick = (t) => {
+      const p = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (from + (val - from) * e).toFixed(1);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = num(val);
+    };
+    el.textContent = from.toFixed(1);
+    requestAnimationFrame(tick);
+  }
+
+  /* 初始态：一个市场都没选时右栏的样子。不摆假数字，只说明「选完这里会出什么」 */
+  function entEmptyHTML(node) {
+    const st = (n, name, val, cls) =>
+      '<li class="' + cls + '"><i>' + n + "</i><b>" + name + "</b><span>" + esc(val) + "</span></li>";
+    return '<div class="g-top"><span class="g-k">测算结果 · 待配置</span>' +
+        '<span class="g-live idle">等待选择</span></div>' +
+      '<div class="ent-empty">' +
+        '<div class="ee-ring"><b>—</b><u>0 / 100</u></div>' +
+        '<b class="ee-t">右栏跟着左侧每一步变化</b>' +
+        '<p class="ee-p">品类已识别为 <em>' + esc(node.name || node.id) + "</em>。到第 ② 步勾一个出口国家或地区，" +
+          "主分、六维分解、清单命中与判断依据会立刻出现在这里；之后每多选一项、每改一个属性，读数都会再变一次。</p>" +
+        '<ul class="ee-l">' +
+          st(1, "品类", node.name || node.id, "done") +
+          st(2, "出口国家或地区", "待选择", "next") +
+          st(3, "出口时点", E.tDate, "") +
+          st(4, "产品属性 / 清单", "选填", "") +
+        "</ul>" +
+        '<div class="ee-f">规则库 ' + S.rules.rules.length + " 条 · 六维评分 · 规则按施行日计分</div>" +
+      "</div>";
+  }
+
   function drawOut() {
     const node = curNode();
     const w = weights();
     const c = S.byName[E.markets[0]];
-    if (!node || !c) { $("#entQuick").innerHTML = '<div class="empty">先选一个末级品类</div>'; return; }
+    if (!node || !c) {
+      const g0 = $("#entQuick");
+      if (!g0) return;
+      if (!node) { g0.innerHTML = '<div class="empty">先选一个末级品类</div>'; return; }
+      /* 有品类、没市场：右栏给初始态，报告页同步回到「先去选市场」的提示 */
+      S.rptCtx = null;
+      window.BS_RPT_PRINT = null;
+      _entScShown = null;
+      g0.classList.remove("g-enter");
+      g0.innerHTML = entEmptyHTML(node);
+      return;
+    }
     const pr = node.rules || [];
     const hitNames = new Set(c.hits.map((h) => h.rule));
     const bound = pr.map((rid) => {
@@ -3285,9 +3354,10 @@ function renderEnterprise() {
         '<div class="g-side2">' +
           '<span class="g-pill" style="--c:' + bandColor(vc.band) + '">' + esc(vc.band.name) + " · 0–100</span>" +
           '<span class="g-sub">全站同一五档阈值</span>' +
-          '<span class="g-dd' + (dd == null ? "" : dd > 0 ? " up" : dd < 0 ? " dn" : "") + '">' +
-            (dd == null ? "—" : (dd > 0 ? "▲ " : dd < 0 ? "▼ " : "") + (dd > 0 ? "+" : "") + num(dd)) +
-            " 较组合均值</span>" +
+          '<span class="g-dd' + (dd == null || all.length < 2 ? "" : dd > 0 ? " up" : dd < 0 ? " dn" : "") + '">' +
+            (all.length < 2 ? "单市场 · 暂无组合对比"
+              : (dd == null ? "—" : (dd > 0 ? "▲ " : dd < 0 ? "▼ " : "") + (dd > 0 ? "+" : "") + num(dd)) +
+                (all.length > 1 ? " 较组合均值" : "")) + "</span>" +
         "</div>" +
       "</div>" +
       '<div class="g-3">' +
@@ -3299,7 +3369,7 @@ function renderEnterprise() {
       "</div>" +
       '<div class="g-4">' +
         '<span title="' + esc(node.id + " " + (node.name || "")) + '"><u>01 品类</u>' + esc(node.name || node.id) + "</span>" +
-        '<span><u>02 目标市场</u>' + E.markets.length + " 个已选</span>" +
+        '<span><u>02 出口国家或地区</u>' + E.markets.length + " 个已选</span>" +
         '<span><u>03 评估日</u>' + esc(E.tDate) + (E.tMode === "range" ? " 至 " + esc(E.tEnd) : "") + "</span>" +
         '<span><u>04 口径</u>含母国叠加 15%</span>' +
       "</div>" +
@@ -3361,6 +3431,8 @@ function renderEnterprise() {
 
     paintQuick(c, dm, sc);
     paintDelta();
+    /* 读数动画放最后：整块已经画好，再滚数字并触发一次入场 */
+    entRoll($("#entQuick"), vc.score);
   }
 
   _dOutFn = drawOut; _dRepFn = drawReport;
@@ -3368,6 +3440,8 @@ function renderEnterprise() {
     const node = curNode();
     const w = weights();
     if (!node) return;
+    /* 还没选市场就不出报告：否则会生成一份 0 个市场的空报告，比没有更糟 */
+    if (!E.markets.length) { S.rptCtx = null; window.BS_RPT_PRINT = null; return; }
     const pr = node.rules || [];
     const d0 = E.tDate || isoToday();
     const d1 = E.tMode === "range" ? (E.tEnd || d0) : d0;

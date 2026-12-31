@@ -3730,16 +3730,152 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
   background: rgba(255, 127, 168, .12); border: 1px solid rgba(255, 127, 168, .32); white-space: nowrap;
 }
 .rec-noscore { font-style: normal; font-size: 9.5px; color: rgba(255, 179, 199, .78); letter-spacing: .3px; }
-/* 步骤序号：徽标加大、数字用深色压在薄荷底上，并把 ①② 这类圈码换成正体数字，
-   之前 18px 底 + 10.5px 圈码在 1440 宽下几乎糊成一团，看不清第几步 */
-#v-enterprise .ent2 .card-h.ent-h .ent-no {
-  width: 20px; height: 20px; border-radius: 6px; font-size: 12px; font-weight: 800;
-  color: #04120E; background: linear-gradient(150deg, #9BFFEC, #2FC0A0);
-  box-shadow: 0 0 10px -2px rgba(124, 253, 230, .95), inset 0 0 0 1px rgba(4, 18, 14, .18);
-  letter-spacing: 0; font-variant-numeric: tabular-nums;
+/* 步骤序号：v5.153 起改由文件末尾「各卡描边圆环 + 本卡色数字」统一接管，
+   这里不再单独压薄荷实心块，避免折叠行的序号又变回绿色方块 */
+/* ── v5.153 企业页照预览图重做：左栏六卡各占一色、序号改描边圆环、右栏收窄独立设计；
+   颜色直接吸自参考图（薄荷绿 / 青 / 蓝紫 / 蓝 / 紫 / 品红），底仍是同一套玻璃卡，
+   只换 --tint/--ea 这组变量，不动 .card 的玻璃结构与全站其他页 ── */
+#v-enterprise .ent2 { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 12px; }
+#v-enterprise .ent2 .ent-card { --ti: .15; }
+
+#v-enterprise .ent2 .ent-card[data-step="1"] {
+  --tint: 79, 230, 178; --tint2: 53, 208, 224;
+  --ea: rgba(79, 230, 178, .60); --eb: rgba(53, 208, 224, .26); --eg: rgba(79, 230, 178, .16);
+  --acc: #4FE6B2; --accA: rgba(79, 230, 178, .52); --accB: rgba(79, 230, 178, .13);
 }
-#v-enterprise .ent2 .ent-card.ent-fold > summary .ent-no {
-  width: 20px; height: 20px; border-radius: 6px; font-size: 12px; font-weight: 800;
-  color: #04120E; background: linear-gradient(150deg, #9BFFEC, #2FC0A0);
-  box-shadow: 0 0 10px -2px rgba(124, 253, 230, .95), inset 0 0 0 1px rgba(4, 18, 14, .18);
+#v-enterprise .ent2 .ent-card[data-step="2"] {
+  --tint: 53, 208, 224; --tint2: 120, 140, 255;
+  --ea: rgba(53, 208, 224, .58); --eb: rgba(120, 140, 255, .26); --eg: rgba(53, 208, 224, .16);
+  --acc: #35D0E0; --accA: rgba(53, 208, 224, .50); --accB: rgba(53, 208, 224, .12);
 }
+#v-enterprise .ent2 .ent-card[data-step="3"] {
+  --tint: 140, 134, 255; --tint2: 95, 168, 255;
+  --ea: rgba(140, 134, 255, .58); --eb: rgba(95, 168, 255, .26); --eg: rgba(140, 134, 255, .16);
+  --acc: #8C86FF; --accA: rgba(140, 134, 255, .50); --accB: rgba(140, 134, 255, .12);
+}
+#v-enterprise .ent2 .ent-card[data-step="4"] {
+  --tint: 95, 168, 255; --tint2: 79, 230, 178;
+  --ea: rgba(95, 168, 255, .58); --eb: rgba(79, 230, 178, .22); --eg: rgba(95, 168, 255, .15);
+  --acc: #5FA8FF; --accA: rgba(95, 168, 255, .50); --accB: rgba(95, 168, 255, .12);
+}
+#v-enterprise .ent2 .ent-card[data-step="5"] {
+  --tint: 185, 140, 255; --tint2: 140, 134, 255;
+  --ea: rgba(185, 140, 255, .56); --eb: rgba(140, 134, 255, .26); --eg: rgba(185, 140, 255, .15);
+  --acc: #B98CFF; --accA: rgba(185, 140, 255, .48); --accB: rgba(185, 140, 255, .12);
+}
+#v-enterprise .ent2 .ent-card[data-step="6"] {
+  --tint: 240, 123, 200; --tint2: 140, 134, 255;
+  --ea: rgba(240, 123, 200, .54); --eb: rgba(140, 134, 255, .24); --eg: rgba(240, 123, 200, .14);
+  --acc: #F07BC8; --accA: rgba(240, 123, 200, .46); --accB: rgba(240, 123, 200, .12);
+}
+
+/* 顶部受光面按各卡自己的颜色偏一点，六张并排时一眼能分出是不同步骤 */
+#v-enterprise .ent2 .ent-card::before {
+  background: radial-gradient(130% 70% at 50% -24%, var(--accB), transparent 66%);
+}
+#v-enterprise .ent2 .ent-card:hover {
+  border-color: var(--accA);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    0 20px 46px rgba(0, 0, 0, .30),
+    0 0 22px -6px var(--acc);
+}
+
+/* 序号：照预览图改成细描边圆环 + 本卡色数字，去掉实心块，小字号下反而更清楚 */
+#v-enterprise .ent2 .ent-card[data-step] .ent-no {
+  width: 21px; height: 21px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 26%, rgba(255, 255, 255, .10), rgba(255, 255, 255, .015) 72%);
+  border: 1.5px solid var(--accA);
+  color: var(--acc); font-size: 11.5px; font-weight: 800; letter-spacing: 0;
+  font-variant-numeric: tabular-nums; line-height: 1;
+  box-shadow: 0 0 12px -3px var(--acc), inset 0 0 9px -5px var(--acc);
+}
+
+/* 右栏：比左栏窄、比左栏短，自己一套薄荷→蓝紫的配色，与左侧形成冷暖对比又同属玻璃家族 */
+#v-enterprise .ent2-r .ent-gauge {
+  --tint: 0, 255, 163; --tint2: 150, 120, 255; --ti: .17;
+  --ea: rgba(124, 253, 230, .52); --eb: rgba(150, 120, 255, .40); --eg: rgba(0, 255, 163, .14);
+  padding: 12px 13px 11px; border-radius: 14px;
+  max-width: 400px; margin-left: auto; width: 100%;
+}
+#v-enterprise .g-live.idle {
+  color: #9FBCB6; background: rgba(255, 255, 255, .05); border-color: rgba(255, 255, 255, .12);
+}
+
+/* 每次左侧变化：整块内容淡入上浮，六维横条从左侧长出，主分由旧值滚到新值 */
+#v-enterprise .ent-gauge.g-enter > * { animation: ent-in .32s cubic-bezier(.22, .7, .3, 1) both; }
+#v-enterprise .ent-gauge.g-enter > *:nth-child(2) { animation-delay: .03s; }
+#v-enterprise .ent-gauge.g-enter > *:nth-child(3) { animation-delay: .06s; }
+#v-enterprise .ent-gauge.g-enter > *:nth-child(4) { animation-delay: .09s; }
+#v-enterprise .ent-gauge.g-enter > *:nth-child(n+5) { animation-delay: .12s; }
+@keyframes ent-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: none; } }
+#v-enterprise .g-dims6 .fill {
+  transform-origin: left center; animation: ent-bar .55s cubic-bezier(.2, .7, .3, 1) both;
+}
+@keyframes ent-bar { from { transform: scaleX(.03); opacity: .55; } to { transform: scaleX(1); opacity: 1; } }
+
+/* 初始态：一个市场都没选时，右栏不摆假数字，只说明选完会看到什么 */
+#v-enterprise .ent-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 30px 4px 18px; }
+#v-enterprise .ee-ring {
+  width: 96px; height: 96px; border-radius: 50%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 2px; margin-bottom: 14px;
+  border: 1px dashed rgba(124, 253, 230, .34);
+  background: radial-gradient(circle at 50% 30%, rgba(124, 253, 230, .09), rgba(150, 120, 255, .045) 60%, transparent 78%);
+  box-shadow: inset 0 0 26px -12px rgba(124, 253, 230, .8);
+}
+#v-enterprise .ee-ring b { font-family: var(--mono); font-size: 26px; line-height: 1; color: rgba(124, 253, 230, .72); }
+#v-enterprise .ee-ring u { text-decoration: none; font-family: var(--mono); font-size: 8px; color: var(--mute); letter-spacing: .6px; }
+#v-enterprise .ee-t { font-size: 12.5px; font-weight: 600; color: #EAF9FD; margin-bottom: 6px; }
+#v-enterprise .ee-p { font-size: 9.5px; line-height: 1.75; color: #9FBCB6; margin: 0 0 12px; max-width: 300px; }
+#v-enterprise .ee-p em { font-style: normal; color: #7CFDE6; }
+#v-enterprise .ee-l { list-style: none; display: grid; gap: 5px; width: 100%; max-width: 300px; margin: 0 0 12px; padding: 0; }
+#v-enterprise .ee-l li {
+  display: flex; align-items: center; gap: 7px; padding: 5px 9px; border-radius: 8px;
+  background: rgba(255, 255, 255, .022); border: 1px solid rgba(255, 255, 255, .055);
+  font-size: 9px; color: #C7E2DB;
+}
+#v-enterprise .ee-l li i {
+  flex: 0 0 auto; width: 16px; height: 16px; border-radius: 50%; font-style: normal;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: var(--mute); border: 1px solid rgba(255, 255, 255, .16);
+}
+#v-enterprise .ee-l li b { font-weight: 600; font-size: 9px; color: #D6F0EB; }
+#v-enterprise .ee-l li span { margin-left: auto; font-family: var(--mono); font-size: 8.5px; color: var(--mute); }
+#v-enterprise .ee-l li.done i { color: #04120E; background: linear-gradient(150deg, #9BFFEC, #2FC0A0); border-color: transparent; }
+#v-enterprise .ee-l li.done span { color: #7DEFD0; }
+#v-enterprise .ee-l li.next { border-color: rgba(53, 208, 224, .34); background: rgba(53, 208, 224, .07); }
+#v-enterprise .ee-l li.next i { color: #35D0E0; border-color: rgba(53, 208, 224, .5); box-shadow: 0 0 10px -4px #35D0E0; }
+#v-enterprise .ee-l li.next span { color: #35D0E0; }
+#v-enterprise .ee-f { font-size: 8px; color: rgba(160, 190, 186, .6); letter-spacing: .3px; }
+
+@media (max-width: 1180px) {
+  #v-enterprise .ent2-r .ent-gauge { max-width: none; }
+}
+
+/* ── v5.153 收口：描边吃足各卡主色（预览图那种「有颜色的边 + 内侧同色余晖」），
+   右栏在 400px 宽度下把三列改两列、四格改两格，避免挤成一行 ── */
+#v-enterprise .ent2 .ent-card::after {
+  background: linear-gradient(135deg,
+    var(--accA) 0%, var(--accA) 11%, rgba(255, 255, 255, .04) 34%,
+    rgba(255, 255, 255, .055) 52%, rgba(255, 255, 255, .03) 70%,
+    var(--accA) 89%, var(--accA) 100%);
+}
+#v-enterprise .ent2 .ent-card {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .085),
+    inset 0 0 0 1px var(--accB),
+    0 16px 40px rgba(0, 0, 0, .26),
+    0 0 18px -8px var(--acc);
+}
+#v-enterprise .ent2 .ent-card[data-step="1"]::before,
+#v-enterprise .ent2 .ent-card[data-step="2"]::before { background: radial-gradient(120% 66% at 6% -18%, var(--accB), transparent 62%); }
+
+#v-enterprise .ent-gauge .g-3 { grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+#v-enterprise .ent-gauge .g-3 > div:first-child { grid-column: 1 / -1; }
+#v-enterprise .ent-gauge .g-4 { grid-template-columns: 1fr 1fr; gap: 5px; }
+#v-enterprise .ent-empty { padding: 22px 4px 14px; }
+#v-enterprise .ee-ring { width: 84px; height: 84px; margin-bottom: 11px; }
+#v-enterprise .ee-p { margin-bottom: 10px; }
+
+/* 品类三列原来 min-height 244，企业页只有 6 行选项，底下空出一大片；压到 196 更贴预览图的紧凑感 */
+#v-enterprise .cat3 .cat-c { min-height: 196px; }
