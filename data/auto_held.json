@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T09:09:46+0800",
+ "generated_at": "2026-12-31T09:14:34+0800",
  "count": 347,
  "items": [
   {
@@ -1152,230 +1152,6 @@
   },
   {
    "day": "2026-12-31",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261228_4007550.htm",
-   "title": "《〈企业可持续披露准则第1号——气候（试行）〉行业应用指南（第101号—第109号）》印发",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261228_4007483.htm",
-   "title": "《〈企业可持续披露准则第1号——气候（试行）〉应用指南》印发",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261228_4007422.htm",
-   "title": "《企业会计准则解释第21号》印发",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "CN_MOF",
-   "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202612/t20261229_4007619.htm",
-   "title": "财政部等六部门印发通知延续并优化实施财政金融协同促内需有关政策",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "CN_MOF",
-   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007458.htm",
-   "title": "《中华人民共和国进出口税则（2027）》发布",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "CN_MOF",
-   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007457.htm",
-   "title": "国务院关税税则委员会关于2027年关税调整方案的公告",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
-   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "CN_MOF",
-   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
-   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "CN_MOF",
-   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
-   "title": "财政部出台指导意见加快推进会计数智化工作",
-   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02019R0796-20261214",
-   "title": "Council Regulation (EU) 2019/796 of 17 May 2019 concerning restrictive measures against cyber-attacks threatening the Union or its Member States",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02019D0797-20261214",
-   "title": "Council Decision (CFSP) 2019/797 of 17 May 2019 concerning restrictive measures against cyber-attacks threatening the Union or its Member States",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014R0833-20261218",
-   "title": "Council Regulation (EU) No 833/2014 of 31 July 2014 concerning restrictive measures in view of Russia's actions destabilising the situation in Ukraine",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02010D0788-20261027",
-   "title": "Council Decision 2010/788/CFSP of 20 December 2010 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014R0806-20270130",
-   "title": "Regulation (EU) No 806/2014 of the European Parliament and of the Council of 15 July 2014 establishing uniform rules and a uniform procedure for the resolution of credit institutions and certain investment firms in the f",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02019D1894-20261125",
-   "title": "Council Decision (CFSP) 2019/1894 of 11 November 2019 concerning restrictive measures in view of Türkiye’s unauthorised drilling activities in the Eastern Mediterranean",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021D1143-20261123",
-   "title": "Council Decision (CFSP) 2021/1143 of 12 July 2021 European Union Military Assistance Mission in Mozambique (EUMAM Mozambique)",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021R0821-20261120",
-   "title": "Regulation (EU) 2021/821 of the European Parliament and of the Council of 20 May 2021 setting up a Union regime for the control of exports, brokering, technical assistance, transit and transfer of dual-use items (recast)",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D2840-20261109",
-   "title": "Council Decision (CFSP) 2024/2840 of 5 November 2024 on an assistance measure under the European Peace Facility to strengthen the capacities of the Navy of the Republic of the Congo in the framework of the Yaoundé Archit",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02022R0123-20281224",
-   "title": "Regulation (EU) 2022/123 of the European Parliament and of the Council of 25 January 2022 on a reinforced role for the European Medicines Agency in crisis preparedness and management for medicinal products and medical de",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D3238-20261125",
-   "title": "Commission Implementing Decision (EU) 2024/3238 of 19 December 2024 concerning certain emergency measures relating to infection with peste des petits ruminants virus in Bulgaria and repealing Implementing Decision (EU) 2",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02014O0060-20261130",
-   "title": "Guideline (EU) 2015/510 of the European Central Bank of 19 December 2014 on the implementation of the Eurosystem monetary policy framework (General Documentation Guideline) (ECB/2014/60) (recast)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02025R1155-20261112",
-   "title": "Commission Delegated Regulation (EU) 2025/1155 of 12 June 2025 supplementing Regulation (EU) No 600/2014 of the European Parliament and of the Council with regard to regulatory technical standards specifying the input an",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02026D0410-20261123",
-   "title": "Council Implementing Decision (EU) 2026/410 of 17 February 2026 on making the financial assistance under Regulation (EU) 2025/1106 available to Italy",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02008L0068-20261227",
-   "title": "Directive 2008/68/EC of the European Parliament and of the Council of 24 September 2008 on the inland transport of dangerous goods (Text with EEA relevance)",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02005R1183-20261028",
-   "title": "Council Regulation (EC) No 1183/2005 of 18 July 2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02020R0194-20270101",
-   "title": "Commission Implementing Regulation (EU) 2020/194 of 12 February 2020 laying down detailed rules for the application of Council Regulation (EU) No 904/2010 as regards the special schemes for taxable persons supplying serv",
-   "reason": "no_dim:未检出六维证据"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02010L0063-20261204",
-   "title": "Directive 2010/63/EU of the European Parliament and of the Council of 22 September 2010 on the protection of animals used for scientific purposes (Text with EEA relevance)",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02020R1998-20261203",
-   "title": "Council Regulation (EU) 2020/1998 of 7 December 2020 concerning restrictive measures against serious human rights violations and abuses",
-   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02023D2447-20261209",
-   "title": "Commission Implementing Decision (EU) 2023/2447 of 24 October 2023 concerning emergency measures in relation to outbreaks of highly pathogenic avian influenza in certain Member States (notified under document C(2023)7450",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D2944-20261127",
-   "title": "Commission Implementing Decision (EU) 2024/2944 of 28 November 2024 on the harmonised standards for appliances burning gaseous fuels drafted in support of Regulation (EU) 2016/426 of the European Parliament and of the Co",
-   "reason": "no_dim:未检出六维证据"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02025D2419-20261202",
-   "title": "Decision (EU) 2025/2419 of the European Central Bank of 18 November 2025 on the approval of the volume of coin issuance in 2026 (ECB/2025/37)",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02025L2205-20291126",
-   "title": "Directive (EU) 2025/2205 of the European Parliament and of the Council of 22 October 2025 on driving licences, amending Regulation (EU) 2018/1724 of the European Parliament and of the Council and Directive (EU) 2022/2561",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
    "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
    "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
@@ -1475,13 +1251,6 @@
   {
    "day": "2026-12-31",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02012R0965-20261203",
-   "title": "Commission Regulation (EU) No 965/2012 of 5 October 2012 laying down technical requirements and administrative procedures related to air operations pursuant to Regulation (EC) No 216/2008 of the European Parliament and o",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2026-12-31",
-   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02018D0485-20261104",
    "title": "Council Implementing Decision (EU) 2018/485 of 19 March 2018 authorising Denmark to apply a special measure derogating from Article 75 of Directive 2006/112/EC on the common system of value added tax",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
@@ -1492,6 +1261,237 @@
    "url": "https://publications.europa.eu/resource/celex/02021R0404-20261221",
    "title": "Commission Implementing Regulation (EU) 2021/404 of 24 March 2021 laying down the lists of third countries, territories or zones thereof from which the entry into the Union of animals, germinal products and products of a",
    "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261228_4007550.htm",
+   "title": "《〈企业可持续披露准则第1号——气候（试行）〉行业应用指南（第101号—第109号）》印发",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261228_4007483.htm",
+   "title": "《〈企业可持续披露准则第1号——气候（试行）〉应用指南》印发",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261228_4007422.htm",
+   "title": "《企业会计准则解释第21号》印发",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CN_MOF",
+   "url": "http://jrs.mof.gov.cn/zhengcefabu/phjr/202612/t20261229_4007619.htm",
+   "title": "财政部等六部门印发通知延续并优化实施财政金融协同促内需有关政策",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CN_MOF",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007458.htm",
+   "title": "《中华人民共和国进出口税则（2027）》发布",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CN_MOF",
+   "url": "https://gss.mof.gov.cn/gzdt/zhengcefabu/202612/t20261228_4007457.htm",
+   "title": "国务院关税税则委员会关于2027年关税调整方案的公告",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261223_4007189.htm",
+   "title": "财政部印发《会计人才体系建设实施方案（2026—2030年）》",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CN_MOF",
+   "url": "http://nys.mof.gov.cn/czpjZhengCeFaBu_2_2/202612/t20261222_4007136.htm",
+   "title": "关于印发《三峡后续工作专项资金使用管理办法》的通知",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CN_MOF",
+   "url": "http://kjs.mof.gov.cn/zhengcefabu/202612/t20261222_4007096.htm",
+   "title": "财政部出台指导意见加快推进会计数智化工作",
+   "reason": "out_of_scope:命中非出海题材且标题无贸易/3C证据"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02019R0796-20261214",
+   "title": "Council Regulation (EU) 2019/796 of 17 May 2019 concerning restrictive measures against cyber-attacks threatening the Union or its Member States",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02019D0797-20261214",
+   "title": "Council Decision (CFSP) 2019/797 of 17 May 2019 concerning restrictive measures against cyber-attacks threatening the Union or its Member States",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02014R0833-20261218",
+   "title": "Council Regulation (EU) No 833/2014 of 31 July 2014 concerning restrictive measures in view of Russia's actions destabilising the situation in Ukraine",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02010D0788-20261027",
+   "title": "Council Decision 2010/788/CFSP of 20 December 2010 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D2840-20261109",
+   "title": "Council Decision (CFSP) 2024/2840 of 5 November 2024 on an assistance measure under the European Peace Facility to strengthen the capacities of the Navy of the Republic of the Congo in the framework of the Yaoundé Archit",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02019D1894-20261125",
+   "title": "Council Decision (CFSP) 2019/1894 of 11 November 2019 concerning restrictive measures in view of Türkiye’s unauthorised drilling activities in the Eastern Mediterranean",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02014R0806-20270130",
+   "title": "Regulation (EU) No 806/2014 of the European Parliament and of the Council of 15 July 2014 establishing uniform rules and a uniform procedure for the resolution of credit institutions and certain investment firms in the f",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021R0821-20261120",
+   "title": "Regulation (EU) 2021/821 of the European Parliament and of the Council of 20 May 2021 setting up a Union regime for the control of exports, brokering, technical assistance, transit and transfer of dual-use items (recast)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021D1143-20261123",
+   "title": "Council Decision (CFSP) 2021/1143 of 12 July 2021 European Union Military Assistance Mission in Mozambique (EUMAM Mozambique)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02022R0123-20281224",
+   "title": "Regulation (EU) 2022/123 of the European Parliament and of the Council of 25 January 2022 on a reinforced role for the European Medicines Agency in crisis preparedness and management for medicinal products and medical de",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025R1155-20261112",
+   "title": "Commission Delegated Regulation (EU) 2025/1155 of 12 June 2025 supplementing Regulation (EU) No 600/2014 of the European Parliament and of the Council with regard to regulatory technical standards specifying the input an",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D3238-20261125",
+   "title": "Commission Implementing Decision (EU) 2024/3238 of 19 December 2024 concerning certain emergency measures relating to infection with peste des petits ruminants virus in Bulgaria and repealing Implementing Decision (EU) 2",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02014O0060-20261130",
+   "title": "Guideline (EU) 2015/510 of the European Central Bank of 19 December 2014 on the implementation of the Eurosystem monetary policy framework (General Documentation Guideline) (ECB/2014/60) (recast)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02010L0063-20261204",
+   "title": "Directive 2010/63/EU of the European Parliament and of the Council of 22 September 2010 on the protection of animals used for scientific purposes (Text with EEA relevance)",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02026D0410-20261123",
+   "title": "Council Implementing Decision (EU) 2026/410 of 17 February 2026 on making the financial assistance under Regulation (EU) 2025/1106 available to Italy",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02008L0068-20261227",
+   "title": "Directive 2008/68/EC of the European Parliament and of the Council of 24 September 2008 on the inland transport of dangerous goods (Text with EEA relevance)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02020R0194-20270101",
+   "title": "Commission Implementing Regulation (EU) 2020/194 of 12 February 2020 laying down detailed rules for the application of Council Regulation (EU) No 904/2010 as regards the special schemes for taxable persons supplying serv",
+   "reason": "no_dim:未检出六维证据"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02005R1183-20261028",
+   "title": "Council Regulation (EC) No 1183/2005 of 18 July 2005 concerning restrictive measures in view of the situation in the Democratic Republic of the Congo",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02020R1998-20261203",
+   "title": "Council Regulation (EU) 2020/1998 of 7 December 2020 concerning restrictive measures against serious human rights violations and abuses",
+   "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025L2205-20291126",
+   "title": "Directive (EU) 2025/2205 of the European Parliament and of the Council of 22 October 2025 on driving licences, amending Regulation (EU) 2018/1724 of the European Parliament and of the Council and Directive (EU) 2022/2561",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02023D2447-20261209",
+   "title": "Commission Implementing Decision (EU) 2023/2447 of 24 October 2023 concerning emergency measures in relation to outbreaks of highly pathogenic avian influenza in certain Member States (notified under document C(2023)7450",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D2944-20261127",
+   "title": "Commission Implementing Decision (EU) 2024/2944 of 28 November 2024 on the harmonised standards for appliances burning gaseous fuels drafted in support of Regulation (EU) 2016/426 of the European Parliament and of the Co",
+   "reason": "no_dim:未检出六维证据"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02025D2419-20261202",
+   "title": "Decision (EU) 2025/2419 of the European Central Bank of 18 November 2025 on the approval of the volume of coin issuance in 2026 (ECB/2025/37)",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02012R0965-20261203",
+   "title": "Commission Regulation (EU) No 965/2012 of 5 October 2012 laying down technical requirements and administrative procedures related to air operations pursuant to Regulation (EC) No 216/2008 of the European Parliament and o",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
    "day": "2026-12-31",
