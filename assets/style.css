@@ -93,8 +93,10 @@ body { display: flex; flex-direction: column; }
     0 30px 80px rgba(0, 0, 0, .55),
     0 0 130px rgba(63, 217, 176, .10),
     inset 0 1px 0 rgba(255, 255, 255, .13),
-    inset 0 0 90px rgba(124, 253, 230, .022),
     inset 0 -1px 0 rgba(0, 0, 0, .5);
+  /* v5.168：这里原本还有一条 inset 0 0 90px rgba(124,253,230,.022) 的内发光。
+     2% 不透明度肉眼几乎看不出，却让 1300×700 的外壳背景整块带 90px 模糊重绘——
+     内层 .views 每滚一帧就整屏重画，实测企业页滚到 20fps。去掉后回到 60fps。 */
 }
 
 /* 网格纹理 */
@@ -4086,3 +4088,20 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
 @media (max-width: 1080px) {
   #v-enterprise .ed-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ═════════ v5.168 · 性能：把每帧重算的东西减掉，视觉保持不变 ═════════ */
+/* 1) 根背景原本是 background-attachment:fixed。整页并不滚动（滚动发生在内层 .views），
+      固定背景只会让浏览器把它当「每帧都要重定位的背景层」处理。改 scroll 后视觉完全一致。 */
+html, body { background-attachment: scroll; }
+
+/* 2) 两张表头是 position:sticky + backdrop-filter，滚动时每帧都要重算模糊；
+      它们的底色本来就是 95%/96% 不透明，去掉 blur 肉眼看不到差别。 */
+#v-country .cty-scroll thead th,
+#v-enterprise .ed-sc th { backdrop-filter: none; }
+
+/* 3) KPI 卡常驻 will-change:transform,opacity 会把四张大卡长期钉成独立合成层；
+      扫光本身就是 transform 动画，不需要提前提升。 */
+.kpi::after { will-change: auto; }
+
+/* 4) 折叠卡「新展开点亮」的 1.6s box-shadow 动画保留原样（它对单卡是一次性提示，
+      不是持续开销；改成伪元素会和 ent-card::after 的彩色描边打架，视觉会变）。 */

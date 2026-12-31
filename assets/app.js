@@ -33,7 +33,7 @@ function flagImg(name, eager) {
      第一屏露出来的几行用 eager 直接加载（否则要等滚动才「解锁」，第一眼是一排灰块）；
      其余仍按 lazy 滚到再取。 */
   return '<img class="flag" src="assets/flags/' + a2 + '.svg" data-fb="https://flagcdn.com/w40/' +
-    a2 + '.png" alt="" loading="' + (eager ? "eager" : "lazy") + '"' +
+    a2 + '.png" alt="" width="18" height="12" decoding="async" loading="' + (eager ? "eager" : "lazy") + '"' +
     (eager ? ' fetchpriority="high"' : "") + ">";
 }
 
@@ -42,6 +42,15 @@ function flagURL(name) {
   const a3 = (S.iso || {})[name] || "";
   const a2 = a3 ? (S.flags || {})[a3] || "" : "";
   return a2 ? "assets/flags/" + a2 + ".svg" : "";
+}
+
+/* 给 CSS 变量里用的国旗地址：转成绝对 URL。
+   相对地址一旦塞进 --fh 这类自定义属性、由 style.css 消费，就会按 /assets/ 解析成
+   assets/assets/flags/xx.svg（404）。绝对地址不受消费方是哪张样式表影响。 */
+function flagAbs(name) {
+  const u = flagURL(name);
+  if (!u) return "";
+  try { return new URL(u, document.baseURI).href; } catch (e) { return u; }
 }
 
 /* 国旗兜底：先换 CDN，再换占位。捕获阶段监听，动态插入的 img 也能接住 */
@@ -575,8 +584,9 @@ function route() {
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("on", v.id === "v-" + p));
   $("#pageName").textContent = PAGE[p][0];
   $("#pageEn").textContent = PAGE[p][1];
-  /* 报告页每次进入都重算一遍：企业页改了市场/品类/时间窗口，回来必须立刻看到新结果 */
-  if (p === "report") RENDERED.report = false;
+  /* 报告页只在「企业页配置变了」时重建：纸面是 21 页 A4、三千多个节点，
+     每次切页都重排一遍要一秒多，会把切页拖成卡顿。签名没变就直接复用上一次的纸面。 */
+  if (p === "report" && S.repSig !== rptSig()) RENDERED.report = false;
   ensureRendered(p);
   if (p === "map" || p === "country" || p === "report") ensurePaths();
   document.querySelector(".views").scrollTop = 0;
@@ -1969,7 +1979,10 @@ function selectCountry(name) {
     .sort((a, b) => b.severity - a.severity);
 
   const bc = bandColor(c.band);
-  const fh = flagURL(c.country);
+  /* v5.168：这里必须给绝对地址。--fh 的 url() 是被 assets/style.css 里的 .cty-hero::before
+     消费的，相对路径会按样式表自身的目录去解析，变成 assets/assets/flags/xx.svg → 404
+     （页首那层模糊国旗一直没画出来，还每次多一个失败请求）。 */
+  const fh = flagAbs(c.country);
   const N = S.sorted.length;
   const rkRaw = S.sorted.findIndex((x) => x.country === c.country) + 1;
   const cov = c.coverage ? c.coverage.actual + " / " + c.coverage.target + " 维" : "—";
@@ -4415,6 +4428,21 @@ function fitRep() {
   if (btn) btn.textContent = actual ? "适应屏宽" : "原尺寸";
 }
 
+/* 报告页配置签名：企业页任何一项影响报告的参数变了，签名才会变。
+   纸面重建一次要一秒多，所以切页时先用签名判断「要不要重排」。 */
+function rptSig() {
+  const E = S.ent;
+  if (!E) return "";
+  const w = (S.cfg && S.cfg.weights) || {};
+  return [
+    E.name || "", E.ex || "", E.pick || "", E.l1 || "", E.l2 || "",
+    (E.markets || []).join(","), E.tMode || "", E.tDate || "", E.tEnd || "",
+    Object.keys(E.w || {}).sort().map((k) => k + Math.round((E.w[k] || 0) * 1000)).join(""),
+    JSON.stringify(E.attrs || {}), JSON.stringify(E.trig || {}), JSON.stringify(E.cty || {}),
+    DKEYS.map((k) => Math.round((w[k] || 0) * 1000)).join(""),
+  ].join("|");
+}
+
 /* ── 报告页：章节导航 + A4 纸面 + 洞察栏的工作台；导出与打印用同一份底稿 ── */
 function renderReport() {
   ensureRendered("enterprise");
@@ -4426,6 +4454,7 @@ function renderReport() {
     return;
   }
   S.rptCtx = ctx;
+  S.repSig = rptSig();
   if (typeof window.BS_PDF_OF === "function") window.BS_RPT_PRINT = function () { window.BS_PDF_OF(S.rptCtx); };
   const E = S.ent;
   const prev = !(S.ent && S.ent.markets && S.ent.markets.length);
