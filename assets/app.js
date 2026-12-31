@@ -306,12 +306,16 @@ function patchMovesCard() {
   const cntN = S.rules.rules.filter((r) => r.auto)
     .filter((r) => dOf(r.distributed) >= wnA && dOf(r.distributed) <= wnB).length;
   const moves = cntW + cntN;
-  const newsN = ((S.snap.changes && S.snap.changes.news) || []).filter((ev) => {
+  /* 新闻总数 = 库内全部新闻异动条目（与上午看板一致，不做窗口截断，避免数字忽大忽小）；
+     近 7 日的那部分只写进悬停提示，正文里保持「新闻 N 条」这一个数。 */
+  const newsAllN = ((S.snap.changes && S.snap.changes.news) || []).length;
+  const newsWeekN = ((S.snap.changes && S.snap.changes.news) || []).filter((ev) => {
     const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
     if (!d) return false;
     const dd = new Date(d + "T00:00:00+08:00");
     return dd >= wnA && dd <= wnB;
   }).length;
+  const newsN = newsAllN;
   const num = el.querySelector(".kpi-num b");
   const sub = el.querySelector(".kpi-d");
   const dlt = el.querySelector(".kpi-delta b");
@@ -319,7 +323,8 @@ function patchMovesCard() {
   if (num) num.textContent = moves;
   if (sub) sub.textContent = "法规与通报 " + (moves > 0 ? moves : "并入累计") + " 条 · 新闻 " + (newsN > 0 ? newsN : "并入累计") + " 条";
   if (dlt) dlt.textContent = "+" + moves;
-  if (tip) tip.setAttribute("title", "近 7 日窗口内新增：法规与通报 " + moves + " 条 + 新闻 " + newsN + " 条（新闻不计分）");
+  if (tip) tip.setAttribute("title", "近 7 日窗口内新增：法规与通报 " + moves + " 条；新闻库共 " + newsAllN +
+    " 条（其中近 7 日 " + newsWeekN + " 条），新闻不计分");
   const ew = document.getElementById("effWeek");
   if (ew) ew.textContent = moves > 0 ? moves : "并入累计";
   const enw = document.getElementById("efNews");
@@ -1151,13 +1156,9 @@ function effMeta(cnt, chg, weekN) {
     return d && d >= from && d <= TODAY;
   }).length;
   /* 本周新增与新闻条数常显：这两个数是「今天到底更没更」的第一眼证据，不能因为某一项为 0 就整行消失。
-     某一项确实为 0 时写「并入累计」而不是摆一个 0，避免被读成「没更新」。
-     新闻只数本周窗口内的（changes.news 是滚动历史，直接 length 会把几个月前的稿算进来）。 */
-  const newsAll = ((S.snap && S.snap.changes && S.snap.changes.news) || []);
-  const newsN = newsAll.filter((ev) => {
-    const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
-    return d && d >= from && d <= TODAY;
-  }).length;
+     新闻数取库内全部异动条目（与首页 KPI 同一口径），不按窗口截断，避免同一个数字两处不一样。
+     某一项确实为 0 时写「并入累计」而不是摆一个 0，避免被读成「没更新」。 */
+  const newsN = ((S.snap && S.snap.changes && S.snap.changes.news) || []).length;
   const l2 = '<span class="ef-l2">本周新增法规 <b class="ef-num" id="effWeek">' +
     (week > 0 ? week : "并入累计") + "</b> 条" +
     '<i class="ef-sep">·</i>新闻 <b class="ef-nw" id="efNews">' + (newsN > 0 ? newsN : "并入累计") +
@@ -1236,7 +1237,9 @@ function renderOverview() {
   }).length;
   const frN = (S.frw && S.frw.count) || 0;
   const moves = cntW + cntN;
-  /* 本周新闻条数：只数窗口内的（changes.news 是滚动历史，直接取 length 会把几个月前的稿算进「本周」） */
+  /* 新闻条数与第 4 张 KPI 卡、时间线头部同一口径：库内全部新闻异动条目（不按窗口截断，
+     免得同一个「新闻 N 条」在不同位置给出不同数字）；近 7 日那部分只进悬停提示。 */
+  const nwAll = ((chg.news) || []).length;
   const nwWeek = ((chg.news) || []).filter((ev) => {
     const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
     return d && dOf(d) >= wnA && dOf(d) <= wnB;
@@ -1305,11 +1308,11 @@ function renderOverview() {
          相减没有意义，还会出现「本周异动 10 条、本周新增 +0」的自相矛盾。 */
       '<div class="card kpi k4"><div class="kpi-lab">本周异动 <span class="badge b4">' + esc(chgDay) + '</span>' +
         '<span class="sp"></span><span class="kpi-delta" title="近 7 日窗口内新增：法规与通报 ' + moves +
-          ' 条 + 新闻 ' + nwWeek + ' 条（新闻不计分）"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
+          ' 条；新闻库共 ' + nwAll + ' 条（其中近 7 日 ' + nwWeek + ' 条），新闻不计分"><u>本周新增</u><b>+' + moves + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + moves + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d">法规与通报 ' + (moves > 0 ? moves : "并入累计") + ' 条 · 新闻 ' +
-            (nwWeek > 0 ? nwWeek : "并入累计") + ' 条</div></div>' +
+            (nwAll > 0 ? nwAll : "并入累计") + ' 条</div></div>' +
           '<div class="kpi-side">' + sparkline(hasSeries("moves") ? ser("moves") : [moves, moves], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
@@ -1671,8 +1674,9 @@ function todayTimeline(limit) {
   const nwRows = ((S.snap && S.snap.changes && S.snap.changes.news) || [])
     .map((ev) => ({ news: ev, sk: String(ev.day || "").replace(/\./g, "-").slice(0, 10) }))
     .filter((x) => /^\d{4}-\d{2}-\d{2}$/.test(x.sk))
-    .sort((a, b) => (a.sk < b.sk ? 1 : a.sk > b.sk ? -1 : 0))
-    .slice(0, 10);
+    .sort((a, b) => (a.sk < b.sk ? 1 : a.sk > b.sk ? -1 : 0));
+  /* 新闻不再截断成 10 条：卡头写「新闻 40 条」，列表就得能把这 40 条都翻到，
+     否则数字与可查条目对不上，像丢了东西。列表本身是懒加载，多出来的是滚动时才画的。 */
   rows.push(...nwRows);
   /* 产品安全召回（CPSC 近 30 天、与 3C 相关）：按用户要求并进这条时间轴，不再单独吊在卡片下面。
      召回不进规则库、不计分，所以行内只写「召回 · 不计分」标签、不给分值，用一枚独立颜色与其他行区分。 */
