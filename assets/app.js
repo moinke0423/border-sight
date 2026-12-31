@@ -2636,7 +2636,7 @@ function renderEnterprise() {
 
       /* ① 品类与国家或地区 */
       '<section class="card ent-card" data-step="1">' +
-        '<div class="card-h ent-h"><span class="ent-no">①</span><b>品类与国家或地区</b>' +
+        '<div class="card-h ent-h"><span class="ent-no">1</span><b>品类与国家或地区</b>' +
           '<span class="ent-en">PRODUCT × MARKET</span><span class="sp"></span>' +
           '<span class="ent-fl" id="entSt1">必填</span></div>' +
         '<div class="ef-lab"><i></i>企业名称 / 经营范围（选填，用于识别品类）</div>' +
@@ -2656,7 +2656,7 @@ function renderEnterprise() {
 
       /* ② 目标国家或地区 */
       '<section class="card ent-card" data-step="2">' +
-        '<div class="card-h ent-h"><span class="ent-no">②</span><b>目标国家或地区</b>' +
+        '<div class="card-h ent-h"><span class="ent-no">2</span><b>目标国家或地区</b>' +
           '<span class="ent-en">MARKET · 组内</span><span class="sp"></span>' +
           '<span class="ent-fl on" id="entMkN">' + E.markets.length + " 个已选</span></div>" +
         '<div class="mk-bar">' +
@@ -2672,7 +2672,7 @@ function renderEnterprise() {
 
       /* ③ 出口时点（折叠） */
       '<details class="card ent-card ent-fold" data-step="3"' + (E.foldTw ? " open" : "") + ">" +
-        '<summary><span class="ent-no">③</span><b>出口时点</b><span class="ent-en">TIME WINDOW</span>' +
+        '<summary><span class="ent-no">3</span><b>出口时点</b><span class="ent-en">TIME WINDOW</span>' +
           '<span class="sp"></span><span class="ent-fl">必填</span>' +
           '<em id="entFoldTW">' + esc(E.tDate) + (E.tMode === "range" ? " 至 " + esc(E.tEnd) : "") + "</em>" +
           '<i class="fold-ic">▾</i></summary>' +
@@ -2694,7 +2694,7 @@ function renderEnterprise() {
 
       /* ④ 产品属性（选填，折叠） */
       '<details class="card ent-card ent-fold" data-step="4"' + (E.fold4 === false ? " open" : "") + ">" +
-        '<summary><span class="ent-no">④</span><b>产品属性</b><span class="ent-en">ATTRIBUTES × Δ</span>' +
+        '<summary><span class="ent-no">4</span><b>产品属性</b><span class="ent-en">ATTRIBUTES × Δ</span>' +
           '<span class="sp"></span><span class="ent-fl" id="entSt4">选填</span>' +
           '<em id="entFold4">' + attrSummary() + '</em><i class="fold-ic">▾</i></summary>' +
         '<div class="at-wrap">' +
@@ -2724,7 +2724,7 @@ function renderEnterprise() {
 
       /* ⑤ 清单与类目触发（选填，折叠） */
       '<details class="card ent-card ent-fold" data-step="5"' + (E.fold5 ? " open" : "") + ">" +
-        '<summary><span class="ent-no">⑤</span><b>清单与类目触发</b><span class="ent-en">LIST &amp; CATEGORY</span>' +
+        '<summary><span class="ent-no">5</span><b>清单与类目触发</b><span class="ent-en">LIST &amp; CATEGORY</span>' +
           '<span class="sp"></span><span class="ent-fl" id="entSt5">选填</span>' +
           '<em id="entFold5">' + trigSummary() + '</em><i class="fold-ic">▾</i></summary>' +
         '<div class="tg-wrap" id="entTrig">' +
@@ -2741,7 +2741,7 @@ function renderEnterprise() {
 
       /* ⑥ 权重与国家系数（高级，折叠） */
       '<details class="card ent-card ent-fold" data-step="6">' +
-        '<summary><span class="ent-no">⑥</span><b>权重与国家系数</b><span class="ent-en">COEFFICIENTS</span>' +
+        '<summary><span class="ent-no">6</span><b>权重与国家系数</b><span class="ent-en">COEFFICIENTS</span>' +
           '<span class="sp"></span><span class="ent-fl adv">高级</span><em>默认即平台设计值</em><i class="fold-ic">▾</i></summary>' +
         '<div class="cf-grid"><div class="cf-l">' +
           '<div class="cf-h"><b>维度权重</b><span>六维合计归一</span></div>' +
