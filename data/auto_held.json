@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-31T04:54:21+0800",
- "count": 319,
+ "generated_at": "2026-12-31T08:51:54+0800",
+ "count": 321,
  "items": [
   {
    "day": "2026-12-27",
@@ -1786,6 +1786,20 @@
    "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/sor-dors264-eng.html",
    "title": "College of Patent Agents and Trademark Agents — By-laws Amending the By-laws of the College of Patent Agents and Trademark Agents Act",
    "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/sor-dors261-eng.html",
+   "title": "Controlled Drugs and Substances Act (Zuranolone) — Order Amending Schedule IV to the Controlled Drugs and Substances Act",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2026-12-31",
+   "src": "CA_Gaz2",
+   "url": "https://gazette.gc.ca/rp-pr/p2/2026/2026-12-16/html/sor-dors260-eng.html",
+   "title": "Controlled Substances Regulations (Zuranolone) — Regulations Amending the Controlled Drugs and Substances Act",
+   "reason": "out_of_scope:命中硬排除题材"
   },
   {
    "day": "2026-12-31",

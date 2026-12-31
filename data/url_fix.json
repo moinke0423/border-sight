@@ -1,5 +1,5 @@
 {
- "probed_at": "2026-12-30T20:55:20+0000",
+ "probed_at": "2026-12-31T00:53:01+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1497,7 +1497,7 @@
   }
  },
  "stats": {
-  "total_urls": 616,
+  "total_urls": 614,
   "bad": 249,
   "eping": 1,
   "other": 248,

@@ -1,12 +1,12 @@
 {
  "meta": {
   "snapshot": "2026.12.31",
-  "generated_at": "2026-12-31T05:03:09+0800",
-  "rule_version": "1.23",
+  "generated_at": "2026-12-31T08:53:03+0800",
+  "rule_version": "1.24",
   "days_of_pipeline": 11,
-  "auto_rule_count": 152,
+  "auto_rule_count": 150,
   "auto_rule_breakdown": {
-   "auto_ingest": 13,
+   "auto_ingest": 11,
    "fedreg_daily": 50,
    "eping_daily": 89
   },
@@ -18,7 +18,7 @@
   }
  },
  "index": {
-  "global": 68.2,
+  "global": 68.1,
   "n_scored": 180,
   "n_total": 191,
   "method": "等权，出口额权重待导入后替换",
@@ -30,14 +30,14 @@
    "D2": 60.0
   },
   "cond_cap": 70,
-  "hits_total": 1222,
+  "hits_total": 1220,
   "dim_hits": {
    "D5": 285,
    "D3": 71,
    "D2": 130,
    "D1": 532,
    "D4": 129,
-   "D6": 75
+   "D6": 73
   }
  },
  "countries": [
@@ -6834,10 +6834,10 @@
     "D3": 62.1,
     "D4": 49.4,
     "D5": 34.2,
-    "D6": 68.2
+    "D6": 20.0
    },
-   "score": 55.6,
-   "score_dest": 54.1,
+   "score": 48.2,
+   "score_dest": 45.4,
    "home_index": 64.2,
    "home_mix": 0.15,
    "partial_score": null,
@@ -6864,10 +6864,7 @@
     "D5": [
      "GLOBAL-INCOTERM"
     ],
-    "D6": [
-     "AUTO-CA-FD6AF64751",
-     "AUTO-CA-DCC9A50A4A"
-    ]
+    "D6": []
    },
    "indicators_used": {
     "D1": [
@@ -6926,7 +6923,7 @@
     ]
    },
    "basis_scope": "local",
-   "local_rules": 12,
+   "local_rules": 10,
    "coverage": {
     "target": 24,
     "actual": 6,
@@ -6945,7 +6942,7 @@
     "D3": 60.0,
     "D4": 43.6,
     "D5": 34.2,
-    "D6": 68.2
+    "D6": 20.0
    },
    "news_delta": {
     "D3": 2.1,
@@ -23938,7 +23935,9 @@
    "added_ext": 0,
    "removed": 0,
    "changed": 0,
-   "stale": 0
+   "stale": 0,
+   "added_store": 0,
+   "added_7d": 14
   },
   "added": [],
   "removed": [],
