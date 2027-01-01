@@ -1401,6 +1401,21 @@ def build(rules, names, raw_arts, today):
     }
 
 
+def parse_day(s):
+    """事件日解析：库里的事件日用 2027.01.01 这种写法，GDELT 原始是 20231215T123000Z。
+
+    之前只认 GDELT 格式，2027.01.01 一律解析成 None，导致「近 7 日窗口」永远是 0 条，
+    首页本周新增显示 0、新闻列表退回「最近 10 条」。两种写法都要认。
+    """
+    s = (s or "").strip()
+    for fmt in ("%Y.%m.%d", "%Y-%m-%d", "%Y/%m/%d"):
+        try:
+            return datetime.strptime(s[:10], fmt).replace(tzinfo=CST)
+        except ValueError:
+            continue
+    return parse_seendate(s)
+
+
 def news_total(events):
     """自建库起累计入库条数（单调递增，只增不减）。
 
@@ -1470,7 +1485,7 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
     _now = now_cst()
 
     def _fresh(e, days=7):
-        d = parse_seendate(str(e.get("day") or "").replace(".", "-"))
+        d = parse_day(str(e.get("day") or ""))
         return d is not None and (_now - d).days <= days
 
     pool = [e for e in events if _fresh(e, NEWS_MAX_AGE_DAYS)]
