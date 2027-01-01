@@ -3276,7 +3276,7 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
 }
 .ent-sum .es-k { flex: 0 0 auto; font-size: 10px; letter-spacing: 1.1px; color: rgba(140, 243, 220, .72); }
 .ent-sum .cat-pick { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; min-width: 0; }
-.ent-sum .pick-tag { font-size: 12.5px; font-weight: 600; color: #CBFFF1; }
+.ent-sum .pick-tag { font-size: 12.5px; font-weight: 700; color: #04231C; }
 .ent-sum .pick-note { font-size: 11.5px; color: #9FBCB6; }
 .ent-sum-mk { padding-top: 7px; padding-bottom: 7px; }
 .ent-sum-mk .es-mk { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -3492,7 +3492,7 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
   margin-top: 8px; padding-top: 7px; border-top: 1px dashed rgba(255, 255, 255, .08);
   font-size: 9px; color: #9FBCB6;
 }
-#v-enterprise .cat-pick .pick-tag { font-size: 11px; font-weight: 600; color: #CBFFF1; }
+#v-enterprise .cat-pick .pick-tag { font-size: 11px; font-weight: 700; color: #04231C; }
 #v-enterprise .cat-pick .pick-note { font-size: 9px; color: #9FBCB6; }
 
 /* ② 目标国家或地区 */
