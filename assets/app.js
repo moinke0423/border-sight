@@ -4981,6 +4981,8 @@ function renderReport() {
    删掉重复的「防怀疑式」说明，把可核对的表与读数做成主角；三张长表仍走流式分片。 */
 function renderMethodData() {
   const rules = (S.rules && S.rules.rules) || [];
+  const rulesFull = !!S.rulesFull;
+  const covReady = !!S.cov;
   const ind = (S.cfg && S.cfg.indicators) || [];
   const meta = (S.snap && S.snap.meta) || {};
   const jurSet = {};
@@ -5007,11 +5009,14 @@ function renderMethodData() {
       '<p class="eh-p">本页说明综合分的合成方式与各项数据的官方来源' +
         '，全部口径均可逐条回查，专业名词悬停即显示释义。</p>' +
     '</div><div class="md2-kpis">' + [
-      [String(rules.length), gl("元规则", "条元规则"), "手工 " + rules.filter((r) => !r.auto).length + " · 自动 " + rules.filter((r) => r.auto).length],
-      [String(jurN), "个法域", nCty + " 个国家或地区"],
+      /* 这三个数依赖后台补数（全量规则库、覆盖统计、证据库）。数据没到齐前一律显示占位符，
+         绝不拿种子里的 30 条规则、10 个法域当真实读数——那样首屏会闪出一个错的数。 */
+      [rulesFull ? String(rulesCount()) : "—", gl("元规则", "条元规则"),
+        rulesFull ? "手工 " + rules.filter((r) => !r.auto).length + " · 自动 " + rules.filter((r) => r.auto).length : "规则库载入中"],
+      [covReady ? String(ct.jurisdictions_with_rules || jurN) : (rulesFull ? String(jurN) : "—"), "个法域", nCty + " 个国家或地区"],
       [String(ind.length), gl("二级指标", "项二级指标"), "分属六维"],
       [okN + "/" + hItems.length, "日更源正常", esc((S.health || {}).checked_at || "").slice(5, 16).replace("T", " ")],
-      [String(evN), "条税号级证据", "6 组措施 · 逐条附原文"],
+      [covReady ? String(evN) : "—", "条税号级证据", "6 组措施 · 逐条附原文"],
       ["v" + (meta.rule_version || "—"), "规则版本", "快照 " + esc(meta.snapshot || "—")]
     ].map((x, i) => '<div class="md2-kpi" style="--kh:' + READOUT_HUE[i % 6] + '"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
     '</div></div>' +
