@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T03:56:38+0800",
+ "checked_at": "2027-01-01T09:19:09+0800",
  "window_days": 21,
  "sources": [
   {
@@ -53,7 +53,7 @@
    "url": "https://magyarkozlony.hu/feed",
    "mode": "index",
    "n": 80,
-   "n_window": 27,
+   "n_window": 26,
    "err": ""
   },
   {
@@ -153,7 +153,7 @@
    "mode": "index",
    "n": 0,
    "n_window": 0,
-   "err": "HTTP 404"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7fae3e6a5eb0>, 'Connection to pravo.by timed out. (connect timeout=20)'))"
   },
   {
    "jur": "ZAF",
@@ -162,7 +162,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f1e152facc0>, 'Connection to gov.za timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7fae3e83f7d0>, 'Connection to gov.za timed out. (connect timeout=20)'))"
   },
   {
    "jur": "NAM",
@@ -171,7 +171,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f1e15061370>, 'Connection to parliament.na timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7fae3e679b20>, 'Connection to parliament.na timed out. (connect timeout=20)'))"
   }
  ]
 }
