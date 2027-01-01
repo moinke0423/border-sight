@@ -72,6 +72,9 @@ document.addEventListener("error", function (e) {
    浏览器和 CDN 就直接命中当天第一次拿到的副本——新闻一天有四个抓取档、法条也在中途更新，
    用户会一直看到当天最早那份快照（2026-12-30 实测：页面停在 10:56 的 64.5，而远端已是 66.7）。 */
 const DATA_V = new Date().toISOString().slice(0, 13).replace(/[-T:]/g, "");
+/* 术语库单独带发布号：同一小时内改了术语文本，若只用小时戳，浏览器与 CDN 会继续给出旧副本。
+   发布号随版本升级（与 index.html 的版本号一致），改一次术语即换一次地址。 */
+const GLOSS_V = "5.189";
 /* 合并包与逐日数据带北京日戳：GitHub Pages 对静态文件有缓存，
    不带戳时用户当天看到的仍是前一天的快照与健康卡。 */
 function dayStamp() {
@@ -120,7 +123,7 @@ async function boot() {
     S.rulesTotal = (doc && doc.n_rules) || 0;
     /* 术语库与示例企业库：不挡首屏，晚到后补渲染（企业页/报告页都用得到） */
     Promise.all([
-      jget("data/glossary.json").catch(() => null),
+      jget("data/glossary.json?gv=" + GLOSS_V).catch(() => null),
       jget("data/examples.json").catch(() => null),
     ]).then(([g, x]) => {
       window.BS_GLOSSARY = (g && g.terms) || [];
