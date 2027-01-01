@@ -1,7 +1,7 @@
 {
  "meta": {
   "day": "2027.01.02",
-  "generated_at": "2027-01-02T03:57:10+0800",
+  "generated_at": "2027-01-02T05:29:38+0800",
   "mode": "google_rss",
   "rules_version": "1.0",
   "scoring": {
@@ -27,18 +27,18 @@
     "history_recap": 0.3
    }
   },
-  "queries_ok": 103,
-  "queries_fail": 4,
+  "queries_ok": 102,
+  "queries_fail": 6,
   "stale": false,
   "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"
  },
  "stats": {
-  "raw": 3500,
-  "kept": 1,
-  "dropped": 3495,
-  "clusters": 1,
+  "raw": 3463,
+  "kept": 4,
+  "dropped": 3455,
+  "clusters": 4,
   "verified": 128,
-  "observe": 1,
+  "observe": 4,
   "countries": 191,
   "new_verified": 0
  },
@@ -40392,42 +40392,42 @@
  ],
  "observe": [
   {
-   "day": "2027.01.01",
+   "day": "2027.01.02",
    "family": "D1-01",
    "family_name": "加征关税与附加税",
    "dim": "D1",
    "direction": 1,
    "strength": 4,
    "event_type": "regime",
-   "points": 5.0,
+   "points": 0.0,
    "decay": 1.0,
-   "weight": 1.0,
+   "weight": 0.0,
    "tone_w": 1.0,
    "hedge_w": 1.0,
-   "gate": "同事件冷却（0 天内已计过）",
+   "gate": "单源，仅入观察池",
    "verified": false,
-   "n_domains": 2,
+   "n_domains": 1,
    "n_countries": 1,
    "domains": [
-    "cknx news today",
-    "sarnia news today"
+    "radio-canada"
    ],
    "source_countries": [
     "US"
    ],
    "countries": [
+    "CAN",
     "USA"
    ],
-   "title": "Francis shares message of support for auto industry as U.S. plans tariff increase",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPLThvY1FsdUhkQWd3X29JaVJ0Z1VqaVVCNWtNTGV1Y2ZwVkJFMTlzd0lOMl9Lb1BJWnpkU1NzRUhOTTBxbWtwb2M1cndaZm1NczA3YW5fbDc1dWRJcWctc04xbjNydmJXV0lUVlREZEFHUDM2Z1VEeVNVVXVZbm12Zk1rNUx5c3FBUHk0VHp6cmJSTXZDdzQ3YkJ0cnZyc3V3dGc3aEs4YTdMYk5FMnpPSkc5YUtBMEtMYVg2RERjWHVJRl9RRVlj?oc=5",
-   "domain": "cknx news today",
+   "title": "LeBlanc calls U.S. tariff hikes ’not helpful,’ with talks expected to continue over weekend - Radio-Canada",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTk1pUmV4NkNMaFNDV2x3QWVycHFOMzllWFpSc2owc0hFNWdGbXVvUmNVV2c5dGNENXB2YkhRbmI5WHNDY0N6d3RJcVV1ZklWbF80clJEcnFNRXQ0eUVGT3l6eUp3Mm12TmRDZkZ0bDRrWXg5d3lYZFNYMzk5OVIwYUtQb1Z1T2t0R3d6emZkNUxkbV9PSEN2V2h6bFBNR0VRZDJKODZuYlJZV2l0RHgxRjA1MkY0c2VTSXRYYllZaERGZVRfenFjOUhjVHFiYlhP?oc=5",
+   "domain": "radio-canada",
    "lang": "en",
    "n_articles": 1,
    "links": [
     {
-     "title": "Francis shares message of support for auto industry as U.S. plans tariff increase",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPLThvY1FsdUhkQWd3X29JaVJ0Z1VqaVVCNWtNTGV1Y2ZwVkJFMTlzd0lOMl9Lb1BJWnpkU1NzRUhOTTBxbWtwb2M1cndaZm1NczA3YW5fbDc1dWRJcWctc04xbjNydmJXV0lUVlREZEFHUDM2Z1VEeVNVVXVZbm12Zk1rNUx5c3FBUHk0VHp6cmJSTXZDdzQ3YkJ0cnZyc3V3dGc3aEs4YTdMYk5FMnpPSkc5YUtBMEtMYVg2RERjWHVJRl9RRVlj?oc=5",
-     "domain": "cknx news today"
+     "title": "LeBlanc calls U.S. tariff hikes ’not helpful,’ with talks expected to continue over weekend - Radio-Canada",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTk1pUmV4NkNMaFNDV2x3QWVycHFOMzllWFpSc2owc0hFNWdGbXVvUmNVV2c5dGNENXB2YkhRbmI5WHNDY0N6d3RJcVV1ZklWbF80clJEcnFNRXQ0eUVGT3l6eUp3Mm12TmRDZkZ0bDRrWXg5d3lYZFNYMzk5OVIwYUtQb1Z1T2t0R3d6emZkNUxkbV9PSEN2V2h6bFBNR0VRZDJKODZuYlJZV2l0RHgxRjA1MkY0c2VTSXRYYllZaERGZVRfenFjOUhjVHFiYlhP?oc=5",
+     "domain": "radio-canada"
     }
    ],
    "tags": [
@@ -40435,7 +40435,148 @@
     "D1"
    ],
    "kw": [
-    "tariff increase"
+    "tariff hike"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2027.01.02",
+   "family": "D1-03",
+   "family_name": "进口禁令与配额",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "domains": [
+    "hill"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "title": "China threatens countermeasures after Trump signs car import ban",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPQmlrX19wZlZhaC1KQWttRkF0X2pPcm1DdVV2cnF1UnVsVU5vWXdUMkRwU0hrYUxyWjJuSXNvWE9xZm1SbzdBNEwzWTRUVllVTkpmSHNueTdWdGllSEgwQXNnenloWGc2Y0tvaVpFWjMxRUZGRDkwdWJYNVNpR0IzNnhB0gGHAUFVX3lxTE0tQ0Y5dXZILU9CUzVFUHVWcEoxQWY5aGc2NW92SksyYjROTHZVS0FGNnBkN3FkZ19KTFBhQlR5RzhKTkgwM2VhbVdncHYzb2dyNmg0aUxZUERSMkFxYUxYaG1DYTliSUJwVWdYcWE1QldtZ1NhZEpTNEZzMmFPWnRMaUpGV2t3cw?oc=5",
+   "domain": "hill",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "China threatens countermeasures after Trump signs car import ban",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPQmlrX19wZlZhaC1KQWttRkF0X2pPcm1DdVV2cnF1UnVsVU5vWXdUMkRwU0hrYUxyWjJuSXNvWE9xZm1SbzdBNEwzWTRUVllVTkpmSHNueTdWdGllSEgwQXNnenloWGc2Y0tvaVpFWjMxRUZGRDkwdWJYNVNpR0IzNnhB0gGHAUFVX3lxTE0tQ0Y5dXZILU9CUzVFUHVWcEoxQWY5aGc2NW92SksyYjROTHZVS0FGNnBkN3FkZ19KTFBhQlR5RzhKTkgwM2VhbVdncHYzb2dyNmg0aUxZUERSMkFxYUxYaG1DYTliSUJwVWdYcWE1QldtZ1NhZEpTNEZzMmFPWnRMaUpGV2t3cw?oc=5",
+     "domain": "hill"
+    }
+   ],
+   "tags": [
+    "进口禁令与配额",
+    "D1"
+   ],
+   "kw": [
+    "import ban"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.906,
+   "weight": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "domains": [
+    "britannica"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "PAN"
+   ],
+   "title": "Panama Canal - Expansion, Locks, Shipping",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5uRHhkMnhPTWpKVTFIMUdnNlJoUlBBa1R4YjhwYmVtZ0xTaXpBcGRGVlc4VHZndFpybWxqZ2tfaDJiWE5XMUZkZ3diT1VBeFlUNGFTR3RXc3ZGQjJYdEtId20zZlRMMmE2NTN0bEtRRVBMVGVo?oc=5",
+   "domain": "britannica",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Panama Canal - Expansion, Locks, Shipping",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5uRHhkMnhPTWpKVTFIMUdnNlJoUlBBa1R4YjhwYmVtZ0xTaXpBcGRGVlc4VHZndFpybWxqZ2tfaDJiWE5XMUZkZ3diT1VBeFlUNGFTR3RXc3ZGQjJYdEtId20zZlRMMmE2NTN0bEtRRVBMVGVo?oc=5",
+     "domain": "britannica"
+    }
+   ],
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "kw": [
+    "panama canal"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.28",
+   "family": "D1-06",
+   "family_name": "自贸协定签署与生效",
+   "dim": "D1",
+   "direction": -1,
+   "strength": 3,
+   "event_type": "regime",
+   "points": -0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "domains": [
+    "peninsula qatar"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "KHM"
+   ],
+   "title": "RCEP powers Cambodia’s agricultural exports",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOazNCb240TUF2Q0piQlVINTEzbTY0R1p5SGZCTi1rWDNpcDBVc0piYkZkVVJiUmhUTFp6SEVnMHdpYjBCTGRjTEhYdF9UcVVJOFd6Zkh0YzNCQjBKbUxiX0JRTUNYcHBsTG55TDVPeF9lMGdOMXdYcU0wUVdFSlFjd3ZxSjg2X3Q4b19ITS1ONmpEeEtwM0E?oc=5",
+   "domain": "peninsula qatar",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "RCEP powers Cambodia’s agricultural exports",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOazNCb240TUF2Q0piQlVINTEzbTY0R1p5SGZCTi1rWDNpcDBVc0piYkZkVVJiUmhUTFp6SEVnMHdpYjBCTGRjTEhYdF9UcVVJOFd6Zkh0YzNCQjBKbUxiX0JRTUNYcHBsTG55TDVPeF9lMGdOMXdYcU0wUVdFSlFjd3ZxSjg2X3Q4b19ITS1ONmpEeEtwM0E?oc=5",
+     "domain": "peninsula qatar"
+    }
+   ],
+   "tags": [
+    "自贸协定签署与生效",
+    "D1"
+   ],
+   "kw": [
+    "RCEP"
    ],
    "note": ""
   }
@@ -40467,14 +40608,19 @@
    "title": "Trump announces 15 percent tariff on copper imports to US"
   },
   {
+   "uid": "10762702e4a3c6a8",
+   "why": "无事件族命中",
+   "title": "Sony Sues Trump Government To Get Its Full Tariff Refund Bac"
+  },
+  {
    "uid": "9184d6fd4d488718",
    "why": "无事件族命中",
    "title": "Copper prices jump after Trump imposes new tariff"
   },
   {
-   "uid": "10762702e4a3c6a8",
+   "uid": "896ce0359363bd96",
    "why": "无事件族命中",
-   "title": "Sony Sues Trump Government To Get Its Full Tariff Refund Bac"
+   "title": "Statement by Prime Minister Carney on proposed U.S. auto tar"
   },
   {
    "uid": "f61702348df143f4",
@@ -40507,14 +40653,14 @@
    "title": "Costco Cuts Prices After Receiving $489M in Trump Tariff Ref"
   },
   {
-   "uid": "aa4670b90887c986",
-   "why": "无事件族命中",
-   "title": "Trump's 15% copper tariff sends prices soaring worldwide"
-  },
-  {
    "uid": "0bb0246ad14af2f7",
    "why": "无事件族命中",
    "title": "US to install 15% tariff on refined copper starting Jan. 1"
+  },
+  {
+   "uid": "aa4670b90887c986",
+   "why": "无事件族命中",
+   "title": "Trump's 15% copper tariff sends prices soaring worldwide"
   },
   {
    "uid": "1169f67628eba781",
@@ -40532,14 +40678,24 @@
    "title": "Trump’s Tariff Flipped Copper’s Whole Year in One Night"
   },
   {
+   "uid": "4ea6654763137f81",
+   "why": "无事件族命中",
+   "title": "US raises tariff on Canadian autos, intensifying trade war"
+  },
+  {
+   "uid": "e9b1345daabbd649",
+   "why": "G4 评论分析稿:opinion",
+   "title": "Opinion | Trump’s tariffs report card is even worse than you"
+  },
+  {
    "uid": "4119d05553d1f3dd",
    "why": "无事件族命中",
    "title": "Trump to hit Canadian cars with 35% tariff in escalation of "
   },
   {
-   "uid": "4ea6654763137f81",
+   "uid": "6b04e98e26fa7785",
    "why": "无事件族命中",
-   "title": "US raises tariff on Canadian autos, intensifying trade war"
+   "title": "Trump announces 35% tariff on Canadian cars and auto parts"
   },
   {
    "uid": "2a4d3259a0c8a6fb",
@@ -40567,24 +40723,9 @@
    "title": "Where the tariff refund billions are going"
   },
   {
-   "uid": "5bb28850383a538f",
-   "why": "无事件族命中",
-   "title": "Trump to slap 35% tariff on Canadian cars and auto parts"
-  },
-  {
-   "uid": "6b04e98e26fa7785",
-   "why": "无事件族命中",
-   "title": "Trump announces 35% tariff on Canadian cars and auto parts"
-  },
-  {
    "uid": "8f438862c51c5611",
    "why": "无事件族命中",
    "title": "Trump’s Canada Tariff Deadline Nears as Automakers Await Dec"
-  },
-  {
-   "uid": "e9b1345daabbd649",
-   "why": "G4 评论分析稿:opinion",
-   "title": "Opinion | Trump’s tariffs report card is even worse than you"
   },
   {
    "uid": "d6b1e468f704cf10",
