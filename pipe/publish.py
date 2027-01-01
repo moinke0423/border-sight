@@ -267,6 +267,19 @@ def main():
                 prev_health[_it["id"]] = _it
     except Exception:
         prev_health = {}
+    # 已发布的 health.json 也可能已被前一轮失败覆盖过，再从入库的逐日 fetch_report 里补：
+    # 取最近一天的成功记录，保证「沿用上次成功原文」有据可依。
+    if RAW.exists():
+        for _d in sorted([p for p in RAW.iterdir() if p.is_dir()], reverse=True)[:30]:
+            _fr = _d / "fetch_report.json"
+            if not _fr.exists():
+                continue
+            try:
+                for _it in ((load(_fr) or {}).get("items") or []):
+                    if _it.get("id") and _it.get("ok") and _it["id"] not in prev_health:
+                        prev_health[_it["id"]] = _it
+            except Exception:
+                pass
 
     def _item(x):
         return health_item(x, prev_health)
