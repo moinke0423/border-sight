@@ -1,7 +1,7 @@
 {
  "meta": {
   "day": "2027.01.02",
-  "generated_at": "2027-01-02T03:21:57+0800",
+  "generated_at": "2027-01-02T03:57:10+0800",
   "mode": "google_rss",
   "rules_version": "1.0",
   "scoring": {
@@ -28,19 +28,19 @@
    }
   },
   "queries_ok": 103,
-  "queries_fail": 5,
+  "queries_fail": 4,
   "stale": false,
   "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"
  },
  "stats": {
-  "raw": 3473,
-  "kept": 13,
-  "dropped": 3456,
-  "clusters": 11,
+  "raw": 3500,
+  "kept": 1,
+  "dropped": 3495,
+  "clusters": 1,
   "verified": 128,
-  "observe": 7,
+  "observe": 1,
   "countries": 191,
-  "new_verified": 4
+  "new_verified": 0
  },
  "by_country": {
   "土耳其": {
@@ -40392,149 +40392,7 @@
  ],
  "observe": [
   {
-   "day": "2027.01.02",
-   "family": "D1-02",
-   "family_name": "关税豁免/排除/下调",
-   "dim": "D1",
-   "direction": -1,
-   "strength": 4,
-   "event_type": "regime",
-   "points": -0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "vinetur"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "GBR",
-    "IND"
-   ],
-   "title": "India Rolls Out a Second Round of Tariff Cuts on British Spirits",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWkdzaURVVFlENENGdXNlczlIdUpXTmtlOE1FcUV3R2RLNTJfX194c2N5T29USUE0ZzMyck9yb0R3T2NNZ1ctdzUyRllEYUR3Y2dIZGtlYnQ1T2NNSW1JTGxmRU0teWNINXZYS3VTNnpKWFZCYzA2bS1FX1NWRDBlX3VVUHVESU1OZlZMbVJBNXdYMkQ0NjBGRDdVOVd3X2x5QXd3TVhqdUVMQS1ralJIN9IBtgFBVV95cUxNbzVtcjc1eGt6X19KSUFGajVPM3N5dUhnQkdGQXVPYjlwY1VfQ3ZTT1g5MnY0eng1ODFfLVZFS2VWODJTcFhHVHJZYnlkbG1zR2NrcUQ0ZTRWVkJYOW9fUzQxUlUzc2pxemdCbm9JREF5bTFwRkZTRlhYUVFCOF9ITjk3Z054RVpiZDZmbkJkX1dMZ29NcmY2dkVMMDhZbVhCRDFpRE5GRE9lc1IzS0c2SEd3UkVtUQ?oc=5",
-   "domain": "vinetur",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "India Rolls Out a Second Round of Tariff Cuts on British Spirits",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNWkdzaURVVFlENENGdXNlczlIdUpXTmtlOE1FcUV3R2RLNTJfX194c2N5T29USUE0ZzMyck9yb0R3T2NNZ1ctdzUyRllEYUR3Y2dIZGtlYnQ1T2NNSW1JTGxmRU0teWNINXZYS3VTNnpKWFZCYzA2bS1FX1NWRDBlX3VVUHVESU1OZlZMbVJBNXdYMkQ0NjBGRDdVOVd3X2x5QXd3TVhqdUVMQS1ralJIN9IBtgFBVV95cUxNbzVtcjc1eGt6X19KSUFGajVPM3N5dUhnQkdGQXVPYjlwY1VfQ3ZTT1g5MnY0eng1ODFfLVZFS2VWODJTcFhHVHJZYnlkbG1zR2NrcUQ0ZTRWVkJYOW9fUzQxUlUzc2pxemdCbm9JREF5bTFwRkZTRlhYUVFCOF9ITjk3Z054RVpiZDZmbkJkX1dMZ29NcmY2dkVMMDhZbVhCRDFpRE5GRE9lc1IzS0c2SEd3UkVtUQ?oc=5",
-     "domain": "vinetur"
-    }
-   ],
-   "tags": [
-    "关税豁免/排除/下调",
-    "D1"
-   ],
-   "kw": [
-    "tariff cut"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2027.01.02",
-   "family": "D3-07",
-   "family_name": "关键矿产出口管制",
-   "dim": "D3",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "journalarta"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "USA"
-   ],
-   "title": "US Chip Curbs Raise Stakes for 3 Rare Earth Stocks",
-   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNUnM2RENHODJmOTVqR1AxQzAzRGlpTWRnRHBoY2xYU0R4bmhHWmNjeHIyVFNKemF1YmUzMDBpNGFPS3BWQW5fRXA2Z21JbkdiWC0yUDNpRTNjSmRjZHFTaFIwRXMwSURqMkxhX242cVpTV1pfaXBhbk9XekZ4OVl0Q3ZsaE9BdVlnRWlwM01xeXZCQ1VFdGI0ZDY2UXBOelFLOWt1Z04zUXR3UDdXaS02VUZpb2FEclZuT09HWFp3UkxQVjFETmlKZ1EyRVFaT0ZM?oc=5",
-   "domain": "journalarta",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "US Chip Curbs Raise Stakes for 3 Rare Earth Stocks",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNUnM2RENHODJmOTVqR1AxQzAzRGlpTWRnRHBoY2xYU0R4bmhHWmNjeHIyVFNKemF1YmUzMDBpNGFPS3BWQW5fRXA2Z21JbkdiWC0yUDNpRTNjSmRjZHFTaFIwRXMwSURqMkxhX242cVpTV1pfaXBhbk9XekZ4OVl0Q3ZsaE9BdVlnRWlwM01xeXZCQ1VFdGI0ZDY2UXBOelFLOWt1Z04zUXR3UDdXaS02VUZpb2FEclZuT09HWFp3UkxQVjFETmlKZ1EyRVFaT0ZM?oc=5",
-     "domain": "journalarta"
-    }
-   ],
-   "tags": [
-    "关键矿产出口管制",
-    "D3"
-   ],
-   "kw": [
-    "rare earth"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2027.01.02",
-   "family": "D1-02",
-   "family_name": "关税豁免/排除/下调",
-   "dim": "D1",
-   "direction": -1,
-   "strength": 4,
-   "event_type": "regime",
-   "points": -0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "newsghana"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "ZAF"
-   ],
-   "title": "South Africa implements new AfCFTA tariff reductions from January",
-   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNekM5c3FPc3FsMEdiQmdZanFXY0g0MmRzc3YwVXVFRGw1cWdiN3d5NmtEbzN6aHlzRlZTU3IzdjJ5amhRdHpncTV4b0U1SXg3Y0JlMzEyejVqWW4zMUQ0T3lyc2M0am1vbmV3cENxQXNXdTZPZmZET0t6cTJBbE5McEdVcmF6WjRfSjBnZU5EcEpoVGx6akE?oc=5",
-   "domain": "newsghana",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "South Africa implements new AfCFTA tariff reductions from January",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNekM5c3FPc3FsMEdiQmdZanFXY0g0MmRzc3YwVXVFRGw1cWdiN3d5NmtEbzN6aHlzRlZTU3IzdjJ5amhRdHpncTV4b0U1SXg3Y0JlMzEyejVqWW4zMUQ0T3lyc2M0am1vbmV3cENxQXNXdTZPZmZET0t6cTJBbE5McEdVcmF6WjRfSjBnZU5EcEpoVGx6akE?oc=5",
-     "domain": "newsghana"
-    }
-   ],
-   "tags": [
-    "关税豁免/排除/下调",
-    "D1"
-   ],
-   "kw": [
-    "tariff reduction"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2027.01.02",
+   "day": "2027.01.01",
    "family": "D1-01",
    "family_name": "加征关税与附加税",
    "dim": "D1",
@@ -40546,13 +40404,13 @@
    "weight": 1.0,
    "tone_w": 1.0,
    "hedge_w": 1.0,
-   "gate": "同事件冷却（1 天内已计过）",
+   "gate": "同事件冷却（0 天内已计过）",
    "verified": false,
    "n_domains": 2,
    "n_countries": 1,
    "domains": [
-    "cbc",
-    "global news"
+    "cknx news today",
+    "sarnia news today"
    ],
    "source_countries": [
     "US"
@@ -40560,21 +40418,16 @@
    "countries": [
     "USA"
    ],
-   "title": "U.S. tariff hike moves auto sector in ‘wrong direction,’ union says",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1kN3pISHo5V2R2Z3hqTHJpcGZJXzhrXzFzRkotUFBkbVdDajdEVVZPdVdhUnEweHpieVVrWDZmdGVMc3F2Y1AwbExPLTd1aDhBWHRwUVpGa2FyWFNxX1dzVU9saGY5VW9naV9JR2xaaGdZVzA1TEE?oc=5",
-   "domain": "global news",
+   "title": "Francis shares message of support for auto industry as U.S. plans tariff increase",
+   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPLThvY1FsdUhkQWd3X29JaVJ0Z1VqaVVCNWtNTGV1Y2ZwVkJFMTlzd0lOMl9Lb1BJWnpkU1NzRUhOTTBxbWtwb2M1cndaZm1NczA3YW5fbDc1dWRJcWctc04xbjNydmJXV0lUVlREZEFHUDM2Z1VEeVNVVXVZbm12Zk1rNUx5c3FBUHk0VHp6cmJSTXZDdzQ3YkJ0cnZyc3V3dGc3aEs4YTdMYk5FMnpPSkc5YUtBMEtMYVg2RERjWHVJRl9RRVlj?oc=5",
+   "domain": "cknx news today",
    "lang": "en",
-   "n_articles": 2,
+   "n_articles": 1,
    "links": [
     {
-     "title": "U.S. tariff hike moves auto sector in ‘wrong direction,’ union says",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1kN3pISHo5V2R2Z3hqTHJpcGZJXzhrXzFzRkotUFBkbVdDajdEVVZPdVdhUnEweHpieVVrWDZmdGVMc3F2Y1AwbExPLTd1aDhBWHRwUVpGa2FyWFNxX1dzVU9saGY5VW9naV9JR2xaaGdZVzA1TEE?oc=5",
-     "domain": "global news"
-    },
-    {
-     "title": "LeBlanc calls U.S. tariff hikes 'not helpful,' with talks expected to continue over weekend",
-     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPbUlZOXNpLUI3UlowU3BjdlJYcUh3UEE4RGZIbjR6bW1ORXFSc1BVVU9oZmNYWE04bXkwdHpzXzhQejFxMFdQN3NfM1dvRFpNUnA4VHlhd01iMnh1ZFJObjZVaHdVaGhVYjBFSTFlR01nSWI5dm15TkJFSl96OFVWUTU0SXNxR19O?oc=5",
-     "domain": "cbc"
+     "title": "Francis shares message of support for auto industry as U.S. plans tariff increase",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPLThvY1FsdUhkQWd3X29JaVJ0Z1VqaVVCNWtNTGV1Y2ZwVkJFMTlzd0lOMl9Lb1BJWnpkU1NzRUhOTTBxbWtwb2M1cndaZm1NczA3YW5fbDc1dWRJcWctc04xbjNydmJXV0lUVlREZEFHUDM2Z1VEeVNVVXVZbm12Zk1rNUx5c3FBUHk0VHp6cmJSTXZDdzQ3YkJ0cnZyc3V3dGc3aEs4YTdMYk5FMnpPSkc5YUtBMEtMYVg2RERjWHVJRl9RRVlj?oc=5",
+     "domain": "cknx news today"
     }
    ],
    "tags": [
@@ -40582,149 +40435,7 @@
     "D1"
    ],
    "kw": [
-    "tariff hike"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2027.01.01",
-   "family": "D4-04",
-   "family_name": "运价飙升与附加费",
-   "dim": "D4",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 0.968,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "bénin web tv"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "CHN"
-   ],
-   "title": "Freight from China: from January 4, CMA CGM's surcharge will be six times higher in Cotonou than in Lomé",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWDdabFN1eHFsZFppbHNYQXI4anRacE16QUFGd1NvQ3R6dmhZRE1NWnFBejljWXlJSW5sYmdBZW9XXzhkdWFOeEJ3MjdXUXNUTUl3NF9xRnIyV2ZyQVk5VnV3Z1AzcUl4QmJTS1Y3aFdsQnJTTHhINkJQVC1oMmZqcTZZSTJqOTEwRE1rMWF4a3lxZ0hqUk5ES2tpMjh2YV9TejZ6WGFWb1RxZ1dReEl6TWlzMm1qUTlrQndGU08zbVVra2tDenc?oc=5",
-   "domain": "bénin web tv",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Freight from China: from January 4, CMA CGM's surcharge will be six times higher in Cotonou than in Lomé",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWDdabFN1eHFsZFppbHNYQXI4anRacE16QUFGd1NvQ3R6dmhZRE1NWnFBejljWXlJSW5sYmdBZW9XXzhkdWFOeEJ3MjdXUXNUTUl3NF9xRnIyV2ZyQVk5VnV3Z1AzcUl4QmJTS1Y3aFdsQnJTTHhINkJQVC1oMmZqcTZZSTJqOTEwRE1rMWF4a3lxZ0hqUk5ES2tpMjh2YV9TejZ6WGFWb1RxZ1dReEl6TWlzMm1qUTlrQndGU08zbVVra2tDenc?oc=5",
-     "domain": "bénin web tv"
-    }
-   ],
-   "tags": [
-    "运价飙升与附加费",
-    "D4"
-   ],
-   "kw": [
-    "surcharge"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.30",
-   "family": "D4-01",
-   "family_name": "航道受阻与封锁",
-   "dim": "D4",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 0.906,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "shipping telegraph"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "GRC"
-   ],
-   "title": "Strait of Hormuz: Rising implications for Greek shipping and trade | Hellenic shipping news",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSG1ubVpkNnBQX0ppaG1kNTBIWVM0bmVwN3JOclMxQXZVaDZuNmVBRWRlOThQeHNmbTJSOGYzWDVReENmRTZRcDRYQzdlaXdkbEZLNl9PT094R2FhMDBsWFFLZ2dJclByUjFFT1NWTW1YbUt2RkhFcDcwUVNmSTlWREpUVFd5WnN3LVBfeURVejV1ZG5fbEQ0Q3FLNXkzaUEyNVIwdzQ1UzI1OGMtNUVzeVB4ZlRfXzNOZE5z?oc=5",
-   "domain": "shipping telegraph",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Strait of Hormuz: Rising implications for Greek shipping and trade | Hellenic shipping news",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSG1ubVpkNnBQX0ppaG1kNTBIWVM0bmVwN3JOclMxQXZVaDZuNmVBRWRlOThQeHNmbTJSOGYzWDVReENmRTZRcDRYQzdlaXdkbEZLNl9PT094R2FhMDBsWFFLZ2dJclByUjFFT1NWTW1YbUt2RkhFcDcwUVNmSTlWREpUVFd5WnN3LVBfeURVejV1ZG5fbEQ0Q3FLNXkzaUEyNVIwdzQ1UzI1OGMtNUVzeVB4ZlRfXzNOZE5z?oc=5",
-     "domain": "shipping telegraph"
-    }
-   ],
-   "tags": [
-    "航道受阻与封锁",
-    "D4"
-   ],
-   "kw": [
-    "strait of hormuz"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.29",
-   "family": "D3-07",
-   "family_name": "关键矿产出口管制",
-   "dim": "D3",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "regime",
-   "points": 5.0,
-   "decay": 1.0,
-   "weight": 1.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "同事件冷却（-1 天内已计过）",
-   "verified": false,
-   "n_domains": 2,
-   "n_countries": 1,
-   "domains": [
-    "24/7 wall st.",
-    "yahoo finance"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "CHN"
-   ],
-   "title": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gains 12%",
-   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUElVeEhlb2w3cGxjdWRuMFAwb0p0VVRCNUdFd2c3RVExTk91aWxnNXFxVkYwUWRRV1NfbHNUZlY1UkFXU2hoY0VJQmgwMlZBajBKUWsybWVKUDBOQjFyTkhBX1hYS3RfdzdWZGhaekU5bVpoMWI4MW1PVTBhQVVLOTM4blB6S05VdjNLVXA2X2k5WVE?oc=5",
-   "domain": "yahoo finance",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "USA Rare Earth Surges 30% in Five Trading Sessions as China Weighs Export Restrictions. The Rare Earths Ex-China ETF Gai",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUElVeEhlb2w3cGxjdWRuMFAwb0p0VVRCNUdFd2c3RVExTk91aWxnNXFxVkYwUWRRV1NfbHNUZlY1UkFXU2hoY0VJQmgwMlZBajBKUWsybWVKUDBOQjFyTkhBX1hYS3RfdzdWZGhaekU5bVpoMWI4MW1PVTBhQVVLOTM4blB6S05VdjNLVXA2X2k5WVE?oc=5",
-     "domain": "yahoo finance"
-    }
-   ],
-   "tags": [
-    "关键矿产出口管制",
-    "D3"
-   ],
-   "kw": [
-    "rare earth"
+    "tariff increase"
    ],
    "note": ""
   }
@@ -40761,6 +40472,11 @@
    "title": "Copper prices jump after Trump imposes new tariff"
   },
   {
+   "uid": "10762702e4a3c6a8",
+   "why": "无事件族命中",
+   "title": "Sony Sues Trump Government To Get Its Full Tariff Refund Bac"
+  },
+  {
    "uid": "f61702348df143f4",
    "why": "无事件族命中",
    "title": "Over 1,000 small businesses ask new Democrat-led Congress fo"
@@ -40769,11 +40485,6 @@
    "uid": "f8cb976835ee723a",
    "why": "无事件族命中",
    "title": "Copper prices jump after Trump tariff announcement"
-  },
-  {
-   "uid": "10762702e4a3c6a8",
-   "why": "无事件族命中",
-   "title": "Sony Sues Trump Government To Get Its Full Tariff Refund Bac"
   },
   {
    "uid": "8b2af0c929dad4d9",
@@ -40856,6 +40567,11 @@
    "title": "Where the tariff refund billions are going"
   },
   {
+   "uid": "5bb28850383a538f",
+   "why": "无事件族命中",
+   "title": "Trump to slap 35% tariff on Canadian cars and auto parts"
+  },
+  {
    "uid": "6b04e98e26fa7785",
    "why": "无事件族命中",
    "title": "Trump announces 35% tariff on Canadian cars and auto parts"
@@ -40874,11 +40590,6 @@
    "uid": "d6b1e468f704cf10",
    "why": "无事件族命中",
    "title": "Trump administration announces 15% tariff on copper in 2027"
-  },
-  {
-   "uid": "b3f3dcf734295f3d",
-   "why": "无事件族命中",
-   "title": "Trump hits copper with a 15% tariff, potentially adding to i"
   }
  ]
 }
