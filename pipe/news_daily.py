@@ -28,10 +28,11 @@ import sys
 import time
 import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from html.parser import HTMLParser
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urljoin, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -542,7 +543,10 @@ def feed_date(s):
     except Exception:
         pass
     for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%M:%S",
-                "%Y-%m-%d", "%Y/%m/%d", "%d.%m.%Y"):
+                "%Y-%m-%d", "%Y/%m/%d", "%d.%m.%Y",
+                # 越南 baochinhphu.vn 这类：1/1/2027 4:15:00 PM
+                "%m/%d/%Y %I:%M:%S %p", "%m/%d/%Y %H:%M:%S", "%m/%d/%Y",
+                "%d/%m/%Y %H:%M:%S", "%d/%m/%Y"):
         try:
             dt = datetime.strptime(s.replace("Z", "+0000") if fmt.endswith("%z") else s, fmt)
             return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
@@ -608,13 +612,285 @@ def parse_feed_generic(content, jur="", lang="", limit=80):
     return out
 
 
+# ---------------------------------------------------------------- HTML 列表源
+# 官方站大多是静态列表页、没有 feed，交付清单给的是「列表里详情页链接的选择器」，
+# 形如 a[href*="/bg/prestsentar/novini/"]。这里用标准库把列表解析成与 feed 同构的记录。
+# 日期只在锚文本前后一小段内容里找；找不到就不收——宁可少一条，
+# 也不拿抓取日冒充发布日，否则时间轴会把旧闻排到当天。
+_MONTHS = {
+    "january": 1, "february": 2, "march": 3, "april": 4, "may": 5, "june": 6,
+    "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
+    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8,
+    "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12,
+}
+_MON_ALT = ("january|february|march|april|may|june|july|august|september|october|november|december|"
+            "jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec")
+_RE_CJK = re.compile(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日")
+_RE_YMD = re.compile(r"(?<!\d)(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)")
+_RE_DMY = re.compile(r"(?<!\d)(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})")
+# 月名只认表里的名字：用 [A-Za-z]{3,9} 会把「...feedDecember 18, 2026」的 d 吃进月份，
+# 拼出 dDecember 这种不存在的月，整条日期就丢了。
+_RE_EN_DM = re.compile(r"(?<![A-Za-z])(\d{1,2})\s*\.?\s+(" + _MON_ALT + r")\.?,?\s+(\d{4})", re.I)
+_RE_EN_MD = re.compile(r"(?<![A-Za-z])(" + _MON_ALT + r")\.?\s+(\d{1,2}),?\s+(\d{4})", re.I)
+
+
+def _decode_body(r):
+    """按响应头 charset 解码；头里没写就交给 requests 猜，避免西欧/西里尔站乱码。"""
+    ct = (r.headers.get("content-type") or "").lower()
+    enc = None
+    if "charset=" in ct:
+        enc = ct.split("charset=")[-1].split(";")[0].strip().strip('"')
+    if not enc:
+        enc = r.apparent_encoding or "utf-8"
+    try:
+        return r.content.decode(enc, "ignore")
+    except Exception:
+        return r.content.decode("utf-8", "ignore")
+
+
+def _sel_to_rules(sel):
+    """`a[href*="/x/"], a[href*="/y/"]` → [(tag, attr, token)]；只支持属性子串匹配。"""
+    rules = []
+    for part in (sel or "").split(","):
+        part = part.strip()
+        if not part:
+            continue
+        m = re.match(r'^([a-zA-Z0-9]*)\[([a-zA-Z\-]+)\s*(\*?=)\s*["\']?([^"\'\]]+)["\']?\]$', part)
+        if m:
+            rules.append((m.group(1).lower() or "a", m.group(2).lower(), m.group(4)))
+            continue
+        m2 = re.match(r"^([a-zA-Z0-9]+)$", part)
+        if m2:
+            rules.append((m2.group(1).lower(), "", ""))
+    return rules
+
+
+class _LinkScan(HTMLParser):
+    """收集锚点：href、锚文本、在全文缓冲里的起止位置（用来取日期上下文）。"""
+
+    def __init__(self):
+        HTMLParser.__init__(self, convert_charrefs=True)
+        self.buf = []
+        self.pos = 0
+        self.links = []
+        self._cur = None
+        self._skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        t = tag.lower()
+        if t in ("script", "style"):
+            self._skip += 1
+        if t == "a" and not self._skip:
+            d = dict((k.lower(), v or "") for k, v in attrs)
+            self._cur = {"href": d.get("href", ""), "text": [], "start": self.pos, "attrs": d}
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        if t in ("script", "style") and self._skip:
+            self._skip -= 1
+        if t == "a" and self._cur is not None:
+            self._cur["end"] = self.pos
+            self.links.append(self._cur)
+            self._cur = None
+
+    def handle_data(self, data):
+        if self._skip:
+            return
+        if self._cur is not None:
+            self._cur["text"].append(data)
+        self.buf.append(data)
+        self.pos += len(data)
+
+    def context(self, a, back=110, fwd=240):
+        full = "".join(self.buf)
+        return full[max(0, a["start"] - back): a["end"] + fwd]
+
+
+_TITLE_DATE_EDGE = re.compile(
+    r"^\s*(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[./]\d{1,2}[./]\d{4}|\d{4}\s*年\s*\d{1,2}\s*月\s*\d{1,2}\s*日|"
+    r"\d{1,2}\s*\.?\s+[A-Za-z]{3,9}\.?,?\s+\d{4}|[A-Za-z]{3,9}\.?\s+\d{1,2},?\s+\d{4})\s*[-–—|::]?\s*")
+
+
+def clean_title(t):
+    """列表页常把日期和标题挤在同一个锚里，去掉首尾的日期片段，免得标题带着日期跑进时间轴。
+
+    另有一类站把「标题 + 摘要」接在一个锚里（rijksoverheid：标题后紧接同一句摘要），
+    标题前 40 字在文内再次出现即在第二处截断。
+    """
+    out = t
+    for _ in range(2):
+        out = _TITLE_DATE_EDGE.sub("", out).strip()
+    out = re.sub(r"\s+", " ", out).strip()
+    key = out[:20].lower()
+    if len(out) > 40 and key:
+        second = out.lower().find(key, 20)
+        # 只有第二处与前文紧贴（没有空格隔开）才算重复，避免误伤「标题：副标题」这种真重复
+        if second > 20 and out[second - 1] not in " -–—|:：,，":
+            out = out[:second].strip()
+    # 另一类粘连：标题写完后摘要直接接上，中间没有空格（loonkostensubsidieMinister ...），
+    # 小写字母紧贴大写字母处即标题边界，取前半句。
+    if len(out) > 40:
+        m = re.search(r"[a-zà-ÿ][A-ZÀ-Ý]", out[15:])
+        if m:
+            cut = 15 + m.start()
+            head = out[:cut].strip()
+            if len(head) >= 15:
+                out = head
+    return out
+
+
+# 列表页链接里常自带日期（/2026/12/28/、/english/press/2026/12/20261225001.html），
+# 比锚前后的上下文更可靠——上下文里的日期常属于隔壁那条。
+_RE_URL_YMD = re.compile(r"/(\d{4})[/-](\d{1,2})(?:[/-](\d{1,2}))?/")
+_RE_URL_NAME = re.compile(r"/(\d{4})(\d{2})(\d{2})\d{0,6}\.(?:html?|php|aspx?)$")
+
+
+def _date_from_url(u):
+    u = (u or "").split("?")[0].split("#")[0]
+    for rx, order in ((_RE_URL_NAME, None), (_RE_URL_YMD, None)):
+        for m in rx.finditer(u):
+            g = m.groups()
+            if len(g) == 3 and g[2]:
+                dt = _mk(g[0], g[1], g[2])
+            else:
+                dt = None
+            if dt:
+                return dt
+    return None
+
+
+def _mk(y, m, d):
+    try:
+        dt = datetime(int(y), int(m), int(d), tzinfo=timezone.utc)
+    except Exception:
+        return None
+    return dt if 2015 <= dt.year <= 2035 else None
+
+
+def find_date(text):
+    """从一段文本里取第一个合法日期；中文年月日、ISO、欧陆日月年、英文月名都认。"""
+    if not text:
+        return None
+    for m in _RE_CJK.finditer(text):
+        dt = _mk(m.group(1), m.group(2), m.group(3))
+        if dt:
+            return dt
+    for m in _RE_YMD.finditer(text):
+        dt = _mk(m.group(1), m.group(2), m.group(3))
+        if dt:
+            return dt
+    for m in _RE_DMY.finditer(text):
+        dt = _mk(m.group(3), m.group(2), m.group(1))
+        if dt:
+            return dt
+    for m in _RE_EN_DM.finditer(text):
+        mon = _MONTHS.get(m.group(2).lower().strip("."))
+        if mon:
+            dt = _mk(m.group(3), mon, m.group(1))
+            if dt:
+                return dt
+    for m in _RE_EN_MD.finditer(text):
+        mon = _MONTHS.get(m.group(1).lower().strip("."))
+        if mon:
+            dt = _mk(m.group(3), mon, m.group(2))
+            if dt:
+                return dt
+    return None
+
+
+def parse_html_list(text, sel, base_url, jur="", lang="", limit=80, href_re=None):
+    """静态列表页 → 与 feed 同构的记录。锚文本太短、取不到日期的一律不收。
+
+    href_re：可选的正则，命中才收。属性子串过滤挡不住同一目录下的分类页
+    （meti 的 /english/press/ 下既有新闻也有 category_01.html），用正则可精确到日期型文件名。
+    """
+    out = []
+    if not text:
+        return out
+    rules = _sel_to_rules(sel)
+    if not rules:
+        return out
+    rx = None
+    if href_re:
+        try:
+            rx = re.compile(href_re)
+        except Exception:
+            rx = None
+    scan = _LinkScan()
+    try:
+        scan.feed(text)
+    except Exception:
+        return out
+    seen = set()
+    for a in scan.links:
+        href = (a["href"] or "").strip()
+        title = re.sub(r"\s+", " ", "".join(a["text"] or [])).strip()
+        if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+        if len(title) < 12:
+            continue
+        hit = False
+        for tag, attr, token in rules:
+            if tag != "a":
+                continue
+            if not attr or (token and token in (a["attrs"].get(attr) or "")):
+                hit = True
+                break
+        if not hit:
+            continue
+        link = urljoin(base_url, href)
+        if link.rstrip("/") == (base_url or "").rstrip("/") or link in seen:
+            continue
+        if rx is not None and not rx.search(link):
+            continue
+        dt = _date_from_url(link) or find_date(title) or find_date(scan.context(a))
+        if dt is None:
+            # 日期常写在标题外侧的另一列（右对齐日期栏），近处找不到就放宽一次
+            dt = find_date(scan.context(a, back=260, fwd=600))
+        if dt is None:
+            continue
+        if (dt - now_cst()).days > 2:
+            continue   # 列表里出现未来日期，说明抓到的是别的东西，宁可跳过
+        seen.add(link)
+        out.append({
+            "url": link,
+            "title": html.unescape(clean_title(title))[:300],
+            "seendate": dt.strftime("%Y%m%dT%H%M%SZ"),
+            "language": lang,
+            "sourcecountry": jur,
+            "domain": root_domain(link) or (jur or "").lower(),
+            "extra": "",
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _headers_for(src):
+    """个别政府站只放行浏览器 UA；源里写 ua: browser 时换掉研究用 UA。"""
+    ua = FEED_UA
+    if (src.get("ua") or "").lower() == "browser":
+        ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+              "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+    return {"User-Agent": ua, "Accept": FEED_ACCEPT, "Accept-Language": "en;q=0.9,*;q=0.5"}
+
+
 def fetch_source(sess, src, tries=2, verbose=False):
     """单个官方源。返回 (articles, err)。"""
     last = ""
+    timeout = int(src.get("timeout") or 20)
     for i in range(tries):
         try:
-            r = sess.get(src["url"], headers={"User-Agent": FEED_UA, "Accept": FEED_ACCEPT}, timeout=20)
+            r = sess.get(src["url"], headers=_headers_for(src), timeout=timeout)
             if r.status_code == 200:
+                if src.get("selector"):
+                    txt = _decode_body(r)
+                    arts = parse_html_list(txt, src["selector"], src["url"],
+                                           src.get("jur") or "", src.get("lang") or "",
+                                           href_re=src.get("href_re"))
+                    if not arts and not last:
+                        last = "选择器无命中"
+                    return arts, ""
                 return parse_feed_generic(r.content, src.get("jur") or "", src.get("lang") or ""), ""
             last = "HTTP %d" % r.status_code
             if r.status_code >= 500:
@@ -751,8 +1027,11 @@ def collect(rules, names, sample_dir=None, verbose=True):
         if src.get("mode") == "score" and keep:
             arts.extend(keep)
             report["ok"] += 1
-        elif err_i:
+        elif err_i and not src.get("soft"):
             report["fail"] += 1
+        elif err_i:
+            # 备用源（soft）：拉不到只记状态，不计入失败，免得「源正常 N/M」被一条外网墙拉下来
+            report.setdefault("soft_fail", []).append(src.get("jur"))
         time.sleep(1)
     report["official"] = status
 
