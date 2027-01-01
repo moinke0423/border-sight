@@ -93,6 +93,16 @@ COUNTRY_Q = ('"{name}" (tariff OR "export control" OR "export ban" OR sanctions 
              'OR "customs duty" OR "type approval" OR certification OR shipping OR freight OR electronics)')
 COUNTRIES_PER_ROUND = 60
 
+# 只问"今天"的补充查询：主题宽查询带 when:7d 时按相关度排，当天的稿子容易被更早的旧稿挤掉，
+# 再补几条 when:1d，把今天发生的 3C 合规事件专门抓一遍（2027-01-01 加）。
+TODAY_QUERIES = [
+    ("trade", '(tariff OR "import duty" OR "customs duty" OR "anti-dumping" OR "countervailing duty")'),
+    ("export", '("export control" OR "export ban" OR "entity list" OR "dual-use" OR "licensing requirement")'),
+    ("critical", '(gallium OR germanium OR "rare earth" OR graphite OR antimony OR "critical minerals")'),
+    ("legal", '("product recall" OR "product liability" OR "type approval" OR "conformity assessment" OR certification)'),
+    ("geo", '(sanctions OR embargo OR "export restriction" OR "import ban")'),
+]
+
 # 主流媒体白名单（按"媒体标识"而不是域名）：Google News RSS 的 <source> 只有媒体名、
 # 没有 url 属性，域名只能兜底成 news.google.com，按域名判会让多源与白名单全部失效。
 # 这类机构有编辑部与事实核查，单条报道可信度高于普通站点，给 0.8 权重
@@ -656,6 +666,21 @@ def collect(rules, names, sample_dir=None, verbose=True):
             report["fail"] += 1
         time.sleep(per_req)
 
+    # 第一段补：专问"今天"。带 when:7d 的宽查询按相关度排，当天稿子会被更早的旧稿挤下去，
+    # 这里再补几条 when:1d，确保"今天发生的 3C 合规事"有机会进库（而不是只能看到上周的稿子）。
+    for label, q in TODAY_QUERIES:
+        if time.time() - t0 > budget:
+            report["queries"].append({"label": "today:" + label, "q": q, "n": 0, "err": "时间预算耗尽"})
+            continue
+        got, err = fetch_rss(sess, q + " when:1d", verbose=verbose)
+        report["queries"].append({"label": "today:" + label, "q": q, "n": len(got), "err": err})
+        if got:
+            arts.extend(got)
+            report["ok"] += 1
+        else:
+            report["fail"] += 1
+        time.sleep(per_req)
+
     # 第二段：逐国轮转。每趟 60 个关境，一天四趟正好覆盖 190 关境一遍，
     # 小国的新闻不是"碰运气"，而是排到它就一定问一次。
     codes = sorted(names.keys())
@@ -961,6 +986,11 @@ def build(rules, names, raw_arts, today):
     prev_ev = {}
     for e0 in (prev.get("events") or []):
         if not e0.get("verified"):
+            continue
+        # 词库收紧后回扫历史事件：缩写型关键词（REACH/RoHS/WEEE）必须原样大写出现在标题里，
+        # 否则就是旧误判（"fear Nicaragua's reach"），直接清掉，别让它再挂 45 天参与打分。
+        _kws = [k for k in (e0.get("kw") or []) if str(k).lower() in ACRONYM_TRIGGERS]
+        if _kws and not any(str(k).upper() in (e0.get("title") or "") for k in _kws):
             continue
         prev_ev["%s|%s|%s" % (e0["family"], ",".join(e0.get("countries") or []) or "GLOBAL", e0["day"])] = e0
     merged = list(prev_ev.values())
