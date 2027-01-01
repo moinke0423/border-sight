@@ -37,6 +37,46 @@ def dump(p, obj):
     Path(p).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
+def _iso_dt(s):
+    """'2026-12-31T21:20:14+0800' → datetime；不合格式按 UTC 兜。"""
+    s = (s or "").strip()
+    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d"):
+        try:
+            dt = datetime.strptime(s, fmt)
+            return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        except Exception:
+            continue
+    return datetime.now(timezone.utc)
+
+
+def health_item(x, prev_health):
+    """单个源的健康条目。失败且没有当日原文时，回退到上一版已发布记录并标出陈旧小时数。"""
+    it = {
+        "id": x["id"],
+        "name": x["name"],
+        "url": x["url"],
+        "ok": x["ok"],
+        "http": x.get("http"),
+        "bytes": x["bytes"],
+        "sha256": x["sha256"],
+        "fetched_at": x["fetched_at"],
+        "stale_hours": x.get("stale_hours"),
+        "reused": x.get("reused"),
+        "note": x.get("note", ""),
+        "error": x.get("error", ""),
+    }
+    if not it["ok"] and it["stale_hours"] is None:
+        old = (prev_health or {}).get(x["id"])
+        if old and old.get("fetched_at"):
+            it["reused"] = True
+            it["bytes"] = old.get("bytes")
+            it["sha256"] = old.get("sha256")
+            it["fetched_at"] = old.get("fetched_at")
+            it["stale_hours"] = round((datetime.now(CST) - _iso_dt(old["fetched_at"])).total_seconds() / 3600.0, 1)
+            it["note"] = "沿用上次成功原文"
+    return it
+
+
 def hit_dim_map():
     """rule id -> 维度。命中明细里不存维度，首页的维度命中数在这里一次算好。"""
     m = {}
@@ -216,29 +256,28 @@ def main():
     })
 
     # 采集健康
+    # 云端新检出没有 raw 原文可回退，一个源 403 就会让页面出现「22 / 23 正常」。
+    # 这里用上一版已发布的 health.json 兜底：该源上一次成功的时间与字节照抄，
+    # stale_hours 按时差算出来，前端即按「沿用上次成功原文 · 陈旧 N 小时」的灰字口径显示。
+    prev_health = {}
+    try:
+        _old = load(DATA / "health.json") or {}
+        for _it in (_old.get("items") or []):
+            if _it.get("id") and (_it.get("ok") or _it.get("stale_hours") is not None):
+                prev_health[_it["id"]] = _it
+    except Exception:
+        prev_health = {}
+
+    def _item(x):
+        return health_item(x, prev_health)
+
     dump(DATA / "health.json", {
         "day": day,
         "checked_at": now,
         "total": fetch["total"],
         "ok": fetch["ok"],
         "fail": fetch["fail"],
-        "items": [
-            {
-                "id": x["id"],
-                "name": x["name"],
-                "url": x["url"],
-                "ok": x["ok"],
-                "http": x.get("http"),
-                "bytes": x["bytes"],
-                "sha256": x["sha256"],
-                "fetched_at": x["fetched_at"],
-                "stale_hours": x.get("stale_hours"),
-                "reused": x.get("reused"),
-                "note": x.get("note", ""),
-                "error": x.get("error", ""),
-            }
-            for x in fetch["items"]
-        ],
+        "items": [_item(x) for x in fetch["items"]],
     })
 
     # 首屏合并包：把首屏要用的几个小组件并成一个请求（前端取不到时仍可退回逐文件读取）
