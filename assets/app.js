@@ -14,6 +14,8 @@ const DKEYS = ["D1", "D2", "D3", "D4", "D5", "D6"];
 const DIM_HUE = { D1: "#F26050", D2: "#F0A030", D3: "#EFD04E", D4: "#40E0B0", D5: "#7CB8FF", D6: "#C9A6FF" };
 /* 数据与方法页顶部六张读数卡的配色：同样取 DIM_HUE，按行从左到右铺开，不另造一套色 */
 const READOUT_HUE = [DIM_HUE.D4, DIM_HUE.D5, DIM_HUE.D6, DIM_HUE.D3, DIM_HUE.D2, DIM_HUE.D1];
+/* 公式符号卡八枚：八色同样全部取自站内既有色（六维色板 + 综合分薄荷 + 标题金），不另造色 */
+const SYM_HUE = [DIM_HUE.D4, DIM_HUE.D5, DIM_HUE.D6, DIM_HUE.D2, DIM_HUE.D3, DIM_HUE.D1, "#7CFDE6", "#FFD173"];
 const PAGE = {
   overview: ["总览", "OVERVIEW"], map: ["地图", "WORLD MAP"], country: ["国别", "COUNTRY"],
   enterprise: ["企业", "ENTERPRISE"], time: ["法条日历", "RULE CALENDAR"], search: ["检索", "SEARCH"],
@@ -5043,8 +5045,8 @@ function renderMethodData() {
         '<div class="md2-syms">' + [["S<sub>d</sub>", "维度分", "维度分"], ["s<sub>i</sub>", "单条规则分值", "规则分值"],
           ["w<sub>d</sub>", "维度权重", "维度权重"], ["m<sub>c</sub>", "国家风险系数", "国家风险系数"],
           ["Δ<sub>d</sub>", "属性增量", "取不利档与 Δ"], ["clip", "截断至 0–100", "截断"],
-          ["E<sub>c</sub>", "综合分", "综合分"], ["H", "母国指数", "母国指数"]].map((x) =>
-          '<div class="md2-sym"><b>' + x[0] + '</b>' + gl(x[2], x[1]) + '</div>').join("") +
+          ["E<sub>c</sub>", "综合分", "综合分"], ["H", "母国指数", "母国指数"]].map((x, i) =>
+          '<div class="md2-sym" style="--kh:' + SYM_HUE[i % 8] + '"><b>' + x[0] + '</b>' + gl(x[2], x[1]) + '</div>').join("") +
         '</div></div>' +
 
       /* 次卡：左右各一 */
