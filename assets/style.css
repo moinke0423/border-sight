@@ -4047,7 +4047,7 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
 }
 #v-enterprise .at-r > label { grid-column: 1; grid-row: 1; }
 #v-enterprise .at-r > input, #v-enterprise .at-r > .at-seg, #v-enterprise .at-r > .at-tm { grid-column: 2; grid-row: 1; }
-#v-enterprise .at-r > u { grid-column: 2; grid-row: 2; font-size: 10px; line-height: 1.4; }
+#v-enterprise .at-r > u { grid-column: 2; grid-row: 2; font-size: 10px; line-height: 1.4; color: rgba(178, 210, 202, .9); }
 #v-enterprise .at-r label { font-size: 11.5px; line-height: 1.4; }
 #v-enterprise .at-in { max-width: 220px; }
 #v-enterprise .at-seg .pill { font-size: 10.5px; padding: 4px 10px; }

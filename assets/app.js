@@ -74,7 +74,7 @@ document.addEventListener("error", function (e) {
 const DATA_V = new Date().toISOString().slice(0, 13).replace(/[-T:]/g, "");
 /* 术语库单独带发布号：同一小时内改了术语文本，若只用小时戳，浏览器与 CDN 会继续给出旧副本。
    发布号随版本升级（与 index.html 的版本号一致），改一次术语即换一次地址。 */
-const GLOSS_V = "5.191";
+const GLOSS_V = "5.192";
 /* 合并包与逐日数据带北京日戳：GitHub Pages 对静态文件有缓存，
    不带戳时用户当天看到的仍是前一天的快照与健康卡。 */
 function dayStamp() {
@@ -2922,23 +2922,23 @@ function renderEnterprise() {
           '<div class="at-l">' +
             '<div class="at-r"><label for="atWh">' + gl("UN38.3", "电池容量（Wh）") + '</label>' +
               '<input type="number" class="at-in" id="atWh" min="0" max="2000" step="1" value="' + Number((E.attrs || {}).wh || 0) + '">' +
-              '<u>&gt;100Wh ' + gl("取不利档与 Δ", "取不利档") + ' ΔD4 +6</u></div>' +
+              '<u>电池容量超过 100Wh 时，按' + gl("取不利档与 Δ", "取不利档") + '规则计入，物流航运（D4）+6 分</u></div>' +
             '<div class="at-r"><label>' + gl("无线制式", "无线制式") + '</label><div class="at-seg" id="atWL">' +
               [["none", "无射频"], ["bt", "蓝牙单模"], ["dual", "蓝牙＋WiFi 双模"]].map((x) =>
                 '<span class="pill' + (((E.attrs || {}).wireless || "none") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
-              '</div><u>双模' + gl("取不利档与 Δ", "取不利档") + ' ΔD1 +3</u></div>' +
+              '</div><u>选用蓝牙＋WiFi 双模时，按' + gl("取不利档与 Δ", "取不利档") + '规则计入，贸易合规（D1）+3 分</u></div>' +
             '<div class="at-r"><label>' + gl("ECCN 编码", "含加密模块") + '</label><div class="at-seg" id="atCR">' +
               [["no", "否"], ["yes", "是（含加密算法）"]].map((x) =>
                 '<span class="pill' + (((E.attrs || {}).crypto || "no") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
-              '</div><u>是' + gl("取不利档与 Δ", "取不利档") + ' ΔD3 +6</u></div>' +
+              '</div><u>产品含加密算法时，按' + gl("取不利档与 Δ", "取不利档") + '规则计入，出口管制与两用物项（D3）+6 分</u></div>' +
             '<div class="at-r"><label for="atUS">' + gl("原产地规则", "美国原产技术占比") + '（%）</label>' +
               '<input type="number" class="at-in" id="atUS" min="0" max="100" step="1" value="' + Number((E.attrs || {}).usTech || 0) + '">' +
-              '<u>&gt;0% ' + gl("取不利档与 Δ", "取不利档") + ' ΔD3 +4</u></div>' +
+              '<u>美国原产技术占比大于 0% 时，按' + gl("取不利档与 Δ", "取不利档") + '规则计入，出口管制与两用物项（D3）+4 分</u></div>' +
             '<div class="at-r"><label>出口模式</label><div class="at-seg" id="atSH">' +              [["fob", "整柜 FOB"], ["ddp", "整柜 DDP"], ["mail", "小包直邮"]].map((x) =>
                 '<span class="pill' + (((E.attrs || {}).ship || "fob") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
-              '</div><u>小包直邮' + gl("取不利档与 Δ", "取不利档") + ' ΔD1 +4、ΔD4 +3 · 涉' + gl("最低限度", "最低限度（De Minimis）") + "</u></div>" +
+              '</div><u>选用小包直邮时，按' + gl("取不利档与 Δ", "取不利档") + '规则计入，贸易合规（D1）+4 分、物流航运（D4）+3 分，并涉及' + gl("最低限度", "最低限度免税额度") + "</u></div>" +
             '<div class="at-r at-r-tm"><label>' + gl("商标马德里体系", "目标国商标状态") + '</label><div class="at-tm" id="atTm"></div>' +
-              '<u>未注册 ' + gl("取不利档与 Δ", "取不利档") + ' ΔD5 +8，已注册有利档 ΔD5 −4，审查中记 0</u></div>' +
+              '<u>目标国商标未注册时，按' + gl("取不利档与 Δ", "取不利档") + '规则计入，合同与法务（D5）+8 分；已注册按有利档计 −4 分；审查中记 0 分</u></div>' +
           "</div>" +
         "</div></details>" +
 
