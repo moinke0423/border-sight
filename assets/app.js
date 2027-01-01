@@ -2612,9 +2612,9 @@ function glossHTML(t) {
     ? '<a class="glt-src" href="' + esc(t.src.url) + '" target="_blank" rel="noopener">' + esc(t.src.name) + " ↗</a>"
     : '<span class="glt-src">依据：' + esc((t.src && t.src.name) || "平台法条库") + "</span>";
   return '<div class="glt-h"><b>' + esc(t.k) + '</b><em>' + esc(t.en || "") + (t.dim ? " · " + esc(t.dim) : "") + "</em></div>" +
-    '<div class="glt-r"><u>是什么</u><p>' + esc(t.define) + "</p></div>" +
-    '<div class="glt-r"><u>为什么要紧</u><p>' + esc(t.why) + "</p></div>" +
-    '<div class="glt-r glt-eg"><u>举个例子</u><p>' + esc(t.eg) + "</p></div>" + src;
+    '<div class="glt-r"><u>概念</u><p>' + esc(t.define) + "</p></div>" +
+    '<div class="glt-r"><u>重要性</u><p>' + esc(t.why) + "</p></div>" +
+    '<div class="glt-r glt-eg"><u>示例</u><p>' + esc(t.eg) + "</p></div>" + src;
 }
 function showGloss(el) {
   if (!_glTip) return;
