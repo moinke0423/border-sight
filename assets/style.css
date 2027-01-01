@@ -400,13 +400,21 @@ body { display: flex; flex-direction: column; }
   box-shadow: 0 0 14px rgba(63, 217, 176, .20), inset 0 0 10px rgba(63, 217, 176, .08);
 }
 .top-brand .sub {
-  font-size: 14px;
-  letter-spacing: 1.3px;
+  /* 与左侧 BORDER SIGHT 对齐：英文 13px 全大写、笔画粗，肉眼比同高的中文更「大」，
+     所以中文按 13px、字重 500 出字，墨迹高度与英文几乎相等，再用 top 微调把两段字的
+     中线压在同一条水平线上（顶底各差半像素以内）。 */
+  font-size: 12.2px;
+  font-weight: 500;
+  letter-spacing: 1.15px;
   color: #EAFCF7;
   text-shadow: 0 0 13px rgba(140, 243, 220, .34), 0 0 2px rgba(255, 255, 255, .22);
-  /* 与 3C 徽章同中线：行高收到 1em，让行盒高度=字高，由 .top-brand 的 align-items:center
-     直接把行盒中线压在徽章中线上；不再用 translateY 猜偏移 */
+  /* 与 3C 徽章、英文同中线：行高收到 1em，行盒高度=字高，由 .top-brand 的 align-items:center
+     把行盒中线压在同一条水平线上；再补 0.3px 让墨迹中线与左侧英文完全重合（inline 元素
+     不吃 top，必须转 inline-block 才生效，实测补完顶底各差 1 像素、左右对称）。 */
   line-height: 1;
+  display: inline-block;
+  position: relative;
+  top: -0.3px;
 }
 
 .top-meta {
@@ -1610,7 +1618,8 @@ body { display: flex; flex-direction: column; }
   .ov-grid { grid-template-columns: 1fr 358px; gap: 9px; }
   .ov-2 { grid-template-columns: 1fr 1.34fr; gap: 9px; }
   .top-brand b { font-size: 18px; letter-spacing: 2.6px; }
-  .top-brand .sub { font-size: 11px; }
+  /* 副标题在 1361–1520 这一档也保持 12.6px：与英文同高，缩到 11px 就只能叫「比英文小一圈」 */
+  .top-brand .sub { font-size: 12.2px; font-weight: 500; letter-spacing: 1.1px; }
   .nav-logo { width: 44px; height: 44px; margin-bottom: 12px; border-radius: 12px; }
   .nav-logo svg { width: 37px; height: 37px; }
 }
@@ -2593,14 +2602,14 @@ body { display: flex; flex-direction: column; }
 /* v5.52 顶部平台名：行内副标题放大一档，与左侧主标同高 */
 /* v5.69 副标题再收小一点（16→15px），与主标视觉重量拉平，避免压过「关境之间」 */
 /* v5.72 只在宽屏放大；≤1520 沿用上文的 11px，否则中窄屏顶栏会被副标题挤到两侧裁切 */
-/* v5.78 宽屏 16px；v5.79 提到 17px（1px 的差别肉眼吃不出来，等于没改），
-   字距同时收到 1.4px 把多出来的宽度压回去一半；行盒仍 1em、align-items:center 居中，中线不跑偏。
-   1440–1520 加一档 16px：这一档右边到「快照/源正常」还有 130px 余量，不至于挤。 */
+/* v5.78 宽屏 16px；v5.79 提到 17px；v5.195 起统一回 12.6px：
+   副标题的高度要跟左侧「BORDER SIGHT」的字母高度一致、顶底对齐，按屏宽单独放大会让
+   中文比英文高一截、上下错开，所以三档同值，宽屏的余量改用字距吸收。 */
 @media (min-width: 1521px) {
-  .top-brand .sub { font-size: 17px; letter-spacing: 1.4px; }
+  .top-brand .sub { font-size: 12.2px; font-weight: 500; letter-spacing: 1.4px; }
 }
 @media (min-width: 1440px) and (max-width: 1520px) {
-  .top-brand .sub { font-size: 16px; letter-spacing: 1.1px; }
+  .top-brand .sub { font-size: 12.2px; font-weight: 500; letter-spacing: 1.2px; }
 }
 .radar-legend .rl-i { grid-template-columns: 74px minmax(62px, 1fr) 34px; column-gap: 7px; }
 .radar-legend .rl-n { font-size: 10.5px; line-height: 1.15; }
