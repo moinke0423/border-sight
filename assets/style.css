@@ -4570,6 +4570,26 @@ html, body { background-attachment: scroll; }
   border: 1px solid rgba(124, 253, 230, .15); background-image: linear-gradient(90deg, rgba(124, 253, 230, .07), rgba(124, 253, 230, .012)); }
 #v-methoddata .md2-f i { flex: 0 0 40px; font-style: normal; font-size: 9.5px; color: #7CFDE6; letter-spacing: .3px; }
 #v-methoddata .md2-f code { font-family: var(--mono); font-size: 10.5px; color: #EAFDF8; white-space: nowrap; overflow-x: auto; padding-bottom: 2px; }
+
+/* 主卡：全宽公式（页面第一重点） */
+#v-methoddata .md2-main { border-color: rgba(124, 253, 230, .26);
+  background-image: linear-gradient(180deg, rgba(124, 253, 230, .075), rgba(124, 253, 230, .012) 62%, rgba(0, 0, 0, 0)); }
+#v-methoddata .md2-eq { display: flex; flex-direction: column; gap: 9px; margin: 2px 0 13px; }
+#v-methoddata .md2-eq-r { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 14px;
+  padding: 14px 16px; border-radius: 12px; border: 1px solid rgba(124, 253, 230, .16);
+  background: rgba(6, 26, 23, .58); }
+#v-methoddata .md2-eq-t { font-size: 10.5px; color: #7CFDE6; letter-spacing: .4px; line-height: 1.5; }
+#v-methoddata .md2-eq-f { font-family: var(--mono); font-size: 16px; line-height: 1.7; color: #F2FFFB; letter-spacing: .2px;
+  overflow-x: auto; white-space: nowrap; }
+#v-methoddata .md2-eq-f sub { font-size: 9px; color: #9FF7E4; }
+#v-methoddata .md2-syms { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+#v-methoddata .md2-sym { display: flex; align-items: center; gap: 7px; padding: 6px 9px; border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, .055); background: rgba(255, 255, 255, .018); }
+#v-methoddata .md2-sym b { font-family: var(--mono); font-size: 12px; color: #9FF7E4; min-width: 30px; }
+#v-methoddata .md2-sym b sub { font-size: 8.5px; color: #7CFDE6; }
+#v-methoddata .md2-sym .gl { font-size: 10px; white-space: nowrap; }
+#v-methoddata .md2-n2 { margin-top: 9px; font-size: 9.5px; color: rgba(160, 195, 188, .7); }
+
 #v-methoddata .md2-tips { display: flex; flex-direction: column; gap: 0; margin-top: 4px; }
 #v-methoddata .md2-tip { display: flex; flex-direction: column; gap: 1px; padding: 7px 0 7px 9px; border-left: 2px solid rgba(124, 253, 230, .3); }
 #v-methoddata .md2-tip + .md2-tip { border-top: 1px solid rgba(255, 255, 255, .04); }
@@ -4578,7 +4598,7 @@ html, body { background-attachment: scroll; }
 
 /* 六维权重 + 边界 */
 #v-methoddata .md2-dims { display: flex; flex-direction: column; gap: 3px; }
-#v-methoddata .md2-dim { display: grid; grid-template-columns: 26px 1fr 96px 30px; align-items: center; gap: 8px; padding: 3px 0; }
+#v-methoddata .md2-dim { display: grid; grid-template-columns: 26px 206px minmax(0, 1fr) 34px; align-items: center; gap: 10px; padding: 3px 0; }
 #v-methoddata .md2-dim-k { font-family: var(--mono); font-size: 10px; color: #7CFDE6; }
 #v-methoddata .md2-dim-n { font-size: 10.5px; color: #DDF4EE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #v-methoddata .md2-dim-b { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .05); overflow: hidden; }
@@ -4685,7 +4705,8 @@ html, body { background-attachment: scroll; }
 #v-methoddata .ev-tb td:nth-child(3) { white-space: nowrap; }
 #v-methoddata .ev-tb td:nth-child(4) { white-space: nowrap; }
 #v-methoddata .ev-ad .hs-cell { max-width: 170px; }
-#v-methoddata .ev-ad td:nth-child(4), #v-methoddata .ev-ad td:nth-child(5) { white-space: nowrap; }
+#v-methoddata .ev-ad td:nth-child(4) { white-space: nowrap; }
+#v-methoddata .ev-ad th:nth-child(5), #v-methoddata .ev-ad td:nth-child(5) { width: 112px; white-space: normal; line-height: 1.45; }
 /* 关税表补「依据」列，填满右侧空白 */
 #v-methoddata .ev-tf td:nth-child(1) { width: 78px; white-space: nowrap; }
 #v-methoddata .ev-tf td:nth-child(2) { width: 116px; white-space: nowrap; }

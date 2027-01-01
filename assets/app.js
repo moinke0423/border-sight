@@ -74,7 +74,7 @@ document.addEventListener("error", function (e) {
 const DATA_V = new Date().toISOString().slice(0, 13).replace(/[-T:]/g, "");
 /* 术语库单独带发布号：同一小时内改了术语文本，若只用小时戳，浏览器与 CDN 会继续给出旧副本。
    发布号随版本升级（与 index.html 的版本号一致），改一次术语即换一次地址。 */
-const GLOSS_V = "5.189";
+const GLOSS_V = "5.191";
 /* 合并包与逐日数据带北京日戳：GitHub Pages 对静态文件有缓存，
    不带戳时用户当天看到的仍是前一天的快照与健康卡。 */
 function dayStamp() {
@@ -2621,7 +2621,7 @@ function glossHTML(t) {
   /* 判定型词条：概念 → 管辖范围 → 命中条件 → 命中示例 → 不命中示例；其余词条保持概念 / 重要性 / 示例 */
   return '<div class="glt-h"><b>' + esc(t.k) + '</b><em>' + esc(t.en || "") + (t.dim ? " · " + esc(t.dim) : "") + "</em></div>" +
     row("概念", t.define) +
-    row("管辖范围", t.scope) +
+    row("适用范围", t.scope) +
     row("命中条件", t.judge) +
     row("命中示例", t.hit, "glt-hit") +
     row("不命中示例", t.miss, "glt-miss") +
@@ -4951,12 +4951,12 @@ function renderMethodData() {
     '<div class="md2-hero"><div class="md2-hero-l">' +
       '<div class="eh-k">METHOD &amp; DATA · 数据与方法</div>' +
       '<h2 class="eh-t">评分口径与数据来源</h2>' +
-      '<p class="eh-p">本页说明两项内容：六个维度如何合成为一个国家或地区的综合分；每条规则与观测分别取自哪个官方源、并写入每日快照。' +
-        '每个数字均可在下方表格中逐条回查。</p>' +
+      '<p class="eh-p">本页说明综合分的合成方式与各项数据的官方来源' +
+        '，全部口径均可逐条回查，专业名词悬停即显示释义。</p>' +
     '</div><div class="md2-kpis">' + [
-      [String(rules.length), "条元规则", "手工 " + rules.filter((r) => !r.auto).length + " · 自动 " + rules.filter((r) => r.auto).length],
+      [String(rules.length), gl("元规则", "条元规则"), "手工 " + rules.filter((r) => !r.auto).length + " · 自动 " + rules.filter((r) => r.auto).length],
       [String(jurN), "个法域", nCty + " 个国家或地区"],
-      [String(ind.length), "项二级指标", "分属六维"],
+      [String(ind.length), gl("二级指标", "项二级指标"), "分属六维"],
       [okN + "/" + hItems.length, "日更源正常", esc((S.health || {}).checked_at || "").slice(5, 16).replace("T", " ")],
       [String(evN), "条税号级证据", "6 组措施 · 逐条附原文"],
       ["v" + (meta.rule_version || "—"), "规则版本", "快照 " + esc(meta.snapshot || "—")]
@@ -4965,46 +4965,59 @@ function renderMethodData() {
 
     '<div class="md2-anchor">' + anchors.map((a) =>
       '<span class="md2-anchor-i" data-to="' + a[0] + '"><i>' + a[1] + '</i>' + a[2] + '</span>').join("") +
-      '<span class="sp"></span><span class="md2-anchor-n">三张长表（24 指标 / ' + rules.length + ' 规则 / ' + nCty + ' 覆盖）均为滚动分片加载</span></div>' +
+      '<span class="sp"></span><span class="md2-anchor-n">三张长表（24 指标 / ' + rules.length + ' 规则 / ' + nCty +
+      ' 覆盖）均为' + gl("滚动分片加载", "滚动分片加载") + '</span></div>' +
 
     /* ── 01 评分主干 ── */
     '<section class="md2-sec" id="md-m1"><div class="md-h"><span class="md-n">01</span>' +
       '<div><b>评分主干</b><i>AGGREGATION</i></div>' +
       '<u>维度合成 → 权重加权 → 母国叠加</u></div>' +
-      '<div class="md2-row">' +
-        '<div class="card"><div class="card-h"><b>两步合成</b><span>FORMULA</span><span class="sp"></span>' +
-          '<span class="nh">每维先合成，再按权重求和</span></div>' +
-          '<div class="md2-f"><i>维度分</i><code>S_d = max(s_i) + 0.30 × (100 − max(s_i)) × (1 − ∏(1 − s_i/100))</code></div>' +
-          '<div class="md2-f"><i>综合分</i><code>E_c = Σ w_d · clip( m_d,c × ( S_d,c + Δ_d ), 0, 100 )</code></div>' +
-          '<div class="md2-tips">' + [
-            ["同维多条取最高定底", "其余项按剩余空间三成抬升：满分不被稀释，并列也不会直接顶到 100。"],
-            ["缺维不出分", "某维既无规则命中也无指标观测时留空，进待精算清单，不补零不推估。"],
-            ["六维只算目的地", "中国出口侧 13 条（出口管制、两用物项、数据出境等）独立成母国指数 " +
-              num((S.snap.index || {}).home_index) + "，按 15% 混合进综合分；中国本身不叠加。"]
-          ].map((t) => '<div class="md2-tip"><b>' + t[0] + '</b><span>' + t[1] + '</span></div>').join("") + '</div></div>' +
-        '<div class="card"><div class="card-h"><b>六维权重</b><span>WEIGHTS</span><span class="sp"></span>' +
+
+      /* 主卡：全宽公式，页面最重要的一块 */
+      '<div class="card md2-main"><div class="card-h"><b>综合分算法</b><span>SCORING FORMULA</span><span class="sp"></span>' +
+        '<span class="nh">两级合成：先算六维，再按权重加权</span></div>' +
+        '<div class="md2-eq">' +
+          '<div class="md2-eq-r"><span class="md2-eq-t">第一步 · 维度分</span>' +
+            '<div class="md2-eq-f">S<sub>d</sub> = max(s<sub>i</sub>) + 0.30 × (100 − max(s<sub>i</sub>)) × (1 − ∏(1 − s<sub>i</sub> / 100))</div></div>' +
+          '<div class="md2-eq-r"><span class="md2-eq-t">第二步 · 综合分</span>' +
+            '<div class="md2-eq-f">E<sub>c</sub> = Σ w<sub>d</sub> · clip( m<sub>c</sub> × (S<sub>d,c</sub> + Δ<sub>d</sub>), 0, 100 )</div></div>' +
+        '</div>' +
+        '<div class="md2-syms">' + [["S<sub>d</sub>", "维度分", "维度分"], ["s<sub>i</sub>", "单条规则分值", "规则分值"],
+          ["w<sub>d</sub>", "维度权重", "维度权重"], ["m<sub>c</sub>", "国家风险系数", "国家风险系数"],
+          ["Δ<sub>d</sub>", "属性增量", "取不利档与 Δ"], ["clip", "截断至 0–100", "截断"],
+          ["E<sub>c</sub>", "综合分", "综合分"], ["H", "母国指数", "母国指数"]].map((x) =>
+          '<div class="md2-sym"><b>' + x[0] + '</b>' + gl(x[2], x[1]) + '</div>').join("") +
+        '</div></div>' +
+
+      /* 次卡：左右各一 */
+      '<div class="md2-row" style="margin-top:12px">' +
+        '<div class="card"><div class="card-h"><b>' + gl("维度权重", "六维权重") + '</b><span>WEIGHTS</span><span class="sp"></span>' +
           '<span class="nh">合计 1.00</span></div>' +
           '<div class="md2-dims">' + DKEYS.map((k) => {
             const w = (S.cfg.weights[k] || 0);
             const maxW = Math.max.apply(null, DKEYS.map((d) => S.cfg.weights[d] || 0));
             return '<div class="md2-dim"><span class="md2-dim-k">' + k + '</span>' +
-              '<span class="md2-dim-n">' + DIM[k].n + '</span>' +
+              '<span class="md2-dim-n">' + gl(k + " " + DIM[k].n, DIM[k].n) + '</span>' +
               '<span class="md2-dim-b"><i style="width:' + (w / maxW * 100).toFixed(0) + '%"></i></span>' +
               '<b>' + w.toFixed(2) + '</b></div>';
           }).join("") + '</div>' +
-          '<div class="md2-bound">' + [["D1", "进口关税、原产地、准入认证", "出口许可归 D3"],
-            ["D2", "制裁清单、设备禁令、外资审查", "税率归 D1"],
-            ["D3", "出口管制、两用物项、再出口", "进口准入归 D2"],
-            ["D4", "危险品运输、航线与附加费", "关税与许可分归 D1/D3"],
-            ["D5", "合同仲裁、知识产权边境", "罚款按义务归维"],
-            ["D6", "结算、预提税、投资准入", "关税归 D1"]].map((r) =>
-            '<div class="md2-bound-r"><b>' + r[0] + '</b><span>' + esc(r[1]) + '</span><u>' + esc(r[2]) + '</u></div>').join("") +
-          '</div></div>' +
+          '<div class="note md2-n2">六维的构成与边界见上方主卡符号表；每个维名悬停可看该维计入与不计入的项目。</div></div>' +
+        '<div class="card"><div class="card-h"><b>三条聚合规则</b><span>RULES</span><span class="sp"></span>' +
+          '<span class="nh">决定维度分怎么合</span></div>' +
+          '<div class="md2-tips">' + [
+            ["同维多条取最高定底", "该维取最高分作底，其余分值按剩余空间的三成叠加；最高分不被平均稀释，并列多条也不会直接顶到 100。"],
+            ["缺维不出分", "某维既无规则命中、也无指标观测时留空，进入待精算清单，不以零分替代。"],
+            ["母国指数单独混合", "出口侧 13 条规则（出口管制、两用物项、数据出境等）独立合成母国指数 " +
+              num((S.snap.index || {}).home_index) + "，按 15% 混合进综合分；中国本身不叠加该项目。"]
+          ].map((t) => '<div class="md2-tip"><b>' + t[0] + '</b><span>' + esc(t[1]) + '</span></div>').join("") + '</div></div>' +
       '</div>' +
-      '<div class="card" style="margin-top:11px"><div class="card-h"><b>二十四项二级指标</b><span>INDICATORS</span><span class="sp"></span>' +
+
+      '<div class="card" style="margin-top:11px"><div class="card-h"><b>' + gl("二级指标", "二十四项二级指标") +
+        '</b><span>INDICATORS</span><span class="sp"></span>' +
         '<span class="nh">' + ind.length + ' 项 · 六维各落其位</span></div>' +
-        '<table class="tb ind1"><thead><tr><th>编号</th><th>指标</th><th>维</th><th>切点</th><th>来源与口径</th></tr></thead>' +
-        '<tbody id="mdIndBody"></tbody></table></div>' +
+        '<div class="scroll-y" style="max-height:330px"><table class="tb ind1"><thead><tr><th>编号</th><th>指标</th><th>维</th>' +
+        '<th>' + gl("口径切点", "切点") + '</th><th>来源与口径</th></tr></thead>' +
+        '<tbody id="mdIndBody"></tbody></table></div></div>' +
     '</section>' +
 
     /* ── 02 分值分档 ── */
@@ -5012,7 +5025,7 @@ function renderMethodData() {
       '<div><b>分值分档</b><i>SEVERITY &amp; BANDS</i></div>' +
       '<u>0–100 是风险强度，不是概率，也不是扣分</u></div>' +
       '<div class="md2-row">' +
-        '<div class="card"><div class="card-h"><b>规则分值五段</b><span>SEVERITY</span><span class="sp"></span>' +
+        '<div class="card"><div class="card-h"><b>' + gl("规则分值", "规则分值五段") + '</b><span>SEVERITY</span><span class="sp"></span>' +
           '<span class="nh">按后果硬度、触发确定性、补救成本判</span></div>' +
           '<div class="md2-sev">' + [
             ["90–100", "禁止性后果", "清单点名、类别禁令", "#FF6B7A"],
@@ -5040,7 +5053,7 @@ function renderMethodData() {
               '</div><div class="md2-sevbar-l"><span>' + tot + ' 条规则落位</span>' +
               cs.map((n, k) => '<u style="--sc:' + col[k] + '">' + lab[k] + ' <b>' + n + '</b></u>').join("") + '</div></div>';
           })() + '</div>' +
-        '<div class="card"><div class="card-h"><b>综合分五档</b><span>BANDS</span><span class="sp"></span>' +
+        '<div class="card"><div class="card-h"><b>' + gl("综合分分档", "综合分五档") + '</b><span>BANDS</span><span class="sp"></span>' +
           '<span class="nh">按当期 ' + nCty + ' 国分位 15 / 35 / 65 / 85 切</span></div>' +
           (function () {
             const q = cutList();
@@ -5066,14 +5079,15 @@ function renderMethodData() {
       '<div><b>数据源与覆盖</b><i>SOURCES &amp; COVERAGE</i></div>' +
       '<u>每日采集内容、覆盖范围与快照写入方式</u></div>' +
       '<div class="md2-k4">' + [
-        [okN + "/" + hItems.length, "自动源正常", "逐条核对 HTTP"],
-        [(ct.eping_members || 0), "有 WTO 通报源", "TBT / SPS 逐日"],
+        [okN + "/" + hItems.length, gl("源健康", "自动源正常"), "逐条核对 HTTP"],
+        [(ct.eping_members || 0), "成员可查通报", gl("TBT / SPS 通报", "TBT / SPS 逐日")],
         [(ct.eping_new_30d != null ? ct.eping_new_30d : (ct.eping_new_7d || 0)), "近 30 日新通报", "已入证据或计分"],
         [nCty, "覆盖国家或地区", "A 层 81 · B 层 110"]
       ].map((x) => '<div class="md2-k4-i"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
       '</div>' +
       '<div class="card" style="margin-top:11px"><div class="card-h"><b>自动管道源</b><span>PIPELINE SOURCES</span><span class="sp"></span>' +
-        '<span class="nh">' + okN + " / " + hItems.length + " 正常 · " + esc((S.health || {}).checked_at || "").slice(5, 16).replace("T", " ") + '</span></div>' +
+        '<span class="nh">' + gl("源健康", "源健康") + " · " + okN + " / " + hItems.length + " 正常 · " +
+        esc((S.health || {}).checked_at || "").slice(5, 16).replace("T", " ") + '</span></div>' +
         '<div class="md2-srcg">' +
         hItems.map((it) => {
           const raw = String(it.name || "");
@@ -5100,7 +5114,7 @@ function renderMethodData() {
             '<div class="md2-step"><i>' + s[0] + '</i><b>' + s[1] + '</b><span>' + esc(s[2]) + '</span></div>').join("") +
           '</div></div>' +
         '<div class="card"><div class="card-h"><b>快照产物</b><span>FILES</span><span class="sp"></span>' +
-          '<span class="nh">7 个公开文件可直接下载</span></div>' +
+          '<span class="nh">' + gl("每日快照", "7 个公开文件") + ' 可直接下载核对</span></div>' +
           '<div class="md2-files">' + [["snapshot.json", "191 国六维分值与命中"],
             ["rules_meta.json", "元规则与原文链接"], ["indicators.json", "指标观测原始值"],
             ["products.json", "品类树 6 / 22 / 71"], ["scoring_config.json", "权重、切点、锚点"],
@@ -5111,7 +5125,8 @@ function renderMethodData() {
 
       '<div class="card" style="margin-top:11px"><div class="card-h"><b>采集覆盖 · 国家或地区日检对表</b><span>COVERAGE</span><span class="sp"></span>' +
         '<span class="nh">' + (ct.countries || nCty) + " 行 · 编排 " + esc((cov.generated_at || "").slice(0, 16).replace("T", " ")) + '</span></div>' +
-        '<div class="cov-wrap"><table class="tb"><thead><tr><th>国家或地区</th><th>法域</th><th>通报日检</th><th>本地法包</th><th>日更源</th><th>覆盖态</th></tr></thead><tbody id="mdCovBody"></tbody></table></div>' +
+        '<div class="cov-wrap"><table class="tb"><thead><tr><th>国家或地区</th><th>法域</th><th>' +
+        gl("TBT / SPS 通报", "通报日检") + '</th><th>本地法包</th><th>日更源</th><th>覆盖态</th></tr></thead><tbody id="mdCovBody"></tbody></table></div>' +
         '<div class="note" style="margin-top:8px">每个国家或地区每日核查同一事项：WTO 通报系统中该成员当日是否发布新的 TBT／SPS 通报，窗口回看 10 天、按编号去重；' +
           '通报按批次发布、分发日通常滞后三至四天，故计数取近 30 日口径。' +
           (ct.eping_members || 0) + ' 个成员可查到通报，其余非世贸组织成员或不在名单内，标注为「无此源」。</div></div>' +
@@ -5124,10 +5139,10 @@ function renderMethodData() {
           ["PwC 预提税速查", "F-03 · 117 国"], ["RCEP 附件三-A", "T-04 · 13 国"],
           ["USMCA GN 11(o)", "T-04 · 3 国"], ["PEM 附件二", "T-04 · 26 国"],
           ["FCC 涵盖清单", "四项设备规则"], ["包A 十四国准入", "D1 · 82 条"],
-          ["包E 六国 EPR", "D1 · 53 条"], ["包B 反倾销反补贴", "D1 · 17 行"],
-          ["包F 双用途清单", "D3 · 32 行"], ["包G 关税对照", "D1 · 15 行有值"],
+          ["包E 六国 EPR", "D1 · 53 条"], ["包B " + gl("反倾销与反补贴", "反倾销反补贴"), "D1 · 17 行"],
+          ["包F " + gl("两用物项", "双用途清单"), "D3 · 32 行"], ["包G 关税对照", "D1 · 15 行有值"],
           ["Natural Earth", "国界 · 公有领域"], ["UNCTADstat", "班轮连通性"]].map((x) =>
-          '<div class="md2-chip"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>').join("") +
+          '<div class="md2-chip"><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></div>').join("") +
         '</div>' +
         '<div class="note" style="margin-top:8px">World Bank / UNCTAD 按 CC BY 4.0 与使用条款署名；美国政府作品属公有领域；PwC 速查表只作事实引用、不转分发。' +
           '抓取原文存于本地 raw 目录，不随仓库发布。</div></div>' +
@@ -5135,9 +5150,8 @@ function renderMethodData() {
 
     /* ── 04 规则库 ── */
     '<section class="md2-sec" id="md-m4"><div class="md-h"><span class="md-n">04</span>' +
-      '<div><b>规则库</b><i>RULE BOOK</i></div>' +
-      '<u>' + rules.length + ' 条元规则 · 逐条可读依据与原文</u></div>' +
-      '<div class="card"><div class="card-h"><b>' + rules.length + ' 条元规则</b><span>RULE BOOK</span><span class="sp"></span>' +
+      '<div><b>规则库</b><i>RULE BOOK</i></div></div>' +
+      '<div class="card"><div class="card-h"><b>' + rules.length + ' 条' + gl("元规则", "元规则") + '</b><span>RULE BOOK</span><span class="sp"></span>' +
         '<span class="nh">' + jurTop.map((k) => jurZh(k) + " " + jurCnt[k]).join(" · ") + '</span></div>' +
         '<div class="md2-jurb">' + jurTop.map((k) => '<div class="md2-jur"><span>' + esc(jurZh(k)) + '</span>' +
           '<span class="md2-jur-b"><i style="width:' + (jurCnt[k] / maxJ * 100).toFixed(1) + '%"></i></span><b>' + jurCnt[k] + '</b></div>').join("") +
@@ -5151,9 +5165,8 @@ function renderMethodData() {
 
     /* ── 05 证据库 ── */
     '<section class="md2-sec" id="md-m5"><div class="md-h"><span class="md-n">05</span>' +
-      '<div><b>证据库</b><i>EVIDENCE</i></div>' +
-      '<u>' + evN + ' 条税号级 / 案件级 / 实体级证据，只作逐条引用</u></div>' +
-      '<div class="card"><div class="card-h"><b>税号级措施</b><span>MEASURES</span><span class="sp"></span>' +
+      '<div><b>证据库</b><i>EVIDENCE</i></div></div>' +
+      '<div class="card"><div class="card-h"><b>' + gl("税号级证据", "税号级措施") + '</b><span>MEASURES</span><span class="sp"></span>' +
         '<span class="nh">' + evN + ' 行 · 6 组措施</span></div>' +
         '<table class="tb ev-tb"><thead><tr><th>措施</th><th>规则</th><th>规模</th><th>税率</th><th>年份</th><th>原文</th></tr></thead><tbody>' +
         Object.keys(S.measures || {}).map((rid) => {
@@ -5200,7 +5213,7 @@ function renderMethodData() {
       esc(r.eping_state) + "</td><td class='mono'>" + (r.rules || "—") +
       "</td><td class='muted'>" + (r.daily.length ? r.daily.length + " 个" : "—") + "</td><td>" +
       (r.mode === "日更+法包" ? "<span class='hl'>日更+法包</span>" : r.mode === "仅法包" ? "<span class='muted'>仅法包</span>" :
-        r.mode === "仅日更" ? "<span class='muted'>仅日更</span>" : "<span class='muted'>空缺</span>") + "</td></tr>", { step: 30 });
+        r.mode === "仅日更" ? "<span class='muted'>仅日更</span>" : "<span class='muted'>空缺</span>") + "</td></tr>", { step: 30, scroller: ".cov-wrap" });
   }
 }
 
