@@ -1,6 +1,6 @@
 {
- "generated_at": "2027-01-02T03:12:18+0800",
- "count": 358,
+ "generated_at": "2027-01-02T05:28:24+0800",
+ "count": 360,
  "items": [
   {
    "day": "2026-12-27",
@@ -1292,13 +1292,6 @@
   },
   {
    "day": "2027-01-01",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27418",
-   "title": "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesione",
-   "reason": "no_dim:未检出六维证据"
-  },
-  {
-   "day": "2027-01-01",
    "src": "AU_FRL",
    "url": "https://www.legislation.gov.au/F2026L01775",
    "title": "Midwife Professional Indemnity (Commonwealth Contribution) Scheme Amendment (Second Midwives) Rules 2026",
@@ -1429,6 +1422,20 @@
    "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
    "title": "Import of Pets",
    "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2027-01-02",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-1.htm",
+   "title": "–– Müdahaleli Olmayan Araştırmaların Kurumsal Değerlendirme Etik Kurulları Yönetmeliği",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2027-01-02",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-2.pdf",
+   "title": "–– Mal ve Hizmet Tedarikinde Geç Ödemelerde Uygulanacak Temerrüt Faiz Oranı ve Alacağın Tahsili Masrafları İçin Talep Edilebilecek Asgari Giderim Tutarı Hakkında Tebliğ",
+   "reason": "empty_body:54"
   },
   {
    "day": "2027-01-02",
@@ -1730,6 +1737,13 @@
    "url": "https://publications.europa.eu/resource/celex/02024D1641-20261105",
    "title": "Council Implementing Decision (EU) 2024/1641 of 24 May 2024 authorising Romania to apply special measures derogating from Article 26(1), point (a), and Article 168 of Directive 2006/112/EC on the common system of value a",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2027-01-02",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27418",
+   "title": "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesione",
+   "reason": "no_dim:未检出六维证据"
   },
   {
    "day": "2027-01-02",
