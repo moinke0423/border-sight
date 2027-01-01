@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T16:34:23+0800",
+ "checked_at": "2027-01-01T20:52:04+0800",
  "window_days": 21,
  "sources": [
   {
@@ -53,7 +53,7 @@
    "url": "https://magyarkozlony.hu/feed",
    "mode": "index",
    "n": 80,
-   "n_window": 26,
+   "n_window": 24,
    "err": ""
   },
   {
@@ -89,7 +89,7 @@
    "url": "https://www.douane.gouv.fr/rss.xml",
    "mode": "index",
    "n": 10,
-   "n_window": 7,
+   "n_window": 6,
    "err": ""
   },
   {
@@ -115,8 +115,8 @@
    "org": "黑山政府",
    "url": "https://rss.gov.me",
    "mode": "index",
-   "n": 67,
-   "n_window": 67,
+   "n": 39,
+   "n_window": 39,
    "err": ""
   },
   {
@@ -153,7 +153,7 @@
    "mode": "index",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f11b2d21f40>, 'Connection to pravo.by timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f7b4543d970>, 'Connection to pravo.by timed out. (connect timeout=30)'))"
   },
   {
    "jur": "ZAF",
@@ -162,7 +162,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f11b2dae750>, 'Connection to gov.za timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f7b4547bdd0>, 'Connection to gov.za timed out. (connect timeout=30)'))"
   },
   {
    "jur": "NAM",
@@ -171,7 +171,187 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f11b2daf0e0>, 'Connection to parliament.na timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f7b4547ab10>, 'Connection to parliament.na timed out. (connect timeout=30)'))"
+  },
+  {
+   "jur": "ARM",
+   "org": "亚美尼亚政府 政府新闻",
+   "url": "https://gov.am/en/news-feed",
+   "mode": "score",
+   "n": 6,
+   "n_window": 5,
+   "err": ""
+  },
+  {
+   "jur": "BGR",
+   "org": "保加利亚政府 新闻发布",
+   "url": "https://www.gov.bg/bg/prestsentar/novini/",
+   "mode": "score",
+   "n": 12,
+   "n_window": 11,
+   "err": ""
+  },
+  {
+   "jur": "BEN",
+   "org": "贝宁政府 政府动态",
+   "url": "https://www.gouv.bj/actualites",
+   "mode": "score",
+   "n": 30,
+   "n_window": 30,
+   "err": ""
+  },
+  {
+   "jur": "BRA",
+   "org": "巴西联邦税务局 新闻",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias",
+   "mode": "score",
+   "n": 30,
+   "n_window": 30,
+   "err": ""
+  },
+  {
+   "jur": "CZE",
+   "org": "捷克财政部 新闻稿",
+   "url": "https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2026",
+   "mode": "score",
+   "n": 11,
+   "n_window": 11,
+   "err": ""
+  },
+  {
+   "jur": "EGY",
+   "org": "埃及中央银行 新闻与公告",
+   "url": "https://www.cbe.org.eg/en/news-publications/news/",
+   "mode": "score",
+   "n": 11,
+   "n_window": 3,
+   "err": ""
+  },
+  {
+   "jur": "IRL",
+   "org": "爱尔兰中央银行 新闻",
+   "url": "https://www.centralbank.ie/news/article",
+   "mode": "score",
+   "n": 20,
+   "n_window": 7,
+   "err": ""
+  },
+  {
+   "jur": "JPN",
+   "org": "日本经济产业省 英文新闻",
+   "url": "https://www.meti.go.jp/english/press/index.html",
+   "mode": "score",
+   "n": 80,
+   "n_window": 17,
+   "err": ""
+  },
+  {
+   "jur": "KAZ",
+   "org": "哈萨克斯坦贸易与一体化部 新闻",
+   "url": "https://www.gov.kz/org/mti/press/news?lang=en",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "NLD",
+   "org": "荷兰政府 Rijksoverheid 新闻",
+   "url": "https://www.rijksoverheid.nl/nieuws",
+   "mode": "score",
+   "n": 18,
+   "n_window": 18,
+   "err": ""
+  },
+  {
+   "jur": "NZL",
+   "org": "新西兰商业委员会 新闻与媒体",
+   "url": "https://www.comcom.govt.nz/news-and-media/news-and-events/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 6,
+   "err": ""
+  },
+  {
+   "jur": "SWE",
+   "org": "瑞典政府 新闻发布",
+   "url": "https://www.regeringen.se/pressmeddelanden/",
+   "mode": "score",
+   "n": 20,
+   "n_window": 20,
+   "err": ""
+  },
+  {
+   "jur": "SGP",
+   "org": "新加坡贸工部 新闻室",
+   "url": "https://www.meti.gov.sg/newsroom/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 5,
+   "err": ""
+  },
+  {
+   "jur": "SVN",
+   "org": "斯洛文尼亚金融管理局 新闻",
+   "url": "https://www.fu.gov.si/novice-stran/",
+   "mode": "score",
+   "n": 1,
+   "n_window": 1,
+   "err": ""
+  },
+  {
+   "jur": "TUR",
+   "org": "土耳其贸易部 新闻",
+   "url": "https://www.ticaret.gov.tr/haberler",
+   "mode": "score",
+   "n": 0,
+   "n_window": 0,
+   "err": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+  },
+  {
+   "jur": "URY",
+   "org": "乌拉圭经济财政部 新闻",
+   "url": "https://www.gub.uy/ministerio-economia-finanzas/comunicacion/noticias",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "VNM",
+   "org": "越南政府新闻网 经济频道 RSS",
+   "url": "https://baochinhphu.vn/kinh-te.rss",
+   "mode": "score",
+   "n": 50,
+   "n_window": 50,
+   "err": ""
+  },
+  {
+   "jur": "VUT",
+   "org": "瓦努阿图政府 新闻与媒体发布",
+   "url": "https://www.gov.vu/index.php/events/news",
+   "mode": "score",
+   "n": 6,
+   "n_window": 3,
+   "err": ""
+  },
+  {
+   "jur": "MLT",
+   "org": "马耳他立法数据库 RSS",
+   "url": "https://legislation.mt/RSS/",
+   "mode": "score",
+   "n": 48,
+   "n_window": 22,
+   "err": ""
+  },
+  {
+   "jur": "SUR",
+   "org": "苏里南政府 新闻 RSS",
+   "url": "https://www.gov.sr/feed/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
   }
  ]
 }
