@@ -3325,6 +3325,7 @@ function renderEnterprise() {
     E.tDate = v;
     if (E.tEnd < E.tDate) { E.tEnd = E.tDate; dpSet("dpEnd", E.tEnd); }
     dpSet("dpStart", v);
+    paintTimeHintBasic();
     $("#entTQuick").querySelectorAll(".pill").forEach((x) => x.classList.toggle("on", x === p));
     drawOutSoon();
     drawReportSoon();
@@ -3337,7 +3338,7 @@ function renderEnterprise() {
     if (!btn) return;
     btn.addEventListener("click", (ev) => {
       ev.stopPropagation();
-      openCal(btn, getIso(), (v) => { setIso(v); dpSet(hostId, v); drawOutSoon(); drawReportSoon(); });
+      openCal(btn, getIso(), (v) => { setIso(v); dpSet(hostId, v); paintTimeHintBasic(); drawOutSoon(); drawReportSoon(); });
     });
   };
   wireDP("dpStart", () => E.tDate, (v) => {
@@ -3345,6 +3346,22 @@ function renderEnterprise() {
     if (E.tEnd < E.tDate) { E.tEnd = E.tDate; dpSet("dpEnd", E.tEnd); }
   });
   wireDP("dpEnd", () => E.tEnd, (v) => { E.tEnd = v < E.tDate ? E.tDate : v; if (E.tEnd !== v) dpSet("dpEnd", E.tEnd); });
+
+  /* 还没选市场时，「窗口判定」先给出规则库在评估日的施行 / 待施行条数，不留空白格 */
+  function paintTimeHintBasic() {
+    const th = $("#entTimeHint");
+    if (!th || E.markets.length) return;
+    const all = (S.rules && S.rules.rules) || [];
+    const dcut = String(E.tDate || "").slice(0, 10);
+    let fut = 0, act = 0;
+    all.forEach((r) => {
+      const ef = String(r.effective_from || "").slice(0, 10);
+      if (ef && ef > dcut) fut += 1; else act += 1;
+    });
+    th.innerHTML = "规则库 " + all.length + " 条：至 " + esc(E.tDate) + " 已施行 <b>" + act + "</b> 条，待施行 <b>" + fut +
+      "</b> 条；选定出口国家或地区后，这里给出该窗口的命中与差值。";
+  }
+  paintTimeHintBasic();
 
   /* 页首快速读数：主市场评估日系数 */
   function paintQuick(c, dm, sc) {
