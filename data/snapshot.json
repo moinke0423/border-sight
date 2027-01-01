@@ -1,7 +1,7 @@
 {
  "meta": {
   "snapshot": "2027.01.01",
-  "generated_at": "2027-01-01T21:53:15+0800",
+  "generated_at": "2027-01-01T22:02:05+0800",
   "rule_version": "1.27",
   "days_of_pipeline": 12,
   "auto_rule_count": 150,
@@ -9,6 +9,11 @@
    "auto_ingest": 11,
    "fedreg_daily": 50,
    "eping_daily": 89
+  },
+  "rules": {
+   "total": 751,
+   "added_7d": 13,
+   "updated": "2027-01-01"
   },
   "news": {
    "events_total": 120,
