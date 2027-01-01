@@ -4562,12 +4562,39 @@ html, body { background-attachment: scroll; }
   border: 1px solid rgba(140, 243, 220, .20); box-shadow: 0 0 32px -12px rgba(63, 217, 176, .45), inset 0 1px 0 rgba(255, 255, 255, .05); }
 #v-methoddata .md2-hero .eh-t { font-size: 24px; margin-bottom: 9px; }
 #v-methoddata .md2-hero .eh-p { margin-bottom: 0; max-width: 600px; }
-#v-methoddata .md2-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 15px; }
-#v-methoddata .md2-kpi { padding: 9px 12px 10px; border-radius: 12px; border: 1px solid rgba(140, 243, 220, .14);
-  background-image: linear-gradient(168deg, rgba(9, 34, 33, .82), rgba(6, 18, 20, .72)); display: flex; flex-direction: column; gap: 1px; }
-#v-methoddata .md2-kpi b { font-family: var(--mono); font-size: 20px; line-height: 1.15; color: #9FF7E4; letter-spacing: -.4px; }
-#v-methoddata .md2-kpi span { font-size: 10px; color: #CDEDE6; }
-#v-methoddata .md2-kpi u { font-size: 9px; color: rgba(150, 190, 183, .72); text-decoration: none; }
+#v-methoddata .md2-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; margin-top: 15px; }
+/* v5.202 顶部六张读数卡：一卡一色（取 DIM_HUE），玻璃质感＝半透明层叠 + 顶部高光 + 同色微光 */
+#v-methoddata .md2-kpi { position: relative; isolation: isolate; overflow: hidden;
+  padding: 10px 13px 11px; border-radius: 13px; display: flex; flex-direction: column; gap: 1px;
+  --kh: #7CFDE6;
+  border: 1px solid color-mix(in srgb, var(--kh) 26%, rgba(255, 255, 255, .08));
+  background-image:
+    linear-gradient(112deg, transparent 30%, rgba(255, 255, 255, .055) 44%, rgba(255, 255, 255, .012) 52%, transparent 62%),
+    radial-gradient(132% 108% at 4% -22%, color-mix(in srgb, var(--kh) 36%, transparent), transparent 62%),
+    linear-gradient(166deg, color-mix(in srgb, var(--kh) 15%, rgba(11, 34, 34, .40)), rgba(7, 24, 26, .34) 56%, rgba(5, 16, 18, .46));
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 19%, transparent),
+    inset 0 -1px 0 color-mix(in srgb, var(--kh) 24%, transparent),
+    inset 0 -20px 26px -24px rgba(0, 0, 0, .95),
+    0 14px 28px -22px color-mix(in srgb, var(--kh) 62%, transparent);
+  backdrop-filter: blur(14px) saturate(134%);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+#v-methoddata .md2-kpi::before { content: ""; position: absolute; inset: 0 0 auto; height: 48%; z-index: -1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .15), rgba(255, 255, 255, 0)); opacity: .6; pointer-events: none; }
+#v-methoddata .md2-kpi::after { content: ""; position: absolute; right: -34px; bottom: -44px; width: 104px; height: 104px; z-index: -1;
+  border-radius: 50%; pointer-events: none; opacity: .45;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--kh) 34%, transparent), transparent); }
+#v-methoddata .md2-kpi:hover { transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--kh) 46%, rgba(255, 255, 255, .12));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 24%, transparent),
+    inset 0 -20px 26px -24px rgba(0, 0, 0, .95),
+    0 20px 34px -22px color-mix(in srgb, var(--kh) 78%, transparent); }
+#v-methoddata .md2-kpi b { font-family: var(--mono); font-size: 21px; line-height: 1.15; font-weight: 600; letter-spacing: -.2px;
+  color: color-mix(in srgb, var(--kh) 86%, #EAFBFF);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--kh) 44%, transparent); }
+#v-methoddata .md2-kpi span { font-size: 10px; color: #E8FAF6; letter-spacing: .2px; }
+#v-methoddata .md2-kpi u { font-size: 9px; text-decoration: none; color: color-mix(in srgb, var(--kh) 16%, rgba(198, 224, 218, .92)); }
 
 #v-methoddata .md2-anchor { display: flex; align-items: center; gap: 6px; margin-top: 11px; padding: 8px 11px; border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, .055); background: rgba(255, 255, 255, .018); }
@@ -4694,7 +4721,7 @@ html, body { background-attachment: scroll; }
 }
 @media (max-width: 1100px) {
   #v-methoddata .md2-hero { grid-template-columns: minmax(0, 1fr); }
-  #v-methoddata .md2-kpis { margin-top: 12px; }
+  #v-methoddata .md2-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; }
   #v-methoddata .md2-row { grid-template-columns: minmax(0, 1fr); }
   #v-methoddata .md2-k4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #v-methoddata .md2-anchor-n { display: none; }

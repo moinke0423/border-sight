@@ -12,6 +12,8 @@ const DIM = {
 const DKEYS = ["D1", "D2", "D3", "D4", "D5", "D6"];
 /* 六维固有色：与地图页那六颗胶囊同源，全站凡标注某个维度都取这里，别处不要再各写一份 */
 const DIM_HUE = { D1: "#F26050", D2: "#F0A030", D3: "#EFD04E", D4: "#40E0B0", D5: "#7CB8FF", D6: "#C9A6FF" };
+/* 数据与方法页顶部六张读数卡的配色：同样取 DIM_HUE，按行从左到右铺开，不另造一套色 */
+const READOUT_HUE = [DIM_HUE.D4, DIM_HUE.D5, DIM_HUE.D6, DIM_HUE.D3, DIM_HUE.D2, DIM_HUE.D1];
 const PAGE = {
   overview: ["总览", "OVERVIEW"], map: ["地图", "WORLD MAP"], country: ["国别", "COUNTRY"],
   enterprise: ["企业", "ENTERPRISE"], time: ["法条日历", "RULE CALENDAR"], search: ["检索", "SEARCH"],
@@ -5011,7 +5013,7 @@ function renderMethodData() {
       [okN + "/" + hItems.length, "日更源正常", esc((S.health || {}).checked_at || "").slice(5, 16).replace("T", " ")],
       [String(evN), "条税号级证据", "6 组措施 · 逐条附原文"],
       ["v" + (meta.rule_version || "—"), "规则版本", "快照 " + esc(meta.snapshot || "—")]
-    ].map((x) => '<div class="md2-kpi"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
+    ].map((x, i) => '<div class="md2-kpi" style="--kh:' + READOUT_HUE[i % 6] + '"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
     '</div></div>' +
 
     '<div class="md2-anchor">' + anchors.map((a) =>
