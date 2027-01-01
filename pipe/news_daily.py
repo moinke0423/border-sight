@@ -498,6 +498,9 @@ FEED_UA = "BorderSight/1.0 (+compliance research; 15547318461@163.com)"
 FEED_ACCEPT = "application/rss+xml, application/atom+xml, application/rdf+xml, application/xml, text/xml, */*"
 OFFICIAL_WINDOW_DAYS = 21     # 公报更新慢，21 天内的条目都算"最近"
 NEWS_MAX_AGE_DAYS = 7         # 新闻时效闸：发布超过 7 天的旧稿不进库（2027-01-01 加）
+# 缩写型关键词：必须原样大写出现才算命中。REACH 是欧盟化学品法规，但 reach 也是英文常用动词，
+# 2027-01-01 实测把 "fear Nicaragua's reach" 判成了化学品合规处罚并顶上首页。
+ACRONYM_TRIGGERS = {"reach", "rohs", "weee"}
 
 
 def _lname(tag):
@@ -782,8 +785,12 @@ def build(rules, names, raw_arts, today):
         if art["uid"] in seen_urls:
             dropped.append({"uid": art["uid"], "why": "已收录过", "title": art["title"][:60]})
             continue
-        low = (art["title"] + " " + urlparse(art["url"]).path.replace("/", " ").replace("-", " ")
-               + " " + art["extra"]).lower()
+        # Google News 的链接是加密串，路径里全是随机字母，拿去跟词库匹配会撞出假命中；
+        # 只有真实媒体域名才把路径当正文参匹配。
+        path_txt = ""
+        if "news.google.com" not in (art["domain"] or ""):
+            path_txt = urlparse(art["url"]).path.replace("/", " ").replace("-", " ")
+        low = (art["title"] + " " + path_txt + " " + art["extra"]).lower()
         if not industry_any(low, packs):
             dropped.append({"uid": art["uid"], "why": "G1 无产业共现", "title": art["title"][:60]})
             continue
@@ -792,6 +799,11 @@ def build(rules, names, raw_arts, today):
             dropped.append({"uid": art["uid"], "why": "G4 " + bad, "title": art["title"][:60]})
             continue
         fams = match_families(low, rules)
+        # 缩写型关键词的大小写闸：标题/摘要里必须出现全大写写法，避免 reach→REACH 之类的词义误判。
+        if fams:
+            _raw_txt = art["title"] + " " + art["extra"]
+            fams = [(f, tg) for f, tg in fams
+                    if tg.lower() not in ACRONYM_TRIGGERS or tg.upper() in _raw_txt]
         if not fams:
             dropped.append({"uid": art["uid"], "why": "无事件族命中", "title": art["title"][:60]})
             continue
