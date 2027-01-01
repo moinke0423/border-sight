@@ -3142,14 +3142,19 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
 .rep-wb { display: grid; grid-template-columns: 218px minmax(0, 1fr) 296px; gap: 11px; margin-top: 11px; align-items: start; }
 .rep-nav { position: sticky; top: 10px; }
 .rep-toc { display: grid; gap: 1px; max-height: 560px; overflow: auto; padding-right: 2px; }
-.rep-toc-i { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; align-items: baseline; padding: 6px 7px; border-radius: 8px; cursor: pointer; }
+.rep-toc-i { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 6px; align-items: baseline; padding: 6px 7px; border-radius: 8px; cursor: pointer; }
 .rep-toc-i:hover { background: rgba(255, 255, 255, .05); }
 .rep-toc-i.on { background: rgba(63, 217, 176, .12); }
-.rep-toc-i u { text-decoration: none; font-size: 9px; color: rgba(140, 243, 220, .7); font-family: var(--mono); }
-.rep-toc-i b { font-size: 11px; font-weight: 500; color: #CDEBE5; line-height: 1.4; }
+.rep-toc-i u { text-decoration: none; font-size: 12.5px; color: #8FE4CE; font-family: var(--mono); }
+.rep-toc-i b { font-size: 12.5px; font-weight: 500; color: #E8FBF6; line-height: 1.4; }
 .rep-toc-i.lv2 { padding-left: 18px; }
-.rep-toc-i.lv2 b { font-size: 10px; color: var(--mute); }
+/* 一级序号与一级标题同字号（12.5px）、同基线；二级同样成对同号（11.5px）。
+   原先序号 9px 对标题 13.5px，序号被压得像注脚；二级标题用的是 --mute 灰，深色底上几乎看不清。 */
 .rep-toc-i.lv0 b { color: #F2FFFC; }
+.rep-toc-i.lv1 u { font-size: 12.5px; font-weight: 700; color: #8FE4CE; }
+.rep-toc-i.lv1 b { font-size: 12.5px; font-weight: 600; color: #E8FBF6; }
+.rep-toc-i.lv2 u { font-size: 11.5px; font-weight: 600; color: #7FD5BE; }
+.rep-toc-i.lv2 b { font-size: 11.5px; font-weight: 500; color: #E4F7F1; }
 .rep-nav-f { margin-top: 9px; padding-top: 8px; border-top: 1px dashed rgba(255, 255, 255, .1); }
 .rep-nav-f b { font-size: 11px; color: #7DEFD0; display: block; }
 .rep-nav-f span { font-size: 9px; color: var(--mute); }
