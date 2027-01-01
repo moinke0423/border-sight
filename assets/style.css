@@ -4612,12 +4612,17 @@ html, body { background-attachment: scroll; }
 
 /* 六维权重 + 边界 */
 #v-methoddata .md2-dims { display: flex; flex-direction: column; gap: 3px; }
-#v-methoddata .md2-dim { display: grid; grid-template-columns: 26px 206px minmax(0, 1fr) 34px; align-items: center; gap: 10px; padding: 3px 0; }
-#v-methoddata .md2-dim-k { font-family: var(--mono); font-size: 10px; color: #7CFDE6; }
-#v-methoddata .md2-dim-n { font-size: 10.5px; color: #DDF4EE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#v-methoddata .md2-dim { display: grid; grid-template-columns: 26px 206px minmax(0, 1fr) 34px; align-items: center; gap: 10px; padding: 3px 0; --dc: #7CFDE6; }
+#v-methoddata .md2-dim-k { font-family: var(--mono); font-size: 10px; color: var(--dc); }
+#v-methoddata .md2-dim-n { font-size: 10.5px; color: var(--dc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 维名是可悬停的术语项（.gl 自带近白色），这里让它跟随该维固有色 */
+#v-methoddata .md2-dim-n .gl { color: inherit; border-bottom-color: color-mix(in srgb, var(--dc) 55%, transparent); }
+#v-methoddata .md2-dim-n .gl:hover { color: var(--dc); border-bottom-color: var(--dc); }
 #v-methoddata .md2-dim-b { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .05); overflow: hidden; }
-#v-methoddata .md2-dim-b i { display: block; height: 100%; border-radius: 3px; background-image: linear-gradient(90deg, rgba(124, 253, 230, .35), #7CFDE6); }
-#v-methoddata .md2-dim b { font-family: var(--mono); font-size: 10px; color: #9FF7E4; text-align: right; }
+#v-methoddata .md2-dim-b i { display: block; height: 100%; border-radius: 3px;
+  background-image: linear-gradient(90deg, color-mix(in srgb, var(--dc) 34%, transparent), var(--dc));
+  box-shadow: 0 0 8px -2px var(--dc); }
+#v-methoddata .md2-dim b { font-family: var(--mono); font-size: 10px; color: var(--dc); text-align: right; }
 #v-methoddata .md2-bound { margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .055); }
 #v-methoddata .md2-bound-r { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(0, 128px); gap: 8px; align-items: baseline; padding: 2.5px 0; }
 #v-methoddata .md2-bound-r b { font-family: var(--mono); font-size: 9.5px; color: #B7A8FF; }

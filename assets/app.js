@@ -10,6 +10,8 @@ const DIM = {
   D6: { n: "资本与结算", s: "资本结算", e: "CAPITAL", w: .18 },
 };
 const DKEYS = ["D1", "D2", "D3", "D4", "D5", "D6"];
+/* 六维固有色：与地图页那六颗胶囊同源，全站凡标注某个维度都取这里，别处不要再各写一份 */
+const DIM_HUE = { D1: "#F26050", D2: "#F0A030", D3: "#EFD04E", D4: "#40E0B0", D5: "#7CB8FF", D6: "#C9A6FF" };
 const PAGE = {
   overview: ["总览", "OVERVIEW"], map: ["地图", "WORLD MAP"], country: ["国别", "COUNTRY"],
   enterprise: ["企业", "ENTERPRISE"], time: ["法条日历", "RULE CALENDAR"], search: ["检索", "SEARCH"],
@@ -1889,8 +1891,7 @@ function mountEff() {
 }
 
 /* ── 地图页 ── */
-const PILL_COLOR = { score: "#7CFDE6", D1: "#F26050", D2: "#F0A030", D3: "#EFD04E",
-                     D4: "#40E0B0", D5: "#7CB8FF", D6: "#C9A6FF" };
+const PILL_COLOR = Object.assign({ score: "#7CFDE6" }, DIM_HUE);
 function renderMapPage() {
   const metrics = [["score", "综合"]].concat(DKEYS.map((k) => [k, k + " " + DIM[k].n]));
   const cardMap =
@@ -3543,7 +3544,7 @@ function renderEnterprise() {
     });
     /* 按维度分组成块：每块自带维度色徽标与条数，条目按分值由高到低排，分值收在右侧同一列，
        不再用「维 / 规则 / 分值」三列宽表把所有条目挤成一竖条、分值甩到最右 */
-    const DIMCOL = { D1: "#F26050", D2: "#F0A030", D3: "#EFD04E", D4: "#40E0B0", D5: "#7CB8FF", D6: "#C9A6FF" };
+    const DIMCOL = Object.assign({}, DIM_HUE);
     const allTb = '<div class="ed-b ed-b-all"><div class="ed-h"><b>该国家生效的全部规则</b>' +
         '<span>' + (c.hits || []).length + ' 条 · 不限本品类绑定</span><span class="sp"></span>' +
         '<span class="al-lg">分值越高，该国对该项义务的执法强度越大</span></div>' +
@@ -5028,7 +5029,9 @@ function renderMethodData() {
           '<div class="md2-dims">' + DKEYS.map((k) => {
             const w = (S.cfg.weights[k] || 0);
             const maxW = Math.max.apply(null, DKEYS.map((d) => S.cfg.weights[d] || 0));
-            return '<div class="md2-dim"><span class="md2-dim-k">' + k + '</span>' +
+            /* 六维各用地图页那六颗胶囊的固有色：D 码、汉字名、进度条、数值同一色，行行可辨 */
+            return '<div class="md2-dim" style="--dc:' + (DIM_HUE[k] || "#7CFDE6") + '">' +
+              '<span class="md2-dim-k">' + k + '</span>' +
               '<span class="md2-dim-n">' + gl(k + " " + DIM[k].n, DIM[k].n) + '</span>' +
               '<span class="md2-dim-b"><i style="width:' + (w / maxW * 100).toFixed(0) + '%"></i></span>' +
               '<b>' + w.toFixed(2) + '</b></div>';
@@ -5451,7 +5454,7 @@ document.addEventListener("DOMContentLoaded", boot);
    颜色只用在「数字」和「当前档位」上，其余一律走中性色，保证一眼能读出重点。 */
 (function () {
   var tip = null;
-  var DIMC = { D1: "#F26050", D2: "#F0A030", D3: "#EFD04E", D4: "#40E0B0", D5: "#7CB8FF", D6: "#C9A6FF" };
+  var DIMC = Object.assign({}, DIM_HUE);
   var STR = { 5: "7", 4: "5", 3: "3.5", 2: "2", 1: "1" };
 
   function num(x) { return x == null ? "—" : String(Math.round(x * 100) / 100); }
