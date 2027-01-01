@@ -1,7 +1,7 @@
 {
  "meta": {
   "snapshot": "2027.01.01",
-  "generated_at": "2027-01-01T21:26:59+0800",
+  "generated_at": "2027-01-01T21:45:01+0800",
   "rule_version": "1.27",
   "days_of_pipeline": 12,
   "auto_rule_count": 150,
@@ -11,8 +11,9 @@
    "eping_daily": 89
   },
   "news": {
-   "events_total": 124,
+   "events_total": 120,
    "events_today": 10,
+   "events_7d": 0,
    "countries_moved": 191,
    "sources": 2
   }

@@ -1,7 +1,7 @@
 {
  "meta": {
   "day": "2027.01.01",
-  "generated_at": "2027-01-01T21:17:24+0800",
+  "generated_at": "2027-01-01T21:39:01+0800",
   "mode": "google_rss",
   "rules_version": "1.0",
   "scoring": {
@@ -27,15 +27,15 @@
     "history_recap": 0.3
    }
   },
-  "queries_ok": 98,
-  "queries_fail": 4,
+  "queries_ok": 97,
+  "queries_fail": 5,
   "stale": false,
   "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"
  },
  "stats": {
-  "raw": 3718,
+  "raw": 3711,
   "kept": 2,
-  "dropped": 3711,
+  "dropped": 3705,
   "clusters": 2,
   "verified": 124,
   "observe": 2,
@@ -39029,51 +39029,52 @@
  "observe": [
   {
    "day": "2027.01.01",
-   "family": "D1-09",
-   "family_name": "海关稽查与补税处罚",
-   "dim": "D1",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
    "direction": 1,
-   "strength": 3,
+   "strength": 5,
    "event_type": "shock",
-   "points": 0.0,
+   "points": 7.0,
    "decay": 1.0,
-   "weight": 0.0,
+   "weight": 1.0,
    "tone_w": 1.0,
    "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
+   "gate": "同事件冷却（5 天内已计过）",
    "verified": false,
-   "n_domains": 1,
+   "n_domains": 2,
    "n_countries": 1,
    "domains": [
-    "tradingview"
+    "gulf news",
+    "wion"
    ],
    "source_countries": [
     "US"
    ],
    "countries": [],
-   "title": "Voltas Receives Customs Duty Demand Of 11.8 Million Rupees And Penalty Of 11.8 Million Rupees",
-   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNQWhjbFlYMGVHTGVyOGJqa2JYNE03Nmo5UkEyeXNqZ1daZU42dVhHNFRnaTc2OWs3dVFNS3BSay1BUnY0OWV3dkt0ZHBWYnQ0aGpaYzBoRWszZUx0T3BzMno5ZHpjazkyZDdrUmVZeDFkWWZnLWNuU3dzXzE4OEc0RmF6SnhaOXRXcmRqVlB0QXFsTTFrTC03ck5MdW1xS1ZjVWQ2Y3pyTXpsMDM4Sy1ZRDBIQTYzLU9DZC1aYktWRC1zM291REM3R1pTYkswc2ExclN6YmpsbVVHTHdERVhHZHJuVENPY0Y0RzVIVFVlV1B3ZEZ6ZlE?oc=5",
-   "domain": "tradingview",
+   "title": "Strait of Hormuz shipping traffic remains 75% below pre-conflict levels",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOS19yUFJGZVdmY2xnUEFSTXZhbWdURVo0UzluWU5mS2MzVTZfWmFhX2Nud014RWZpcmVMa0ZMWjhOZmRHMDl4NzQ5dlVHTTlUQ1kxN29GX3NLUkx3WXc2VUV5cFZaN0o3ci1hMm9TX21JcTEtX2NtenVlT0xabE5zLWhyZWtSUVBMMHIteld0SEdXblFKMjNfMG1hb1VhTHdQQ2ItT01SQkhuZ3c2anlFMDg5OEjSAccBQVVfeXFMTTFwQnczNmx4LXNlTFBOVXdrb0kwT2pwVVJXeVBqRE5QdHp4UkNUMkwweGlTWXdVMko1NmZ3MVAzaFViRUM0eFd3YlRSSTh2cXdld212ODJqdENqdk1vUFZpMDVjV3U1RVA4WkNGWmphU2dZZ2pEbkwzQUlvZXhwNXlQdjRzMUdyWTE3aHVjamJEYzZtRGFYUC1yWl9oYUdRMERQX3o5Ym5KM3NzQUFwRVM5SnlZZmljOGRjNlctS284SmR4R2lDMA?oc=5",
+   "domain": "gulf news",
    "lang": "en",
    "n_articles": 1,
    "links": [
     {
-     "title": "Voltas Receives Customs Duty Demand Of 11.8 Million Rupees And Penalty Of 11.8 Million Rupees",
-     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNQWhjbFlYMGVHTGVyOGJqa2JYNE03Nmo5UkEyeXNqZ1daZU42dVhHNFRnaTc2OWs3dVFNS3BSay1BUnY0OWV3dkt0ZHBWYnQ0aGpaYzBoRWszZUx0T3BzMno5ZHpjazkyZDdrUmVZeDFkWWZnLWNuU3dzXzE4OEc0RmF6SnhaOXRXcmRqVlB0QXFsTTFrTC03ck5MdW1xS1ZjVWQ2Y3pyTXpsMDM4Sy1ZRDBIQTYzLU9DZC1aYktWRC1zM291REM3R1pTYkswc2ExclN6YmpsbVVHTHdERVhHZHJuVENPY0Y0RzVIVFVlV1B3ZEZ6ZlE?oc=5",
-     "domain": "tradingview"
+     "title": "Strait of Hormuz shipping traffic remains 75% below pre-conflict levels",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOS19yUFJGZVdmY2xnUEFSTXZhbWdURVo0UzluWU5mS2MzVTZfWmFhX2Nud014RWZpcmVMa0ZMWjhOZmRHMDl4NzQ5dlVHTTlUQ1kxN29GX3NLUkx3WXc2VUV5cFZaN0o3ci1hMm9TX21JcTEtX2NtenVlT0xabE5zLWhyZWtSUVBMMHIteld0SEdXblFKMjNfMG1hb1VhTHdQQ2ItT01SQkhuZ3c2anlFMDg5OEjSAccBQVVfeXFMTTFwQnczNmx4LXNlTFBOVXdrb0kwT2pwVVJXeVBqRE5QdHp4UkNUMkwweGlTWXdVMko1NmZ3MVAzaFViRUM0eFd3YlRSSTh2cXdld212ODJqdENqdk1vUFZpMDVjV3U1RVA4WkNGWmphU2dZZ2pEbkwzQUlvZXhwNXlQdjRzMUdyWTE3aHVjamJEYzZtRGFYUC1yWl9oYUdRMERQX3o5Ym5KM3NzQUFwRVM5SnlZZmljOGRjNlctS284SmR4R2lDMA?oc=5",
+     "domain": "gulf news"
     }
    ],
    "tags": [
-    "海关稽查与补税处罚",
-    "D1"
+    "航道受阻与封锁",
+    "D4"
    ],
    "kw": [
-    "penalty"
+    "strait of hormuz"
    ],
    "note": ""
   },
   {
-   "day": "2027.01.01",
+   "day": "2026.12.31",
    "family": "D1-01",
    "family_name": "加征关税与附加税",
    "dim": "D1",
@@ -39090,25 +39091,24 @@
    "n_domains": 1,
    "n_countries": 1,
    "domains": [
-    "washington post"
+    "modern ghana"
    ],
    "source_countries": [
     "US"
    ],
    "countries": [
-    "IRN",
-    "USA"
+    "GHA"
    ],
-   "title": "Markets volatile at year’s end with new tariffs, fears of U.S. strikes on Iran",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdVlPRGN4QnJnS1Z6TDRNa005VVQ5X0xSX2RfZmN3Snc5dHJWdnA0blBqTWgxMWZwbVU1NXlpaUVoWms0cHRiYWlHa01Bd0FUT09OOHNEUlVveFE5MlhvTjNBT19pWmlUaW5zQUQwSUg4bEdTMTlaY2hURFl2RUpwMzc4LUpXY1FUOGlKMTBYSmprb3hycEFuYjhYSm5oUjNwT2d1dzVLYWI2N19aQWdSZWJCcGJYOEF4?oc=5",
-   "domain": "washington post",
+   "title": "Sixteen changes, including bans and tariff hikes, taking effect in Ghana from January 2027.",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0zQVFlaTJCV3JZYmhKTWhhdzJodXFvX0xwakc3WXZvek43WkpDS0NNN1hMa2RvcGl1aVFHakp5SUl6cUo2YTJzU0pBaVR5a0U4a19Yc3gzaGhpemFGUGp4R01LN3fSAVxBVV95cUxNSnhFaEVFTUR6S2w3cW5uR1QtdHh2UVNNd0VacEVDVk84YzdsM1ViMXp6SzZBV0xvMUlMdVVZaGwwb0JwSlFJcDdURUxBU2Z5NGtCOXZtNncyMUR4UQ?oc=5",
+   "domain": "modern ghana",
    "lang": "en",
    "n_articles": 1,
    "links": [
     {
-     "title": "Markets volatile at year’s end with new tariffs, fears of U.S. strikes on Iran",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdVlPRGN4QnJnS1Z6TDRNa005VVQ5X0xSX2RfZmN3Snc5dHJWdnA0blBqTWgxMWZwbVU1NXlpaUVoWms0cHRiYWlHa01Bd0FUT09OOHNEUlVveFE5MlhvTjNBT19pWmlUaW5zQUQwSUg4bEdTMTlaY2hURFl2RUpwMzc4LUpXY1FUOGlKMTBYSmprb3hycEFuYjhYSm5oUjNwT2d1dzVLYWI2N19aQWdSZWJCcGJYOEF4?oc=5",
-     "domain": "washington post"
+     "title": "Sixteen changes, including bans and tariff hikes, taking effect in Ghana from January 2027.",
+     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0zQVFlaTJCV3JZYmhKTWhhdzJodXFvX0xwakc3WXZvek43WkpDS0NNN1hMa2RvcGl1aVFHakp5SUl6cUo2YTJzU0pBaVR5a0U4a19Yc3gzaGhpemFGUGp4R01LN3fSAVxBVV95cUxNSnhFaEVFTUR6S2w3cW5uR1QtdHh2UVNNd0VacEVDVk84YzdsM1ViMXp6SzZBV0xvMUlMdVVZaGwwb0JwSlFJcDdURUxBU2Z5NGtCOXZtNncyMUR4UQ?oc=5",
+     "domain": "modern ghana"
     }
    ],
    "tags": [
@@ -39116,7 +39116,7 @@
     "D1"
    ],
    "kw": [
-    "new tariffs"
+    "tariff hike"
    ],
    "note": ""
   }
@@ -39163,14 +39163,14 @@
    "title": "Copper prices jump after Trump tariff announcement"
   },
   {
+   "uid": "9184d6fd4d488718",
+   "why": "无事件族命中",
+   "title": "Copper prices jump after Trump imposes new tariff"
+  },
+  {
    "uid": "093e55c964227bde",
    "why": "无事件族命中",
    "title": "Costco says it's lowering prices after a $489 million tariff"
-  },
-  {
-   "uid": "ad3e30726b06ea71",
-   "why": "无事件族命中",
-   "title": "Trump’s Tariff Flipped Copper’s Whole Year in One Night"
   },
   {
    "uid": "081593df6949fbcc",
@@ -39183,14 +39183,14 @@
    "title": "US to install 15% tariff on refined copper starting Jan. 1"
   },
   {
-   "uid": "070eb5ceb731e5e5",
-   "why": "无事件族命中",
-   "title": "Christmas coal: Trump signs 100% tariff on anthracite import"
-  },
-  {
    "uid": "aa4670b90887c986",
    "why": "无事件族命中",
    "title": "Trump's 15% copper tariff sends prices soaring worldwide"
+  },
+  {
+   "uid": "070eb5ceb731e5e5",
+   "why": "无事件族命中",
+   "title": "Christmas coal: Trump signs 100% tariff on anthracite import"
   },
   {
    "uid": "2a4d3259a0c8a6fb",
@@ -39198,9 +39198,9 @@
    "title": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper"
   },
   {
-   "uid": "2405b20d1c797b7d",
+   "uid": "e295c021678308ea",
    "why": "无事件族命中",
-   "title": "Trump administration pays out milestone $100 billion in tari"
+   "title": "Trump boosts tariff on autos from Canada to 35% from 25% in "
   },
   {
    "uid": "4ea6654763137f81",
@@ -39213,19 +39213,14 @@
    "title": "Looking back: The lasting effects of Trump's tariff war with"
   },
   {
-   "uid": "9184d6fd4d488718",
+   "uid": "ad3e30726b06ea71",
    "why": "无事件族命中",
-   "title": "Copper prices jump after Trump imposes new tariff"
+   "title": "Trump’s Tariff Flipped Copper’s Whole Year in One Night"
   },
   {
    "uid": "4119d05553d1f3dd",
    "why": "无事件族命中",
    "title": "Trump to hit Canadian cars with 35% tariff in escalation of "
-  },
-  {
-   "uid": "e9b1345daabbd649",
-   "why": "G4 评论分析稿:opinion",
-   "title": "Opinion | Trump’s tariffs report card is even worse than you"
   },
   {
    "uid": "97235a80077380d1",
@@ -39238,9 +39233,19 @@
    "title": "Copper jumps after Trump imposes new tariff"
   },
   {
+   "uid": "e9b1345daabbd649",
+   "why": "G4 评论分析稿:opinion",
+   "title": "Opinion | Trump’s tariffs report card is even worse than you"
+  },
+  {
    "uid": "6b04e98e26fa7785",
    "why": "无事件族命中",
    "title": "Trump announces 35% tariff on Canadian cars and auto parts"
+  },
+  {
+   "uid": "d6b1e468f704cf10",
+   "why": "无事件族命中",
+   "title": "Trump administration announces 15% tariff on copper in 2027"
   },
   {
    "uid": "8f438862c51c5611",
@@ -39248,9 +39253,9 @@
    "title": "Trump’s Canada Tariff Deadline Nears as Automakers Await Dec"
   },
   {
-   "uid": "e295c021678308ea",
+   "uid": "b3f3dcf734295f3d",
    "why": "无事件族命中",
-   "title": "Trump boosts tariff on autos from Canada to 35% from 25% in "
+   "title": "Trump hits copper with a 15% tariff, potentially adding to i"
   },
   {
    "uid": "59b25fa870eefd99",
@@ -39258,19 +39263,14 @@
    "title": "Trump slaps 15% tariff on refined copper in shock ‘New Year’"
   },
   {
+   "uid": "5fd72dbcb6111216",
+   "why": "无事件族命中",
+   "title": "US to set 15% tariff on refined copper imports"
+  },
+  {
    "uid": "6ee495897ee841c4",
    "why": "无事件族命中",
    "title": "Copper price soars in New York as Trump imposes tariff on re"
-  },
-  {
-   "uid": "15f130d213ada29c",
-   "why": "无事件族命中",
-   "title": "Trump cuts auto tariff rate for companies that expand U.S. p"
-  },
-  {
-   "uid": "b3f3dcf734295f3d",
-   "why": "无事件族命中",
-   "title": "Trump hits copper with a 15% tariff, potentially adding to i"
   }
  ]
 }
