@@ -1,321 +1,560 @@
 {
-  "version": "1.0",
-  "updated": "2026-12-30",
-  "terms": [
-    {
-      "k": "两用物项",
-      "en": "Dual-use items",
-      "dim": "D3",
-      "define": "既能民用、又可能用于军事或大规模杀伤性武器相关的货物与技术。",
-      "why": "含加密模块、可编程射频、高精度陀螺仪、部分无人机部件的 3C 产品常被认定为两用物项，出口前需申请许可。",
-      "eg": "某 TWS 耳机因蓝牙芯片带加密算法，被要求按 ECCN 5A002 提交许可申请。",
-      "src": { "name": "《两用物项出口管制条例》", "url": "" }
-    },
-    {
-      "k": "ECCN 编码",
-      "en": "Export Control Classification Number",
-      "dim": "D3",
-      "define": "美国《出口管理条例》给每类受控物项编的五位分类号，决定是否需要许可。",
-      "why": "美国原产技术占比 >0 或产品含受控部件时，ECCN 决定能否再出口到第三国。",
-      "eg": "含美产射频功放的无人机，ECCN 常落在 9A012 或 7A003 一类。",
-      "src": { "name": "BIS · EAR", "url": "https://www.bis.doc.gov/index.php/regulations/export-administration-regulations-ear" }
-    },
-    {
-      "k": "实体清单",
-      "en": "Entity List",
-      "dim": "D2",
-      "define": "美国商务部列出的、向其出口需事先许可的境外主体名单。",
-      "why": "交易对手或本企业在名单上，D2、D3 直接顶格，供应链与收款同时受影响。",
-      "eg": "代工厂被列入实体清单后，品牌方转单需重新做供应商合规尽调。",
-      "src": { "name": "BIS · Entity List", "url": "https://www.bis.doc.gov/index.php/policy-guidance/lists-of-parties-of-concern/entity-list" }
-    },
-    {
-      "k": "SDN 名单",
-      "en": "Specially Designated Nationals",
-      "dim": "D2",
-      "define": "美国财政部外国资产控制办公室（OFAC）发布的制裁名单，资产冻结、禁止交易。",
-      "why": "与 SDN 有任何美元结算往来都可能触发二级制裁，D6 结算通道会被切断。",
-      "eg": "客户以第三方代付方式绕开美元清算，反而触发银行合规审查。",
-      "src": { "name": "OFAC · SDN List", "url": "https://ofac.treasury.gov/special-designated-nationals-and-blocked-persons-list-sdn-human-readable-lists" }
-    },
-    {
-      "k": "50% 穿透规则",
-      "en": "50 Percent Rule",
-      "dim": "D2",
-      "define": "被制裁主体直接或间接持股 50% 以上的下属企业，同样视为受制裁。",
-      "why": "只看交易对手名称会漏判；合资、代持结构下尤其容易踩线。",
-      "eg": "某海外经销商由 SDN 主体持股 51%，合同主体名称干净但仍不可交易。",
-      "src": { "name": "OFAC · 50 Percent Rule", "url": "https://ofac.treasury.gov/faqs/topic/1521" }
-    },
-    {
-      "k": "反外国制裁法",
-      "en": "Anti-Foreign Sanctions Law",
-      "dim": "D2",
-      "define": "中国对境外歧视性措施采取反制措施的法律依据，可对相关主体实施对等反制。",
-      "why": "被列入中国反制清单的境外主体，境内企业与其交易将受限制。",
-      "eg": "配合外国制裁而中止对华供货的供应商，可能被列入反制清单。",
-      "src": { "name": "国家法律法规数据库", "url": "https://flk.npc.gov.cn/" }
-    },
-    {
-      "k": "阻断办法",
-      "en": "Blocking Rules",
-      "dim": "D2",
-      "define": "商务部规章，禁止境内主体遵守外国不当域外管辖措施，并设豁免申请。",
-      "why": "同一笔业务可能同时面对美国制裁与中国阻断，两头都合规需要豁免或架构设计。",
-      "eg": "跨国集团要求中国子公司停止对某客户供货，子公司需先申请阻断豁免。",
-      "src": { "name": "商务部 · 阻断外国法律与措施不当域外适用办法", "url": "" }
-    },
-    {
-      "k": "301 关税",
-      "en": "Section 301 Tariffs",
-      "dim": "D1",
-      "define": "美国依据 1974 年贸易法 301 条对特定来源商品加征的关税。",
-      "why": "3C 整机与零部件大面积覆盖，直接改变到岸成本与定价空间。",
-      "eg": "同一型号耳机在中国与越南生产，301 税率不同，产地选择即成本决策。",
-      "src": { "name": "USTR · Section 301", "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations" }
-    },
-    {
-      "k": "232 条款",
-      "en": "Section 232",
-      "dim": "D1",
-      "define": "以国家安全为由对特定产品加征关税或设配额。",
-      "why": "钢铝铜之外，半导体、关键矿物等正在扩围，涉 3C 上游材料与部件。",
-      "eg": "含钢制外壳的充电设备，其钢材成本受 232 关税影响。",
-      "src": { "name": "BIS · Section 232", "url": "https://www.bis.doc.gov/index.php/other-areas/industrial-base/section-232-investigations" }
-    },
-    {
-      "k": "IEEPA 关税",
-      "en": "IEEPA Tariffs",
-      "dim": "D1",
-      "define": "依据《国际紧急经济权力法》宣布国家紧急状态后加征的关税。",
-      "why": "税率可快速调整、可追溯，企业需按季度重估成本并可申请已缴退款。",
-      "eg": "2026 年部分 3C 品类曾按 IEEPA 加征，后续获批退还部分税款。",
-      "src": { "name": "USTR", "url": "https://ustr.gov/" }
-    },
-    {
-      "k": "最低限度",
-      "en": "De Minimis",
-      "dim": "D1",
-      "define": "低于一定申报价值可免关税与简化清关的门槛（美国原为 800 美元）。",
-      "why": "小包直邮模式高度依赖该门槛；门槛收紧会直接冲击跨境小包成本与时效。",
-      "eg": "单票 120 美元的耳机小包，门槛取消后需按整批申报并缴税。",
-      "src": { "name": "CBP", "url": "https://www.cbp.gov/trade/basic-import-export/de-minimis" }
-    },
-    {
-      "k": "原产地规则",
-      "en": "Rules of Origin",
-      "dim": "D1",
-      "define": "判定商品国籍的规则，决定适用哪一档关税与能否享自贸协定优惠。",
-      "why": "简单组装通常不足以改变原产地，转口避税风险高。",
-      "eg": "在国内组装的整机若核心件全部进口，原产地仍可能被判为第三国。",
-      "src": { "name": "WCO · 原产地", "url": "https://www.wcotradetools.org/" }
-    },
-    {
-      "k": "HS 编码",
-      "en": "Harmonized System Code",
-      "dim": "D1",
-      "define": "世界海关组织制定的商品分类编码，前 6 位全球通用，各国在后位细分。",
-      "why": "HS 决定税率、监管条件与是否需 3C 认证，报错一位就可能被改单或罚没。",
-      "eg": "充电器 8504.40 与充电宝 8507.60 分属两个完全不同的监管路径。",
-      "src": { "name": "WCO · HS Nomenclature", "url": "https://www.wcotradetools.org/en/harmonized-system" }
-    },
-    {
-      "k": "CCC 认证",
-      "en": "China Compulsory Certification",
-      "dim": "D1",
-      "define": "中国强制性产品认证，目录内产品未获证不得出厂、销售、进口。",
-      "why": "3C 数码多数在目录内（电源 0807/0907、移动电源 0914、锂电 0915、信息技术设备 0901–0911 等）。",
-      "eg": "移动电源自 2025 年起按 CNCA-C09-02 单独实施规则认证。",
-      "src": { "name": "认监委 · 强制性产品认证目录（2023 修订）", "url": "https://www.cnca.gov.cn/zwxx/gg/zjgg/art/2023/art_31ce43f5837d408cb2023ec693615ada.html" }
-    },
-    {
-      "k": "CE / CE-RED",
-      "en": "CE Marking / Radio Equipment Directive",
-      "dim": "D1",
-      "define": "欧盟市场准入标志；含无线发射的产品按 RED（2014/53/EU）评估。",
-      "why": "无 CE 不得进入欧盟；RED 还额外要求射频暴露与频谱效率评估。",
-      "eg": "蓝牙音箱需同时满足 RED、EMC、LVD 与 RoHS 四项指令。",
-      "src": { "name": "EUR-Lex · Directive 2014/53/EU", "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj" }
-    },
-    {
-      "k": "FCC ID / Part 15",
-      "en": "FCC Certification",
-      "dim": "D1",
-      "define": "美国联邦通信委员会对射频设备的认证制度，Part 15 管无意辐射与低功率设备。",
-      "why": "无 FCC ID 无法在美国合法销售；路由器、无人机另受类别禁令约束。",
-      "eg": "Wi-Fi 6 路由器除 FCC ID 外，2026 年起还需通过 Covered List 审查。",
-      "src": { "name": "FCC · Title 47", "url": "https://www.fcc.gov/wireless/bureau-divisions/technologies-systems-and-innovation-division/rules-regulations-title-47" }
-    },
-    {
-      "k": "UKCA",
-      "en": "UK Conformity Assessed",
-      "dim": "D1",
-      "define": "英国脱欧后的产品合格标志，取代在英市场使用的 CE。",
-      "why": "同一产品进英国需 UKCA，与 CE 并行准备，测试报告多数可复用但需本地代表。",
-      "eg": "扩展坞出货英国，包装同时印 CE 与 UKCA 两套标识。",
-      "src": { "name": "GOV.UK · UKCA", "url": "https://www.gov.uk/guidance/using-the-ukca-marking" }
-    },
-    {
-      "k": "能效 DoE VI / ErP",
-      "en": "Energy Efficiency",
-      "dim": "D1",
-      "define": "美国能源部六级能效与欧盟 ErP 生态设计指令对电源转换效率的要求。",
-      "why": "充电器、适配器、电视待机功耗不达标不得上架，亚马逊会抽查。",
-      "eg": "65W 氮化镓充电器需提供 DoE VI 报告与 ErP 符合性声明。",
-      "src": { "name": "EU · ErP Directive", "url": "https://energy-efficient-products.ec.europa.eu/" }
-    },
-    {
-      "k": "UN38.3",
-      "en": "UN 38.3 Transport Test",
-      "dim": "D4",
-      "define": "锂电池航空/海运运输前的强制安全测试（高度模拟、振动、冲击等 8 项）。",
-      "why": "无 UN38.3 报告，货代与航司拒收；充电宝、储能电源必查。",
-      "eg": "100Wh 以上户外电源除 UN38.3 外，还需按危险品 Class 9 申报。",
-      "src": { "name": "IATA · DGR", "url": "https://www.iata.org/en/programs/cargo/dgr/" }
-    },
-    {
-      "k": "危险品运输 Class 9",
-      "en": "Class 9 Dangerous Goods",
-      "dim": "D4",
-      "define": "联合国危险货物分类中的杂项类，锂电池归此。",
-      "why": "决定包装、标签、申报单与承运人资质，直接影响能否走空运与航线选择。",
-      "eg": "带 300Wh 电池的储能电源通常只能走海运或特殊空运审批。",
-      "src": { "name": "IATA · Lithium Battery Guidance", "url": "https://www.iata.org/en/programs/cargo/dgr/lithium-batteries/" }
-    },
-    {
-      "k": "FOB / DDP / DAP",
-      "en": "Incoterms",
-      "dim": "D5",
-      "define": "国际贸易术语，界定风险、费用与清关责任在买卖双方之间的分界点。",
-      "why": "DDP 下卖方承担进口清关与税负，合规义务实质前移；FOB 下买方承担。",
-      "eg": "同一条款改用 DDP，卖方需自行处理欧盟 VAT 与 EPR 注册。",
-      "src": { "name": "ICC · Incoterms 2020", "url": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/" }
-    },
-    {
-      "k": "Incoterms 2020",
-      "en": "Incoterms 2020",
-      "dim": "D5",
-      "define": "国际商会发布的 11 种贸易术语标准，2020 版为现行版本。",
-      "why": "合同引用旧版会导致费用归属争议，报关与保险条款也需同步。",
-      "eg": "合同写 CIF 但未注明版本，出险后保险责任划分产生争议。",
-      "src": { "name": "ICC · Incoterms 2020", "url": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/" }
-    },
-    {
-      "k": "产品责任 PL",
-      "en": "Product Liability",
-      "dim": "D5",
-      "define": "因产品缺陷造成人身或财产损害，生产者、销售者承担的赔偿责任。",
-      "why": "美国为惩罚性赔偿，欧盟新 PLD 将软件与 AI 缺陷纳入，3C 是高发品类。",
-      "eg": "充电宝起火导致用户受伤，品牌方与代工厂同时被诉。",
-      "src": { "name": "EU · Product Liability", "url": "https://commission.europa.eu/business-economy-euro/doing-business-eu/contract-rules/product-liability_en" }
-    },
-    {
-      "k": "商标马德里体系",
-      "en": "Madrid System",
-      "dim": "D5",
-      "define": "通过一份申请在多国指定商标保护的国际注册体系。",
-      "why": "未在目标国注册即上架，易被抢注并被平台下架；马德里是最省成本的路径。",
-      "eg": "品牌在东南亚被代理抢注，反向索要转让费。",
-      "src": { "name": "WIPO · Madrid System", "url": "https://www.wipo.int/madrid/en/" }
-    },
-    {
-      "k": "专利 FTO",
-      "en": "Freedom to Operate",
-      "dim": "D5",
-      "define": "确认产品不落入他人在目标国有效专利范围的分析。",
-      "why": "耳机、扫地机、无人机是专利诉讼高发区，337 调查可直接导致禁售。",
-      "eg": "骨传导耳机的振子结构专利，在美被诉后整批货被海关扣留。",
-      "src": { "name": "USITC · Section 337", "url": "https://www.usitc.gov/intellectual_property" }
-    },
-    {
-      "k": "UFLPA 涉疆法案",
-      "en": "Uyghur Forced Labor Prevention Act",
-      "dim": "D1",
-      "define": "美国假定新疆关联产品存在强迫劳动，除非举证否则禁止入境。",
-      "why": "供应链溯源要求到原材料级，铝、多晶硅、棉花相关部件都需可追溯证据。",
-      "eg": "铝制外壳需提供冶炼与加工全链条溯源文件，否则整批被扣。",
-      "src": { "name": "CBP · UFLPA", "url": "https://www.cbp.gov/trade/forced-labor/UFLPA" }
-    },
-    {
-      "k": "EPR 生产者责任延伸",
-      "en": "Extended Producer Responsibility",
-      "dim": "D1",
-      "define": "生产者对产品废弃后的回收处理承担费用与注册义务的制度。",
-      "why": "欧盟各国分别注册（德国 VerpackG、法国 Triman），未注册即不得销售。",
-      "eg": "德国包装 EPR 未注册，亚马逊直接下架整店 listing。",
-      "src": { "name": "EU · EPR", "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/waste-framework-directive_en" }
-    },
-    {
-      "k": "包装法 VerpackG",
-      "en": "German Packaging Act",
-      "dim": "D1",
-      "define": "德国包装注册与回收费用制度，需在 LUCID 登记并申报包装量。",
-      "why": "3C 产品外包装与说明书都算包装，漏报会被罚并下架。",
-      "eg": "耳机盒、说明书、快递袋分别计入不同包装类别申报。",
-      "src": { "name": "VerpackG", "url": "https://www.verpackungsregister.org/" }
-    },
-    {
-      "k": "CBAM 碳边境",
-      "en": "Carbon Border Adjustment Mechanism",
-      "dim": "D1",
-      "define": "欧盟对进口高碳产品征收的碳边境调节机制，按嵌入碳排放计费。",
-      "why": "现阶段覆盖水泥、钢铁、铝、氢、电力，3C 通过铝结构件与上游材料间接受影响。",
-      "eg": "铝制外壳需申报上游铝材碳排放数据。",
-      "src": { "name": "EU · CBAM", "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en" }
-    },
-    {
-      "k": "GDPR / 数据出境",
-      "en": "General Data Protection Regulation",
-      "dim": "D6",
-      "define": "欧盟个人数据保护法规；中国侧另有数据出境安全评估与标准合同。",
-      "why": "智能摄像头、扫地机、App 采集用户数据，跨境回传需合规路径。",
-      "eg": "家用摄像头将人脸画面上传境外服务器，需 SCC 或本地化部署。",
-      "src": { "name": "EUR-Lex · GDPR", "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj" }
-    },
-    {
-      "k": "NDAA §889",
-      "en": "Section 889",
-      "dim": "D2",
-      "define": "美国国防授权法条款，禁止联邦机构采购特定中国厂商的电信与视频监控设备。",
-      "why": "涉政府采购与联邦承包商供应链，视频监控、路由器类产品首当其冲。",
-      "eg": "为美国联邦项目供货的集成商，不得使用被列厂商的摄像头。",
-      "src": { "name": "Congress · NDAA FY2019", "url": "https://www.congress.gov/bill/115th-congress/house-bill/5515" }
-    },
-    {
-      "k": "清单许可例外",
-      "en": "License Exception",
-      "dim": "D3",
-      "define": "满足特定条件时无需单独申请许可即可出口的例外通道。",
-      "why": "正确适用可把 30–60 天的许可周期压到几小时，但误用等于违规出口。",
-      "eg": "消费级加密产品可援引 ENC 例外，但需年度自报。",
-      "src": { "name": "BIS · EAR Part 740", "url": "https://www.bis.doc.gov/index.php/regulations/export-administration-regulations-ear" }
-    },
-    {
-      "k": "外汇与跨境结算",
-      "en": "FX & Cross-border Settlement",
-      "dim": "D6",
-      "define": "收付款路径、币种、结汇与涉敏银行审查的一整套安排。",
-      "why": "制裁合规会先卡在银行端，账户被退单比法律处罚更快致命。",
-      "eg": "新兴市场客户要求第三国代付，触发银行反洗钱问询与账期拉长。",
-      "src": { "name": "国家外汇管理局", "url": "https://www.safe.gov.cn/" }
-    },
-    {
-      "k": "预提所得税 WHT",
-      "en": "Withholding Tax",
-      "dim": "D6",
-      "define": "跨境支付特许权、服务费、股息时由付款方代扣的所得税。",
-      "why": "税率与税收协定待遇直接影响海外利润回流成本。",
-      "eg": "向境外母公司支付品牌使用费，未适用协定税率则多扣 10 个百分点。",
-      "src": { "name": "PwC · Worldwide Tax Summaries", "url": "https://taxsummaries.pwc.com/" }
-    },
-    {
-      "k": "海关估价",
-      "en": "Customs Valuation",
-      "dim": "D1",
-      "define": "海关据以计征关税的价格认定方法，以成交价格为首选。",
-      "why": "低报、分摊运费与特许权费处理不当会被追税并处罚。",
-      "eg": "把运费单独列在发票外，海关仍将其计入完税价格。",
-      "src": { "name": "WCO · Valuation", "url": "https://www.wcotradetools.org/en/customs-valuation" }
-    }
-  ]
+ "version": "1.2",
+ "updated": "2027-01-01",
+ "terms": [
+  {
+   "k": "两用物项",
+   "en": "Dual-use items",
+   "dim": "D3",
+   "define": "既能民用、又可能用于军事或大规模杀伤性武器相关的货物与技术。",
+   "why": "含加密模块、可编程射频、高精度陀螺仪、部分无人机部件的 3C 产品常被认定为两用物项，出口前需申请许可。",
+   "eg": "某 TWS 耳机因蓝牙芯片带加密算法，被要求按 ECCN 5A002 提交许可申请。",
+   "src": {
+    "name": "《两用物项出口管制条例》",
+    "url": ""
+   }
+  },
+  {
+   "k": "ECCN 编码",
+   "en": "Export Control Classification Number",
+   "dim": "D3",
+   "define": "美国《出口管理条例》给每类受控物项编的五位分类号，决定这件货出口是否需要许可。",
+   "src": {
+    "name": "BIS · EAR",
+    "url": "https://www.bis.doc.gov/index.php/regulations/export-administration-regulations-ear"
+   },
+   "scope": "管的是物项本身是否受控：含加密功能、可编程射频、高精度传感的消费电子常落到 5A002、5A992、5A991 等号段，不同号段对应不同许可要求。",
+   "judge": "看产品的加密与射频实现：自研或集成加密算法、固件可编程射频 → 需做 ECCN 归类；归类落入 5A002 等受控号段即按不利档计。",
+   "hit": "TWS 耳机蓝牙芯片自带 AES 加密且固件由自家编写——需按 5A002 归类，出口部分国家要申请许可。",
+   "miss": "整机只用通用蓝牙模组、采用已归类为 5A992 的大众市场方案，且不自行实现加密——一般无需许可，不按不利档计。"
+  },
+  {
+   "k": "实体清单",
+   "en": "Entity List (BIS)",
+   "dim": "D2",
+   "define": "美国商务部工业与安全局（BIS）发布的出口管制清单，列明被认为有国家安全或外交政策风险的外国实体。",
+   "src": {
+    "name": "BIS · Entity List",
+    "url": "https://www.bis.doc.gov/index.php/policy-guidance/lists-of-parties-of-concern/entity-list"
+   },
+   "scope": "限制的是交易对手：向清单内实体出口、再出口或转移任何受 EAR 管辖的物项（含美国原产软件与技术、含美成分超阈值的境外产品），都需申请许可，多数按推定拒绝审。",
+   "judge": "先查对手方：客户、代理商、代工厂、最终收货人的名称与别名是否与清单条目一致，含被列实体合计持股 50% 以上的关联公司；再查物项：是否受 EAR 管辖。两项同时成立才算命中。",
+   "hit": "客户英文名与清单条目完全一致，或被列实体持股 70% 的子公司下单——即使货物只是普通消费电子，也属命中，须先申请许可。",
+   "miss": "客户与被列实体只有业务往来、自身未列名且不属其 50% 以上关联方；或拟出口物项完全不含美国受控成分——不构成该条命中，但仍可能有其他清单风险。"
+  },
+  {
+   "k": "SDN 名单",
+   "en": "Specially Designated Nationals (OFAC)",
+   "dim": "D2",
+   "define": "美国财政部外国资产控制办公室（OFAC）的特别指定国民名单，对被列主体实施资产冻结与交易禁止。",
+   "src": {
+    "name": "OFAC · SDN List",
+    "url": "https://ofac.treasury.gov/special-designated-nationals-and-blocked-persons-list-sdn-human-readable-lists"
+   },
+   "scope": "限制的是资金与交易：美国人（以及经美元清算的境外机构）不得与被列主体交易，其在美资产被冻结；第三国银行深度介入可能触发二级制裁。",
+   "judge": "查三处：交易对手与收款账户实控人是否在名单；资金是否经美元清算或涉美国人士（美国雇员、服务器、软件服务）；对手方是否属被列实体 50% 以上持股的关联方。",
+   "hit": "客户要求第三方香港公司代收美元货款，收款方实控人被列入 SDN——既命中名单，也触发银行合规审查，款可能被退回。",
+   "miss": "客户、收款方、最终受益人均不在名单，货款以人民币或欧元在非美银行结算，全程不涉美国人士——不命中该条。"
+  },
+  {
+   "k": "50% 穿透规则",
+   "en": "50 Percent Rule",
+   "dim": "D2",
+   "define": "被制裁或列管的实体直接、间接合计持股 50% 及以上的下属公司，法律上视同被列主体本身。",
+   "src": {
+    "name": "OFAC · 50 Percent Rule",
+    "url": "https://ofac.treasury.gov/faqs/topic/1521"
+   },
+   "scope": "管的是关联方：判断不只看对手方自己是否列名，还要向上穿透股权，看被列实体合计持股是否达到 50%。",
+   "judge": "取客户股权结构，逐层折算被列实体合计持股比例；达到 50% 即视同被列，低于 50% 仍需按风险等级另行判断。",
+   "hit": "客户本身不在 SDN，但其母公司被列且持股 70%——视同 SDN 实体，不得交易，美元结算会被拦。",
+   "miss": "被列实体仅持股 30% 且无控制权、无共同实控人——不自动视同被列，但属高风险关联方，需书面留痕。"
+  },
+  {
+   "k": "反外国制裁法",
+   "en": "Anti-Foreign Sanctions Law",
+   "dim": "D2",
+   "define": "中国对境外歧视性措施采取反制措施的法律依据，可对相关主体实施对等反制。",
+   "why": "被列入中国反制清单的境外主体，境内企业与其交易将受限制。",
+   "eg": "配合外国制裁而中止对华供货的供应商，可能被列入反制清单。",
+   "src": {
+    "name": "国家法律法规数据库",
+    "url": "https://flk.npc.gov.cn/"
+   }
+  },
+  {
+   "k": "阻断办法",
+   "en": "Blocking Rules",
+   "dim": "D2",
+   "define": "商务部规章，禁止境内主体遵守外国不当域外管辖措施，并设豁免申请。",
+   "why": "同一笔业务可能同时面对美国制裁与中国阻断，两头都合规需要豁免或架构设计。",
+   "eg": "跨国集团要求中国子公司停止对某客户供货，子公司需先申请阻断豁免。",
+   "src": {
+    "name": "商务部 · 阻断外国法律与措施不当域外适用办法",
+    "url": ""
+   }
+  },
+  {
+   "k": "301 关税",
+   "en": "Section 301 Tariffs",
+   "dim": "D1",
+   "define": "美国依据 1974 年贸易法 301 条对特定来源商品加征的关税。",
+   "why": "3C 整机与零部件大面积覆盖，直接改变到岸成本与定价空间。",
+   "eg": "同一型号耳机在中国与越南生产，301 税率不同，产地选择即成本决策。",
+   "src": {
+    "name": "USTR · Section 301",
+    "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations"
+   }
+  },
+  {
+   "k": "232 条款",
+   "en": "Section 232",
+   "dim": "D1",
+   "define": "以国家安全为由对特定产品加征关税或设配额。",
+   "why": "钢铝铜之外，半导体、关键矿物等正在扩围，涉 3C 上游材料与部件。",
+   "eg": "含钢制外壳的充电设备，其钢材成本受 232 关税影响。",
+   "src": {
+    "name": "BIS · Section 232",
+    "url": "https://www.bis.doc.gov/index.php/other-areas/industrial-base/section-232-investigations"
+   }
+  },
+  {
+   "k": "IEEPA 关税",
+   "en": "IEEPA Tariffs",
+   "dim": "D1",
+   "define": "依据《国际紧急经济权力法》宣布国家紧急状态后加征的关税。",
+   "why": "税率可快速调整、可追溯，企业需按季度重估成本并可申请已缴退款。",
+   "eg": "2026 年部分 3C 品类曾按 IEEPA 加征，后续获批退还部分税款。",
+   "src": {
+    "name": "USTR",
+    "url": "https://ustr.gov/"
+   }
+  },
+  {
+   "k": "最低限度",
+   "en": "De Minimis",
+   "dim": "D1",
+   "define": "小额包裹免关税、免正式报关入境的制度，美国长期按 800 美元以下适用。",
+   "src": {
+    "name": "CBP",
+    "url": "https://www.cbp.gov/trade/basic-import-export/de-minimis"
+   },
+   "scope": "管的是清关通道：走小包直邮即适用该门槛；近年美国已收紧对中国（含经第三国转运）小包的免税待遇，具体税率与适用范围以当期行政令与海关公告为准。",
+   "judge": "看发货方式与货值：以单件低于门槛的个人包裹直邮入境 → 按不利档计，清关与合规成本上升；整柜一般贸易报关不适用。",
+   "hit": "耳机单件 199 美元、以个人包裹直邮美国——走小包通道，需逐件申报缴税，还可能被要求补充合规文件。",
+   "miss": "整柜 FOB 或 DDP 一般贸易报关——不走 de minimis 通道，不计该档。"
+  },
+  {
+   "k": "原产地规则",
+   "en": "Rules of Origin / De Minimis (EAR)",
+   "dim": "D1",
+   "define": "判定货物原产国与含美国受控成分比例的规则，同时决定关税待遇与是否落入美国出口管制的境外产品规则。",
+   "src": {
+    "name": "WCO · 原产地",
+    "url": "https://www.wcotradetools.org/"
+   },
+   "scope": "管的是成分来源：境外产品若含美国原产技术、软件或部件，且美国受控成分超 25%（或被列国、军用途为 10%），即落入 EAR 管辖。",
+   "judge": "查物料清单与固件：是否含美国原产芯片、软件库、设计工具；按价值折算美国受控成分比例，超过门槛即按不利档计并进入许可判断。",
+   "hit": "整机在中国组装，但射频芯片与固件来自美国——美国受控成分存在，出口给实体清单客户需申请许可。",
+   "miss": "全链路无美国原产技术、软件与部件（含设计工具与固件库）——不落入境外产品规则，不计该档。"
+  },
+  {
+   "k": "HS 编码",
+   "en": "Harmonized System Code",
+   "dim": "D1",
+   "define": "国际统一的商品分类编码，前六位全球一致，决定关税税率与监管条件。",
+   "src": {
+    "name": "WCO · HS Nomenclature",
+    "url": "https://www.wcotradetools.org/en/harmonized-system"
+   },
+   "scope": "管的是税号对应关系：税号决定税率、是否需要 FCC/CE 等准入文件，也决定是否进入两用物项比对范围。",
+   "judge": "按产品实际功能归类，而不是按外观或品名：带通信功能的设备归 85 章，纯钟表归 91 章；归类错会导致税率与监管条件全错。",
+   "hit": "智能手表既能通话又带 GPS，应按具备通信功能的 8517.62 归类，而非 9102 钟表类。",
+   "miss": "纯机械表芯、无任何通信模块——归 9102，不适用通信设备的监管条件。"
+  },
+  {
+   "k": "CCC 认证",
+   "en": "China Compulsory Certification",
+   "dim": "D1",
+   "define": "中国强制性产品认证，目录内产品未获证不得出厂、销售、进口。",
+   "why": "3C 数码多数在目录内（电源 0807/0907、移动电源 0914、锂电 0915、信息技术设备 0901–0911 等）。",
+   "eg": "移动电源自 2025 年起按 CNCA-C09-02 单独实施规则认证。",
+   "src": {
+    "name": "认监委 · 强制性产品认证目录（2023 修订）",
+    "url": "https://www.cnca.gov.cn/zwxx/gg/zjgg/art/2023/art_31ce43f5837d408cb2023ec693615ada.html"
+   }
+  },
+  {
+   "k": "CE / CE-RED",
+   "en": "CE Marking / Radio Equipment Directive",
+   "dim": "D1",
+   "define": "欧盟市场准入标志；含无线发射的产品按 RED（2014/53/EU）评估。",
+   "why": "无 CE 不得进入欧盟；RED 还额外要求射频暴露与频谱效率评估。",
+   "eg": "蓝牙音箱需同时满足 RED、EMC、LVD 与 RoHS 四项指令。",
+   "src": {
+    "name": "EUR-Lex · Directive 2014/53/EU",
+    "url": "https://eur-lex.europa.eu/eli/dir/2014/53/oj"
+   }
+  },
+  {
+   "k": "FCC ID / Part 15",
+   "en": "FCC Certification",
+   "dim": "D1",
+   "define": "美国联邦通信委员会对射频设备的认证制度，Part 15 管无意辐射与低功率设备。",
+   "why": "无 FCC ID 无法在美国合法销售；路由器、无人机另受类别禁令约束。",
+   "eg": "Wi-Fi 6 路由器除 FCC ID 外，2026 年起还需通过 Covered List 审查。",
+   "src": {
+    "name": "FCC · Title 47",
+    "url": "https://www.fcc.gov/wireless/bureau-divisions/technologies-systems-and-innovation-division/rules-regulations-title-47"
+   }
+  },
+  {
+   "k": "UKCA",
+   "en": "UK Conformity Assessed",
+   "dim": "D1",
+   "define": "英国脱欧后的产品合格标志，取代在英市场使用的 CE。",
+   "why": "同一产品进英国需 UKCA，与 CE 并行准备，测试报告多数可复用但需本地代表。",
+   "eg": "扩展坞出货英国，包装同时印 CE 与 UKCA 两套标识。",
+   "src": {
+    "name": "GOV.UK · UKCA",
+    "url": "https://www.gov.uk/guidance/using-the-ukca-marking"
+   }
+  },
+  {
+   "k": "能效 DoE VI / ErP",
+   "en": "Energy Efficiency",
+   "dim": "D1",
+   "define": "美国能源部六级能效与欧盟 ErP 生态设计指令对电源转换效率的要求。",
+   "why": "充电器、适配器、电视待机功耗不达标不得上架，亚马逊会抽查。",
+   "eg": "65W 氮化镓充电器需提供 DoE VI 报告与 ErP 符合性声明。",
+   "src": {
+    "name": "EU · ErP Directive",
+    "url": "https://energy-efficient-products.ec.europa.eu/"
+   }
+  },
+  {
+   "k": "UN38.3",
+   "en": "UN 38.3 Transport Test",
+   "dim": "D4",
+   "define": "锂电池运输的强制性安全测试（高度模拟、温度循环、振动、冲击、短路等八项），通过后才允许以锂电池身份运输。",
+   "src": {
+    "name": "IATA · DGR",
+    "url": "https://www.iata.org/en/programs/cargo/dgr/"
+   },
+   "scope": "管的是电池能否上运输工具：容量越大、形态越特殊，运输条件越严；超过 100Wh 的产品通常按危险品运输办理。",
+   "judge": "看电池容量与形态：含锂电池且单体或电池组超过 100Wh → 按不利档计，需危险品包装、危包证与空运鉴定；低于门槛且有有效 UN38.3 报告 → 按普货或锂电例外。",
+   "hit": "户外电源 300Wh，需 UN38.3 报告、危包证与空运鉴定，多数航司不接受客机运输，只能走海运或专业货代。",
+   "miss": "产品不含电池，或电池已固定在设备内、容量低于 100Wh 且报告在有效期内——按普货或锂电例外运输，不计该档。"
+  },
+  {
+   "k": "危险品运输 Class 9",
+   "en": "Class 9 Dangerous Goods",
+   "dim": "D4",
+   "define": "联合国危险货物分类中的杂项类，锂电池归此。",
+   "why": "决定包装、标签、申报单与承运人资质，直接影响能否走空运与航线选择。",
+   "eg": "带 300Wh 电池的储能电源通常只能走海运或特殊空运审批。",
+   "src": {
+    "name": "IATA · Lithium Battery Guidance",
+    "url": "https://www.iata.org/en/programs/cargo/dgr/lithium-batteries/"
+   }
+  },
+  {
+   "k": "FOB / DDP / DAP",
+   "en": "Incoterms",
+   "dim": "D5",
+   "define": "国际贸易术语，界定风险、费用与清关责任在买卖双方之间的分界点。",
+   "why": "DDP 下卖方承担进口清关与税负，合规义务实质前移；FOB 下买方承担。",
+   "eg": "同一条款改用 DDP，卖方需自行处理欧盟 VAT 与 EPR 注册。",
+   "src": {
+    "name": "ICC · Incoterms 2020",
+    "url": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/"
+   }
+  },
+  {
+   "k": "Incoterms 2020",
+   "en": "Incoterms 2020",
+   "dim": "D5",
+   "define": "国际商会发布的 11 种贸易术语标准，2020 版为现行版本。",
+   "why": "合同引用旧版会导致费用归属争议，报关与保险条款也需同步。",
+   "eg": "合同写 CIF 但未注明版本，出险后保险责任划分产生争议。",
+   "src": {
+    "name": "ICC · Incoterms 2020",
+    "url": "https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/"
+   }
+  },
+  {
+   "k": "产品责任 PL",
+   "en": "Product Liability",
+   "dim": "D5",
+   "define": "因产品缺陷造成人身或财产损害，生产者、销售者承担的赔偿责任。",
+   "why": "美国为惩罚性赔偿，欧盟新 PLD 将软件与 AI 缺陷纳入，3C 是高发品类。",
+   "eg": "充电宝起火导致用户受伤，品牌方与代工厂同时被诉。",
+   "src": {
+    "name": "EU · Product Liability",
+    "url": "https://commission.europa.eu/business-economy-euro/doing-business-eu/contract-rules/product-liability_en"
+   }
+  },
+  {
+   "k": "商标马德里体系",
+   "en": "Madrid System",
+   "dim": "D5",
+   "define": "世界知识产权组织下的商标国际注册体系，一份申请可指定多个成员国获得保护。",
+   "src": {
+    "name": "WIPO · Madrid System",
+    "url": "https://www.wipo.int/madrid/en/"
+   },
+   "scope": "管的是目标国商标状态：没有注册商标，就无法阻止他人抢注、也无法请求海关扣留侵权货，还可能被平台投诉下架。",
+   "judge": "逐目标国核对：未注册 → 按不利档计；已注册或马德里指定已生效 → 有利档；申请审查中 → 记 0。",
+   "hit": "进入德国销售但未在 DPMA 或 EUIPO 注册——被抢注后可能被投诉下架，按不利档计。",
+   "miss": "已在 EUIPO 注册并通过马德里指定生效——属有利档，可请求海关拦截仿品。"
+  },
+  {
+   "k": "专利 FTO",
+   "en": "Freedom to Operate",
+   "dim": "D5",
+   "define": "确认产品不落入他人在目标国有效专利范围的分析。",
+   "why": "耳机、扫地机、无人机是专利诉讼高发区，337 调查可直接导致禁售。",
+   "eg": "骨传导耳机的振子结构专利，在美被诉后整批货被海关扣留。",
+   "src": {
+    "name": "USITC · Section 337",
+    "url": "https://www.usitc.gov/intellectual_property"
+   }
+  },
+  {
+   "k": "UFLPA 涉疆法案",
+   "en": "Uyghur Forced Labor Prevention Act",
+   "dim": "D1",
+   "define": "美国假定新疆关联产品存在强迫劳动，除非举证否则禁止入境。",
+   "why": "供应链溯源要求到原材料级，铝、多晶硅、棉花相关部件都需可追溯证据。",
+   "eg": "铝制外壳需提供冶炼与加工全链条溯源文件，否则整批被扣。",
+   "src": {
+    "name": "CBP · UFLPA",
+    "url": "https://www.cbp.gov/trade/forced-labor/UFLPA"
+   }
+  },
+  {
+   "k": "EPR 生产者责任延伸",
+   "en": "Extended Producer Responsibility",
+   "dim": "D1",
+   "define": "生产者对产品废弃后的回收处理承担费用与注册义务的制度。",
+   "why": "欧盟各国分别注册（德国 VerpackG、法国 Triman），未注册即不得销售。",
+   "eg": "德国包装 EPR 未注册，亚马逊直接下架整店 listing。",
+   "src": {
+    "name": "EU · EPR",
+    "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/waste-framework-directive_en"
+   }
+  },
+  {
+   "k": "包装法 VerpackG",
+   "en": "German Packaging Act",
+   "dim": "D1",
+   "define": "德国包装注册与回收费用制度，需在 LUCID 登记并申报包装量。",
+   "why": "3C 产品外包装与说明书都算包装，漏报会被罚并下架。",
+   "eg": "耳机盒、说明书、快递袋分别计入不同包装类别申报。",
+   "src": {
+    "name": "VerpackG",
+    "url": "https://www.verpackungsregister.org/"
+   }
+  },
+  {
+   "k": "CBAM 碳边境",
+   "en": "Carbon Border Adjustment Mechanism",
+   "dim": "D1",
+   "define": "欧盟对进口高碳产品征收的碳边境调节机制，按嵌入碳排放计费。",
+   "why": "现阶段覆盖水泥、钢铁、铝、氢、电力，3C 通过铝结构件与上游材料间接受影响。",
+   "eg": "铝制外壳需申报上游铝材碳排放数据。",
+   "src": {
+    "name": "EU · CBAM",
+    "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en"
+   }
+  },
+  {
+   "k": "GDPR / 数据出境",
+   "en": "General Data Protection Regulation",
+   "dim": "D6",
+   "define": "欧盟个人数据保护法规；中国侧另有数据出境安全评估与标准合同。",
+   "why": "智能摄像头、扫地机、App 采集用户数据，跨境回传需合规路径。",
+   "eg": "家用摄像头将人脸画面上传境外服务器，需 SCC 或本地化部署。",
+   "src": {
+    "name": "EUR-Lex · GDPR",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+   }
+  },
+  {
+   "k": "NDAA §889",
+   "en": "Section 889, NDAA FY2019",
+   "dim": "D2",
+   "define": "美国《2019 财年国防授权法》第 889 条，禁止联邦机构采购、承包商使用特定中国企业的电信与视频监控设备。",
+   "src": {
+    "name": "Congress · NDAA FY2019",
+    "url": "https://www.congress.gov/bill/115th-congress/house-bill/5515"
+   },
+   "scope": "管的是政府采购与联邦资金：Part A 禁华为、中兴、海能达、海康威视、大华的电信与视频监控设备；Part B 禁把上述设备作为系统关键部件。",
+   "judge": "两条同时看：产品品牌或关键部件是否属上述五家（含其 OEM、白标）；客户是否为美国联邦机构、联邦承包商，或项目使用联邦资金（学校、医院、州政府）。",
+   "hit": "摄像头由海康代工、贴自有品牌，卖给美国州政府资助的校园项目——命中 Part A/B，不得采购，已装的可能被要求更换。",
+   "miss": "同类摄像头由非受限品牌供货，客户为纯商业零售、不涉联邦资金——不命中 §889（仍可能受 FCC Covered List 约束）。"
+  },
+  {
+   "k": "清单许可例外",
+   "en": "License Exception / General License",
+   "dim": "D3",
+   "define": "清单命中后仍可合法交易的通道：EAR 的许可例外（LVS、TMP、RPL、ENC 等）与 OFAC 的一般许可，在特定额度、用途、对象下无需个案许可。",
+   "src": {
+    "name": "BIS · EAR Part 740",
+    "url": "https://www.bis.doc.gov/index.php/regulations/export-administration-regulations-ear"
+   },
+   "scope": "管的是例外条件：每条例外都限定了金额上限、用途、最终用户与目的地，逐条比对才知能否援用。",
+   "judge": "命中清单后先查有无可用例外，条件全部满足才可援用并书面留痕；任一条件不满足，只能申请个案许可。",
+   "hit": "向实体清单客户发 3,000 美元以内样品、用于测试且不转售——可援用 LVS 例外，不必个案申请。",
+   "miss": "交易涉实体清单客户的军用最终用途——任何许可例外均不适用，只能个案申请，多数被推定拒绝。"
+  },
+  {
+   "k": "外汇与跨境结算",
+   "en": "FX & Cross-border Settlement",
+   "dim": "D6",
+   "define": "收付款路径、币种、结汇与涉敏银行审查的一整套安排。",
+   "why": "制裁合规会先卡在银行端，账户被退单比法律处罚更快致命。",
+   "eg": "新兴市场客户要求第三国代付，触发银行反洗钱问询与账期拉长。",
+   "src": {
+    "name": "国家外汇管理局",
+    "url": "https://www.safe.gov.cn/"
+   }
+  },
+  {
+   "k": "预提所得税 WHT",
+   "en": "Withholding Tax",
+   "dim": "D6",
+   "define": "跨境支付特许权、服务费、股息时由付款方代扣的所得税。",
+   "why": "税率与税收协定待遇直接影响海外利润回流成本。",
+   "eg": "向境外母公司支付品牌使用费，未适用协定税率则多扣 10 个百分点。",
+   "src": {
+    "name": "PwC · Worldwide Tax Summaries",
+    "url": "https://taxsummaries.pwc.com/"
+   }
+  },
+  {
+   "k": "海关估价",
+   "en": "Customs Valuation",
+   "dim": "D1",
+   "define": "海关据以计征关税的价格认定方法，以成交价格为首选。",
+   "why": "低报、分摊运费与特许权费处理不当会被追税并处罚。",
+   "eg": "把运费单独列在发票外，海关仍将其计入完税价格。",
+   "src": {
+    "name": "WCO · Valuation",
+    "url": "https://www.wcotradetools.org/en/customs-valuation"
+   }
+  },
+  {
+   "k": "OFAC",
+   "en": "Office of Foreign Assets Control",
+   "dim": "D2",
+   "define": "美国财政部外国资产控制办公室，负责执行美国经济与贸易制裁，发布并维护 SDN 名单与各国家、行业制裁计划。",
+   "scope": "管的是美国连接点：交易只要涉美国人、美元、美国原产货物或技术，或经美国金融系统清算，就在其管辖范围内。",
+   "judge": "先判断有没有美国连接点，有则必须筛查对手方与资金路径：对手方是否在 SDN、资金是否经美元清算、中间行是否会拦款。",
+   "hit": "中国厂商向中东客户出口设备，货款经纽约银行美元清算——构成美国连接点，须做 SDN 筛查并留存记录。",
+   "miss": "纯境内人民币结算、双方均非美国人、货物不含美国成分——一般不受 OFAC 管辖（仍受中国出口管制与反外国制裁规则约束）。",
+   "src": {
+    "name": "OFAC 官网",
+    "url": "https://ofac.treasury.gov/"
+   }
+  },
+  {
+   "k": "FCC 类别禁令",
+   "en": "FCC Equipment Category Ban",
+   "dim": "D2",
+   "define": "FCC 对特定外国产通信设备实施的设备授权禁令：被认定的不可信设备拿不到 FCC 认证，就无法在美国合法销售。",
+   "scope": "管的是类别加来源：一是设备类别（通信设备、视频监控、消费级路由器、无人机及飞控图传等关键部件），二是生产主体是否属受控外国实体（含其关联品牌与白标代工）。",
+   "judge": "三步判断：产品是否落在受限类别；品牌与关键部件是否由中国等受控外国实体设计制造；是否需要 FCC 设备授权（带射频的基本都要）。当前路由器、无人机类目的具体范围以 FCC 最终公告为准，平台按已公开条目记录。",
+   "hit": "深圳厂商为美国品牌白标代工的 Wi-Fi 路由器，品牌方由中国实体控制——落入外国产路由器类目，无法取得 FCC ID，不能在美国销售。",
+   "miss": "产品不带射频发射（纯被动配件，如线材、支架），或生产主体不属于受控外国实体——不命中该类目禁令。",
+   "src": {
+    "name": "FCC 设备授权与国家安全规则",
+    "url": "https://www.fcc.gov/equipment-authorization"
+   }
+  },
+  {
+   "k": "FCC Covered List",
+   "en": "Covered List (FCC)",
+   "dim": "D2",
+   "define": "FCC 依《安全可信通信网络法》维护的「对国家安全构成威胁的通信设备与服务」清单，是设备授权与联邦补贴的排除依据。",
+   "scope": "管的是设备来源与型号：清单主体的新型设备一律不予认证；使用其设备的网络失去联邦补贴资格。",
+   "judge": "看整机的实际设计与制造来源：品牌是否属清单主体，主板、射频模组是否由其设计或制造，是否以 OEM、白标形式贴牌。",
+   "hit": "整机贴自有品牌，但主板与射频模组由清单内企业设计制造——按 FCC 规则仍视为清单设备，不能获认证。",
+   "miss": "只采购通用芯片（高通、博通、联发科等非清单供应商），整机由自有团队设计——不属 Covered List 设备。",
+   "src": {
+    "name": "FCC Covered List",
+    "url": "https://www.fcc.gov/supplychain/coveredlist"
+   }
+  },
+  {
+   "k": "顶格判定",
+   "en": "Cap Scoring on Hit",
+   "dim": "D2",
+   "define": "平台对「一旦命中就按法定后果上限计分」的处理方式：命中项直接取该维度标注的顶格分，不再按情节折算。",
+   "scope": "管的是评分，不是法律义务：清单与类目禁令的后果是全有或全无（禁止交易、禁止入市），因此不适合按情节打折。",
+   "judge": "命中清单或类目禁令 → 取该行标注的顶格分；未命中但该国确有该制度 → 记 70 分，代表尽调义务仍在；该国根本无此制度 → 不计该项。",
+   "hit": "客户被列入 SDN——D2、D3 各按 100 计，不再讨论情节轻重。",
+   "miss": "该国没有该类清单制度——该项不计分，但仍按该国实际制度判其他维度。",
+   "src": {
+    "name": "平台方法页 · 计分口径",
+    "url": ""
+   }
+  },
+  {
+   "k": "无线制式",
+   "en": "Radio / Wireless Mode",
+   "dim": "D1",
+   "define": "产品的射频发射能力与制式组合：无射频、蓝牙单模、蓝牙加 Wi-Fi 双模，或含蜂窝模组。",
+   "scope": "管的是要不要做型号核准、涉不涉两用物项：有射频就要 FCC ID、CE-RED、UKCA、MIC 等认证；双模及以上常被判为可编程射频。",
+   "judge": "看硬件与固件是否同时具备两种以上射频能力：蓝牙与 Wi-Fi（或蜂窝）并存 → 按双模取不利档；仅蓝牙或完全无射频 → 不计该档。",
+   "hit": "智能音箱同时带 BLE 与 2.4/5G Wi-Fi——属双模，进入多国型号核准与两用物项复核。",
+   "miss": "有线耳机、纯机械支架等无射频产品——不涉型号核准，不计该档。",
+   "src": {
+    "name": "平台口径 · CE-RED / FCC Part 15",
+    "url": ""
+   }
+  },
+  {
+   "k": "RoHS",
+   "en": "Restriction of Hazardous Substances",
+   "dim": "D1",
+   "define": "欧盟《有害物质限制指令》，限制铅、汞、镉、六价铬、多溴联苯与四种邻苯二甲酸酯在电子电气产品中的含量。",
+   "scope": "管的是材料而不是整机：每一种均质材料都要达标（镉 0.01%，其余 0.1%），任一处超标即整机不合规。",
+   "judge": "看三样东西是否齐备：物料清单里有无受限物质、有无第三方检测报告、有无供应商 RoHS 声明与技术档案（保存十年）。三项缺一，出口欧盟即不合规。",
+   "hit": "线材外皮用含铅稳定剂的 PVC，且无检测报告——进欧盟即被判不合规，可能被海关扣留或平台下架。",
+   "miss": "全部物料有供应商 RoHS 声明与检测报告、均质材料均在限值内，技术档案齐备——属合规，不构成风险项。",
+   "src": {
+    "name": "EU RoHS Directive 2011/65/EU",
+    "url": "https://environment.ec.europa.eu/topics/waste-and-recycling/rohs-directive_en"
+   }
+  },
+  {
+   "k": "REACH",
+   "en": "Registration, Evaluation, Authorisation and Restriction of Chemicals",
+   "dim": "D1",
+   "define": "欧盟化学品法规，管化学物质的注册、评估、授权与限制，并维护 SVHC 高关注物质清单。",
+   "scope": "管的是产品里的化学物质：物品中 SVHC 含量超过 0.1%（按物品重量计）须通报并在供应链传递信息；被列入限制清单的物质则禁止使用。",
+   "judge": "判断三件事：部件是否含 SVHC 清单物质且超 0.1%；是否已完成 SCIP 数据库通报；是否随货向下游提供安全使用信息。",
+   "hit": "耳机线材塑化剂 DEHP 含量 0.2%，且未做 SCIP 通报——命中通报义务，欧盟客户可要求退货或整改。",
+   "miss": "全物料 SVHC 均低于 0.1%，或已通报并附安全说明——不构成该项风险。",
+   "src": {
+    "name": "EU REACH Regulation (EC) No 1907/2006",
+    "url": "https://environment.ec.europa.eu/topics/chemicals/reach-regulation_en"
+   }
+  },
+  {
+   "k": "取不利档与 Δ",
+   "en": "Worst-case Scoring / Delta",
+   "dim": "D1",
+   "define": "平台的产品属性计分口径：某项属性按最不利情形取值，得到一个增量 Δ，再按维度累加进综合分。",
+   "scope": "读法拆成两段：取不利档＝宁可从严，按最不利情形计；Δ 后的编号是维度码——D1 贸易合规、D2 地缘政治、D3 出口管制与两用物项、D4 物流航运、D5 合同与法务、D6 资本与结算；数字是加分值，负数为有利档。",
+   "judge": "判断自己的产品落在哪一档：落在不利档加该分；落在中间档记 0；落在有利档减分。同一维度多项累加后封顶 ±12，再按维度权重加权成 0–100 综合分。",
+   "hit": "电池 300Wh（超 100Wh）→ D4 +6；同时走小包直邮 → D1 +4、D4 +3，D4 合计 +9，仍在 ±12 上限内。",
+   "miss": "整柜 FOB 报关、电池 74Wh 且有报告、产品不含加密——三项都落中间档，Δ 全为 0，属性维度不加分。",
+   "src": {
+    "name": "平台方法页 · 属性增量口径",
+    "url": ""
+   }
+  }
+ ]
 }

@@ -2612,10 +2612,19 @@ function glossHTML(t) {
   const src = t.src && t.src.url
     ? '<a class="glt-src" href="' + esc(t.src.url) + '" target="_blank" rel="noopener">' + esc(t.src.name) + " ↗</a>"
     : '<span class="glt-src">依据：' + esc((t.src && t.src.name) || "平台法条库") + "</span>";
+  const row = (lab, txt, cls) => txt
+    ? '<div class="glt-r' + (cls ? " " + cls : "") + '"><u>' + lab + '</u><p>' + esc(txt) + "</p></div>"
+    : "";
+  /* 判定型词条：概念 → 管什么 → 怎么算命中 → 命中示例 → 不命中示例；其余词条保持概念 / 重要性 / 示例 */
   return '<div class="glt-h"><b>' + esc(t.k) + '</b><em>' + esc(t.en || "") + (t.dim ? " · " + esc(t.dim) : "") + "</em></div>" +
-    '<div class="glt-r"><u>概念</u><p>' + esc(t.define) + "</p></div>" +
-    '<div class="glt-r"><u>重要性</u><p>' + esc(t.why) + "</p></div>" +
-    '<div class="glt-r glt-eg"><u>示例</u><p>' + esc(t.eg) + "</p></div>" + src;
+    row("概念", t.define) +
+    row("管什么", t.scope) +
+    row("怎么算命中", t.judge) +
+    row("命中示例", t.hit, "glt-hit") +
+    row("不命中示例", t.miss, "glt-miss") +
+    (!t.scope ? row("重要性", t.why) : "") +
+    (!t.hit ? row("示例", t.eg, "glt-eg") : "") +
+    src;
 }
 function showGloss(el) {
   if (!_glTip) return;
@@ -2623,7 +2632,7 @@ function showGloss(el) {
   _glTip.innerHTML = glossHTML(t);
   _glTip.hidden = false;
   const r = el.getBoundingClientRect();
-  const w = Math.min(320, window.innerWidth - 24);
+  const w = Math.min(404, window.innerWidth - 24);
   _glTip.style.width = w + "px";
   const h = _glTip.offsetHeight;
   const left = Math.max(12, Math.min(r.left + window.scrollX - 12, window.scrollX + window.innerWidth - w - 12));
@@ -2910,23 +2919,23 @@ function renderEnterprise() {
           '<div class="at-l">' +
             '<div class="at-r"><label for="atWh">' + gl("UN38.3", "电池容量（Wh）") + '</label>' +
               '<input type="number" class="at-in" id="atWh" min="0" max="2000" step="1" value="' + Number((E.attrs || {}).wh || 0) + '">' +
-              '<u>&gt;100Wh 取不利档 ΔD4 +6</u></div>' +
-            '<div class="at-r"><label>无线制式</label><div class="at-seg" id="atWL">' +
+              '<u>&gt;100Wh ' + gl("取不利档与 Δ", "取不利档") + ' ΔD4 +6</u></div>' +
+            '<div class="at-r"><label>' + gl("无线制式", "无线制式") + '</label><div class="at-seg" id="atWL">' +
               [["none", "无射频"], ["bt", "蓝牙单模"], ["dual", "蓝牙＋WiFi 双模"]].map((x) =>
                 '<span class="pill' + (((E.attrs || {}).wireless || "none") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
-              '</div><u>双模取不利档 ΔD1 +3</u></div>' +
+              '</div><u>双模' + gl("取不利档与 Δ", "取不利档") + ' ΔD1 +3</u></div>' +
             '<div class="at-r"><label>' + gl("ECCN 编码", "含加密模块") + '</label><div class="at-seg" id="atCR">' +
               [["no", "否"], ["yes", "是（含加密算法）"]].map((x) =>
                 '<span class="pill' + (((E.attrs || {}).crypto || "no") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
-              '</div><u>是取不利档 ΔD3 +6</u></div>' +
+              '</div><u>是' + gl("取不利档与 Δ", "取不利档") + ' ΔD3 +6</u></div>' +
             '<div class="at-r"><label for="atUS">' + gl("原产地规则", "美国原产技术占比") + '（%）</label>' +
               '<input type="number" class="at-in" id="atUS" min="0" max="100" step="1" value="' + Number((E.attrs || {}).usTech || 0) + '">' +
-              '<u>&gt;0% 取不利档 ΔD3 +4</u></div>' +
+              '<u>&gt;0% ' + gl("取不利档与 Δ", "取不利档") + ' ΔD3 +4</u></div>' +
             '<div class="at-r"><label>出口模式</label><div class="at-seg" id="atSH">' +              [["fob", "整柜 FOB"], ["ddp", "整柜 DDP"], ["mail", "小包直邮"]].map((x) =>
                 '<span class="pill' + (((E.attrs || {}).ship || "fob") === x[0] ? " on" : "") + '" data-v="' + x[0] + '">' + x[1] + "</span>").join("") +
-              '</div><u>小包直邮取不利档 ΔD1 +4、ΔD4 +3 · 涉' + gl("最低限度", "最低限度（De Minimis）") + "</u></div>" +
+              '</div><u>小包直邮' + gl("取不利档与 Δ", "取不利档") + ' ΔD1 +4、ΔD4 +3 · 涉' + gl("最低限度", "最低限度（De Minimis）") + "</u></div>" +
             '<div class="at-r at-r-tm"><label>' + gl("商标马德里体系", "目标国商标状态") + '</label><div class="at-tm" id="atTm"></div>' +
-              '<u>未注册 ΔD5 +8，已注册有利档 ΔD5 −4，审查中记 0</u></div>' +
+              '<u>未注册 ' + gl("取不利档与 Δ", "取不利档") + ' ΔD5 +8，已注册有利档 ΔD5 −4，审查中记 0</u></div>' +
           "</div>" +
         "</div></details>" +
 
@@ -2936,16 +2945,22 @@ function renderEnterprise() {
           '<span class="sp"></span><span class="ent-fl opt" id="entSt5">选填</span>' +
           '<em id="entFold5">' + trigSummary() + '</em><i class="fold-ic">▾</i></summary>' +
         '<div class="tg-wrap" id="entTrig">' +
-          [["listed", "交易对手或本方被列入制裁 / " + gl("实体清单"), gl("SDN 名单") + " OFAC、BIS 实体清单 · D2、D3 顶格 100"],
-           ["router", "产品属消费级路由器", "FCC 外国产路由器类别禁令 · D2 顶格 98"],
-           ["uas", "产品属无人机及关键部件", "FCC 外国产无人机禁令 · D2 顶格 92"],
-           ["telecom", "产品属电信 / 视频监控设备", gl("NDAA §889") + " 与 FCC Covered List · D2 顶格 85"]].map((x) =>
+          '<div class="note tg-hint">判定前先看清三件事：受限的对象是谁、受限的参数（或类目）是什么、你的产品落在哪个门槛上。小字里带虚线的词，点开就是判定口径：管什么、怎么算命中、命中与不命中各一个例子。</div>' +
+          [["listed", "交易对手或本方被列入制裁 / " + gl("实体清单"),
+            gl("SDN 名单") + " " + gl("OFAC") + "、" + gl("实体清单", "BIS 实体清单") + " · D2、D3 " + gl("顶格判定", "顶格") + " 100"],
+           ["router", "产品属消费级路由器",
+            gl("FCC 类别禁令", "FCC 外国产路由器类别禁令") + " · D2 " + gl("顶格判定", "顶格") + " 98"],
+           ["uas", "产品属无人机及关键部件",
+            gl("FCC 类别禁令", "FCC 外国产无人机禁令") + " · D2 " + gl("顶格判定", "顶格") + " 92"],
+           ["telecom", "产品属电信 / 视频监控设备",
+            gl("NDAA §889") + " 与 " + gl("FCC Covered List") + " · D2 " + gl("顶格判定", "顶格") + " 85"]].map((x) =>
             '<div class="tg-r"><span class="tg-l">' + x[1] + '</span>' +
             '<span class="tg-s">' + x[2] + '</span>' +
             '<div class="tg-b"><span class="pill' + (((E.trig || {})[x[0]] === "no") ? " on" : "") + '" data-tg="' + x[0] + '" data-v="no">未命中</span>' +
             '<span class="pill' + (((E.trig || {})[x[0]] === "yes") ? " on" : "") + '" data-tg="' + x[0] + '" data-v="yes">命中</span></div></div>').join("") +
         "</div>" +
-        '<div class="note" style="margin-top:6px">未命中时按“机制存在”计 70（清单本身构成尽调义务），命中时按法定后果顶格；确有不适用情形的，按' + gl("清单许可例外", "许可例外") + '举证。</div></details>' +
+        '<div class="note" style="margin-top:6px">未命中时按“机制存在”计 70（清单本身即构成尽调义务），命中时按法定后果' + gl("顶格判定", "顶格") +
+          '；判断对手方是否属于被列主体，先按' + gl("50% 穿透规则", "50% 股权穿透") + '核对关联公司；确有不适用情形的，按' + gl("清单许可例外", "许可例外") + '举证。</div></details>' +
 
       /* ⑥ 权重与国家系数（高级，折叠） */
       '<details class="card ent-card ent-fold" data-step="6"' + foldAttr("6", false) + ">" +
