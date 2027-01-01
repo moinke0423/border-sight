@@ -1,10 +1,10 @@
 {
  "snap": {
   "meta": {
-   "snapshot": "2027.01.01",
-   "generated_at": "2027-01-01T22:02:05+0800",
+   "snapshot": "2027.01.02",
+   "generated_at": "2027-01-02T03:13:31+0800",
    "rule_version": "1.27",
-   "days_of_pipeline": 12,
+   "days_of_pipeline": 13,
    "auto_rule_count": 150,
    "auto_rule_breakdown": {
     "auto_ingest": 11,
@@ -12,14 +12,14 @@
     "eping_daily": 89
    },
    "rules": {
-    "total": 751,
-    "added_7d": 13,
-    "updated": "2027-01-01"
+    "total": 760,
+    "added_7d": 18,
+    "updated": "2027-01-02"
    },
    "news": {
     "events_total": 120,
-    "events_today": 34,
-    "events_7d": 34,
+    "events_today": 33,
+    "events_7d": 33,
     "countries_moved": 191,
     "sources": 3
    }
@@ -24120,35 +24120,366 @@
    "note": "企业档案与差异矩阵待确认后填，此处不预填数字"
   },
   "changes": {
-   "day": "2027-01-01",
+   "day": "2027-01-02",
    "first_run": false,
    "counts": {
-    "today": 493,
+    "today": 445,
     "prev": 493,
-    "added": 2,
+    "added": 9,
     "added_parsed": 0,
-    "added_ext": 1,
-    "removed": 0,
+    "added_ext": 0,
+    "removed": 48,
     "changed": 0,
     "stale": 0,
-    "added_store": 1,
-    "added_7d": 11
+    "added_store": 9,
+    "added_7d": 19
    },
    "added": [
     {
-     "uid": "fr:https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-str",
-     "title": "联邦公报新规 · 商务部 · 15 CFR",
-     "src": "联邦公报新发现",
-     "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-streamlining-the-regulations-governing-the-award-of-attorneys-fees-and-other-expenses"
+     "uid": "reg:ME-BATT-MARK-187-2026",
+     "title": "黑山《电池回收标识与回收信息提供方式规则》（第 187/2026 号公报）",
+     "src": "规则库新增",
+     "url": "https://www.sluzbenilist.me/propisi/401170"
     },
     {
-     "uid": "eff:EPING-G-TBT-N-CHE-306",
-     "title": "瑞士 · 电信设施条例修订（OFCOM）",
-     "src": "当日生效",
-     "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CHE306.docx"
+     "uid": "reg:ME-BATT-PLACE-15-2010",
+     "title": "黑山《电池与蓄电池市场投放申报、回收处理体系设立与运行条例》（第 15/2010 号公报）",
+     "src": "规则库新增",
+     "url": "https://www.sluzbenilist.me/propisi/303553"
+    },
+    {
+     "uid": "reg:ME-EEE-PLACE-2026",
+     "title": "黑山《电气电子设备市场投放申报、废弃物回收处理体系设立与运行条例》",
+     "src": "规则库新增",
+     "url": "https://www.sluzbenilist.me/propisi/339067"
+    },
+    {
+     "uid": "reg:IS-WASTE-63-2014",
+     "title": "冰岛《废物处理法修订》（第 63/2014 号，转化 2008/98/EB、电池与电气电子设备）",
+     "src": "规则库新增",
+     "url": "https://www.island.is/stjornartidindi/nr/d79c31fb-eb48-41a5-ae10-f3b9f19271cb"
+    },
+    {
+     "uid": "reg:IS-TELECOM-70-2022",
+     "title": "冰岛《电信法》（第 70/2022 号）",
+     "src": "规则库新增",
+     "url": "https://www.island.is/stjornartidindi/nr/071f9e66-7028-4720-85c3-9e6293658c98"
+    },
+    {
+     "uid": "reg:IS-TELECOM-39-2007",
+     "title": "冰岛《电信法修订》（第 39/2007 号）",
+     "src": "规则库新增",
+     "url": "https://www.island.is/stjornartidindi/nr/6c09ef78-bce7-43b2-8cda-fcccb1003a22"
+    },
+    {
+     "uid": "reg:GE-CUSTOMS-BATT",
+     "title": "格鲁吉亚《海关法典修订法》（含电池与蓄电池条款）",
+     "src": "规则库新增",
+     "url": "https://www.matsne.gov.ge/ka/document/view/17464"
+    },
+    {
+     "uid": "reg:GE-EEE-WASTE-326-2020",
+     "title": "格鲁吉亚《电气电子设备废弃物管理技术法规修订》（2020 年 5 月 25 日第 326 号政府决议修订）",
+     "src": "规则库新增",
+     "url": "https://www.matsne.gov.ge/ka/document/view/7022386"
+    },
+    {
+     "uid": "reg:GE-ENERGY-LABEL-6497245",
+     "title": "格鲁吉亚《热水器、热水储罐与太阳能板成套设备能效标识技术法规》",
+     "src": "规则库新增",
+     "url": "https://www.matsne.gov.ge/ka/document/view/6497245"
     }
    ],
-   "removed": [],
+   "removed": [
+    {
+     "uid": "eping:G/SPS/N/CAN/1638/Add.1",
+     "title": "Proposed changes to the List of pests regulated by Canada&nbsp;",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122388"
+    },
+    {
+     "uid": "eping:G/SPS/N/CHL/850/Rev.1",
+     "title": "Establishing phytosanitary requirements for the importation of Corylus spp. seeds of any origin;",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122412"
+    },
+    {
+     "uid": "eping:G/SPS/N/CHL/881/Add.1",
+     "title": "Resolución Exenta N° 9.462/2026 que \"Establece requisitos fitosanitarios para la importación de frutos frescos de pimentón o paprika (Capsicum annuum L.) para consumo, producidos bajo invernadero y procedentes de la República de Corea\" (Exempt Resolution No. 9.462/2026 establishing phytosanitary req",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122425"
+    },
+    {
+     "uid": "eping:G/SPS/N/CHL/891/Add.1",
+     "title": "Resolución Exenta N° 11.753/2026 que \"Establece exigencias sanitarias para la importación a Chile de carne de porcino, refrigerada o congelada, y deroga la Resolución Exenta No 3.397 de 1998\" (Exempt Resolution No. 11.753/2026 establishing sanitary requirements for imports into Chile of meat of swin",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122394"
+    },
+    {
+     "uid": "eping:G/SPS/N/CHL/905",
+     "title": "Verifica cumplimiento del proceso de certificación fitosanitaria para la exportación de frutos frescos de Ananas spp. (piña), desde Bolivia a Chile, conforme a la Resolución Exenta SAG N° 2262 de 2022 y sus modificaciones (Verifying compliance with the phytosanitary certification process for the exp",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122454"
+    },
+    {
+     "uid": "eping:G/SPS/N/CRI/371/Add.1",
+     "title": "Resolución para regular la importación de esquejes enraizados de aralia japonesa (Fatsia japonica) para propagación originarios de Países Bajos (Holanda) (Resolution governing the importation of rooted Japanese aralia (Fatsia japonica) cuttings, for propagation, originating in the Netherlands (Holla",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122428"
+    },
+    {
+     "uid": "eping:G/SPS/N/CRI/372/Add.1",
+     "title": "Resolución para regular la importación de raíces frescas de camote (Ipomoea batata) para consumo fresco originarias de Perú (Resolution governing the importation of fresh sweet potatoes (Ipomoea batata), for consumption, originating in Peru)Costa Rica hereby notifies the entry into force of the phyt",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122429"
+    },
+    {
+     "uid": "eping:G/SPS/N/CRI/373/Add.1",
+     "title": "Resolución para regular la importación de frutas de manzana (Malus domestica) para consumo fresco originarias de Nueva Zelanda (Resolution governing the importation of fresh apples (Malus domestica), for consumption, originating in New Zealand)Costa Rica hereby notifies the entry into force of the p",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122430"
+    },
+    {
+     "uid": "eping:G/SPS/N/EU/1/Add.2/Corr.1",
+     "title": "Draft Commission Regulation amending Annex II to Regulation (EC) No. 1333/2008 of the European Parliament and of the Council as regards the conditions of use and the use levels for aluminium-containing food additives",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122432"
+    },
+    {
+     "uid": "eping:G/SPS/N/EU/1000",
+     "title": "Commission Implementing Regulation (Eu) 2026/2757 of 16 December 2026 concerning the authorization of L-histidine monohydrochloride monohydrate produced with Escherichia coli CCTCC M 20241089 as a feed additive for all animal species (Text with EEA relevance)",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122453"
+    },
+    {
+     "uid": "eping:G/SPS/N/EU/1001",
+     "title": "Commission Implementing Regulation (EU) 2026/2787 of 16 December 2026 concerning the renewal of the authorisation of a preparation of Lactiplantibacillus plantarum ATCC PTA-6139 and a preparation of Lacticaseibacillus paracasei ATCC PTA-6135 as feed additives for all animal species, repealing Implem",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122457"
+    },
+    {
+     "uid": "eping:G/SPS/N/EU/1002",
+     "title": "Commission Implementing Regulation (EU) 2026/2782 of 16 December 2026 concerning the renewal of the authorization of copper bislysinate and a preparation of copper bislysinate as feed additives for all animal species and repealing Implementing Regulation (EU) No 1230/2014 (Text with EEA relevance)",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122458"
+    },
+    {
+     "uid": "eping:G/SPS/N/EU/923/Add.1",
+     "title": "Regulation on monacolins from red yeast rice&nbsp;",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122426"
+    },
+    {
+     "uid": "eping:G/SPS/N/EU/998",
+     "title": "Commission Implementing Regulation (EU) 2026/2714 of 11 December 2026 amending Implementing Regulation (EU) 2024/251 as regards the addition of strain accession numbers for the preparations of Lactiplantibacillus plantarum CNCM I-3235, Pediococcus acidilactici CNCM I-3237, Pediococcus pentosaceus NC",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122446"
+    },
+    {
+     "uid": "eping:G/SPS/N/EU/999",
+     "title": "Commission Implementing Regulation (EU) 2026/2753 of 16 December 2026 concerning the renewal of the authorisation of a preparation of red carotenoid-rich Paracoccus carotinifaciens as a feed additive for salmons and trouts and repealing Implementing Regulation (EC) No 721/2008 (Text with EEA relevan",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122450"
+    },
+    {
+     "uid": "eping:G/SPS/N/JPN/1432/Add.1",
+     "title": "Proposed revision of Ministerial Ordinance on the Specifications and Standards of Feeds and Feed Additives",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122400"
+    },
+    {
+     "uid": "eping:G/SPS/N/JPN/1442",
+     "title": "Revocation of the Designations of the Feed Additives Amprolium-Ethopabate and Amprolium-Ethopabate-Sulfaquinoxaline, and Designation of Amprolium as a Feed Additive",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122300"
+    },
+    {
+     "uid": "eping:G/SPS/N/JPN/1443",
+     "title": "Amendment to&nbsp;the Specifications and Standards for Foods, Food Additives, Etc.&nbsp;Under the Food Sanitation&nbsp;Act",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122406"
+    },
+    {
+     "uid": "eping:G/SPS/N/KAZ/163/Add.1",
+     "title": "Letter of the Committee for Veterinary Control and Surveillance of the Ministry of Agriculture of the Republic of Kazakhstan on lifting of previously introduced temporary restrictions",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122088"
+    },
+    {
+     "uid": "eping:G/SPS/N/THA/823",
+     "title": "Notification of the Ministry of Public Health (No. …) B.E. ... Issued by the virtue of the Food Act B.E. 2522 (1979) Title: Production Processes, Equipment/ Utensils and Storage of Food Derived from Animal Cell Culture",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122418"
+    },
+    {
+     "uid": "eping:G/SPS/N/TPKM/658/Add.1",
+     "title": "Draft Sanitation Standards for Contaminants and Toxins in Foods",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/119468"
+    },
+    {
+     "uid": "eping:G/SPS/N/TPKM/659/Add.1",
+     "title": "The implementation of the \"Quarantine Requirements for the Importation of Plants or Plant Products\"",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122270"
+    },
+    {
+     "uid": "eping:G/TBT/N/CHN/2396",
+     "title": "National Standard of the P.R.C., Implants for surgery—Metallic materials—Part 4: Cobalt-chromium-molybdenum casting alloy",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122150"
+    },
+    {
+     "uid": "eping:G/TBT/N/CHN/2397",
+     "title": "National Standard of the P.R.C., Evaluation specification for safety grading of lithium ion cells",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122396"
+    },
+    {
+     "uid": "eping:G/TBT/N/CHN/2398",
+     "title": "National Standard of the P.R.C., Secondary lithium batteries used in electrical energy storage systems —Safety evaluation specification",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122397"
+    },
+    {
+     "uid": "eping:G/TBT/N/CHN/2399",
+     "title": "National Standard of the P.R.C., Coding rules of lithium ion batteries",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122398"
+    },
+    {
+     "uid": "eping:G/TBT/N/CHN/2400",
+     "title": "National Standard of the P.R.C., Road tanker for dangerous liquid goods transportation— Part 1:Technical requirements of atmospheric pressure metal tank",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122399"
+    },
+    {
+     "uid": "eping:G/TBT/N/CHN/2401",
+     "title": "National Standard of the P.R.C., Safety technical requirements of charger for electric motorcycles and electric mopeds",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122402"
+    },
+    {
+     "uid": "eping:G/TBT/N/CHN/2402",
+     "title": "National Standard of the P.R.C., Safety-belt anchorages and safety-belts of totally-enclosed three-wheeled motorcycles",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122403"
+    },
+    {
+     "uid": "eping:G/TBT/N/CHN/2403",
+     "title": "National Standard of the P.R.C., Post crash safety requirement for electric vehicle",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122404"
+    },
+    {
+     "uid": "eping:G/TBT/N/ECU/428/Rev.2/Add.1",
+     "title": "Primera Revisión del Reglamento Técnico Ecuatoriano RTE INEN 110 (1R) \"Eficiencia energética para calentadores de agua eléctricos de acumulación de uso doméstico\" (First revision (1R) of Ecuadorian Technical Regulation RTE INEN 110: \"Energy efficiency of electric storage water heaters for household ",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122424"
+    },
+    {
+     "uid": "eping:G/TBT/N/ECU/484/Rev.2/Add.1",
+     "title": "Primera Revisión del REGLAMENTO TÉCNICO ECUATORIANO RTE INEN 247 (1R) “Seguridad eléctrica y eficiencia energética para calentadores de agua eléctricos instantáneos sin acumulación de agua”",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122423"
+    },
+    {
+     "uid": "eping:G/TBT/N/EGY/605",
+     "title": "Law No. 164 for year 2026 Amending&nbsp;some provisions of the Egyptian Electricity Law No. 87/2015, published in the Official Gazette on 10 December 2026.",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122448"
+    },
+    {
+     "uid": "eping:G/TBT/N/EGY/606",
+     "title": "The draft of the Egyptian Standard ES \"Medical electrical equipment –Particular requirements for the basic safety and essential performance &nbsp; of peritoneal dialysis equipment&nbsp;\"&nbsp;",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122451"
+    },
+    {
+     "uid": "eping:G/TBT/N/EGY/607",
+     "title": "The draft of the Egyptian Standard ES “Medical electrical equipment –Particular requirements for the basic safety and essential performance of aemodialysis, haemodiafiltration and haemofiltration equipment”.",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122452"
+    },
+    {
+     "uid": "eping:G/TBT/N/EU/1261",
+     "title": "Draft Commission Regulation amending Annex III to Regulation (EC) No 1107/2009 of the European Parliament and of the Council by adding four co-formulants which are not accepted for inclusion in plant protection products.&nbsp;",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122386"
+    },
+    {
+     "uid": "eping:G/TBT/N/JOR/114",
+     "title": "DJS 2447:2026 –&nbsp; General Requirements for Genetically Modified Processed Food and Feed.",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122420"
+    },
+    {
+     "uid": "eping:G/TBT/N/JOR/115",
+     "title": "DJS 816:2026 –&nbsp; Meat and meat products ـــ&nbsp;Sausage Products &nbsp;",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122421"
+    },
+    {
+     "uid": "eping:G/TBT/N/JPN/917/Add.1",
+     "title": "Proposed&nbsp;revision of Ministerial Ordinance on the Specifications and Standards of Feeds and Feed Additives.",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122401"
+    },
+    {
+     "uid": "eping:G/TBT/N/JPN/925",
+     "title": "Partial Amendment of the&nbsp;Regulation for Enforcement of the Radio Act, etc.&nbsp;",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122405"
+    },
+    {
+     "uid": "eping:G/TBT/N/JPN/926",
+     "title": "Amendment to the Food Labelling Standards under the Food Labelling Act and&nbsp;the&nbsp;Cabinet Office Order prescribing matters that have a significant impact on safety when ingesting food as provided in Article 6, Paragraph (8) of the Food Labelling Act",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/121799"
+    },
+    {
+     "uid": "eping:G/TBT/N/JPN/927",
+     "title": "Revocation of the Designations of the Feed Additives Amprolium-Ethopabate and Amprolium-Ethopabate-Sulfaquinoxaline, and Designation of Amprolium as a Feed Additive.&nbsp;",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122301"
+    },
+    {
+     "uid": "eping:G/TBT/N/MYS/143",
+     "title": "Draft Amendments of&nbsp;Jam, Fruit Jelly, Marmalade and Seri Kaya&nbsp;Under Food Regulations 1985 [ P.U. (A) 437/1985 ].&nbsp;",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122410"
+    },
+    {
+     "uid": "eping:G/TBT/N/THA/772/Add.2",
+     "title": "Notification of the Committee on Labels, RE:&nbsp;Determination of&nbsp;Vehicles and Electric Vehicles&nbsp;as Label-Controlled Products",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122431"
+    },
+    {
+     "uid": "eping:G/TBT/N/TPKM/613",
+     "title": "Proposal for Legal Inspection Requirements for Hot-dip Zinc-coated Steel Coils and Related Products",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/121800"
+    },
+    {
+     "uid": "eping:G/TBT/N/TUR/242",
+     "title": "TURKISH FOOD CODEX COMMUNIQUÉ ON FRUIT JAM, JELLY, MARMALADE AND SWEETENED CHESTNUT PURÉE",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/121169"
+    },
+    {
+     "uid": "eping:G/TBT/N/TUR/53/Rev.1",
+     "title": "Turkish Food Codex Communiqué on Fruit Juices and Similar Products&nbsp;",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/119396"
+    },
+    {
+     "uid": "eping:G/TBT/N/VNM/469",
+     "title": "Circular on Traceability and the Roadmap for Mandatory Application to High-Risk Products and Goods under the Management Responsibility of the Ministry of Science and Technology.",
+     "src": "eping",
+     "url": "https://eping.wto.org/en/Notification/Details/122391"
+    }
+   ],
    "changed": [],
    "news": [
     {
@@ -25142,37 +25473,9 @@
      "n_countries": 1,
      "gate": "2 源交叉（1 国）",
      "verified": true
-    },
-    {
-     "title": "IDF probe finds hostage likely killed in Gaza airstrike two days after October 7",
-     "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQVUVXYlN2aS1oYXV4Q1hjXy1nNTRnQTh3bHdRZE1vblRMeEVINFJWamlhdTVnaHpmVlctbXlWLXFQYThzTFZXY0NDY053dFR1WGdEUW4xcENpZ0x4cnFQMDRVcUk1bkdodjRCWUxCaEY4SF9SQTlBdzFLMjB0TkdFa0pGODN6RDFHaHBjaHg3R3JTNmRwUTloamlzSnBWdXRDSGllWEk2dFhIZVVockFNUldOWjhMQmFaOWtBRjZzcFlXU0gwdWp0cHBZQ1ZCUEtuUEdvM1Bna1BTeDlmQWdMbFBJN0tOSVdtWkxmUjdRdEM3dnJGYzZQRlExRXYtbEQtTDhZWjdHRFVJVU5BZUQ4RWlPMmFTeV9XNW95T1RTdnVhOFdINDlB?oc=5",
-     "domain": "haaretz",
-     "family": "D2-01",
-     "family_name": "武装冲突爆发与升级",
-     "dim": "D2",
-     "direction": 1,
-     "points": 2.8,
-     "day": "2026.12.25",
-     "tags": [
-      "武装冲突爆发与升级",
-      "D2"
-     ],
-     "countries": [],
-     "kw": [
-      "airstrike"
-     ],
-     "strength": 5,
-     "weight": 0.8,
-     "decay": 0.794,
-     "tone_w": 1.0,
-     "hedge_w": 0.5,
-     "n_domains": 1,
-     "n_countries": 1,
-     "gate": "主流媒体单源 haaretz",
-     "verified": true
     }
    ],
-   "news_as_of": "2027.01.01"
+   "news_as_of": "2027.01.02"
   },
   "pending": {
    "total": 11,
@@ -25279,13 +25582,13 @@
   }
  },
  "eping": {
-  "latest_distributed": "2026-12-22",
-  "gap_days": 10,
-  "window_items": 48,
+  "latest_distributed": null,
+  "gap_days": null,
+  "window_items": 0,
   "new_ids": 0,
-  "members": 15
+  "members": 0
  },
- "n_rules": 751,
+ "n_rules": 760,
  "tl": [
   {
    "id": "JP-RECYCLE",
@@ -28267,7 +28570,7 @@
   ]
  },
  "hist": {
-  "updated_at": "2027-01-01T21:26:59+0800",
+  "updated_at": "2027-01-01T22:02:05+0800",
   "today": "2027-01-01",
   "note": "每条都取自当日快照与法条生效日，没有模拟值",
   "points": [
@@ -28334,60 +28637,432 @@
   ]
  },
  "chg": {
-  "day": "2027-01-01",
-  "updated_at": "2027-01-01T22:02:04+0800",
+  "day": "2027-01-02",
+  "updated_at": "2027-01-02T03:13:29+0800",
   "first_run": false,
   "counts": {
-   "today": 493,
+   "today": 445,
    "prev": 493,
-   "added": 2,
+   "added": 9,
    "added_parsed": 0,
-   "added_ext": 1,
-   "removed": 0,
+   "added_ext": 0,
+   "removed": 48,
    "changed": 0,
    "stale": 0,
-   "added_store": 1,
-   "added_7d": 11
+   "added_store": 9,
+   "added_7d": 19
   },
   "by_src": {
-   "联邦公报新发现": 1,
-   "当日生效": 1
+   "规则库新增": 9
   },
   "added": [
    {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-str",
-    "title": "联邦公报新规 · 商务部 · 15 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-streamlining-the-regulations-governing-the-award-of-attorneys-fees-and-other-expenses"
+    "uid": "reg:ME-BATT-MARK-187-2026",
+    "title": "黑山《电池回收标识与回收信息提供方式规则》（第 187/2026 号公报）",
+    "src": "规则库新增",
+    "url": "https://www.sluzbenilist.me/propisi/401170"
    },
    {
-    "uid": "eff:EPING-G-TBT-N-CHE-306",
-    "title": "瑞士 · 电信设施条例修订（OFCOM）",
-    "src": "当日生效",
-    "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CHE306.docx"
+    "uid": "reg:ME-BATT-PLACE-15-2010",
+    "title": "黑山《电池与蓄电池市场投放申报、回收处理体系设立与运行条例》（第 15/2010 号公报）",
+    "src": "规则库新增",
+    "url": "https://www.sluzbenilist.me/propisi/303553"
+   },
+   {
+    "uid": "reg:ME-EEE-PLACE-2026",
+    "title": "黑山《电气电子设备市场投放申报、废弃物回收处理体系设立与运行条例》",
+    "src": "规则库新增",
+    "url": "https://www.sluzbenilist.me/propisi/339067"
+   },
+   {
+    "uid": "reg:IS-WASTE-63-2014",
+    "title": "冰岛《废物处理法修订》（第 63/2014 号，转化 2008/98/EB、电池与电气电子设备）",
+    "src": "规则库新增",
+    "url": "https://www.island.is/stjornartidindi/nr/d79c31fb-eb48-41a5-ae10-f3b9f19271cb"
+   },
+   {
+    "uid": "reg:IS-TELECOM-70-2022",
+    "title": "冰岛《电信法》（第 70/2022 号）",
+    "src": "规则库新增",
+    "url": "https://www.island.is/stjornartidindi/nr/071f9e66-7028-4720-85c3-9e6293658c98"
+   },
+   {
+    "uid": "reg:IS-TELECOM-39-2007",
+    "title": "冰岛《电信法修订》（第 39/2007 号）",
+    "src": "规则库新增",
+    "url": "https://www.island.is/stjornartidindi/nr/6c09ef78-bce7-43b2-8cda-fcccb1003a22"
+   },
+   {
+    "uid": "reg:GE-CUSTOMS-BATT",
+    "title": "格鲁吉亚《海关法典修订法》（含电池与蓄电池条款）",
+    "src": "规则库新增",
+    "url": "https://www.matsne.gov.ge/ka/document/view/17464"
+   },
+   {
+    "uid": "reg:GE-EEE-WASTE-326-2020",
+    "title": "格鲁吉亚《电气电子设备废弃物管理技术法规修订》（2020 年 5 月 25 日第 326 号政府决议修订）",
+    "src": "规则库新增",
+    "url": "https://www.matsne.gov.ge/ka/document/view/7022386"
+   },
+   {
+    "uid": "reg:GE-ENERGY-LABEL-6497245",
+    "title": "格鲁吉亚《热水器、热水储罐与太阳能板成套设备能效标识技术法规》",
+    "src": "规则库新增",
+    "url": "https://www.matsne.gov.ge/ka/document/view/6497245"
    }
   ],
   "added_ext": [
    {
-    "uid": "fr:https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-str",
-    "title": "联邦公报新规 · 商务部 · 15 CFR",
-    "src": "联邦公报新发现",
-    "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26656/updating-and-streamlining-the-regulations-governing-the-award-of-attorneys-fees-and-other-expenses"
+    "uid": "reg:ME-BATT-MARK-187-2026",
+    "title": "黑山《电池回收标识与回收信息提供方式规则》（第 187/2026 号公报）",
+    "src": "规则库新增",
+    "url": "https://www.sluzbenilist.me/propisi/401170"
    },
    {
-    "uid": "eff:EPING-G-TBT-N-CHE-306",
-    "title": "瑞士 · 电信设施条例修订（OFCOM）",
-    "src": "当日生效",
-    "url": "https://docs.wto.org/imrd/directdoc.asp?DDFDocuments/T/G/TBTN26/CHE306.docx"
+    "uid": "reg:ME-BATT-PLACE-15-2010",
+    "title": "黑山《电池与蓄电池市场投放申报、回收处理体系设立与运行条例》（第 15/2010 号公报）",
+    "src": "规则库新增",
+    "url": "https://www.sluzbenilist.me/propisi/303553"
+   },
+   {
+    "uid": "reg:ME-EEE-PLACE-2026",
+    "title": "黑山《电气电子设备市场投放申报、废弃物回收处理体系设立与运行条例》",
+    "src": "规则库新增",
+    "url": "https://www.sluzbenilist.me/propisi/339067"
+   },
+   {
+    "uid": "reg:IS-WASTE-63-2014",
+    "title": "冰岛《废物处理法修订》（第 63/2014 号，转化 2008/98/EB、电池与电气电子设备）",
+    "src": "规则库新增",
+    "url": "https://www.island.is/stjornartidindi/nr/d79c31fb-eb48-41a5-ae10-f3b9f19271cb"
+   },
+   {
+    "uid": "reg:IS-TELECOM-70-2022",
+    "title": "冰岛《电信法》（第 70/2022 号）",
+    "src": "规则库新增",
+    "url": "https://www.island.is/stjornartidindi/nr/071f9e66-7028-4720-85c3-9e6293658c98"
+   },
+   {
+    "uid": "reg:IS-TELECOM-39-2007",
+    "title": "冰岛《电信法修订》（第 39/2007 号）",
+    "src": "规则库新增",
+    "url": "https://www.island.is/stjornartidindi/nr/6c09ef78-bce7-43b2-8cda-fcccb1003a22"
+   },
+   {
+    "uid": "reg:GE-CUSTOMS-BATT",
+    "title": "格鲁吉亚《海关法典修订法》（含电池与蓄电池条款）",
+    "src": "规则库新增",
+    "url": "https://www.matsne.gov.ge/ka/document/view/17464"
+   },
+   {
+    "uid": "reg:GE-EEE-WASTE-326-2020",
+    "title": "格鲁吉亚《电气电子设备废弃物管理技术法规修订》（2020 年 5 月 25 日第 326 号政府决议修订）",
+    "src": "规则库新增",
+    "url": "https://www.matsne.gov.ge/ka/document/view/7022386"
+   },
+   {
+    "uid": "reg:GE-ENERGY-LABEL-6497245",
+    "title": "格鲁吉亚《热水器、热水储罐与太阳能板成套设备能效标识技术法规》",
+    "src": "规则库新增",
+    "url": "https://www.matsne.gov.ge/ka/document/view/6497245"
    }
   ],
-  "removed": [],
+  "removed": [
+   {
+    "uid": "eping:G/SPS/N/CAN/1638/Add.1",
+    "title": "Proposed changes to the List of pests regulated by Canada&nbsp;",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122388"
+   },
+   {
+    "uid": "eping:G/SPS/N/CHL/850/Rev.1",
+    "title": "Establishing phytosanitary requirements for the importation of Corylus spp. seeds of any origin;",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122412"
+   },
+   {
+    "uid": "eping:G/SPS/N/CHL/881/Add.1",
+    "title": "Resolución Exenta N° 9.462/2026 que \"Establece requisitos fitosanitarios para la importación de frutos frescos de pimentón o paprika (Capsicum annuum L.) para consumo, producidos bajo invernadero y procedentes de la República de Corea\" (Exempt Resolution No. 9.462/2026 establishing phytosanitary req",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122425"
+   },
+   {
+    "uid": "eping:G/SPS/N/CHL/891/Add.1",
+    "title": "Resolución Exenta N° 11.753/2026 que \"Establece exigencias sanitarias para la importación a Chile de carne de porcino, refrigerada o congelada, y deroga la Resolución Exenta No 3.397 de 1998\" (Exempt Resolution No. 11.753/2026 establishing sanitary requirements for imports into Chile of meat of swin",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122394"
+   },
+   {
+    "uid": "eping:G/SPS/N/CHL/905",
+    "title": "Verifica cumplimiento del proceso de certificación fitosanitaria para la exportación de frutos frescos de Ananas spp. (piña), desde Bolivia a Chile, conforme a la Resolución Exenta SAG N° 2262 de 2022 y sus modificaciones (Verifying compliance with the phytosanitary certification process for the exp",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122454"
+   },
+   {
+    "uid": "eping:G/SPS/N/CRI/371/Add.1",
+    "title": "Resolución para regular la importación de esquejes enraizados de aralia japonesa (Fatsia japonica) para propagación originarios de Países Bajos (Holanda) (Resolution governing the importation of rooted Japanese aralia (Fatsia japonica) cuttings, for propagation, originating in the Netherlands (Holla",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122428"
+   },
+   {
+    "uid": "eping:G/SPS/N/CRI/372/Add.1",
+    "title": "Resolución para regular la importación de raíces frescas de camote (Ipomoea batata) para consumo fresco originarias de Perú (Resolution governing the importation of fresh sweet potatoes (Ipomoea batata), for consumption, originating in Peru)Costa Rica hereby notifies the entry into force of the phyt",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122429"
+   },
+   {
+    "uid": "eping:G/SPS/N/CRI/373/Add.1",
+    "title": "Resolución para regular la importación de frutas de manzana (Malus domestica) para consumo fresco originarias de Nueva Zelanda (Resolution governing the importation of fresh apples (Malus domestica), for consumption, originating in New Zealand)Costa Rica hereby notifies the entry into force of the p",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122430"
+   },
+   {
+    "uid": "eping:G/SPS/N/EU/1/Add.2/Corr.1",
+    "title": "Draft Commission Regulation amending Annex II to Regulation (EC) No. 1333/2008 of the European Parliament and of the Council as regards the conditions of use and the use levels for aluminium-containing food additives",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122432"
+   },
+   {
+    "uid": "eping:G/SPS/N/EU/1000",
+    "title": "Commission Implementing Regulation (Eu) 2026/2757 of 16 December 2026 concerning the authorization of L-histidine monohydrochloride monohydrate produced with Escherichia coli CCTCC M 20241089 as a feed additive for all animal species (Text with EEA relevance)",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122453"
+   },
+   {
+    "uid": "eping:G/SPS/N/EU/1001",
+    "title": "Commission Implementing Regulation (EU) 2026/2787 of 16 December 2026 concerning the renewal of the authorisation of a preparation of Lactiplantibacillus plantarum ATCC PTA-6139 and a preparation of Lacticaseibacillus paracasei ATCC PTA-6135 as feed additives for all animal species, repealing Implem",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122457"
+   },
+   {
+    "uid": "eping:G/SPS/N/EU/1002",
+    "title": "Commission Implementing Regulation (EU) 2026/2782 of 16 December 2026 concerning the renewal of the authorization of copper bislysinate and a preparation of copper bislysinate as feed additives for all animal species and repealing Implementing Regulation (EU) No 1230/2014 (Text with EEA relevance)",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122458"
+   },
+   {
+    "uid": "eping:G/SPS/N/EU/923/Add.1",
+    "title": "Regulation on monacolins from red yeast rice&nbsp;",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122426"
+   },
+   {
+    "uid": "eping:G/SPS/N/EU/998",
+    "title": "Commission Implementing Regulation (EU) 2026/2714 of 11 December 2026 amending Implementing Regulation (EU) 2024/251 as regards the addition of strain accession numbers for the preparations of Lactiplantibacillus plantarum CNCM I-3235, Pediococcus acidilactici CNCM I-3237, Pediococcus pentosaceus NC",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122446"
+   },
+   {
+    "uid": "eping:G/SPS/N/EU/999",
+    "title": "Commission Implementing Regulation (EU) 2026/2753 of 16 December 2026 concerning the renewal of the authorisation of a preparation of red carotenoid-rich Paracoccus carotinifaciens as a feed additive for salmons and trouts and repealing Implementing Regulation (EC) No 721/2008 (Text with EEA relevan",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122450"
+   },
+   {
+    "uid": "eping:G/SPS/N/JPN/1432/Add.1",
+    "title": "Proposed revision of Ministerial Ordinance on the Specifications and Standards of Feeds and Feed Additives",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122400"
+   },
+   {
+    "uid": "eping:G/SPS/N/JPN/1442",
+    "title": "Revocation of the Designations of the Feed Additives Amprolium-Ethopabate and Amprolium-Ethopabate-Sulfaquinoxaline, and Designation of Amprolium as a Feed Additive",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122300"
+   },
+   {
+    "uid": "eping:G/SPS/N/JPN/1443",
+    "title": "Amendment to&nbsp;the Specifications and Standards for Foods, Food Additives, Etc.&nbsp;Under the Food Sanitation&nbsp;Act",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122406"
+   },
+   {
+    "uid": "eping:G/SPS/N/KAZ/163/Add.1",
+    "title": "Letter of the Committee for Veterinary Control and Surveillance of the Ministry of Agriculture of the Republic of Kazakhstan on lifting of previously introduced temporary restrictions",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122088"
+   },
+   {
+    "uid": "eping:G/SPS/N/THA/823",
+    "title": "Notification of the Ministry of Public Health (No. …) B.E. ... Issued by the virtue of the Food Act B.E. 2522 (1979) Title: Production Processes, Equipment/ Utensils and Storage of Food Derived from Animal Cell Culture",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122418"
+   },
+   {
+    "uid": "eping:G/SPS/N/TPKM/658/Add.1",
+    "title": "Draft Sanitation Standards for Contaminants and Toxins in Foods",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/119468"
+   },
+   {
+    "uid": "eping:G/SPS/N/TPKM/659/Add.1",
+    "title": "The implementation of the \"Quarantine Requirements for the Importation of Plants or Plant Products\"",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122270"
+   },
+   {
+    "uid": "eping:G/TBT/N/CHN/2396",
+    "title": "National Standard of the P.R.C., Implants for surgery—Metallic materials—Part 4: Cobalt-chromium-molybdenum casting alloy",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122150"
+   },
+   {
+    "uid": "eping:G/TBT/N/CHN/2397",
+    "title": "National Standard of the P.R.C., Evaluation specification for safety grading of lithium ion cells",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122396"
+   },
+   {
+    "uid": "eping:G/TBT/N/CHN/2398",
+    "title": "National Standard of the P.R.C., Secondary lithium batteries used in electrical energy storage systems —Safety evaluation specification",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122397"
+   },
+   {
+    "uid": "eping:G/TBT/N/CHN/2399",
+    "title": "National Standard of the P.R.C., Coding rules of lithium ion batteries",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122398"
+   },
+   {
+    "uid": "eping:G/TBT/N/CHN/2400",
+    "title": "National Standard of the P.R.C., Road tanker for dangerous liquid goods transportation— Part 1:Technical requirements of atmospheric pressure metal tank",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122399"
+   },
+   {
+    "uid": "eping:G/TBT/N/CHN/2401",
+    "title": "National Standard of the P.R.C., Safety technical requirements of charger for electric motorcycles and electric mopeds",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122402"
+   },
+   {
+    "uid": "eping:G/TBT/N/CHN/2402",
+    "title": "National Standard of the P.R.C., Safety-belt anchorages and safety-belts of totally-enclosed three-wheeled motorcycles",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122403"
+   },
+   {
+    "uid": "eping:G/TBT/N/CHN/2403",
+    "title": "National Standard of the P.R.C., Post crash safety requirement for electric vehicle",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122404"
+   },
+   {
+    "uid": "eping:G/TBT/N/ECU/428/Rev.2/Add.1",
+    "title": "Primera Revisión del Reglamento Técnico Ecuatoriano RTE INEN 110 (1R) \"Eficiencia energética para calentadores de agua eléctricos de acumulación de uso doméstico\" (First revision (1R) of Ecuadorian Technical Regulation RTE INEN 110: \"Energy efficiency of electric storage water heaters for household ",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122424"
+   },
+   {
+    "uid": "eping:G/TBT/N/ECU/484/Rev.2/Add.1",
+    "title": "Primera Revisión del REGLAMENTO TÉCNICO ECUATORIANO RTE INEN 247 (1R) “Seguridad eléctrica y eficiencia energética para calentadores de agua eléctricos instantáneos sin acumulación de agua”",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122423"
+   },
+   {
+    "uid": "eping:G/TBT/N/EGY/605",
+    "title": "Law No. 164 for year 2026 Amending&nbsp;some provisions of the Egyptian Electricity Law No. 87/2015, published in the Official Gazette on 10 December 2026.",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122448"
+   },
+   {
+    "uid": "eping:G/TBT/N/EGY/606",
+    "title": "The draft of the Egyptian Standard ES \"Medical electrical equipment –Particular requirements for the basic safety and essential performance &nbsp; of peritoneal dialysis equipment&nbsp;\"&nbsp;",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122451"
+   },
+   {
+    "uid": "eping:G/TBT/N/EGY/607",
+    "title": "The draft of the Egyptian Standard ES “Medical electrical equipment –Particular requirements for the basic safety and essential performance of aemodialysis, haemodiafiltration and haemofiltration equipment”.",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122452"
+   },
+   {
+    "uid": "eping:G/TBT/N/EU/1261",
+    "title": "Draft Commission Regulation amending Annex III to Regulation (EC) No 1107/2009 of the European Parliament and of the Council by adding four co-formulants which are not accepted for inclusion in plant protection products.&nbsp;",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122386"
+   },
+   {
+    "uid": "eping:G/TBT/N/JOR/114",
+    "title": "DJS 2447:2026 –&nbsp; General Requirements for Genetically Modified Processed Food and Feed.",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122420"
+   },
+   {
+    "uid": "eping:G/TBT/N/JOR/115",
+    "title": "DJS 816:2026 –&nbsp; Meat and meat products ـــ&nbsp;Sausage Products &nbsp;",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122421"
+   },
+   {
+    "uid": "eping:G/TBT/N/JPN/917/Add.1",
+    "title": "Proposed&nbsp;revision of Ministerial Ordinance on the Specifications and Standards of Feeds and Feed Additives.",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122401"
+   },
+   {
+    "uid": "eping:G/TBT/N/JPN/925",
+    "title": "Partial Amendment of the&nbsp;Regulation for Enforcement of the Radio Act, etc.&nbsp;",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122405"
+   },
+   {
+    "uid": "eping:G/TBT/N/JPN/926",
+    "title": "Amendment to the Food Labelling Standards under the Food Labelling Act and&nbsp;the&nbsp;Cabinet Office Order prescribing matters that have a significant impact on safety when ingesting food as provided in Article 6, Paragraph (8) of the Food Labelling Act",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/121799"
+   },
+   {
+    "uid": "eping:G/TBT/N/JPN/927",
+    "title": "Revocation of the Designations of the Feed Additives Amprolium-Ethopabate and Amprolium-Ethopabate-Sulfaquinoxaline, and Designation of Amprolium as a Feed Additive.&nbsp;",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122301"
+   },
+   {
+    "uid": "eping:G/TBT/N/MYS/143",
+    "title": "Draft Amendments of&nbsp;Jam, Fruit Jelly, Marmalade and Seri Kaya&nbsp;Under Food Regulations 1985 [ P.U. (A) 437/1985 ].&nbsp;",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122410"
+   },
+   {
+    "uid": "eping:G/TBT/N/THA/772/Add.2",
+    "title": "Notification of the Committee on Labels, RE:&nbsp;Determination of&nbsp;Vehicles and Electric Vehicles&nbsp;as Label-Controlled Products",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122431"
+   },
+   {
+    "uid": "eping:G/TBT/N/TPKM/613",
+    "title": "Proposal for Legal Inspection Requirements for Hot-dip Zinc-coated Steel Coils and Related Products",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/121800"
+   },
+   {
+    "uid": "eping:G/TBT/N/TUR/242",
+    "title": "TURKISH FOOD CODEX COMMUNIQUÉ ON FRUIT JAM, JELLY, MARMALADE AND SWEETENED CHESTNUT PURÉE",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/121169"
+   },
+   {
+    "uid": "eping:G/TBT/N/TUR/53/Rev.1",
+    "title": "Turkish Food Codex Communiqué on Fruit Juices and Similar Products&nbsp;",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/119396"
+   },
+   {
+    "uid": "eping:G/TBT/N/VNM/469",
+    "title": "Circular on Traceability and the Roadmap for Mandatory Application to High-Risk Products and Goods under the Management Responsibility of the Ministry of Science and Technology.",
+    "src": "eping",
+    "url": "https://eping.wto.org/en/Notification/Details/122391"
+   }
+  ],
   "changed": [],
   "rule_version": "1.27"
  },
  "health": {
-  "day": "2027-01-01",
-  "checked_at": "2027-01-01T22:02:04+0800",
+  "day": "2027-01-02",
+  "checked_at": "2027-01-02T03:13:29+0800",
   "total": 23,
   "ok": 22,
   "fail": 1,
@@ -28400,7 +29075,7 @@
     "http": 200,
     "bytes": 40082,
     "sha256": "8bd7cde43cf8702c7bda002e73a6db58bf26685d07925563bc6583ed401f23ad",
-    "fetched_at": "2027-01-01T21:59:06+0800",
+    "fetched_at": "2027-01-02T03:01:46+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28414,7 +29089,7 @@
     "http": 200,
     "bytes": 5873521,
     "sha256": "067395a42033cca889fc746155a93f79a566d625c94673ae0e34c12714ceb0f8",
-    "fetched_at": "2027-01-01T21:59:07+0800",
+    "fetched_at": "2027-01-02T03:01:47+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28428,7 +29103,7 @@
     "http": 200,
     "bytes": 21484,
     "sha256": "7d01c2245a23adbe70e1c1fd6fd78ca9be7f6cfd3d101eaa5456c7ee3abc5880",
-    "fetched_at": "2027-01-01T21:59:06+0800",
+    "fetched_at": "2027-01-02T03:01:47+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28442,7 +29117,7 @@
     "http": 200,
     "bytes": 20588,
     "sha256": "3fb4237a47ced7b24ed6aadc4605528d937063ddb09f4d01f57051f39f974533",
-    "fetched_at": "2027-01-01T21:59:06+0800",
+    "fetched_at": "2027-01-02T03:01:47+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28456,7 +29131,7 @@
     "http": 200,
     "bytes": 33806,
     "sha256": "50fc75fe0a6b9320ffdf1c4516a514e539c72f703764f90e8caacf9a2fc459a6",
-    "fetched_at": "2027-01-01T21:59:06+0800",
+    "fetched_at": "2027-01-02T03:01:46+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28470,7 +29145,7 @@
     "http": 200,
     "bytes": 43255,
     "sha256": "e3119906743a7e387fa0c610242c80620f942db33c563f5d187514440884df5f",
-    "fetched_at": "2027-01-01T21:59:06+0800",
+    "fetched_at": "2027-01-02T03:01:46+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28484,7 +29159,7 @@
     "http": 200,
     "bytes": 38078,
     "sha256": "28302eef059910f74f9860320606e0bd6d4b325af87ce93f9c198e54d4be5781",
-    "fetched_at": "2027-01-01T21:59:07+0800",
+    "fetched_at": "2027-01-02T03:01:46+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28493,16 +29168,16 @@
    {
     "id": "in_dgft",
     "name": "印度对外贸易总局 政策通告",
-    "url": "https://www.dgft.gov.in/CP/",
-    "ok": false,
-    "http": null,
-    "bytes": 187162,
-    "sha256": "882bac3950caa802a2552a97a1fe4adea4ba78222645f44a81e326ed3ba65394",
-    "fetched_at": "2026-12-31T15:31:18+0800",
-    "stale_hours": 30.5,
-    "reused": true,
-    "note": "沿用上次成功原文",
-    "error": "RuntimeError: HTTP 403"
+    "url": "https://www.dgft.gov.in/CP/?opt=notification",
+    "ok": true,
+    "http": 200,
+    "bytes": 285605,
+    "sha256": "ba048213f1daa187edf46e168fd848badb846b234f75db6009f7d6fdce59ae4d",
+    "fetched_at": "2027-01-02T03:01:47+0800",
+    "stale_hours": 0,
+    "reused": false,
+    "note": "",
+    "error": ""
    },
    {
     "id": "de_recht",
@@ -28511,8 +29186,8 @@
     "ok": true,
     "http": 200,
     "bytes": 18637,
-    "sha256": "1560f2310c6ccadf11348af8991fdf758afd4a53e67999e82c6584a4c376f36b",
-    "fetched_at": "2027-01-01T21:59:07+0800",
+    "sha256": "ced1a7d79bbad51328bc6398f204ecca101bb8df27c85869ace43cb1becb2e43",
+    "fetched_at": "2027-01-02T03:01:46+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28525,8 +29200,8 @@
     "ok": true,
     "http": 200,
     "bytes": 197742,
-    "sha256": "97abce4eba61b965eb5876679afa84e165343321db5f74b1ef07187eac72ac6a",
-    "fetched_at": "2027-01-01T21:59:08+0800",
+    "sha256": "6437ae4bfc92706a1cfa249f4b6828bf58617a6862d58f4b8caeb7f4f81a9e88",
+    "fetched_at": "2027-01-02T03:01:48+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28540,7 +29215,7 @@
     "http": 200,
     "bytes": 27923,
     "sha256": "7794d2e322f5cf92ce5e1198be03dde9c891aa0e44dd1fae13954b8d3afc5254",
-    "fetched_at": "2027-01-01T21:59:08+0800",
+    "fetched_at": "2027-01-02T03:01:47+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28553,8 +29228,8 @@
     "ok": true,
     "http": 200,
     "bytes": 277580,
-    "sha256": "72ee0bc24be60f52241aa1fb4534a720e8c1962879b63169e635ce2fd3cd2257",
-    "fetched_at": "2027-01-01T21:59:12+0800",
+    "sha256": "a4343ded2fa69dbf26b97cfbe7551b1676c1003bbe1ddb783d0a16b6e6b71ba0",
+    "fetched_at": "2027-01-02T03:01:49+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28567,8 +29242,8 @@
     "ok": true,
     "http": 200,
     "bytes": 14766,
-    "sha256": "cedb284aa7d3fadda84e68aec442ef8e98a6a33d80d7e2370c372621a4ed331e",
-    "fetched_at": "2027-01-01T21:59:07+0800",
+    "sha256": "fed02eea519df17ea4308edfca43a479daf73b289948b2069eafeb5d962540d8",
+    "fetched_at": "2027-01-02T03:01:47+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28582,7 +29257,7 @@
     "http": 200,
     "bytes": 52717,
     "sha256": "c9ff2547fac6abad1ee8a9138ce38e55377c96af968fa0d434c3153af403b2db",
-    "fetched_at": "2027-01-01T21:59:09+0800",
+    "fetched_at": "2027-01-02T03:01:49+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28590,13 +29265,13 @@
    },
    {
     "id": "kr_law",
-    "name": "韩国法制处 国家法令信息中心",
-    "url": "https://www.law.go.kr/main.html",
+    "name": "韩国法制研究院 英文法令库（原 law.go.kr 门户只返 JS 壳，改英文法令库；条目级 lawView.do?hseq=&lang=ENG）",
+    "url": "https://elaw.klri.re.kr/eng_service/main.do",
     "ok": true,
     "http": 200,
-    "bytes": 177986,
-    "sha256": "f25719dce1c41532811c4aa487f158ef255f4bf3e43db5375c5ada027d13dfa2",
-    "fetched_at": "2027-01-01T21:59:09+0800",
+    "bytes": 167002,
+    "sha256": "f8027a36ce5a09ecba28ab2a7a7f146a572384b168be00da49b66fa39faf1747",
+    "fetched_at": "2027-01-02T03:01:53+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28610,7 +29285,7 @@
     "http": 200,
     "bytes": 279787,
     "sha256": "e1c88dbe88a6dd71b94758956699dd005802a2f78a3101c102ae274cda8b617b",
-    "fetched_at": "2027-01-01T21:59:08+0800",
+    "fetched_at": "2027-01-02T03:01:47+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28622,9 +29297,9 @@
     "url": "https://www.uqn.gov.sa/",
     "ok": true,
     "http": 200,
-    "bytes": 857941,
-    "sha256": "a75ed289e4dc4a79294677c4a8276fe421278d3aa397961debb8cbb6b3b0030a",
-    "fetched_at": "2027-01-01T21:59:10+0800",
+    "bytes": 857955,
+    "sha256": "9205c8ad6ca263afe98e4df2f519c11af00cfa669583a3241fe6d26956e3fcfa",
+    "fetched_at": "2027-01-02T03:01:49+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28636,9 +29311,9 @@
     "url": "https://wetten.overheid.nl/",
     "ok": true,
     "http": 200,
-    "bytes": 8038,
-    "sha256": "bfb529a65d01e64c7477f95be35833e6fe9960ac8efd04c51f9925ab82487f32",
-    "fetched_at": "2027-01-01T21:59:09+0800",
+    "bytes": 8037,
+    "sha256": "1e073e75342e030880234993ac658f729d3f47ba86a0129e40a0e79a25c09d33",
+    "fetched_at": "2027-01-02T03:01:48+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28652,7 +29327,7 @@
     "http": 200,
     "bytes": 43333,
     "sha256": "121112f65bceb4cd23a2f3ea689d99de5438f74c74deb9f67c72efeae31092e2",
-    "fetched_at": "2027-01-01T21:59:12+0800",
+    "fetched_at": "2027-01-02T03:01:49+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28662,15 +29337,15 @@
     "id": "es_boe",
     "name": "西班牙国家官方公报",
     "url": "https://www.boe.es/",
-    "ok": true,
-    "http": 200,
+    "ok": false,
+    "http": null,
     "bytes": 23169,
     "sha256": "5f112397c55cd7cf69642d3d48cad21af859a8b3fa9ef6b81d24a781411ee052",
     "fetched_at": "2027-01-01T21:59:10+0800",
-    "stale_hours": 0,
-    "reused": false,
-    "note": "",
-    "error": ""
+    "stale_hours": 5.2,
+    "reused": true,
+    "note": "沿用上次成功原文",
+    "error": "ConnectTimeout: HTTPSConnectionPool(host='www.boe.es', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPS"
    },
    {
     "id": "ch_fedlex",
@@ -28680,7 +29355,7 @@
     "http": 200,
     "bytes": 77651,
     "sha256": "5cb00b2108eab1c767bbd53401048bab954227b539cc0e522c48c1f6a022a029",
-    "fetched_at": "2027-01-01T21:59:10+0800",
+    "fetched_at": "2027-01-02T03:01:50+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28692,9 +29367,9 @@
     "url": "https://www.gov.za/",
     "ok": true,
     "http": 200,
-    "bytes": 55338,
-    "sha256": "e3d21aa09f15931a9d39569644eb942af3438f4fddfb5549e252304f40204264",
-    "fetched_at": "2027-01-01T21:59:12+0800",
+    "bytes": 55361,
+    "sha256": "9eccc38fb525211f2f659cf14b9d6e6ab6b46ffba8a3975ef5d4dc317da6abbc",
+    "fetched_at": "2027-01-02T03:01:50+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -28707,8 +29382,8 @@
     "ok": true,
     "http": 200,
     "bytes": 107416,
-    "sha256": "18450e5bbfc5544f9ed0a66cb9cdf18c835fb7326e4307420b5739f26ad19e69",
-    "fetched_at": "2027-01-01T21:59:12+0800",
+    "sha256": "7a63fde82d068669009a2e2a99c685310080fe3b04f64c3d02084f50cd471c30",
+    "fetched_at": "2027-01-02T03:01:52+0800",
     "stale_hours": 0,
     "reused": false,
     "note": "",
@@ -30577,6 +31252,12 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.gov.br"
+  },
+  "https://www.commerce.gov.mm/": {
+   "url": "https://cn.bing.com/search?q=%E8%BF%9B%E5%87%BA%E5%8F%A3%E6%B3%95%202012",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.commerce.gov.mm"
   }
  },
  "nw": [
@@ -31570,34 +32251,6 @@
    "n_domains": 2,
    "n_countries": 1,
    "gate": "2 源交叉（1 国）",
-   "verified": true
-  },
-  {
-   "title": "IDF probe finds hostage likely killed in Gaza airstrike two days after October 7",
-   "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQVUVXYlN2aS1oYXV4Q1hjXy1nNTRnQTh3bHdRZE1vblRMeEVINFJWamlhdTVnaHpmVlctbXlWLXFQYThzTFZXY0NDY053dFR1WGdEUW4xcENpZ0x4cnFQMDRVcUk1bkdodjRCWUxCaEY4SF9SQTlBdzFLMjB0TkdFa0pGODN6RDFHaHBjaHg3R3JTNmRwUTloamlzSnBWdXRDSGllWEk2dFhIZVVockFNUldOWjhMQmFaOWtBRjZzcFlXU0gwdWp0cHBZQ1ZCUEtuUEdvM1Bna1BTeDlmQWdMbFBJN0tOSVdtWkxmUjdRdEM3dnJGYzZQRlExRXYtbEQtTDhZWjdHRFVJVU5BZUQ4RWlPMmFTeV9XNW95T1RTdnVhOFdINDlB?oc=5",
-   "domain": "haaretz",
-   "family": "D2-01",
-   "family_name": "武装冲突爆发与升级",
-   "dim": "D2",
-   "direction": 1,
-   "points": 2.8,
-   "day": "2026.12.25",
-   "tags": [
-    "武装冲突爆发与升级",
-    "D2"
-   ],
-   "countries": [],
-   "kw": [
-    "airstrike"
-   ],
-   "strength": 5,
-   "weight": 0.8,
-   "decay": 0.794,
-   "tone_w": 1.0,
-   "hedge_w": 0.5,
-   "n_domains": 1,
-   "n_countries": 1,
-   "gate": "主流媒体单源 haaretz",
    "verified": true
   }
  ]

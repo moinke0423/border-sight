@@ -1,10 +1,10 @@
 {
- "day": "2027-01-01",
- "fetched_at": "2027-01-01T22:02:05+08:00",
- "window_from": "2026-12-28",
+ "day": "2027-01-02",
+ "fetched_at": "2027-01-02T03:13:30+08:00",
+ "window_from": "2026-12-29",
  "source": "美国联邦公报 Federal Register · 最终规则（RULE）· CFR 15/47/19/10/49/16",
  "note": "仅作当日新增线索展示，未计入规则库与算分",
- "count": 8,
+ "count": 5,
  "items": [
   {
    "document_number": "2026-26656",
@@ -60,39 +60,6 @@
    "published": "2026-12-29",
    "effective_on": "2027-01-28",
    "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26378/accessible-emergency-information-and-apparatus-requirements-for-emergency-information-and-video"
-  },
-  {
-   "document_number": "2026-26317",
-   "first_seen": "2026-12-29",
-   "title": "Schedule of Application Fees",
-   "title_cn": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-   "agency": "Federal Communications Commission",
-   "cfr": "47 CFR",
-   "published": "2026-12-28",
-   "effective_on": "2027-01-27",
-   "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26317/schedule-of-application-fees"
-  },
-  {
-   "document_number": "2026-26331",
-   "first_seen": "2026-12-29",
-   "title": "Promoting the Integrity and Security of Telecommunications Certification Bodies, Measurement Facilities, and the Equipme",
-   "title_cn": "联邦公报新规 · 联邦通信委员会 · 47 CFR",
-   "agency": "Federal Communications Commission",
-   "cfr": "47 CFR",
-   "published": "2026-12-28",
-   "effective_on": "2027-02-26",
-   "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26331/promoting-the-integrity-and-security-of-telecommunications-certification-bodies-measurement"
-  },
-  {
-   "document_number": "2026-26340",
-   "first_seen": "2026-12-29",
-   "title": "Hazardous Materials: Harmonization With International Standards",
-   "title_cn": "联邦公报新规 · 运输部 · 49 CFR",
-   "agency": "Transportation Department",
-   "cfr": "49 CFR",
-   "published": "2026-12-28",
-   "effective_on": "2027-01-27",
-   "url": "https://www.federalregister.gov/documents/2026/12/28/2026-26340/hazardous-materials-harmonization-with-international-standards"
   }
  ]
 }

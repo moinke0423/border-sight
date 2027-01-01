@@ -1,5 +1,5 @@
 {
- "probed_at": "2027-01-01T14:02:04+0000",
+ "probed_at": "2027-01-01T19:13:29+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1608,14 +1608,20 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.gov.br"
+  },
+  "https://www.commerce.gov.mm/": {
+   "url": "https://cn.bing.com/search?q=%E8%BF%9B%E5%87%BA%E5%8F%A3%E6%B3%95%202012",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.commerce.gov.mm"
   }
  },
  "stats": {
-  "total_urls": 614,
-  "bad": 268,
+  "total_urls": 623,
+  "bad": 269,
   "eping": 1,
-  "other": 267,
-  "official": 143
+  "other": 268,
+  "official": 0
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
 }
