@@ -385,7 +385,18 @@
   "2b7b9b49bf2e6ef7": "2026.12.29",
   "4254d263113984ff": "2026.12.26",
   "7d920b4ee5841edf": "2026.12.28",
-  "042e284821dda6be": "2026.12.29"
+  "042e284821dda6be": "2026.12.29",
+  "40d4cf31255d4bf8": "2027.01.01",
+  "e0ae8cdf34ba7b36": "2027.01.01",
+  "f6a8e6f347dfc2fd": "2027.01.01",
+  "a71069d619e8d40c": "2026.12.31",
+  "c461b098c67e1a3b": "2027.01.01",
+  "fe1b9ee1e5dd7731": "2026.12.31",
+  "3d7f37228e3c7e1d": "2026.12.31",
+  "fa55b3a284ea34e8": "2026.12.31",
+  "8289db02270a4cb2": "2026.12.31",
+  "756df358f6f05089": "2026.12.31",
+  "9112b5962bcb0d43": "2026.12.31"
  },
  "events": {
   "D1-02|2026.12.29|CHN,USA": {
@@ -3124,11 +3135,10 @@
   },
   "D1-04|GLOBAL": {
    "first": "2026.12.31",
-   "last": "2026.11.24",
+   "last": "2026.12.31",
    "domains": [
-    "investing news network",
-    "miningmx",
-    "semafor"
+    "ghanaweb",
+    "modern ghana"
    ]
   },
   "D1-01|BRA,USA": {
@@ -4805,6 +4815,64 @@
    "first": "2027.01.01",
    "domains": [
     "smh"
+   ]
+  },
+  "D1-04|2027.01.01|USA": {
+   "first": "2027.01.01",
+   "domains": [
+    "energynow"
+   ]
+  },
+  "D1-04|2027.01.01|CHN,USA": {
+   "first": "2027.01.01",
+   "domains": [
+    "digg"
+   ]
+  },
+  "D3-07|2027.01.01|CHN,USA": {
+   "first": "2027.01.01",
+   "domains": [
+    "digg"
+   ]
+  },
+  "D2-01|2027.01.01|CHN,CUB,USA": {
+   "first": "2027.01.01",
+   "domains": [
+    "아시아경제"
+   ]
+  },
+  "D1-04|2026.12.31|CHN,USA": {
+   "first": "2027.01.01",
+   "domains": [
+    "dosya haber"
+   ]
+  },
+  "D1-03|2026.12.31|CHN,USA": {
+   "first": "2027.01.01",
+   "domains": [
+    "breakingthenews"
+   ]
+  },
+  "D2-03|2026.12.31|FRA": {
+   "first": "2027.01.01",
+   "domains": [
+    "reda kohen"
+   ]
+  },
+  "D2-03|GLOBAL": {
+   "first": "2027.01.01",
+   "last": "2026.12.31",
+   "domains": [
+    "leadership newspapers",
+    "press information bureau"
+   ]
+  },
+  "D1-02|TUR,UKR": {
+   "first": "2027.01.01",
+   "last": "2027.01.01",
+   "domains": [
+    "a news",
+    "anadolu ajansı"
    ]
   }
  },
