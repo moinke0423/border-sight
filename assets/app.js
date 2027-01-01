@@ -320,38 +320,48 @@ function patchMovesCard() {
   const wnA = shift(-6), wnB = day0;
   const effRowsAll = S.rules.rules.filter((r) => r.effective_from && !r.auto);
   const cntW = effRowsAll.filter((r) => dOf(r.effective_from) >= wnA && dOf(r.effective_from) <= wnB).length;
+  /* 自动条目同样按「分发日优先、缺则发布日、再缺则生效日」算，和首屏渲染那条口径逐字一致，
+     否则补数回填一次，本周新增就会在 +8 与 +10 之间跳一下。 */
+  const autoDay = (r) => (r.distributed || r.published || r.effective_from || "");
   const cntN = S.rules.rules.filter((r) => r.auto)
-    .filter((r) => dOf(r.distributed) >= wnA && dOf(r.distributed) <= wnB).length;
+    .filter((r) => autoDay(r) && dOf(autoDay(r)) >= wnA && dOf(autoDay(r)) <= wnB).length;
   const moves = cntW + cntN;
-  /* 新闻采集卡：主数字 = 近 7 日已核实条数，与右侧「最近异动」卡头、时间轴行数三处同口径。
-     全库累计放副行，不再让「卡片写 4、旁边写 2」两处打架（2027-01-01 用户反馈）。 */
+  /* 新闻采集卡：主数字 = 自建库起累计（newsAllN），右上角本周新增（newsWeekN）。
+     与第 3 卡同一套写法：大数字只说存量，角标只说本周增量，两处不同义、互不顶替。 */
   const newsAllN = Math.max(
     Number((S.snap.meta && S.snap.meta.news && S.snap.meta.news.events_total) || 0),
     ((S.snap.changes && S.snap.changes.news) || []).length
   );
-  const newsWeekN = ((S.snap.changes && S.snap.changes.news) || []).filter((ev) => {
-    const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
-    if (!d) return false;
-    const dd = new Date(d + "T00:00:00+08:00");
-    return dd >= wnA && dd <= wnB;
-  }).length;
-  const newsN = newsWeekN;
+  const newsWeekRaw = Number(S.snap.meta && S.snap.meta.news && S.snap.meta.news.events_7d);
+  const newsWeekN = isFinite(newsWeekRaw) && newsWeekRaw > 0
+    ? newsWeekRaw
+    : ((S.snap.changes && S.snap.changes.news) || []).filter((ev) => {
+      const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
+      if (!d) return false;
+      const dd = new Date(d + "T00:00:00+08:00");
+      return dd >= wnA && dd <= wnB;
+    }).length;
   const num = el.querySelector(".kpi-num b");
   const sub = el.querySelector(".kpi-d");
   const dlt = el.querySelector(".kpi-delta b");
   const tip = el.querySelector(".kpi-delta");
-  const newsShowN = newsN > 0 ? newsN : newsAllN;
   const dlab = el.querySelector(".kpi-delta u");
-  if (num) num.textContent = newsShowN;
+  if (num) num.textContent = newsAllN;
   if (dlab) dlab.textContent = "本周新增";
-  if (sub) sub.textContent = "本周新增 " + newsShowN + " 条 · 自建库起累计 " + newsAllN + " 条";
-  if (dlt) dlt.textContent = "+" + newsShowN;
-  if (tip) tip.setAttribute("title", "本周新增 " + newsShowN + " 条（截至今日的近 7 日窗口，与右侧「最近异动」同口径）；" +
+  /* 副行固定两行：第一行本周增量、第二行累计存量，中间用 <br> 断，不让「本周新/增」被随机折行劈开 */
+  if (sub) sub.innerHTML = "本周新增 " + newsWeekN + " 条<br>自建库起累计 " + newsAllN + " 条";
+  if (dlt) dlt.textContent = "+" + newsWeekN;
+  if (tip) tip.setAttribute("title", "本周新增 " + newsWeekN + " 条（截至今日的近 7 日窗口，与右侧「最近异动」同口径）；" +
     "自建库起累计 " + newsAllN + " 条；新闻只作情报线索、不计分");
+  /* 法条收录卡的本周新增与右侧「最近异动」的法规计数同源，补数到齐后同步刷新 */
+  const lw = document.getElementById("lawWeek");
+  if (lw) lw.textContent = "+" + moves;
+  const lsub = document.getElementById("lawSub");
+  if (lsub) lsub.innerHTML = "本周新增 " + moves + " 条<br>按施行日计分";
   const ew = document.getElementById("effWeek");
   if (ew) ew.textContent = moves > 0 ? moves : "并入累计";
   const enw = document.getElementById("efNews");
-  if (enw) enw.textContent = newsN > 0 ? newsN : "并入累计";
+  if (enw) enw.textContent = newsWeekN > 0 ? newsWeekN : "并入累计";
 }
 
 /* 数据到齐后只补画缺的部分：首页重填时间线与规则条数，其余页标记待重绘 */
@@ -1270,18 +1280,21 @@ function renderOverview() {
   }).length;
   const frN = (S.frw && S.frw.count) || 0;
   const moves = cntW + cntN;
-  /* 新闻口径统一：主数字 = 近 7 日已核实条数（nwWeek），与右侧「最近异动」卡头、时间轴行数三处同口径；
-     nwAll = 自建库起累计条数（取 meta.news.events_total，缺字段时退回列表长度），只写在副行与悬停提示。
-     2027-01-01：此前主数字放累计、旁边放近 7 日，被读成「同一个新闻数两处打架」。 */
+  /* 新闻口径（2027-01-01 用户定稿）：主数字 = 自建库起累计条数（meta.news.events_total），
+     右上角本周新增 = 近 7 日已核实条数。累计取后端算好的 events_total（不缺口径、不受列表 40 条截断影响），
+     本周新增优先取后端 events_7d，没有该字段时退回按 changes.news 的事件日数。
+     两数与右侧「最近异动」卡头同一窗口，避免同一张卡两个数字互相打架。 */
   const nwAll = Math.max(
     Number((S.snap && S.snap.meta && S.snap.meta.news && S.snap.meta.news.events_total) || 0),
     ((chg.news) || []).length
   );
-  const nwWeek = ((chg.news) || []).filter((ev) => {
-    const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
-    return d && dOf(d) >= wnA && dOf(d) <= wnB;
-  }).length;
-  const nwShow = nwWeek > 0 ? nwWeek : nwAll;
+  const nwWeekRaw = Number((S.snap && S.snap.meta && S.snap.meta.news && S.snap.meta.news.events_7d));
+  const nwWeek = isFinite(nwWeekRaw) && nwWeekRaw > 0
+    ? nwWeekRaw
+    : ((chg.news) || []).filter((ev) => {
+      const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
+      return d && dOf(d) >= wnA && dOf(d) <= wnB;
+    }).length;
   const moveDelta = moves - cntP;
   const srcOk = ((S.health && S.health.items) || []).filter((x) => x.ok || x.stale_hours != null).length
     || (S.health && S.health.ok) || 0;
@@ -1333,26 +1346,31 @@ function renderOverview() {
           '<div class="kpi-side">' + sparkline(hasSeries("hits") ? ser("hits") : [hits, hits], "#8FC6FF") + '</div></div>' +
         bar("#2F6FC4", "#8FC6FF", "#8FC6FF") + '</div>' +
 
-      /* 第 3 卡：法条收录 = 规则库累计收录条数（全库总量，不是某一天的增量、也不是六维齐全的国数）。
-         颜色与第 3 卡的紫系不变，只把标签、数字口径和说明换掉。 */
+      /* 第 3 卡：法条收录 = 规则库累计收录条数（主数字永远是全库总量），
+         右上角挂本周新增（近 7 日新施行或新发布的条目数，与右侧「最近异动」的法规计数同口径）。
+         两处数字不同源不同义：一个是累计存量，一个是本周增量，绝不互相顶替。 */
       '<div class="card kpi"><div class="kpi-lab">法条收录 <span class="badge b3">累计</span>' +
-        '<span class="sp"></span></div>' +
+        '<span class="sp"></span><span class="kpi-delta" title="本周新增 ' + moves +
+          ' 条：截至今日的近 7 日窗口内新施行或新发布的条目，与右侧「最近异动」的法规计数同口径；' +
+          '规则库累计 ' + rulesCount() + ' 条，按施行日计分">' +
+          '<u>本周新增</u><b id="lawWeek">+' + moves + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + rulesCount() + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d">自建库起累计入库 · 按施行日计分</div></div>' +
+          '<div class="kpi-d" id="lawSub">本周新增 ' + moves + ' 条<br>按施行日计分</div></div>' +
           '<div class="kpi-side">' + sparkline([rulesCount(), rulesCount()], "#C9A6FF") + '</div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
-      /* 第 4 卡：新闻采集 = 本周新增（截至今日的近 7 日窗口）已核实的新闻条数，
-         与右侧「最近异动」卡头、时间轴行数同一口径；全库累计写在副行。 */
-      '<div class="card kpi k4"><div class="kpi-lab">新闻采集 <span class="badge b4">本周新增</span>' +
-        '<span class="sp"></span><span class="kpi-delta" title="本周新增 ' + nwShow +
-          ' 条（截至今日的近 7 日窗口，与右侧「最近异动」同口径）；自建库起累计 ' + nwAll + ' 条；新闻只作情报线索、不计分">' +
-          '<u>本周新增</u><b>+' + nwShow + '</b></span></div>' +
+      /* 第 4 卡：新闻采集 = 新闻库累计条数（主数字 = 自建库起累计），
+         右上角本周新增 = 近 7 日已核实条数。两数不同义：累计存量 vs 本周增量。 */
+      '<div class="card kpi k4"><div class="kpi-lab">新闻采集 <span class="badge b4">累计</span>' +
+        '<span class="sp"></span><span class="kpi-delta" title="本周新增 ' + nwWeek +
+          ' 条（截至今日的近 7 日窗口，与右侧「最近异动」的新闻计数同口径）；自建库起累计 ' + nwAll +
+          ' 条；新闻只作情报线索、不计分">' +
+          '<u>本周新增</u><b>+' + nwWeek + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
-          '<div class="kpi-num"><b>' + nwShow + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d">本周新增 ' + nwShow + ' 条 · 自建库起累计 ' + nwAll + ' 条</div></div>' +
-          '<div class="kpi-side">' + sparkline([nwShow, nwShow], "#F0A030") + '</div></div>' +
+          '<div class="kpi-num"><b>' + nwAll + '</b><i class="u">条</i></div>' +
+          '<div class="kpi-d" id="newsSub">本周新增 ' + nwWeek + ' 条<br>自建库起累计 ' + nwAll + ' 条</div></div>' +
+          '<div class="kpi-side">' + sparkline([nwAll, nwAll], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
       '<div class="kpi-trend">' +

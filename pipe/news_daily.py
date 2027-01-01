@@ -1401,6 +1401,29 @@ def build(rules, names, raw_arts, today):
     }
 
 
+def news_total(events):
+    """自建库起累计入库条数（单调递增，只增不减）。
+
+    为什么不直接用 len(events)：news_delta.json 为了不让仓库每天多几百 KB，
+    只留最近 300 条事件，累积到 300 以后 len(events) 就冻住了，首页「累计」
+    会停在 300 不动。所以另存一份 data/news_total.json，按事件 uid 去重计数，
+    同一条稿子跨天重复入库也不会被重复计入。
+    """
+    p = DATA / "news_total.json"
+    st = load_json(p, {}) or {}
+    counted = st.get("uids") if isinstance(st.get("uids"), dict) else {}
+    add = 0
+    for e in events:
+        u = str(e.get("uid") or "") or str(e.get("url") or "")[:160]
+        if not u or u in counted:
+            continue
+        counted[u] = str(e.get("first_seen") or e.get("day") or "")
+        add += 1
+    total = int(st.get("total") or 0) + add
+    write_json(p, {"total": total, "uids": counted, "updated": day_str(now_cst())})
+    return total
+
+
 def apply_to_snapshot(by_country, today_by_country, events, stats):
     """把新闻增量叠到快照的六维上，法条分单独留痕，可整段回退。"""
     p = DATA / "snapshot.json"
@@ -1477,8 +1500,11 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
     if scored:
         snap.setdefault("index", {})["global"] = round(sum(scored) / len(scored), 1)
     snap.setdefault("meta", {})["news"] = {
-        "events_total": len(events),
+        "events_total": news_total(events),
         "events_today": len(news_today),
+        # 首页「本周新增」读这个：近 7 日窗口内的事件数。按库里全量 events 数，
+        # 不受前端列表 40 条截断影响；首页主数字用 events_total（累计），角标用 events_7d（增量）。
+        "events_7d": len([e for e in events if _fresh(e, NEWS_MAX_AGE_DAYS)]),
         "countries_moved": changed,
         "sources": stats.get("clusters"),
     }
