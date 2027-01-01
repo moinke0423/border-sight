@@ -145,6 +145,53 @@ def pick_day(days):
     return None
 
 
+def rules_index():
+    """规则库累计收录条数与近 7 日新收录条数（按规则 id 记首见日，只增不减）。
+
+    条数口径必须与 boot["n_rules"] 一致：手册规则 rules_meta + 世贸通报 eping
+    （扣掉被联邦公报取代的）+ 联邦公报 fedreg，去重后即为页面上的「751 条」。
+    auto_rules.json 是上面这批的镜像副本，算进去会重复。
+
+    为什么不用「近 7 日新施行」：法条施行日往往落在几周甚至几年之后，按施行日筛
+    近 7 日窗口，首页「本周新增」常年是 0，看上去像管道没跑。首页说的是「库里这周
+    多了多少条」，就按入库首见日算，与日更同一趟。
+    """
+    p = DATA / "rules_index.json"
+    idx = load(p) if p.exists() else {}
+    seen = idx.get("uids") if isinstance(idx, dict) and isinstance(idx.get("uids"), dict) else {}
+    now = datetime.now(CST)
+    today = now.strftime("%Y-%m-%d")
+
+    def rows_of(fn):
+        fp = DATA / fn
+        if not fp.exists():
+            return []
+        j = load(fp) or {}
+        return j.get("rules", []) if isinstance(j, dict) else (j or [])
+
+    base = rows_of("rules_meta.json")
+    ep = rows_of("eping_rules.json")
+    fd = rows_of("fedreg_rules.json")
+    sup = set(x.get("supersedes") for x in fd if x.get("supersedes"))
+    rows = base + [x for x in ep if x.get("id") not in sup] + fd
+    for r in rows:
+        rid = r.get("id")
+        if rid and rid not in seen:
+            seen[rid] = today
+    total = len(seen)
+    dump(p, {"total": total, "uids": seen, "updated": today})
+    added = 0
+    for d in seen.values():
+        try:
+            dd = datetime.strptime(str(d), "%Y-%m-%d").replace(tzinfo=CST)
+        except ValueError:
+            continue
+        gap = (now - dd).days
+        if 0 <= gap <= 7:
+            added += 1
+    return {"total": total, "added_7d": added, "updated": today}
+
+
 def main():
     days = pipe_day.days_upto(RAW)
     if not days:
@@ -171,6 +218,7 @@ def main():
             "days_of_pipeline": len(days),
             "auto_rule_count": scores.get("auto_rule_count", 0),
             "auto_rule_breakdown": scores.get("auto_rule_breakdown", {}),
+            "rules": rules_index(),
         },
         "index": {
             "global": scores["global"]["score"],

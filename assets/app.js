@@ -353,11 +353,16 @@ function patchMovesCard() {
   if (dlt) dlt.textContent = "+" + newsWeekN;
   if (tip) tip.setAttribute("title", "本周新增 " + newsWeekN + " 条（截至今日的近 7 日窗口，与右侧「最近异动」同口径）；" +
     "自建库起累计 " + newsAllN + " 条；新闻只作情报线索、不计分");
-  /* 法条收录卡的本周新增与右侧「最近异动」的法规计数同源，补数到齐后同步刷新 */
+  /* 法条收录卡的累计与本周新收录：补数到齐后按后端 meta.rules 同口径刷新 */
+  const rMeta = (S.snap && S.snap.meta && S.snap.meta.rules) || {};
+  const lawAllN = Number(rMeta.total) || rulesCount();
+  const lawWeekN = isFinite(Number(rMeta.added_7d)) ? Number(rMeta.added_7d) : moves;
+  const ln = document.getElementById("lawNum");
+  if (ln) ln.textContent = lawAllN;
   const lw = document.getElementById("lawWeek");
-  if (lw) lw.textContent = "+" + moves;
+  if (lw) lw.textContent = "+" + lawWeekN;
   const lsub = document.getElementById("lawSub");
-  if (lsub) lsub.innerHTML = "本周新增 " + moves + " 条<br>按施行日计分";
+  if (lsub) lsub.innerHTML = "本周新增 " + lawWeekN + " 条<br>按入库日计";
   const ew = document.getElementById("effWeek");
   if (ew) ew.textContent = moves > 0 ? moves : "并入累计";
   const enw = document.getElementById("efNews");
@@ -1202,7 +1207,9 @@ function effMeta(cnt, chg, weekN) {
     const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
     return d && d >= from && d <= TODAY;
   }).length;
-  const l2 = '<span class="ef-l2">本周新增法规 <b class="ef-num" id="effWeek">' +
+  /* 这一行说的是「本周新施行的法规」，与法条收录卡角标的「本周新收录」区分开：
+     施行日按法条本身走（可能为 0），收录增量按入库日走（每天随管道涨）。 */
+  const l2 = '<span class="ef-l2">本周施行法规 <b class="ef-num" id="effWeek">' +
     (week > 0 ? week : "并入累计") + "</b> 条" +
     '<i class="ef-sep">·</i>新闻 <b class="ef-nw" id="efNews">' + (newsN > 0 ? newsN : "并入累计") +
     "</b> 条</span>";
@@ -1280,6 +1287,13 @@ function renderOverview() {
   }).length;
   const frN = (S.frw && S.frw.count) || 0;
   const moves = cntW + cntN;
+  /* 法条收录卡（2027-01-01 定稿）：大数字 = 规则库累计（meta.rules.total），
+     角标 = 近 7 日新收录入库条数（meta.rules.added_7d）。后端 publish 每趟按规则 id
+     记首见日，存量与增量都自动往前走；后端字段缺失时退回按施行日算的 moves。 */
+  const rulesMeta = (S.snap && S.snap.meta && S.snap.meta.rules) || {};
+  const lawTotal = Number(rulesMeta.total) || rulesCount();
+  const lawWeekRaw = Number(rulesMeta.added_7d);
+  const lawWeek = isFinite(lawWeekRaw) ? lawWeekRaw : moves;
   /* 新闻口径（2027-01-01 用户定稿）：主数字 = 自建库起累计条数（meta.news.events_total），
      右上角本周新增 = 近 7 日已核实条数。累计取后端算好的 events_total（不缺口径、不受列表 40 条截断影响），
      本周新增优先取后端 events_7d，没有该字段时退回按 changes.news 的事件日数。
@@ -1347,17 +1361,17 @@ function renderOverview() {
         bar("#2F6FC4", "#8FC6FF", "#8FC6FF") + '</div>' +
 
       /* 第 3 卡：法条收录 = 规则库累计收录条数（主数字永远是全库总量），
-         右上角挂本周新增（近 7 日新施行或新发布的条目数，与右侧「最近异动」的法规计数同口径）。
+         右上角挂本周新增（近 7 日新收录入库的条目，后端 meta.rules.added_7d 已算好）。
          两处数字不同源不同义：一个是累计存量，一个是本周增量，绝不互相顶替。 */
       '<div class="card kpi"><div class="kpi-lab">法条收录 <span class="badge b3">累计</span>' +
-        '<span class="sp"></span><span class="kpi-delta" title="本周新增 ' + moves +
-          ' 条：截至今日的近 7 日窗口内新施行或新发布的条目，与右侧「最近异动」的法规计数同口径；' +
-          '规则库累计 ' + rulesCount() + ' 条，按施行日计分">' +
-          '<u>本周新增</u><b id="lawWeek">+' + moves + '</b></span></div>' +
+        '<span class="sp"></span><span class="kpi-delta" title="本周新收录 ' + lawWeek +
+          ' 条：截至今日的近 7 日窗口内新入库的规则条数（按入库日计，不是施行日）；' +
+          '规则库自建库起累计 ' + lawTotal + ' 条">' +
+          '<u>本周新增</u><b id="lawWeek">+' + lawWeek + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
-          '<div class="kpi-num"><b>' + rulesCount() + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d" id="lawSub">本周新增 ' + moves + ' 条<br>按施行日计分</div></div>' +
-          '<div class="kpi-side">' + sparkline([rulesCount(), rulesCount()], "#C9A6FF") + '</div></div>' +
+          '<div class="kpi-num"><b id="lawNum">' + lawTotal + '</b><i class="u">条</i></div>' +
+          '<div class="kpi-d" id="lawSub">本周新增 ' + lawWeek + ' 条<br>按入库日计</div></div>' +
+          '<div class="kpi-side">' + sparkline([lawTotal, lawTotal], "#C9A6FF") + '</div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
       /* 第 4 卡：新闻采集 = 新闻库累计条数（主数字 = 自建库起累计），
