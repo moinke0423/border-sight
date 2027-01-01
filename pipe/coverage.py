@@ -110,6 +110,18 @@ def main():
     for r in meta["rules"]:
         rule_n[r.get("jur")] = rule_n.get(r.get("jur"), 0) + 1
 
+    # 联邦公报（BIS/FCC/CPSC/CBP/USTR/DOE）先读：它取代的 ePing 条目要从 ePing 计数里扣掉，
+    # 口径与首页 rules_index()（= boot["n_rules"]）保持一致，否则两个页面的总数会差几条。
+    fr_rules_n = 0
+    fr_r = []
+    fr_p = DATA / "fedreg_rules.json"
+    if fr_p.exists():
+        try:
+            fr_r = json.loads(fr_p.read_text(encoding="utf-8")).get("rules", [])
+        except Exception:
+            fr_r = []
+    sup = {x.get("supersedes") for x in fr_r if x.get("supersedes")}
+
     # ePing 通报规则同样是规则、同样按关境计分。数据页若只数手写规则，
     # 「规则 404 条」就会和首页「最近生效」列表里的条数对不上，所以一并计入。
     ep_rules_n = 0
@@ -120,6 +132,7 @@ def main():
             ep_r = json.loads(ep_p.read_text(encoding="utf-8")).get("rules", [])
         except Exception:
             ep_r = []
+        ep_r = [x for x in ep_r if x.get("id") not in sup]
         ep_rules_n = len(ep_r)
         for r in ep_r:
             j = r.get("jur")
@@ -127,18 +140,11 @@ def main():
                 rule_n[j] = rule_n.get(j, 0) + 1
 
     # 美国联邦公报多维日更（BIS/FCC/CPSC/CBP/USTR/DOE）：同样是规则、同样计分，一并计入
-    fr_rules_n = 0
-    fr_p = DATA / "fedreg_rules.json"
-    if fr_p.exists():
-        try:
-            fr_r = json.loads(fr_p.read_text(encoding="utf-8")).get("rules", [])
-        except Exception:
-            fr_r = []
-        fr_rules_n = len(fr_r)
-        for r in fr_r:
-            j = r.get("jur")
-            if j:
-                rule_n[j] = rule_n.get(j, 0) + 1
+    fr_rules_n = len(fr_r)
+    for r in fr_r:
+        j = r.get("jur")
+        if j:
+            rule_n[j] = rule_n.get(j, 0) + 1
 
     # WTO 通报（ePing）：这是唯一覆盖全体成员的日更源，单独统计，
     # 用于回答「每个关境每天到底有没有被检查、当天有没有新通报」。
@@ -205,7 +211,7 @@ def main():
             "eping_state": ("今日有新增" if (ep or {}).get("today") else
                             "上游断档 %s 天·无新通报" % ep_gap if (ep and ep_gap and ep_gap >= 3) else
                             "已检查·无新增" if ep else
-                            "非 WTO 成员·无此源"),
+                            "ePing 名单外·无此源"),
         })
 
     # 新通报计数：上游按批次分发（一批可空十几天），单日「今日新增」常为 0，

@@ -5209,7 +5209,7 @@ function renderMethodData() {
         gl("TBT / SPS 通报", "通报日检") + '</th><th>本地法包</th><th>日更源</th><th>覆盖态</th></tr></thead><tbody id="mdCovBody"></tbody></table></div>' +
         '<div class="note" style="margin-top:8px">每个国家或地区每日核查同一事项：WTO 通报系统中该成员当日是否发布新的 TBT／SPS 通报，窗口回看 10 天、按编号去重；' +
           '通报按批次发布、分发日通常滞后三至四天，故计数取近 30 日口径。' +
-          (ct.eping_members || 0) + ' 个成员可查到通报，其余非世贸组织成员或不在名单内，标注为「无此源」。</div></div>' +
+          (ct.eping_members || 0) + ' 个成员可查到通报，其余（非成员或不在本库名单内）标注为「ePing 名单外·无此源」。</div></div>' +
 
       '<div class="card" style="margin-top:11px"><div class="card-h"><b>一次性源与数据许可</b><span>ONE-OFF &amp; LICENSES</span><span class="sp"></span>' +
         '<span class="nh">18 项批量源 + 9 项引用</span></div>' +

@@ -1,0 +1,876 @@
+{
+  "generated": "2027-01-01",
+  "source": "WorkBuddy 第 10 批 · 缺口与已试URL.csv",
+  "note": "逐国列出已试官方入口、状态码与备用路线；ready=false 的法域据此留痕，不写入 news_sources.json。",
+  "count": 124,
+  "rows": [
+    {
+      "jur": "AE",
+      "country": "阿联酋",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://mof.gov.ae/feed/ -> 0; https://ec.gov.ae/feed/ -> 0; https://moiat.gov.ae/feed/ -> 0; https://www.wam.ae/en/rss -> 200; https://www.wam.ae/en -> 200; https://mof.gov.ae/ -> 0; https://moiat.gov.ae/ -> 0; https://u.ae/en/information-and-services -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BD",
+      "country": "孟加拉国",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.nbr.gov.bd/rss.xml -> 404; https://bsti.gov.bd/rss.xml -> 404; https://www.bssnews.net/rss -> 403; https://www.nbr.gov.bd/ -> 200; https://bsti.gov.bd/ -> 200; https://www.bgpress.gov.bd/ -> 0; https://www.moc.gov.bd/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BE",
+      "country": "比利时",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://economie.fgov.be/en/rss.xml -> 200; https://www.ejustice.just.fgov.be/cgi/rss/rss.pl -> 0; https://economie.fgov.be/en -> 200; https://www.ejustice.just.fgov.be/ -> 0; https://finance.belgium.be/en -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BG",
+      "country": "保加利亚",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://customs.bg/wps/portal/agency-customs/rss -> 0; https://www.gov.bg/rss -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BH",
+      "country": "巴林",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.bna.bh/rss.aspx -> 405; https://www.moith.gov.bh/Pages/RSS.aspx -> 0; https://www.bna.bh/ -> 405; https://www.moith.gov.bh/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "CO",
+      "country": "哥伦比亚",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.dian.gov.co/rss/Paginas/default.aspx -> 404; https://www.mincomercio.gov.co/rss -> 0; https://www.gov.co/rss -> 200; https://www.mincomercio.gov.co/ -> 0; https://www.gov.co/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "DK",
+      "country": "丹麦",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://toldst.dk/rss.xml -> 500; https://erhvervsstyrelsen.dk/rss.xml -> 200; https://www.regeringen.dk/rss/ -> 404; https://toldst.dk/ -> 200; https://www.regeringen.dk/ -> 200; https://www.sm.dk/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "ET",
+      "country": "埃塞俄比亚",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01；feed共10条、窗口内0条；最新条目 2026-12-04；样本均实测自官方 feed（BorderSight，200/29117 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.eca.gov.et/feed/ -> 200/10条; https://www.ena.et/web/eng/rss -> 404; https://www.eca.gov.et/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.eca.gov.et%2F&format=xml -> 200",
+      "backup": "21天窗口 2026-12-12~2027-01-01；feed共10条、窗口内0条；最新条目 2026-12-04；样本均实测自官方 feed（BorderSight，200/29117 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.eca.gov.et/feed/ -> 200/10条; https://www.ena.et/web/eng/rss -> 404; https://www.eca.gov.et/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.eca.gov.et%2F&format=xml -> 200"
+    },
+    {
+      "jur": "FI",
+      "country": "芬兰",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://tulli.fi/fi/ajankohtaista/rss -> 403; https://valtioneuvosto.fi/rss -> 403; https://www.finlex.fi/fi/rss -> 404; https://tulli.fi/en -> 403; https://valtioneuvosto.fi/en -> 403; https://www.finlex.fi/en/ -> 200; https://tem.fi/en -> 403; https://www.kkv.fi/en/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "GH",
+      "country": "加纳",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01；feed共10条、窗口内0条；最新条目 2024-09-04；样本均实测自官方 feed（BorderSight，200/11964 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://gipc.gov.gh/feed/ -> 403; https://gra.gov.gh/feed/ -> 200/10条; https://www.gov.gh/feed -> 0; https://gra.gov.gh/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fgra.gov.gh%2F&format=xml -> 200",
+      "backup": "21天窗口 2026-12-12~2027-01-01；feed共10条、窗口内0条；最新条目 2024-09-04；样本均实测自官方 feed（BorderSight，200/11964 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://gipc.gov.gh/feed/ -> 403; https://gra.gov.gh/feed/ -> 200/10条; https://www.gov.gh/feed -> 0; https://gra.gov.gh/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fgra.gov.gh%2F&format=xml -> 200"
+    },
+    {
+      "jur": "GR",
+      "country": "希腊",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01；feed共8条、窗口内0条；最新条目 2026-10-26；样本均实测自官方 feed（BorderSight，200/38933 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.aade.gr/rss.xml -> 403; https://www.et.gr/api/DownloadFeksApi -> 404; https://et.gr/feed/ -> 200/8条; https://et.gr/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fet.gr%2F&format=xml&lang=el -> 200",
+      "backup": "21天窗口 2026-12-12~2027-01-01；feed共8条、窗口内0条；最新条目 2026-10-26；样本均实测自官方 feed（BorderSight，200/38933 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.aade.gr/rss.xml -> 403; https://www.et.gr/api/DownloadFeksApi -> 404; https://et.gr/feed/ -> 200/8条; https://et.gr/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fet.gr%2F&format=xml&lang=el -> 200"
+    },
+    {
+      "jur": "IL",
+      "country": "以色列",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.il/he/rss/AllPublications -> 404; https://www.gov.il/he/Departments/ministry_of_industry_trade_and_technology/Rss -> 200; https://www.gov.il/en -> 200; https://www.gov.il/he -> 200; https://www.moital.gov.il/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "KE",
+      "country": "肯尼亚",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.kra.go.ke/feed/ -> 404; https://www.kebs.org/feed/ -> 404; https://www.go.ke/feed/ -> 0; https://www.kra.go.ke/?format=feed&type=rss -> 200; https://www.kra.go.ke/?format=feed&type=atom -> 200; https://www.youtube.com/channel/UCbNSvsHFoQ4QnRj4K60eBhQ/feed -> 0; https://www.kra.go.ke/ -> 200; https://www.kebs.org/ -> 404; https://www.go.ke/ -> 0; https://www.mit.go.ke/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "KH",
+      "country": "柬埔寨",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.moc.gov.kh/rss -> 200; https://www.customs.gov.kh/rss -> 0; https://t.me/mocnewsfeed -> 0; https://www.moc.gov.kh/ -> 200; https://www.customs.gov.kh/ -> 200; https://www.mifti.gov.kh/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "LA",
+      "country": "老挝",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.moic.gov.la/rss -> 404; https://www.moic.gov.la/ -> 200; https://www.gov.la/ -> 0; https://www.mof.gov.la/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "LT",
+      "country": "立陶宛",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.lrs.lt/pls/inter/w5_show?p_r=9189 -> 403; https://lrv.lt/lt/rss -> 403; https://www.e-tar.lt/portal/rss/ -> 403; https://www.e-tar.lt/portal/ -> 403; https://lrv.lt/en/ -> 403; https://www.lrs.lt/sip/portal.show?p_r=35344 -> 403; https://www.lmt.lt/en/ -> 0; https://manyveiklai.lrv.lt/en/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MM",
+      "country": "缅甸",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.moc.gov.mm/rss.xml -> 0; https://www.moc.gov.mm/ -> 0; https://www.mic.gov.mm/ -> 0; https://www.customs.gov.mm/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MX",
+      "country": "墨西哥",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.sat.gob.mx/rss -> 0; https://www.dof.gob.mx/rss/rss.xml -> 0; https://www.gob.mx/se/rss -> 403; https://www.canacintra.org.mx/feed/ -> 0; https://www.gob.mx/se -> 403; https://www.sat.gob.mx/ -> 0; https://www.dof.gob.mx/ -> 0; https://www.gob.mx/economia -> 403; https://www.gob.mx/cnh -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "NG",
+      "country": "尼日利亚",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01；feed共10条、窗口内0条；最新条目 2026-11-26；样本均实测自官方 feed（BorderSight，200/47869 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://customs.gov.ng/feed/ -> 403; https://son.gov.ng/feed/ -> 200/10条; https://www.firs.gov.ng/feed/ -> 0",
+      "backup": "21天窗口 2026-12-12~2027-01-01；feed共10条、窗口内0条；最新条目 2026-11-26；样本均实测自官方 feed（BorderSight，200/47869 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://customs.gov.ng/feed/ -> 403; https://son.gov.ng/feed/ -> 200/10条; https://www.firs.gov.ng/feed/ -> 0"
+    },
+    {
+      "jur": "PL",
+      "country": "波兰",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.pl/web/english/rss.xml -> 0; https://www.knf.gov.pl/api/rss -> 0; https://up.gov.pl/rss -> 0; https://www.gov.pl/web/english -> 0; https://www.gov.pl/web/finance -> 0; https://www.gov.pl/web/development-technology -> 0; https://dziennikustaw.gov.pl/ -> 0; https://www.customs.gov.pl/ -> 0; https://www.uokik.gov.pl/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "PT",
+      "country": "葡萄牙",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://diariodarepublica.pt/dr/rss -> 403; https://www.asae.gov.pt/rss.aspx -> 200; https://www.gov.pt/rss -> 404; https://diariodarepublica.pt/dr/ -> 403; https://www.asae.gov.pt/ -> 200; https://www.gov.pt/ -> 200; https://www.portugal.gov.pt/pt/gc24 -> 200; https://www.dgci.gov.pt/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "QA",
+      "country": "卡塔尔",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.qna.org.qa/en/rss -> 0; https://www.moci.gov.qa/en/feed/ -> 0; https://www.qna.org.qa/ -> 0; https://www.moci.gov.qa/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "TH",
+      "country": "泰国",
+      "tier": "A33",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.moc.go.th/rss.xml -> 404; https://www.customs.go.th/rss.xml -> 403; https://www.tisi.go.th/rss.xml -> 200; https://www.thaigov.go.th/feed -> 403; https://www.moc.go.th/th/rss/page/index/id/1 -> 200; https://www.moc.go.th/assets/wgridrssr/css/styles.css -> 200; https://www.moc.go.th/assets/wgridrssrprovince/css/wgrid.css?v=1 -> 200; https://www.customs.go.th/ -> 403; https://www.moc.go.th/ -> 200; https://www.thaigov.go.th/ -> 403; https://www.tisi.go.th/ -> 200; https://www.boi.go.th/index.php?page=index -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "UA",
+      "country": "乌克兰",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.kmu.gov.ua/feed -> 403; https://www.kmu.gov.ua/rss.xml -> 403; https://www.kmu.gov.ua/rss -> 403; https://www.kmu.gov.ua/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "LU",
+      "country": "卢森堡",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://legilux.public.lu/feed -> 404; https://legilux.public.lu/rss.xml -> 404; https://legilux.public.lu/rss -> 404; https://legilux.public.lu/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SK",
+      "country": "斯洛伐克",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.slov-lex.sk/feed -> 404; https://www.slov-lex.sk/rss.xml -> 404; https://www.slov-lex.sk/rss -> 404; https://www.slov-lex.sk/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MT",
+      "country": "马耳他",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://legislation.mt/feed -> 200; https://legislation.mt/rss.xml -> 404; https://legislation.mt/rss -> 0; https://legislation.mt/feed/ -> 200; https://legislation.mt/RSS -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BW",
+      "country": "博茨瓦纳",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.bw/feed -> 0; https://www.gov.bw/rss.xml -> 0; https://www.gov.bw/rss -> 0; https://www.gov.bw/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "CR",
+      "country": "哥斯达黎加",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.imprentanacional.go.cr/feed -> 403; https://www.imprentanacional.go.cr/rss.xml -> 403; https://www.imprentanacional.go.cr/rss -> 403; https://www.imprentanacional.go.cr/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "KW",
+      "country": "科威特",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.moci.gov.kw/feed -> 404; https://www.moci.gov.kw/rss.xml -> 404; https://www.moci.gov.kw/rss -> 404; https://www.moci.gov.kw/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "ZM",
+      "country": "赞比亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.parliament.gov.zm/feed -> 404; https://www.parliament.gov.zm/rss.xml -> 200; https://www.parliament.gov.zm/rss -> 404; https://www.parliament.gov.zm/feed/ -> 404; http://purl.org/rss/1.0/modules/content/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "UG",
+      "country": "乌干达",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.uleg.go.ug/feed -> 0; https://www.uleg.go.ug/rss.xml -> 0; https://www.uleg.go.ug/rss -> 0; https://www.uleg.go.ug/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "RW",
+      "country": "卢旺达",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.rw/feed -> 404; https://www.gov.rw/rss.xml -> 404; https://www.gov.rw/rss -> 404; https://www.gov.rw/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BI",
+      "country": "布隆迪",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.assemblee.bi/feed -> 404; https://www.assemblee.bi/rss.xml -> 404; https://www.assemblee.bi/rss -> 404; https://www.assemblee.bi/feed/ -> 404; https://assemblee.bi/?feed=rss2 -> 0; https://assemblee.bi/?feed=comments-rss2 -> 0; https://assemblee.bi/index.php?rest_route=%2Foembed%2F1.0%2Fembed&url=https%3A%2F%2Fassemblee.bi%2F&format=xml&lang=fr -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BT",
+      "country": "不丹",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.nab.gov.bt/feed -> 200; https://www.nab.gov.bt/rss.xml -> 200; https://www.nab.gov.bt/rss -> 200; https://www.nab.gov.bt/feed/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "CF",
+      "country": "中非",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gouv.cf/feed -> 404; https://www.gouv.cf/rss.xml -> 200; https://www.gouv.cf/rss -> 0; https://www.gouv.cf/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "TD",
+      "country": "乍得",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gouv.td/feed -> 0; https://www.gouv.td/rss.xml -> 0; https://www.gouv.td/rss -> 0; https://www.gouv.td/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "YE",
+      "country": "也门",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.moj.gov.ye/feed -> 403; https://www.moj.gov.ye/rss.xml -> 403; https://www.moj.gov.ye/rss -> 0; https://www.moj.gov.ye/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "AM",
+      "country": "亚美尼亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.arlis.am/feed -> 404; https://www.arlis.am/rss.xml -> 404; https://www.arlis.am/rss -> 404; https://www.arlis.am/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "IR",
+      "country": "伊朗",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.customs.ir/feed -> 404; https://www.customs.ir/rss.xml -> 404; https://www.customs.ir/rss -> 404; https://www.customs.ir/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BZ",
+      "country": "伯利兹",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.government.gov.bz/feed -> 0; https://www.government.gov.bz/rss.xml -> 0; https://www.government.gov.bz/rss -> 0; https://www.government.gov.bz/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "CV",
+      "country": "佛得角",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.governo.cv/feed -> 0; https://www.governo.cv/rss.xml -> 0; https://www.governo.cv/rss -> 0; https://www.governo.cv/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "GM",
+      "country": "冈比亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01；feed共5条、窗口内0条；最新条目 2026-02-09；样本均实测自官方 feed（BorderSight，200/16024 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.gambia.gov.gm/feed -> 0; https://www.gambia.gov.gm/rss.xml -> 0; https://www.gambia.gov.gm/rss -> 0; https://www.gambia.gov.gm/feed/ -> 0; https://gambia.gov.gm/feed/ -> 200/5条; https://gambia.gov.gm/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fgambia.gov.gm%2F&format=xml -> 200; https://gambia.gov.gm/citizens-feedback-portal/ -> 200",
+      "backup": "21天窗口 2026-12-12~2027-01-01；feed共5条、窗口内0条；最新条目 2026-02-09；样本均实测自官方 feed（BorderSight，200/16024 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.gambia.gov.gm/feed -> 0; https://www.gambia.gov.gm/rss.xml -> 0; https://www.gambia.gov.gm/rss -> 0; https://www.gambia.gov.gm/feed/ -> 0; https://gambia.gov.gm/feed/ -> 200/5条; https://gambia.gov.gm/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fgambia.gov.gm%2F&format=xml -> 200; https://gambia.gov.gm/citizens-feedback-portal/ -> 200"
+    },
+    {
+      "jur": "IS",
+      "country": "冰岛",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://api.stjornartidindi.is/feed -> 404; https://api.stjornartidindi.is/rss.xml -> 404; https://api.stjornartidindi.is/rss -> 404; https://api.stjornartidindi.is/feed/ -> 404; https://www.government.is/feed -> 404; https://www.government.is/rss.xml -> 404; https://www.government.is/rss -> 404; https://www.government.is/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "GN",
+      "country": "几内亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gouv.gn/feed -> 0; https://www.gouv.gn/rss.xml -> 0; https://www.gouv.gn/rss -> 0; https://www.gouv.gn/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "GW",
+      "country": "几内亚比绍",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.gw/feed -> 0; https://www.gov.gw/rss.xml -> 0; https://www.gov.gw/rss -> 0; https://www.gov.gw/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "LI",
+      "country": "列支敦士登",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.liechtenstein.li/feed -> 404; https://www.liechtenstein.li/rss.xml -> 404; https://www.liechtenstein.li/rss -> 404; https://www.liechtenstein.li/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "CD",
+      "country": "刚果(金)",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gouv.cd/feed -> 0; https://www.gouv.cd/rss.xml -> 0; https://www.gouv.cd/rss -> 0; https://www.gouv.cd/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "LY",
+      "country": "利比亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.moj.gov.ly/feed -> 0; https://www.moj.gov.ly/rss.xml -> 0; https://www.moj.gov.ly/rss -> 0; https://www.moj.gov.ly/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "LR",
+      "country": "利比里亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.moj.gov.lr/feed -> 404; https://www.moj.gov.lr/rss.xml -> 200; https://www.moj.gov.lr/rss -> 404; https://www.moj.gov.lr/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "GA",
+      "country": "加蓬",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.assemblee.ga/feed -> 500; https://www.assemblee.ga/rss.xml -> 500; https://www.assemblee.ga/rss -> 500; https://www.assemblee.ga/feed/ -> 500; https://www.assemblee.ga/backend-actu.php3 -> 520；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MK",
+      "country": "北马其顿",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.slvesnik.com.mk/feed -> 0; https://www.slvesnik.com.mk/rss.xml -> 0; https://www.slvesnik.com.mk/rss -> 0; https://www.slvesnik.com.mk/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SS",
+      "country": "南苏丹",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.ss/feed -> 0; https://www.gov.ss/rss.xml -> 0; https://www.gov.ss/rss -> 0; https://www.gov.ss/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "ER",
+      "country": "厄立特里亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://shabait.com/feed -> 0; https://shabait.com/rss.xml -> 0; https://shabait.com/rss -> 0; https://shabait.com/feed/ -> 0; https://www.shabait.com/feed -> 0; https://www.shabait.com/rss.xml -> 0; https://www.shabait.com/rss -> 0; https://www.shabait.com/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SY",
+      "country": "叙利亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.moj.gov.sy/feed -> 200; https://www.moj.gov.sy/rss.xml -> 404; https://www.moj.gov.sy/rss -> 200; https://www.moj.gov.sy/feed/ -> 200; https://moj.gov.sy/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmoj.gov.sy%2F&format=xml -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "CU",
+      "country": "古巴",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gacetaoficial.gob.cu/feed -> 403; https://www.gacetaoficial.gob.cu/rss.xml -> 403; https://www.gacetaoficial.gob.cu/rss -> 403; https://www.gacetaoficial.gob.cu/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "KG",
+      "country": "吉尔吉斯斯坦",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://cbd.minjust.gov.kg/feed -> 200; https://cbd.minjust.gov.kg/rss.xml -> 200; https://cbd.minjust.gov.kg/rss -> 200; https://cbd.minjust.gov.kg/feed/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "DJ",
+      "country": "吉布提",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gouv.dj/feed -> 0; https://www.gouv.dj/rss.xml -> 0; https://www.gouv.dj/rss -> 0; https://www.gouv.dj/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "CM",
+      "country": "喀麦隆",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.prc.cm/feed -> 200; https://www.prc.cm/rss.xml -> 0; https://www.prc.cm/rss -> 200; https://www.prc.cm/feed/ -> 200; https://www.prc.cm/fr/?format=feed&type=rss -> 0; https://www.prc.cm/fr/?format=feed&type=atom -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "TV",
+      "country": "图瓦卢",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.tv/feed -> 0; https://www.gov.tv/rss.xml -> 0; https://www.gov.tv/rss -> 0; https://www.gov.tv/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "TM",
+      "country": "土库曼斯坦",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.mejlis.gov.tm/feed -> 404; https://www.mejlis.gov.tm/rss.xml -> 404; https://www.mejlis.gov.tm/rss -> 404; https://www.mejlis.gov.tm/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "LC",
+      "country": "圣卢西亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.stlucia.gov.lc/feed -> 404; https://www.stlucia.gov.lc/rss.xml -> 404; https://www.stlucia.gov.lc/rss -> 404; https://www.stlucia.gov.lc/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "KN",
+      "country": "圣基茨和尼维斯",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01；feed共10条、窗口内0条；最新条目 2026-09-24；样本均实测自官方 feed（BorderSight，200/27914 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.gov.kn/feed -> 200/10条; https://www.gov.kn/rss.xml -> 404; https://www.gov.kn/rss -> 200/10条; https://www.gov.kn/feed/ -> 200/10条; https://www.gov.kn/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.gov.kn%2F&format=xml -> 200；同法域另有 2 个命中源（https://www.gov.kn/rss; https://www.gov.kn/feed/）",
+      "backup": "21天窗口 2026-12-12~2027-01-01；feed共10条、窗口内0条；最新条目 2026-09-24；样本均实测自官方 feed（BorderSight，200/27914 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.gov.kn/feed -> 200/10条; https://www.gov.kn/rss.xml -> 404; https://www.gov.kn/rss -> 200/10条; https://www.gov.kn/feed/ -> 200/10条; https://www.gov.kn/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.gov.kn%2F&format=xml -> 200；同法域另有 2 个命中源（https://www.gov.kn/rss; https://www.gov.kn/feed/）"
+    },
+    {
+      "jur": "ST",
+      "country": "圣多美和普林西比",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.st/feed -> 404; https://www.gov.st/rss.xml -> 404; https://www.gov.st/rss -> 404; https://www.gov.st/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "VC",
+      "country": "圣文森特",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.vc/feed -> 0; https://www.gov.vc/rss.xml -> 0; https://www.gov.vc/rss -> 0; https://www.gov.vc/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SM",
+      "country": "圣马力诺",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.consigliograndeegenerale.sm/feed -> 403; https://www.consigliograndeegenerale.sm/rss.xml -> 403; https://www.consigliograndeegenerale.sm/rss -> 403; https://www.consigliograndeegenerale.sm/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "GY",
+      "country": "圭亚那",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.guyanajournal.com/feed -> 404; https://www.guyanajournal.com/rss.xml -> 404; https://www.guyanajournal.com/rss -> 404; https://www.guyanajournal.com/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "KI",
+      "country": "基里巴斯",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.parliament.gov.ki/feed -> 404; https://www.parliament.gov.ki/rss.xml -> 404; https://www.parliament.gov.ki/rss -> 404; https://www.parliament.gov.ki/feed/ -> 404; https://www.parliament.gov.ki/index.php?format=feed&type=rss -> 200; https://www.parliament.gov.ki/index.php?format=feed&type=atom -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "TJ",
+      "country": "塔吉克斯坦",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.president.tj/feed -> 200; https://www.president.tj/rss.xml -> 200; https://www.president.tj/rss -> 200; https://www.president.tj/feed/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SN",
+      "country": "塞内加尔",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.journalofficiel.gouv.sn/feed -> 0; https://www.journalofficiel.gouv.sn/rss.xml -> 0; https://www.journalofficiel.gouv.sn/rss -> 0; https://www.journalofficiel.gouv.sn/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SL",
+      "country": "塞拉利昂",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.parliament.gov.sl/feed -> 503; https://www.parliament.gov.sl/rss.xml -> 503; https://www.parliament.gov.sl/rss -> 503; https://www.parliament.gov.sl/feed/ -> 503；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SC",
+      "country": "塞舌尔",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.sc/feed -> 0; https://www.gov.sc/rss.xml -> 0; https://www.gov.sc/rss -> 0; https://www.gov.sc/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "TG",
+      "country": "多哥",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gouv.tg/feed -> 0; https://www.gouv.tg/rss.xml -> 0; https://www.gouv.tg/rss -> 0; https://www.gouv.tg/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "DM",
+      "country": "多米尼克",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.dominica.gov.dm/feed -> 404; https://www.dominica.gov.dm/rss.xml -> 404; https://www.dominica.gov.dm/rss -> 404; https://www.dominica.gov.dm/feed/ -> 404; https://www.dominica.gov.dm/?format=feed&type=rss -> 200; https://www.dominica.gov.dm/?format=feed&type=atom -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "VE",
+      "country": "委内瑞拉",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gacetaoficial.gob.ve/feed -> 0; https://www.gacetaoficial.gob.ve/rss.xml -> 0; https://www.gacetaoficial.gob.ve/rss -> 0; https://www.gacetaoficial.gob.ve/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "AD",
+      "country": "安道尔",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.govern.ad/feed -> 404; https://www.govern.ad/rss.xml -> 404; https://www.govern.ad/rss -> 404; https://www.govern.ad/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "NI",
+      "country": "尼加拉瓜",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.laprensa.com.ni/feed -> 0; https://www.laprensa.com.ni/rss.xml -> 0; https://www.laprensa.com.ni/rss -> 0; https://www.laprensa.com.ni/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "NE",
+      "country": "尼日尔",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gouv.ne/feed -> 404; https://www.gouv.ne/rss.xml -> 404; https://www.gouv.ne/rss -> 404; https://www.gouv.ne/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "PS",
+      "country": "巴勒斯坦",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.palestine.gov.ps/feed -> 0; https://www.palestine.gov.ps/rss.xml -> 0; https://www.palestine.gov.ps/rss -> 0; https://www.palestine.gov.ps/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BS",
+      "country": "巴哈马",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.bahamas.gov.bs/feed -> 403; https://www.bahamas.gov.bs/rss.xml -> 403; https://www.bahamas.gov.bs/rss -> 403; https://www.bahamas.gov.bs/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BB",
+      "country": "巴巴多斯",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.bb/feed -> 0; https://www.gov.bb/rss.xml -> 200; https://www.gov.bb/rss -> 200; https://www.gov.bb/feed/ -> 200; http://gisbarbados.gov.bb/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "PG",
+      "country": "巴布亚新几内亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01；feed共3条、窗口内0条；最新条目 2025-11-08；样本均实测自官方 feed（BorderSight，200/28018 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.parliament.gov.pg/feed -> 200/3条; https://www.parliament.gov.pg/rss.xml -> 404; https://www.parliament.gov.pg/rss -> 200/3条; https://www.parliament.gov.pg/feed/ -> 200/3条；同法域另有 2 个命中源（https://www.parliament.gov.pg/rss; https://www.parliament.gov.pg/feed/）",
+      "backup": "21天窗口 2026-12-12~2027-01-01；feed共3条、窗口内0条；最新条目 2025-11-08；样本均实测自官方 feed（BorderSight，200/28018 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.parliament.gov.pg/feed -> 200/3条; https://www.parliament.gov.pg/rss.xml -> 404; https://www.parliament.gov.pg/rss -> 200/3条; https://www.parliament.gov.pg/feed/ -> 200/3条；同法域另有 2 个命中源（https://www.parliament.gov.pg/rss; https://www.parliament.gov.pg/feed/）"
+    },
+    {
+      "jur": "PY",
+      "country": "巴拉圭",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.bacn.gov.py/feed -> 0; https://www.bacn.gov.py/rss.xml -> 0; https://www.bacn.gov.py/rss -> 0; https://www.bacn.gov.py/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "PA",
+      "country": "巴拿马",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.pa/feed -> 0; https://www.gov.pa/rss.xml -> 0; https://www.gov.pa/rss -> 0; https://www.gov.pa/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BF",
+      "country": "布基纳法索",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.journal-officiel.gouv.bf/feed -> 0; https://www.journal-officiel.gouv.bf/rss.xml -> 0; https://www.journal-officiel.gouv.bf/rss -> 0; https://www.journal-officiel.gouv.bf/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "PW",
+      "country": "帕劳",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.palaugov.pw/feed -> 0; https://www.palaugov.pw/rss.xml -> 0; https://www.palaugov.pw/rss -> 0; https://www.palaugov.pw/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SB",
+      "country": "所罗门群岛",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.parliament.gov.sb/feed -> 404; https://www.parliament.gov.sb/rss.xml -> 404; https://www.parliament.gov.sb/rss -> 404; https://www.parliament.gov.sb/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MD",
+      "country": "摩尔多瓦",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.md/feed -> 403; https://www.gov.md/rss.xml -> 403; https://www.gov.md/rss -> 403; https://www.gov.md/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "FJ",
+      "country": "斐济",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.fj/feed -> 0; https://www.gov.fj/rss.xml -> 0; https://www.gov.fj/rss -> 0; https://www.gov.fj/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "KP",
+      "country": "朝鲜",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.naenara.com.kp/feed -> 404; https://www.naenara.com.kp/rss.xml -> 404; https://www.naenara.com.kp/rss -> 404; https://www.naenara.com.kp/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "GD",
+      "country": "格林纳达",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.gd/feed -> 404; https://www.gov.gd/rss.xml -> 404; https://www.gov.gd/rss -> 404; https://www.gov.gd/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "GE",
+      "country": "格鲁吉亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.matsne.gov.ge/feed -> 200; https://www.matsne.gov.ge/rss.xml -> 200; https://www.matsne.gov.ge/rss -> 200; https://www.matsne.gov.ge/feed/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "VA",
+      "country": "梵蒂冈",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.vaticanstate.va/feed -> 404; https://www.vaticanstate.va/rss.xml -> 404; https://www.vaticanstate.va/rss -> 404; https://www.vaticanstate.va/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MR",
+      "country": "毛里塔尼亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.mr/feed -> 0; https://www.gov.mr/rss.xml -> 0; https://www.gov.mr/rss -> 0; https://www.gov.mr/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MU",
+      "country": "毛里求斯",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.govmu.org/feed -> 404; https://www.govmu.org/rss.xml -> 404; https://www.govmu.org/rss -> 0; https://www.govmu.org/feed/ -> 404; https://www.govmu.org/EN/_vti_bin/spsdisco.aspx -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "TO",
+      "country": "汤加",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01；feed共10条、窗口内0条；最新条目 2026-12-01；样本均实测自官方 feed（BorderSight，200/54367 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.gov.to/feed -> 200/10条; https://www.gov.to/rss.xml -> 404; https://www.gov.to/rss -> 200/10条; https://www.gov.to/feed/ -> 200/10条; https://www.gov.to/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.gov.to%2F&format=xml -> 200; https://www.gov.to/wp-content/plugins/userfeedback-premium/assets/vue/css/frontend.css?ver=1.10.0 -> 200; https://www.gov.to/wp-content/plugins/userfeedback-premium/assets/vue/js/chunk-vendors.js?ver=1.10.0 -> 200; https://www.gov.to/wp-content/plugins/userfeedback-premium/assets/vue/js/chunk-common.js?ver=1.10.0 -> 200; https://www.gov.to/wp-content/plugins/userfeedback-premium/assets/vue -> 403; https://www.gov.to/wp-content/plugins/userfeedback-premium/assets/vue/js/frontend.js?ver=1.10.0 -> 200；同法域另有 2 个命中源（https://www.gov.to/rss; https://www.gov.to/feed/）",
+      "backup": "21天窗口 2026-12-12~2027-01-01；feed共10条、窗口内0条；最新条目 2026-12-01；样本均实测自官方 feed（BorderSight，200/54367 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.gov.to/feed -> 200/10条; https://www.gov.to/rss.xml -> 404; https://www.gov.to/rss -> 200/10条; https://www.gov.to/feed/ -> 200/10条; https://www.gov.to/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.gov.to%2F&format=xml -> 200; https://www.gov.to/wp-content/plugins/userfeedback-premium/assets/vue/css/frontend.css?ver=1.10.0 -> 200; https://www.gov.to/wp-content/plugins/userfeedback-premium/assets/vue/js/chunk-vendors.js?ver=1.10.0 -> 200; https://www.gov.to/wp-content/plugins/userfeedback-premium/assets/vue/js/chunk-common.js?ver=1.10.0 -> 200; https://www.gov.to/wp-content/plugins/userfeedback-premium/assets/vue -> 403; https://www.gov.to/wp-content/plugins/userfeedback-premium/assets/vue/js/frontend.js?ver=1.10.0 -> 200；同法域另有 2 个命中源（https://www.gov.to/rss; https://www.gov.to/feed/）"
+    },
+    {
+      "jur": "BA",
+      "country": "波黑",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.sluzbenilist.ba/feed -> 200; https://www.sluzbenilist.ba/rss.xml -> 404; https://www.sluzbenilist.ba/rss -> 200; https://www.sluzbenilist.ba/feed/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "ZW",
+      "country": "津巴布韦",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.parlzim.gov.zw/feed -> 403; https://www.parlzim.gov.zw/rss.xml -> 403; https://www.parlzim.gov.zw/rss -> 403; https://www.parlzim.gov.zw/feed/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "HN",
+      "country": "洪都拉斯",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.lagob.gob.hn/feed -> 0; https://www.lagob.gob.hn/rss.xml -> 0; https://www.lagob.gob.hn/rss -> 0; https://www.lagob.gob.hn/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "HT",
+      "country": "海地",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.journalofficiel.gouv.ht/feed -> 0; https://www.journalofficiel.gouv.ht/rss.xml -> 0; https://www.journalofficiel.gouv.ht/rss -> 0; https://www.journalofficiel.gouv.ht/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "JM",
+      "country": "牙买加",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.jis.gov.jm/feed -> 403; https://www.jis.gov.jm/rss.xml -> 403; https://www.jis.gov.jm/rss -> 403; https://www.jis.gov.jm/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "TT",
+      "country": "特立尼达和多巴哥",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01；feed共9条、窗口内0条；最新条目 2026-01-30；样本均实测自官方 feed（BorderSight，200/114120 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.gov.tt/feed -> 404; https://www.gov.tt/rss.xml -> 404; https://www.gov.tt/rss -> 404; https://www.gov.tt/feed/ -> 404; https://ttconnect.gov.tt/feed/ -> 200/9条; https://ttconnect.gov.tt/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fttconnect.gov.tt%2F&format=xml -> 200",
+      "backup": "21天窗口 2026-12-12~2027-01-01；feed共9条、窗口内0条；最新条目 2026-01-30；样本均实测自官方 feed（BorderSight，200/114120 B）；窗口内不足3条，剩余样本取该源最近条目并标原日期；入口真实可达且已取3条样本，但21天窗口内0条更新，暂不写入推荐配置；已试URL及状态码：https://www.gov.tt/feed -> 404; https://www.gov.tt/rss.xml -> 404; https://www.gov.tt/rss -> 404; https://www.gov.tt/feed/ -> 404; https://ttconnect.gov.tt/feed/ -> 200/9条; https://ttconnect.gov.tt/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fttconnect.gov.tt%2F&format=xml -> 200"
+    },
+    {
+      "jur": "BO",
+      "country": "玻利维亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gob.bo/feed -> 404; https://www.gob.bo/rss.xml -> 404; https://www.gob.bo/rss -> 404; https://www.gob.bo/feed/ -> 404; https://adm.agetic.gob.bo/matomo//\\\\\\ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "NR",
+      "country": "瑙鲁",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.nr/feed -> 0; https://www.gov.nr/rss.xml -> 0; https://www.gov.nr/rss -> 0; https://www.gov.nr/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "VU",
+      "country": "瓦努阿图",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.vu/feed -> 404; https://www.gov.vu/rss.xml -> 404; https://www.gov.vu/rss -> 404; https://www.gov.vu/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BY",
+      "country": "白俄罗斯",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://pravo.by/feed -> 0; https://pravo.by/rss.xml -> 0; https://pravo.by/rss -> 0; https://pravo.by/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "XK",
+      "country": "科索沃",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gazetazyrtare.com/feed -> 200/10条; https://www.gazetazyrtare.com/rss.xml -> 200/32条; https://www.gazetazyrtare.com/rss -> 200/10条; https://www.gazetazyrtare.com/feed/ -> 200/10条；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "TN",
+      "country": "突尼斯",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.iort.gov.tn/feed -> 0; https://www.iort.gov.tn/rss.xml -> 0; https://www.iort.gov.tn/rss -> 0; https://www.iort.gov.tn/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SO",
+      "country": "索马里",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.parliament.gov.so/feed -> 200; https://www.parliament.gov.so/rss.xml -> 200/50条; https://www.parliament.gov.so/rss -> 200; https://www.parliament.gov.so/feed/ -> 200; https://parliament.gov.so/feed/ -> 200; https://parliament.gov.so/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fparliament.gov.so%2F&format=xml -> 200; https://parliament.gov.so/wp-content/plugins/custom-facebook-feed-pro/assets/css/cff-style.min.css?ver=4.15.1 -> 200; https://parliament.gov.so/wp-content/plugins/custom-facebook-feed-pro/assets/img/placeholder.png -> 200; https://parliament.gov.so/wp-content/uploads/sb-facebook-feed-images/ -> 404; https://parliament.gov.so/wp-content/plugins/custom-facebook-feed-pro/assets/js/cff-scripts.min.js?ver=4.15.1 -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SD",
+      "country": "苏丹",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.sudan.gov.sd/feed -> 0; https://www.sudan.gov.sd/rss.xml -> 0; https://www.sudan.gov.sd/rss -> 0; https://www.sudan.gov.sd/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MZ",
+      "country": "莫桑比克",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.mz/feed -> 200; https://www.gov.mz/rss.xml -> 403; https://www.gov.mz/rss -> 200; https://www.gov.mz/feed/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "SV",
+      "country": "萨尔瓦多",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.diariooficial.gob.sv/feed -> 403; https://www.diariooficial.gob.sv/rss.xml -> 403; https://www.diariooficial.gob.sv/rss -> 403; https://www.diariooficial.gob.sv/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "WS",
+      "country": "萨摩亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.ws/feed -> 0; https://www.gov.ws/rss.xml -> 0; https://www.gov.ws/rss -> 0; https://www.gov.ws/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "BJ",
+      "country": "贝宁",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gouv.bj/feed -> 404; https://www.gouv.bj/rss.xml -> 404; https://www.gouv.bj/rss -> 404; https://www.gouv.bj/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "GQ",
+      "country": "赤道几内亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.gq/feed -> 0; https://www.gov.gq/rss.xml -> 0; https://www.gov.gq/rss -> 0; https://www.gov.gq/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "AZ",
+      "country": "阿塞拜疆",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.az/feed -> 404; https://www.gov.az/rss.xml -> 404; https://www.gov.az/rss -> 404; https://www.gov.az/feed/ -> 0; https://www.youtube.com/channel/UCi9-2fwbza_rSsrVlNT2mYg -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "AF",
+      "country": "阿富汗",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.af/feed -> 0; https://www.gov.af/rss.xml -> 0; https://www.gov.af/rss -> 0; https://www.gov.af/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "DZ",
+      "country": "阿尔及利亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.joradp.dz/feed -> 404; https://www.joradp.dz/rss.xml -> 404; https://www.joradp.dz/rss -> 404; https://www.joradp.dz/feed/ -> 404；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "AL",
+      "country": "阿尔巴尼亚",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.qbz.gov.al/feed -> 200; https://www.qbz.gov.al/rss.xml -> 200; https://www.qbz.gov.al/rss -> 200; https://www.qbz.gov.al/feed/ -> 200；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MV",
+      "country": "马尔代夫",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.mv/feed -> 403; https://www.gov.mv/rss.xml -> 403; https://www.gov.mv/rss -> 403; https://www.gov.mv/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MW",
+      "country": "马拉维",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.parliament.gov.mw/feed -> 403; https://www.parliament.gov.mw/rss.xml -> 403; https://www.parliament.gov.mw/rss -> 403; https://www.parliament.gov.mw/feed/ -> 403；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "MG",
+      "country": "马达加斯加",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.gov.mg/feed -> 0; https://www.gov.mg/rss.xml -> 0; https://www.gov.mg/rss -> 0; https://www.gov.mg/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "ML",
+      "country": "马里",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.journalofficiel.gouv.ml/feed -> 0; https://www.journalofficiel.gouv.ml/rss.xml -> 0; https://www.journalofficiel.gouv.ml/rss -> 0; https://www.journalofficiel.gouv.ml/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    },
+    {
+      "jur": "LB",
+      "country": "黎巴嫩",
+      "tier": "B110",
+      "tried_urls": "21天窗口 2026-12-12~2027-01-01 内未发现可达 RSS/Atom/JSON 入口；已试URL及状态码：https://www.journal-officiel.gouv.lb/feed -> 0; https://www.journal-officiel.gouv.lb/rss.xml -> 0; https://www.journal-officiel.gouv.lb/rss -> 0; https://www.journal-officiel.gouv.lb/feed/ -> 0；备用路线：改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json",
+      "backup": "改抓官方公报条目级HTML/开放数据API或WTO ePing官方通报，不写进 sources.yaml/news_sources.json"
+    }
+  ]
+}

@@ -612,6 +612,69 @@ def parse_feed_generic(content, jur="", lang="", limit=80):
     return out
 
 
+# ---------------------------------------------------------------- JSON 接口源
+# 奥地利 RIS 开放数据、加拿大政府 io.canada.ca 这类站给的是 JSON 或 Atom，
+# 没有 RSS 的 item；JSON 的字段层级各家不同，这里只认一种通用骨架：
+# OgdSearchResult.OgdDocumentResults.OgdDocumentReference[]（RIS 检索口径），
+# 以及顶层就是数组、元素带 title/link/date 的简单写法。
+# 取不到标题、链接或日期的条目一律丢——没有日期就落不了「哪一天的新增」。
+def parse_ogd_json(payload, jur="", lang="", limit=80):
+    out = []
+    if not payload:
+        return out
+    try:
+        j = json.loads(payload.decode("utf-8", "ignore"))
+    except Exception:
+        return out
+    refs = []
+    if isinstance(j, dict):
+        ogd = j.get("OgdSearchResult") or {}
+        res = ogd.get("OgdDocumentResults") or {}
+        refs = res.get("OgdDocumentReference") or []
+    elif isinstance(j, list):
+        refs = j
+    for ref in refs:
+        if not isinstance(ref, dict):
+            continue
+        title = link = ""
+        dt = None
+        if ref.get("Data"):
+            md = (ref.get("Data") or {}).get("Metadaten") or {}
+            tech = md.get("Technisch") or {}
+            allg = md.get("Allgemein") or {}
+            br = md.get("Bundesrecht") or {}
+            kons = br.get("BrKons") or {}
+            title = (br.get("Kurztitel") or "").strip()
+            if not title:
+                title = " ".join(x for x in (kons.get("Dokumenttyp") or "",
+                                            kons.get("ArtikelParagraphAnlage") or "") if x).strip()
+            link = (allg.get("DokumentUrl") or br.get("Eli") or "").strip()
+            if not link and tech.get("ID"):
+                link = "https://www.ris.bka.gv.at/Dokument.wxe?Abfrage=BrKons&Dokumentnummer=" + tech["ID"]
+            # RIS 的 Geaendert 是「最近一次变更日」，比 Veroeffentlicht（原始公布日）更适合当日更锚定
+            dt = feed_date(allg.get("Geaendert") or "") or feed_date(allg.get("Veroeffentlicht") or "")
+            if not dt:
+                dt = feed_date(kons.get("Inkrafttretensdatum") or "")
+        else:
+            title = (ref.get("title") or ref.get("name") or "").strip()
+            link = (ref.get("link") or ref.get("url") or "").strip()
+            dt = feed_date(ref.get("date") or ref.get("published") or ref.get("updated") or "")
+        if not title or not link or dt is None:
+            continue
+        out.append({
+            "url": link,
+            "title": html.unescape(re.sub(r"<[^>]+>", "", title))[:300],
+            "seendate": dt.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+            "language": lang,
+            "sourcecountry": jur,
+            "domain": root_domain(link) or (jur or "").lower(),
+            "extra": "",
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
 # ---------------------------------------------------------------- HTML 列表源
 # 官方站大多是静态列表页、没有 feed，交付清单给的是「列表里详情页链接的选择器」，
 # 形如 a[href*="/bg/prestsentar/novini/"]。这里用标准库把列表解析成与 feed 同构的记录。
@@ -879,6 +942,8 @@ def _headers_for(src):
     accept = FEED_ACCEPT
     if (src.get("type") or "") == "html_list":
         accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    elif (src.get("type") or "") == "json":
+        accept = "application/json, application/xml;q=0.6, */*;q=0.4"
     return {"User-Agent": ua, "Accept": accept, "Accept-Language": "en-US,en;q=0.9,*;q=0.5"}
 
 
@@ -886,9 +951,12 @@ def fetch_source(sess, src, tries=2, verbose=False):
     """单个官方源。返回 (articles, err)。"""
     last = ""
     timeout = int(src.get("timeout") or 20)
+    # 少数政府站证书链不完整（莱索托 gov.ls 实测缺中间证书，浏览器能开、requests 报 SSLCertVerificationError）。
+    # 这类源在台账里写 tls: insecure，只放宽这一条对公开信息的校验，别的源仍走严格校验。
+    verify_tls = (src.get("tls") or "") != "insecure"
     for i in range(tries):
         try:
-            r = sess.get(src["url"], headers=_headers_for(src), timeout=timeout)
+            r = sess.get(src["url"], headers=_headers_for(src), timeout=timeout, verify=verify_tls)
             if r.status_code == 200:
                 if src.get("selector"):
                     txt = _decode_body(r)
@@ -898,6 +966,8 @@ def fetch_source(sess, src, tries=2, verbose=False):
                     if not arts and not last:
                         last = "选择器无命中"
                     return arts, ""
+                if (src.get("type") or "") == "json":
+                    return parse_ogd_json(r.content, src.get("jur") or "", src.get("lang") or ""), ""
                 return parse_feed_generic(r.content, src.get("jur") or "", src.get("lang") or ""), ""
             last = "HTTP %d" % r.status_code
             if r.status_code >= 500:

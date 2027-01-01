@@ -169,10 +169,11 @@ sources:
   # 说明：这些源逐日留档并计入引擎健康与覆盖表；除美国联邦公报与 WTO 通报外，
   #       其余官报暂只做原文留档与日期锚定，条目化仍需人工或后续解析器接入
   - id: kr_law
-    name: 韩国法制处 国家法令信息中心
+    name: 韩国法制研究院 英文法令库（原 law.go.kr 门户只返 JS 壳，改英文法令库；条目级 lawView.do?hseq=&lang=ENG）
     kind: 法规原文
     ext: html
-    url: https://www.law.go.kr/main.html
+    url: https://elaw.klri.re.kr/eng_service/main.do
+    url_alt: https://www.law.go.kr/main.html
     frequency: daily
     jur: KR
     license: 韩国政府公开信息
