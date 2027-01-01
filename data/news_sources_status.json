@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T09:33:59+0800",
+ "checked_at": "2027-01-01T09:42:36+0800",
  "window_days": 21,
  "sources": [
   {
@@ -153,7 +153,7 @@
    "mode": "index",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f3985b73a40>, 'Connection to pravo.by timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f0c84302000>, 'Connection to pravo.by timed out. (connect timeout=20)'))"
   },
   {
    "jur": "ZAF",
@@ -162,7 +162,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f3985b72d20>, 'Connection to gov.za timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f0c84301b80>, 'Connection to gov.za timed out. (connect timeout=20)'))"
   },
   {
    "jur": "NAM",
@@ -171,7 +171,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f3985b73680>, 'Connection to parliament.na timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f0c84300110>, 'Connection to parliament.na timed out. (connect timeout=20)'))"
   }
  ]
 }
