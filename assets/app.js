@@ -3479,15 +3479,26 @@ function renderEnterprise() {
       const d = (S.ruleMap[h.rule] || {}).dim || "—";
       (byDim[d] = byDim[d] || []).push(h);
     });
+    /* 按维度分组成块：每块自带维度色徽标与条数，条目按分值由高到低排，分值收在右侧同一列，
+       不再用「维 / 规则 / 分值」三列宽表把所有条目挤成一竖条、分值甩到最右 */
+    const DIMCOL = { D1: "#F26050", D2: "#F0A030", D3: "#EFD04E", D4: "#40E0B0", D5: "#7CB8FF", D6: "#C9A6FF" };
     const allTb = '<div class="ed-b ed-b-all"><div class="ed-h"><b>该国家生效的全部规则</b>' +
-        '<span>' + (c.hits || []).length + ' 条 · 不限本品类绑定</span></div>' +
-      '<div class="ed-sc"><table class="tb fit-tb al-tb"><thead><tr><th>维</th><th>规则</th><th>分值</th></tr></thead><tbody>' +
-      (Object.keys(byDim).length ? Object.keys(byDim).sort().map((d) =>
-        "<tr><td><b>" + esc(d) + "</b><br><span class='muted'>" + esc((DIM[d] || {}).n || "") + "</span></td><td>" +
-        byDim[d].map((h) => esc(h.name) + (h.home ? " <span class='rule-pill hm'>母国</span>" : "")).join("<br>") + "</td><td class='mono'>" +
-        byDim[d].map((h) => h.severity).join("<br>") + "</td></tr>").join("")
-        : '<tr><td colspan="3" class="sm">该市场当期没有生效规则。</td></tr>') +
-      "</tbody></table></div></div>";
+        '<span>' + (c.hits || []).length + ' 条 · 不限本品类绑定</span><span class="sp"></span>' +
+        '<span class="al-lg">分值越高，该国对该项义务的执法强度越大</span></div>' +
+      '<div class="al-wrap">' +
+      (Object.keys(byDim).length ? Object.keys(byDim).sort().map((d) => {
+        const rows = byDim[d].slice().sort((a, b) => (Number(b.severity) || 0) - (Number(a.severity) || 0));
+        const avg = Math.round(rows.reduce((a, h) => a + (Number(h.severity) || 0), 0) / rows.length);
+        return '<section class="al-g" style="--dc:' + (DIMCOL[d] || "#7CFDE6") + '">' +
+          '<header class="al-g-h"><i>' + esc(d) + "</i><b>" + esc((DIM[d] || {}).n || "未分维") + "</b>" +
+            "<em>" + rows.length + " 条 · 均 " + avg + "</em></header>" +
+          '<ul class="al-rows">' + rows.map((h) =>
+            '<li><em class="al-s" style="color:' + bandColor(bandOf(h.severity)) + '">' + h.severity + "</em>" +
+            '<span class="al-n">' + esc(h.name) + (h.home ? '<span class="rule-pill hm">母国</span>' : "") + "</span></li>").join("") +
+          "</ul></section>";
+      }).join("")
+        : '<div class="empty">该市场当期没有生效规则。</div>') +
+      "</div></div>";
 
     host.innerHTML = '<div class="card-h ent-h"><b>明细</b><span class="ent-en">DETAIL</span>' +
       '<span class="nh">主市场 ' + esc(c.country) + ' × ' + esc(node.name || node.id) + ' · 评估日 ' + esc(E.tDate) + '</span>' +
