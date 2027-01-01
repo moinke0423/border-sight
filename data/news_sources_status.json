@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T21:48:19+0800",
+ "checked_at": "2027-01-02T03:21:57+0800",
  "window_days": 21,
  "sources": [
   {
@@ -53,7 +53,7 @@
    "url": "https://magyarkozlony.hu/feed",
    "mode": "index",
    "n": 80,
-   "n_window": 24,
+   "n_window": 23,
    "err": ""
   },
   {
@@ -61,9 +61,9 @@
    "org": "Stjórnartíðindi B 部（法规公报）",
    "url": "https://api.stjornartidindi.is/api/v1/rss/b-deild",
    "mode": "index",
-   "n": 80,
-   "n_window": 80,
-   "err": ""
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 403"
   },
   {
    "jur": "NOR",
@@ -153,7 +153,7 @@
    "mode": "index",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f9b51ed44d0>, 'Connection to pravo.by timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f50e7638500>, 'Connection to pravo.by timed out. (connect timeout=30)'))"
   },
   {
    "jur": "ZAF",
@@ -162,16 +162,16 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f9b51ed4770>, 'Connection to gov.za timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f50e763bbc0>, 'Connection to gov.za timed out. (connect timeout=30)'))"
   },
   {
    "jur": "NAM",
    "org": "纳米比亚议会",
-   "url": "https://parliament.na/feed",
+   "url": "https://www.parliament.na/rss",
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f9b51baf500>, 'Connection to parliament.na timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.parliament.na', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parliament.na', port=443) at 0x7f50e764bce0>, 'Connection to www.parliament.na timed out. (connect timeout=30)'))"
   },
   {
    "jur": "ARM",
@@ -187,9 +187,9 @@
    "org": "保加利亚政府 新闻发布",
    "url": "https://www.gov.bg/bg/prestsentar/novini/",
    "mode": "score",
-   "n": 0,
-   "n_window": 0,
-   "err": "HTTP 421"
+   "n": 12,
+   "n_window": 11,
+   "err": ""
   },
   {
    "jur": "BEN",
@@ -287,7 +287,7 @@
    "url": "https://www.meti.gov.sg/newsroom/",
    "mode": "score",
    "n": 10,
-   "n_window": 5,
+   "n_window": 6,
    "err": ""
   },
   {
@@ -348,6 +348,105 @@
    "jur": "SUR",
    "org": "苏里南政府 新闻 RSS",
    "url": "https://www.gov.sr/feed/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "AUT",
+   "org": "奥地利联邦总理府 RIS 开放数据（Bundesrecht 检索）",
+   "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Batterienverordnung",
+   "mode": "index",
+   "n": 20,
+   "n_window": 18,
+   "err": ""
+  },
+  {
+   "jur": "CAN",
+   "org": "加拿大边境服务署 CBSA 新闻（官方 Atom API）",
+   "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=canadaborderservicesagency&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Canada%20Border%20Services%20Agency",
+   "mode": "score",
+   "n": 50,
+   "n_window": 5,
+   "err": ""
+  },
+  {
+   "jur": "EST",
+   "org": "爱沙尼亚经济与通信部 新闻 RSS",
+   "url": "https://www.mkm.ee/rss-feeds/rss.xml",
+   "mode": "index",
+   "n": 80,
+   "n_window": 6,
+   "err": ""
+  },
+  {
+   "jur": "IDN",
+   "org": "印度尼西亚贸易部 新闻 RSS",
+   "url": "https://www.kemendag.go.id/rss.xml",
+   "mode": "index",
+   "n": 20,
+   "n_window": 20,
+   "err": ""
+  },
+  {
+   "jur": "LKA",
+   "org": "斯里兰卡海关 通告 RSS",
+   "url": "https://www.customs.gov.lk/feed/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 3,
+   "err": ""
+  },
+  {
+   "jur": "PAK",
+   "org": "巴基斯坦联合通讯社 APP 新闻 RSS",
+   "url": "https://www.app.com.pk/feed/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "ROU",
+   "org": "罗马尼亚经济部 新闻 RSS",
+   "url": "https://economie.gov.ro/feed/",
+   "mode": "index",
+   "n": 0,
+   "n_window": 0,
+   "err": "ConnectionError: HTTPSConnectionPool(host='economie.gov.ro', port=443): Max retries exceeded with url: /feed/ (Caused by NewConnectionError(\"HTTPSConnection(host='economie.gov.ro', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+  },
+  {
+   "jur": "LVA",
+   "org": "拉脱维亚立法数据库 likumi.lv 法规 RSS",
+   "url": "https://likumi.lv/rss/sst.xml",
+   "mode": "index",
+   "n": 80,
+   "n_window": 40,
+   "err": ""
+  },
+  {
+   "jur": "TLS",
+   "org": "东帝汶司法部 新闻 RSS",
+   "url": "https://www.mj.gov.tl/rss.xml",
+   "mode": "index",
+   "n": 10,
+   "n_window": 1,
+   "err": ""
+  },
+  {
+   "jur": "COG",
+   "org": "刚果共和国政府 新闻 RSS",
+   "url": "https://www.gouvernement.cg/feed",
+   "mode": "score",
+   "n": 10,
+   "n_window": 3,
+   "err": ""
+  },
+  {
+   "jur": "LSO",
+   "org": "莱索托政府 新闻 RSS",
+   "url": "https://www.gov.ls/feed",
    "mode": "score",
    "n": 10,
    "n_window": 10,
