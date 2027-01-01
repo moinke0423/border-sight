@@ -497,6 +497,7 @@ def fetch_rss(sess, q, hl="en-US", gl="US", ceid=None, tries=2, verbose=False):
 FEED_UA = "BorderSight/1.0 (+compliance research; 15547318461@163.com)"
 FEED_ACCEPT = "application/rss+xml, application/atom+xml, application/rdf+xml, application/xml, text/xml, */*"
 OFFICIAL_WINDOW_DAYS = 21     # 公报更新慢，21 天内的条目都算"最近"
+NEWS_MAX_AGE_DAYS = 7         # 新闻时效闸：发布超过 7 天的旧稿不进库（2027-01-01 加）
 
 
 def _lname(tag):
@@ -641,7 +642,9 @@ def collect(rules, names, sample_dir=None, verbose=True):
             report["queries"].append({"label": label, "q": q, "n": 0, "err": "时间预算耗尽"})
             report["fail"] += 1
             continue
-        got, err = fetch_rss(sess, q, verbose=verbose)
+        # 加 when:7d 时间算子：不加时 Google News 会按"最相关"翻出几年前的同题旧稿，
+        # 页面就会出现「今天是 0 条、库里全是 2024 年的稿子」。
+        got, err = fetch_rss(sess, q + " when:7d", verbose=verbose)
         report["queries"].append({"label": label, "q": q, "n": len(got), "err": err})
         if got:
             arts.extend(got)
@@ -669,7 +672,8 @@ def collect(rules, names, sample_dir=None, verbose=True):
                 continue
             gl = "CN" if c == "CHN" else "US"
             hl = "zh-CN" if gl == "CN" else "en-US"
-            got, err = fetch_rss(sess, COUNTRY_Q.format(name=en), hl=hl, gl=gl, verbose=verbose)
+            got, err = fetch_rss(sess, COUNTRY_Q.format(name=en) + " when:7d",
+                                 hl=hl, gl=gl, verbose=verbose)
             report["queries"].append({"label": "country:%s" % c, "q": en, "n": len(got), "err": err})
             if got:
                 arts.extend(got)
@@ -762,6 +766,13 @@ def build(rules, names, raw_arts, today):
     for a in raw_arts:
         art = norm_article(a)
         if art is None:
+            continue
+        # 时效闸：发布超过 NEWS_MAX_AGE_DAYS 天的稿子不进库。
+        # 不设这道闸，「今天的新闻」里会挂着 2024 年的旧稿，而当天的稿子一条都不见（实测）。
+        if (now_cst() - art["dt"]).days > NEWS_MAX_AGE_DAYS:
+            dropped.append({"uid": art["uid"],
+                            "why": "超过 %d 天的旧稿(%s)" % (NEWS_MAX_AGE_DAYS, art["day"]),
+                            "title": art["title"][:60]})
             continue
         # 官方源自带的两个字段：法域提示（公报即该法域的事）与摘要正文
         # （公报标题常只有一个法令编号，真正能匹配的词在摘要里）
@@ -1100,9 +1111,22 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
             else:
                 row["score"] = round((1 - home_mix) * dest + home_mix * home_index, 1)
 
-    # 前端只读 changes.news：今天的新闻事件
+    # 前端只读 changes.news：取「近 7 日发布的已核实事件」。
+    # 早先按 first_seen == today 取，抓到的是"今天才被发现的稿子"，稿子本身可能是 2024 年的，
+    # 结果首页「新闻」里当天一条也没有、旧闻倒挂了一屏（2027-01-01 用户反馈后改）。
     ch = snap.setdefault("changes", {})
     today = day_str(now_cst())
+    _now = now_cst()
+
+    def _fresh(e, days=7):
+        d = parse_seendate(str(e.get("day") or "").replace(".", "-"))
+        return d is not None and (_now - d).days <= days
+
+    pool = [e for e in events if _fresh(e, NEWS_MAX_AGE_DAYS)]
+    if not pool:            # 近 7 日一条都没有：先放宽到 30 天，仍空再取最近的，绝不让首页摆 0
+        pool = [e for e in events if _fresh(e, 30)]
+    if not pool:
+        pool = sorted(events, key=lambda e: str(e.get("day") or ""), reverse=True)[:10]
     news_today = [{
         "title": e["title"], "url": e["url"], "domain": e["domain"],
         "family": e["family"], "family_name": e["family_name"],
@@ -1114,7 +1138,7 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
         "decay": e.get("decay"), "tone_w": e.get("tone_w"), "hedge_w": e.get("hedge_w"),
         "n_domains": e["n_domains"], "n_countries": e["n_countries"],
         "gate": e["gate"], "verified": e["verified"],
-    } for e in events if e.get("first_seen") == today]
+    } for e in pool]
     # 入库即按事件日倒序（同日再按分值降序）：页面左列的时间与数组顺序必须同源，
     # 否则会出现「12.29 排在 12.28 下面」。前端也会再排一次，但数据本身就要是排好的。
     news_today.sort(key=lambda e: (str(e.get("day") or ""), abs(float(e.get("points") or 0))), reverse=True)

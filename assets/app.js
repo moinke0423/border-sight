@@ -320,9 +320,12 @@ function patchMovesCard() {
   const cntN = S.rules.rules.filter((r) => r.auto)
     .filter((r) => dOf(r.distributed) >= wnA && dOf(r.distributed) <= wnB).length;
   const moves = cntW + cntN;
-  /* 新闻采集卡：主数字是累计条数（含 7 天前旧闻），近 7 日只写在副行与角标。
-     与右侧「最近异动」的 7 日窗口分工明确：那边是本周能看到什么，这边是库有多大。 */
-  const newsAllN = ((S.snap.changes && S.snap.changes.news) || []).length;
+  /* 新闻采集卡：主数字 = 近 7 日已核实条数，与右侧「最近异动」卡头、时间轴行数三处同口径。
+     全库累计放副行，不再让「卡片写 4、旁边写 2」两处打架（2027-01-01 用户反馈）。 */
+  const newsAllN = Math.max(
+    Number((S.snap.meta && S.snap.meta.news && S.snap.meta.news.events_total) || 0),
+    ((S.snap.changes && S.snap.changes.news) || []).length
+  );
   const newsWeekN = ((S.snap.changes && S.snap.changes.news) || []).filter((ev) => {
     const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
     if (!d) return false;
@@ -334,11 +337,12 @@ function patchMovesCard() {
   const sub = el.querySelector(".kpi-d");
   const dlt = el.querySelector(".kpi-delta b");
   const tip = el.querySelector(".kpi-delta");
-  if (num) num.textContent = newsAllN > 0 ? newsAllN : 0;
-  if (sub) sub.textContent = "自建库起累计采集 · 近 7 日 " + (newsN > 0 ? newsN : "并入累计") + " 条";
-  if (dlt) dlt.textContent = "+" + (newsN > 0 ? newsN : "并入累计");
-  if (tip) tip.setAttribute("title", "新闻库累计 " + newsAllN + " 条（其中近 7 日 " + newsWeekN +
-    " 条），新闻只作情报线索、不计分");
+  const newsShowN = newsN > 0 ? newsN : newsAllN;
+  if (num) num.textContent = newsShowN;
+  if (sub) sub.textContent = "近 7 日已核实 · 自建库起累计 " + newsAllN + " 条";
+  if (dlt) dlt.textContent = "+" + newsShowN;
+  if (tip) tip.setAttribute("title", "近 7 日 " + newsShowN + " 条（与右侧「最近异动」同口径）；自建库起累计 " +
+    newsAllN + " 条；新闻只作情报线索、不计分");
   const ew = document.getElementById("effWeek");
   if (ew) ew.textContent = moves > 0 ? moves : "并入累计";
   const enw = document.getElementById("efNews");
@@ -1261,13 +1265,18 @@ function renderOverview() {
   }).length;
   const frN = (S.frw && S.frw.count) || 0;
   const moves = cntW + cntN;
-  /* 新闻口径分离：nwAll = 新闻库累计条数（第 4 张 KPI 卡「新闻采集」的主数字）；
-     nwWeek = 近 7 日条数（右侧「最近异动」时间线与卡头角标用）。两处文案各自标明口径。 */
-  const nwAll = ((chg.news) || []).length;
+  /* 新闻口径统一：主数字 = 近 7 日已核实条数（nwWeek），与右侧「最近异动」卡头、时间轴行数三处同口径；
+     nwAll = 自建库起累计条数（取 meta.news.events_total，缺字段时退回列表长度），只写在副行与悬停提示。
+     2027-01-01：此前主数字放累计、旁边放近 7 日，被读成「同一个新闻数两处打架」。 */
+  const nwAll = Math.max(
+    Number((S.snap && S.snap.meta && S.snap.meta.news && S.snap.meta.news.events_total) || 0),
+    ((chg.news) || []).length
+  );
   const nwWeek = ((chg.news) || []).filter((ev) => {
     const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
     return d && dOf(d) >= wnA && dOf(d) <= wnB;
   }).length;
+  const nwShow = nwWeek > 0 ? nwWeek : nwAll;
   const moveDelta = moves - cntP;
   const srcOk = ((S.health && S.health.items) || []).filter((x) => x.ok || x.stale_hours != null).length
     || (S.health && S.health.ok) || 0;
@@ -1329,16 +1338,16 @@ function renderOverview() {
           '<div class="kpi-side">' + sparkline([rulesCount(), rulesCount()], "#C9A6FF") + '</div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
-      /* 第 4 卡：新闻采集 = 新闻库累计条数（含 7 天前的旧闻）。近 7 日那部分只写进副行与悬停提示，
-         与右侧「最近异动」里的 7 日窗口各自说清口径，不再让同一个数字两处含义不同。 */
-      '<div class="card kpi k4"><div class="kpi-lab">新闻采集 <span class="badge b4">累计</span>' +
-        '<span class="sp"></span><span class="kpi-delta" title="新闻库累计 ' + nwAll +
-          ' 条（其中近 7 日 ' + nwWeek + ' 条），新闻只作情报线索、不计分">' +
-          '<u>近 7 日</u><b>+' + (nwWeek > 0 ? nwWeek : "并入累计") + '</b></span></div>' +
+      /* 第 4 卡：新闻采集 = 近 7 日已核实的新闻条数，与右侧「最近异动」卡头、时间轴行数同一口径；
+         全库累计写在副行，避免同一个「新闻 N 条」两处含义不同。 */
+      '<div class="card kpi k4"><div class="kpi-lab">新闻采集 <span class="badge b4">近 7 日</span>' +
+        '<span class="sp"></span><span class="kpi-delta" title="近 7 日 ' + nwShow +
+          ' 条（与右侧「最近异动」同口径）；自建库起累计 ' + nwAll + ' 条；新闻只作情报线索、不计分">' +
+          '<u>近 7 日</u><b>+' + nwShow + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
-          '<div class="kpi-num"><b>' + (nwAll > 0 ? nwAll : 0) + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d">自建库起累计采集 · 近 7 日 ' + (nwWeek > 0 ? nwWeek : "并入累计") + ' 条</div></div>' +
-          '<div class="kpi-side">' + sparkline([nwAll, nwAll], "#F0A030") + '</div></div>' +
+          '<div class="kpi-num"><b>' + nwShow + '</b><i class="u">条</i></div>' +
+          '<div class="kpi-d">近 7 日已核实 · 自建库起累计 ' + nwAll + ' 条</div></div>' +
+          '<div class="kpi-side">' + sparkline([nwShow, nwShow], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
       '<div class="kpi-trend">' +
