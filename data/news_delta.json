@@ -1,7 +1,7 @@
 {
  "meta": {
   "day": "2027.01.01",
-  "generated_at": "2027-01-01T21:10:31+0800",
+  "generated_at": "2027-01-01T21:17:24+0800",
   "mode": "google_rss",
   "rules_version": "1.0",
   "scoring": {
@@ -33,14 +33,14 @@
   "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"
  },
  "stats": {
-  "raw": 3714,
-  "kept": 1,
-  "dropped": 3709,
-  "clusters": 1,
+  "raw": 3718,
+  "kept": 2,
+  "dropped": 3711,
+  "clusters": 2,
   "verified": 124,
-  "observe": 0,
+  "observe": 2,
   "countries": 191,
-  "new_verified": 1
+  "new_verified": 0
  },
  "by_country": {
   "土耳其": {
@@ -39026,7 +39026,101 @@
    "capped": false
   }
  ],
- "observe": [],
+ "observe": [
+  {
+   "day": "2027.01.01",
+   "family": "D1-09",
+   "family_name": "海关稽查与补税处罚",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 3,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "domains": [
+    "tradingview"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Voltas Receives Customs Duty Demand Of 11.8 Million Rupees And Penalty Of 11.8 Million Rupees",
+   "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNQWhjbFlYMGVHTGVyOGJqa2JYNE03Nmo5UkEyeXNqZ1daZU42dVhHNFRnaTc2OWs3dVFNS3BSay1BUnY0OWV3dkt0ZHBWYnQ0aGpaYzBoRWszZUx0T3BzMno5ZHpjazkyZDdrUmVZeDFkWWZnLWNuU3dzXzE4OEc0RmF6SnhaOXRXcmRqVlB0QXFsTTFrTC03ck5MdW1xS1ZjVWQ2Y3pyTXpsMDM4Sy1ZRDBIQTYzLU9DZC1aYktWRC1zM291REM3R1pTYkswc2ExclN6YmpsbVVHTHdERVhHZHJuVENPY0Y0RzVIVFVlV1B3ZEZ6ZlE?oc=5",
+   "domain": "tradingview",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Voltas Receives Customs Duty Demand Of 11.8 Million Rupees And Penalty Of 11.8 Million Rupees",
+     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNQWhjbFlYMGVHTGVyOGJqa2JYNE03Nmo5UkEyeXNqZ1daZU42dVhHNFRnaTc2OWs3dVFNS3BSay1BUnY0OWV3dkt0ZHBWYnQ0aGpaYzBoRWszZUx0T3BzMno5ZHpjazkyZDdrUmVZeDFkWWZnLWNuU3dzXzE4OEc0RmF6SnhaOXRXcmRqVlB0QXFsTTFrTC03ck5MdW1xS1ZjVWQ2Y3pyTXpsMDM4Sy1ZRDBIQTYzLU9DZC1aYktWRC1zM291REM3R1pTYkswc2ExclN6YmpsbVVHTHdERVhHZHJuVENPY0Y0RzVIVFVlV1B3ZEZ6ZlE?oc=5",
+     "domain": "tradingview"
+    }
+   ],
+   "tags": [
+    "海关稽查与补税处罚",
+    "D1"
+   ],
+   "kw": [
+    "penalty"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2027.01.01",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "domains": [
+    "washington post"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "IRN",
+    "USA"
+   ],
+   "title": "Markets volatile at year’s end with new tariffs, fears of U.S. strikes on Iran",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdVlPRGN4QnJnS1Z6TDRNa005VVQ5X0xSX2RfZmN3Snc5dHJWdnA0blBqTWgxMWZwbVU1NXlpaUVoWms0cHRiYWlHa01Bd0FUT09OOHNEUlVveFE5MlhvTjNBT19pWmlUaW5zQUQwSUg4bEdTMTlaY2hURFl2RUpwMzc4LUpXY1FUOGlKMTBYSmprb3hycEFuYjhYSm5oUjNwT2d1dzVLYWI2N19aQWdSZWJCcGJYOEF4?oc=5",
+   "domain": "washington post",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Markets volatile at year’s end with new tariffs, fears of U.S. strikes on Iran",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdVlPRGN4QnJnS1Z6TDRNa005VVQ5X0xSX2RfZmN3Snc5dHJWdnA0blBqTWgxMWZwbVU1NXlpaUVoWms0cHRiYWlHa01Bd0FUT09OOHNEUlVveFE5MlhvTjNBT19pWmlUaW5zQUQwSUg4bEdTMTlaY2hURFl2RUpwMzc4LUpXY1FUOGlKMTBYSmprb3hycEFuYjhYSm5oUjNwT2d1dzVLYWI2N19aQWdSZWJCcGJYOEF4?oc=5",
+     "domain": "washington post"
+    }
+   ],
+   "tags": [
+    "加征关税与附加税",
+    "D1"
+   ],
+   "kw": [
+    "new tariffs"
+   ],
+   "note": ""
+  }
+ ],
  "dropped_sample": [
   {
    "uid": "34af870e6bb9e511",
@@ -39174,9 +39268,9 @@
    "title": "Trump cuts auto tariff rate for companies that expand U.S. p"
   },
   {
-   "uid": "f3f1966ba5a2fedc",
+   "uid": "b3f3dcf734295f3d",
    "why": "无事件族命中",
-   "title": "Trump imposes 15% tariff on refined copper, starting Jan. 1"
+   "title": "Trump hits copper with a 15% tariff, potentially adding to i"
   }
  ]
 }
