@@ -16,6 +16,23 @@ const DIM_HUE = { D1: "#F26050", D2: "#F0A030", D3: "#EFD04E", D4: "#40E0B0", D5
 const READOUT_HUE = [DIM_HUE.D4, DIM_HUE.D5, DIM_HUE.D6, DIM_HUE.D3, DIM_HUE.D2, DIM_HUE.D1];
 /* 公式符号卡八枚：八色同样全部取自站内既有色（六维色板 + 综合分薄荷 + 标题金），不另造色 */
 const SYM_HUE = [DIM_HUE.D4, DIM_HUE.D5, DIM_HUE.D6, DIM_HUE.D2, DIM_HUE.D3, DIM_HUE.D1, "#7CFDE6", "#FFD173"];
+/* 品类大类自绘线稿图标（20×20 网格、1.3 描边、圆角端点）：
+   移动终端=手机、计算与显示=笔电、音频与穿戴=头戴耳机、电源与储能=电池、影像与智能家居=相机、配件与耗材=插头。
+   只出现在企业页①品类的大类列，随选中状态换主色，别处不再重复一份。 */
+const CAT_ICON = {
+  M: '<rect x="6.4" y="2.7" width="7.2" height="14.6" rx="2"/><path d="M8.8 4.9h2.4"/><circle cx="10" cy="14.4" r=".75"/>',
+  C: '<rect x="4.2" y="4.2" width="11.6" height="8.1" rx="1.3"/><path d="M2.9 15.4h14.2"/><path d="M8.4 12.3h3.2"/>',
+  A: '<path d="M4.5 11.9v-1.9a5.5 5.5 0 0 1 11 0v1.9"/><rect x="2.9" y="11.4" width="3" height="5.2" rx="1.5"/><rect x="14.1" y="11.4" width="3" height="5.2" rx="1.5"/>',
+  P: '<rect x="2.9" y="6.4" width="12.7" height="7.2" rx="2"/><path d="M17.3 9.1v1.8"/><path d="M10.8 8.2 8.6 11h1.9l-.9 2.4 2.9-3.5h-1.8z" fill="currentColor" stroke="none"/>',
+  I: '<rect x="2.9" y="6.9" width="14.2" height="9.8" rx="2"/><path d="M7.4 6.9 8.3 4.9h3.4l.9 2"/><circle cx="10" cy="11.7" r="2.6"/>',
+  S: '<rect x="6.3" y="7.4" width="7.4" height="6.4" rx="2"/><path d="M8.4 7.4V3.9M11.6 7.4V3.9"/><path d="M10 13.8v2.3"/>'
+};
+function catIcon(id) {
+  var p = CAT_ICON[id];
+  if (!p) return "";
+  return '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" ' +
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
+}
 const PAGE = {
   overview: ["总览", "OVERVIEW"], map: ["地图", "WORLD MAP"], country: ["国别", "COUNTRY"],
   enterprise: ["企业", "ENTERPRISE"], time: ["法条日历", "RULE CALENDAR"], search: ["检索", "SEARCH"],
@@ -3087,7 +3104,8 @@ function renderEnterprise() {
       const k2 = kids(n.id).length;
       const k3 = nodes.filter((x) => x.level === 3 && kids(n.id).some((y) => y.id === x.parent)).length;
       return '<div class="cat-i' + (n.id === E.l1 ? " on" : "") + '" data-l1="' + n.id + '">' +
-        '<div class="ci-t"><b>' + esc(nmOf(n)) + "</b><u>" + n.id + " · " + k2 + " 中类 / " + k3 + ' 末级</u></div>' +
+        '<div class="ci-t"><div class="ci-n"><span class="ci-ic">' + catIcon(n.id) + '</span><b>' + esc(nmOf(n)) + "</b></div>" +
+        "<u>" + n.id + " · " + k2 + " 中类 / " + k3 + ' 末级</u></div>' +
         '<div class="ci-d">' + esc(noteL1[n.id] || "") + "</div></div>";
     }).join("");
     $("#catN2").textContent = cur2.length + " 个";

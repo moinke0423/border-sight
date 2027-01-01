@@ -3512,6 +3512,20 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
 #v-enterprise .cat3 .cat-i:hover { background: rgba(255, 255, 255, .045); }
 #v-enterprise .cat3 .cat-i.on { background: rgba(63, 217, 176, .12); border-color: rgba(124, 253, 230, .26); }
 #v-enterprise .cat3 .ci-t { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; min-width: 0; }
+/* v5.205 大类列：产品自绘图标 + 名字，图标装在一枚 21px 玻璃小方片里，选中换主色 */
+#v-enterprise .cat3 .ci-n { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 1 auto; }
+#v-enterprise .cat3 .ci-n b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#v-enterprise .cat3 .ci-ic { flex: 0 0 auto; width: 21px; height: 21px; border-radius: 7px;
+  display: inline-flex; align-items: center; justify-content: center; color: #B2D2CB;
+  border: 1px solid rgba(255, 255, 255, .075);
+  background-image: linear-gradient(158deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .012));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 6px 12px -12px rgba(0, 0, 0, .9);
+  transition: color .18s ease, border-color .18s ease, background-image .18s ease, box-shadow .18s ease; }
+#v-enterprise .cat3 .ci-ic svg { display: block; }
+#v-enterprise .cat3 .cat-i:hover .ci-ic { color: #D7F7EE; border-color: rgba(255, 255, 255, .16); }
+#v-enterprise .cat3 .cat-i.on .ci-ic { color: #7CFDE6; border-color: rgba(124, 253, 230, .40);
+  background-image: linear-gradient(158deg, rgba(124, 253, 230, .20), rgba(124, 253, 230, .04));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 14px -4px rgba(124, 253, 230, .72); }
 #v-enterprise .cat3 .ci-t b {
   font-size: 10.5px; font-weight: 500; color: #E2F7F1;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
