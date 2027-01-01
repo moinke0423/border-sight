@@ -2,7 +2,7 @@
  "snap": {
   "meta": {
    "snapshot": "2027.01.01",
-   "generated_at": "2027-01-01T21:45:01+0800",
+   "generated_at": "2027-01-01T21:53:15+0800",
    "rule_version": "1.27",
    "days_of_pipeline": 12,
    "auto_rule_count": 150,
@@ -13,10 +13,10 @@
    },
    "news": {
     "events_total": 120,
-    "events_today": 10,
-    "events_7d": 0,
+    "events_today": 34,
+    "events_7d": 34,
     "countries_moved": 191,
-    "sources": 2
+    "sources": 3
    }
   },
   "index": {
@@ -24392,6 +24392,65 @@
      "verified": true
     },
     {
+     "title": "Digital creation of helicopter patrol falsely portrayed as Trump's 'Cuba invasion'",
+     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5UNC10QjBabFNGcF9iZXgwelhvVlRYeEpXbkY5WXNXcHdmbGh4M29ROVRzRzdqYUFFc3pNYUhoU2NwbnFQNW5XajdFSmFlT0F1ZkNwUy1xWnA?oc=5",
+     "domain": "afp fact check",
+     "family": "D2-01",
+     "family_name": "武装冲突爆发与升级",
+     "dim": "D2",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.31",
+     "tags": [
+      "武装冲突爆发与升级",
+      "D2"
+     ],
+     "countries": [
+      "CUB"
+     ],
+     "kw": [
+      "invasion",
+      "military strike"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Rubber Export Ban: RUPAG fires back at traders",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdjVNQlJyd2NHa2JpWUdCazQ0TXVmQUgtOFRXZm1rMkNiQVFlNUt3SXdYaGJTQnlZZ0xRVVFNTkJpNUh4VHBrQ1phLWxBYUFtMmh6ZHAyTmllRHJTUVNSM2ZNcXRoUGlvb1F4a0FMWEU0UkZmR0x3UjdIakFrMzgyVHh4UFl3VDRWSW41ZU9iTFlNUXE0RmNUNk1EODFkWUlULVRYQy12anlha1BjTzVGUg?oc=5",
+     "domain": "ghanaweb",
+     "family": "D1-04",
+     "family_name": "出口禁令",
+     "dim": "D1",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.31",
+     "tags": [
+      "出口禁令",
+      "D1"
+     ],
+     "countries": [],
+     "kw": [
+      "export ban"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
      "title": "India-UK trade agreement: Second phase of tariff cuts on whisky, gin, beer from January 1",
      "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQURvYzRZTGlYUndvZ3JFd1RTb25KYTNOdjVSbl9RaDFzeXM2eVhKMXlfRlNCMXZzWlhtSFVOSGZMVnkzVWJ3Tzg5MUhfRlBsZWN5b3lBUV9wT0ZqcFllZGxZdkdKNnBBaDJ3R2d5dGE4NWloNlVOS1kwR3NsWFJ4T1RGcmRMU2RoTzlwRzh0NTAzbjBrU1RTLVd0eFZNUEdGRHhBbm1hVDdhSnJlTzBnQkxPUGhJUkRIWmNyenRoWF9DSE1NcUo0M2t1cHI?oc=5",
      "domain": "deccan herald",
@@ -24409,6 +24468,63 @@
       "GBR",
       "IND"
      ],
+     "kw": [
+      "tariff cut"
+     ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "FG Sanctions 7 Individuals, 4 Companies Over Alleged Terrorism Financing",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcmVyZXR5cml2Y1JWYzVQRGRjYmdHd0MycjR0ZmlwY2FvaDR2a0xCMXI3WlpKU05kOGZpQ25tNkt5cExkTWUwVzVscW5pcHE3UVlObDFoRXdiRjBNTFg4TEwyOGhNbXREaW5ZdWFEajl0TVc5bXRVRnIyT0ktV2xYbDctUGpTbEdOTVlnUnpCd0tpRVpESVNyMXJR?oc=5",
+     "domain": "leadership newspapers",
+     "family": "D2-03",
+     "family_name": "经济与金融制裁",
+     "dim": "D2",
+     "direction": 1,
+     "points": 5.0,
+     "day": "2026.12.31",
+     "tags": [
+      "经济与金融制裁",
+      "D2"
+     ],
+     "countries": [],
+     "kw": [
+      "sanctioned",
+      "sanctions"
+     ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "New Year to see fresh tariff cuts under four FTAs, tighter e-commerce rules",
+     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZ2E3RnBmM0lISnZ1TnloWEpkWkx4MlNfWGdpWEZCcXJzRzUybGI3RTV0Q0lHbDVSeG03S3AzN0FfWExkcmo1aUtvVmNJa2p5R2dERExzcTAxUUlXbVZlQlQybTY0TXFiLTEtejNJdVZBaGtxa3lYeWJDb183STlmMHVWQmM2NGMzc0thNFJYbmxhRVVCV3B3eVF3WjVMMHBoTnFfajdYbDZ1M1pZekZxYW5rUW9KMlczUzloOU1GNDRNa0xLYmM2RWNfMHpFXzRNNzJ2OENB0gHcAUFVX3lxTE1kcmpNem1ReVdFTE9oVU0wMmVwcHdDdHlTc1c5RVViWEFJR05GN3ZsclFWc2hsUDlUTy1aSWZLXzF1YTFBWUJPWHJDUnVfaUFMUTNXeWZ3SUJ1UGYxTXZNYTV6SXVUUWVOMXZpLVFyQjhMSTBxWTZkVklxXzA1bGpXNG13NW56NHR3eUROcDlteG9mYXVUcDd6MVh4dHRKRm9nY2tNUFVpUzYzRzJUXy1LdXlEel84ZFdoZUVLbmZrbWhmNF84X1lvQmY1bDl3c1NWRFBDbmhZVlp5RkE?oc=5",
+     "domain": "businessline",
+     "family": "D1-02",
+     "family_name": "关税豁免/排除/下调",
+     "dim": "D1",
+     "direction": -1,
+     "points": -5.0,
+     "day": "2026.12.31",
+     "tags": [
+      "关税豁免/排除/下调",
+      "D1"
+     ],
+     "countries": [],
      "kw": [
       "tariff cut"
      ],
@@ -24451,6 +24567,603 @@
      "n_domains": 1,
      "n_countries": 1,
      "gate": "主流媒体单源 economic times",
+     "verified": true
+    },
+    {
+     "title": "U.S. Airlines Ask Trump Not to Impose Tariffs on Brazilian Jets",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4tVWJpVzh4cHh1SkRoa2NIa1RVTUROWGVQcHlXUWVwM2FLMjhxTWpZWTR4ZUpsRWcxMjBzeEFzTEdVUWpNQ3ZYcENjNnpFRkJESFVqa3ZTY3NoN1hKM2F2akVjT3d0aHFBbGJ6OUVNdUtrbGNkNmlRV1hLNXAxUQ?oc=5",
+     "domain": "new york times",
+     "family": "D1-01",
+     "family_name": "加征关税与附加税",
+     "dim": "D1",
+     "direction": 1,
+     "points": 4.0,
+     "day": "2026.12.31",
+     "tags": [
+      "加征关税与附加税",
+      "D1"
+     ],
+     "countries": [
+      "BRA",
+      "USA"
+     ],
+     "kw": [
+      "impose tariffs"
+     ],
+     "strength": 4,
+     "weight": 0.8,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 new york times",
+     "verified": true
+    },
+    {
+     "title": "U.S. strikes on Cuba recall the failed 1961 Bay of Pigs invasion",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5wTExOWFp4UUJhcV9nd0VLb0VIWG1iUzFrNy0zYnBxR25MTU1GNW9nVS1hYnRGQlpBWWxWZ1hNMm0ySGpUSExWMXY5Tk9VeExhNFpMQXdNdk1UdTJTb0liNHc2TTZaYWc?oc=5",
+     "domain": "cbc",
+     "family": "D2-01",
+     "family_name": "武装冲突爆发与升级",
+     "dim": "D2",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.30",
+     "tags": [
+      "武装冲突爆发与升级",
+      "D2"
+     ],
+     "countries": [
+      "CUB",
+      "USA"
+     ],
+     "kw": [
+      "invasion"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Houthis say 35 dead in Saudi airstrikes on Yemen's Red Sea port city",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTmUxQXN5U1J2RTVaYWt6VkJrQlU2dEdjTDdLT2pwRTJoSXg4OUUyUE5NdDlzS0dCdk9fV09yVEZoRGxBaE5JLVpZNzRldnJUSHpsSk1lSGRaREdJOTNXZ1JOV2JmbUhZZ0p4bjVLaEhlbXNKVDZHbEplYjhTaUJOMlZ2a3l1U29mUWR5WWNXUGFwd05rQkRneWM5Yzd5d0FlVlFYTXlOVW5ZQnotSlVEYUFHZmk4MDlqRG1ydVlFV1RzSUc2?oc=5",
+     "domain": "cgtn",
+     "family": "D2-01",
+     "family_name": "武装冲突爆发与升级",
+     "dim": "D2",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.30",
+     "tags": [
+      "武装冲突爆发与升级",
+      "D2"
+     ],
+     "countries": [
+      "SAU",
+      "YEM"
+     ],
+     "kw": [
+      "airstrike"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 3,
+     "n_countries": 1,
+     "gate": "3 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Iran condemns US military strike on Cuba, voices support",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPckQwN0VSQXdYNGN6Rm9KYU04Yzl5VW1seHIzWkczdjZwX1Bkb28zcXQtSUNQZFhVdnNGQURNanNHWG5HQzAzRlpUUEIzbjFyMFVYQ1RJaFF4MlBvT2JvaDFIUkdRRmFtNlR1N0VUMk8yOVJ6Nl9tUUVpb0xiNk91WEdockRSUkVBUUxPRXFmNGhQNlUtQS1kdUMwT1RWVDZCcXI3bk85OFR5ZnM?oc=5",
+     "domain": "巴士的報",
+     "family": "D2-01",
+     "family_name": "武装冲突爆发与升级",
+     "dim": "D2",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.30",
+     "tags": [
+      "武装冲突爆发与升级",
+      "D2"
+     ],
+     "countries": [
+      "CUB",
+      "IRN",
+      "USA"
+     ],
+     "kw": [
+      "military strike"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "US military strikes and economic sanctions test China’s energy support for Cuba: Bloomberg",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVmdGalNEenFXRjZRUDg2ZkFMd1h5QlJUcEQxVXU5V2I1RGZfYlJxNDVfd1B5eFdqNDVtcm90Q3dFVjI5cEc4UTQwaWNscTdjT3U3d3QwYVVJY2RrTDV3bzAzSFJtYzFfcm5WbE9yS2VUaUNKeDdKZlVvc1RPeEk0T0RTVU0tUTB4dHE2RFpubW1JbGQwa3hCX3haNzd0ZzEwU05sRXRXZkt2MHNiYkhV?oc=5",
+     "domain": "联合早报",
+     "family": "D2-01",
+     "family_name": "武装冲突爆发与升级",
+     "dim": "D2",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.30",
+     "tags": [
+      "武装冲突爆发与升级",
+      "D2"
+     ],
+     "countries": [
+      "CHN",
+      "CUB",
+      "USA"
+     ],
+     "kw": [
+      "military strike"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.936,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Iran-linked flights grounded in Thailand, leaving IRGC associates 'stranded' in Phuket: Bessent",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZy1zSnlIOEFYYXM0VFJ5R0RtSGhDRmp5OG9NNTlFbXc1RndSMUJ3VWQtZUtQT09WQS1NVnRqNHhUYnJkMUJNWU9BTW14bmNRZE9lV3A3UjdmMDd0QjJ3RmZoWVpsWU5SYVRCWUVwTkE5NWFyOTM5a0lFZktYUFBTQzczcXhXTmxSODV1X1ZtU1hlWUYtbUcxeDFGdS0wWmhUU3pUeEZyUmhCQUJqbFBqU1FmRFNBU3M4Umlra0ZYTGRPbExpNVhDNWVpMEF1d1Zq0gHjAUFVX3lxTE5UTUV1SkFieko4V0hyX1VUWDJkdUNiSXdzcmNXanV5Rko5NzJkR3hRYm9MaGc0a1B2Y2Z1clNrSFdZZFdCeGJpYjEzUkZMWFMxT1JyYWE3SlFCWjZLZWRsXzdNV3dMQzdGTGtaUnBpRllfZjZBeXJqbE1WUFM1X0tncUppZWFZbFV1ZWNtUF9objdyRi1ydlRYRlBQWDFvSndMRHpHUEQtUkFQVzcxa1VZYlZ4OVpITWRHcVZtWmFseE4xS2hfQXdkdnlReUhFWGhmZEFqZXRvUVo3d0hhMG15VVVR?oc=5",
+     "domain": "gulf news",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 5.6,
+     "day": "2026.12.30",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [
+      "IRN",
+      "THA"
+     ],
+     "kw": [
+      "grounded"
+     ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.968,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 gulf news",
+     "verified": true
+    },
+    {
+     "title": "Key facts: USA Rare Earth reports first magnet revenue; Chinese export curbs limit output",
+     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPVmN5OWoxNW9RU3hJZDV3bWxISkZlSDdFUUp6ZkpmREFpYWE3cTBJNXcyLWRiSVNYTm10NWEwOXpJZ3FsSk5vNmJNTVFYbE5jajlncjZkMWJpU0RaZlBvUEplV01QUG8zTmI1ajg2bXN6X0d1ODE4dDg3LXMwYUdQUzBWUE1sTklLM1FjOFJXT2lGSkc5YUtYczQwNUZjX2pDM2FKMnBpb2Rxb2NiWXd4R3VwWVRYNXF2ckhnamZWdnNaaHZfT3RfZm5TS1pyUnI5TWRBLWhnSFoxRkQwbVRrVWZQWQ?oc=5",
+     "domain": "tradingview",
+     "family": "D3-07",
+     "family_name": "关键矿产出口管制",
+     "dim": "D3",
+     "direction": 1,
+     "points": 5.0,
+     "day": "2026.12.30",
+     "tags": [
+      "关键矿产出口管制",
+      "D3"
+     ],
+     "countries": [
+      "CHN"
+     ],
+     "kw": [
+      "rare earth"
+     ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Historic Paraguay River Flood Inundates Ports, Paralyzing Up to 75% of Infrastructure",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRWhCV0lUWjZtbXBMSWZnQTVndlV5SWgyek1vYWgwTmM3ZzhjRGRyLVk3SjlabHRyQnlBazk5UmNOWHloWVJITEZYVjY1N0RvdE9OdHV0ZTBFTDJvQ0I4aWlPZzhzMXNkSzFrc3R1cHdaVHAyNlFuRnR1UlJNT2VZbzZjdlo3ek5NbmlPVnlOWVJQRzM0SWx1X1NiM2tuMEQ0T0ZBY2U1Y0J3UWRJVjNJVF8zcVAwV3hHQUpiQmpnNjFMTUp5SmxGcUp3?oc=5",
+     "domain": "data portuaria",
+     "family": "D4-11",
+     "family_name": "自然灾害致港口停摆",
+     "dim": "D4",
+     "direction": 1,
+     "points": 5.0,
+     "day": "2026.12.30",
+     "tags": [
+      "自然灾害致港口停摆",
+      "D4"
+     ],
+     "countries": [
+      "PRY"
+     ],
+     "kw": [
+      "flood"
+     ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 0.936,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Airlines suspend flights to Cuba following US military strikes",
+     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNlJyMzdRZERIOExSak1XOExyT0dvQUwwUDloSGw2SVphUVpITmRHMXF3Tm15VUZBY0F2aXg5QWw2R2UySm1zb1Q4Wmx5Z1REaHdwcVdNTlp3VG5OdjA5Z1NFdU5aaDROcFphLVZNSnpXWjYtZ2hzcnJYS0RTSk9LeTdWNGxwMkR1N09aeGRGS3ZVd3JKR2l0UzFOT0tuQUk3ZjltY2MwanpfTGZ4eTZr?oc=5",
+     "domain": "reuters",
+     "family": "D4-06",
+     "family_name": "空域关闭与航班取消",
+     "dim": "D4",
+     "direction": 1,
+     "points": 4.0,
+     "day": "2026.12.30",
+     "tags": [
+      "空域关闭与航班取消",
+      "D4"
+     ],
+     "countries": [
+      "CUB",
+      "USA"
+     ],
+     "kw": [
+      "airlines suspend"
+     ],
+     "strength": 4,
+     "weight": 0.8,
+     "decay": 0.936,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 reuters",
+     "verified": true
+    },
+    {
+     "title": "A new class action alleges Bose sold S1 Pro and S1 Pro+ speakers without disclosing a battery fire risk.",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBpdVV0S09ZYjlfMm1BWDZUSkQyZXB0WDUwYUZITms0MWFuVERSY3M3cnZFWG1relVwUDl2N3lHbWJyLWNzeFZvMlNQeTNyRFZZZWFGMHFKb2dPWERvWmhVYmFZWVB3MDhiUlJ4R1ZETG5wRkhKcGtaSnNiSTY?oc=5",
+     "domain": "claim depot",
+     "family": "D5-05",
+     "family_name": "产品责任与消费者诉讼",
+     "dim": "D5",
+     "direction": 1,
+     "points": 3.5,
+     "day": "2026.12.30",
+     "tags": [
+      "产品责任与消费者诉讼",
+      "D5"
+     ],
+     "countries": [],
+     "kw": [
+      "class action"
+     ],
+     "strength": 3,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Stocks under pressure from strikes on Cuba, US chip export ban",
+     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS0hPTjNaSFEtQ3hBeHU0aVpqN3dRRUxldVZlVG1wZjlVZjJtTnNickFPSkNoX3BoY1Q3OEpSUU50eUw4b3pnamJrWmFvRFNDRGhfSnllSW12SmpnZ0ROWnVQYnVwcHJxVi1tUnV3U1dmSGZYdkF3UTFlTkNNNDJqdi1R?oc=5",
+     "domain": "afp",
+     "family": "D1-04",
+     "family_name": "出口禁令",
+     "dim": "D1",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.29",
+     "tags": [
+      "出口禁令",
+      "D1"
+     ],
+     "countries": [
+      "CUB",
+      "USA"
+     ],
+     "kw": [
+      "export ban"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Russia Sends LNG Ship Across Arctic East as EU Import Ban Nears",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWEp6R2lwbGxwOXAyQVoyUlhsbWFQdGQ3UWFzY0l6bmUwMDhDX29US29uZEY2REZOOXFZUWEyMVRaNlBrZzF6aU5WeG1xT2YxZUVVbW1ScC0wU0hpUzZRLTUxVTRSSV83eW5RNG1YQ0pXcmlmNnFfUkIwQWJVODRiMTMzMHZQdzhEWlMyMmZhekdwNU90OFNHYTBndERJUU94WjNweTJTbl82NWhoYV9JRDZIZ0M?oc=5",
+     "domain": "bloomberg",
+     "family": "D1-03",
+     "family_name": "进口禁令与配额",
+     "dim": "D1",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.29",
+     "tags": [
+      "进口禁令与配额",
+      "D1"
+     ],
+     "countries": [
+      "RUS"
+     ],
+     "kw": [
+      "import ban"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Trade court opens door to $30 billion in additional tariff refunds",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPck0yQnNWZXJ1eFNPUjdDNkIxdF9mSjhkc1lvWWttQmxXN0xlOXhRWHpKMVBrSVpIdkpFSkk4ZTZ0cGhaRFM4RFRtZHlOMnhZcHNwb0ozZUNpYWxDS1p6b0JCUjZnejVwOFlEdFBhdjlQcTFzelZTTnhFRk5Yd1JBZjJKLTZEMkNFRDNCc2tnNF9wajJGSFBDMC1rZFIzbGVvRXdRSVVRWVE?oc=5",
+     "domain": "furniture today",
+     "family": "D1-01",
+     "family_name": "加征关税与附加税",
+     "dim": "D1",
+     "direction": 1,
+     "points": 5.0,
+     "day": "2026.12.29",
+     "tags": [
+      "加征关税与附加税",
+      "D1"
+     ],
+     "countries": [],
+     "kw": [
+      "additional tariff",
+      "new tariffs"
+     ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Zero tariffs boost African exports",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ZeTVsNUNsVjZNMXZhdVZzVVNWOWJBWGxWeEd2Rk15eDZ2R0p3QmdRVmtVSGVKSXBvUkxLMGszNjRRSXZVd1pZMGtSSWpMZzRRRDVqdlN6akxzMDdhZy0zWlhRTk8zWWJLSmQ2RWhnbTdHQXpHT1lkbExWRkVBUQ?oc=5",
+     "domain": "china daily",
+     "family": "D1-06",
+     "family_name": "自贸协定签署与生效",
+     "dim": "D1",
+     "direction": -1,
+     "points": -3.5,
+     "day": "2026.12.29",
+     "tags": [
+      "自贸协定签署与生效",
+      "D1"
+     ],
+     "countries": [],
+     "kw": [
+      "zero tariff"
+     ],
+     "strength": 3,
+     "weight": 1.0,
+     "decay": 1.0,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Taiwan rejects reported remarks from Trump on an 'inevitable' Chinese invasion",
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcE9IT290SkhnZU1DN3RjLUktX3hyMjdLRm1sMTIycENZRVZwc2VHVV9pOURqZk14dk1fbVBqZkZWMl8xWU5HM3dyZjlFb3A0bzVsOHRvVW9BQkRDUjVwd0VDNDhhYklCM3NxZUV6anQwV0ZZZXMzRGNhTWozRmdjZGZUOUd1UjBQNTBfTnl0MmhEaGtiZkdZOVQ1YWYyZzBLelY2LUFzZmNBT29ZQV9mellMaUJtd3Y1cjVaTGNoWTdiWFdHRkIzMTNGWHdQcG5OdnFpY3lWXzA3U3FuWENNM3RJWXM?oc=5",
+     "domain": "le monde.fr",
+     "family": "D2-01",
+     "family_name": "武装冲突爆发与升级",
+     "dim": "D2",
+     "direction": 1,
+     "points": 5.6,
+     "day": "2026.12.28",
+     "tags": [
+      "武装冲突爆发与升级",
+      "D2"
+     ],
+     "countries": [
+      "CHN"
+     ],
+     "kw": [
+      "invasion"
+     ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.936,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 le monde.fr",
+     "verified": true
+    },
+    {
+     "title": "Suez Canal Raises Transit Surcharges on 12 Vessel Categories Starting March 2027",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNanlLdTdNU095R1BkM1hfZ1hCYlR5bmtXdDhiTHREc3BObFRtRC1NaWNHQXBuLXl5SmxsUXV1RzFxR3hRUDhxbGFDcGE0SUhxRF9zWHh5NGl1S1FfOUwzNVNkYW9jUHRnQ1FJbUFPU0htbkNEcndFUmJZczRiTU10dE0xSGRIMDdSS19mbU03VlNwRWIzRk1vZklTUVhoSWFCUmRKVDRR?oc=5",
+     "domain": "egypt oil & gas",
+     "family": "D4-01",
+     "family_name": "航道受阻与封锁",
+     "dim": "D4",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.27",
+     "tags": [
+      "航道受阻与封锁",
+      "D4"
+     ],
+     "countries": [],
+     "kw": [
+      "suez canal"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.906,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Suez Canal Raises Transit Surcharges on 12 Vessel Categories Starting March 2027",
+     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNanlLdTdNU095R1BkM1hfZ1hCYlR5bmtXdDhiTHREc3BObFRtRC1NaWNHQXBuLXl5SmxsUXV1RzFxR3hRUDhxbGFDcGE0SUhxRF9zWHh5NGl1S1FfOUwzNVNkYW9jUHRnQ1FJbUFPU0htbkNEcndFUmJZczRiTU10dE0xSGRIMDdSS19mbU03VlNwRWIzRk1vZklTUVhoSWFCUmRKVDRR?oc=5",
+     "domain": "egypt oil & gas",
+     "family": "D4-04",
+     "family_name": "运价飙升与附加费",
+     "dim": "D4",
+     "direction": 1,
+     "points": 5.0,
+     "day": "2026.12.27",
+     "tags": [
+      "运价飙升与附加费",
+      "D4"
+     ],
+     "countries": [],
+     "kw": [
+      "surcharge"
+     ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 0.906,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Chattogram Port congestion prompts push for faster container clearance",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdmVqWTdkNUxRRENCbmF2WWJUUEpjcFFjTDRCN01PRVdLdE5HZkNOMkpfaXhqVlRIQWxaWmMzLW9NZUNqQWdSQzk4NEVra2dtWDRTRmgtNURRLXhQcVFUZ2dJUVp4b0dNdEVxc21ZWXg1TFF6bUNJdGd1M0FBN3lramllcHIyY0ltRDkxYWZtRGxoeGlmV3hzOWE0VEQyWC1pcFRTMkg1YXhzZw?oc=5",
+     "domain": "traders union",
+     "family": "D4-02",
+     "family_name": "港口罢工与拥堵",
+     "dim": "D4",
+     "direction": 1,
+     "points": 5.0,
+     "day": "2026.12.27",
+     "tags": [
+      "港口罢工与拥堵",
+      "D4"
+     ],
+     "countries": [],
+     "kw": [
+      "port congestion"
+     ],
+     "strength": 4,
+     "weight": 1.0,
+     "decay": 0.906,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "Houthis report airstrikes on 2 Red Sea ports in western Yemen",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWTBLTDZkWVFCU1RtTFpLWGpPMjhuUGRZb3N4S1EzdzZhOHpBUWQ2X0xxQjZoZ3RkVHZNNDZveFVZcW42TkJ4MnlvYWdwMGpoclpNbnc2ZjlRT2dockE1M1RmNllBT0dQUzJaUGwzbzFoangwZlZDN3lYaGZQNllTZzUyYTkyU1FfTU85YVpoRDBwY3p3eThOeTUzazZKd0pQRmhmNnd3RTVKdw?oc=5",
+     "domain": "anadolu ajansı",
+     "family": "D2-01",
+     "family_name": "武装冲突爆发与升级",
+     "dim": "D2",
+     "direction": 1,
+     "points": 7.0,
+     "day": "2026.12.26",
+     "tags": [
+      "武装冲突爆发与升级",
+      "D2"
+     ],
+     "countries": [
+      "YEM"
+     ],
+     "kw": [
+      "airstrike"
+     ],
+     "strength": 5,
+     "weight": 1.0,
+     "decay": 0.848,
+     "tone_w": 1.0,
+     "hedge_w": 1.0,
+     "n_domains": 2,
+     "n_countries": 1,
+     "gate": "2 源交叉（1 国）",
+     "verified": true
+    },
+    {
+     "title": "IDF probe finds hostage likely killed in Gaza airstrike two days after October 7",
+     "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQVUVXYlN2aS1oYXV4Q1hjXy1nNTRnQTh3bHdRZE1vblRMeEVINFJWamlhdTVnaHpmVlctbXlWLXFQYThzTFZXY0NDY053dFR1WGdEUW4xcENpZ0x4cnFQMDRVcUk1bkdodjRCWUxCaEY4SF9SQTlBdzFLMjB0TkdFa0pGODN6RDFHaHBjaHg3R3JTNmRwUTloamlzSnBWdXRDSGllWEk2dFhIZVVockFNUldOWjhMQmFaOWtBRjZzcFlXU0gwdWp0cHBZQ1ZCUEtuUEdvM1Bna1BTeDlmQWdMbFBJN0tOSVdtWkxmUjdRdEM3dnJGYzZQRlExRXYtbEQtTDhZWjdHRFVJVU5BZUQ4RWlPMmFTeV9XNW95T1RTdnVhOFdINDlB?oc=5",
+     "domain": "haaretz",
+     "family": "D2-01",
+     "family_name": "武装冲突爆发与升级",
+     "dim": "D2",
+     "direction": 1,
+     "points": 2.8,
+     "day": "2026.12.25",
+     "tags": [
+      "武装冲突爆发与升级",
+      "D2"
+     ],
+     "countries": [],
+     "kw": [
+      "airstrike"
+     ],
+     "strength": 5,
+     "weight": 0.8,
+     "decay": 0.794,
+     "tone_w": 1.0,
+     "hedge_w": 0.5,
+     "n_domains": 1,
+     "n_countries": 1,
+     "gate": "主流媒体单源 haaretz",
      "verified": true
     }
    ],
@@ -30108,6 +30821,65 @@
    "verified": true
   },
   {
+   "title": "Digital creation of helicopter patrol falsely portrayed as Trump's 'Cuba invasion'",
+   "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5UNC10QjBabFNGcF9iZXgwelhvVlRYeEpXbkY5WXNXcHdmbGh4M29ROVRzRzdqYUFFc3pNYUhoU2NwbnFQNW5XajdFSmFlT0F1ZkNwUy1xWnA?oc=5",
+   "domain": "afp fact check",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.31",
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "countries": [
+    "CUB"
+   ],
+   "kw": [
+    "invasion",
+    "military strike"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Rubber Export Ban: RUPAG fires back at traders",
+   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOdjVNQlJyd2NHa2JpWUdCazQ0TXVmQUgtOFRXZm1rMkNiQVFlNUt3SXdYaGJTQnlZZ0xRVVFNTkJpNUh4VHBrQ1phLWxBYUFtMmh6ZHAyTmllRHJTUVNSM2ZNcXRoUGlvb1F4a0FMWEU0UkZmR0x3UjdIakFrMzgyVHh4UFl3VDRWSW41ZU9iTFlNUXE0RmNUNk1EODFkWUlULVRYQy12anlha1BjTzVGUg?oc=5",
+   "domain": "ghanaweb",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.31",
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "countries": [],
+   "kw": [
+    "export ban"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
    "title": "India-UK trade agreement: Second phase of tariff cuts on whisky, gin, beer from January 1",
    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQURvYzRZTGlYUndvZ3JFd1RTb25KYTNOdjVSbl9RaDFzeXM2eVhKMXlfRlNCMXZzWlhtSFVOSGZMVnkzVWJ3Tzg5MUhfRlBsZWN5b3lBUV9wT0ZqcFllZGxZdkdKNnBBaDJ3R2d5dGE4NWloNlVOS1kwR3NsWFJ4T1RGcmRMU2RoTzlwRzh0NTAzbjBrU1RTLVd0eFZNUEdGRHhBbm1hVDdhSnJlTzBnQkxPUGhJUkRIWmNyenRoWF9DSE1NcUo0M2t1cHI?oc=5",
    "domain": "deccan herald",
@@ -30125,6 +30897,63 @@
     "GBR",
     "IND"
    ],
+   "kw": [
+    "tariff cut"
+   ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "FG Sanctions 7 Individuals, 4 Companies Over Alleged Terrorism Financing",
+   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQcmVyZXR5cml2Y1JWYzVQRGRjYmdHd0MycjR0ZmlwY2FvaDR2a0xCMXI3WlpKU05kOGZpQ25tNkt5cExkTWUwVzVscW5pcHE3UVlObDFoRXdiRjBNTFg4TEwyOGhNbXREaW5ZdWFEajl0TVc5bXRVRnIyT0ktV2xYbDctUGpTbEdOTVlnUnpCd0tpRVpESVNyMXJR?oc=5",
+   "domain": "leadership newspapers",
+   "family": "D2-03",
+   "family_name": "经济与金融制裁",
+   "dim": "D2",
+   "direction": 1,
+   "points": 5.0,
+   "day": "2026.12.31",
+   "tags": [
+    "经济与金融制裁",
+    "D2"
+   ],
+   "countries": [],
+   "kw": [
+    "sanctioned",
+    "sanctions"
+   ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "New Year to see fresh tariff cuts under four FTAs, tighter e-commerce rules",
+   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQZ2E3RnBmM0lISnZ1TnloWEpkWkx4MlNfWGdpWEZCcXJzRzUybGI3RTV0Q0lHbDVSeG03S3AzN0FfWExkcmo1aUtvVmNJa2p5R2dERExzcTAxUUlXbVZlQlQybTY0TXFiLTEtejNJdVZBaGtxa3lYeWJDb183STlmMHVWQmM2NGMzc0thNFJYbmxhRVVCV3B3eVF3WjVMMHBoTnFfajdYbDZ1M1pZekZxYW5rUW9KMlczUzloOU1GNDRNa0xLYmM2RWNfMHpFXzRNNzJ2OENB0gHcAUFVX3lxTE1kcmpNem1ReVdFTE9oVU0wMmVwcHdDdHlTc1c5RVViWEFJR05GN3ZsclFWc2hsUDlUTy1aSWZLXzF1YTFBWUJPWHJDUnVfaUFMUTNXeWZ3SUJ1UGYxTXZNYTV6SXVUUWVOMXZpLVFyQjhMSTBxWTZkVklxXzA1bGpXNG13NW56NHR3eUROcDlteG9mYXVUcDd6MVh4dHRKRm9nY2tNUFVpUzYzRzJUXy1LdXlEel84ZFdoZUVLbmZrbWhmNF84X1lvQmY1bDl3c1NWRFBDbmhZVlp5RkE?oc=5",
+   "domain": "businessline",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
+   "dim": "D1",
+   "direction": -1,
+   "points": -5.0,
+   "day": "2026.12.31",
+   "tags": [
+    "关税豁免/排除/下调",
+    "D1"
+   ],
+   "countries": [],
    "kw": [
     "tariff cut"
    ],
@@ -30167,6 +30996,603 @@
    "n_domains": 1,
    "n_countries": 1,
    "gate": "主流媒体单源 economic times",
+   "verified": true
+  },
+  {
+   "title": "U.S. Airlines Ask Trump Not to Impose Tariffs on Brazilian Jets",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE4tVWJpVzh4cHh1SkRoa2NIa1RVTUROWGVQcHlXUWVwM2FLMjhxTWpZWTR4ZUpsRWcxMjBzeEFzTEdVUWpNQ3ZYcENjNnpFRkJESFVqa3ZTY3NoN1hKM2F2akVjT3d0aHFBbGJ6OUVNdUtrbGNkNmlRV1hLNXAxUQ?oc=5",
+   "domain": "new york times",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
+   "direction": 1,
+   "points": 4.0,
+   "day": "2026.12.31",
+   "tags": [
+    "加征关税与附加税",
+    "D1"
+   ],
+   "countries": [
+    "BRA",
+    "USA"
+   ],
+   "kw": [
+    "impose tariffs"
+   ],
+   "strength": 4,
+   "weight": 0.8,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 new york times",
+   "verified": true
+  },
+  {
+   "title": "U.S. strikes on Cuba recall the failed 1961 Bay of Pigs invasion",
+   "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5wTExOWFp4UUJhcV9nd0VLb0VIWG1iUzFrNy0zYnBxR25MTU1GNW9nVS1hYnRGQlpBWWxWZ1hNMm0ySGpUSExWMXY5Tk9VeExhNFpMQXdNdk1UdTJTb0liNHc2TTZaYWc?oc=5",
+   "domain": "cbc",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.30",
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "countries": [
+    "CUB",
+    "USA"
+   ],
+   "kw": [
+    "invasion"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Houthis say 35 dead in Saudi airstrikes on Yemen's Red Sea port city",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOTmUxQXN5U1J2RTVaYWt6VkJrQlU2dEdjTDdLT2pwRTJoSXg4OUUyUE5NdDlzS0dCdk9fV09yVEZoRGxBaE5JLVpZNzRldnJUSHpsSk1lSGRaREdJOTNXZ1JOV2JmbUhZZ0p4bjVLaEhlbXNKVDZHbEplYjhTaUJOMlZ2a3l1U29mUWR5WWNXUGFwd05rQkRneWM5Yzd5d0FlVlFYTXlOVW5ZQnotSlVEYUFHZmk4MDlqRG1ydVlFV1RzSUc2?oc=5",
+   "domain": "cgtn",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.30",
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "countries": [
+    "SAU",
+    "YEM"
+   ],
+   "kw": [
+    "airstrike"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 3,
+   "n_countries": 1,
+   "gate": "3 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Iran condemns US military strike on Cuba, voices support",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPckQwN0VSQXdYNGN6Rm9KYU04Yzl5VW1seHIzWkczdjZwX1Bkb28zcXQtSUNQZFhVdnNGQURNanNHWG5HQzAzRlpUUEIzbjFyMFVYQ1RJaFF4MlBvT2JvaDFIUkdRRmFtNlR1N0VUMk8yOVJ6Nl9tUUVpb0xiNk91WEdockRSUkVBUUxPRXFmNGhQNlUtQS1kdUMwT1RWVDZCcXI3bk85OFR5ZnM?oc=5",
+   "domain": "巴士的報",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.30",
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "countries": [
+    "CUB",
+    "IRN",
+    "USA"
+   ],
+   "kw": [
+    "military strike"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "US military strikes and economic sanctions test China’s energy support for Cuba: Bloomberg",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVmdGalNEenFXRjZRUDg2ZkFMd1h5QlJUcEQxVXU5V2I1RGZfYlJxNDVfd1B5eFdqNDVtcm90Q3dFVjI5cEc4UTQwaWNscTdjT3U3d3QwYVVJY2RrTDV3bzAzSFJtYzFfcm5WbE9yS2VUaUNKeDdKZlVvc1RPeEk0T0RTVU0tUTB4dHE2RFpubW1JbGQwa3hCX3haNzd0ZzEwU05sRXRXZkt2MHNiYkhV?oc=5",
+   "domain": "联合早报",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.30",
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "countries": [
+    "CHN",
+    "CUB",
+    "USA"
+   ],
+   "kw": [
+    "military strike"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.936,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Iran-linked flights grounded in Thailand, leaving IRGC associates 'stranded' in Phuket: Bessent",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZy1zSnlIOEFYYXM0VFJ5R0RtSGhDRmp5OG9NNTlFbXc1RndSMUJ3VWQtZUtQT09WQS1NVnRqNHhUYnJkMUJNWU9BTW14bmNRZE9lV3A3UjdmMDd0QjJ3RmZoWVpsWU5SYVRCWUVwTkE5NWFyOTM5a0lFZktYUFBTQzczcXhXTmxSODV1X1ZtU1hlWUYtbUcxeDFGdS0wWmhUU3pUeEZyUmhCQUJqbFBqU1FmRFNBU3M4Umlra0ZYTGRPbExpNVhDNWVpMEF1d1Zq0gHjAUFVX3lxTE5UTUV1SkFieko4V0hyX1VUWDJkdUNiSXdzcmNXanV5Rko5NzJkR3hRYm9MaGc0a1B2Y2Z1clNrSFdZZFdCeGJpYjEzUkZMWFMxT1JyYWE3SlFCWjZLZWRsXzdNV3dMQzdGTGtaUnBpRllfZjZBeXJqbE1WUFM1X0tncUppZWFZbFV1ZWNtUF9objdyRi1ydlRYRlBQWDFvSndMRHpHUEQtUkFQVzcxa1VZYlZ4OVpITWRHcVZtWmFseE4xS2hfQXdkdnlReUhFWGhmZEFqZXRvUVo3d0hhMG15VVVR?oc=5",
+   "domain": "gulf news",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 5.6,
+   "day": "2026.12.30",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [
+    "IRN",
+    "THA"
+   ],
+   "kw": [
+    "grounded"
+   ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.968,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 gulf news",
+   "verified": true
+  },
+  {
+   "title": "Key facts: USA Rare Earth reports first magnet revenue; Chinese export curbs limit output",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPVmN5OWoxNW9RU3hJZDV3bWxISkZlSDdFUUp6ZkpmREFpYWE3cTBJNXcyLWRiSVNYTm10NWEwOXpJZ3FsSk5vNmJNTVFYbE5jajlncjZkMWJpU0RaZlBvUEplV01QUG8zTmI1ajg2bXN6X0d1ODE4dDg3LXMwYUdQUzBWUE1sTklLM1FjOFJXT2lGSkc5YUtYczQwNUZjX2pDM2FKMnBpb2Rxb2NiWXd4R3VwWVRYNXF2ckhnamZWdnNaaHZfT3RfZm5TS1pyUnI5TWRBLWhnSFoxRkQwbVRrVWZQWQ?oc=5",
+   "domain": "tradingview",
+   "family": "D3-07",
+   "family_name": "关键矿产出口管制",
+   "dim": "D3",
+   "direction": 1,
+   "points": 5.0,
+   "day": "2026.12.30",
+   "tags": [
+    "关键矿产出口管制",
+    "D3"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "kw": [
+    "rare earth"
+   ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Historic Paraguay River Flood Inundates Ports, Paralyzing Up to 75% of Infrastructure",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPRWhCV0lUWjZtbXBMSWZnQTVndlV5SWgyek1vYWgwTmM3ZzhjRGRyLVk3SjlabHRyQnlBazk5UmNOWHloWVJITEZYVjY1N0RvdE9OdHV0ZTBFTDJvQ0I4aWlPZzhzMXNkSzFrc3R1cHdaVHAyNlFuRnR1UlJNT2VZbzZjdlo3ek5NbmlPVnlOWVJQRzM0SWx1X1NiM2tuMEQ0T0ZBY2U1Y0J3UWRJVjNJVF8zcVAwV3hHQUpiQmpnNjFMTUp5SmxGcUp3?oc=5",
+   "domain": "data portuaria",
+   "family": "D4-11",
+   "family_name": "自然灾害致港口停摆",
+   "dim": "D4",
+   "direction": 1,
+   "points": 5.0,
+   "day": "2026.12.30",
+   "tags": [
+    "自然灾害致港口停摆",
+    "D4"
+   ],
+   "countries": [
+    "PRY"
+   ],
+   "kw": [
+    "flood"
+   ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 0.936,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Airlines suspend flights to Cuba following US military strikes",
+   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNlJyMzdRZERIOExSak1XOExyT0dvQUwwUDloSGw2SVphUVpITmRHMXF3Tm15VUZBY0F2aXg5QWw2R2UySm1zb1Q4Wmx5Z1REaHdwcVdNTlp3VG5OdjA5Z1NFdU5aaDROcFphLVZNSnpXWjYtZ2hzcnJYS0RTSk9LeTdWNGxwMkR1N09aeGRGS3ZVd3JKR2l0UzFOT0tuQUk3ZjltY2MwanpfTGZ4eTZr?oc=5",
+   "domain": "reuters",
+   "family": "D4-06",
+   "family_name": "空域关闭与航班取消",
+   "dim": "D4",
+   "direction": 1,
+   "points": 4.0,
+   "day": "2026.12.30",
+   "tags": [
+    "空域关闭与航班取消",
+    "D4"
+   ],
+   "countries": [
+    "CUB",
+    "USA"
+   ],
+   "kw": [
+    "airlines suspend"
+   ],
+   "strength": 4,
+   "weight": 0.8,
+   "decay": 0.936,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 reuters",
+   "verified": true
+  },
+  {
+   "title": "A new class action alleges Bose sold S1 Pro and S1 Pro+ speakers without disclosing a battery fire risk.",
+   "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBpdVV0S09ZYjlfMm1BWDZUSkQyZXB0WDUwYUZITms0MWFuVERSY3M3cnZFWG1relVwUDl2N3lHbWJyLWNzeFZvMlNQeTNyRFZZZWFGMHFKb2dPWERvWmhVYmFZWVB3MDhiUlJ4R1ZETG5wRkhKcGtaSnNiSTY?oc=5",
+   "domain": "claim depot",
+   "family": "D5-05",
+   "family_name": "产品责任与消费者诉讼",
+   "dim": "D5",
+   "direction": 1,
+   "points": 3.5,
+   "day": "2026.12.30",
+   "tags": [
+    "产品责任与消费者诉讼",
+    "D5"
+   ],
+   "countries": [],
+   "kw": [
+    "class action"
+   ],
+   "strength": 3,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Stocks under pressure from strikes on Cuba, US chip export ban",
+   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS0hPTjNaSFEtQ3hBeHU0aVpqN3dRRUxldVZlVG1wZjlVZjJtTnNickFPSkNoX3BoY1Q3OEpSUU50eUw4b3pnamJrWmFvRFNDRGhfSnllSW12SmpnZ0ROWnVQYnVwcHJxVi1tUnV3U1dmSGZYdkF3UTFlTkNNNDJqdi1R?oc=5",
+   "domain": "afp",
+   "family": "D1-04",
+   "family_name": "出口禁令",
+   "dim": "D1",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.29",
+   "tags": [
+    "出口禁令",
+    "D1"
+   ],
+   "countries": [
+    "CUB",
+    "USA"
+   ],
+   "kw": [
+    "export ban"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Russia Sends LNG Ship Across Arctic East as EU Import Ban Nears",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNWEp6R2lwbGxwOXAyQVoyUlhsbWFQdGQ3UWFzY0l6bmUwMDhDX29US29uZEY2REZOOXFZUWEyMVRaNlBrZzF6aU5WeG1xT2YxZUVVbW1ScC0wU0hpUzZRLTUxVTRSSV83eW5RNG1YQ0pXcmlmNnFfUkIwQWJVODRiMTMzMHZQdzhEWlMyMmZhekdwNU90OFNHYTBndERJUU94WjNweTJTbl82NWhoYV9JRDZIZ0M?oc=5",
+   "domain": "bloomberg",
+   "family": "D1-03",
+   "family_name": "进口禁令与配额",
+   "dim": "D1",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.29",
+   "tags": [
+    "进口禁令与配额",
+    "D1"
+   ],
+   "countries": [
+    "RUS"
+   ],
+   "kw": [
+    "import ban"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Trade court opens door to $30 billion in additional tariff refunds",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPck0yQnNWZXJ1eFNPUjdDNkIxdF9mSjhkc1lvWWttQmxXN0xlOXhRWHpKMVBrSVpIdkpFSkk4ZTZ0cGhaRFM4RFRtZHlOMnhZcHNwb0ozZUNpYWxDS1p6b0JCUjZnejVwOFlEdFBhdjlQcTFzelZTTnhFRk5Yd1JBZjJKLTZEMkNFRDNCc2tnNF9wajJGSFBDMC1rZFIzbGVvRXdRSVVRWVE?oc=5",
+   "domain": "furniture today",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
+   "direction": 1,
+   "points": 5.0,
+   "day": "2026.12.29",
+   "tags": [
+    "加征关税与附加税",
+    "D1"
+   ],
+   "countries": [],
+   "kw": [
+    "additional tariff",
+    "new tariffs"
+   ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Zero tariffs boost African exports",
+   "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5ZeTVsNUNsVjZNMXZhdVZzVVNWOWJBWGxWeEd2Rk15eDZ2R0p3QmdRVmtVSGVKSXBvUkxLMGszNjRRSXZVd1pZMGtSSWpMZzRRRDVqdlN6akxzMDdhZy0zWlhRTk8zWWJLSmQ2RWhnbTdHQXpHT1lkbExWRkVBUQ?oc=5",
+   "domain": "china daily",
+   "family": "D1-06",
+   "family_name": "自贸协定签署与生效",
+   "dim": "D1",
+   "direction": -1,
+   "points": -3.5,
+   "day": "2026.12.29",
+   "tags": [
+    "自贸协定签署与生效",
+    "D1"
+   ],
+   "countries": [],
+   "kw": [
+    "zero tariff"
+   ],
+   "strength": 3,
+   "weight": 1.0,
+   "decay": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Taiwan rejects reported remarks from Trump on an 'inevitable' Chinese invasion",
+   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcE9IT290SkhnZU1DN3RjLUktX3hyMjdLRm1sMTIycENZRVZwc2VHVV9pOURqZk14dk1fbVBqZkZWMl8xWU5HM3dyZjlFb3A0bzVsOHRvVW9BQkRDUjVwd0VDNDhhYklCM3NxZUV6anQwV0ZZZXMzRGNhTWozRmdjZGZUOUd1UjBQNTBfTnl0MmhEaGtiZkdZOVQ1YWYyZzBLelY2LUFzZmNBT29ZQV9mellMaUJtd3Y1cjVaTGNoWTdiWFdHRkIzMTNGWHdQcG5OdnFpY3lWXzA3U3FuWENNM3RJWXM?oc=5",
+   "domain": "le monde.fr",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "points": 5.6,
+   "day": "2026.12.28",
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "countries": [
+    "CHN"
+   ],
+   "kw": [
+    "invasion"
+   ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.936,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 le monde.fr",
+   "verified": true
+  },
+  {
+   "title": "Suez Canal Raises Transit Surcharges on 12 Vessel Categories Starting March 2027",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNanlLdTdNU095R1BkM1hfZ1hCYlR5bmtXdDhiTHREc3BObFRtRC1NaWNHQXBuLXl5SmxsUXV1RzFxR3hRUDhxbGFDcGE0SUhxRF9zWHh5NGl1S1FfOUwzNVNkYW9jUHRnQ1FJbUFPU0htbkNEcndFUmJZczRiTU10dE0xSGRIMDdSS19mbU03VlNwRWIzRk1vZklTUVhoSWFCUmRKVDRR?oc=5",
+   "domain": "egypt oil & gas",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.27",
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "countries": [],
+   "kw": [
+    "suez canal"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.906,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Suez Canal Raises Transit Surcharges on 12 Vessel Categories Starting March 2027",
+   "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNanlLdTdNU095R1BkM1hfZ1hCYlR5bmtXdDhiTHREc3BObFRtRC1NaWNHQXBuLXl5SmxsUXV1RzFxR3hRUDhxbGFDcGE0SUhxRF9zWHh5NGl1S1FfOUwzNVNkYW9jUHRnQ1FJbUFPU0htbkNEcndFUmJZczRiTU10dE0xSGRIMDdSS19mbU03VlNwRWIzRk1vZklTUVhoSWFCUmRKVDRR?oc=5",
+   "domain": "egypt oil & gas",
+   "family": "D4-04",
+   "family_name": "运价飙升与附加费",
+   "dim": "D4",
+   "direction": 1,
+   "points": 5.0,
+   "day": "2026.12.27",
+   "tags": [
+    "运价飙升与附加费",
+    "D4"
+   ],
+   "countries": [],
+   "kw": [
+    "surcharge"
+   ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 0.906,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Chattogram Port congestion prompts push for faster container clearance",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdmVqWTdkNUxRRENCbmF2WWJUUEpjcFFjTDRCN01PRVdLdE5HZkNOMkpfaXhqVlRIQWxaWmMzLW9NZUNqQWdSQzk4NEVra2dtWDRTRmgtNURRLXhQcVFUZ2dJUVp4b0dNdEVxc21ZWXg1TFF6bUNJdGd1M0FBN3lramllcHIyY0ltRDkxYWZtRGxoeGlmV3hzOWE0VEQyWC1pcFRTMkg1YXhzZw?oc=5",
+   "domain": "traders union",
+   "family": "D4-02",
+   "family_name": "港口罢工与拥堵",
+   "dim": "D4",
+   "direction": 1,
+   "points": 5.0,
+   "day": "2026.12.27",
+   "tags": [
+    "港口罢工与拥堵",
+    "D4"
+   ],
+   "countries": [],
+   "kw": [
+    "port congestion"
+   ],
+   "strength": 4,
+   "weight": 1.0,
+   "decay": 0.906,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "Houthis report airstrikes on 2 Red Sea ports in western Yemen",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOWTBLTDZkWVFCU1RtTFpLWGpPMjhuUGRZb3N4S1EzdzZhOHpBUWQ2X0xxQjZoZ3RkVHZNNDZveFVZcW42TkJ4MnlvYWdwMGpoclpNbnc2ZjlRT2dockE1M1RmNllBT0dQUzJaUGwzbzFoangwZlZDN3lYaGZQNllTZzUyYTkyU1FfTU85YVpoRDBwY3p3eThOeTUzazZKd0pQRmhmNnd3RTVKdw?oc=5",
+   "domain": "anadolu ajansı",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "points": 7.0,
+   "day": "2026.12.26",
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "countries": [
+    "YEM"
+   ],
+   "kw": [
+    "airstrike"
+   ],
+   "strength": 5,
+   "weight": 1.0,
+   "decay": 0.848,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "n_domains": 2,
+   "n_countries": 1,
+   "gate": "2 源交叉（1 国）",
+   "verified": true
+  },
+  {
+   "title": "IDF probe finds hostage likely killed in Gaza airstrike two days after October 7",
+   "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxQVUVXYlN2aS1oYXV4Q1hjXy1nNTRnQTh3bHdRZE1vblRMeEVINFJWamlhdTVnaHpmVlctbXlWLXFQYThzTFZXY0NDY053dFR1WGdEUW4xcENpZ0x4cnFQMDRVcUk1bkdodjRCWUxCaEY4SF9SQTlBdzFLMjB0TkdFa0pGODN6RDFHaHBjaHg3R3JTNmRwUTloamlzSnBWdXRDSGllWEk2dFhIZVVockFNUldOWjhMQmFaOWtBRjZzcFlXU0gwdWp0cHBZQ1ZCUEtuUEdvM1Bna1BTeDlmQWdMbFBJN0tOSVdtWkxmUjdRdEM3dnJGYzZQRlExRXYtbEQtTDhZWjdHRFVJVU5BZUQ4RWlPMmFTeV9XNW95T1RTdnVhOFdINDlB?oc=5",
+   "domain": "haaretz",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "points": 2.8,
+   "day": "2026.12.25",
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "countries": [],
+   "kw": [
+    "airstrike"
+   ],
+   "strength": 5,
+   "weight": 0.8,
+   "decay": 0.794,
+   "tone_w": 1.0,
+   "hedge_w": 0.5,
+   "n_domains": 1,
+   "n_countries": 1,
+   "gate": "主流媒体单源 haaretz",
    "verified": true
   }
  ]

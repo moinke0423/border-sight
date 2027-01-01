@@ -1,7 +1,7 @@
 {
  "meta": {
   "day": "2027.01.01",
-  "generated_at": "2027-01-01T21:39:01+0800",
+  "generated_at": "2027-01-01T21:48:19+0800",
   "mode": "google_rss",
   "rules_version": "1.0",
   "scoring": {
@@ -28,17 +28,17 @@
    }
   },
   "queries_ok": 97,
-  "queries_fail": 5,
+  "queries_fail": 4,
   "stale": false,
   "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"
  },
  "stats": {
-  "raw": 3711,
-  "kept": 2,
-  "dropped": 3705,
-  "clusters": 2,
+  "raw": 3708,
+  "kept": 3,
+  "dropped": 3701,
+  "clusters": 3,
   "verified": 124,
-  "observe": 2,
+  "observe": 3,
   "countries": 191,
   "new_verified": 0
  },
@@ -39029,52 +39029,6 @@
  "observe": [
   {
    "day": "2027.01.01",
-   "family": "D4-01",
-   "family_name": "航道受阻与封锁",
-   "dim": "D4",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "shock",
-   "points": 7.0,
-   "decay": 1.0,
-   "weight": 1.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "同事件冷却（5 天内已计过）",
-   "verified": false,
-   "n_domains": 2,
-   "n_countries": 1,
-   "domains": [
-    "gulf news",
-    "wion"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [],
-   "title": "Strait of Hormuz shipping traffic remains 75% below pre-conflict levels",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOS19yUFJGZVdmY2xnUEFSTXZhbWdURVo0UzluWU5mS2MzVTZfWmFhX2Nud014RWZpcmVMa0ZMWjhOZmRHMDl4NzQ5dlVHTTlUQ1kxN29GX3NLUkx3WXc2VUV5cFZaN0o3ci1hMm9TX21JcTEtX2NtenVlT0xabE5zLWhyZWtSUVBMMHIteld0SEdXblFKMjNfMG1hb1VhTHdQQ2ItT01SQkhuZ3c2anlFMDg5OEjSAccBQVVfeXFMTTFwQnczNmx4LXNlTFBOVXdrb0kwT2pwVVJXeVBqRE5QdHp4UkNUMkwweGlTWXdVMko1NmZ3MVAzaFViRUM0eFd3YlRSSTh2cXdld212ODJqdENqdk1vUFZpMDVjV3U1RVA4WkNGWmphU2dZZ2pEbkwzQUlvZXhwNXlQdjRzMUdyWTE3aHVjamJEYzZtRGFYUC1yWl9oYUdRMERQX3o5Ym5KM3NzQUFwRVM5SnlZZmljOGRjNlctS284SmR4R2lDMA?oc=5",
-   "domain": "gulf news",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Strait of Hormuz shipping traffic remains 75% below pre-conflict levels",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOS19yUFJGZVdmY2xnUEFSTXZhbWdURVo0UzluWU5mS2MzVTZfWmFhX2Nud014RWZpcmVMa0ZMWjhOZmRHMDl4NzQ5dlVHTTlUQ1kxN29GX3NLUkx3WXc2VUV5cFZaN0o3ci1hMm9TX21JcTEtX2NtenVlT0xabE5zLWhyZWtSUVBMMHIteld0SEdXblFKMjNfMG1hb1VhTHdQQ2ItT01SQkhuZ3c2anlFMDg5OEjSAccBQVVfeXFMTTFwQnczNmx4LXNlTFBOVXdrb0kwT2pwVVJXeVBqRE5QdHp4UkNUMkwweGlTWXdVMko1NmZ3MVAzaFViRUM0eFd3YlRSSTh2cXdld212ODJqdENqdk1vUFZpMDVjV3U1RVA4WkNGWmphU2dZZ2pEbkwzQUlvZXhwNXlQdjRzMUdyWTE3aHVjamJEYzZtRGFYUC1yWl9oYUdRMERQX3o5Ym5KM3NzQUFwRVM5SnlZZmljOGRjNlctS284SmR4R2lDMA?oc=5",
-     "domain": "gulf news"
-    }
-   ],
-   "tags": [
-    "航道受阻与封锁",
-    "D4"
-   ],
-   "kw": [
-    "strait of hormuz"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.31",
    "family": "D1-01",
    "family_name": "加征关税与附加税",
    "dim": "D1",
@@ -39091,24 +39045,24 @@
    "n_domains": 1,
    "n_countries": 1,
    "domains": [
-    "modern ghana"
+    "sarnia news today"
    ],
    "source_countries": [
     "US"
    ],
    "countries": [
-    "GHA"
+    "USA"
    ],
-   "title": "Sixteen changes, including bans and tariff hikes, taking effect in Ghana from January 2027.",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0zQVFlaTJCV3JZYmhKTWhhdzJodXFvX0xwakc3WXZvek43WkpDS0NNN1hMa2RvcGl1aVFHakp5SUl6cUo2YTJzU0pBaVR5a0U4a19Yc3gzaGhpemFGUGp4R01LN3fSAVxBVV95cUxNSnhFaEVFTUR6S2w3cW5uR1QtdHh2UVNNd0VacEVDVk84YzdsM1ViMXp6SzZBV0xvMUlMdVVZaGwwb0JwSlFJcDdURUxBU2Z5NGtCOXZtNncyMUR4UQ?oc=5",
-   "domain": "modern ghana",
+   "title": "Carney calls out latest tariff hike by U.S.",
+   "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOekcyMnNfUUZaYUFVVkJLb2VyRzVpa3JRYUhMZ3ZhTVRJa0d6d0FFc196dmZNZ1UwbWlXR2NhemVUa1U5cy1RWTRyOXN2bmh0ZzJfZ0puU0d5VlhyZXFnZzdSQTNpUTAzNjd4WnlsbWlQVUxDbEhDT1BNc0lsUVBpN0k1WFp4c2VzOEtHYnpYcEtpUW40Ymc?oc=5",
+   "domain": "sarnia news today",
    "lang": "en",
    "n_articles": 1,
    "links": [
     {
-     "title": "Sixteen changes, including bans and tariff hikes, taking effect in Ghana from January 2027.",
-     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0zQVFlaTJCV3JZYmhKTWhhdzJodXFvX0xwakc3WXZvek43WkpDS0NNN1hMa2RvcGl1aVFHakp5SUl6cUo2YTJzU0pBaVR5a0U4a19Yc3gzaGhpemFGUGp4R01LN3fSAVxBVV95cUxNSnhFaEVFTUR6S2w3cW5uR1QtdHh2UVNNd0VacEVDVk84YzdsM1ViMXp6SzZBV0xvMUlMdVVZaGwwb0JwSlFJcDdURUxBU2Z5NGtCOXZtNncyMUR4UQ?oc=5",
-     "domain": "modern ghana"
+     "title": "Carney calls out latest tariff hike by U.S.",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOekcyMnNfUUZaYUFVVkJLb2VyRzVpa3JRYUhMZ3ZhTVRJa0d6d0FFc196dmZNZ1UwbWlXR2NhemVUa1U5cy1RWTRyOXN2bmh0ZzJfZ0puU0d5VlhyZXFnZzdSQTNpUTAzNjd4WnlsbWlQVUxDbEhDT1BNc0lsUVBpN0k1WFp4c2VzOEtHYnpYcEtpUW40Ymc?oc=5",
+     "domain": "sarnia news today"
     }
    ],
    "tags": [
@@ -39119,6 +39073,100 @@
     "tariff hike"
    ],
    "note": ""
+  },
+  {
+   "day": "2026.12.29",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.906,
+   "weight": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "domains": [
+    "ua"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "IRQ",
+    "SYR"
+   ],
+   "title": "Iraq exports oil via Syria twice, bypassing Strait of Hormuz — OilPrice",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3M2bVVpN1dUQ212Ty10aHFZbmY0MHdXSkJiMTY4akVDYnVfX3VKdWUtR3NnTlpDNlFzanN4ZXo5TlNlcE5wTnoxRURtYnRKZkhjOVBNU25LN2VPcGNGRnpSU2Vkd3JUbVZLbWRxekpUQldQeE1Tdkw0V0Z3NlBWakMxemZNNFo0ZGZlTmdRWTVzaW4yM2o3Y3p6a0RPYTZETHRudGtKMTVGQQ?oc=5",
+   "domain": "ua",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Iraq exports oil via Syria twice, bypassing Strait of Hormuz — OilPrice",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQQ3M2bVVpN1dUQ212Ty10aHFZbmY0MHdXSkJiMTY4akVDYnVfX3VKdWUtR3NnTlpDNlFzanN4ZXo5TlNlcE5wTnoxRURtYnRKZkhjOVBNU25LN2VPcGNGRnpSU2Vkd3JUbVZLbWRxekpUQldQeE1Tdkw0V0Z3NlBWakMxemZNNFo0ZGZlTmdRWTVzaW4yM2o3Y3p6a0RPYTZETHRudGtKMTVGQQ?oc=5",
+     "domain": "ua"
+    }
+   ],
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "kw": [
+    "strait of hormuz"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.26",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 2.5,
+   "decay": 1.0,
+   "weight": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 0.5,
+   "gate": "同事件冷却（-3 天内已计过）",
+   "verified": false,
+   "n_domains": 2,
+   "n_countries": 1,
+   "domains": [
+    "modern ghana",
+    "myjoyonline"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "Tariff hikes could breed public disaffection towards government – Gyampo warns",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWUVzcFFCQ3NUT1p0MmlSWTFSd3B2VFgyU2hxSVVLdUV5MzZab2VzQzZGVlBlU2QyZDNpdk5KYWlyS0NkNUFBQXFwWHZocGhUTzlMNWdxOU9Ma2pXaXhJWXRpV2pTcHV0S2RhekZ4ZjRqS0tQOTYxdl9GSEJmenEtVExCNzhkdW5Ib3lLbmZQdlc4NXVmc1d0NGZ2S2FMR0RkWDNFX1V6Zjk?oc=5",
+   "domain": "myjoyonline",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Tariff hikes could breed public disaffection towards government – Gyampo warns",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQWUVzcFFCQ3NUT1p0MmlSWTFSd3B2VFgyU2hxSVVLdUV5MzZab2VzQzZGVlBlU2QyZDNpdk5KYWlyS0NkNUFBQXFwWHZocGhUTzlMNWdxOU9Ma2pXaXhJWXRpV2pTcHV0S2RhekZ4ZjRqS0tQOTYxdl9GSEJmenEtVExCNzhkdW5Ib3lLbmZQdlc4NXVmc1d0NGZ2S2FMR0RkWDNFX1V6Zjk?oc=5",
+     "domain": "myjoyonline"
+    }
+   ],
+   "tags": [
+    "加征关税与附加税",
+    "D1"
+   ],
+   "kw": [
+    "tariff hike"
+   ],
+   "note": "假设语气:could"
   }
  ],
  "dropped_sample": [
@@ -39198,11 +39246,6 @@
    "title": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper"
   },
   {
-   "uid": "e295c021678308ea",
-   "why": "无事件族命中",
-   "title": "Trump boosts tariff on autos from Canada to 35% from 25% in "
-  },
-  {
    "uid": "4ea6654763137f81",
    "why": "无事件族命中",
    "title": "US raises tariff on Canadian autos, intensifying trade war"
@@ -39223,19 +39266,9 @@
    "title": "Trump to hit Canadian cars with 35% tariff in escalation of "
   },
   {
-   "uid": "97235a80077380d1",
-   "why": "无事件族命中",
-   "title": "Trump Plans 35% Tariff on Canadian Vehicles and Parts"
-  },
-  {
    "uid": "588717a76cde8ab8",
    "why": "无事件族命中",
    "title": "Copper jumps after Trump imposes new tariff"
-  },
-  {
-   "uid": "e9b1345daabbd649",
-   "why": "G4 评论分析稿:opinion",
-   "title": "Opinion | Trump’s tariffs report card is even worse than you"
   },
   {
    "uid": "6b04e98e26fa7785",
@@ -39243,14 +39276,29 @@
    "title": "Trump announces 35% tariff on Canadian cars and auto parts"
   },
   {
-   "uid": "d6b1e468f704cf10",
+   "uid": "97235a80077380d1",
    "why": "无事件族命中",
-   "title": "Trump administration announces 15% tariff on copper in 2027"
+   "title": "Trump Plans 35% Tariff on Canadian Vehicles and Parts"
   },
   {
    "uid": "8f438862c51c5611",
    "why": "无事件族命中",
    "title": "Trump’s Canada Tariff Deadline Nears as Automakers Await Dec"
+  },
+  {
+   "uid": "e295c021678308ea",
+   "why": "无事件族命中",
+   "title": "Trump boosts tariff on autos from Canada to 35% from 25% in "
+  },
+  {
+   "uid": "e9b1345daabbd649",
+   "why": "G4 评论分析稿:opinion",
+   "title": "Opinion | Trump’s tariffs report card is even worse than you"
+  },
+  {
+   "uid": "d6b1e468f704cf10",
+   "why": "无事件族命中",
+   "title": "Trump administration announces 15% tariff on copper in 2027"
   },
   {
    "uid": "b3f3dcf734295f3d",
@@ -39263,14 +39311,14 @@
    "title": "Trump slaps 15% tariff on refined copper in shock ‘New Year’"
   },
   {
-   "uid": "5fd72dbcb6111216",
-   "why": "无事件族命中",
-   "title": "US to set 15% tariff on refined copper imports"
-  },
-  {
    "uid": "6ee495897ee841c4",
    "why": "无事件族命中",
    "title": "Copper price soars in New York as Trump imposes tariff on re"
+  },
+  {
+   "uid": "15f130d213ada29c",
+   "why": "无事件族命中",
+   "title": "Trump cuts auto tariff rate for companies that expand U.S. p"
   }
  ]
 }

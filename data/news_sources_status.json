@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T21:39:01+0800",
+ "checked_at": "2027-01-01T21:48:19+0800",
  "window_days": 21,
  "sources": [
   {
@@ -61,9 +61,9 @@
    "org": "Stjórnartíðindi B 部（法规公报）",
    "url": "https://api.stjornartidindi.is/api/v1/rss/b-deild",
    "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "HTTP 403"
+   "n": 80,
+   "n_window": 80,
+   "err": ""
   },
   {
    "jur": "NOR",
@@ -153,7 +153,7 @@
    "mode": "index",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f183bc6f380>, 'Connection to pravo.by timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f9b51ed44d0>, 'Connection to pravo.by timed out. (connect timeout=30)'))"
   },
   {
    "jur": "ZAF",
@@ -162,7 +162,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f183bc6f9b0>, 'Connection to gov.za timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f9b51ed4770>, 'Connection to gov.za timed out. (connect timeout=30)'))"
   },
   {
    "jur": "NAM",
@@ -171,7 +171,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f183bc6c7a0>, 'Connection to parliament.na timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f9b51baf500>, 'Connection to parliament.na timed out. (connect timeout=30)'))"
   },
   {
    "jur": "ARM",
