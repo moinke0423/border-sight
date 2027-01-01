@@ -4094,13 +4094,15 @@ function renderTime() {
     '<div class="ent-hero ct-hero">' +
       '<div class="ent-hero-l">' +
         '<div class="eh-k">REGULATORY TIME · 生效日历</div>' +
-        '<h2 class="eh-t">哪一天，规则开始计分</h2>' +
-        '<p class="eh-p">规则库里每一条都有一个开始计分的日子。右上那条带子把全库施行日按月排开——青色是已经落地的、亮青是本月、琥珀是还没到期；' +
-          '下面是最近一条到期的倒计时、四张口径牌，再往下才是逐月时间线与逐日快照。管道每天跑一趟，条目一到施行日就从“待生效”翻进“生效”，六维随之重算。</p>' +
+        '<h2 class="eh-t">规则自施行日起纳入评分</h2>' +
+        '<p class="eh-p">施行日指规则在所属法域正式生效、自该日起对企业产生义务的日期，也是本平台开始计分的日期。' +
+          '右上方的色带按月份排列全部规则的施行日分布：青色为已施行，亮青为本月施行，琥珀色为尚未施行。' +
+          '色带下方依次为最近一次施行的倒计时、四项统计口径、逐月时间线与逐日快照。' +
+          '无施行日的规则按长期有效计分，自数据日起计入；数据管道每日运行一次，规则到达施行日即由“待施行”转为“已施行”，六个维度（D1–D6）的得分随之重算。</p>' +
         '<div class="ct-chips">' +
           '<i class="ct-c">规则库 v' + esc((S.snap.meta || {}).rule_version || "—") + ' · ' + rs.length + ' 条</i>' +
           '<i class="ct-c">数据日 ' + esc(day.replace(/-/g, ".")) + '</i>' +
-          '<i class="ct-c hi">带施行日 ' + dated.length + ' 条</i>' +
+          '<i class="ct-c hi">含施行日 ' + dated.length + ' 条</i>' +
           '<i class="ct-c">无施行日 ' + noDate + ' 条 · 按长期有效计分</i>' +
         '</div>' +
       '</div>' +
@@ -4117,7 +4119,7 @@ function renderTime() {
     '</div>' +
 
     (nx ? '<div class="ct-next" style="--nc:' + nxC + '">' +
-      '<span class="ct-next-k">下一条落地</span>' +
+      '<span class="ct-next-k">下一条施行</span>' +
       '<span class="ct-next-d">' + esc(nx.ef.slice(5).replace("-", ".")) + '</span>' +
       '<span class="ct-next-j">' + flagOf(nx.jur) + esc(jurName(nx.jur)) + '</span>' +
       '<span class="ct-next-t">' + esc(nx.dim) + " " + esc(DIM_SHORT[nx.dim] || "") + '</span>' +
