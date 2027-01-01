@@ -4672,8 +4672,11 @@ html, body { background-attachment: scroll; }
 
 /* 04 规则库 */
 #v-methoddata .md2-jurb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; margin: 2px 0 10px; }
-#v-methoddata .md2-jur { display: grid; grid-template-columns: 52px minmax(0, 1fr) 30px; align-items: center; gap: 8px; padding: 2.5px 0; }
+#v-methoddata .md2-jur { display: grid; grid-template-columns: 78px minmax(0, 1fr) 30px; align-items: center; gap: 8px; padding: 2.5px 0; }
 #v-methoddata .md2-jur span { font-size: 10px; color: rgba(196, 226, 219, .84); }
+#v-methoddata .md2-jur-n { display: flex; align-items: center; gap: 6px; min-width: 0; }
+#v-methoddata .md2-jur-n img { flex: 0 0 13px; width: 13px; height: 9px; object-fit: cover; border-radius: 1.5px;
+  outline: 1px solid rgba(255, 255, 255, .14); outline-offset: 0; }
 #v-methoddata .md2-jur-b { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .05); overflow: hidden; }
 #v-methoddata .md2-jur-b i { display: block; height: 100%; border-radius: 3px; background-image: linear-gradient(90deg, rgba(124, 253, 230, .3), #7CFDE6); }
 #v-methoddata .md2-jur b { font-family: var(--mono); font-size: 9.5px; color: #9FF7E4; text-align: right; }

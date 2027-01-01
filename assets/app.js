@@ -302,6 +302,7 @@ async function loadExtras() {
     S.evidence = evd || null;
     S.flags = flg || {};
     repaintRankFlags();
+    repaintJurRows();
     /* 命中明细不在这里拉：首页用不到它（约 1.4MB），进国别页/企业页/报告时才按需取 */
   } catch (e) { /* 后台失败不挡首页 */ }
   ensureRules();
@@ -1952,6 +1953,26 @@ function renderMapPage() {
   });
 }
 
+/* 国名前的 13×9 小旗：本地矢量旗源，加载失败退回 flagcdn 的 png，全站统一走这一个函数 */
+function flagMini(name) {
+  const u = flagURL(name);
+  if (!u) return "";
+  const a2 = u.replace("assets/flags/", "").replace(".svg", "");
+  return '<img class="flag fl-mini" src="' + u + '" data-fb="https://flagcdn.com/w20/' +
+    a2 + '.png" alt="" width="13" height="9" loading="lazy" decoding="async">';
+}
+
+/* 法域行的国旗与国名：旗源与国名映射都是晚到的（flag_map / iso_map），
+   到齐后按 data-jur 原位补一次，不整页重画 */
+function repaintJurRows() {
+  const rows = document.querySelectorAll(".md2-jur-n[data-jur]");
+  for (let i = 0; i < rows.length; i++) {
+    const k = rows[i].getAttribute("data-jur");
+    const zh = jurZh(k);
+    rows[i].innerHTML = flagMini(zh) + esc(zh);
+  }
+}
+
 /* 档位分布条已按批注删除：同一组数字在「地图档位统计表」与首页图例里已经出现两次，
    排序卡再放一条彩条属于第三份重复，且左右方向与图例相反，容易读成矛盾。 */
 function bandStats(metric) {
@@ -1965,15 +1986,8 @@ function bandStats(metric) {
     (list[n] = list[n] || []).push(c.country);
   });
   const total = S.snap.countries.length;
-  /* 代表国家前挂一面 13×9 的小旗：只在这一张表里挂，极小尺寸 + 懒加载，
-     同一套本地矢量旗源，不额外请求大图，也不动别处的旗子尺寸与画质 */
-  const miniFlag = (name) => {
-    const a3 = (S.iso || {})[name] || "";
-    const a2 = (S.flags || {})[a3] || "";
-    if (!a2) return "";
-    return '<img class="flag fl-mini" src="assets/flags/' + a2 + '.svg" data-fb="https://flagcdn.com/w20/' +
-      a2 + '.png" alt="" width="13" height="9" loading="lazy" decoding="async">';
-  };
+  /* 代表国家前挂一面 13×9 的小旗：极小尺寸 + 懒加载，旗源统一走 flagMini() */
+  const miniFlag = flagMini;
   const nameCells = (arr) => arr.map((n) =>
     '<span class="cn-i">' + miniFlag(n) + esc(n) + "</span>").join("、");
   return '<table class="tb"><thead><tr><th>档位</th><th>国家数</th><th>占比</th><th>代表国家</th></tr></thead><tbody>' +
@@ -4415,8 +4429,11 @@ function rescoreW(bump) {
 function jurZh(jur) {
   const code = String(jur || "").toUpperCase();
   if (!code) return "—";
-  if (!S.jurRev) {
-    const iso = S.iso || {}, flg = S.flags || {};
+  /* iso_map 与 flag_map 可能晚到：映射表带上两份数据规模的指纹，数据变了就重建，
+     否则先渲染的那一批会把「US」这种代码永久缓存成国名 */
+  const iso = S.iso || {}, flg = S.flags || {};
+  const stamp = Object.keys(iso).length + ":" + Object.keys(flg).length;
+  if (!S.jurRev || S.jurRevStamp !== stamp) {
     const m = {};
     Object.keys(iso).forEach((zh) => { m[String(iso[zh]).toUpperCase()] = zh; });
     Object.keys(iso).forEach((zh) => {
@@ -4425,6 +4442,7 @@ function jurZh(jur) {
     });
     Object.keys(flg).forEach((a3) => { if (!m[String(flg[a3]).toUpperCase()]) m[String(flg[a3]).toUpperCase()] = a3; });
     S.jurRev = m;
+    S.jurRevStamp = stamp;
   }
   return S.jurRev[code] || code;
 }
@@ -5188,7 +5206,8 @@ function renderMethodData() {
       '<div><b>规则库</b><i>RULE BOOK</i></div></div>' +
       '<div class="card"><div class="card-h"><b>' + rules.length + ' 条' + gl("元规则", "元规则") + '</b><span>RULE BOOK</span><span class="sp"></span>' +
         '<span class="nh">' + jurTop.map((k) => jurZh(k) + " " + jurCnt[k]).join(" · ") + '</span></div>' +
-        '<div class="md2-jurb">' + jurTop.map((k) => '<div class="md2-jur"><span>' + esc(jurZh(k)) + '</span>' +
+        '<div class="md2-jurb">' + jurTop.map((k) => '<div class="md2-jur">' +
+          '<span class="md2-jur-n" data-jur="' + esc(k) + '">' + flagMini(jurZh(k)) + esc(jurZh(k)) + '</span>' +
           '<span class="md2-jur-b"><i style="width:' + (jurCnt[k] / maxJ * 100).toFixed(1) + '%"></i></span><b>' + jurCnt[k] + '</b></div>').join("") +
         '</div>' +
         '<div class="scroll-y" style="max-height:460px"><table class="tb rule-tb"><thead><tr><th>编号</th><th>名称</th><th>法域</th><th>维</th>' +
