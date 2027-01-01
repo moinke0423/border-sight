@@ -338,11 +338,13 @@ function patchMovesCard() {
   const dlt = el.querySelector(".kpi-delta b");
   const tip = el.querySelector(".kpi-delta");
   const newsShowN = newsN > 0 ? newsN : newsAllN;
+  const dlab = el.querySelector(".kpi-delta u");
   if (num) num.textContent = newsShowN;
-  if (sub) sub.textContent = "近 7 日已核实 · 自建库起累计 " + newsAllN + " 条";
+  if (dlab) dlab.textContent = "本周新增";
+  if (sub) sub.textContent = "本周新增 " + newsShowN + " 条 · 自建库起累计 " + newsAllN + " 条";
   if (dlt) dlt.textContent = "+" + newsShowN;
-  if (tip) tip.setAttribute("title", "近 7 日 " + newsShowN + " 条（与右侧「最近异动」同口径）；自建库起累计 " +
-    newsAllN + " 条；新闻只作情报线索、不计分");
+  if (tip) tip.setAttribute("title", "本周新增 " + newsShowN + " 条（截至今日的近 7 日窗口，与右侧「最近异动」同口径）；" +
+    "自建库起累计 " + newsAllN + " 条；新闻只作情报线索、不计分");
   const ew = document.getElementById("effWeek");
   if (ew) ew.textContent = moves > 0 ? moves : "并入累计";
   const enw = document.getElementById("efNews");
@@ -1338,15 +1340,15 @@ function renderOverview() {
           '<div class="kpi-side">' + sparkline([rulesCount(), rulesCount()], "#C9A6FF") + '</div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
-      /* 第 4 卡：新闻采集 = 近 7 日已核实的新闻条数，与右侧「最近异动」卡头、时间轴行数同一口径；
-         全库累计写在副行，避免同一个「新闻 N 条」两处含义不同。 */
-      '<div class="card kpi k4"><div class="kpi-lab">新闻采集 <span class="badge b4">近 7 日</span>' +
-        '<span class="sp"></span><span class="kpi-delta" title="近 7 日 ' + nwShow +
-          ' 条（与右侧「最近异动」同口径）；自建库起累计 ' + nwAll + ' 条；新闻只作情报线索、不计分">' +
-          '<u>近 7 日</u><b>+' + nwShow + '</b></span></div>' +
+      /* 第 4 卡：新闻采集 = 本周新增（截至今日的近 7 日窗口）已核实的新闻条数，
+         与右侧「最近异动」卡头、时间轴行数同一口径；全库累计写在副行。 */
+      '<div class="card kpi k4"><div class="kpi-lab">新闻采集 <span class="badge b4">本周新增</span>' +
+        '<span class="sp"></span><span class="kpi-delta" title="本周新增 ' + nwShow +
+          ' 条（截至今日的近 7 日窗口，与右侧「最近异动」同口径）；自建库起累计 ' + nwAll + ' 条；新闻只作情报线索、不计分">' +
+          '<u>本周新增</u><b>+' + nwShow + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + nwShow + '</b><i class="u">条</i></div>' +
-          '<div class="kpi-d">近 7 日已核实 · 自建库起累计 ' + nwAll + ' 条</div></div>' +
+          '<div class="kpi-d">本周新增 ' + nwShow + ' 条 · 自建库起累计 ' + nwAll + ' 条</div></div>' +
           '<div class="kpi-side">' + sparkline([nwShow, nwShow], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
