@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T10:30:33+0800",
+ "generated_at": "2027-01-01T15:47:13+0800",
  "count": 358,
  "items": [
   {
@@ -1251,13 +1251,6 @@
   {
    "day": "2027-01-01",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
-   "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2027-01-01",
-   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02025R0202-20270101",
    "title": "Council Regulation (EU) 2025/202 of 30 January 2025 fixing for 2025 and 2026 the fishing opportunities for certain fish stocks, applicable in Union waters and, for Union fishing vessels, in certain non-Union waters, and ",
    "reason": "non_trade:标题与正文首段均非贸易/海关/管制/税务题材"
@@ -1314,20 +1307,6 @@
   {
    "day": "2027-01-01",
    "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02023D0740-20280314",
-   "title": "Commission Implementing Decision (EU) 2023/740 of 4 April 2023 on harmonised standards for toys drafted in support of Directive 2009/48/EC of the European Parliament and of the Council",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2027-01-01",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D1641-20261105",
-   "title": "Council Implementing Decision (EU) 2024/1641 of 24 May 2024 authorising Romania to apply special measures derogating from Article 26(1), point (a), and Article 168 of Directive 2006/112/EC on the common system of value a",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2027-01-01",
-   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02023R1542-20261111",
    "title": "Regulation (EU) 2023/1542 of the European Parliament and of the Council of 12 July 2023 concerning batteries and waste batteries, amending Directive 2008/98/EC and Regulation (EU) 2019/1020 and repealing Directive 2006/6",
    "reason": "no_duty:未检出明确企业义务"
@@ -1338,27 +1317,6 @@
    "url": "https://publications.europa.eu/resource/celex/02024D2207-20261113",
    "title": "Commission Implementing Decision (EU) 2024/2207 of 29 August 2024 concerning certain emergency measures relating to sheep pox and goat pox in Greece (notified under document C(2024) 6222) (Only the Greek text is authenti",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2027-01-01",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02009L0065-20270416",
-   "title": "Directive 2009/65/EC of the European Parliament and of the Council of 13 July 2009 on the coordination of laws, regulations and administrative provisions relating to undertakings for collective investment in transferable",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2027-01-01",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02018D0485-20261104",
-   "title": "Council Implementing Decision (EU) 2018/485 of 19 March 2018 authorising Denmark to apply a special measure derogating from Article 75 of Directive 2006/112/EC on the common system of value added tax",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2027-01-01",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021R0404-20261221",
-   "title": "Commission Implementing Regulation (EU) 2021/404 of 24 March 2021 laying down the lists of third countries, territories or zones thereof from which the entry into the Union of animals, germinal products and products of a",
-   "reason": "out_of_scope:命中硬排除题材"
   },
   {
    "day": "2027-01-01",
@@ -1615,8 +1573,50 @@
   {
    "day": "2027-01-01",
    "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
+   "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2027-01-01",
+   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02012R0965-20261203",
    "title": "Commission Regulation (EU) No 965/2012 of 5 October 2012 laying down technical requirements and administrative procedures related to air operations pursuant to Regulation (EC) No 216/2008 of the European Parliament and o",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2027-01-01",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02009L0065-20270416",
+   "title": "Directive 2009/65/EC of the European Parliament and of the Council of 13 July 2009 on the coordination of laws, regulations and administrative provisions relating to undertakings for collective investment in transferable",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2027-01-01",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02018D0485-20261104",
+   "title": "Council Implementing Decision (EU) 2018/485 of 19 March 2018 authorising Denmark to apply a special measure derogating from Article 75 of Directive 2006/112/EC on the common system of value added tax",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2027-01-01",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021R0404-20261221",
+   "title": "Commission Implementing Regulation (EU) 2021/404 of 24 March 2021 laying down the lists of third countries, territories or zones thereof from which the entry into the Union of animals, germinal products and products of a",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2027-01-01",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02023D0740-20280314",
+   "title": "Commission Implementing Decision (EU) 2023/740 of 4 April 2023 on harmonised standards for toys drafted in support of Directive 2009/48/EC of the European Parliament and of the Council",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2027-01-01",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D1641-20261105",
+   "title": "Council Implementing Decision (EU) 2024/1641 of 24 May 2024 authorising Romania to apply special measures derogating from Article 26(1), point (a), and Article 168 of Directive 2006/112/EC on the common system of value a",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
