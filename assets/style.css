@@ -2652,6 +2652,10 @@ body { display: flex; flex-direction: column; }
 .card-h b .hd-c {
   font-size: inherit; letter-spacing: inherit; text-transform: none;
 }
+/* 标题里带术语包裹时，前半段仍取标题白，而不是术语的浅青 */
+.card-h b .gl { color: inherit; border-bottom-color: rgba(234, 249, 253, .34); }
+.card-h b .gl:hover { color: #7DEFD0; border-bottom-color: #7DEFD0; }
+#v-methoddata .md2-k4-i > span .gl { color: inherit; border-bottom-color: rgba(92, 242, 200, .34); }
 
 /* ═══════════════════ v5.70 · 国别详情页改版 ═══════════════════
    页首英雄卡（大旗 + 名称 + 徽章 + 大字综合分）、六维读数瓦片、

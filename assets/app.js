@@ -5395,12 +5395,36 @@ const TITLE_TAIL = {
   "今日异动": "异动",
   "快照历史": "历史",
   "分维走势": "走势",
-  "该国家的指标观测与来源": "指标观测与来源"
+  "该国家的指标观测与来源": "指标观测与来源",
+  /* 2027-01-01 全站排查补齐：以下标题此前整条纯白 */
+  "最近异动": "异动",
+  "品类": "__ALL__",
+  "明细": "__ALL__",
+  "出口国家或地区": "国家或地区",
+  "代表企业报告预览": "报告预览",
+  "检索范围与规模": "与规模",
+  "洞察": "__ALL__",
+  "综合分算法": "算法",
+  "三条聚合规则": "聚合规则",
+  "快照产物": "产物",
+  "一次性源与数据许可": "数据许可",
+  "六维权重": "权重",
+  "规则分值五段": "五段",
+  "综合分五档": "五档",
+  "税号级措施": "措施"
+};
+/* 数据与方法页 03 段四张计数卡的标签（不是 .card-h 结构），同样拆色 */
+var K4_TAIL = {
+  "自动源正常": "正常",
+  "成员可查通报": "通报",
+  "近 30 日新通报": "新通报",
+  "覆盖国家或地区": "国家或地区"
 };
 var _toneRAF = 0;
 /* 数字与版本号会随数据变，用过一次正则兜底，避免标题一改数字就掉色 */
 var TAIL_RE = [
   [/^\d+ 条元规则$/, "元规则"],
+  [/^\d+ 国家风险分级$/, "风险分级"],
   [/^口径 v\d+(\.\d+)? · 四件事说清$/, "四件事说清"],
   [/^近 \d+ 天已生效$/, "已生效"]
 ];
@@ -5410,25 +5434,72 @@ function tonetail(t) {
   for (var i = 0; i < TAIL_RE.length; i++) if (TAIL_RE[i][0].test(t)) return TAIL_RE[i][1];
   return null;
 }
+/* 把 el 里 [from,to) 这段文字包成 .hd-c：按文本节点逐段包裹，
+   含术语 <i class="gl"> / <sub> 等子节点的标题也能拆成「前白后彩」而不毁掉原有标记 */
+function wrapToneRange(el, from, to, st) {
+  function mark() {
+    var sp = document.createElement("span");
+    sp.className = "hd-c";
+    if (st) sp.setAttribute("style", st);
+    return sp;
+  }
+  /* base：本层第一个子节点的起始字符偏移；每层各自游标，避免父子层互相把偏移吃掉 */
+  function walk(parent, base) {
+    var p = base;
+    Array.prototype.slice.call(parent.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) {
+        var t = n.nodeValue, a = p, b = p + t.length;
+        p = b;
+        if (b <= from || a >= to) return;
+        var s = Math.max(from, a) - a, e = Math.min(to, b) - a;
+        var frag = document.createDocumentFragment();
+        if (s > 0) frag.appendChild(document.createTextNode(t.slice(0, s)));
+        var mid = mark();
+        mid.textContent = t.slice(s, e);
+        frag.appendChild(mid);
+        if (e < t.length) frag.appendChild(document.createTextNode(t.slice(e)));
+        parent.replaceChild(frag, n);
+      } else if (n.nodeType === 1) {
+        var a2 = p, b2 = p + n.textContent.length;
+        p = b2;
+        if (b2 <= from || a2 >= to) return;
+        if (a2 >= from && b2 <= to) {
+          var sp = mark();
+          parent.replaceChild(sp, n);
+          sp.appendChild(n);
+        } else walk(n, a2);
+      }
+    });
+  }
+  walk(el, 0);
+}
 function paintCardTones() {
   document.querySelectorAll(".card-h > b:not([data-tone])").forEach(function (b) {
-    if (b.children.length) { b.dataset.tone = "keep"; return; }
-    var t = b.textContent.trim();
-    var tail = tonetail(t);
+    var t = b.textContent;
+    var lead = t.length - t.replace(/^\s+/, "").length;
+    var tt = t.slice(lead).trim();
+    var tail = tonetail(tt);
     b.dataset.tone = "none";
     if (tail == null) return;
-    var idx = tail === "__ALL__" ? 0 : t.indexOf(tail);
+    var idx = tail === "__ALL__" ? 0 : tt.indexOf(tail);
     if (tail !== "__ALL__" && idx <= 0) return;
     var card = b.closest(".card") || b.parentElement;
     var tint = "";
     try { tint = (getComputedStyle(card).getPropertyValue("--tint") || "").replace(/\s+/g, ""); } catch (e) {}
-    var col = /^\d{1,3},\d{1,3},\d{1,3}$/.test(tint) ? "rgb(" + tint + ")" : "";
-    var head = tail === "__ALL__" ? "" : t.slice(0, idx);
-    var rest = tail === "__ALL__" ? t : t.slice(idx);
-    var st = col ? "color:" + col + ";text-shadow:0 0 12px rgba(" + tint + ",.22)" : "";
+    var st = /^\d{1,3},\d{1,3},\d{1,3}$/.test(tint)
+      ? "color:rgb(" + tint + ");text-shadow:0 0 12px rgba(" + tint + ",.22)" : "";
     b.dataset.tone = "split";
-    b.innerHTML = (head ? '<span class="hd-w">' + esc(head) + "</span>" : "") +
-      '<span class="hd-c"' + (st ? ' style="' + st + '"' : "") + ">" + esc(rest) + "</span>";
+    wrapToneRange(b, lead + idx, lead + tt.length, st);
+  });
+  /* 数据与方法页 03 段四张计数卡的标签，同样拆成前白后彩（这几张不是 .card-h 结构） */
+  document.querySelectorAll(".md2-k4-i > span:not([data-tone])").forEach(function (sp) {
+    var t = sp.textContent.trim();
+    var tail = K4_TAIL[t];
+    sp.dataset.tone = "none";
+    if (!tail || t.length <= tail.length) return;
+    sp.dataset.tone = "split";
+    wrapToneRange(sp, t.length - tail.length, t.length,
+      "color:#5CF2C8;text-shadow:0 0 10px rgba(92,242,200,.26)");
   });
 }
 document.addEventListener("DOMContentLoaded", function () {
