@@ -867,12 +867,19 @@ def parse_html_list(text, sel, base_url, jur="", lang="", limit=80, href_re=None
 
 
 def _headers_for(src):
-    """个别政府站只放行浏览器 UA；源里写 ua: browser 时换掉研究用 UA。"""
+    """个别政府站只放行浏览器 UA；源里写 ua: browser 时换掉研究用 UA。
+
+    Accept-Language 必须写成合法语言列表（en-US,en;q=0.9,*;q=0.5），
+    写成「en;q=0.9,*;q=0.5」会被部分 WAF 判成畸形请求直接 403（冰岛公报即此类）。
+    """
     ua = FEED_UA
     if (src.get("ua") or "").lower() == "browser":
         ua = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
-    return {"User-Agent": ua, "Accept": FEED_ACCEPT, "Accept-Language": "en;q=0.9,*;q=0.5"}
+    accept = FEED_ACCEPT
+    if (src.get("type") or "") == "html_list":
+        accept = "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    return {"User-Agent": ua, "Accept": accept, "Accept-Language": "en-US,en;q=0.9,*;q=0.5"}
 
 
 def fetch_source(sess, src, tries=2, verbose=False):
