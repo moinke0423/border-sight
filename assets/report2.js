@@ -224,7 +224,7 @@
         '<div class="bandbar"><div class="bb-track">' + ["极低", "较低", "中等", "较高", "极高"].map((nm) =>
           '<span style="background:' + MAC[nm] + '"><em>' + nm + "</em></span>").join("") + "</div>" +
           '<div class="bb-pt" style="left:' + bandPos(avg) + '%"><b>' + num(avg) + '</b></div></div>' +
-        '<div class="two-col"><div class="fx" style="width:74mm">' + C.radar(dimAvg, { w: "70mm", title: "六维均值" }) + "</div>" +
+        '<div class="two-col vc"><div class="fx" style="width:74mm">' + C.radar(dimAvg, { w: "70mm", title: "六维均值" }) + "</div>" +
         '<div><h3 class="mini">三项判断</h3><ol class="concl">' +
           (hi ? "<li><b>" + esc(hi.m) + "</b>：准入核查先于价格谈判。综合 " + num(hi.s1) + " 分" +
             (hi.top ? "，" + esc(dimName[hi.top]) + " 为主要负担（" + num(hi.dm1[hi.top]) + "）" : "") +
@@ -290,7 +290,7 @@
           kv("触发项", ["listed", "router", "uas", "telecom"].filter((k) => (E.trig || {})[k] === "yes").join("、") || "未命中清单与类目禁令") +
         "</tbody></table></div></div>" +
         h2("（一）\u3000六维权重构成", "环上即本次权重，企业页可调") +
-        '<div class="two-col"><div class="fx" style="width:52mm">' +
+        '<div class="two-col vc"><div class="fx" style="width:52mm">' +
           C.donut(DKEYS.map((k) => ({ v: w[k] || 0 })), { w: "48mm" }) +
           '<div class="cap">六维权重（企业页可调）</div></div>' +
           "<div><p class='sm'>权重决定六个维度对综合分的贡献比例。本次权重为 " +
@@ -310,7 +310,7 @@
     add({
       lv: 1, no: "三", title: "风险总评",
       html: h2("三\u3000风险总评", "六维合成 · " + rows.length + " 个目标市场") +
-        '<div class="two-col"><div class="fx" style="width:76mm">' + C.radar(dimAvg, { w: "72mm", title: "本次组合的六维均值" }) + "</div>" +
+        '<div class="two-col vc"><div class="fx" style="width:76mm">' + C.radar(dimAvg, { w: "72mm", title: "本次组合的六维均值" }) + "</div>" +
         "<div><p>六个维度按权重合成综合系数：<b>综合 = Σ 维度分 × 维度权重</b>（本次权重 " +
         DKEYS.map((k) => (w[k] || 0).toFixed(2)).join(" / ") + "）。" +
         "组合均值为 <b style='color:" + bg(avg) + "'>" + num(avg) + "</b> 分，属" + esc(bandOf(avg).name) + "区间。</p>" +
@@ -398,7 +398,7 @@
         lv: 2, no: sub_cn(idx), title: r.m + " · " + num(r.s1) + " 分",
         html: h2(sub_cn(idx) + "\u3000" + esc(r.m) + " · 综合 " + num(r.s1) + " 分（" + esc(bandOf(r.s1).name) + "）",
           E.tMode === "range" ? d0 + " → " + d1 : d0) +
-          '<div class="two-col"><div class="fx" style="width:60mm">' + C.radar(r.dm1, { w: "58mm" }) + "</div>" +
+          '<div class="two-col vc"><div class="fx" style="width:60mm">' + C.radar(r.dm1, { w: "58mm" }) + "</div>" +
           "<div><table class='kv'><tbody>" +
             kv("风险系数", '<b style="color:' + bg(r.s1) + '">' + num(r.s1) + "</b>　" + esc(bandOf(r.s1).name) +
               (E.tMode === "range" ? "（" + d0 + " 为 " + num(r.s0) + "，变化 " +
@@ -769,6 +769,8 @@ body.rep-dark .cov-logo img{background:#fff;padding:2mm;border-radius:1.8mm;opac
 .lg i.ring{background:transparent;border:2px solid var(--acc)}
 .formula{margin:2.4mm 0;padding:2.6mm 4mm;background:var(--soft);border-left:3px solid var(--acc);font-size:10.6pt;border-radius:0 1.5mm 1.5mm 0}
 .two-col{display:flex;gap:5mm;align-items:flex-start}.two-col>div{flex:1;min-width:0}.two-col>div.fx{flex:0 0 auto}
+/* 图文并排行：图高于文字时，文字与图垂直居中，不顶在上沿 */
+.two-col.vc,.two-col:has(>div.fx){align-items:center}
 .two-col svg,.fx svg{max-width:100%;height:auto;display:block}
 .fx{background:#fff;border:1px solid #e3ecea;border-radius:2mm;padding:1.5mm}
 body.rep-dark .fx{background:#f4faf8;border-color:rgba(95,227,196,.22);border-radius:2mm}
