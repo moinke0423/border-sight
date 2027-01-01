@@ -3085,7 +3085,8 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
 .gl-tip { position: absolute; z-index: 90; width: 320px; padding: 11px 13px 10px; border-radius: 13px;
   background: linear-gradient(180deg, rgba(10, 30, 30, .97), rgba(6, 18, 20, .98));
   border: 1px solid rgba(140, 243, 220, .26); box-shadow: 0 18px 44px -16px rgba(0, 0, 0, .9), 0 0 0 1px rgba(0, 0, 0, .3);
-  color: #CDEBE5; font-size: 10.5px; line-height: 1.7; pointer-events: none; }
+  color: #CDEBE5; font-size: 10.5px; line-height: 1.7; pointer-events: auto; }
+.gl-tip:hover { border-color: rgba(140, 243, 220, .42); }
 .gl-tip[hidden] { display: none; }
 .glt-h { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px solid rgba(140, 243, 220, .16); margin-bottom: 6px; }
 .glt-h b { font-size: 12.5px; color: #F2FFFC; letter-spacing: .3px; }

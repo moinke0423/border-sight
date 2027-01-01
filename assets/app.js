@@ -2604,7 +2604,8 @@ document.addEventListener("click", (e) => {
   closeCal();
 }, true);
 
-/* ── 术语解释卡：全站一个浮层，悬停或点击「带下划线的词」即出卡 ── */
+/* ── 术语解释卡：全站一个浮层，悬停或点击「带下划线的词」即出卡；
+      浮层本身可悬停、可点，鼠标从词上移到卡里不会消失，卡底部的依据链接可正常点开 ── */
 let _glTip = null, _glT = 0;
 function glossHTML(t) {
   if (!t) return '<div class="glt-h"><b>术语未收录</b></div><div class="glt-d">该词暂未进入术语库，可在方法页的数据说明里查口径。</div>';
@@ -2624,13 +2625,19 @@ function showGloss(el) {
   const r = el.getBoundingClientRect();
   const w = Math.min(320, window.innerWidth - 24);
   _glTip.style.width = w + "px";
-  let left = Math.max(12, Math.min(r.left + window.scrollX - 12, window.scrollX + window.innerWidth - w - 12));
-  const below = r.bottom + 10 + 210 < window.innerHeight;
+  const h = _glTip.offsetHeight;
+  const left = Math.max(12, Math.min(r.left + window.scrollX - 12, window.scrollX + window.innerWidth - w - 12));
+  /* 默认贴在词下方；下方放不下就整体移到词上方，不压在词上，方便鼠标挪进卡里 */
+  let top = r.bottom + window.scrollY + 9;
+  if (r.bottom + 9 + h > window.innerHeight) top = Math.max(window.scrollY + 12, r.top + window.scrollY - h - 9);
   _glTip.style.left = left + "px";
-  _glTip.style.top = (below ? r.bottom + window.scrollY + 8 : r.top + window.scrollY - 8) + "px";
-  _glTip.classList.toggle("up", !below);
+  _glTip.style.top = top + "px";
+  _glTip.classList.remove("up");
 }
-function hideGloss() { clearTimeout(_glT); _glT = setTimeout(() => { if (_glTip) _glTip.hidden = true; }, 160); }
+function hideGloss(delay) {
+  clearTimeout(_glT);
+  _glT = setTimeout(() => { if (_glTip) _glTip.hidden = true; }, delay == null ? 260 : delay);
+}
 function initGloss() {
   if (_glTip) return;
   _glTip = document.createElement("div");
@@ -2644,10 +2651,15 @@ function initGloss() {
     const t = e.target.closest && e.target.closest(".gl[data-t]");
     if (t) hideGloss();
   });
+  /* 鼠标进到卡里就取消关闭计时，出卡再延迟关；这样卡里的链接点得到 */
+  _glTip.addEventListener("mouseenter", () => clearTimeout(_glT));
+  _glTip.addEventListener("mouseleave", () => hideGloss(200));
   document.addEventListener("click", (e) => {
     const t = e.target.closest && e.target.closest(".gl[data-t]");
-    if (t) { e.preventDefault(); showGloss(t); }
+    if (t) { e.preventDefault(); clearTimeout(_glT); showGloss(t); return; }
+    if (_glTip && !_glTip.hidden && !_glTip.contains(e.target)) _glTip.hidden = true;
   });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && _glTip) _glTip.hidden = true; });
   document.addEventListener("scroll", () => { if (_glTip) _glTip.hidden = true; }, true);
 }
 const gl = (k, txt) => '<i class="gl" data-t="' + esc(k) + '">' + esc(txt || k) + "</i>";
