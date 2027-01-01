@@ -2615,11 +2615,11 @@ function glossHTML(t) {
   const row = (lab, txt, cls) => txt
     ? '<div class="glt-r' + (cls ? " " + cls : "") + '"><u>' + lab + '</u><p>' + esc(txt) + "</p></div>"
     : "";
-  /* 判定型词条：概念 → 管什么 → 怎么算命中 → 命中示例 → 不命中示例；其余词条保持概念 / 重要性 / 示例 */
+  /* 判定型词条：概念 → 管辖范围 → 命中条件 → 命中示例 → 不命中示例；其余词条保持概念 / 重要性 / 示例 */
   return '<div class="glt-h"><b>' + esc(t.k) + '</b><em>' + esc(t.en || "") + (t.dim ? " · " + esc(t.dim) : "") + "</em></div>" +
     row("概念", t.define) +
-    row("管什么", t.scope) +
-    row("怎么算命中", t.judge) +
+    row("管辖范围", t.scope) +
+    row("命中条件", t.judge) +
     row("命中示例", t.hit, "glt-hit") +
     row("不命中示例", t.miss, "glt-miss") +
     (!t.scope ? row("重要性", t.why) : "") +
@@ -2839,7 +2839,7 @@ function renderEnterprise() {
     /* ── 页首：标题 + 数据版本 ── */
     '<div class="ent-hero ent-hero2">' +
       '<div class="eh-l"><div class="eh-k">ENTERPRISE BRIEF · 企业出海合规测算</div>' +
-        '<h2 class="eh-t">按企业与商品参数，测算目标国家或地区的合规负担</h2></div>' +
+        '<h2 class="eh-t">按企业信息与商品参数测算目标国家或地区的合规负担</h2></div>' +
       '<div class="eh-r">' +
         '<div>规则库 v' + esc(S.snap.meta.rule_version) + " · " + S.rules.rules.length + " 条 · 每日更新</div>" +
         '<div>覆盖 ' + S.snap.index.n_total + " 个国家或地区 · 六维评分 · 规则按施行日计分</div>" +
@@ -2945,7 +2945,7 @@ function renderEnterprise() {
           '<span class="sp"></span><span class="ent-fl opt" id="entSt5">选填</span>' +
           '<em id="entFold5">' + trigSummary() + '</em><i class="fold-ic">▾</i></summary>' +
         '<div class="tg-wrap" id="entTrig">' +
-          '<div class="note tg-hint">判定前先看清三件事：受限的对象是谁、受限的参数（或类目）是什么、你的产品落在哪个门槛上。小字里带虚线的词，点开就是判定口径：管什么、怎么算命中、命中与不命中各一个例子。</div>' +
+          '<div class="note tg-hint">判定前须先确认三项事实：受限对象、受限参数（或类目）、产品所处门槛。带虚线的术语可点开查看判定口径，内容依次为管辖范围、命中条件，以及命中与不命中各一例。</div>' +
           [["listed", "交易对手或本方被列入制裁 / " + gl("实体清单"),
             gl("SDN 名单") + " " + gl("OFAC") + "、" + gl("实体清单", "BIS 实体清单") + " · D2、D3 " + gl("顶格判定", "顶格") + " 100"],
            ["router", "产品属消费级路由器",
@@ -3495,7 +3495,7 @@ function renderEnterprise() {
 
     const certs = node.certs || [];
     const certTb = '<div class="ed-b"><div class="ed-h"><b>认证与单证</b><span>' + certs.length + ' 项</span></div>' +
-      (certs.length ? '<div class="ed-sc"><table class="tb"><thead><tr><th>名称</th><th>是什么</th></tr></thead><tbody>' +
+      (certs.length ? '<div class="ed-sc"><table class="tb"><thead><tr><th>名称</th><th>含义</th></tr></thead><tbody>' +
         certs.map((x) => "<tr><td><b class='nowrap'>" + esc(x) + "</b></td><td class='muted'>" +
           esc(CERT_NOTE[x] || "该品类在出口申报或上架时需提供的资质文件") + "</td></tr>").join("") +
         "</tbody></table></div>" : '<div class="empty">该品类在品类树里尚未标注认证要求。</div>') +
@@ -4445,7 +4445,7 @@ function srIdle() {
     ["品类", "#B7A8FF", ["对讲机", "笔记本", "充电器", "无人机"]]
   ];
   return '<div class="sr2-idle">' +
-    '<div class="sr2-lead"><b>不用先想关键词</b><span>下面四组是现成检索词，点一下就出结果；再往下一排是三条真实命中示例，说明每条结果里能看到什么。</span></div>' +
+    '<div class="sr2-lead"><b>预置检索词与命中示例</b><span>下列四组为预置检索词，点击即执行该检索；其下三条为真实命中示例，用以说明每条检索结果所含内容。</span></div>' +
     '<div class="sr2-groups">' + groups.map((g) =>
       '<div class="sr2-g" style="--gk:' + g[1] + '"><span class="sr2-gk">' + g[0] + '</span>' +
       '<div class="pills">' + g[2].map((w) => '<span class="pill" data-q="' + esc(w) + '">' + esc(w) + '</span>').join("") + '</div></div>').join("") +
@@ -4491,7 +4491,7 @@ function renderSearch() {
             '<span class="pill" data-s="cty">国家</span><span class="pill" data-s="prod">品类</span>' +
             '<span class="sr2-scope-note">作用域切换后立即重查</span></div>' +
           '<div id="srOut">' + srIdle() + '</div>' +
-          '<div class="sr2-how3">' + [["分值", "规则分值是命中后的加权分（越大越严），不是发生概率"], ["国家", "点国家行进国别页，看六维拆解与命中清单"], ["品类", "带 HTS 与常见认证，规则按适用面挂载"]]
+          '<div class="sr2-how3">' + [["分值", "规则分值为命中后的加权分（数值越大，限制越严），并非发生概率"], ["国家", "选择国家条目进入国别页，可查看六维拆解与命中规则清单"], ["品类", "品类条目附 HTS 编码与常见认证要求，规则按适用范围关联"]]
             .map((x) => '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join("") + '</div></div>' +
       '</div>' +
       '<div class="sr2-rail">' +
@@ -4501,17 +4501,17 @@ function renderSearch() {
             [String(rl.length), "条规则", nWide + " 个法域"],
             [String(ns.length), "个国家", "六维评分"],
             [String(nL3), "个末级品类", "6 大类 / 22 中类"],
-            [String(evN), "条税号级证据", "6 组措施逐条挂官方原文"]
+            [String(evN), "条税号级证据", "6 组措施 · 逐条附官方原文"]
           ].map((x) => '<div class="sr2-stat"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
           '</div>' +
-          '<div class="sr2-blk"><div class="sr2-blk-h"><b>规则集中在哪</b><span>TOP 8 JURISDICTIONS</span></div>' +
+          '<div class="sr2-blk"><div class="sr2-blk-h"><b>规则数量最多的八个法域</b><span>TOP 8 JURISDICTIONS</span></div>' +
           jurTop.map((k) => '<div class="sr2-bar"><span>' + esc(jurZh(k)) + '</span><span class="sr2-bar-t"><i style="width:' +
             (jurCnt[k] / maxJ * 100).toFixed(1) + '%"></i></span><b>' + jurCnt[k] + '</b></div>').join("") + '</div>' +
           '<div class="sr2-blk"><div class="sr2-blk-h"><b>税号级证据构成</b><span>LINE-LEVEL</span></div>' +
             evRows + '</div>' +
-          '<div class="sr2-blk"><div class="sr2-blk-h"><b>证据落在这些市场</b><span>MARKETS · ' + mkList.length + '</span></div>' +
+          '<div class="sr2-blk"><div class="sr2-blk-h"><b>税号级证据覆盖的市场</b><span>MARKETS · ' + mkList.length + '</span></div>' +
             '<div class="sr2-mk">' + mkChips + '</div>' +
-            '<div class="sr2-mk-n">逐条挂官方域名，采集日 ' + esc(ev.generated_at || "—") + '</div></div>' +
+            '<div class="sr2-mk-n">每条证据均附官方域名，采集日 ' + esc(ev.generated_at || "—") + '</div></div>' +
           '</div></div>' +
       '</div></div>';
   $("#v-search").innerHTML = html;
@@ -4579,7 +4579,7 @@ function renderSearch() {
         (n.rules || []).length + " 条 · 认证 " + esc((n.certs || []).join("、") || "—") + '</p>' +
         '<div class="meta"><span>' + (n.level === 3 ? "L3 末级" : "L" + n.level) + '</span><span>上级 ' + esc(n.parent || "—") + '</span></div></div>'));
     }
-    $("#srOut").innerHTML = tot ? html : '<div class="sr2-none"><b>没有匹配项</b><span>换个更短的词试试，例如「电池」「越南」「301」；也可以点上面四组现成检索词。</span></div>';
+    $("#srOut").innerHTML = tot ? html : '<div class="sr2-none"><b>无匹配结果</b><span>请改用一个更短的检索词，例如「电池」「越南」「301」；亦可直接选用上方四组预置检索词。</span></div>';
   }
   function srSec(t, en, col, n, arr) {
     return '<div class="sr2-grp" style="--sc:' + col + '"><div class="sr2-sec sr2-sec-r"><b>' + t + '</b><span>' + en + '</span>' +
@@ -4947,15 +4947,15 @@ function renderMethodData() {
   $("#v-methoddata").innerHTML =
     '<div class="md2-hero"><div class="md2-hero-l">' +
       '<div class="eh-k">METHOD &amp; DATA · 数据与方法</div>' +
-      '<h2 class="eh-t">分怎么算，数从哪来</h2>' +
-      '<p class="eh-p">一页两件事：六维如何合成一个国家或地区的分值，每条规则与观测又从哪个官方源落入快照。' +
-        '每个数字都能在下方表里逐条回查。</p>' +
+      '<h2 class="eh-t">评分口径与数据来源</h2>' +
+      '<p class="eh-p">本页说明两项内容：六个维度如何合成为一个国家或地区的综合分；每条规则与观测分别取自哪个官方源、并写入每日快照。' +
+        '每个数字均可在下方表格中逐条回查。</p>' +
     '</div><div class="md2-kpis">' + [
       [String(rules.length), "条元规则", "手工 " + rules.filter((r) => !r.auto).length + " · 自动 " + rules.filter((r) => r.auto).length],
       [String(jurN), "个法域", nCty + " 个国家或地区"],
-      [String(ind.length), "项二级指标", "分挂六维"],
+      [String(ind.length), "项二级指标", "分属六维"],
       [okN + "/" + hItems.length, "日更源正常", esc((S.health || {}).checked_at || "").slice(5, 16).replace("T", " ")],
-      [String(evN), "条税号级证据", "6 组措施 · 逐条挂原文"],
+      [String(evN), "条税号级证据", "6 组措施 · 逐条附原文"],
       ["v" + (meta.rule_version || "—"), "规则版本", "快照 " + esc(meta.snapshot || "—")]
     ].map((x) => '<div class="md2-kpi"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
     '</div></div>' +
@@ -5061,7 +5061,7 @@ function renderMethodData() {
     /* ── 03 数据源与覆盖 ── */
     '<section class="md2-sec" id="md-m3"><div class="md-h"><span class="md-n">03</span>' +
       '<div><b>数据源与覆盖</b><i>SOURCES &amp; COVERAGE</i></div>' +
-      '<u>每天抓什么、覆盖到哪、快照怎么落盘</u></div>' +
+      '<u>每日采集内容、覆盖范围与快照写入方式</u></div>' +
       '<div class="md2-k4">' + [
         [okN + "/" + hItems.length, "自动源正常", "逐条核对 HTTP"],
         [(ct.eping_members || 0), "有 WTO 通报源", "TBT / SPS 逐日"],
@@ -5109,9 +5109,9 @@ function renderMethodData() {
       '<div class="card" style="margin-top:11px"><div class="card-h"><b>采集覆盖 · 国家或地区日检对表</b><span>COVERAGE</span><span class="sp"></span>' +
         '<span class="nh">' + (ct.countries || nCty) + " 行 · 编排 " + esc((cov.generated_at || "").slice(0, 16).replace("T", " ")) + '</span></div>' +
         '<div class="cov-wrap"><table class="tb"><thead><tr><th>国家或地区</th><th>法域</th><th>通报日检</th><th>本地法包</th><th>日更源</th><th>覆盖态</th></tr></thead><tbody id="mdCovBody"></tbody></table></div>' +
-        '<div class="note" style="margin-top:8px">每个国家或地区每天查同一件事：WTO 通报系统里该成员今天有没有新的 TBT／SPS 通报，窗口回看 10 天、按编号去重；' +
-          '通报按批次发布、分发日一般滞后三到四天，故计数取近 30 日口径。' +
-          (ct.eping_members || 0) + ' 个成员可查到通报，其余不是世贸成员或不在名单，标「无此源」。</div></div>' +
+        '<div class="note" style="margin-top:8px">每个国家或地区每日核查同一事项：WTO 通报系统中该成员当日是否发布新的 TBT／SPS 通报，窗口回看 10 天、按编号去重；' +
+          '通报按批次发布、分发日通常滞后三至四天，故计数取近 30 日口径。' +
+          (ct.eping_members || 0) + ' 个成员可查到通报，其余非世贸组织成员或不在名单内，标注为「无此源」。</div></div>' +
 
       '<div class="card" style="margin-top:11px"><div class="card-h"><b>一次性源与数据许可</b><span>ONE-OFF &amp; LICENSES</span><span class="sp"></span>' +
         '<span class="nh">18 项批量源 + 9 项引用</span></div>' +
@@ -5441,7 +5441,7 @@ document.addEventListener("DOMContentLoaded", boot);
     var fa = function (cap, v, on) {
       return '<span class="eq-c' + (on ? " on" : "") + '"><i>' + cap + "</i><b>" + num(v) + "</b></span>";
     };
-    var eq = '<div class="sct-eq2"><span class="eq-cap">这 ' + sign + ' 分怎么算</span>' +
+    var eq = '<div class="sct-eq2"><span class="eq-cap">本次分值构成（' + sign + ' 分）</span>' +
       '<div class="eq-line">' + fa("事件基准分", p.base) + '<em>×</em>' + fa("来源系数", p.w) +
       '<em>×</em>' + fa("强度系数", p.tw == null ? 1 : p.tw) + '<em>×</em>' +
       fa("确定性系数", p.hw == null ? 1 : p.hw) + '<em>=</em>' +
