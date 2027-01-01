@@ -26,6 +26,8 @@ import math
 import re
 import sys
 import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -628,9 +630,10 @@ def collect(rules, names, sample_dir=None, verbose=True):
     sess = requests.Session()
     report["mode"] = "google_rss"
     t0 = time.time()
-    # 全段最多 15 分钟：源是外部依赖，宁可本轮少拿几条，也不把日更预算吃光。
-    budget = 900
-    per_req = 3
+    # 全段最多 10 分钟：源是外部依赖，宁可本轮少拿几条，也不把日更预算吃光。
+    # 上一趟跑到 19 分 06 秒才结束、逼近 25 分钟的任务上限，必须给提交与收尾留足余量。
+    budget = 600
+    per_req = 2
 
     # 第一段：10 条主题宽查询。Google News RSS 实测不 429，全部问一遍。
     for label, q in RSS_TOPIC_QUERIES:
@@ -681,12 +684,25 @@ def collect(rules, names, sample_dir=None, verbose=True):
     # 硬塞进来只会占满"无事件族命中"的丢弃日志，还容易用编号误撞词库。
     srcs = load_json(DATA / "news_sources.json", {}) or {}
     srcs = (srcs.get("sources") if isinstance(srcs, dict) else srcs) or []
+    # 官方源彼此独立，4 线程并发拉：串行时 19 个源里只要两三个超时（各 20s×2 次）
+    # 就要多等两三分钟，是上一趟跑满 19 分钟的主因之一。
+    def _fetch_one(src):
+        if time.time() - t0 > budget + 180:
+            return [], "时间预算耗尽"
+        return fetch_source(requests.Session(), src, verbose=verbose)
+
+    _res = {}
+    with ThreadPoolExecutor(max_workers=4) as _ex:
+        _futs = {_ex.submit(_fetch_one, s): s for s in srcs}
+        for _f in as_completed(_futs):
+            _s = _futs[_f]
+            try:
+                _res[id(_s)] = _f.result()
+            except Exception as _e:      # 线程内异常只算该源失败，不许让整轮挂掉
+                _res[id(_s)] = ([], "%s: %s" % (type(_e).__name__, _e))
     status = []
     for src in srcs:
-        if time.time() - t0 > budget + 300:
-            status.append({"jur": src.get("jur"), "mode": src.get("mode"), "err": "时间预算耗尽"})
-            continue
-        got, err_i = fetch_source(sess, src, verbose=verbose)
+        got, err_i = _res.get(id(src), ([], "未取到"))
         keep = []
         win = now_cst()
         for a in got:
@@ -1139,7 +1155,7 @@ def sync_boot(snap):
     return True
 
 
-def main(argv=None):
+def _run(argv=None):
     argv = argv or sys.argv[1:]
     today = now_cst()
     t0 = time.time()
@@ -1228,6 +1244,48 @@ def main(argv=None):
         cty = ",".join(e["countries"]) or "GLOBAL"
         print("  %s %-8s %-3s %+5.1f 分  %s" % (e["day"], e["family"], cty, e["points"], e["gate"]))
     return 0
+
+
+def _log(obj):
+    """运行日志落盘到 data/news_run_log.json。Pages 也发布 data/，
+    出事后直接打开网页上这份文件就能看原因，不用登录 Actions 读日志。"""
+    try:
+        write_json(DATA / "news_run_log.json", obj)
+    except Exception:
+        pass
+
+
+def main(argv=None):
+    argv = list(argv or sys.argv[1:])
+    t0 = time.time()
+    started = now_cst().strftime("%Y-%m-%dT%H:%M:%S%z")
+    _log({"status": "running", "started_at": started})
+    try:
+        rc = _run(argv)
+        _log({"status": "ok", "rc": rc, "started_at": started,
+              "seconds": round(time.time() - t0, 1)})
+        return rc
+    except SystemExit:
+        raise
+    except Exception as e:
+        tb = traceback.format_exc()
+        print("新闻段抛异常，按「沿用上次增量」处理，不让整轮变红：")
+        print(tb)
+        try:
+            prev = load_json(DATA / "news_delta.json", {}) or {}
+            md = prev.setdefault("meta", {})
+            md["stale"] = True
+            md["checked_at"] = now_cst().strftime("%Y-%m-%dT%H:%M:%S%z")
+            md["error"] = "%s: %s" % (type(e).__name__, e)
+            write_json(DATA / "news_delta.json", prev)
+        except Exception:
+            pass
+        _log({"status": "error", "error": "%s: %s" % (type(e).__name__, e),
+              "traceback": tb, "started_at": started,
+              "seconds": round(time.time() - t0, 1)})
+        if "--strict" in argv:
+            raise
+        return 0
 
 
 if __name__ == "__main__":
