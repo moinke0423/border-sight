@@ -4480,16 +4480,6 @@ function renderSearch() {
     '<div class="sr2-ev" style="--ek:' + x[2] + '"><i></i><span>' + x[1] + '</span><b>' + ms[x[0]].n + '</b><u>' + esc(ms[x[0]].unit || "条") + '</u></div>').join("");
 
   const html =
-    '<div class="ent-hero" id="srHero"><div class="eh-k">SEARCH · 检索台</div>' +
-      '<div class="eh-t">三类对象，一条检索框</div>' +
-      '<div class="eh-p">规则 / 国家 / 品类同框检索：规则按名称与法条依据命中，国家可再点进六维拆解，品类带 HTS 与常见认证。</div>' +
-      '<div class="sr2-stats">' + [
-        [String(rl.length), "条规则", nWide + " 个法域"],
-        [String(ns.length), "个国家", "六维评分"],
-        [String(nL3), "个末级品类", "6 大类 / 22 中类"],
-        [String(evN), "条税号级证据", "6 组措施逐条挂官方原文"]
-      ].map((x) => '<div class="sr2-stat"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
-      '</div></div>' +
     '<div class="sr2-grid">' +
       '<div class="sr2-main">' +
         '<div class="card sr2-box"><div class="card-h"><b>检索</b><span>SEARCH</span><span class="sp"></span>' +
@@ -4505,14 +4495,19 @@ function renderSearch() {
             .map((x) => '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join("") + '</div></div>' +
       '</div>' +
       '<div class="sr2-rail">' +
-        '<div class="card"><div class="card-h"><b>检索范围分布</b><span>COVERAGE</span><span class="sp"></span>' +
+        '<div class="card"><div class="card-h"><b>检索范围与规模</b><span>COVERAGE</span><span class="sp"></span>' +
           '<span class="nh">' + nWide + " 个法域</span></div>" +
+          '<div class="sr2-stats sr2-stats-r">' + [
+            [String(rl.length), "条规则", nWide + " 个法域"],
+            [String(ns.length), "个国家", "六维评分"],
+            [String(nL3), "个末级品类", "6 大类 / 22 中类"],
+            [String(evN), "条税号级证据", "6 组措施逐条挂官方原文"]
+          ].map((x) => '<div class="sr2-stat"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
+          '</div>' +
           '<div class="sr2-blk"><div class="sr2-blk-h"><b>规则集中在哪</b><span>TOP 8 JURISDICTIONS</span></div>' +
           jurTop.map((k) => '<div class="sr2-bar"><span>' + esc(jurZh(k)) + '</span><span class="sr2-bar-t"><i style="width:' +
             (jurCnt[k] / maxJ * 100).toFixed(1) + '%"></i></span><b>' + jurCnt[k] + '</b></div>').join("") + '</div>' +
-          '<div class="sr2-blk"><div class="sr2-blk-h"><b>品类分三层</b><span>PRODUCT TREE</span></div>' +
-            '<div class="sr2-lv"><div><b>6</b><span>大类</span></div><div><b>22</b><span>中类</span></div><div><b>' + nL3 + '</b><span>末级</span></div></div></div>' +
-          '<div class="sr2-blk"><div class="sr2-blk-h"><b>税号级证据 ' + evN + ' 条</b><span>LINE-LEVEL</span></div>' +
+          '<div class="sr2-blk"><div class="sr2-blk-h"><b>税号级证据构成</b><span>LINE-LEVEL</span></div>' +
             evRows + '</div>' +
           '<div class="sr2-blk"><div class="sr2-blk-h"><b>证据落在这些市场</b><span>MARKETS · ' + mkList.length + '</span></div>' +
             '<div class="sr2-mk">' + mkChips + '</div>' +

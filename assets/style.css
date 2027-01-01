@@ -4397,18 +4397,17 @@ html, body { background-attachment: scroll; }
 /* v5.171h 分维表行高拉开，与左侧曲线卡等高 */
 #v-time .tm-grid-b > .card + .card .tb td { padding-top: 15px; padding-bottom: 15px; }
 /* ═══════════ v5.172 检索页：初始态示例化 + 与全站同源的页首与右栏 ═══════════ */
-#v-search .sr2-hero { grid-template-columns: minmax(0, 1fr) 330px; column-gap: 18px; padding: 18px 20px 16px; }
-#v-search .sr2-hero .eh-k, #v-search .sr2-hero .eh-t, #v-search .sr2-hero .eh-p { grid-column: 1; }
-#v-search .sr2-hero .eh-t { font-size: 22px; letter-spacing: .5px; }
-#v-search .sr2-hero .eh-p { margin-bottom: 0; max-width: 620px; }
-#v-search .sr2-stats { grid-column: 2; grid-row: 1 / 4; align-self: center; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* v5.187 页首大卡整块删除，四项规模数字下移到右栏卡片顶部 */
+#v-search .sr2-stats-r { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin: 1px 0 11px; }
+#v-search .sr2-stats-r .sr2-stat { padding: 7px 10px 8px; }
+#v-search .sr2-stats-r .sr2-stat b { font-size: 20px; }
 .sr2-stat { padding: 9px 11px 10px; border-radius: 12px; border: 1px solid rgba(140, 243, 220, .14);
   background-image: linear-gradient(168deg, rgba(9, 34, 33, .82), rgba(6, 18, 20, .72)); display: flex; flex-direction: column; gap: 1px; }
 .sr2-stat b { font-family: var(--mono); font-size: 23px; line-height: 1.1; color: #9FF7E4; letter-spacing: -.4px; }
 .sr2-stat span { font-size: 10.5px; color: #CDEDE6; }
 .sr2-stat u { font-size: 9.5px; color: rgba(150, 190, 183, .72); text-decoration: none; }
 
-#v-search .sr2-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; align-items: start; }
+#v-search .sr2-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 12px; margin-top: 0; align-items: start; }
 #v-search .sr2-main .sr2-box { padding-bottom: 12px; }
 
 /* 检索框：页面的主角 */
@@ -4519,8 +4518,6 @@ html, body { background-attachment: scroll; }
   #v-search .sr2-rail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 }
 @media (max-width: 980px) {
-  #v-search .sr2-hero { grid-template-columns: minmax(0, 1fr); }
-  #v-search .sr2-stats { grid-column: 1; grid-row: auto; margin-top: 11px; }
   #v-search .sr2-exs { grid-template-columns: minmax(0, 1fr); }
   #v-search .sr2-rail { grid-template-columns: minmax(0, 1fr); }
   #v-search .sr2-keys { display: none; }
