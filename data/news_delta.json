@@ -1,7 +1,7 @@
 {
  "meta": {
   "day": "2027.01.01",
-  "generated_at": "2027-01-01T09:50:13+0800",
+  "generated_at": "2027-01-01T10:54:32+0800",
   "mode": "google_rss",
   "rules_version": "1.0",
   "scoring": {
@@ -28,29 +28,29 @@
    }
   },
   "queries_ok": 76,
-  "queries_fail": 8,
+  "queries_fail": 7,
   "stale": false,
   "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"
  },
  "stats": {
-  "raw": 3130,
-  "kept": 11,
-  "dropped": 3115,
-  "clusters": 11,
-  "verified": 113,
-  "observe": 8,
+  "raw": 3137,
+  "kept": 1,
+  "dropped": 3132,
+  "clusters": 1,
+  "verified": 114,
+  "observe": 0,
   "countries": 191,
-  "new_verified": 3
+  "new_verified": 1
  },
  "by_country": {
-  "英国": {
-   "D1": 9.5,
+  "土耳其": {
+   "D1": 11.0,
    "D2": 12.0,
    "D3": 2.1,
    "D4": 5.64
   },
-  "印度": {
-   "D1": 12.0,
+  "乌克兰": {
+   "D1": 11.0,
    "D2": 12.0,
    "D3": 2.1,
    "D4": 5.64
@@ -59,6 +59,12 @@
    "D1": 12.0,
    "D2": 12.0,
    "D3": 5.0,
+   "D4": 5.64
+  },
+  "印度": {
+   "D1": 12.0,
+   "D2": 12.0,
+   "D3": 2.1,
    "D4": 5.64
   },
   "缅甸": {
@@ -111,12 +117,6 @@
   },
   "老挝": {
    "D1": 12.0,
-   "D2": 12.0,
-   "D3": 2.1,
-   "D4": 5.64
-  },
-  "土耳其": {
-   "D1": 9.5,
    "D2": 12.0,
    "D3": 2.1,
    "D4": 5.64
@@ -328,6 +328,12 @@
   },
   "荷兰": {
    "D1": 12.0,
+   "D2": 12.0,
+   "D3": 2.1,
+   "D4": 5.64
+  },
+  "英国": {
+   "D1": 11.0,
    "D2": 12.0,
    "D3": 2.1,
    "D4": 5.64
@@ -1148,12 +1154,6 @@
    "D3": 2.1,
    "D4": 5.64
   },
-  "乌克兰": {
-   "D1": 9.5,
-   "D2": 12.0,
-   "D3": 2.1,
-   "D4": 5.64
-  },
   "瓦努阿图": {
    "D1": 12.0,
    "D2": 12.0,
@@ -1192,88 +1192,88 @@
   }
  },
  "today_by_country": {
-  "英国": {
-   "D1": -3.8,
+  "土耳其": {
+   "D1": -2.3,
    "D2": 4.13
   },
-  "印度": {
-   "D1": -1.0,
+  "乌克兰": {
+   "D1": -2.3,
    "D2": 4.13
   },
   "中国": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 5.0
   },
+  "印度": {
+   "D1": 0.5,
+   "D2": 4.13
+  },
   "缅甸": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "俄罗斯": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "越南": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "巴基斯坦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "阿根廷": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "尼日利亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "孟加拉国": {
-   "D1": 3.2,
+   "D1": 4.7,
    "D2": 4.13
   },
   "墨西哥": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "老挝": {
-   "D1": -0.3,
-   "D2": 4.13
-  },
-  "土耳其": {
-   "D1": -3.8,
+   "D1": 1.2,
    "D2": 4.13
   },
   "柬埔寨": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "斯里兰卡": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "埃及": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "厄瓜多尔": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "哥伦比亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "印度尼西亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "肯尼亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "南非": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "美国": {
@@ -1281,679 +1281,679 @@
    "D2": 5.0
   },
   "加纳": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "秘鲁": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "巴西": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "哈萨克斯坦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "泰国": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "摩洛哥": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "以色列": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "沙特阿拉伯": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "阿联酋": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "卡塔尔": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "智利": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "匈牙利": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "马来西亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "韩国": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "罗马尼亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "意大利": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "乌拉圭": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "波兰": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "希腊": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "日本": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "捷克": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "西班牙": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "葡萄牙": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "比利时": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "德国": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "荷兰": {
-   "D1": -0.3,
+   "D1": 1.2,
+   "D2": 4.13
+  },
+  "英国": {
+   "D1": -2.3,
    "D2": 4.13
   },
   "奥地利": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "加拿大": {
-   "D1": -0.3,
+   "D1": 4.7,
    "D2": 4.13
   },
   "爱尔兰": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "法国": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "澳大利亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "瑞典": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "芬兰": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "瑞士": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "新加坡": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "丹麦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "新西兰": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "挪威": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "中国香港": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "乌兹别克斯坦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "蒙古": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "尼泊尔": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "文莱": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "约旦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "阿曼": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "巴林": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "伊拉克": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "塞尔维亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "保加利亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "克罗地亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "立陶宛": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "爱沙尼亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "斯洛文尼亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "埃塞俄比亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "坦桑尼亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "安哥拉": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "科特迪瓦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "危地马拉": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "多米尼加": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "阿富汗": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "阿尔巴尼亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "阿尔及利亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "安道尔": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "亚美尼亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "阿塞拜疆": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "巴哈马": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "巴巴多斯": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "白俄罗斯": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "伯利兹": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "贝宁": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "不丹": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "玻利维亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "波黑": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "博茨瓦纳": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "布基纳法索": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "布隆迪": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "佛得角": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "喀麦隆": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "中非": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "乍得": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "刚果(布)": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "刚果(金)": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "哥斯达黎加": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "古巴": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 5.0
   },
   "吉布提": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "多米尼克": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "萨尔瓦多": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "赤道几内亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "厄立特里亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "斐济": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "加蓬": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "冈比亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "格鲁吉亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "格林纳达": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "几内亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "几内亚比绍": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "圭亚那": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "海地": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "洪都拉斯": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "冰岛": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "伊朗": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "牙买加": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "基里巴斯": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "科索沃": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "科威特": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "吉尔吉斯斯坦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "拉脱维亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "黎巴嫩": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "莱索托": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "利比里亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "利比亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "列支敦士登": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "卢森堡": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "马达加斯加": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "马拉维": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "马尔代夫": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "马里": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "马耳他": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "毛里塔尼亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "毛里求斯": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "密克罗尼西亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "摩尔多瓦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "摩纳哥": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "黑山": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "莫桑比克": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "纳米比亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "瑙鲁": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "尼加拉瓜": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "尼日尔": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "朝鲜": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "北马其顿": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "帕劳": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "巴勒斯坦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "巴拿马": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "巴布亚新几内亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "巴拉圭": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "卢旺达": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "圣基茨和尼维斯": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "圣卢西亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "圣文森特": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "萨摩亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "圣马力诺": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "圣多美和普林西比": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "塞内加尔": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "塞舌尔": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "塞拉利昂": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "斯洛伐克": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "所罗门群岛": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "索马里": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "南苏丹": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "苏丹": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "苏里南": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "叙利亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "塔吉克斯坦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "东帝汶": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "多哥": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "汤加": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "特立尼达和多巴哥": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "突尼斯": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "土库曼斯坦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "图瓦卢": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "乌干达": {
-   "D1": -0.3,
-   "D2": 4.13
-  },
-  "乌克兰": {
-   "D1": -3.8,
+   "D1": 1.2,
    "D2": 4.13
   },
   "瓦努阿图": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "梵蒂冈": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "委内瑞拉": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "也门": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "赞比亚": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   },
   "津巴布韦": {
-   "D1": -0.3,
+   "D1": 1.2,
    "D2": 4.13
   }
  },
@@ -2072,7 +2072,7 @@
      "D1": -1.5
     },
     "美国": {
-     "D1": -1.25
+     "D1": -1.0
     },
     "加纳": {
      "D1": -1.5
@@ -2587,6 +2587,633 @@
    "capped": true
   },
   {
+   "day": "2027.01.01",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "regime",
+   "points": 5.0,
+   "decay": 1.0,
+   "weight": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "gate": "2 源交叉（1 国）",
+   "verified": true,
+   "n_domains": 2,
+   "n_countries": 1,
+   "domains": [
+    "detroit free press",
+    "firstpost"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "CAN"
+   ],
+   "title": "'Wrong direction': Industry, Democrats slam Trump Canada tariff hike",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPV2lRVVBQbHlVSVdPa3p1VGI3T0tDeUs1V1A5UmZJVWhaWU1qck5rQnlkQnh6S2lxUUdqSTUtS0d2ZFN2NG5mTnJTbGI5WjZNak5Cc21jTzA3YTdFUUdsVGhMZU4tX25MNEJSR3lieHIxT091cFI0VnR1dThBSm0wSXAtblpORWZpdUFRNGRNb3hPUldwdVFiRGx6eVlvakFlUjRpSTVsM1Z0ZTlUcGlVY0VPRm45Tmt0Ni1FaUYzWDZ0YmJG?oc=5",
+   "domain": "detroit free press",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "'Wrong direction': Industry, Democrats slam Trump Canada tariff hike",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPV2lRVVBQbHlVSVdPa3p1VGI3T0tDeUs1V1A5UmZJVWhaWU1qck5rQnlkQnh6S2lxUUdqSTUtS0d2ZFN2NG5mTnJTbGI5WjZNak5Cc21jTzA3YTdFUUdsVGhMZU4tX25MNEJSR3lieHIxT091cFI0VnR1dThBSm0wSXAtblpORWZpdUFRNGRNb3hPUldwdVFiRGx6eVlvakFlUjRpSTVsM1Z0ZTlUcGlVY0VPRm45Tmt0Ni1FaUYzWDZ0YmJG?oc=5",
+     "domain": "detroit free press"
+    }
+   ],
+   "tags": [
+    "加征关税与附加税",
+    "D1"
+   ],
+   "kw": [
+    "tariff hike"
+   ],
+   "note": "",
+   "first_seen": "2027.01.01",
+   "credit": {
+    "加拿大": {
+     "D1": 5.0
+    },
+    "中国": {
+     "D1": 1.5
+    },
+    "印度": {
+     "D1": 1.5
+    },
+    "缅甸": {
+     "D1": 1.5
+    },
+    "俄罗斯": {
+     "D1": 1.5
+    },
+    "越南": {
+     "D1": 1.5
+    },
+    "巴基斯坦": {
+     "D1": 1.5
+    },
+    "阿根廷": {
+     "D1": 1.5
+    },
+    "尼日利亚": {
+     "D1": 1.5
+    },
+    "孟加拉国": {
+     "D1": 1.5
+    },
+    "墨西哥": {
+     "D1": 1.5
+    },
+    "老挝": {
+     "D1": 1.5
+    },
+    "土耳其": {
+     "D1": 1.5
+    },
+    "柬埔寨": {
+     "D1": 1.5
+    },
+    "斯里兰卡": {
+     "D1": 1.5
+    },
+    "埃及": {
+     "D1": 1.5
+    },
+    "厄瓜多尔": {
+     "D1": 1.5
+    },
+    "哥伦比亚": {
+     "D1": 1.5
+    },
+    "印度尼西亚": {
+     "D1": 1.5
+    },
+    "肯尼亚": {
+     "D1": 1.5
+    },
+    "南非": {
+     "D1": 1.5
+    },
+    "美国": {
+     "D1": 1.0
+    },
+    "加纳": {
+     "D1": 1.5
+    },
+    "秘鲁": {
+     "D1": 1.5
+    },
+    "巴西": {
+     "D1": 1.5
+    },
+    "哈萨克斯坦": {
+     "D1": 1.5
+    },
+    "泰国": {
+     "D1": 1.5
+    },
+    "摩洛哥": {
+     "D1": 1.5
+    },
+    "以色列": {
+     "D1": 1.5
+    },
+    "沙特阿拉伯": {
+     "D1": 1.5
+    },
+    "阿联酋": {
+     "D1": 1.5
+    },
+    "卡塔尔": {
+     "D1": 1.5
+    },
+    "智利": {
+     "D1": 1.5
+    },
+    "匈牙利": {
+     "D1": 1.5
+    },
+    "马来西亚": {
+     "D1": 1.5
+    },
+    "韩国": {
+     "D1": 1.5
+    },
+    "罗马尼亚": {
+     "D1": 1.5
+    },
+    "意大利": {
+     "D1": 1.5
+    },
+    "乌拉圭": {
+     "D1": 1.5
+    },
+    "波兰": {
+     "D1": 1.5
+    },
+    "希腊": {
+     "D1": 1.5
+    },
+    "日本": {
+     "D1": 1.5
+    },
+    "捷克": {
+     "D1": 1.5
+    },
+    "西班牙": {
+     "D1": 1.5
+    },
+    "葡萄牙": {
+     "D1": 1.5
+    },
+    "比利时": {
+     "D1": 1.5
+    },
+    "德国": {
+     "D1": 1.5
+    },
+    "荷兰": {
+     "D1": 1.5
+    },
+    "英国": {
+     "D1": 1.5
+    },
+    "奥地利": {
+     "D1": 1.5
+    },
+    "爱尔兰": {
+     "D1": 1.5
+    },
+    "法国": {
+     "D1": 1.5
+    },
+    "澳大利亚": {
+     "D1": 1.5
+    },
+    "瑞典": {
+     "D1": 1.5
+    },
+    "芬兰": {
+     "D1": 1.5
+    },
+    "瑞士": {
+     "D1": 1.5
+    },
+    "新加坡": {
+     "D1": 1.5
+    },
+    "丹麦": {
+     "D1": 1.5
+    },
+    "新西兰": {
+     "D1": 1.5
+    },
+    "挪威": {
+     "D1": 1.5
+    },
+    "中国香港": {
+     "D1": 1.5
+    },
+    "乌兹别克斯坦": {
+     "D1": 1.5
+    },
+    "蒙古": {
+     "D1": 1.5
+    },
+    "尼泊尔": {
+     "D1": 1.5
+    },
+    "文莱": {
+     "D1": 1.5
+    },
+    "约旦": {
+     "D1": 1.5
+    },
+    "阿曼": {
+     "D1": 1.5
+    },
+    "巴林": {
+     "D1": 1.5
+    },
+    "伊拉克": {
+     "D1": 1.5
+    },
+    "塞尔维亚": {
+     "D1": 1.5
+    },
+    "保加利亚": {
+     "D1": 1.5
+    },
+    "克罗地亚": {
+     "D1": 1.5
+    },
+    "立陶宛": {
+     "D1": 1.5
+    },
+    "爱沙尼亚": {
+     "D1": 1.5
+    },
+    "斯洛文尼亚": {
+     "D1": 1.5
+    },
+    "埃塞俄比亚": {
+     "D1": 1.5
+    },
+    "坦桑尼亚": {
+     "D1": 1.5
+    },
+    "安哥拉": {
+     "D1": 1.5
+    },
+    "科特迪瓦": {
+     "D1": 1.5
+    },
+    "危地马拉": {
+     "D1": 1.5
+    },
+    "多米尼加": {
+     "D1": 1.5
+    },
+    "阿富汗": {
+     "D1": 1.5
+    },
+    "阿尔巴尼亚": {
+     "D1": 1.5
+    },
+    "阿尔及利亚": {
+     "D1": 1.5
+    },
+    "安道尔": {
+     "D1": 1.5
+    },
+    "亚美尼亚": {
+     "D1": 1.5
+    },
+    "阿塞拜疆": {
+     "D1": 1.5
+    },
+    "巴哈马": {
+     "D1": 1.5
+    },
+    "巴巴多斯": {
+     "D1": 1.5
+    },
+    "白俄罗斯": {
+     "D1": 1.5
+    },
+    "伯利兹": {
+     "D1": 1.5
+    },
+    "贝宁": {
+     "D1": 1.5
+    },
+    "不丹": {
+     "D1": 1.5
+    },
+    "玻利维亚": {
+     "D1": 1.5
+    },
+    "波黑": {
+     "D1": 1.5
+    },
+    "博茨瓦纳": {
+     "D1": 1.5
+    },
+    "布基纳法索": {
+     "D1": 1.5
+    },
+    "布隆迪": {
+     "D1": 1.5
+    },
+    "佛得角": {
+     "D1": 1.5
+    },
+    "喀麦隆": {
+     "D1": 1.5
+    },
+    "中非": {
+     "D1": 1.5
+    },
+    "乍得": {
+     "D1": 1.5
+    },
+    "刚果(布)": {
+     "D1": 1.5
+    },
+    "刚果(金)": {
+     "D1": 1.5
+    },
+    "哥斯达黎加": {
+     "D1": 1.5
+    },
+    "古巴": {
+     "D1": 1.5
+    },
+    "吉布提": {
+     "D1": 1.5
+    },
+    "多米尼克": {
+     "D1": 1.5
+    },
+    "萨尔瓦多": {
+     "D1": 1.5
+    },
+    "赤道几内亚": {
+     "D1": 1.5
+    },
+    "厄立特里亚": {
+     "D1": 1.5
+    },
+    "斐济": {
+     "D1": 1.5
+    },
+    "加蓬": {
+     "D1": 1.5
+    },
+    "冈比亚": {
+     "D1": 1.5
+    },
+    "格鲁吉亚": {
+     "D1": 1.5
+    },
+    "格林纳达": {
+     "D1": 1.5
+    },
+    "几内亚": {
+     "D1": 1.5
+    },
+    "几内亚比绍": {
+     "D1": 1.5
+    },
+    "圭亚那": {
+     "D1": 1.5
+    },
+    "海地": {
+     "D1": 1.5
+    },
+    "洪都拉斯": {
+     "D1": 1.5
+    },
+    "冰岛": {
+     "D1": 1.5
+    },
+    "伊朗": {
+     "D1": 1.5
+    },
+    "牙买加": {
+     "D1": 1.5
+    },
+    "基里巴斯": {
+     "D1": 1.5
+    },
+    "科索沃": {
+     "D1": 1.5
+    },
+    "科威特": {
+     "D1": 1.5
+    },
+    "吉尔吉斯斯坦": {
+     "D1": 1.5
+    },
+    "拉脱维亚": {
+     "D1": 1.5
+    },
+    "黎巴嫩": {
+     "D1": 1.5
+    },
+    "莱索托": {
+     "D1": 1.5
+    },
+    "利比里亚": {
+     "D1": 1.5
+    },
+    "利比亚": {
+     "D1": 1.5
+    },
+    "列支敦士登": {
+     "D1": 1.5
+    },
+    "卢森堡": {
+     "D1": 1.5
+    },
+    "马达加斯加": {
+     "D1": 1.5
+    },
+    "马拉维": {
+     "D1": 1.5
+    },
+    "马尔代夫": {
+     "D1": 1.5
+    },
+    "马里": {
+     "D1": 1.5
+    },
+    "马耳他": {
+     "D1": 1.5
+    },
+    "毛里塔尼亚": {
+     "D1": 1.5
+    },
+    "毛里求斯": {
+     "D1": 1.5
+    },
+    "密克罗尼西亚": {
+     "D1": 1.5
+    },
+    "摩尔多瓦": {
+     "D1": 1.5
+    },
+    "摩纳哥": {
+     "D1": 1.5
+    },
+    "黑山": {
+     "D1": 1.5
+    },
+    "莫桑比克": {
+     "D1": 1.5
+    },
+    "纳米比亚": {
+     "D1": 1.5
+    },
+    "瑙鲁": {
+     "D1": 1.5
+    },
+    "尼加拉瓜": {
+     "D1": 1.5
+    },
+    "尼日尔": {
+     "D1": 1.5
+    },
+    "朝鲜": {
+     "D1": 1.5
+    },
+    "北马其顿": {
+     "D1": 1.5
+    },
+    "帕劳": {
+     "D1": 1.5
+    },
+    "巴勒斯坦": {
+     "D1": 1.5
+    },
+    "巴拿马": {
+     "D1": 1.5
+    },
+    "巴布亚新几内亚": {
+     "D1": 1.5
+    },
+    "巴拉圭": {
+     "D1": 1.5
+    },
+    "卢旺达": {
+     "D1": 1.5
+    },
+    "圣基茨和尼维斯": {
+     "D1": 1.5
+    },
+    "圣卢西亚": {
+     "D1": 1.5
+    },
+    "圣文森特": {
+     "D1": 1.5
+    },
+    "萨摩亚": {
+     "D1": 1.5
+    },
+    "圣马力诺": {
+     "D1": 1.5
+    },
+    "圣多美和普林西比": {
+     "D1": 1.5
+    },
+    "塞内加尔": {
+     "D1": 1.5
+    },
+    "塞舌尔": {
+     "D1": 1.5
+    },
+    "塞拉利昂": {
+     "D1": 1.5
+    },
+    "斯洛伐克": {
+     "D1": 1.5
+    },
+    "所罗门群岛": {
+     "D1": 1.5
+    },
+    "索马里": {
+     "D1": 1.5
+    },
+    "南苏丹": {
+     "D1": 1.5
+    },
+    "苏丹": {
+     "D1": 1.5
+    },
+    "苏里南": {
+     "D1": 1.5
+    },
+    "叙利亚": {
+     "D1": 1.5
+    },
+    "塔吉克斯坦": {
+     "D1": 1.5
+    },
+    "东帝汶": {
+     "D1": 1.5
+    },
+    "多哥": {
+     "D1": 1.5
+    },
+    "汤加": {
+     "D1": 1.5
+    },
+    "特立尼达和多巴哥": {
+     "D1": 1.5
+    },
+    "突尼斯": {
+     "D1": 1.5
+    },
+    "土库曼斯坦": {
+     "D1": 1.5
+    },
+    "图瓦卢": {
+     "D1": 1.5
+    },
+    "乌干达": {
+     "D1": 1.5
+    },
+    "乌克兰": {
+     "D1": 1.5
+    },
+    "瓦努阿图": {
+     "D1": 1.5
+    },
+    "梵蒂冈": {
+     "D1": 1.5
+    },
+    "委内瑞拉": {
+     "D1": 1.5
+    },
+    "也门": {
+     "D1": 1.5
+    },
+    "赞比亚": {
+     "D1": 1.5
+    },
+    "津巴布韦": {
+     "D1": 1.5
+    }
+   },
+   "credit_day": "2027.01.01",
+   "credit_decay": 1.0,
+   "capped": true
+  },
+  {
    "day": "2026.12.31",
    "family": "D1-02",
    "family_name": "关税豁免/排除/下调",
@@ -2700,7 +3327,7 @@
      "D1": -1.5
     },
     "美国": {
-     "D1": -1.25
+     "D1": -1.0
     },
     "加纳": {
      "D1": -1.5
@@ -3267,7 +3894,7 @@
      "D1": 4.0
     },
     "美国": {
-     "D1": 3.3333
+     "D1": 2.6667
     },
     "中国": {
      "D1": 1.2
@@ -20466,7 +21093,7 @@
      "D1": 5.0
     },
     "美国": {
-     "D1": 4.1667
+     "D1": 3.3333
     },
     "中国": {
      "D1": 1.5
@@ -32307,390 +32934,7 @@
    "capped": false
   }
  ],
- "observe": [
-  {
-   "day": "2027.01.01",
-   "family": "D1-04",
-   "family_name": "出口禁令",
-   "dim": "D1",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 0.5,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "energynow"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "USA"
-   ],
-   "title": "AMERICAN ENERGY SNAPSHOT: A Diesel Export Ban Would Wreak Havoc at Home and Abroad. Here’s Why.",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORTd2YnRVRXFqUU1KdVZkd2xFbmYyNDl6aHJtX0pzQV9sb0t3amVNYTRVUkpWckdjZ1NFdVZWcC1YRnlpMU92a2tYeE5sYWJxSlVDemVpbWFHYVAtX3FmQzlrVWRja0U4aDNTcWF5eW96OHU2S1loTElPcldhOG1iU1d4aDhYNDYyTVpJZlA4Z1QyTjdnRzJzaWx5LWJnQ1c4dTU5Wld3OFNXV1cwMjZrdktTd0V6aE56bjNRdWtYUQ?oc=5",
-   "domain": "energynow",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "AMERICAN ENERGY SNAPSHOT: A Diesel Export Ban Would Wreak Havoc at Home and Abroad. Here’s Why.",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORTd2YnRVRXFqUU1KdVZkd2xFbmYyNDl6aHJtX0pzQV9sb0t3amVNYTRVUkpWckdjZ1NFdVZWcC1YRnlpMU92a2tYeE5sYWJxSlVDemVpbWFHYVAtX3FmQzlrVWRja0U4aDNTcWF5eW96OHU2S1loTElPcldhOG1iU1d4aDhYNDYyTVpJZlA4Z1QyTjdnRzJzaWx5LWJnQ1c4dTU5Wld3OFNXV1cwMjZrdktTd0V6aE56bjNRdWtYUQ?oc=5",
-     "domain": "energynow"
-    }
-   ],
-   "tags": [
-    "出口禁令",
-    "D1"
-   ],
-   "kw": [
-    "export ban"
-   ],
-   "note": "假设语气:would"
-  },
-  {
-   "day": "2027.01.01",
-   "family": "D1-04",
-   "family_name": "出口禁令",
-   "dim": "D1",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "digg"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "CHN",
-    "USA"
-   ],
-   "title": "Reuters: China weighs rare earth export ban over US chip legislation",
-   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE80UjBEYk0tS3g3cl9pZ094YlFpU3dEaWNrSGhPQ095dXdNSF9OX2tSRGtJZm5PdC1KdE1pdTY5RUVDQQ?oc=5",
-   "domain": "digg",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Reuters: China weighs rare earth export ban over US chip legislation",
-     "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE80UjBEYk0tS3g3cl9pZ094YlFpU3dEaWNrSGhPQ095dXdNSF9OX2tSRGtJZm5PdC1KdE1pdTY5RUVDQQ?oc=5",
-     "domain": "digg"
-    }
-   ],
-   "tags": [
-    "出口禁令",
-    "D1"
-   ],
-   "kw": [
-    "export ban"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2027.01.01",
-   "family": "D3-07",
-   "family_name": "关键矿产出口管制",
-   "dim": "D3",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "digg"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "CHN",
-    "USA"
-   ],
-   "title": "Reuters: China weighs rare earth export ban over US chip legislation",
-   "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE80UjBEYk0tS3g3cl9pZ094YlFpU3dEaWNrSGhPQ095dXdNSF9OX2tSRGtJZm5PdC1KdE1pdTY5RUVDQQ?oc=5",
-   "domain": "digg",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Reuters: China weighs rare earth export ban over US chip legislation",
-     "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE80UjBEYk0tS3g3cl9pZ094YlFpU3dEaWNrSGhPQ095dXdNSF9OX2tSRGtJZm5PdC1KdE1pdTY5RUVDQQ?oc=5",
-     "domain": "digg"
-    }
-   ],
-   "tags": [
-    "关键矿产出口管制",
-    "D3"
-   ],
-   "kw": [
-    "rare earth"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2027.01.01",
-   "family": "D2-01",
-   "family_name": "武装冲突爆发与升级",
-   "dim": "D2",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "아시아경제"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "CHN",
-    "CUB",
-    "USA"
-   ],
-   "title": "'China Containment' Behind U.S. Airstrikes on Cuba... Next Front: Rare Earths and Semiconductors [Weekend Money]",
-   "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBjUDFyYndjNXByWHlkcTkzWXo4Q21zdE9kbHlNTnIwVm0ydG9HTTJUTXBSUmt5LWF2SE5XeWZtR3FhUlQ5d041cXEtSlZ1SlY3NnNWMG1JVVlVSmwtMldhb25ZSHlxZjZtUTVCWG1pNk04UQ?oc=5",
-   "domain": "아시아경제",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "'China Containment' Behind U.S. Airstrikes on Cuba... Next Front: Rare Earths and Semiconductors [Weekend Money]",
-     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBjUDFyYndjNXByWHlkcTkzWXo4Q21zdE9kbHlNTnIwVm0ydG9HTTJUTXBSUmt5LWF2SE5XeWZtR3FhUlQ5d041cXEtSlZ1SlY3NnNWMG1JVVlVSmwtMldhb25ZSHlxZjZtUTVCWG1pNk04UQ?oc=5",
-     "domain": "아시아경제"
-    }
-   ],
-   "tags": [
-    "武装冲突爆发与升级",
-    "D2"
-   ],
-   "kw": [
-    "airstrike"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.31",
-   "family": "D1-04",
-   "family_name": "出口禁令",
-   "dim": "D1",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "dosya haber"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "CHN",
-    "USA"
-   ],
-   "title": "U.S. AI Chip Export Ban to China Set to Become Law Without Trump",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOelhfcTZmeVNQR1hwcy1hU1ZELTZ4anZ6YzE4M3R2bmxMNUVqZE1ZZzRTcFlMVlFxMEhvYlRiSWdwUHUxbGFEQU9aTE5lRDNTQy1XMmNpWWY2VldsalBoN3dMQnRMWDhSUGRhNTFzRzQtQTcxQ1p6c0NMd2NpRWFHYzVqTzM5b0FxdXF0dGdIQ0pVcFpPdktFNEhTQ29uZGc0OTNLU1drTlFkdw?oc=5",
-   "domain": "dosya haber",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "U.S. AI Chip Export Ban to China Set to Become Law Without Trump",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOelhfcTZmeVNQR1hwcy1hU1ZELTZ4anZ6YzE4M3R2bmxMNUVqZE1ZZzRTcFlMVlFxMEhvYlRiSWdwUHUxbGFEQU9aTE5lRDNTQy1XMmNpWWY2VldsalBoN3dMQnRMWDhSUGRhNTFzRzQtQTcxQ1p6c0NMd2NpRWFHYzVqTzM5b0FxdXF0dGdIQ0pVcFpPdktFNEhTQ29uZGc0OTNLU1drTlFkdw?oc=5",
-     "domain": "dosya haber"
-    }
-   ],
-   "tags": [
-    "出口禁令",
-    "D1"
-   ],
-   "kw": [
-    "export ban"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.31",
-   "family": "D1-03",
-   "family_name": "进口禁令与配额",
-   "dim": "D1",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "breakingthenews"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "CHN",
-    "USA"
-   ],
-   "title": "China: US is harming its citizens with car import ban",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOWUJWbXhIbWpNWUlTSElMajZnZ1poaGVmTkQzbjhfY19TaXh2YUtUWlA3dUR3VTFTa1p1eXRDUUtNZmppZUh3b2JTQ0JNR1ZiZEl3QXIwbWhSRU50N21jS1QwSGREWkxHdU4tbTJ6aHg2UjRRcmZNNTdBcklQbnlQOV9LOFdxTF9BdlpFUDJ6WTFfQzdHQkc4MWpSWnVyVVk?oc=5",
-   "domain": "breakingthenews",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "China: US is harming its citizens with car import ban",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOWUJWbXhIbWpNWUlTSElMajZnZ1poaGVmTkQzbjhfY19TaXh2YUtUWlA3dUR3VTFTa1p1eXRDUUtNZmppZUh3b2JTQ0JNR1ZiZEl3QXIwbWhSRU50N21jS1QwSGREWkxHdU4tbTJ6aHg2UjRRcmZNNTdBcklQbnlQOV9LOFdxTF9BdlpFUDJ6WTFfQzdHQkc4MWpSWnVyVVk?oc=5",
-     "domain": "breakingthenews"
-    }
-   ],
-   "tags": [
-    "进口禁令与配额",
-    "D1"
-   ],
-   "kw": [
-    "import ban"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.31",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "reda kohen"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "FRA"
-   ],
-   "title": "French Customer Won't Pay Because of Sanctions or Its Bank's Compliance Checks: Contest the Refusal and Recover Your Invoice",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVGI3SURYNWRxZzM5X2xKMlo4cWJDUXJfZnhBR0xJNnBONVNxaEZXS0Y4V1dwNG5zcXdPQS1KSUJwYTJLYUg1d09pNkE2bnJEd3g5QXNRcHpqNUNRUk9MWVd5Uk9kYlpvaldfQXdCQXFOZzhmTEFYLW5pZm1vcGpkVE8zbS1nRklOcFR1aGEzU2NHN3ZoRmdTVHY4RVNHMldKeDZJOTZTY3NpTUM4cDJ6aE1ScmQ2WWJ3bzZ4ZWZoTUdwbmtPeXlR?oc=5",
-   "domain": "reda kohen",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "French Customer Won't Pay Because of Sanctions or Its Bank's Compliance Checks: Contest the Refusal and Recover Your Inv",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVGI3SURYNWRxZzM5X2xKMlo4cWJDUXJfZnhBR0xJNnBONVNxaEZXS0Y4V1dwNG5zcXdPQS1KSUJwYTJLYUg1d09pNkE2bnJEd3g5QXNRcHpqNUNRUk9MWVd5Uk9kYlpvaldfQXdCQXFOZzhmTEFYLW5pZm1vcGpkVE8zbS1nRklOcFR1aGEzU2NHN3ZoRmdTVHY4RVNHMldKeDZJOTZTY3NpTUM4cDJ6aE1ScmQ2WWJ3bzZ4ZWZoTUdwbmtPeXlR?oc=5",
-     "domain": "reda kohen"
-    }
-   ],
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.31",
-   "family": "D3-07",
-   "family_name": "关键矿产出口管制",
-   "dim": "D3",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "regime",
-   "points": 4.0,
-   "decay": 1.0,
-   "weight": 0.8,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "同事件冷却（1 天内已计过）",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "cnbc tv18"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "CHN"
-   ],
-   "title": "China weighs rare earth export curbs in response to Trump's AI chip restrictions",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZUQ3U2JvVVlQNW5KVWM1RDd5N21rZmNfSS15NkFUdDR0VE9IVWZ2MTJ2ZzdkeTlwdEdYWC1rVnBCemcxS205V0VMRTlxSUVodlh2TmpzV1E4cFdCbDBJODRwMHl5Z0VsSTlLb3JOWVRUOFpKVmMwdlV6Qll1TU9FdTBLMlhWZzJzT0JkRUFjNjREX3lfLXU3anZpQzlEZnhoTWRTd1JiQld0YlZPNXNldksxd3dJY1ZqeUZqVlhjVdIBxAFBVV95cUxQWlJQd2F6b0hLQmtnOXlSV1E3SW1vYzhSYkVMRDlpakNoeE8xOTVzZVduQmRuSm16NTM4b3VULW5hX2xCM3d4b2tMMVpJeTRjajQyMzdIZml5ejREY2YwMV9IQllkeXFlMk9tM3NyRXJJQk53RzZCYUt5MWxTRzFDN25udjhSWmRzUkNDbExLVFB1YnBudVd3bk00TGR1cXZGVmVpOFNTbE1oZTRUUW1HVmg3dDRudFg1WFRDQkYtbFlfQnow?oc=5",
-   "domain": "cnbc tv18",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "China weighs rare earth export curbs in response to Trump's AI chip restrictions",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZUQ3U2JvVVlQNW5KVWM1RDd5N21rZmNfSS15NkFUdDR0VE9IVWZ2MTJ2ZzdkeTlwdEdYWC1rVnBCemcxS205V0VMRTlxSUVodlh2TmpzV1E4cFdCbDBJODRwMHl5Z0VsSTlLb3JOWVRUOFpKVmMwdlV6Qll1TU9FdTBLMlhWZzJzT0JkRUFjNjREX3lfLXU3anZpQzlEZnhoTWRTd1JiQld0YlZPNXNldksxd3dJY1ZqeUZqVlhjVdIBxAFBVV95cUxQWlJQd2F6b0hLQmtnOXlSV1E3SW1vYzhSYkVMRDlpakNoeE8xOTVzZVduQmRuSm16NTM4b3VULW5hX2xCM3d4b2tMMVpJeTRjajQyMzdIZml5ejREY2YwMV9IQllkeXFlMk9tM3NyRXJJQk53RzZCYUt5MWxTRzFDN25udjhSWmRzUkNDbExLVFB1YnBudVd3bk00TGR1cXZGVmVpOFNTbE1oZTRUUW1HVmg3dDRudFg1WFRDQkYtbFlfQnow?oc=5",
-     "domain": "cnbc tv18"
-    }
-   ],
-   "tags": [
-    "关键矿产出口管制",
-    "D3"
-   ],
-   "kw": [
-    "rare earth"
-   ],
-   "note": ""
-  }
- ],
+ "observe": [],
  "dropped_sample": [
   {
    "uid": "9aa343c9b592b6be",
@@ -32716,6 +32960,11 @@
    "uid": "8b2af0c929dad4d9",
    "why": "无事件族命中",
    "title": "Copper surges after Trump imposes new tariff"
+  },
+  {
+   "uid": "2a4d3259a0c8a6fb",
+   "why": "无事件族命中",
+   "title": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper"
   },
   {
    "uid": "f8cb976835ee723a",
@@ -32763,19 +33012,14 @@
    "title": "Opinion | Trump’s tariffs report card is even worse than you"
   },
   {
-   "uid": "2a4d3259a0c8a6fb",
+   "uid": "0bb0246ad14af2f7",
    "why": "无事件族命中",
-   "title": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper"
+   "title": "US to install 15% tariff on refined copper starting Jan. 1"
   },
   {
    "uid": "8f438862c51c5611",
    "why": "无事件族命中",
    "title": "Trump’s Canada Tariff Deadline Nears as Automakers Await Dec"
-  },
-  {
-   "uid": "59b25fa870eefd99",
-   "why": "无事件族命中",
-   "title": "Trump slaps 15% tariff on refined copper in shock ‘New Year’"
   },
   {
    "uid": "9184d6fd4d488718",
@@ -32791,6 +33035,16 @@
    "uid": "4119d05553d1f3dd",
    "why": "无事件族命中",
    "title": "Trump to hit Canadian cars with 35% tariff in escalation of "
+  },
+  {
+   "uid": "ff6872ed3859ee8e",
+   "why": "无事件族命中",
+   "title": "Trump announces 15 percent tariff on copper imports to US"
+  },
+  {
+   "uid": "59b25fa870eefd99",
+   "why": "无事件族命中",
+   "title": "Trump slaps 15% tariff on refined copper in shock ‘New Year’"
   },
   {
    "uid": "b3f3dcf734295f3d",
@@ -32818,11 +33072,6 @@
    "title": "Major Tax and Tariff Changes Coming January 1"
   },
   {
-   "uid": "085d8f0884639c78",
-   "why": "无事件族命中",
-   "title": "Trump to slap 35% tariff on Canadian cars and auto parts"
-  },
-  {
    "uid": "7fb4b0ded4ec59be",
    "why": "无事件族命中",
    "title": "Swiss Army knife regears for mushrooms and 3D printing after"
@@ -32836,11 +33085,6 @@
    "uid": "a151a8278be9bba0",
    "why": "无事件族命中",
    "title": "Meet the fossil museum director who sued the government over"
-  },
-  {
-   "uid": "8141757a1eadc4f9",
-   "why": "无事件族命中",
-   "title": "Copper Futures, Mining Stocks Surge On New Trump Tariff"
   }
  ]
 }

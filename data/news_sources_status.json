@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-01T09:50:13+0800",
+ "checked_at": "2027-01-01T10:54:32+0800",
  "window_days": 21,
  "sources": [
   {
@@ -61,9 +61,9 @@
    "org": "Stjórnartíðindi B 部（法规公报）",
    "url": "https://api.stjornartidindi.is/api/v1/rss/b-deild",
    "mode": "index",
-   "n": 80,
-   "n_window": 80,
-   "err": ""
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 403"
   },
   {
    "jur": "NOR",
@@ -88,18 +88,18 @@
    "org": "法国海关总署 DGDDI",
    "url": "https://www.douane.gouv.fr/rss.xml",
    "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "HTTP 403"
+   "n": 10,
+   "n_window": 7,
+   "err": ""
   },
   {
    "jur": "MCO",
    "org": "摩纳哥政府新闻",
    "url": "https://www.gouv.mc/rss/feed/portail-gouv-actualites-fr",
    "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.gouv.mc', port=443): Max retries exceeded with url: /rss/feed/portail-gouv-actualites-fr (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gouv.mc', port=443) at 0x7f34a04772c0>, 'Connection to www.gouv.mc timed out. (connect timeout=20)'))"
+   "n": 10,
+   "n_window": 10,
+   "err": ""
   },
   {
    "jur": "ITA",
@@ -124,8 +124,8 @@
    "org": "格鲁吉亚立法公报 Matsne",
    "url": "https://matsne.gov.ge/ka/document/feed",
    "mode": "index",
-   "n": 0,
-   "n_window": 0,
+   "n": 50,
+   "n_window": 49,
    "err": ""
   },
   {
@@ -153,7 +153,7 @@
    "mode": "index",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f34a0476fc0>, 'Connection to pravo.by timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f8c747a16a0>, 'Connection to pravo.by timed out. (connect timeout=20)'))"
   },
   {
    "jur": "ZAF",
@@ -162,7 +162,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f34a0476db0>, 'Connection to gov.za timed out. (connect timeout=20)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7f8c747a2ab0>, 'Connection to gov.za timed out. (connect timeout=20)'))"
   },
   {
    "jur": "NAM",
@@ -171,7 +171,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectionError: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by NameResolutionError(\"HTTPSConnection(host='parliament.na', port=443): Failed to resolve 'parliament.na' ([Errno -3] Temporary failure in name resolution)\"))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='parliament.na', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='parliament.na', port=443) at 0x7f8c747a2a80>, 'Connection to parliament.na timed out. (connect timeout=20)'))"
   }
  ]
 }
