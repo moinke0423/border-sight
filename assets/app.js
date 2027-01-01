@@ -2525,15 +2525,19 @@ function dpHTML(id, iso, lab) {
   const d = Math.min(p[2] || 25, dpDays(y, m));
   return '<div class="dp" id="' + id + '"><span class="dp-lab">' + lab + '</span>' +
     '<button class="dp-one" type="button" data-iso="' + dpISO(y, m, d) + '" title="点开月历改日期">' +
-    "<b>" + y + "</b><i>年</i><b>" + m + "</b><i>月</i><b>" + d + "</b><i>日</i>" +
+    dpUG(y, "年") + dpUG(m, "月") + dpUG(d, "日") +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.6"/>' +
     '<path d="M3.5 10.2h17M8.2 3.4v3.2M15.8 3.4v3.2"/></svg></button></div>';
+}
+/* 日期分组：数字与单位绑成一组，基线与间距统一，避免大字号数字和小字号单位混排时错位 */
+function dpUG(num, unit) {
+  return '<span class="dp-u"><b>' + num + "</b><i>" + unit + "</i></span>";
 }
 function dpPaint(btn, iso) {
   const p = String(iso).split("-").map(Number);
   const svg = btn.querySelector("svg");
   btn.dataset.iso = dpISO(p[0], p[1], p[2]);
-  btn.innerHTML = "<b>" + p[0] + "</b><i>年</i><b>" + p[1] + "</b><i>月</i><b>" + p[2] + "</b><i>日</i>" + (svg ? svg.outerHTML : "");
+  btn.innerHTML = dpUG(p[0], "年") + dpUG(p[1], "月") + dpUG(p[2], "日") + (svg ? svg.outerHTML : "");
 }
 function dpRead(host) {
   const b = host.querySelector(".dp-one");
