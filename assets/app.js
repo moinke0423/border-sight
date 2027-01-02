@@ -4212,7 +4212,7 @@ function renderTime() {
   const dated = rs.filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.ef)).sort((a, b) => (a.ef < b.ef ? 1 : -1));
   const future = dated.filter((r) => r.ef > day).sort((a, b) => (a.ef < b.ef ? -1 : 1));
   const noDate = rs.length - dated.length;
-  if (!S.tim) S.tim = { dim: "ALL", span: 12, q: "", soon: 60 };
+  if (!S.tim) S.tim = { dim: "ALL", span: 12, q: "", soon: 30 };
   const T = S.tim;
   const histP = ((S.hist && S.hist.points) || []).slice();
   const gSer = histP.length ? histP.map((p) => p.global) : [(S.snap.index || {}).global, (S.snap.index || {}).global];
@@ -4276,20 +4276,22 @@ function renderTime() {
       const g = groups[groups.length - 1];
       if (g && g.d === r.ef) g.rs.push(r); else groups.push({ d: r.ef, rs: [r] });
     });
-    return head + '<div class="ct-soon-b">' + groups.map((g, gi) => {
+    /* 一行一条：日期、国别、维度、规则名依次排开，剩余天数单占最右一列，
+       与正文拉开距离，不跟日期或标签挤在一起。同一天的规则各占一行，日期照写不省。 */
+    const rows = groups.map((g) => {
       const dd = dayDiff(day, g.d);
       const yOk = g.d.slice(0, 4) === day.slice(0, 4);
-      return '<div class="ct-sg" style="--nc:' + urgC(dd) + '">' +
-        '<div class="ct-sg-l"><b>' + esc(g.d.slice(5).replace("-", ".")) +
-          (yOk ? "" : '<em class="ct-sg-y">' + esc(g.d.slice(0, 4)) + '</em>') + '</b>' +
-          '<u>剩 <i>' + dd + '</i> 天</u>' +
-          (gi === 0 ? '<em class="ct-sg-tag">最近</em>' : "") + '</div>' +
-        '<div class="ct-sg-r">' + g.rs.map((r) =>
-          '<div class="ct-sr">' + flagOf(r.jur) + '<em>' + esc(jurName(r.jur)) + '</em>' +
+      return g.rs.map((r) => {
+        return '<div class="ct-sr" style="--nc:' + urgC(dd) + '">' +
+          '<b class="ct-sr-d">' + esc(g.d.slice(5).replace("-", ".")) +
+            (yOk ? "" : "<u>" + esc(g.d.slice(0, 4)) + "</u>") + "</b>" +
+          flagOf(r.jur) + '<em>' + esc(jurName(r.jur)) + '</em>' +
           '<span class="ct-sr-t">' + esc(r.dim) + " " + esc(DIM_SHORT[r.dim] || "") + '</span>' +
-          '<span class="ct-sr-n">' + esc(r.name) + '</span></div>').join("") +
-        "</div></div>";
-    }).join("") + "</div>";
+          '<span class="ct-sr-n">' + esc(r.name) + '</span>' +
+          '<u class="ct-sr-c">剩 <i>' + dd + '</i> 天</u></div>';
+      }).join("");
+    }).join("");
+    return head + '<div class="ct-soon-b">' + rows + "</div>";
   };
 
   /* 18 个月窗口：过去 12 + 未来 6，用来画页首那条「施行日分布」带 */
@@ -4341,7 +4343,7 @@ function renderTime() {
       '</div>' +
     '</div>' +
 
-    '<div class="ct-soon" id="ctSoon">' + soonInner(T.soon == null ? 60 : T.soon) + '</div>' +
+    '<div class="ct-soon" id="ctSoon">' + soonInner(T.soon == null ? 30 : T.soon) + '</div>' +
 
     '<div class="ct-kpis">' +
       kpi("待生效", "NOT YET", future.length, "未来 90 天到期 " + n90 + " 条", "#FFB458", pct(future.length, Math.max(1, dated.length))) +

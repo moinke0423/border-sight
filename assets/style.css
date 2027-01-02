@@ -4318,33 +4318,40 @@ html, body { background-attachment: scroll; }
 #v-time .ct-soon-n { font-size: 11px; color: rgba(206, 230, 224, .80); letter-spacing: .2px; }
 #v-time .ct-soon-seg { gap: 4px; }
 #v-time .ct-soon-seg .pill { font-size: 10.5px; padding: 3px 9px; }
-#v-time .ct-soon-b { padding: 3px 8px 7px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
-#v-time .ct-sg { position: relative; display: grid; grid-template-columns: 90px 1fr; gap: 2px; align-items: start;
-  align-self: start; padding: 6px 6px 6px 13px; min-width: 0; }
-/* 每组一道竖起的紧迫度标线，颜色即剩余天数档位，代替表格横线 */
-#v-time .ct-sg::before { content: ""; position: absolute; left: 2px; top: 7px; bottom: 7px; width: 2px;
+/* v5.228：回到一行一条。日期 / 旗 / 国别 / 维度 / 规则名依次排开，
+   剩余天数单独占最右一列（前面留 18px 空白与正文隔开），不再跟日期挤在一起、
+   也不再分两栏。同一天有多条规则时各占一行，日期照写，行行独立可读。 */
+#v-time .ct-soon-b { padding: 3px 10px 7px; display: flex; flex-direction: column; }
+#v-time .ct-sr { position: relative; display: grid; min-width: 0;
+  grid-template-columns: 78px 17px 74px max-content minmax(0, 1fr) max-content;
+  align-items: center; column-gap: 9px; padding: 7px 4px 7px 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, .05); }
+#v-time .ct-sr:last-child { border-bottom: 0; }
+#v-time .ct-sr:hover { background: rgba(255, 180, 88, .055); border-radius: 8px; }
+/* 每行左侧一道紧迫度标线，颜色即该行剩余天数档位，代替表格横线 */
+#v-time .ct-sr::before { content: ""; position: absolute; left: 2px; top: 8px; bottom: 8px; width: 2px;
   border-radius: 2px; background: var(--nc); opacity: .72;
   box-shadow: 0 0 8px color-mix(in srgb, var(--nc) 70%, transparent); }
-#v-time .ct-sg-l { display: flex; flex-direction: column; gap: 1px; }
-#v-time .ct-sg-l b { font-family: var(--mono); font-size: 20px; line-height: 1.12; font-weight: 700;
-  color: #FFE7C4; letter-spacing: -.2px; text-shadow: 0 0 14px rgba(255, 180, 88, .30); }
-#v-time .ct-sg-l u { text-decoration: none; font-size: 10px; color: rgba(210, 232, 226, .74); white-space: nowrap; }
-/* 非本年度的施行日，年份以小字挂在日期右上，避免 07.01 出现两次分不清 */
-#v-time .ct-sg-y { font-style: normal; font-family: var(--mono); font-size: 9.5px; font-weight: 600;
-  letter-spacing: .2px; color: rgba(255, 231, 196, .62); margin-left: 3px; vertical-align: baseline; }
-#v-time .ct-sg-l u i { font-style: normal; font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--nc); }
-#v-time .ct-sg-tag { align-self: flex-start; margin-top: 2px; font-style: normal; font-size: 9px; letter-spacing: .6px;
-  padding: 1px 7px; border-radius: 999px; color: #04231C; font-weight: 700;
-  background: linear-gradient(180deg, #FFD99B, #FFB458); }
-#v-time .ct-sg-r { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-#v-time .ct-sr { display: flex; align-items: center; gap: 8px; height: 26px; min-width: 0; }
+#v-time .ct-sr-d { font-family: var(--mono); font-size: 15px; line-height: 1; font-weight: 700;
+  color: #FFE7C4; letter-spacing: -.2px; white-space: nowrap;
+  text-shadow: 0 0 12px rgba(255, 180, 88, .26); }
+/* 非本年度的施行日，年份以小字挂在日期后面，避免 07.01 出现两次分不清 */
+#v-time .ct-sr-d u { text-decoration: none; font-size: 8.5px; font-weight: 600; letter-spacing: 0;
+  color: rgba(255, 231, 196, .58); margin-left: 3px; vertical-align: super; }
 #v-time .ct-sr img { width: 17px; height: 12px; border-radius: 2px; flex: 0 0 auto;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
-#v-time .ct-sr em { font-style: normal; font-size: 12px; color: #E8FBF6; white-space: nowrap; flex: 0 0 auto; }
+#v-time .ct-sr em { font-style: normal; font-size: 12px; color: #E8FBF6; white-space: nowrap;
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 #v-time .ct-sr-t { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: #04231C;
-  padding: 1px 7px; border-radius: 4px; background: rgba(255, 180, 88, .90); white-space: nowrap; flex: 0 0 auto; }
-#v-time .ct-sr-n { flex: 1 1 auto; min-width: 0; font-size: 13px; color: #F0FFFB;
+  padding: 1px 7px; border-radius: 4px; background: rgba(255, 180, 88, .90); white-space: nowrap; }
+#v-time .ct-sr-n { min-width: 0; font-size: 12.5px; color: #F0FFFB;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 剩余天数：独占最右一列，数字取该行紧迫度色，与正文之间靠 18px 内边距拉开 */
+#v-time .ct-sr-c { justify-self: end; text-decoration: none; white-space: nowrap;
+  display: inline-flex; align-items: baseline; gap: 4px; padding-left: 18px;
+  font-size: 10.5px; color: rgba(210, 232, 226, .74); }
+#v-time .ct-sr-c i { font-style: normal; font-family: var(--mono); font-size: 16px; font-weight: 700;
+  line-height: 1; color: var(--nc); text-shadow: 0 0 12px color-mix(in srgb, var(--nc) 55%, transparent); }
 
 /* ③ 四张口径牌 */
 #v-time .ct-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
@@ -4408,14 +4415,15 @@ html, body { background-attachment: scroll; }
   #v-time .ct-hero { grid-template-columns: minmax(0, 1fr); }
   #v-time .ct-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #v-time .ct-band { width: auto; }
-  #v-time .ct-soon-b { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   #v-time .ct-kpis { grid-template-columns: minmax(0, 1fr); }
   #v-time .ct-row, #v-time .ct-row.fut { grid-template-columns: 34px 16px 54px 30px minmax(0, 1fr) 36px; }
   #v-time .ct-row .ct-cd { display: none; }
   #v-time .ct-soon-h { flex-wrap: wrap; }
-  #v-time .ct-sr-n { white-space: normal; }
+  /* 窄屏也不折行：行内只留最必要的列，规则名照旧单行省略 */
+  #v-time .ct-sr { grid-template-columns: 78px 17px minmax(0, 1fr) max-content; }
+  #v-time .ct-sr em, #v-time .ct-sr-t { display: none; }
 }
 
 /* ============ v5.171b 时间页下半区：清单定高内滚 + 右栏叠放，右侧不再留空 ============ */
