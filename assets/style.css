@@ -5222,3 +5222,23 @@ html, body { background-attachment: scroll; }
 .ct-nr b { font-weight: 500; font-size: 10.5px; color: var(--dh, #DFF6EF); }
 .ct-nr i { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 10px; color: #B7CBD6; }
 .ct-note .note { margin-top: 6px; }
+
+/* ═══════════ v5.221 首页 KPI 条收薄 + 首卡改左对齐 ═══════════ */
+/* 1) 首卡（覆盖国家）不再居中：标签、主数字、层数说明与后三卡同一条左基线。
+      居中时它的标签顶到卡片中间、左右都是空白，和右边三张的左对齐排法割裂。 */
+.kpis > .kpi.k1 { align-items: stretch; text-align: left; padding-left: 15px; padding-right: 15px; }
+.kpis > .kpi.k1 .kpi-lab { justify-content: flex-start; width: auto; }
+.kpis > .kpi.k1 .kpi-top { flex: 0 0 auto; align-items: flex-end; justify-content: flex-start; }
+.kpis > .kpi.k1 .kpi-top > div { display: block; height: auto; }
+.kpis > .kpi.k1 .kpi-num { justify-content: flex-start; margin-top: 3px; }
+.kpis > .kpi.k1 .kpi-d { text-align: left; letter-spacing: .35px; }
+
+/* 2) KPI 条收薄：底部那条光带原先是「上边空一块、下边空一块」摊开的，
+      改成贴着卡底（margin-top:auto），卡内不再出现一条没有内容的横带。
+      行高由右侧曲线卡定，曲线 58→42px，整条一起矮下来。 */
+.kpis > .kpi { justify-content: flex-start; }
+.kpis > .kpi .kpi-bar { margin-top: auto; }
+.kpi { padding-bottom: 10px; }
+.kt-curve { flex: 0 0 42px; height: 42px; margin-top: 1px; }
+/* 3) 收下来的高度全部交给下方地图卡：#v-overview 是纵向 flex，
+      .ov-grid 为 flex:1 1 auto，KPI 条一矮，地图卡自动长高。 */
