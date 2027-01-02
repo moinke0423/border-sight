@@ -388,7 +388,7 @@ function patchMovesCard() {
   const lsub = document.getElementById("lawSub");
   if (lsub) lsub.innerHTML = "本周新增 " + lawWeekN + " 条<br>按入库日计";
   const ew = document.getElementById("effWeek");
-  if (ew) ew.textContent = moves > 0 ? moves : "并入累计";
+  if (ew) ew.textContent = lawWeekN > 0 ? lawWeekN : "并入累计";
   const enw = document.getElementById("efNews");
   if (enw) enw.textContent = newsWeekN > 0 ? newsWeekN : "并入累计";
 }
@@ -1216,10 +1216,11 @@ function effMeta(cnt, chg, weekN) {
      不写「入档 N」，也不写分发区间与规则总数——那些是抓取过程量，不是用户要看的结果。 */
   const TODAY = new Date().toLocaleDateString("sv-SE");
   const from = new Date(Date.now() - 6 * 864e5).toLocaleDateString("sv-SE");
-  /* 与第 4 张 KPI 卡同一口径（近 7 日新生效 + 通报/公报入库），由调用方直接传入，
-     避免这里再算一遍算出 0 与「近 7 日异动 10 条」自相矛盾。 */
+  /* 本周新增一律由调用方传入（= 后端 meta.rules.added_7d，按入库首见日算），
+     这里只在后端字段整个缺失时才退回去数规则列表，且绝不再混入其他口径，
+     否则会出现「卡片 18、卡头 8」的自相矛盾。 */
   const week = weekN != null ? weekN : ((S.rules && S.rules.rules) || []).filter((r) => {
-    const d = String((r.auto ? r.distributed : (r.effective_from || r.distributed)) || "").slice(0, 10);
+    const d = String((r.distributed || r.first_seen || r.effective_from) || "").slice(0, 10);
     return d && d >= from && d <= TODAY;
   }).length;
   /* 本周新增与新闻条数常显：这两个数是「今天到底更没更」的第一眼证据，不能因为某一项为 0 就整行消失。
@@ -1231,9 +1232,10 @@ function effMeta(cnt, chg, weekN) {
     const d = String(ev.day || "").replace(/\./g, "-").slice(0, 10);
     return d && d >= from && d <= TODAY;
   }).length;
-  /* 这一行说的是「本周新施行的法规」，与法条收录卡角标的「本周新收录」区分开：
-     施行日按法条本身走（可能为 0），收录增量按入库日走（每天随管道涨）。 */
-  const l2 = '<span class="ef-l2">本周施行法规 <b class="ef-num" id="effWeek">' +
+  /* 2027-01-02 定稿：这一行与「法条收录」卡角标必须是同一个数、同一个词。
+     两处都读后端 meta.rules.added_7d（近 7 日按入库首见日新增），
+     不再本地按施行日另算一遍——否则卡片写 +18、卡头写 8，同一屏自相矛盾。 */
+  const l2 = '<span class="ef-l2">本周新增 <b class="ef-num" id="effWeek">' +
     (week > 0 ? week : "并入累计") + "</b> 条" +
     '<i class="ef-sep">·</i>新闻 <b class="ef-nw" id="efNews">' + (newsN > 0 ? newsN : "并入累计") +
     "</b> 条</span>";
@@ -1460,7 +1462,7 @@ function renderOverview() {
         /* 口径说明放到卡片头的右端、紧挨在「点击跳转原文」之前，不再占元信息那一行 */
         '<span class="eff-note-inline">分数为该法条的合规负担强度</span>' +
         '<span class="eff-hint">点击跳转原文</span></div>' +
-        effMeta(cnt, chg, moves) +
+        effMeta(cnt, chg, lawWeek) +
         '<div class="tl" id="effList"></div>' +
       '</div>' +
     "</div>";
