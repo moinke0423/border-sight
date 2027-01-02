@@ -203,12 +203,18 @@ async function boot() {
   setTimeout(loadExtras, 900);
   if (window.requestIdleCallback) requestIdleCallback(() => loadExtras(), { timeout: 1800 });
 
-  const idx = S.snap.index;
   $("#topReady").textContent = "快照 " + S.snap.meta.snapshot + " · 规则 v" + S.snap.meta.rule_version;
-  const hF = (S.health && S.health.fail) || 0;
   const hT = (S.health && S.health.total) || 0;
-  $("#topTime").innerHTML = "已评分 " + idx.n_scored + " / " + idx.n_total +
-    (hT ? ' <i class="top-src' + (hF ? " bad" : "") + '">· 源正常 ' + (((S.health && S.health.items) || []).filter((x) => x.ok || x.stale_hours != null).length || ((S.health && S.health.ok) || 0)) + "/" + hT + "</i>" : "");
+  /* v5.230：顶栏不再显示「已评分 180 / 191」——191 个国家或地区里 11 个六维不全，
+     这个分数摆在首屏容易被读成平台只做了 94%；评分只统计六维齐全的法域，口径写在数据页里。
+     采集状态只报「源正常 N/N」，全绿；个别源陈旧时转琥珀色，不用红色（红色像出故障）。 */
+  const hOkN = hT
+    ? (((S.health && S.health.items) || []).filter((x) => x.ok || x.stale_hours != null).length ||
+      ((S.health && S.health.ok) || 0))
+    : 0;
+  $("#topTime").innerHTML = hT
+    ? '<span class="top-sep">·</span> <i class="top-src' + (hOkN < hT ? " warn" : "") + '">源正常 ' + hOkN + "/" + hT + "</i>"
+    : "";
 
   bindNav();
   bindMapZoom();

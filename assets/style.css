@@ -2058,9 +2058,11 @@ body { display: flex; flex-direction: column; }
   border-color: rgba(124, 253, 230, .42); color: #CBFFF1;
 }
 
-/* 顶栏采集状态：失败源标红 */
-.top-src { font-style: normal; color: var(--dim); }
-.top-src.bad { color: #FF7B6A; text-shadow: 0 0 10px rgba(255, 107, 94, .35); }
+/* 顶栏采集状态（v5.230）：全部源正常时是薄荷绿，个别源陈旧/失败时转琥珀色提醒，
+   不再用红——红色会被读成「平台出 bug」，而这只是某一路源暂时没取到新原文。 */
+.top-src { font-style: normal; color: #5CF2C8; text-shadow: 0 0 10px rgba(92, 242, 200, .26); }
+.top-src.warn { color: #FFC46B; text-shadow: 0 0 10px rgba(255, 180, 88, .26); }
+.top-sep { color: rgba(255, 255, 255, .3); margin: 0 1px; }
 
 
 /* 地图描边：线宽交给变量，放大时按 1/z 收窄，保证 50m 边界放大后依然锐利不发糊 */
@@ -4960,9 +4962,9 @@ html, body { background-attachment: scroll; }
 }
 
 
-/* v5.176 窄屏顶栏：先让「已评分 / 源正常」两段让位，主标题不再被两侧挤压切字 */
+/* v5.176 窄屏顶栏：先让采集状态让位，主标题不再被右侧挤压切字（v5.230 起不再有「已评分」段） */
 @media (max-width: 1260px) {
-  #topTime .top-src { display: none; }
+  #topTime { display: none; }
   .top-brand { justify-content: flex-start; padding-left: 4px; }
 }
 @media (max-width: 1120px) {
