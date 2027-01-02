@@ -132,7 +132,16 @@ def main():
             continue
         m = build(rec, src_name)
         if m["id"] in byid:
-            print("跳过（已在库）", m["id"])
+            # 已在 rules_meta：只要累积库里缺（例如被 730 天滚动清掉过），补回 auto 库
+            if m["id"] not in have_auto:
+                new_auto.append({**{k: m[k] for k in ("id", "name", "jur", "dim", "action", "severity", "family",
+                                                       "basis", "obligation", "source", "status", "role",
+                                                       "source_level", "review_days", "symbol", "date_basis",
+                                                       "severity_rubric", "distributed")},
+                                 "country": m["country"], "effective_from": "", "published": m["published"],
+                                 "auto": True, "from_engine": "wb_batch12_20270102",
+                                 "hit_3c": True, "hit_duty": True, "title_orig": m["title_orig"],
+                                 "dim_basis": "D1 贸易合规：技术法规、合格评定与市场准入"})
             continue
         new_meta.append(m)
         if m["id"] not in have_auto:

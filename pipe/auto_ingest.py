@@ -1344,7 +1344,16 @@ def main():
         for r in new_rules:
             byid[r["id"]] = r
         cutoff730 = (datetime.now(CST) - timedelta(days=730)).date().isoformat()
-        acc_rules = [r for r in byid.values() if (r.get("effective_from") or r.get("published") or day) >= cutoff730]
+        # 730 天滚动只针对「爬回来的官报新条目」，防止库无界膨胀。
+        # 人工核校登记的批次日规则（from_engine 以 wb_ 开头）是现行法条、不是新抓的增量，
+        # 老法规照样约束出口，一律不按天数裁掉（否则 GT/DO 这类 2019–2022 年的技术法规
+        # 次日就被清出累积库、分数回跳；2027-01-02 即此）。
+        def _keep(r):
+            if str(r.get("from_engine") or "").startswith("wb_"):
+                return True
+            return (r.get("effective_from") or r.get("published") or day) >= cutoff730
+
+        acc_rules = [r for r in byid.values() if _keep(r)]
         dump_json(DATA / "auto_rules.json", {
             "generated_at": now_str(), "count": len(acc_rules), "rules": acc_rules,
         })
