@@ -94,7 +94,24 @@ jobs:
             if git push; then echo "推送成功（第 $i 次）"; exit 0; fi
             echo "推送被拒，先对齐远端再试（第 $i 次）"
             git fetch origin main
-            git rebase origin/main || { echo "rebase 冲突，放弃本次提交，等下一趟"; git rebase --abort; exit 1; }
+            # 同一份 snapshot.json 被并行的一趟先推上去时 rebase 必冲突，本次提交只能放弃。
+            # 放弃不等于失败：只要远端已经有今天的快照，就说明当日数据已经落地，本趟按成功收尾，
+            # 免得每遇一次推送竞争就发一封 Run failed 邮件。远端仍停在旧日期时才判失败。
+            if ! git rebase origin/main; then
+              echo "rebase 冲突：放弃本次提交"
+              git rebase --abort
+              git fetch origin main --quiet
+              git show origin/main:data/snapshot.json > /tmp/remote_snap.json 2>/dev/null || true
+              snap=$(python -c "import json;print(json.load(open('/tmp/remote_snap.json'))['meta']['snapshot'])" 2>/dev/null || echo "")
+              today=$(TZ=Asia/Shanghai date +%Y.%m.%d)
+              echo "远端快照 ${snap:-读不到}，今天（北京）$today"
+              if [ -n "$snap" ] && [ "$snap" = "$today" ]; then
+                echo "::warning::远端已有当天快照，本次放弃提交，不计失败"
+                exit 0
+              fi
+              echo "::error::远端仍是旧快照，本次数据未能落地"
+              exit 1
+            fi
             sleep 5
           done
           echo "五次推送都失败"; exit 1
