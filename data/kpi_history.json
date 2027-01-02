@@ -10,7 +10,7 @@
    "coverage": 191,
    "hits": 1209,
    "complete": 180,
-   "global": 64.5,
+   "global": 68.5,
    "moves": 13,
    "rules_total": 747,
    "news_total": 0
@@ -22,7 +22,7 @@
    "coverage": 191,
    "hits": 1209,
    "complete": 180,
-   "global": 64.5,
+   "global": 68.8,
    "moves": 8,
    "rules_total": 751,
    "news_total": 0
@@ -34,7 +34,7 @@
    "coverage": 191,
    "hits": 1219,
    "complete": 180,
-   "global": 64.5,
+   "global": 69.5,
    "moves": 8,
    "rules_total": 751,
    "news_total": 33
@@ -46,7 +46,7 @@
    "coverage": 191,
    "hits": 1220,
    "complete": 180,
-   "global": 64.5,
+   "global": 69.4,
    "moves": 8,
    "rules_total": 751,
    "news_total": 101
@@ -58,7 +58,7 @@
    "coverage": 191,
    "hits": 1220,
    "complete": 180,
-   "global": 64.5,
+   "global": 70.2,
    "moves": 8,
    "rules_total": 751,
    "news_total": 121
@@ -70,7 +70,7 @@
    "coverage": 191,
    "hits": 1262,
    "complete": 180,
-   "global": 69.6,
+   "global": 70.4,
    "moves": 8,
    "rules_total": 802,
    "news_total": 127

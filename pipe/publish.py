@@ -272,6 +272,22 @@ def main():
         },
     }
 
+    # 新闻分是当日快照的一部分：必须在写盘、写归档、写 boot 之前叠进去。
+    # 以前只在 publish 之后的 news_apply 里叠，归档到 data/snapshot/ 的历史点全是
+    # "没有新闻"的版本，首页「综合风险指数 · 按日快照」连日一条平线（2027-01-02 反馈）。
+    # 叠加幂等（以 law_dims 为底重算），news_apply 之后再叠一遍结果不变。
+    delta_p = DATA / "news_delta.json"
+    if delta_p.exists():
+        import news_overlay
+        delta = load(delta_p) or {}
+        moved = news_overlay.apply(snapshot,
+                                   None,
+                                   delta.get("today_by_country") or {},
+                                   delta.get("events") or [],
+                                   delta.get("stats") or {},
+                                   day=snap_no)
+        print("新闻叠加（发布前）：影响 %s 个关境，index.global=%s" % (moved, snapshot["index"]["global"]))
+
     # 命中明细拆出去：snapshot.json 只留首屏与统计需要的字段
     hits_doc = split_hits(snapshot)
 

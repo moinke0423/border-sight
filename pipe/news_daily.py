@@ -1551,11 +1551,20 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
     w = cfg.get("weights") or {"D1": 0.18, "D2": 0.14, "D3": 0.24, "D4": 0.1, "D5": 0.16, "D6": 0.18}
     home_index = (snap.get("index") or {}).get("home_index")
     home_mix = (snap.get("index") or {}).get("home_mix") or 0.15
+    # 国别增量以「事件表按事件日回算」为准，与 publish 里那道叠加同一口径；
+    # news_delta.json 的 by_country 只作诊断留存。以前这里吃 by_country，
+    # 抓新闻那趟与发布那趟的封顶参数一旦不同，同一天就会叠出两套数。
+    import news_overlay
+    _opts = ((load_json(DATA / "news_rules.json", {}) or {}).get("meta") or {}).get("scoring") or {}
+    _raw = load_json(DATA / "news_country_names.json", {}) or {}
+    _names = {k: (v.get("cn") if isinstance(v, dict) else v) for k, v in _raw.items()}
+    deltas = news_overlay.deltas_replay(events, now_cst(), _opts, _names)
     changed = 0
     for row in snap.get("countries", []):
         name = row.get("country")
         law = row.get("law_dims") or row.get("dims") or {}
-        nd = by_country.get(name) or {}
+        nd = deltas.get(name) or {}
+        nd = {k: round(float(v), 2) for k, v in nd.items() if abs(float(v)) >= 0.005}
         row["law_dims"] = {k: law.get(k) for k in DIMS} if isinstance(law, dict) else law
         row["news_delta"] = nd
         row["news_today"] = today_by_country.get(name) or {}

@@ -174,6 +174,17 @@ def main():
     }
     dst = os.path.join(DATA, "kpi_history.json")
     io.open(dst, "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False, indent=1))
+    # 首页首屏读的是 data/boot.json 里的 hist，不读这份 kpi_history.json。
+    # 只写这里不同步 boot，首页折线就要等下一趟 news-daily 才动，看着像"指数一天没变"。
+    bp = os.path.join(DATA, "boot.json")
+    if os.path.exists(bp):
+        try:
+            boot = json.load(io.open(bp, encoding="utf-8"))
+            boot["hist"] = out
+            io.open(bp, "w", encoding="utf-8").write(
+                json.dumps(boot, ensure_ascii=False, separators=(",", ":")))
+        except Exception as e:
+            print("boot.hist 同步失败：%s" % e)
     print("wrote", dst, len(series), "points")
     for s in series:
         print(" ", s)
