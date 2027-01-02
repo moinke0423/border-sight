@@ -1530,9 +1530,8 @@ function renderOverview() {
       '<div class="card kpi k1"><div class="kpi-lab">覆盖国家 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + idx.n_total + '</b><i class="u">国</i></div>' +
-          '<div class="kpi-d k1-d" title="覆盖分层：A 层＝本国已建成官方公报抓取通道与本地法规库的法域，六维风险由法条与通报直接计算；B 层＝尚未建本国通道的法域，六维由 TRAINS 关税、LPI 物流绩效、WGI 治理等国际公开指标与最小法规包推算">' +
-            '<span><i>A 层 ' + nA + ' 国</i>本国公报＋法规库，六维直算</span>' +
-            '<span><i>B 层 ' + nB + ' 国</i>无本国通道，靠国际指标推算</span>' +
+          '<div class="kpi-d k1-d" title="191 个国家或地区的合规依据来自两类公开材料：本国官方公报与法规库，以及国际公开的关税、物流与治理指标">' +
+            '<span><i>来源</i>本国官方公报与法规库，<br>以及国际公开关税与治理指标</span>' +
           '</div></div></div>' +
         bar("#1F8F6E", "#8CF3DC", "#3FD9B0") + '</div>' +
 
