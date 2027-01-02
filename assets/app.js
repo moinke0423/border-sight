@@ -6025,7 +6025,7 @@ document.addEventListener("DOMContentLoaded", boot);
       return '<i class="sct-c' + (p.st != null && +p.st === k ? " on" : "") + '">' + ST_TXT[k] + " " + ST_PTS[k] + "</i>";
     }).join("");
     return '<div class="sct" style="--pc:' + col + '">' +
-      '<div class="sct-h"><span class="sct-t">本条风险贡献</span>' +
+      '<div class="sct-h"><span class="sct-t">' + (p.up ? "本条风险贡献" : "本条利好抵扣") + "</span>" +
         (p.dim ? '<i class="nw-dim" style="--pc:' + col + '">' + p.dim + " " + (p.dn || "") + "</i>" : "") +
       "</div>" +
       '<div class="sct-sum"><b class="sct-num" style="color:' + (p.up ? "#FFD84A" : "#7CFDE6") + '">' + sign + "</b>" +
