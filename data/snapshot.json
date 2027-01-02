@@ -1,7 +1,7 @@
 {
  "meta": {
   "snapshot": "2027.01.02",
-  "generated_at": "2027-01-02T16:19:50+0800",
+  "generated_at": "2027-01-02T18:03:37+0800",
   "rule_version": "1.28",
   "days_of_pipeline": 13,
   "auto_rule_count": 192,
@@ -28,7 +28,7 @@
   "n_scored": 180,
   "n_total": 191,
   "method": "等权，出口额权重待导入后替换",
-  "note": "六维齐全的关境才计入",
+  "note": "六维齐全的国家或地区才计入",
   "home_index": 64.2,
   "home_mix": 0.15,
   "home_dims": {

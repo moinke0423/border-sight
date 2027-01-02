@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-02T16:18:45+0800",
+ "generated_at": "2027-01-02T18:02:17+0800",
  "count": 360,
  "items": [
   {
@@ -1397,6 +1397,27 @@
   },
   {
    "day": "2027-01-02",
+   "src": "ES_BOE",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27418",
+   "title": "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesione",
+   "reason": "no_dim:未检出六维证据"
+  },
+  {
+   "day": "2027-01-02",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-1.htm",
+   "title": "–– Müdahaleli Olmayan Araştırmaların Kurumsal Değerlendirme Etik Kurulları Yönetmeliği",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2027-01-02",
+   "src": "TR_RESMI",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-2.pdf",
+   "title": "–– Mal ve Hizmet Tedarikinde Geç Ödemelerde Uygulanacak Temerrüt Faiz Oranı ve Alacağın Tahsili Masrafları İçin Talep Edilebilecek Asgari Giderim Tutarı Hakkında Tebliğ",
+   "reason": "empty_body:54"
+  },
+  {
+   "day": "2027-01-02",
    "src": "IN_DGFT",
    "url": "https://content.dgft.gov.in/Website/corrigendum+notice+dt+15122026.pdf",
    "title": "Click Here to View Details",
@@ -1422,62 +1443,6 @@
    "url": "https://content.dgft.gov.in/Website/dgftprod/e39e7e41-b6e2-4d5b-ba89-99850e1a71f1/Trade%20Notice%2022%20-%20Import%20of%20Pets.pdf",
    "title": "Import of Pets",
    "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2027-01-02",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
-   "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2027-01-02",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02009L0065-20270416",
-   "title": "Directive 2009/65/EC of the European Parliament and of the Council of 13 July 2009 on the coordination of laws, regulations and administrative provisions relating to undertakings for collective investment in transferable",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2027-01-02",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02018D0485-20261104",
-   "title": "Council Implementing Decision (EU) 2018/485 of 19 March 2018 authorising Denmark to apply a special measure derogating from Article 75 of Directive 2006/112/EC on the common system of value added tax",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2027-01-02",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02021R0404-20261221",
-   "title": "Commission Implementing Regulation (EU) 2021/404 of 24 March 2021 laying down the lists of third countries, territories or zones thereof from which the entry into the Union of animals, germinal products and products of a",
-   "reason": "out_of_scope:命中硬排除题材"
-  },
-  {
-   "day": "2027-01-02",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02023D0740-20280314",
-   "title": "Commission Implementing Decision (EU) 2023/740 of 4 April 2023 on harmonised standards for toys drafted in support of Directive 2009/48/EC of the European Parliament and of the Council",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2027-01-02",
-   "src": "EU_CELLAR",
-   "url": "https://publications.europa.eu/resource/celex/02024D1641-20261105",
-   "title": "Council Implementing Decision (EU) 2024/1641 of 24 May 2024 authorising Romania to apply special measures derogating from Article 26(1), point (a), and Article 168 of Directive 2006/112/EC on the common system of value a",
-   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
-  },
-  {
-   "day": "2027-01-02",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-1.htm",
-   "title": "–– Müdahaleli Olmayan Araştırmaların Kurumsal Değerlendirme Etik Kurulları Yönetmeliği",
-   "reason": "case_by_case:标题非普遍适用法规题名"
-  },
-  {
-   "day": "2027-01-02",
-   "src": "TR_RESMI",
-   "url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-2.pdf",
-   "title": "–– Mal ve Hizmet Tedarikinde Geç Ödemelerde Uygulanacak Temerrüt Faiz Oranı ve Alacağın Tahsili Masrafları İçin Talep Edilebilecek Asgari Giderim Tutarı Hakkında Tebliğ",
-   "reason": "empty_body:54"
   },
   {
    "day": "2027-01-02",
@@ -1734,16 +1699,51 @@
   {
    "day": "2027-01-02",
    "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02015O0035-20261130",
+   "title": "Guideline (EU) 2016/65 of the European Central Bank of 18 November 2015 on the valuation haircuts applied in the implementation of the Eurosystem monetary policy framework (ECB/2015/35)",
+   "reason": "case_by_case:标题非普遍适用法规题名"
+  },
+  {
+   "day": "2027-01-02",
+   "src": "EU_CELLAR",
    "url": "https://publications.europa.eu/resource/celex/02012R0965-20261203",
    "title": "Commission Regulation (EU) No 965/2012 of 5 October 2012 laying down technical requirements and administrative procedures related to air operations pursuant to Regulation (EC) No 216/2008 of the European Parliament and o",
    "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
    "day": "2027-01-02",
-   "src": "ES_BOE",
-   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-27418",
-   "title": "Orden HAC/1394/2026, de 17 de diciembre, por la que se aprueban los precios medios de venta aplicables en la gestión del Impuesto sobre Transmisiones Patrimoniales y Actos Jurídicos Documentados, Impuesto sobre Sucesione",
-   "reason": "no_dim:未检出六维证据"
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02009L0065-20270416",
+   "title": "Directive 2009/65/EC of the European Parliament and of the Council of 13 July 2009 on the coordination of laws, regulations and administrative provisions relating to undertakings for collective investment in transferable",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2027-01-02",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02018D0485-20261104",
+   "title": "Council Implementing Decision (EU) 2018/485 of 19 March 2018 authorising Denmark to apply a special measure derogating from Article 75 of Directive 2006/112/EC on the common system of value added tax",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2027-01-02",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02021R0404-20261221",
+   "title": "Commission Implementing Regulation (EU) 2021/404 of 24 March 2021 laying down the lists of third countries, territories or zones thereof from which the entry into the Union of animals, germinal products and products of a",
+   "reason": "out_of_scope:命中硬排除题材"
+  },
+  {
+   "day": "2027-01-02",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02023D0740-20280314",
+   "title": "Commission Implementing Decision (EU) 2023/740 of 4 April 2023 on harmonised standards for toys drafted in support of Directive 2009/48/EC of the European Parliament and of the Council",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
+  },
+  {
+   "day": "2027-01-02",
+   "src": "EU_CELLAR",
+   "url": "https://publications.europa.eu/resource/celex/02024D1641-20261105",
+   "title": "Council Implementing Decision (EU) 2024/1641 of 24 May 2024 authorising Romania to apply special measures derogating from Article 26(1), point (a), and Article 168 of Directive 2006/112/EC on the common system of value a",
+   "reason": "non_3c:标题与正文首段均未命中3C具体产品词表"
   },
   {
    "day": "2027-01-02",
