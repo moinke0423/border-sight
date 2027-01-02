@@ -2065,6 +2065,11 @@ function renderCountryPage() {
     const el = e.target.closest(".cty-i");
     if (el && el.dataset.c) selectCountry(el.dataset.c);
   });
+  /* 全球分布卡里的「同区间法域」也可点：点一下就切到那一国，不必回左边找 */
+  $("#ctyDetail").addEventListener("click", (e) => {
+    const el = e.target.closest(".dh-peer");
+    if (el && el.dataset.c) selectCountry(el.dataset.c);
+  });
   drawCtyList("");
   /* 换了数据要重画时沿用当前选中的国家：不然明细一到位就把页签跳回第一名，
      用户正好在看哪一国也会被抢回第一名 */
@@ -2136,60 +2141,69 @@ function selectCountry(name) {
       "</div>" +
     "</div>";
 
-  /* ── 六维分解：六块读数瓦片，分值取当维分档色，条长按真值长出来 ── */
-  const dimsCard =
-    '<div class="card" data-mc="dims"><div class="card-h"><b>六维分解</b><span>DIMENSIONS</span><span class="sp"></span>' +
-      '<span class="nh">权重加权求和，单维 0–100</span></div><div class="dim-tiles">' +
-      DKEYS.map((k) => {
-        const v = c.dims[k];
-        const col = bandColor(bandOf(v));
-        return '<div class="dim-t" style="--dc:' + col + '">' +
-          '<span class="dt-h"><b>' + k + "</b><em>" + esc(DIM[k].n) + "</em><small>权重 " + DIM[k].w.toFixed(2) + "</small></span>" +
-          '<span class="dt-v">' + num(v) + "</span>" +
-          '<span class="dt-bar"><i data-w="' + (v == null ? 0 : Math.max(0, Math.min(100, v))) + '"></i></span></div>';
-      }).join("") + "</div></div>";
+  /* ── 总览（跨两栏）：形状看雷达、位置看名次、读数看六维条 ─────────────────────
+     v5.212 起因：旧版把「风险画像」压到页面最底部，读者先看零散的六维、最后才看到总览；
+     同一组六维数字在页内还出现了三次（六维瓦片 / 雷达旁对照条 / 分维构成定底）。
+     现在总览置顶并独占一行，六维只在这里读一次，下面各卡只讲构成与明细。 */
+  const ovCard =
+    '<div class="card cty-ov cty-span2" data-mc="ov" style="--tint:' + hexRGB(bc) + ";--tint2:" + hexRGB(bc) + ';--ti:.17">' +
+      '<div class="card-h"><b>风险画像</b><span>PROFILE</span><span class="sp"></span>' +
+        '<span class="nh">六维加权合成，单维与综合分同为 0–100</span></div>' +
+      '<div class="ov-top">' +
+        '<div class="ov-radar">' + radarSVG(c.dims, 206, true) + "</div>" +
+        ovMid(c, bc, rkRaw, N) +
+        '<div class="ov-bars"><div class="ovb-hd"><span>维度 · 权重</span><span></span><span>分值</span><span>较全球</span></div>' +
+          ovBars(c) + "</div>" +
+      "</div>" +
+      ovFoot(c) +
+    "</div>";
 
+  /* ── 分维构成：先看体积（加权贡献占比），再看明细（每维命中的规则与观测值） ── */
   const makeCard =
-    '<div class="card" data-mc="make"><div class="card-h"><b>分维构成</b><span>WHAT MAKES THE NUMBER</span>' +
-      '<span class="sp"></span><span class="nh">同维最高项定底，其余溢出式抬高</span></div><div class="cty-scroll">' +
-      '<table class="tb"><thead><tr><th>维</th><th>命中规则</th><th>指标观测（原始值 → 折算分）</th><th>定底</th></tr></thead><tbody>' +
+    '<div class="card cty-make" data-mc="make"><div class="card-h"><b class="tone-mint">分维构成</b>' +
+      '<span>WHAT BUILDS THE SCORE</span><span class="sp"></span>' +
+      '<span class="nh">同维最高项定底，其余按溢出抬高</span></div>' +
+      '<div class="ct-wnote"><span>加权贡献占比</span><span>权重 × 分值，归一到 100%</span></div>' +
+      ctyContrib(c) +
+      '<div class="cty-scroll"><table class="tb"><thead><tr><th>维</th><th>命中规则</th>' +
+      '<th>指标观测（原始值 → 折算分）</th><th class="ta-r">定底</th></tr></thead><tbody>' +
       DKEYS.map((k) => {
         const rs = (c.rules_used || {})[k] || [];
         const iu = (c.indicators_used || {})[k] || [];
-        const rt = rs.length ? rs.map((rid) => esc((S.ruleMap[rid] || {}).name || rid) +
-          " <span class='muted'>" + ((S.ruleMap[rid] || {}).severity != null ? (S.ruleMap[rid] || {}).severity : "") + "</span>").join("<br>") : "<span class='muted'>—</span>";
-        const it = iu.length ? iu.map((i) => "<b>" + esc(i.id) + "</b> " + num(i.raw, 2) + " → " + num(i.score) +
-          (i.proxy ? " <span class='rule-pill'>代理</span>" : "")).join("<br>") : "<span class='muted'>—</span>";
-        const dshort = DIM[k].n.replace("出口管制与两用物项", "出口管制").replace("资本与结算", "资本结算");
-        return "<tr><td style='min-width:92px'><b>" + k + "</b><br><span class='muted' style='white-space:nowrap'>" + dshort + "</span></td><td>" + rt + "</td><td>" + it +
-          "</td><td class='mono' style='color:" + bandColor(bandOf(c.dims[k])) + "'>" + num(c.dims[k]) + "</td></tr>";
+        const rt = rs.length
+          ? rs.map((rid) => esc((S.ruleMap[rid] || {}).name || rid) +
+              " <span class='muted mono'>" + ((S.ruleMap[rid] || {}).severity != null ? (S.ruleMap[rid] || {}).severity : "") + "</span>").join("<br>")
+          : "<span class='muted'>—</span>";
+        const it = iu.length
+          ? iu.map((x) => "<b class='mono'>" + esc(x.id) + "</b> " + num(x.raw, 2) + " → " + num(x.score) +
+              (x.proxy ? " <span class='rule-pill'>代理</span>" : "")).join("<br>")
+          : "<span class='muted'>—</span>";
+        return "<tr><td style='min-width:100px'><b class='dim-tag' style='color:" + DIM_HUE[k] + "'>" + k + "</b> " +
+          "<span class='ct-n'>" + esc(DIM[k].s) + "</span><br><span class='muted tiny'>规则 " + rs.length +
+          " 条 · 指标 " + iu.length + " 项</span></td>" +
+          "<td>" + rt + "</td><td>" + it + "</td>" +
+          '<td class="ta-r"><span class="fin" style="--sc:' + bandColor(bandOf(c.dims[k])) + '">' + num(c.dims[k]) + "</span></td></tr>";
       }).join("") + "</tbody></table></div></div>";
 
+  /* ── 全球分布：这一国在全球横轴上到底站哪一格，柱状图给的是位置而不是重复分数 ── */
+  const distCard =
+    '<div class="card cty-dist" data-mc="dist"><div class="card-h"><b class="tone-violet">全球分布</b>' +
+      '<span>DISTRIBUTION</span><span class="sp"></span><span class="nh">综合分在全部法域中的位置</span></div>' +
+      ctyDist(c) + "</div>";
+
   const hitsCard =
-    '<div class="card" data-mc="hits"><div class="card-h"><b>命中规则</b><span id="ctyHitsN">' + hits.length + " 条</span>" +
+    '<div class="card cty-cardhits cty-span2" data-mc="hits"><div class="card-h"><b class="tone-gold">命中规则</b>' +
+      '<span id="ctyHitsN">' + hits.length + " 条</span>" +
       '<span class="sp"></span><span class="nh">该法域生效中的法规环境强度信号，不等同于逐条触发判定</span></div>' +
-      '<div class="cty-hits cty-scroll scroll-y"><table class="tb"><thead><tr><th>规则</th><th>维度</th><th>分值</th><th>法条依据</th><th>原文</th></tr></thead>' +
-      '<tbody id="ctyHitsBody"></tbody></table></div></div>';
-
-  const tailCard = '<div class="card" data-mc="tail">' + ctyTail(c, hits) + "</div>";
-
-  /* ── 卡片清单：语义顺序固定，左右分栏交给 packCtyGrid() 按实测高度装箱 ──
-     1 六维分解 · 2 风险画像 = 首屏两张读数卡，必须分列首行；
-     3 分维构成 · 4 指标观测 = 明细；5 命中规则 · 6 该市场速读 = 清单与结论。
-     哪一栏内容偏少，就把另一栏的卡提上来补位，两栏收尾尽量齐平，不再出现一大片空白。 */
-  const profCard =
-    '<div class="card" data-mc="profile"><div class="card-h"><b>风险画像</b><span>PROFILE</span>' +
-      '<span class="sp"></span><span class="nh">' + esc(c.band.name) + " · 0–100</span></div>" + profHTML(c) + "</div>";
+      '<div class="cty-hits cty-scroll' + (hits.length > 8 ? " scroll-y" : "") + '"><table class="tb"><thead><tr><th>规则</th><th>维度</th><th>分值</th>' +
+      '<th>法条依据</th><th>原文</th></tr></thead><tbody id="ctyHitsBody"></tbody></table></div></div>';
 
   const indCard =
-    '<div class="card" data-mc="ind"><div class="card-h"><b>该国家的指标观测</b><span>INDICATORS</span>' +
-      '<span class="sp"></span><span class="nh">原始值可直接回查数据页</span></div>' +
-      '<div class="note cty-scroll">' + indList(c) + "</div></div>";
+    '<div class="card cty-ind cty-span2" data-mc="ind"><div class="card-h"><b class="tone-sky">指标观测</b>' +
+      '<span>INDICATORS</span><span class="sp"></span><span class="nh">原始值可直接回查数据页</span></div>' +
+      '<div class="cty-scroll">' + indList(c) + "</div></div>";
 
-  const html =
-    hero + '<div class="cty-grid" id="ctyGrid">' +
-      dimsCard + profCard + makeCard + indCard + hitsCard + tailCard +
-      "</div>";
+  const html = hero + '<div class="cty-grid" id="ctyGrid">' + ovCard + makeCard + distCard + hitsCard + indCard + "</div>";
 
   const box = $("#ctyDetail");
   box.innerHTML = html;
@@ -2200,10 +2214,10 @@ function selectCountry(name) {
   box.classList.add("cty-in");
   box.querySelectorAll(".card").forEach((el, i) => { el.style.animationDelay = i * 55 + "ms"; });
   setTimeout(() => {
-    box.querySelectorAll(".dt-bar > i").forEach((el, i) => {
+    box.querySelectorAll(".ovb-t > i, .dt-bar > i").forEach((el, i) => {
       const w = el.dataset.w || "0";
       el.style.width = "0%";
-      el.style.transitionDelay = i * 34 + "ms";
+      el.style.transitionDelay = i * 40 + "ms";
       requestAnimationFrame(() => { el.style.width = w + "%"; });
     });
   }, 150);
@@ -2216,7 +2230,6 @@ function selectCountry(name) {
     empty: "<tr><td colspan='5'><span class='muted'>该法域当前无生效命中条目</span></td></tr>",
   });
 
-  /* 卡片落位：先把命中表铺出来再装箱，否则量到的是空表高度，装完还会再长一截 */
   packCtyGrid();
   ctyFade($("#ctyGrid"));
   requestAnimationFrame(packCtyGrid);
@@ -2237,88 +2250,21 @@ function ctyFade(grid) {
   });
 }
 
-/* ── 国别页自适应双栏 ──────────────────────────────────────────────
-   旧版左右栏是写死的：左栏 六维分解＋分维构成＋命中规则，右栏 画像＋指标＋速读。
-   可内容量因国而异：命中只有 1 条时左栏早早收尾，右栏指标表顶到屏幕外，
-   页面就出现「左边一大片空白、右边堆成一坨」。这一版改成按实测高度装箱：
-   ① 六张卡先按语义顺序排（见 selectCountry 注释）；
-   ② 在当前栏宽下逐张量出真实高度；
-   ③ 枚举分栏方案，取「两栏高度差最小、且尽量贴近默认分栏」的那一版，栏内保持语义顺序；
-   ④ 长表在卡内滚动（.cty-scroll 限高），内容再多也不会把一栏撑开、把另一栏甩下。
-   结果：不管哪一国、内容多少，两栏收尾都尽量齐平，没有悬空的半截栏。 */
-const MC_ORDER = { dims: 0, make: 1, hits: 2, profile: 3, ind: 4, tail: 5 };
-const MC_DEFAULT = { dims: 0, make: 0, hits: 0, profile: 1, ind: 1, tail: 1 };
+/* ── 国别页栏宽 ────────────────────────────────────────────────────
+   v5.212：旧版按实测高度枚举装箱，同一国的卡会在左右栏之间挪位置，读起来像换了一页；
+   新版版面固定——总览、命中规则、指标观测跨两栏，分维构成与全球分布并排——
+   只按屏幕宽窄决定分不分栏，同一张卡永远在同一处。 */
 function packCtyGrid() {
   const grid = document.getElementById("ctyGrid");
   if (!grid) return;
   const W = grid.clientWidth;
-  /* 视图还没显示时（在别的页后台重画）栏宽是 0，量不出高度，等 route() 切到国别页再装 */
+  /* 视图还没显示时（在别的页后台重画）栏宽是 0，等 route() 切到国别页再挂 */
   if (W < 40) return;
-  const two = W >= 900;
+  const two = W >= 880;
   grid.classList.toggle("cty-two", two);
-  if (two && grid.dataset.packW === String(W) && grid.querySelector(":scope > .cty-col")) return;
-  const cards = Array.prototype.slice.call(grid.querySelectorAll("[data-mc]"))
-    .sort((a, b) => (MC_ORDER[a.dataset.mc] || 0) - (MC_ORDER[b.dataset.mc] || 0));
-  if (!cards.length) return;
-  grid.style.gridTemplateColumns = two ? "minmax(0,1fr) minmax(0,1fr)" : "minmax(0,1fr)";
-  let A = grid.querySelector(":scope > .cty-col[data-c='a']");
-  let B = grid.querySelector(":scope > .cty-col[data-c='b']");
-  if (!two) {
-    /* 单栏（窄屏/手机）：拆掉包装，按语义顺序直铺，不再装箱 */
-    if (A || B) {
-      cards.forEach((c) => grid.appendChild(c));
-      if (A) A.remove();
-      if (B) B.remove();
-    }
-    grid.dataset.packW = "";
-    return;
-  }
-  if (!A) {
-    A = document.createElement("div");
-    A.className = "cty-col";
-    A.dataset.c = "a";
-    grid.insertBefore(A, grid.firstChild);
-  }
-  if (!B) {
-    B = document.createElement("div");
-    B.className = "cty-col";
-    B.dataset.c = "b";
-    grid.appendChild(B);
-  }
-  /* 先全部放回 a 栏量高：两栏等宽，量到的就是最终高度 */
-  cards.forEach((c) => A.appendChild(c));
-  B.innerHTML = "";
-  const H = cards.map((c) => c.offsetHeight);
-  const GAP = 11;
-  const n = cards.length;
-  const free = [];
-  for (let i = 0; i < n; i += 1) {
-    if (cards[i].dataset.mc !== "dims" && cards[i].dataset.mc !== "profile") free.push(i);
-  }
-  /* 枚举（free 最多 4 张，16 种）：高度差最小优先，其次尽量贴合默认分栏，避免同页跳来跳去 */
-  let best = null;
-  const combos = Math.min(1 << free.length, 256);
-  for (let m = 0; m < combos; m += 1) {
-    const side = new Array(n).fill(0);
-    cards.forEach((c, i) => { side[i] = MC_DEFAULT[c.dataset.mc] || 0; });
-    for (let j = 0; j < free.length; j += 1) side[free[j]] = (m >> j) & 1;
-    let hA = 0, hB = 0, na = 0, nb = 0;
-    for (let i = 0; i < n; i += 1) {
-      if (side[i]) { hB += H[i]; nb += 1; } else { hA += H[i]; na += 1; }
-    }
-    if (na) hA += GAP * (na - 1);
-    if (nb) hB += GAP * (nb - 1);
-    let moves = 0;
-    for (let i = 0; i < n; i += 1) if (side[i] !== (MC_DEFAULT[cards[i].dataset.mc] || 0)) moves += 1;
-    /* 两栏都非空，且不会出现「一栏孤零零一张卡」的失衡组合 */
-    if (!na || !nb || na > 4 || nb > 4) continue;
-    const score = Math.abs(hA - hB) + moves * 26;
-    if (!best || score < best.score) best = { side: side, score: score };
-  }
-  const side = best ? best.side : cards.map((c) => MC_DEFAULT[c.dataset.mc] || 0);
-  const cols = [A, B];
-  cards.forEach((c, i) => cols[side[i] ? 1 : 0].appendChild(c));
-  grid.dataset.packW = String(W);
+  const sig = W + (two ? "t" : "s");
+  if (grid.dataset.packW === sig) return;
+  grid.dataset.packW = sig;
   ctyFade(grid);
 }
 
@@ -2331,10 +2277,15 @@ window.addEventListener("resize", () => {
 
 function hitRow(h) {
   const meta = S.ruleMap[h.rule] || {};
-  return "<tr><td style='min-width:168px'><b>" + esc(h.name) + "</b>" + (h.home ? " <span class='rule-pill hm'>母国</span>" : "") +
+  const col = bandColor(bandOf(h.severity));
+  const dim = meta.dim && DIM[meta.dim] ? meta.dim : null;
+  return "<tr><td style='min-width:210px'><b>" + esc(h.name) + "</b>" +
+    (h.home ? " <span class='rule-pill hm'>母国</span>" : "") +
     "<br><span class='muted mono'>" + esc(h.rule) + "</span></td>" +
-    "<td class='nowrap'>" + esc(meta.dim || "—") + "</td>" +
-    '<td class="mono" style="color:' + bandColor(bandOf(h.severity)) + '">' + h.severity + "</td>" +
+    "<td class='nowrap'><span class='dim-tag' style='color:" + (dim ? DIM_HUE[dim] : "#8FA9B0") + "'>" +
+      esc(dim || meta.dim || "—") + "</span>" +
+      (dim ? "<span class='dh-n'>" + DIM_SHORT[dim] + "</span>" : "") + "</td>" +
+    '<td class="mono"><span class="sev" style="--sc:' + col + '">' + h.severity + "</span></td>" +
     "<td>" + esc(h.basis || "—") + "</td>" +
     "<td>" + (h.url
       ? (function () {
@@ -2346,36 +2297,6 @@ function hitRow(h) {
       : "<span class='muted'>—</span>") + "</td></tr>";
 }
 
-/* 国别页中列底部速读：全部来自当前快照的已有读数，不做估算 */
-function ctyTail(c, hits) {
-  const N = S.sorted.length;
-  const idx = S.sorted.findIndex((x) => x.country === c.country);
-  const rank = idx >= 0 ? idx + 1 : 0;
-  let hiK = null, loK = null;
-  DKEYS.forEach((k) => {
-    const v = c.dims[k];
-    if (v == null) return;
-    if (!hiK || v > c.dims[hiK]) hiK = k;
-    if (!loK || v < c.dims[loK]) loK = k;
-  });
-  const nHits = hits.length, nHome = hits.filter((h) => h.home).length;
-  let ind = 0, proxy = 0;
-  DKEYS.forEach((k) => ((c.indicators_used || {})[k] || []).forEach((i) => { ind += 1; if (i.proxy) proxy += 1; }));
-  const cell = (k, v) => '<div class="tail-r"><u>' + k + '</u><b>' + v + '</b></div>';
-  return '<div class="card-h" style="margin:16px 0 7px"><b>该市场速读</b><span>READOUT</span><span class="sp"></span>' +
-    '<span class="nh">按当前快照自动汇总，逐项可在上方回查</span></div>' +
-    '<div class="tail-g">' +
-    cell("综合排名", rank ? rank + " / " + N : "—") +
-    cell("最重维度", hiK ? hiK + " " + DIM[hiK].n + " " + num(c.dims[hiK]) : "—") +
-    cell("最轻维度", loK ? loK + " " + DIM[loK].n + " " + num(c.dims[loK]) : "—") +
-    cell("命中规则", nHits + " 条" + (nHome ? "（母国 " + nHome + "）" : "")) +
-    cell("指标补位", ind + " 项" + (proxy ? "（代理 " + proxy + "）" : "")) +
-    cell("六维覆盖", c.coverage ? c.coverage.actual + " / " + c.coverage.target : "—") +
-    '</div>' +
-    '<p class="note">' + (c.score == null ? "六维不全，暂不出综合系数。" :
-      "该市场综合 " + num(c.score) + " 分（" + esc(c.band.name) + "），负担主要集中在 " + (hiK || "—") +
-      "；命中规则 " + nHits + " 条、指标补位 " + ind + " 项，均已在上方逐条列出。") + '</p>';
-}
 /* 全球各维均值：算一次挂住，供概览雷达与国家画像对比复用 */
 let GLO_DIM = null;
 function gloDim(k) {
@@ -2389,43 +2310,155 @@ function gloDim(k) {
   return GLO_DIM[k];
 }
 
-/* 国家画像卡：左边雷达，右边给出排名/命中/覆盖，再往下是「该国 vs 全球均值」的六行对照条 */
-function profHTML(c) {
-  const dims = c.dims || {};
-  const keys = DKEYS.filter((k) => dims[k] != null);
-  const rank = S.sorted.findIndex((x) => x.country === c.country) + 1;
-  const n = S.sorted.length;
-  const hi = keys.slice().sort((a, b) => dims[b] - dims[a])[0];
-  const lo = keys.slice().sort((a, b) => dims[a] - dims[b])[0];
+/* ── 国别页总览的四个部件 ─────────────────────────────────────────────
+   全站色板约定不变：六维用 DIM_HUE（与地图页六颗胶囊同源），数值用 bandOf 五档色，
+   两种颜色各管一件事——色相标维度、色阶标风险——同一行不再第三种颜色。 */
+/* 色值转 CSS 变量三元组：卡片 tint 跟着当期档位色走，不手写死值 */
+function hexRGB(hex) {
+  const h = String(hex || "").replace("#", "");
+  if (h.length !== 6) return "0, 255, 163";
+  return parseInt(h.slice(0, 2), 16) + "," + parseInt(h.slice(2, 4), 16) + "," + parseInt(h.slice(4, 6), 16);
+}
+
+/* 全部法域的综合分均值：与六维均值一样只算一次，供总览脚注引用 */
+let GLO_MEAN = null;
+function gloMean() {
+  if (GLO_MEAN == null) {
+    const vs = S.snap.countries.map((x) => x.score).filter((v) => v != null);
+    GLO_MEAN = vs.length ? vs.reduce((a, b) => a + b, 0) / vs.length : null;
+  }
+  return GLO_MEAN;
+}
+
+/* 总览中列：大字综合分 + 排名刻度 + 四个读数 */
+function ovMid(c, bc, rank, N) {
+  const better = rank && N > 1 ? ((N - rank) / N) * 100 : null;
+  const pos = rank && N > 1 ? Math.max(1.6, Math.min(98.4, ((rank - 1) / (N - 1)) * 100)) : 50;
   const obsN = Object.values(c.indicators_used || {}).reduce((a, arr) => a + (arr || []).length, 0);
+  const cov = c.coverage ? c.coverage.actual + " / " + c.coverage.target : "—";
+  const kv = (k, v) => '<div class="ov-kv"><span>' + k + "</span><b>" + v + "</b></div>";
+  return '<div class="ov-mid">' +
+    '<div class="ov-sc"><b style="color:' + bc + '">' + num(c.score) + "</b>" +
+      "<span>" + esc(c.band.name) + "<i>综合风险指数 0–100</i></span></div>" +
+    '<div class="ov-rk"><div class="ov-rk-h"><span>全球排名</span><b>' +
+      (rank ? "第 " + rank + " / " + N : "—") + "</b></div>" +
+      '<div class="ov-rk-t"><u style="left:' + pos.toFixed(1) + '%"></u></div>' +
+      '<div class="ov-rk-f"><span>风险最低</span><span>' +
+      (better == null ? "—" : "高于 " + better.toFixed(1) + "% 的法域") + "</span><span>风险最高</span></div></div>" +
+    '<div class="ov-kvs">' +
+      kv("命中规则", (c.hits || []).length + " 条") + kv("观测指标", obsN + " 项") +
+      kv("覆盖维度", cov) + kv("本地法包", c.basis_scope === "reference" ? "无" : (c.local_rules || 0) + " 条") +
+    "</div></div>";
+}
 
-  const side =
-    '<div class="prof-big"><b style="color:' + bandColor(c.band) + '">' + num(c.score) + "</b>" +
-      "<span>" + esc(c.band.name) + "</span></div>" +
-    '<div class="prof-kv"><span>全球排名</span><b>' + (rank ? "第 " + rank + " / " + n : "—") + "</b></div>" +
-    '<div class="prof-kv"><span>命中规则</span><b>' + (c.hits || []).length + " 条</b></div>" +
-    '<div class="prof-kv"><span>观测指标</span><b>' + obsN + " 项</b></div>" +
-    '<div class="prof-kv"><span>覆盖维度</span><b>' + keys.length + " / 6</b></div>";
-
-  const rows = DKEYS.map((k) => {
-    const v = dims[k];
+/* 总览右列：六条读数条。渐变取自当期档位色，外发光同色，末端一道白光收口 */
+function ovBars(c) {
+  return DKEYS.map((k) => {
+    const v = c.dims[k];
+    const col = v == null ? BAND_MUTE : bandColor(bandOf(v));
     const g = gloDim(k);
-    const delta = v != null && g != null ? v - g : null;
-    const col = v != null ? bandColor(bandOf(v)) : "#4A5F62";
-    return '<div class="pc-row"><span class="pc-l">' + DIM_SHORT[k] + "</span>" +
-      '<span class="pc-track"><i style="width:' + num(v || 0) + "%;background:" + col + '"></i>' +
-        '<u style="width:' + num(g || 0) + '%"></u></span>' +
-      "<b>" + num(v) + "</b>" +
-      '<em style="color:' + (delta > 0 ? "#FF9A6E" : delta < 0 ? "#7CFDE6" : "#8FA9B0") + '">' +
-        (delta == null ? "—" : dsign(delta)) + "</em></div>";
+    const d = v != null && g != null ? v - g : null;
+    const w = v == null ? 0 : Math.max(0, Math.min(100, v));
+    const dtone = d == null ? "#8FA9B0" : d > 0 ? "#FF9A6E" : d < 0 ? "#7CFDE6" : "#8FA9B0";
+    return '<div class="ovb" style="--dc:' + col + '">' +
+      '<span class="ovb-n"><b>' + k + "</b>" + DIM_SHORT[k] + "<small>" + DIM[k].w.toFixed(2) + "</small></span>" +
+      '<span class="ovb-t"><i data-w="' + w + '"></i></span>' +
+      '<b class="ovb-v">' + num(v) + "</b>" +
+      '<em class="ovb-d" style="color:' + dtone + '">' + (d == null ? "—" : dsign(d)) + "</em></div>";
   }).join("");
+}
 
-  return '<div class="prof-wrap"><div class="prof-radar">' + radarSVG(c.dims, 196, true) + "</div>" +
-    '<div class="prof-side">' + side + "</div></div>" +
-    '<div class="prof-cmp"><div class="pc-h"><span>维度</span><span>本国实心 / 全球均值空心</span>' +
-      '<span>本国</span><span>差</span></div>' + rows + "</div>" +
-    '<div class="prof-foot"><span>风险最高 · ' + hi + " " + esc(DIM[hi].n) + " " + num(dims[hi]) + "</span>" +
-      "<span>风险最低 · " + lo + " " + esc(DIM[lo].n) + " " + num(dims[lo]) + "</span></div>";
+/* 总览脚注：最高 / 最低 / 与全球均值的位置。三处都来自当前快照，不做估算 */
+function ovFoot(c) {
+  const keys = DKEYS.filter((k) => c.dims[k] != null);
+  if (!keys.length) {
+    return '<div class="ov-foot"><span class="ov-fx">该市场六维不全，暂不出综合系数。</span></div>';
+  }
+  const hi = keys.slice().sort((a, b) => c.dims[b] - c.dims[a])[0];
+  const lo = keys.slice().sort((a, b) => c.dims[a] - c.dims[b])[0];
+  const m = gloMean();
+  const gap = c.score != null && m != null ? c.score - m : null;
+  return '<div class="ov-foot">' +
+    "<span><u>风险最高</u>" + hi + " " + esc(DIM[hi].n) + " " + num(c.dims[hi]) + "</span>" +
+    "<span><u>风险最低</u>" + lo + " " + esc(DIM[lo].n) + " " + num(c.dims[lo]) + "</span>" +
+    '<span class="ov-fx">' + (gap == null ? "" :
+      "综合分较全球均值 " + num(m) + " " + (gap >= 0 ? "高 " : "低 ") + num(Math.abs(gap)) + " 分") + "</span></div>";
+}
+
+/* 加权贡献占比：权重 × 分值归一到 100%，看的是「这个分主要靠哪几维撑起来」 */
+function ctyContrib(c) {
+  const parts = DKEYS.map((k) => ({ k: k, pts: DIM[k].w * (c.dims[k] == null ? 0 : c.dims[k]) }));
+  const sum = parts.reduce((a, p) => a + p.pts, 0) || 1;
+  return '<div class="ct-bar">' + parts.map((p) =>
+      '<i style="width:' + (p.pts / sum * 100).toFixed(2) + "%;--dh:" + DIM_HUE[p.k] + '" title="' +
+      p.k + " " + esc(DIM[p.k].n) + " · " + (p.pts / sum * 100).toFixed(1) + '%"></i>').join("") + "</div>" +
+    '<div class="ct-leg">' + parts.map((p) =>
+      '<span style="--dh:' + DIM_HUE[p.k] + '"><b>' + p.k + "</b>" + (p.pts / sum * 100).toFixed(1) + "%</span>").join("") + "</div>";
+}
+
+/* 全球分布：十个分数区间的人数柱，当前国所在区间描边、当前分数一条竖标 */
+function ctyDist(c) {
+  const vals = S.sorted.map((x) => x.score).filter((v) => v != null).sort((a, b) => a - b);
+  const n = vals.length;
+  const B = 10;
+  const bins = new Array(B).fill(0);
+  vals.forEach((v) => { bins[Math.min(B - 1, Math.max(0, Math.floor(v / B)))] += 1; });
+  const mx = Math.max.apply(null, bins) || 1;
+  const mine = c.score == null ? -1 : Math.min(B - 1, Math.max(0, Math.floor(c.score / B)));
+  const med = n ? vals[Math.floor((n - 1) / 2)] : null;
+  const cols = bins.map((cnt, i) => {
+    const col = bandColor(bandOf(i * B + B / 2));
+    return '<div class="dh-c' + (i === mine ? " on" : "") + '" style="--dc:' + col + '">' +
+      '<i style="height:' + Math.max(2, (cnt / mx) * 100).toFixed(1) + '%" title="' +
+      i * B + "–" + (i * B + B) + " 分：" + cnt + ' 个法域"></i></div>';
+  }).join("");
+  const axis = [0, 25, 50, 75, 100].map((v) => "<span>" + v + "</span>").join("");
+  const score = c.score == null ? null : Math.max(0, Math.min(100, c.score));
+  return '<div class="dh-plot">' + cols +
+      (med == null ? "" : '<u class="dh-med" style="left:' + med + '%"></u>') +
+      (score == null ? "" : '<b class="dh-mk" style="left:' + score + "%;--dc:" + bandColor(bandOf(score)) + '">' + num(score) + "</b>") +
+    "</div>" +
+    '<div class="dh-axis">' + axis + "</div>" +
+    '<div class="dh-lg"><span class="dh-lgm"><i></i>全球中位数 ' + num(med) + "</span>" +
+      "<span><i></i>竖标 = 本市场综合分</span><span>柱 = 每 10 分区间内的法域数</span></div>" +
+    '<p class="note dh-tx">' + (score == null
+      ? "该市场暂无综合分，只给分布作参照。"
+      : "共 " + n + " 个法域有综合分；本市场 " + num(c.score) + " 分落在 " + (mine * B) + "–" + (mine * B + B) +
+        " 区间，该区间 " + bins[mine] + " 个法域，中位数 " + num(med) + " 分。") + "</p>" +
+    dhPeers(c, mine * B, mine * B + B) + dhPct(c);
+}
+
+/* 六维在全球的分位：本市场这一维高过多少比例的法域。和左边「加权贡献」不是同一个问题：
+   贡献看这一维把总分拉高或压低了多少，分位看这一维本身在全球排在哪。 */
+function dhPct(c) {
+  if (!c.dims) return "";
+  const rows = DKEYS.map((k) => {
+    const v = c.dims[k];
+    if (v == null) return "";
+    let win = 0, tot = 0;
+    S.sorted.forEach((x) => { const q = x.dims && x.dims[k]; if (q != null) { tot++; if (q > v) win++; } });
+    if (!tot) return "";
+    const pct = Math.round(100 - (win / tot) * 100);
+    return '<div class="dp-r"><span class="dp-d" style="--dc:' + DIM_HUE[k] + '"></span>' +
+      '<span class="dp-n">' + DIM[k].s + "</span>" +
+      '<span class="dp-t"><i style="--w:' + pct + "%;--dc:" + DIM_HUE[k] + '"></i></span>' +
+      '<span class="dp-v">' + num(v) + "</span>" +
+      '<span class="dp-p">超过 ' + pct + "%</span></div>";
+  }).join("");
+  return '<div class="dh-pct"><div class="dp-h"><span>各维全球分位</span><span>该维分值在全球法域中的分位</span></div>' + rows + "</div>";
+}
+
+/* 同一分数区间里的其他法域：一眼看到「跟我一档的是谁」，比自己一个孤分数好用 */
+function dhPeers(c, lo, hi) {
+  const same = S.sorted.filter((x) => x.score != null && x.score >= lo && x.score < hi && x.country !== c.country);
+  if (!same.length) return "";
+  const pick = same.slice(0, 6);
+  return '<div class="dh-peers"><div class="dh-ph"><span>同区间法域</span>' +
+    "<span>" + lo + "–" + hi + " 分 · 除本市场外 " + same.length + " 个" + (same.length > 6 ? "，列前 6" : "") + "</span></div>" +
+    '<div class="dh-pl">' + pick.map((x) =>
+      '<span class="dh-peer" data-c="' + esc(x.country) + '">' + flagImg(x.country) +
+      "<b>" + esc(x.country) + "</b><i style='color:" + bandColor(x.band) + "'>" + num(x.score) + "</i></span>").join("") +
+    "</div></div>";
 }
 
 function dsign(v) {
@@ -2437,22 +2470,30 @@ function indList(c) {
   const vals = (S.indVal || {})[c.country] || {};
   const ids = Object.keys(vals);
   if (!ids.length) {
-    return "该国家在本平台的指标库里没有观测值，六个维度全部由规则命中合成。";
+    return '<p class="note">该市场在指标库里没有观测值，六个维度全部由规则命中合成。</p>';
   }
-  const used = new Set();
-  Object.values(c.indicators_used || {}).forEach((arr) => (arr || []).forEach((i) => used.add(i.id)));
+  const used = {};
+  DKEYS.forEach((k) => ((c.indicators_used || {})[k] || []).forEach((x) => { used[x.id] = { dim: k, score: x.score, proxy: x.proxy }; }));
   const rows = ids.map((id) => {
     const m = (S.indMeta || {})[id] || {};
-    const on = used.has(id);
-    return "<tr" + (on ? "" : " style='opacity:.5'") + "><td class='mono nowrap'>" + esc(id) + "</td><td><b>" + esc(m.name || id) + "</b>" +
-      (m.proxy ? " <span class='rule-pill'>代理</span>" : "") + (on ? "" : " <span class='rule-pill'>备用</span>") +
-      "</td><td class='mono nowrap'>" + num(vals[id], 2) +
-      '<br><span class="muted">' + esc(m.unit || "") + "</span></td><td class='muted'>" +
-      esc((m.source || "—").replace("World Bank ", "WB ")) + " " + (m.year || "") + "</td></tr>";
+    const u = used[id];
+    const pill = u && (u.proxy || m.proxy) ? " <span class='rule-pill'>代理</span>" : (u ? "" : " <span class='rule-pill wait'>备用</span>");
+    const src = esc((m.source || "—").replace("World Bank ", "WB "));
+    const sub = src + (m.year ? " · 数据年 " + m.year : "");
+    return "<tr" + (u ? "" : ' class="off"') + ">" +
+      "<td class='mono nowrap'>" + esc(id) + "</td>" +
+      "<td><b>" + esc(m.name || id) + "</b>" + pill +
+        "<span class='indy'>" + sub + "</span></td>" +
+      "<td class='cut' title='" + esc(m.cut || "") + "'>" + esc(m.cut || "—") + "</td>" +
+      "<td class='mono nowrap'>" + num(vals[id], 2) +
+        (m.unit ? "<span class='unit'>（" + esc(m.unit) + "）</span>" : "") + "</td>" +
+      "<td class='mono'>" + (u ? num(u.score) : "—") + "</td>" +
+      "<td class='mono dim-tag' style='color:" + (u ? DIM_HUE[u.dim] : "#5A6E78") + "'>" + (u ? u.dim : "—") + "</td></tr>";
   }).join("");
-  return '<table class="tb"><thead><tr><th>编号</th><th>指标</th><th>原始值</th><th>来源</th></tr></thead><tbody>' +
-    rows + "</tbody></table><div class='note' style='margin-top:6px'>原始值原样呈现，不做四舍五入以外的加工；" +
-    "标代理者是以同源替代指标折算，替代原因写在方法页；标备用者已入库但按口径不参与综合分。</div>";
+  return '<table class="tb"><thead><tr><th>编号</th><th>指标 · 来源</th><th>折算口径</th><th>原始值</th><th>折算</th><th>归属</th></tr></thead><tbody>' +
+    rows + "</tbody></table>" +
+    '<p class="note" style="margin-top:8px">原始值按原表口径呈现，只做单位换算不做平滑；' +
+    "标代理者以同源替代指标折算，替代原因写在方法页；标备用者已入库但不参与综合分。</p>";
 }
 
 /* ── 企业页 ── */

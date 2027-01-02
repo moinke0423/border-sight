@@ -3950,19 +3950,19 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
 /* 品类三列原来 min-height 244，企业页只有 6 行选项，底下空出一大片；压到 196 更贴预览图的紧凑感 */
 #v-enterprise .cat3 .cat-c { min-height: 196px; }
 
-/* ═══════════════════ v5.159 · 国别页自适应双栏 ═══════════════════
-   思路：左右栏不再写死卡片，改由 app.js 的 packCtyGrid() 按实测高度装箱。
-   CSS 这边只做三件事：两栏等宽、列内纵向排列、长表卡内滚动（限高后每张卡高度可预期，
-   装箱才可能把两栏收尾摆齐）。栏内卡片顺序、谁在哪一栏，全由 JS 决定。 */
+/* ═══════════════════ v5.212 · 国别页版面（取代 v5.159 的自动装箱） ═══════════════════
+   旧版按实测高度枚举装箱，同一国的卡会在左右栏之间挪位置；新版把版面定死：
+   总览、命中规则、指标观测跨两栏，分维构成与全球分布并排，窄屏一律单栏。
+   packCtyGrid() 现在只负责按屏幕宽窄挂 .cty-two，不再搬动任何卡片。 */
 #v-country .cty-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 11px;
-  align-items: start;
 }
-#v-country .cty-grid > .cty-col { display: flex; flex-direction: column; gap: 11px; min-width: 0; }
-#v-country .cty-grid > .cty-col > .card { min-width: 0; }
-#v-country .cty-grid > .cty-col > .card + .card { margin-top: 0; }
+#v-country .cty-grid.cty-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+#v-country .cty-grid > .cty-span2 { grid-column: 1 / -1; }
+#v-country .cty-grid > .card { min-width: 0; }
+#v-country .cty-grid > .card + .card { margin-top: 0; }
 
 /* 长内容在卡内滚动：命中规则、分维构成、指标观测三张表都套 .cty-scroll */
 #v-country .cty-scroll {
@@ -3984,9 +3984,8 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
   backdrop-filter: blur(4px);
 }
 #v-country .cty-hits.cty-scroll { padding-right: 2px; }
-#v-country .note.cty-scroll { line-height: 1.8; }/* 六维瓦片：双栏时栏宽只有一半，一列三个会把「出口管制与两用物项」截断，改两列；
-   单栏（窄屏）时仍按原三列铺，别白白拉高卡片。.cty-two 由 packCtyGrid() 挂上 */
-#v-country .cty-grid.cty-two .dim-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#v-country .note.cty-scroll { line-height: 1.8; }
+/* v5.212：六维瓦片（.dim-tiles）已并入总览读数条，这条按栏宽改两列的补丁随之作废 */
 /* 卡内还有内容没到底：底部淡出，代替「被一刀切」的生硬断行 */
 #v-country .cty-scroll.more {
   -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 26px), rgba(0, 0, 0, .06));
@@ -4891,3 +4890,264 @@ html, body { background-attachment: scroll; }
 @media (max-width: 1120px) {
   #topTime { display: none; }
 }
+
+/* ═══════════════════ v5.212 · 国别页总览与图表 ═══════════════════
+   这一节只服务国别页：总览（雷达 / 名次刻度 / 六维读数条）、加权贡献条、全球分布柱。
+   配色沿用全站两套色板——六维取 DIM_HUE、数值取 bandOf 五档色，不另造颜色。
+   卡片的玻璃结构、描边与泛光仍由 .card 提供，这里只换 --tint/--ea 这组变量。 */
+#v-country .cty-ov { padding: 14px 16px 12px; }
+#v-country .cty-make {
+  --tint: 79, 230, 178; --tint2: 53, 208, 224; --ti: .15;
+  --ea: rgba(79, 230, 178, .52); --eb: rgba(53, 208, 224, .24); --eg: rgba(79, 230, 178, .15);
+}
+#v-country .cty-dist {
+  --tint: 185, 140, 255; --tint2: 140, 134, 255; --ti: .15;
+  --ea: rgba(185, 140, 255, .50); --eb: rgba(140, 134, 255, .24); --eg: rgba(185, 140, 255, .15);
+}
+#v-country .cty-cardhits {
+  --tint: 255, 179, 71; --tint2: 255, 106, 0; --ti: .14;
+  --ea: rgba(255, 179, 71, .48); --eb: rgba(255, 106, 0, .22); --eg: rgba(255, 179, 71, .14);
+}
+#v-country .cty-ind {
+  --tint: 95, 168, 255; --tint2: 79, 230, 178; --ti: .14;
+  --ea: rgba(95, 168, 255, .48); --eb: rgba(79, 230, 178, .22); --eg: rgba(95, 168, 255, .14);
+}
+
+/* ── 总览三列：雷达 ｜ 综合分与名次 ｜ 六维读数 ── */
+.ov-top {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 226px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  margin-top: 4px;
+}
+.ov-radar { min-width: 0; }
+.ov-radar .radar-svg { display: block; width: 100%; height: auto; }
+.ov-mid { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ov-sc { display: flex; align-items: flex-end; gap: 8px; }
+.ov-sc b {
+  font-family: var(--mono); font-size: 40px; font-weight: 600; line-height: .9; letter-spacing: -1.6px;
+  text-shadow: 0 0 26px color-mix(in srgb, currentColor 34%, transparent);
+}
+.ov-sc span { display: block; padding-bottom: 3px; font-size: 11px; color: #C6DBE4; letter-spacing: .4px; }
+.ov-sc span i { display: block; margin-top: 2px; font-style: normal; font-family: var(--mono);
+  font-size: 8.8px; color: #6E8090; letter-spacing: .5px; }
+/* 名次刻度：左端最轻、右端最重，白针就是这一国的位置 */
+.ov-rk-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  font-size: 10.5px; color: #8CA1AC; letter-spacing: .3px; }
+.ov-rk-h b { font-family: var(--mono); font-size: 12px; color: #E7F6FA; letter-spacing: .2px; }
+.ov-rk-t {
+  position: relative; height: 5px; margin: 7px 0 5px; border-radius: 3px;
+  background: linear-gradient(90deg, rgba(64, 224, 176, .62), rgba(239, 208, 78, .34) 48%, rgba(242, 96, 80, .66));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 12px -4px rgba(239, 208, 78, .34);
+}
+.ov-rk-t u {
+  position: absolute; top: -4px; width: 3px; height: 13px; margin-left: -1.5px; border-radius: 2px;
+  background: #EAF9FD; box-shadow: 0 0 9px rgba(234, 249, 253, .9), 0 0 3px #fff;
+}
+.ov-rk-f { display: flex; justify-content: space-between; font-size: 9px; color: #64798A; letter-spacing: .3px; }
+.ov-rk-f span:nth-child(2) { color: #A9C0CB; }
+.ov-kvs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+.ov-kv {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  padding-bottom: 3px; border-bottom: 1px dashed rgba(255, 255, 255, .07);
+  font-size: 10px; color: #8CA1AC; letter-spacing: .2px;
+}
+.ov-kv b { font-family: var(--mono); font-size: 10.5px; color: #E7F6FA; white-space: nowrap; }
+
+/* ── 六维读数条：档位色做渐变，末端白光收口，外侧同色泛光 ── */
+.ov-bars { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.ovb-hd, .ovb {
+  display: grid;
+  grid-template-columns: minmax(0, 118px) minmax(0, 1fr) 44px 42px;
+  gap: 10px;
+  align-items: center;
+}
+.ovb-hd { font-size: 8.8px; color: #64798A; letter-spacing: .4px; text-align: right; }
+.ovb-hd span:first-child { text-align: left; }
+.ovb-n { display: flex; align-items: baseline; gap: 5px; min-width: 0; font-size: 10.5px; color: #C6DBE4; }
+.ovb-n b { font-family: var(--mono); font-size: 9.6px; color: #8FB0BF; letter-spacing: .4px; }
+.ovb-n small { margin-left: auto; font-family: var(--mono); font-size: 9px; color: #64798A; }
+.ovb-t {
+  position: relative; display: block; height: 7px; border-radius: 4px; overflow: hidden;
+  background: rgba(255, 255, 255, .055); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.ovb-t > i {
+  position: relative; display: block; width: 0; height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--dc) 44%, #08131A) 0%,
+    var(--dc) 62%,
+    color-mix(in srgb, var(--dc) 74%, #FFFFFF) 100%);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--dc) 70%, transparent),
+    0 0 18px color-mix(in srgb, var(--dc) 32%, transparent);
+  transition: width .62s cubic-bezier(.2, .8, .2, 1);
+}
+/* 一道白光沿条扫过一次，和首页 KPI 条同一个动作，条长到真值以后再走 */
+.ovb-t > i::after {
+  content: "";
+  position: absolute; top: -2px; bottom: -2px; left: 0; width: 30%;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .62), rgba(255, 255, 255, 0));
+  transform: translate3d(-120%, 0, 0);
+  animation: ovSweep 1.5s cubic-bezier(.3, .7, .4, 1) .5s 1 both;
+  pointer-events: none;
+}
+@keyframes ovSweep {
+  0% { transform: translate3d(-120%, 0, 0); opacity: 0; }
+  22% { opacity: 1; }
+  100% { transform: translate3d(420%, 0, 0); opacity: 0; }
+}
+.ovb-v {
+  text-align: right; font-family: var(--mono); font-size: 13px; font-weight: 600;
+  color: var(--dc); text-shadow: 0 0 12px color-mix(in srgb, var(--dc) 30%, transparent);
+}
+.ovb-d { text-align: right; font-style: normal; font-family: var(--mono); font-size: 10px; letter-spacing: -.2px; }
+.ov-foot {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 16px; align-items: baseline;
+  margin-top: 12px; padding-top: 9px; border-top: 1px solid rgba(255, 255, 255, .06);
+  font-size: 10.5px; color: #C6DBE4; letter-spacing: .2px;
+}
+.ov-foot u { margin-right: 5px; text-decoration: none; color: #64798A; }
+.ov-foot .ov-fx { justify-self: end; color: #8CA1AC; }
+
+/* ── 加权贡献占比条 ── */
+.ct-wnote { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 5px;
+  font-size: 9.5px; color: #8CA1AC; letter-spacing: .3px; }
+.ct-wnote span:last-child { color: #64798A; }
+.ct-bar {
+  display: flex; height: 10px; border-radius: 5px; overflow: hidden;
+  background: rgba(255, 255, 255, .045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px rgba(255, 255, 255, .035);
+}
+.ct-bar i {
+  display: block; height: 100%;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--dh) 86%, #FFFFFF) 0%, var(--dh) 52%,
+    color-mix(in srgb, var(--dh) 62%, #060E12) 100%);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--dh) 30%, transparent);
+}
+.ct-bar i + i { margin-left: 1px; }
+.ct-leg { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 7px;
+  font-family: var(--mono); font-size: 9.5px; color: #8CA1AC; }
+.ct-leg span b { margin-right: 4px; font-size: 9.6px; color: var(--dh); letter-spacing: .3px; }
+
+/* ── 全球分布柱 ── */
+/* 卡片本身是纵向 flex，柱区吃掉剩余高度：和左边的分维构成同一行时两根柱不会一高一矮留白 */
+#v-country .cty-dist { display: flex; flex-direction: column; }
+.dh-plot {
+  position: relative; display: flex; align-items: stretch; gap: 4px;
+  flex: 0 0 auto; height: 172px; margin-top: 14px; padding-bottom: 1px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+}
+.dh-c { position: relative; flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; min-width: 0; }
+.dh-c i {
+  display: block; width: 100%; border-radius: 3px 3px 0 0;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--dc) 90%, #FFFFFF) 0%, var(--dc) 56%,
+    color-mix(in srgb, var(--dc) 46%, #06101A) 100%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--dc) 32%, transparent);
+  transition: box-shadow .2s;
+}
+.dh-c.on i {
+  outline: 1px solid rgba(255, 255, 255, .46); outline-offset: 1px;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--dc) 66%, transparent);
+}
+.dh-med { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed rgba(255, 255, 255, .38); }
+.dh-mk {
+  position: absolute; top: -4px; transform: translateX(-50%);
+  padding: 1px 5px; border-radius: 4px; white-space: nowrap;
+  font-family: var(--mono); font-size: 9.4px; font-weight: 600;
+  color: color-mix(in srgb, var(--dc) 62%, #FFFFFF);
+  background: color-mix(in srgb, var(--dc) 18%, rgba(8, 18, 24, .8));
+  border: 1px solid color-mix(in srgb, var(--dc) 52%, transparent);
+  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--dc) 55%, transparent);
+}
+.dh-axis { display: flex; justify-content: space-between; margin-top: 4px;
+  font-family: var(--mono); font-size: 9px; color: #64798A; }
+.dh-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 9px; font-size: 9.5px; color: #8CA1AC; }
+.dh-lg i { display: inline-block; width: 10px; height: 2px; margin-right: 5px; vertical-align: 3px;
+  background: rgba(255, 255, 255, .38); }
+.dh-lg .dh-lgm i { background: none; border-top: 1px dashed rgba(255, 255, 255, .38); }
+.dh-tx { margin-top: 8px; }
+
+/* ── 两张长表：维度标、分值胶囊、来源副行 ── */
+.ta-r { text-align: right; }
+.dim-tag { font-family: var(--mono); font-size: 9.8px; font-weight: 600; letter-spacing: .4px; }
+.dh-n { margin-left: 6px; font-size: 10px; color: #64798A; }
+.ct-n { font-size: 11px; color: #DFF6EF; }
+.tiny { font-size: 9.4px; letter-spacing: .2px; }
+.fin {
+  display: inline-block; min-width: 42px; padding: 1px 7px; border-radius: 5px; text-align: center;
+  font-family: var(--mono); font-size: 10.5px;
+  color: var(--sc); background: color-mix(in srgb, var(--sc) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sc) 34%, transparent);
+}
+.sev {
+  display: inline-block; min-width: 28px; padding: 1px 6px; border-radius: 5px; text-align: center;
+  font-family: var(--mono); font-size: 10.5px;
+  color: var(--sc); background: color-mix(in srgb, var(--sc) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--sc) 36%, transparent);
+}
+.indy { display: block; margin-top: 2px; font-size: 9.4px; color: #64798A; letter-spacing: .2px; }
+.unit { margin-left: 4px; font-size: 9px; color: #64798A; }
+#v-country tr.off td { opacity: .5; }
+
+@media (max-width: 1240px) {
+  .ov-top { grid-template-columns: 190px minmax(0, 210px) minmax(0, 1fr); gap: 14px; }
+  .ovb-hd, .ovb { grid-template-columns: minmax(0, 104px) minmax(0, 1fr) 42px 38px; gap: 8px; }
+}
+@media (max-width: 1080px) {
+  /* 中列先让位：雷达与分数并排，六维条整行落到下面 */
+  .ov-top { grid-template-columns: 190px minmax(0, 1fr); }
+  .ov-bars { grid-column: 1 / -1; margin-top: 4px; }
+}
+@media (max-width: 680px) {
+  .ov-top { grid-template-columns: minmax(0, 1fr); }
+  .ov-radar { max-width: 220px; margin: 0 auto; }
+  .ov-sc b { font-size: 34px; }
+  .ov-foot { grid-template-columns: 1fr; gap: 5px; }
+  .ov-foot .ov-fx { justify-self: start; }
+  .ct-wnote { flex-direction: column; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ovb-t > i { transition: none; }
+  .ovb-t > i::after { animation: none; opacity: 0; }
+}
+/* 同区间法域：分布图下面的一条可点击小卡，补足「跟我一档的是谁」 */
+.dh-peers { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(255, 255, 255, .09); }
+.dh-ph { display: flex; justify-content: space-between; gap: 8px; font-size: 9.5px; color: #8CA1AC; letter-spacing: .3px; }
+.dh-ph span:first-child { color: #C6DBE4; }
+.dh-pl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+.dh-peer {
+  display: flex; align-items: center; gap: 5px; min-width: 0; padding: 4px 7px; border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, .075); background: rgba(255, 255, 255, .035);
+  cursor: pointer; transition: border-color .16s, background .16s;
+}
+.dh-peer:hover { border-color: rgba(185, 140, 255, .42); background: rgba(185, 140, 255, .07); }
+.dh-peer .flag { flex: 0 0 auto; width: 16px; height: 11px; border-radius: 2px; object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+.dh-peer b { min-width: 0; font-size: 10.5px; font-weight: 400; color: #DFF6EF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dh-peer i { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 10px; }
+@media (max-width: 680px) { .dh-pl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* 各维全球分位：一条细轨 + 分位填充；和左边的加权贡献条区分开 */
+.dh-pct { margin-top: 11px; padding-top: 9px; border-top: 1px dashed rgba(255, 255, 255, .09); }
+.dp-h { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 9.5px; color: #8CA1AC; letter-spacing: .3px; }
+.dp-h span:first-child { color: #C6DBE4; }
+.dp-r { display: grid; grid-template-columns: 8px 56px minmax(0, 1fr) 34px 62px; align-items: center; gap: 6px; height: 21px; }
+.dp-d { width: 7px; height: 7px; border-radius: 50%; background: var(--dc); box-shadow: 0 0 6px color-mix(in srgb, var(--dc) 70%, transparent); }
+.dp-n { font-size: 10px; color: #B7CBD6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dp-t { position: relative; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.dp-t > i { display: block; height: 100%; width: var(--w); border-radius: 3px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .1), color-mix(in srgb, var(--dc) 82%, transparent));
+  box-shadow: 0 0 8px color-mix(in srgb, var(--dc) 45%, transparent); }
+.dp-v { text-align: right; font-family: var(--mono); font-size: 10px; color: #DFF6EF; }
+.dp-p { text-align: right; font-size: 9.5px; color: #8CA1AC; white-space: nowrap; }
+/* 指标观测：列宽按内容配比（原来编号与指标挤在左、原始值甩到最右，中间一大片空白） */
+#v-country .cty-ind .cty-scroll { max-height: none; }
+#v-country .cty-ind table.tb { table-layout: fixed; }
+#v-country .cty-ind th:nth-child(1), #v-country .cty-ind td:nth-child(1) { width: 84px; }
+#v-country .cty-ind th:nth-child(2), #v-country .cty-ind td:nth-child(2) { width: 330px; }
+#v-country .cty-ind th:nth-child(4), #v-country .cty-ind td:nth-child(4) { width: 178px; }
+#v-country .cty-ind th:nth-child(5), #v-country .cty-ind td:nth-child(5) { width: 92px; }
+#v-country .cty-ind th:nth-child(6), #v-country .cty-ind td:nth-child(6) { width: 92px; }
+#v-country .cty-ind td.cut { font-size: 10px; color: #9FB4BF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#v-country .cty-ind .unit { margin-left: 4px; font-size: 9.5px; color: #7E93A0; letter-spacing: 0; }
