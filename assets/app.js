@@ -4361,9 +4361,12 @@ function renderTime() {
   const bars = winM.map((m) => {
     const n = cntM[m];
     const isFut = m > curM;
+    /* 柱高按最大值归一，数字贴在各自柱顶上方：同类柱有高有低，数字跟着柱子走，
+       不再统一飘在图区顶端（那样读不出哪根柱子对应哪个数） */
+    const hh = n ? Math.max(7, Math.round((n / mxM) * 100)) : 0;
+    const tag = n ? "<b style=\"bottom:calc(" + hh + "% + 4px)\">" + n + "</b>" : "";
     return '<div class="ct-b' + (m === curM ? " now" : "") + (isFut ? " fut" : "") +
-      '" title="' + esc(m) + " · " + n + ' 条"><i style="height:' + (n ? Math.max(7, Math.round((n / mxM) * 100)) : 0) + '%"></i>' +
-      ((m === curM || isFut) && n ? "<b>" + n + "</b>" : "") + "</div>";
+      '" title="' + esc(m) + " · " + n + ' 条"><i style="height:' + hh + '%"></i>' + tag + "</div>";
   }).join("");
 
   const kpi = (label, en, val, sub, color, bar) => '<div class="ct-k" style="--kc:' + color + '">' +
