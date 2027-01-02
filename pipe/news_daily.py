@@ -631,6 +631,13 @@ def parse_ogd_json(payload, jur="", lang="", limit=80):
         ogd = j.get("OgdSearchResult") or {}
         res = ogd.get("OgdDocumentResults") or {}
         refs = res.get("OgdDocumentReference") or []
+        # 检索型 JSON 接口（联邦公报 documents.json 的 results、通用 data/items/documents 数组）
+        if not refs:
+            for key in ("results", "data", "items", "documents", "records"):
+                v = j.get(key)
+                if isinstance(v, list) and v and isinstance(v[0], dict):
+                    refs = v
+                    break
     elif isinstance(j, list):
         refs = j
     for ref in refs:
@@ -657,8 +664,9 @@ def parse_ogd_json(payload, jur="", lang="", limit=80):
                 dt = feed_date(kons.get("Inkrafttretensdatum") or "")
         else:
             title = (ref.get("title") or ref.get("name") or "").strip()
-            link = (ref.get("link") or ref.get("url") or "").strip()
-            dt = feed_date(ref.get("date") or ref.get("published") or ref.get("updated") or "")
+            link = (ref.get("link") or ref.get("url") or ref.get("html_url") or "").strip()
+            dt = feed_date(ref.get("date") or ref.get("published") or ref.get("updated") or "") or feed_date(
+                ref.get("publication_date") or ref.get("published_at") or ref.get("date_issued") or "")
         if not title or not link or dt is None:
             continue
         out.append({
@@ -947,6 +955,29 @@ def _headers_for(src):
     return {"User-Agent": ua, "Accept": accept, "Accept-Language": "en-US,en;q=0.9,*;q=0.5"}
 
 
+_URL_TOK = re.compile(r"\{(TODAY)(?:([+-])(\d{1,3})D)?\}")
+
+
+def _expand_url(u):
+    """把源 URL 里的 {TODAY}、{TODAY-21D} 换成当天日期（北京时区）。
+
+    很多政府检索接口（联邦公报 documents.json、部分公报 search 页）只能给时间段，
+    写死日期两三天后就开始漏当期条目，务必在源里写占位符、由这里按天展开。
+    """
+    if not u or "{" not in u:
+        return u
+    today = now_cst().date()
+
+    def rep(m):
+        d = today
+        if m.group(2):
+            k = int(m.group(3))
+            d = today - timedelta(days=k) if m.group(2) == "-" else today + timedelta(days=k)
+        return d.strftime("%Y-%m-%d")
+
+    return _URL_TOK.sub(rep, u)
+
+
 def fetch_source(sess, src, tries=2, verbose=False):
     """单个官方源。返回 (articles, err)。"""
     last = ""
@@ -954,13 +985,14 @@ def fetch_source(sess, src, tries=2, verbose=False):
     # 少数政府站证书链不完整（莱索托 gov.ls 实测缺中间证书，浏览器能开、requests 报 SSLCertVerificationError）。
     # 这类源在台账里写 tls: insecure，只放宽这一条对公开信息的校验，别的源仍走严格校验。
     verify_tls = (src.get("tls") or "") != "insecure"
+    url = _expand_url(src["url"])
     for i in range(tries):
         try:
-            r = sess.get(src["url"], headers=_headers_for(src), timeout=timeout, verify=verify_tls)
+            r = sess.get(url, headers=_headers_for(src), timeout=timeout, verify=verify_tls)
             if r.status_code == 200:
                 if src.get("selector"):
                     txt = _decode_body(r)
-                    arts = parse_html_list(txt, src["selector"], src["url"],
+                    arts = parse_html_list(txt, src["selector"], url,
                                            src.get("jur") or "", src.get("lang") or "",
                                            href_re=src.get("href_re"))
                     if not arts and not last:
@@ -1069,15 +1101,15 @@ def collect(rules, names, sample_dir=None, verbose=True):
     # 硬塞进来只会占满"无事件族命中"的丢弃日志，还容易用编号误撞词库。
     srcs = load_json(DATA / "news_sources.json", {}) or {}
     srcs = (srcs.get("sources") if isinstance(srcs, dict) else srcs) or []
-    # 官方源彼此独立，4 线程并发拉：串行时 19 个源里只要两三个超时（各 20s×2 次）
-    # 就要多等两三分钟，是上一趟跑满 19 分钟的主因之一。
+    # 官方源彼此独立，并发拉：串行时只要两三个超时（各 20s×2 次）就要多等两三分钟。
+    # 2027-01-02 源台账从 52 条扩到 95 条，并发从 4 提到 6，避免这一段吃掉整轮预算。
     def _fetch_one(src):
         if time.time() - t0 > budget + 180:
             return [], "时间预算耗尽"
         return fetch_source(requests.Session(), src, verbose=verbose)
 
     _res = {}
-    with ThreadPoolExecutor(max_workers=4) as _ex:
+    with ThreadPoolExecutor(max_workers=6) as _ex:
         _futs = {_ex.submit(_fetch_one, s): s for s in srcs}
         for _f in as_completed(_futs):
             _s = _futs[_f]
