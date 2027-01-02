@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T15:29:49+0800",
+ "checked_at": "2027-01-02T15:53:43+0800",
  "window_days": 21,
  "sources": [
   {
@@ -295,9 +295,9 @@
    "org": "密克罗尼西亚联邦政府",
    "url": "https://gov.fm/feed",
    "mode": "score",
-   "n": 10,
-   "n_window": 10,
-   "err": ""
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 415"
   },
   {
    "jur": "GBR",
@@ -332,7 +332,7 @@
    "url": "https://www.bog.gov.gh/news/feed/",
    "mode": "score",
    "n": 10,
-   "n_window": 8,
+   "n_window": 7,
    "err": ""
   },
   {
@@ -403,18 +403,18 @@
    "org": "INA 伊拉克国家通讯社 (Iraqi News Agency)",
    "url": "https://ina.iq/rssdzen.xml",
    "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "HTTP 403"
+   "n": 13,
+   "n_window": 13,
+   "err": ""
   },
   {
    "jur": "ISL",
    "org": "Stjórnartíðindi B 部（法规公报）",
    "url": "https://api.stjornartidindi.is/api/v1/rss/b-deild",
    "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "HTTP 403"
+   "n": 80,
+   "n_window": 80,
+   "err": ""
   },
   {
    "jur": "ISR",
@@ -457,36 +457,36 @@
    "org": "Communications Authority of Kenya",
    "url": "https://www.ca.go.ke/rss.xml",
    "mode": "score",
-   "n": 10,
-   "n_window": 6,
-   "err": ""
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 415"
   },
   {
    "jur": "KHM",
    "org": "AKP 柬埔寨新闻社 (Agence Kampuchea Presse)",
    "url": "https://www.akp.gov.kh/rss.xml",
    "mode": "score",
-   "n": 50,
-   "n_window": 50,
-   "err": ""
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 415"
   },
   {
    "jur": "KOR",
    "org": "KCC 新闻页",
    "url": "https://www.kmcc.go.kr/user.do?DC=kccNews&pageId=Ma020401",
    "mode": "index",
-   "n": 27,
-   "n_window": 22,
-   "err": ""
+   "n": 0,
+   "n_window": 0,
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.kmcc.go.kr', port=443): Max retries exceeded with url: /user.do?DC=kccNews&pageId=Ma020401 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kmcc.go.kr', port=443) at 0x7f8fb83c3020>, 'Connection to www.kmcc.go.kr timed out. (connect timeout=30)'))"
   },
   {
    "jur": "KOR",
    "org": "MOTIE 产业通商部 (산업통상부)",
    "url": "https://www.motie.go.kr/",
    "mode": "index",
-   "n": 47,
-   "n_window": 36,
-   "err": ""
+   "n": 0,
+   "n_window": 0,
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.motie.go.kr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.motie.go.kr', port=443) at 0x7f8fb83c3200>, 'Connection to www.motie.go.kr timed out. (connect timeout=30)'))"
   },
   {
    "jur": "LAO",
@@ -556,8 +556,8 @@
    "org": "黑山政府",
    "url": "https://rss.gov.me",
    "mode": "index",
-   "n": 37,
-   "n_window": 37,
+   "n": 36,
+   "n_window": 36,
    "err": ""
   },
   {
@@ -585,7 +585,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.parliament.na', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parliament.na', port=443) at 0x7fd8cc24a780>, 'Connection to www.parliament.na timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.parliament.na', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parliament.na', port=443) at 0x7f8fb406f2f0>, 'Connection to www.parliament.na timed out. (connect timeout=30)'))"
   },
   {
    "jur": "NGA",
@@ -756,7 +756,7 @@
    "mode": "index",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.mj.gov.tl', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.mj.gov.tl', port=443) at 0x7fd8cc24b980>, 'Connection to www.mj.gov.tl timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.mj.gov.tl', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.mj.gov.tl', port=443) at 0x7f8fb83c2210>, 'Connection to www.mj.gov.tl timed out. (connect timeout=30)'))"
   },
   {
    "jur": "TUR",

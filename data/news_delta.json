@@ -1,7 +1,7 @@
 {
  "meta": {
   "day": "2027.01.02",
-  "generated_at": "2027-01-02T15:29:49+0800",
+  "generated_at": "2027-01-02T15:53:43+0800",
   "mode": "google_rss",
   "rules_version": "1.0",
   "scoring": {
@@ -27,18 +27,18 @@
     "history_recap": 0.3
    }
   },
-  "queries_ok": 120,
-  "queries_fail": 3,
+  "queries_ok": 117,
+  "queries_fail": 7,
   "stale": false,
   "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"
  },
  "stats": {
-  "raw": 3298,
-  "kept": 9,
-  "dropped": 3283,
-  "clusters": 8,
+  "raw": 3237,
+  "kept": 2,
+  "dropped": 3229,
+  "clusters": 2,
   "verified": 131,
-  "observe": 8,
+  "observe": 2,
   "countries": 191,
   "new_verified": 0
  },
@@ -41895,61 +41895,13 @@
  "observe": [
   {
    "day": "2027.01.02",
-   "family": "D2-01",
-   "family_name": "武装冲突爆发与升级",
-   "dim": "D2",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "al-monitor"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "SAU",
-    "YEM"
-   ],
-   "title": "Yemen's Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa - Al-Monitor",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNGpCVGliZFVGZTR4THRqZDJyUFdPb0tPM3E2UE9QM2tWM3Zfa2hPMnhFajRLTkl6UW9sSUFiZkczUEc5UGNRaEEtb1NFajZoamt1YU5NWk9KUkdHVTBsRTdCVl93Sk9LTl9aOHRIVGRpdy1EeG5fSmZFcTVhNFJXT191QTdXZzFqQWdSOFVUVV90Ql81NTdKZWdJckl2UlNScWQtN2dWbWlSOEpka3dHczVGWVNBVWl6REVv?oc=5",
-   "domain": "al-monitor",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Yemen's Houthi-run Al Masirah TV says 11 killed in Saudi airstrike north of Sanaa - Al-Monitor",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNNGpCVGliZFVGZTR4THRqZDJyUFdPb0tPM3E2UE9QM2tWM3Zfa2hPMnhFajRLTkl6UW9sSUFiZkczUEc5UGNRaEEtb1NFajZoamt1YU5NWk9KUkdHVTBsRTdCVl93Sk9LTl9aOHRIVGRpdy1EeG5fSmZFcTVhNFJXT191QTdXZzFqQWdSOFVUVV90Ql81NTdKZWdJckl2UlNScWQtN2dWbWlSOEpka3dHczVGWVNBVWl6REVv?oc=5",
-     "domain": "al-monitor"
-    }
-   ],
-   "tags": [
-    "武装冲突爆发与升级",
-    "D2"
-   ],
-   "kw": [
-    "airstrike"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2027.01.02",
-   "family": "D1-04",
-   "family_name": "出口禁令",
+   "family": "D1-02",
+   "family_name": "关税豁免/排除/下调",
    "dim": "D1",
-   "direction": 1,
-   "strength": 5,
+   "direction": -1,
+   "strength": 4,
    "event_type": "regime",
-   "points": 0.0,
+   "points": -0.0,
    "decay": 1.0,
    "weight": 0.0,
    "tone_w": 1.0,
@@ -41959,281 +41911,46 @@
    "n_domains": 1,
    "n_countries": 1,
    "domains": [
-    "bloom pakistan"
+    "pattaya mail"
    ],
    "source_countries": [
     "US"
    ],
    "countries": [
-    "CHN"
+    "BTN",
+    "THA"
    ],
-   "title": "Donkey Meat Export Ban in Gwadar: Chinese Firm Threatens Factory Shutdown",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTW1HZnhkWDBmdnFFbUlSRVR1YnRqWUpPaVA5R2JkRTk5RjY1Y0JtY3p3Rk53THBVU3g4ZUF4Mjcwc0hHZjdFcUZnZUVUQWxKdTE2bkZ3SWdFSlliZjdicjRxNmF4a1Z0ZG1OY3A5dGVnUVUxalFGRUx5SFNkN2s2Z1VzbHl6b1ZPZFZOQ0U5OWJGcERWcW5OS3BPem93WThS?oc=5",
-   "domain": "bloom pakistan",
+   "title": "Thailand and Bhutan launch free trade deal with sweeping tariff cuts",
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcFhfdG9iNVMzVmlDTlVjMUdjaWZUZVBnZGpWa29RWlNOcDRKM2tkMDRnUFFZSUstVzdEUXpnbC1EVmFlOGlnWUlqTVlWNU9HalNHa0NKRDI5V3ZpX0ppSXFsdUtrY1RmY2hwNkFnQll2dEJtQlNURERiR0pyVjJIYzBJUlJBQndWRWk1ekE4SzZQVXBZOEt3Z1lUY1FsbnBiWjBMeC1jaEVuRGx4bktRbzJ4aFNjS2c?oc=5",
+   "domain": "pattaya mail",
    "lang": "en",
    "n_articles": 1,
    "links": [
     {
-     "title": "Donkey Meat Export Ban in Gwadar: Chinese Firm Threatens Factory Shutdown",
-     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTW1HZnhkWDBmdnFFbUlSRVR1YnRqWUpPaVA5R2JkRTk5RjY1Y0JtY3p3Rk53THBVU3g4ZUF4Mjcwc0hHZjdFcUZnZUVUQWxKdTE2bkZ3SWdFSlliZjdicjRxNmF4a1Z0ZG1OY3A5dGVnUVUxalFGRUx5SFNkN2s2Z1VzbHl6b1ZPZFZOQ0U5OWJGcERWcW5OS3BPem93WThS?oc=5",
-     "domain": "bloom pakistan"
+     "title": "Thailand and Bhutan launch free trade deal with sweeping tariff cuts",
+     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQcFhfdG9iNVMzVmlDTlVjMUdjaWZUZVBnZGpWa29RWlNOcDRKM2tkMDRnUFFZSUstVzdEUXpnbC1EVmFlOGlnWUlqTVlWNU9HalNHa0NKRDI5V3ZpX0ppSXFsdUtrY1RmY2hwNkFnQll2dEJtQlNURERiR0pyVjJIYzBJUlJBQndWRWk1ekE4SzZQVXBZOEt3Z1lUY1FsbnBiWjBMeC1jaEVuRGx4bktRbzJ4aFNjS2c?oc=5",
+     "domain": "pattaya mail"
     }
    ],
    "tags": [
-    "出口禁令",
+    "关税豁免/排除/下调",
     "D1"
    ],
    "kw": [
-    "export ban"
+    "tariff cut"
    ],
    "note": ""
   },
   {
-   "day": "2027.01.02",
-   "family": "D2-03",
-   "family_name": "经济与金融制裁",
-   "dim": "D2",
+   "day": "2027.01.01",
+   "family": "D1-01",
+   "family_name": "加征关税与附加税",
+   "dim": "D1",
    "direction": 1,
    "strength": 4,
    "event_type": "regime",
-   "points": 0.0,
-   "decay": 1.0,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "cedirates"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "NGA"
-   ],
-   "title": "Nigeria's banks face October 2027 sanctions deadline as regulator orders local storage of payment data",
-   "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTWgtYnFzaTREYldRV1hFeU9CTkg4a1VNVlFkU2k2aFZseUFIZkpJOUpIQ1Z4TXF1NTBsY0d6R1pFS0ZhbUY2YU1NclRTY1paTGxhTFNyMU9DRE8zV1FYeGlXY2RSaXo5Q2ctWW5LMFhvOUJzYXRvMmtFV1J3UTlxaG1zcm1CdE5kdk9ORkJuUjJPcHFBenY2dE5BdU9ZX0tTM21MYzVsR2dGbW9KSEhrSHZ3clNoVHFscjBKMGVsVXRwSzlCZXRRbw?oc=5",
-   "domain": "cedirates",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Nigeria's banks face October 2027 sanctions deadline as regulator orders local storage of payment data",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNTWgtYnFzaTREYldRV1hFeU9CTkg4a1VNVlFkU2k2aFZseUFIZkpJOUpIQ1Z4TXF1NTBsY0d6R1pFS0ZhbUY2YU1NclRTY1paTGxhTFNyMU9DRE8zV1FYeGlXY2RSaXo5Q2ctWW5LMFhvOUJzYXRvMmtFV1J3UTlxaG1zcm1CdE5kdk9ORkJuUjJPcHFBenY2dE5BdU9ZX0tTM21MYzVsR2dGbW9KSEhrSHZ3clNoVHFscjBKMGVsVXRwSzlCZXRRbw?oc=5",
-     "domain": "cedirates"
-    }
-   ],
-   "tags": [
-    "经济与金融制裁",
-    "D2"
-   ],
-   "kw": [
-    "sanctions"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2027.01.01",
-   "family": "D4-01",
-   "family_name": "航道受阻与封锁",
-   "dim": "D4",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 0.968,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "energynow"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "IRN",
-    "OMN"
-   ],
-   "title": "Iran Insists on Right to Control Shipping in Strait of Hormuz After Ship Hit Near Oman",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQMVNZTUZpUUVSWjRwR1Nzel82OFFpcDVmd1ZZQmQyd2xkTm9JU3g0SElPV1FuaG9ZZFl4WmQ3ZEVyNjFmbGQ0N1hPMkFFbUJMeUNlaEpGUTR6dU5YMG9lcjkxRHlQUGlqY0c0V3d1RmJVZVV0OFpZenplTi0wZnNuZTEwUUM5OWJlc2ZOeTEtQzNlYmc1WDdDQ0dsREVYc09ZQWtMYmxNT3RtVVJibFZPRDRhSlRHbEtZ?oc=5",
-   "domain": "energynow",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Iran Insists on Right to Control Shipping in Strait of Hormuz After Ship Hit Near Oman",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQMVNZTUZpUUVSWjRwR1Nzel82OFFpcDVmd1ZZQmQyd2xkTm9JU3g0SElPV1FuaG9ZZFl4WmQ3ZEVyNjFmbGQ0N1hPMkFFbUJMeUNlaEpGUTR6dU5YMG9lcjkxRHlQUGlqY0c0V3d1RmJVZVV0OFpZenplTi0wZnNuZTEwUUM5OWJlc2ZOeTEtQzNlYmc1WDdDQ0dsREVYc09ZQWtMYmxNT3RtVVJibFZPRDRhSlRHbEtZ?oc=5",
-     "domain": "energynow"
-    }
-   ],
-   "tags": [
-    "航道受阻与封锁",
-    "D4"
-   ],
-   "kw": [
-    "strait of hormuz"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2027.01.01",
-   "family": "D5-08",
-   "family_name": "合同违约与仲裁",
-   "dim": "D5",
-   "direction": 1,
-   "strength": 3,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 0.968,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "livemint"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "IND",
-    "QAT"
-   ],
-   "title": "Petronet LNG invokes force majeure: Qatar supply uncertainty raises concerns over India's gas imports",
-   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQRnBUQTFoeGpMQXdZQnJlVHJmb0M0bmJCd09ZQjdoakVpXzdSTlZnQWc1VDRNQnZLQmd1ZThZWUJUSk5JbkhkTk4wc2xyMkpSNkZqNVRRYllmdHljbzJUTnVhMC1zQmpyZnc5b0I2NHdrMGtmd2w2emFZUWtMWFctMU9vdzdxRS1DdmFKMkFOc2YxSDVubk1ZSDRSTFBjQTlfcmtPQTgxWnI3T1d6R01zMVlzX2xrWkQ2NlQyQTJuVERVa2tLMjNRSkUzSUlfUjkzV2d0dHc1c3hnSWJNUDZta0lDQUhuUdIB6wFBVV95cUxObmlXN1EzR3JndlF0bXBvOHRCSG1sZjc2cjhCMkpPcWpocVhhSTJ2N29SSml0SGRoQlR6dUlJdnVHcGVZTGJlLUNVUFpLLWtxc0R5QlVtdkVkTnA0aHJmamNRM2x1Y2dDRksxZGRFMU53SzRhd0s2MFViXzhsaEt4cmFSdXQyNUpPdkhvT1lVVXY0VERrU3pYaVp6Z3ZVSFFNYXkxWVV5NG1CbkRyVmJrQWQwLWFtTVo5MFZqSTZXLUdaRlFpdUxsa29uZXl5c2xvS1ZFNDZoMmQzMGhhZ1NzamJLRFRVakhweTdz?oc=5",
-   "domain": "livemint",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Petronet LNG invokes force majeure: Qatar supply uncertainty raises concerns over India's gas imports",
-     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQRnBUQTFoeGpMQXdZQnJlVHJmb0M0bmJCd09ZQjdoakVpXzdSTlZnQWc1VDRNQnZLQmd1ZThZWUJUSk5JbkhkTk4wc2xyMkpSNkZqNVRRYllmdHljbzJUTnVhMC1zQmpyZnc5b0I2NHdrMGtmd2w2emFZUWtMWFctMU9vdzdxRS1DdmFKMkFOc2YxSDVubk1ZSDRSTFBjQTlfcmtPQTgxWnI3T1d6R01zMVlzX2xrWkQ2NlQyQTJuVERVa2tLMjNRSkUzSUlfUjkzV2d0dHc1c3hnSWJNUDZta0lDQUhuUdIB6wFBVV95cUxObmlXN1EzR3JndlF0bXBvOHRCSG1sZjc2cjhCMkpPcWpocVhhSTJ2N29SSml0SGRoQlR6dUlJdnVHcGVZTGJlLUNVUFpLLWtxc0R5QlVtdkVkTnA0aHJmamNRM2x1Y2dDRksxZGRFMU53SzRhd0s2MFViXzhsaEt4cmFSdXQyNUpPdkhvT1lVVXY0VERrU3pYaVp6Z3ZVSFFNYXkxWVV5NG1CbkRyVmJrQWQwLWFtTVo5MFZqSTZXLUdaRlFpdUxsa29uZXl5c2xvS1ZFNDZoMmQzMGhhZ1NzamJLRFRVakhweTdz?oc=5",
-     "domain": "livemint"
-    }
-   ],
-   "tags": [
-    "合同违约与仲裁",
-    "D5"
-   ],
-   "kw": [
-    "force majeure"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.31",
-   "family": "D4-01",
-   "family_name": "航道受阻与封锁",
-   "dim": "D4",
-   "direction": 1,
-   "strength": 5,
-   "event_type": "shock",
-   "points": 0.0,
-   "decay": 0.936,
-   "weight": 0.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "单源，仅入观察池",
-   "verified": false,
-   "n_domains": 1,
-   "n_countries": 1,
-   "domains": [
-    "energynow"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [
-    "PAN"
-   ],
-   "title": "Panama Canal to Name Shortlisted Bidders for Terminal Project by Year-End",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcHJhNkczemRiaXU4aXJXQlZ5aVVOOG9jNl9scW9SbkQ5aXVuaFloVmc5ZkRtNG5Ib3Zmalc5VmlTUlFVS1NjWkdyby1Gemg4U2VfX1VDcm9jeG9pZkpndzNmQmRVQXdRWTBKY29KZWtpQjlfSk5wcWMxcE9tYXlkbnlrNzJLZERBRTNEcmIweDl6YXJJZTdHMV8tMTZ3ZmRkclpvLTJlbw?oc=5",
-   "domain": "energynow",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Panama Canal to Name Shortlisted Bidders for Terminal Project by Year-End",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcHJhNkczemRiaXU4aXJXQlZ5aVVOOG9jNl9scW9SbkQ5aXVuaFloVmc5ZkRtNG5Ib3Zmalc5VmlTUlFVS1NjWkdyby1Gemg4U2VfX1VDcm9jeG9pZkpndzNmQmRVQXdRWTBKY29KZWtpQjlfSk5wcWMxcE9tYXlkbnlrNzJLZERBRTNEcmIweDl6YXJJZTdHMV8tMTZ3ZmRkclpvLTJlbw?oc=5",
-     "domain": "energynow"
-    }
-   ],
-   "tags": [
-    "航道受阻与封锁",
-    "D4"
-   ],
-   "kw": [
-    "panama canal"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.30",
-   "family": "D4-02",
-   "family_name": "港口罢工与拥堵",
-   "dim": "D4",
-   "direction": 1,
-   "strength": 4,
-   "event_type": "shock",
    "points": 5.0,
-   "decay": 0.906,
-   "weight": 1.0,
-   "tone_w": 1.0,
-   "hedge_w": 1.0,
-   "gate": "同事件冷却（3 天内已计过）",
-   "verified": false,
-   "n_domains": 2,
-   "n_countries": 1,
-   "domains": [
-    "shipping telegraph",
-    "simply wall st"
-   ],
-   "source_countries": [
-    "US"
-   ],
-   "countries": [],
-   "title": "Port congestion has become a new normal, says MSC chief",
-   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRU50NWJtVEdTV2EwWjJ5UXZPdDlCY2pUbnNDOGt2Q2F0clhFc0l6SWZBS2NiRWVMbS1veVhoZDB2aFNxVFJzMXduaWJHVEZtZXpzcTAwY1RDbjhqck1NZ293T0ttd1BHajRYX29VV2luV295WWN1YkotSnpQb1ZpWHVCNTFhZWFNSWdhRDRRODZSaFdlSlFSb3R1ZnBUMUJkdnc?oc=5",
-   "domain": "shipping telegraph",
-   "lang": "en",
-   "n_articles": 1,
-   "links": [
-    {
-     "title": "Port congestion has become a new normal, says MSC chief",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQRU50NWJtVEdTV2EwWjJ5UXZPdDlCY2pUbnNDOGt2Q2F0clhFc0l6SWZBS2NiRWVMbS1veVhoZDB2aFNxVFJzMXduaWJHVEZtZXpzcTAwY1RDbjhqck1NZ293T0ttd1BHajRYX29VV2luV295WWN1YkotSnpQb1ZpWHVCNTFhZWFNSWdhRDRRODZSaFdlSlFSb3R1ZnBUMUJkdnc?oc=5",
-     "domain": "shipping telegraph"
-    }
-   ],
-   "tags": [
-    "港口罢工与拥堵",
-    "D4"
-   ],
-   "kw": [
-    "port congestion"
-   ],
-   "note": ""
-  },
-  {
-   "day": "2026.12.30",
-   "family": "D5-05",
-   "family_name": "产品责任与消费者诉讼",
-   "dim": "D5",
-   "direction": 1,
-   "strength": 3,
-   "event_type": "shock",
-   "points": 3.5,
-   "decay": 0.906,
+   "decay": 1.0,
    "weight": 1.0,
    "tone_w": 1.0,
    "hedge_w": 1.0,
@@ -42242,36 +41959,33 @@
    "n_domains": 2,
    "n_countries": 1,
    "domains": [
-    "national law review",
-    "pr newswire"
+    "ck news today",
+    "sarnia news today"
    ],
    "source_countries": [
     "US"
    ],
-   "countries": [],
-   "title": "Kaplan Fox Announces a Securities Class Action Filed Against Alig",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSXlLOXBPS2Rvb0VtVGhxWHhVdi1uRTZtSjdOUUVRRjJCVGFNQUtVb3VBNm5WM3V6ZG5BUmpaWmlEWkdOVElJWmpXZVkzMUF5RUxvbnhhMm9GamI3emI4UmdUU1dOMkJIMjRtekM4UkxCNFRGSkFqSk9fYWhUWFRyeTJmNkZOd0lhbFRnUDdaRnJOLWdzMEkyOXNLTzNOYVpFS1BFeGw4aXZtWEk3SmxB?oc=5",
-   "domain": "national law review",
+   "countries": [
+    "USA"
+   ],
+   "title": "Francis shares message of support for auto industry as U.S. plans tariff increase",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQNlhsdW9wSWlrRmVZYnNzTFZhQWFyX0dEOGhTeTZWWDVCTDV0MXZQZ2R4S1BnTUJwek5yTnBWbmJFWGtaeXIzb1lYWTVZV3J6WnJtNjVXQk9PN04yX0FiRjVEZThWV1Z2b3BQQkcxeFY0YmJtdEpwZ0ZjeEVXVmNPdm5menMwYnZqUHV1WkJ1RmZYSGR2aFBRNEtSZWx4RXBsdXlrSzk2alRGX2VnSldXU2w1NzYzZmhodEtYT1luM3QzZzl0?oc=5",
+   "domain": "ck news today",
    "lang": "en",
-   "n_articles": 2,
+   "n_articles": 1,
    "links": [
     {
-     "title": "Kaplan Fox Announces a Securities Class Action Filed Against Alig",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQSXlLOXBPS2Rvb0VtVGhxWHhVdi1uRTZtSjdOUUVRRjJCVGFNQUtVb3VBNm5WM3V6ZG5BUmpaWmlEWkdOVElJWmpXZVkzMUF5RUxvbnhhMm9GamI3emI4UmdUU1dOMkJIMjRtekM4UkxCNFRGSkFqSk9fYWhUWFRyeTJmNkZOd0lhbFRnUDdaRnJOLWdzMEkyOXNLTzNOYVpFS1BFeGw4aXZtWEk3SmxB?oc=5",
-     "domain": "national law review"
-    },
-    {
-     "title": "Kaplan Fox & Kilsheimer LLP Has Filed a Securities Class Action A",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOQU1BMUFFTTU1MWZnWVg5d1Z3dmlwS1plZG0zSEJYbUtTNkt4cUd3TUdsVnhpZUVRZ2M2TEpDdC15bVhLYTBUZWlleXJIQzJmY3NCUjFfZFpmTm1rbTczOGdVX1JNV09CWE9OY0xJSUp3aDhDY08zdHdqRnRpa2FqQ2pxLWlHRVFVa0k5TGpaSVBGOEFUbTRGaTd6clJaTWVweGFkaEhuVVE0b1QyMWFaS3o0ZUs?oc=5",
-     "domain": "national law review"
+     "title": "Francis shares message of support for auto industry as U.S. plans tariff increase",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQNlhsdW9wSWlrRmVZYnNzTFZhQWFyX0dEOGhTeTZWWDVCTDV0MXZQZ2R4S1BnTUJwek5yTnBWbmJFWGtaeXIzb1lYWTVZV3J6WnJtNjVXQk9PN04yX0FiRjVEZThWV1Z2b3BQQkcxeFY0YmJtdEpwZ0ZjeEVXVmNPdm5menMwYnZqUHV1WkJ1RmZYSGR2aFBRNEtSZWx4RXBsdXlrSzk2alRGX2VnSldXU2w1NzYzZmhodEtYT1luM3QzZzl0?oc=5",
+     "domain": "ck news today"
     }
    ],
    "tags": [
-    "产品责任与消费者诉讼",
-    "D5"
+    "加征关税与附加税",
+    "D1"
    ],
    "kw": [
-    "class action"
+    "tariff increase"
    ],
    "note": ""
   }
