@@ -5073,19 +5073,37 @@ html, body { background-attachment: scroll; }
 .ct-wnote { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 5px;
   font-size: 9.5px; color: #8CA1AC; letter-spacing: .3px; }
 .ct-wnote span:last-child { color: #64798A; }
+/* v5.225：加权贡献占比改成玻璃感的分配条。
+   旧版每一段是不透明实色 + 上下明暗，六段拼起来像一块厚塑料贴在卡上：
+   既不透光，也看不出方向。现在每段留一成透光、在本色内从左暗走到右亮，
+   顶缘压一道细高光、外面只留一圈很淡的本色光，整条再盖一层薄反光。 */
 .ct-bar {
+  position: relative;
   display: flex; height: 10px; border-radius: 5px; overflow: hidden;
-  background: rgba(255, 255, 255, .045);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 0 0 1px rgba(255, 255, 255, .035);
+  padding: 0 1px;
+  background: rgba(255, 255, 255, .05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), inset 0 -1px 0 rgba(0, 0, 0, .26),
+    0 0 0 1px rgba(255, 255, 255, .045);
 }
 .ct-bar i {
-  display: block; height: 100%;
-  background: linear-gradient(180deg,
-    color-mix(in srgb, var(--dh) 86%, #FFFFFF) 0%, var(--dh) 52%,
-    color-mix(in srgb, var(--dh) 62%, #060E12) 100%);
-  box-shadow: 0 0 9px color-mix(in srgb, var(--dh) 30%, transparent);
+  display: block; height: 100%; border-radius: 3px;
+  opacity: .9;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--dh) 36%, #060E12) 0%,
+    color-mix(in srgb, var(--dh) 88%, #060E12) 36%,
+    var(--dh) 74%,
+    color-mix(in srgb, var(--dh) 76%, #FFFFFF) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26),
+    0 0 8px color-mix(in srgb, var(--dh) 26%, transparent);
+  transition: opacity .16s ease;
 }
-.ct-bar i + i { margin-left: 1px; }
+.ct-bar i + i { margin-left: 2px; }
+.ct-bar i:hover { opacity: 1; }
+.ct-bar::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .15) 0%,
+    rgba(255, 255, 255, .025) 44%, rgba(255, 255, 255, 0) 64%);
+}
 .ct-leg { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 7px;
   font-family: var(--mono); font-size: 9.5px; color: #8CA1AC; }
 .ct-leg span b { margin-right: 4px; font-size: 9.6px; color: var(--dh); letter-spacing: .3px; }
