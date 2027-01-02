@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T15:53:43+0800",
+ "checked_at": "2027-01-03T02:35:52+0800",
  "window_days": 21,
  "sources": [
   {
@@ -259,8 +259,8 @@
    "org": "ENA 埃塞俄比亚通讯社 (Ethiopian News Agency)",
    "url": "https://www.ena.et/",
    "mode": "score",
-   "n": 36,
-   "n_window": 28,
+   "n": 32,
+   "n_window": 24,
    "err": ""
   },
   {
@@ -295,9 +295,9 @@
    "org": "密克罗尼西亚联邦政府",
    "url": "https://gov.fm/feed",
    "mode": "score",
-   "n": 0,
-   "n_window": 0,
-   "err": "HTTP 415"
+   "n": 10,
+   "n_window": 10,
+   "err": ""
   },
   {
    "jur": "GBR",
@@ -341,7 +341,7 @@
    "url": "https://nca.gov.gh/feed/",
    "mode": "score",
    "n": 10,
-   "n_window": 6,
+   "n_window": 5,
    "err": ""
   },
   {
@@ -368,7 +368,7 @@
    "url": "https://magyarkozlony.hu/feed",
    "mode": "index",
    "n": 80,
-   "n_window": 23,
+   "n_window": 22,
    "err": ""
   },
   {
@@ -403,18 +403,18 @@
    "org": "INA 伊拉克国家通讯社 (Iraqi News Agency)",
    "url": "https://ina.iq/rssdzen.xml",
    "mode": "index",
-   "n": 13,
-   "n_window": 13,
-   "err": ""
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 403"
   },
   {
    "jur": "ISL",
    "org": "Stjórnartíðindi B 部（法规公报）",
    "url": "https://api.stjornartidindi.is/api/v1/rss/b-deild",
    "mode": "index",
-   "n": 80,
-   "n_window": 80,
-   "err": ""
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 403"
   },
   {
    "jur": "ISR",
@@ -457,36 +457,36 @@
    "org": "Communications Authority of Kenya",
    "url": "https://www.ca.go.ke/rss.xml",
    "mode": "score",
-   "n": 0,
-   "n_window": 0,
-   "err": "HTTP 415"
+   "n": 10,
+   "n_window": 6,
+   "err": ""
   },
   {
    "jur": "KHM",
    "org": "AKP 柬埔寨新闻社 (Agence Kampuchea Presse)",
    "url": "https://www.akp.gov.kh/rss.xml",
    "mode": "score",
-   "n": 0,
-   "n_window": 0,
-   "err": "HTTP 415"
+   "n": 50,
+   "n_window": 50,
+   "err": ""
   },
   {
    "jur": "KOR",
    "org": "KCC 新闻页",
    "url": "https://www.kmcc.go.kr/user.do?DC=kccNews&pageId=Ma020401",
    "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.kmcc.go.kr', port=443): Max retries exceeded with url: /user.do?DC=kccNews&pageId=Ma020401 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.kmcc.go.kr', port=443) at 0x7f8fb83c3020>, 'Connection to www.kmcc.go.kr timed out. (connect timeout=30)'))"
+   "n": 27,
+   "n_window": 22,
+   "err": ""
   },
   {
    "jur": "KOR",
    "org": "MOTIE 产业通商部 (산업통상부)",
    "url": "https://www.motie.go.kr/",
    "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.motie.go.kr', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.motie.go.kr', port=443) at 0x7f8fb83c3200>, 'Connection to www.motie.go.kr timed out. (connect timeout=30)'))"
+   "n": 47,
+   "n_window": 36,
+   "err": ""
   },
   {
    "jur": "LAO",
@@ -556,8 +556,8 @@
    "org": "黑山政府",
    "url": "https://rss.gov.me",
    "mode": "index",
-   "n": 36,
-   "n_window": 36,
+   "n": 4,
+   "n_window": 4,
    "err": ""
   },
   {
@@ -585,7 +585,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.parliament.na', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parliament.na', port=443) at 0x7f8fb406f2f0>, 'Connection to www.parliament.na timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.parliament.na', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parliament.na', port=443) at 0x7ff4ca474290>, 'Connection to www.parliament.na timed out. (connect timeout=30)'))"
   },
   {
    "jur": "NGA",
@@ -612,15 +612,6 @@
    "mode": "score",
    "n": 18,
    "n_window": 18,
-   "err": ""
-  },
-  {
-   "jur": "NOR",
-   "org": "Lovdata 新判决",
-   "url": "https://lovdata.no/feed?data=newJudgements&type=RSS",
-   "mode": "index",
-   "n": 80,
-   "n_window": 80,
    "err": ""
   },
   {
@@ -756,7 +747,7 @@
    "mode": "index",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.mj.gov.tl', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.mj.gov.tl', port=443) at 0x7f8fb83c2210>, 'Connection to www.mj.gov.tl timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.mj.gov.tl', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.mj.gov.tl', port=443) at 0x7ff4ca476cc0>, 'Connection to www.mj.gov.tl timed out. (connect timeout=30)'))"
   },
   {
    "jur": "TUR",
@@ -846,6 +837,159 @@
    "mode": "score",
    "n": 10,
    "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "ARG",
+   "org": "阿根廷政府新闻门户 argentina.gob.ar（总统府）",
+   "url": "https://www.argentina.gob.ar/noticias",
+   "mode": "score",
+   "n": 0,
+   "n_window": 0,
+   "err": ""
+  },
+  {
+   "jur": "ARG",
+   "org": "阿根廷能源国务秘书处（economia/energia）",
+   "url": "https://www.argentina.gob.ar/economia/energia",
+   "mode": "score",
+   "n": 0,
+   "n_window": 0,
+   "err": ""
+  },
+  {
+   "jur": "DOM",
+   "org": "多米尼加总统府（Presidencia de la República）",
+   "url": "https://www.presidencia.gob.do/noticias",
+   "mode": "score",
+   "n": 0,
+   "n_window": 0,
+   "err": ""
+  },
+  {
+   "jur": "PER",
+   "org": "秘鲁电信监管局 OSIPTEL（gob.pe 官方 RSS）",
+   "url": "https://www.gob.pe/busquedas.rss?institucion%5B%5D=osiptel&contenido%5B%5D=noticias",
+   "mode": "score",
+   "n": 25,
+   "n_window": 8,
+   "err": ""
+  },
+  {
+   "jur": "PER",
+   "org": "秘鲁交通通信部 MTC（gob.pe 官方 RSS）",
+   "url": "https://www.gob.pe/busquedas.rss?institucion%5B%5D=mtc&contenido%5B%5D=noticias",
+   "mode": "score",
+   "n": 25,
+   "n_window": 25,
+   "err": ""
+  },
+  {
+   "jur": "MAR",
+   "org": "摩洛哥海关与间接税局 ADII（Actualités）",
+   "url": "https://www.douane.gov.ma/web/adii/actualites",
+   "mode": "score",
+   "n": 0,
+   "n_window": 0,
+   "err": ""
+  },
+  {
+   "jur": "LTU",
+   "org": "立陶宛国家税务监察局 VMI（税务新闻）",
+   "url": "https://www.vmi.lt/evmi/mokesciu-naujienos",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "IRQ",
+   "org": "伊拉克中央银行（Central Bank of Iraq）",
+   "url": "https://cbi.iq/news",
+   "mode": "score",
+   "n": 22,
+   "n_window": 17,
+   "err": ""
+  },
+  {
+   "jur": "ROU",
+   "org": "罗马尼亚政府门户（Guvernul României 新闻）",
+   "url": "https://gov.ro/ro/stiri",
+   "mode": "index",
+   "n": 0,
+   "n_window": 0,
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.ro', port=443): Max retries exceeded with url: /ro/stiri (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.ro', port=443) at 0x7ff4ca475a30>, 'Connection to gov.ro timed out. (connect timeout=30)'))"
+  },
+  {
+   "jur": "NOR",
+   "org": "DSB 挪威民防与应急管理局（新闻 RSS）",
+   "url": "https://www.dsb.no/rss/rss-dsb---aktuelt/",
+   "mode": "index",
+   "n": 25,
+   "n_window": 3,
+   "err": ""
+  },
+  {
+   "jur": "NOR",
+   "org": "DSB 挪威民防与应急管理局·电气安全频道（EL-sikkerhet RSS）",
+   "url": "https://www.dsb.no/rss/rss-dsb---el-sikkerhet/",
+   "mode": "index",
+   "n": 10,
+   "n_window": 0,
+   "err": ""
+  },
+  {
+   "jur": "BHR",
+   "org": "巴林中央银行 / Central Bank of Bahrain（媒体中心）",
+   "url": "https://www.cbb.gov.bh/ar/media-center/feed/",
+   "mode": "score",
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 403"
+  },
+  {
+   "jur": "MYS",
+   "org": "马来西亚财政部 / Kementerian Kewangan Malaysia（Berita & Media）",
+   "url": "https://www.mof.gov.my/portal/berita",
+   "mode": "index",
+   "n": 5,
+   "n_window": 5,
+   "err": ""
+  },
+  {
+   "jur": "DNK",
+   "org": "丹麦商业署 / Erhvervsstyrelsen（新闻）",
+   "url": "https://erhvervsstyrelsen.dk/nyheder",
+   "mode": "index",
+   "n": 10,
+   "n_window": 4,
+   "err": ""
+  },
+  {
+   "jur": "AGO",
+   "org": "安哥拉内政部 / Ministério do Interior（新闻）",
+   "url": "https://minint.gov.ao/web/noticias",
+   "mode": "index",
+   "n": 4,
+   "n_window": 4,
+   "err": ""
+  },
+  {
+   "jur": "NPL",
+   "org": "尼泊尔国家银行 / नेपाल राष्ट्र बैंक（通函归档）",
+   "url": "https://www.nrb.org.np/category/circulars/",
+   "mode": "index",
+   "n": 9,
+   "n_window": 5,
+   "err": ""
+  },
+  {
+   "jur": "HRV",
+   "org": "克罗地亚网络产业监管局 / HAKOM（新闻）",
+   "url": "https://www.hakom.hr/hr/vijesti/24",
+   "mode": "index",
+   "n": 20,
+   "n_window": 9,
    "err": ""
   }
  ]
