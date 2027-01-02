@@ -5610,6 +5610,13 @@ var TITLE_LEAD = {
   "风险画像": "风险",
   "命中规则": "命中"
 };
+/* 企业页 ③–⑥ 折叠筛选段的段标题：尾词取该段本色，前面保持白 */
+var ENT_TAIL = {
+  "出口时点": "时点",
+  "产品属性": "属性",
+  "清单与类目触发": "触发",
+  "权重与国家系数": "系数"
+};
 var _toneRAF = 0;
 /* 数字与版本号会随数据变，用过一次正则兜底，避免标题一改数字就掉色 */
 var TAIL_RE = [
@@ -5692,6 +5699,18 @@ function paintCardTones() {
       ? "color:rgb(" + tint + ");text-shadow:0 0 12px rgba(" + tint + ",.22)" : "";
     b.dataset.tone = "split";
     wrapToneRange(b, lead + idx, lead + tt.length, st);
+  });
+  /* 企业页 ③–⑥ 这几个可折叠筛选段：段标题同样是「前白 + 尾词取色」，
+     只是它们挂在 <summary> 里、不在 .card-h 结构内，之前一直整条纯白。
+     尾词取该段自己的 --acc，与左边的序号圆圈同色。 */
+  document.querySelectorAll("#v-enterprise .ent-fold > summary > b:not([data-tone])").forEach(function (b) {
+    var t2 = b.textContent.trim();
+    var tp = ENT_TAIL[t2];
+    b.dataset.tone = "none";
+    if (!tp || t2.length <= tp.length) return;
+    b.dataset.tone = "split";
+    wrapToneRange(b, t2.length - tp.length, t2.length,
+      "color:var(--acc);text-shadow:0 0 12px var(--accA)");
   });
   /* 数据与方法页 03 段四张计数卡的标签，同样拆成前白后彩（这几张不是 .card-h 结构） */
   document.querySelectorAll(".md2-k4-i > span:not([data-tone])").forEach(function (sp) {
