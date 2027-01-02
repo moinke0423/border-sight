@@ -1,5 +1,5 @@
 {
- "probed_at": "2027-01-01T21:29:14+0000",
+ "probed_at": "2027-01-02T01:28:23+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1656,13 +1656,67 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "wetten.overheid.nl"
+  },
+  "https://www.mevzuat.gov.tr/": {
+   "url": "https://cn.bing.com/search?q=%E5%9C%9F%E8%80%B3%E5%85%B6CE%E6%A0%87%E5%BF%97%E6%9D%A1%E4%BE%8B",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.mevzuat.gov.tr"
+  },
+  "https://www.resmigazete.gov.tr/": {
+   "url": "https://cn.bing.com/search?q=%E5%9C%9F%E8%80%B3%E5%85%B6%E6%97%A0%E7%BA%BF%E7%94%B5%E8%AE%BE%E5%A4%87%E8%BF%9B%E5%8F%A3%E6%A3%80%E9%AA%8C",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.resmigazete.gov.tr"
+  },
+  "https://www.cbe.org.eg/": {
+   "url": "https://cn.bing.com/search?q=%E4%B8%AD%E5%A4%AE%E9%93%B6%E8%A1%8C%E6%B3%95%E4%B8%8E%E5%A4%96%E6%B1%87%E7%AE%A1%E5%88%B6",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.cbe.org.eg"
+  },
+  "https://www.bb.org.bd/": {
+   "url": "https://cn.bing.com/search?q=%E5%AD%9F%E5%8A%A0%E6%8B%89%E9%93%B6%E8%A1%8C%E5%A4%96%E6%B1%87%E8%A7%84%E5%88%99",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.bb.org.bd"
+  },
+  "https://www.mfaic.gov.kh/": {
+   "url": "https://cn.bing.com/search?q=%E5%88%B6%E8%A3%81%E6%89%A7%E8%A1%8C%E4%B8%8E%E4%B8%A4%E7%94%A8%E7%89%A9%E9%A1%B9%E7%AE%A1%E5%88%B6",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.mfaic.gov.kh"
+  },
+  "https://www.gta.gov.qa/": {
+   "url": "https://cn.bing.com/search?q=%E6%B5%B7%E5%85%B3%E6%B3%95",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.gta.gov.qa"
+  },
+  "https://entreprendre.service-public.gouv.fr/actualites/A16547?lang=en&profil=entrepreneur-individuel": {
+   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BD%20EORI%20%E6%B5%B7%E5%85%B3%E8%AF%86%E5%88%AB%E5%8F%B7%E6%94%B9%E4%B8%BA%E5%8D%95%E4%B8%80%20SIREN%20%E7%BC%96%E5%8F%B7",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "entreprendre.service-public.gouv.fr"
+  },
+  "https://www.service-public.fr/particuliers/vosdroits/F10485": {
+   "url": "https://cn.bing.com/search?q=%E6%B3%95%E5%9B%BD%E8%BF%9C%E7%A8%8B%E9%94%80%E5%94%AE%E6%B6%88%E8%B4%B9%E8%80%8514%E6%97%A5%E6%97%A0%E7%90%86%E7%94%B1%E6%92%A4%E5%9B%9E%E6%9D%83",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.service-public.fr"
+  },
+  "https://www.gub.uy/ministerio-economia-finanzas/sites/ministerio-economia-finanzas/files/documentos/noticias/PUBLICACION%20Patrones%20Oscuros%20informe_dp_v42.pdf": {
+   "url": "https://cn.bing.com/search?q=%E4%B9%8C%E6%8B%89%E5%9C%AD%E3%80%8A%E6%B6%88%E8%B4%B9%E8%80%85%E4%BF%9D%E6%8A%A4%E6%B3%95%E3%80%8B%E7%AC%AC17.250%E5%8F%B7%E4%B8%8E%E7%AC%AC167%2F021%E5%8F%B7%E7%94%B5%E5%95%86%E6%B3%95%E4%BB%A4%20%E4%BF%A1%E6%81%AF%E6%8A%AB%E9%9C%B2%E4%B8%8E%E5%A4%84%E7%BD%9A",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.gub.uy"
   }
  },
  "stats": {
   "total_urls": 623,
-  "bad": 276,
+  "bad": 285,
   "eping": 1,
-  "other": 275,
+  "other": 284,
   "official": 0
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
