@@ -59,6 +59,10 @@ A2 = {
     "IRN": "IR", "IRQ": "IQ", "SYR": "SY", "JOR": "JO", "LBN": "LB", "ISR": "IL",
     "PSE": "PS", "KWT": "KW", "QAT": "QA", "BHR": "BH", "OMN": "OM", "YEM": "YE",
     "ARE_": "AE",
+    # 2027-01-02 补：以下 8 国此前缺 ISO2 映射，取值落到 None，数据页编码空白、
+    # 且日更源与规则统计都匹配不上（东帝汶已接日更源却显示空缺）。
+    "TLS": "TL", "CAF": "CF", "SMR": "SM", "AND": "AD", "MCO": "MC",
+    "BRN": "BN", "PRK": "KP", "VAT": "VA",
 }
 
 EU27 = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU",
