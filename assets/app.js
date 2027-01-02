@@ -5088,6 +5088,8 @@ function renderReport() {
         const lv = Number(sec.dataset.lv || 0);
         const title = String(sec.dataset.title || "").trim();
         if (!title) return;
+        /* 封面与摘要、报告声明是前置页、不占章号，目录里只列「一、二、三…」这些正章 */
+        if (lv === 0) return;
         const no = String(sec.dataset.no || "");
         toc.push('<div class="rep-toc-i lv' + lv + '" data-i="' + i + '"><u>' + esc(no) + "</u><b>" + esc(title) + "</b></div>");
       });
