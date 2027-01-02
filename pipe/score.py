@@ -419,7 +419,7 @@ def main():
             "method": "等权，出口额权重待导入后替换",
             "n_scored": len(scored),
             "n_total": len(rows),
-            "note": "六维齐全的关境才计入",
+            "note": "六维齐全的国家或地区才计入",
         },
         "countries": rows,
         "pending": pending[:400],

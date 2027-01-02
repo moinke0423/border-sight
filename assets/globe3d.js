@@ -1160,7 +1160,7 @@
       (c.score == null ? '<span class="g3c-bd wait">未计入综合</span>'
         : '<span class="g3c-bd">' + esc(bd.name) + "</span>") + "</div>";
     if (c.score == null) {
-      h += '<div class="g3c-void">该关境有读数但未计入综合：缺的那几维既无规则命中也无指标观测，' +
+      h += '<div class="g3c-void">该国家或地区有读数但未计入综合：缺的那几维既无规则命中也无指标观测，' +
         "平台不拿区域均值、二手转述或估计值凑分，名次里也不占位。</div>";
     } else {
       h += '<div class="g3c-sc"><b class="g3c-v">' + num(c.score) + "</b>" +
@@ -1178,11 +1178,10 @@
     const cod = iso || "—";
     const why = (window.BS_NODATA_WHY || {})[iso];
     return '<div class="g3c-hd"><span class="g3c-fw mono"><i>' + esc(cod) + "</i></span>" +
-      '<span class="g3c-id"><b>' + esc(iso ? nameOf(iso) : "该区域") + "</b><i>" + esc(cod) + " · 未单列</i></span>" +
-      '<span class="g3c-bd wait">无数据</span></div>' +
+      '<span class="g3c-id"><b>' + esc(iso ? nameOf(iso) : "该区域") + "</b><i>" + esc(cod) + " · 未单列</i></span></div>" +
       '<div class="g3c-void">' + esc(why ||
-        "属地、飞地或争议区，不占平台 191 个关境的名额，也不单列算分；" +
-        "它的往来风险并入所属关境的口径看，平台不拿区域均值或估计值凑数。") + "</div>";
+        "属地、飞地或争议区，不计入平台 191 个国家或地区的统计口径，也不单列算分；" +
+        "往来风险并入所属法域看，平台不拿区域均值或估计值凑数。") + "</div>";
   }
 
   Globe.prototype.showTip = function (iso, clientX, clientY) {
