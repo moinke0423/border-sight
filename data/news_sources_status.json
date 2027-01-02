@@ -1,32 +1,95 @@
 {
- "checked_at": "2027-01-02T12:04:31+0800",
+ "checked_at": "2027-01-02T15:29:49+0800",
  "window_days": 21,
  "sources": [
   {
-   "jur": "GBR",
-   "org": "GOV.UK 政府新闻与公告",
-   "url": "https://www.gov.uk/search/news-and-communications.atom",
+   "jur": "ARM",
+   "org": "亚美尼亚政府 政府新闻",
+   "url": "https://gov.am/en/news-feed",
    "mode": "score",
-   "n": 20,
-   "n_window": 20,
-   "err": ""
-  },
-  {
-   "jur": "EST",
-   "org": "爱沙尼亚政府（英文频道）",
-   "url": "https://valitsus.ee/en/rss-feeds/rss.xml",
-   "mode": "score",
-   "n": 80,
+   "n": 6,
    "n_window": 5,
    "err": ""
   },
   {
-   "jur": "FSM",
-   "org": "密克罗尼西亚联邦政府",
-   "url": "https://gov.fm/feed",
+   "jur": "AUS",
+   "org": "Australian Treasury 澳大利亚联邦财政部",
+   "url": "https://www.treasury.gov.au/publication",
    "mode": "score",
    "n": 10,
-   "n_window": 10,
+   "n_window": 6,
+   "err": ""
+  },
+  {
+   "jur": "AUS",
+   "org": "Australian Treasury 澳财政部 咨询文件",
+   "url": "https://www.treasury.gov.au/consultation",
+   "mode": "score",
+   "n": 10,
+   "n_window": 4,
+   "err": ""
+  },
+  {
+   "jur": "AUT",
+   "org": "奥地利联邦总理府 RIS 开放数据（Bundesrecht 检索）",
+   "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Batterienverordnung",
+   "mode": "index",
+   "n": 20,
+   "n_window": 18,
+   "err": ""
+  },
+  {
+   "jur": "BEL",
+   "org": "BIPT 比利时邮政与电信研究所 (Institut belge des services postaux et des télécoms)",
+   "url": "https://www.bipt.be",
+   "mode": "index",
+   "n": 6,
+   "n_window": 5,
+   "err": ""
+  },
+  {
+   "jur": "BEN",
+   "org": "贝宁政府 政府动态",
+   "url": "https://www.gouv.bj/actualites",
+   "mode": "score",
+   "n": 30,
+   "n_window": 30,
+   "err": ""
+  },
+  {
+   "jur": "BGR",
+   "org": "保加利亚政府 新闻发布",
+   "url": "https://www.gov.bg/bg/prestsentar/novini/",
+   "mode": "score",
+   "n": 12,
+   "n_window": 11,
+   "err": ""
+  },
+  {
+   "jur": "BLR",
+   "org": "BELTA 白俄罗斯国家通讯社",
+   "url": "https://belta.by/rss/",
+   "mode": "index",
+   "n": 30,
+   "n_window": 30,
+   "err": ""
+  },
+  {
+   "jur": "BLR",
+   "org": "白俄罗斯税务与征收部新闻",
+   "url": "https://www.nalog.gov.by/news/",
+   "mode": "index",
+   "n": 2,
+   "n_window": 2,
+   "err": ""
+  },
+  {
+   "jur": "BRA",
+   "org": "巴西联邦税务局 新闻",
+   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias",
+   "mode": "score",
+   "n": 30,
+   "n_window": 30,
    "err": ""
   },
   {
@@ -48,165 +111,75 @@
    "err": ""
   },
   {
-   "jur": "HUN",
-   "org": "Magyar Közlöny 官方公报",
-   "url": "https://magyarkozlony.hu/feed",
-   "mode": "index",
-   "n": 80,
-   "n_window": 23,
-   "err": ""
-  },
-  {
-   "jur": "ISL",
-   "org": "Stjórnartíðindi B 部（法规公报）",
-   "url": "https://api.stjornartidindi.is/api/v1/rss/b-deild",
-   "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "HTTP 403"
-  },
-  {
-   "jur": "NOR",
-   "org": "Lovdata 新判决",
-   "url": "https://lovdata.no/feed?data=newJudgements&type=RSS",
-   "mode": "index",
-   "n": 80,
-   "n_window": 80,
-   "err": ""
-  },
-  {
-   "jur": "ECU",
-   "org": "Registro Oficial 官方公报",
-   "url": "https://www.registroficial.gob.ec/feed",
-   "mode": "index",
-   "n": 20,
-   "n_window": 20,
-   "err": ""
-  },
-  {
-   "jur": "FRA",
-   "org": "法国海关总署 DGDDI",
-   "url": "https://www.douane.gouv.fr/rss.xml",
-   "mode": "index",
-   "n": 10,
-   "n_window": 6,
-   "err": ""
-  },
-  {
-   "jur": "MCO",
-   "org": "摩纳哥政府新闻",
-   "url": "https://www.gouv.mc/rss/feed/portail-gouv-actualites-fr",
-   "mode": "index",
-   "n": 10,
-   "n_window": 10,
-   "err": ""
-  },
-  {
-   "jur": "ITA",
-   "org": "意大利政府 Presidenza del Consiglio",
-   "url": "https://www.governo.it/rss.xml",
-   "mode": "index",
-   "n": 10,
-   "n_window": 10,
-   "err": ""
-  },
-  {
-   "jur": "MNE",
-   "org": "黑山政府",
-   "url": "https://rss.gov.me",
-   "mode": "index",
-   "n": 37,
-   "n_window": 37,
-   "err": ""
-  },
-  {
-   "jur": "GEO",
-   "org": "格鲁吉亚立法公报 Matsne",
-   "url": "https://matsne.gov.ge/ka/document/feed",
-   "mode": "index",
+   "jur": "CAN",
+   "org": "加拿大边境服务署 CBSA 新闻（官方 Atom API）",
+   "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=canadaborderservicesagency&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Canada%20Border%20Services%20Agency",
+   "mode": "score",
    "n": 50,
-   "n_window": 49,
-   "err": ""
-  },
-  {
-   "jur": "UZB",
-   "org": "Lex.uz 法规库",
-   "url": "https://lex.uz/rss",
-   "mode": "index",
-   "n": 80,
-   "n_window": 80,
-   "err": ""
-  },
-  {
-   "jur": "OMN",
-   "org": "Qanoon 阿曼法律门户",
-   "url": "https://qanoon.om/feed",
-   "mode": "index",
-   "n": 10,
-   "n_window": 10,
-   "err": ""
-  },
-  {
-   "jur": "BLR",
-   "org": "白俄罗斯国家法律门户",
-   "url": "https://pravo.by/feed",
-   "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f7b361a2720>, 'Connection to pravo.by timed out. (connect timeout=30)'))"
-  },
-  {
-   "jur": "ZAF",
-   "org": "南非政府",
-   "url": "https://www.gov.za/rss.xml",
-   "mode": "score",
-   "n": 10,
-   "n_window": 10,
-   "err": ""
-  },
-  {
-   "jur": "NAM",
-   "org": "纳米比亚议会",
-   "url": "https://www.parliament.na/rss",
-   "mode": "score",
-   "n": 0,
-   "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.parliament.na', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parliament.na', port=443) at 0x7f7b36153230>, 'Connection to www.parliament.na timed out. (connect timeout=30)'))"
-  },
-  {
-   "jur": "ARM",
-   "org": "亚美尼亚政府 政府新闻",
-   "url": "https://gov.am/en/news-feed",
-   "mode": "score",
-   "n": 6,
    "n_window": 5,
    "err": ""
   },
   {
-   "jur": "BGR",
-   "org": "保加利亚政府 新闻发布",
-   "url": "https://www.gov.bg/bg/prestsentar/novini/",
-   "mode": "score",
-   "n": 12,
-   "n_window": 11,
+   "jur": "CHE",
+   "org": "Schweizerische Eidgenossenschaft / News Service Bund（联邦总理府）",
+   "url": "https://d-nsbc-p.admin.ch/NSBSubscriber/feeds/rss?lang=de&org-nr=1",
+   "mode": "index",
+   "n": 80,
+   "n_window": 80,
    "err": ""
   },
   {
-   "jur": "BEN",
-   "org": "贝宁政府 政府动态",
-   "url": "https://www.gouv.bj/actualites",
-   "mode": "score",
-   "n": 30,
-   "n_window": 30,
+   "jur": "CHL",
+   "org": "Ministerio de Economía, Fomento y Turismo",
+   "url": "https://www.economia.gob.cl/feed",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
    "err": ""
   },
   {
-   "jur": "BRA",
-   "org": "巴西联邦税务局 新闻",
-   "url": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias",
+   "jur": "CHN",
+   "org": "国家能源局 (National Energy Administration)",
+   "url": "https://www.nea.gov.cn/",
+   "mode": "index",
+   "n": 80,
+   "n_window": 56,
+   "err": ""
+  },
+  {
+   "jur": "CHN",
+   "org": "国家认证认可监督管理委员会 CNCA (认监委)",
+   "url": "https://www.cnca.gov.cn/",
+   "mode": "index",
+   "n": 35,
+   "n_window": 18,
+   "err": ""
+  },
+  {
+   "jur": "CIV",
+   "org": "AIP 科特迪瓦通讯社 (Agence Ivoirienne de Presse)",
+   "url": "https://www.aip.ci/feed",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "CIV",
+   "org": "Douanes CI 科特迪瓦海关",
+   "url": "https://www.douanes.ci/rss.xml",
+   "mode": "index",
+   "n": 10,
+   "n_window": 1,
+   "err": ""
+  },
+  {
+   "jur": "COG",
+   "org": "刚果共和国政府 新闻 RSS",
+   "url": "https://www.gouvernement.cg/feed",
    "mode": "score",
-   "n": 30,
-   "n_window": 30,
+   "n": 10,
+   "n_window": 3,
    "err": ""
   },
   {
@@ -219,6 +192,24 @@
    "err": ""
   },
   {
+   "jur": "DEU",
+   "org": "Destatis 联邦统计局 (Statistisches Bundesamt)",
+   "url": "https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "ECU",
+   "org": "Registro Oficial 官方公报",
+   "url": "https://www.registroficial.gob.ec/feed",
+   "mode": "index",
+   "n": 20,
+   "n_window": 20,
+   "err": ""
+  },
+  {
    "jur": "EGY",
    "org": "埃及中央银行 新闻与公告",
    "url": "https://www.cbe.org.eg/en/news-publications/news/",
@@ -228,12 +219,219 @@
    "err": ""
   },
   {
+   "jur": "ESP",
+   "org": "BOE 官方公报 RSS（全部栏目）",
+   "url": "https://www.boe.es/rss/boe.php",
+   "mode": "index",
+   "n": 80,
+   "n_window": 80,
+   "err": ""
+  },
+  {
+   "jur": "ESP",
+   "org": "Boletín Oficial del Estado (BOE)",
+   "url": "https://boe.es/eli/eli-update-feed.atom",
+   "mode": "index",
+   "n": 80,
+   "n_window": 80,
+   "err": ""
+  },
+  {
+   "jur": "EST",
+   "org": "爱沙尼亚政府（英文频道）",
+   "url": "https://valitsus.ee/en/rss-feeds/rss.xml",
+   "mode": "score",
+   "n": 80,
+   "n_window": 5,
+   "err": ""
+  },
+  {
+   "jur": "EST",
+   "org": "爱沙尼亚经济与通信部 新闻 RSS",
+   "url": "https://www.mkm.ee/rss-feeds/rss.xml",
+   "mode": "index",
+   "n": 80,
+   "n_window": 6,
+   "err": ""
+  },
+  {
+   "jur": "ETH",
+   "org": "ENA 埃塞俄比亚通讯社 (Ethiopian News Agency)",
+   "url": "https://www.ena.et/",
+   "mode": "score",
+   "n": 36,
+   "n_window": 28,
+   "err": ""
+  },
+  {
+   "jur": "FIN",
+   "org": "Traficom 芬兰交通与通信管理局",
+   "url": "https://www.traficom.fi/en",
+   "mode": "score",
+   "n": 5,
+   "n_window": 2,
+   "err": ""
+  },
+  {
+   "jur": "FIN",
+   "org": "KKV 芬兰竞争与消费者管理局",
+   "url": "https://www.kkv.fi/en/",
+   "mode": "score",
+   "n": 4,
+   "n_window": 0,
+   "err": ""
+  },
+  {
+   "jur": "FRA",
+   "org": "法国海关总署 DGDDI",
+   "url": "https://www.douane.gouv.fr/rss.xml",
+   "mode": "index",
+   "n": 10,
+   "n_window": 6,
+   "err": ""
+  },
+  {
+   "jur": "FSM",
+   "org": "密克罗尼西亚联邦政府",
+   "url": "https://gov.fm/feed",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "GBR",
+   "org": "GOV.UK 政府新闻与公告",
+   "url": "https://www.gov.uk/search/news-and-communications.atom",
+   "mode": "score",
+   "n": 20,
+   "n_window": 20,
+   "err": ""
+  },
+  {
+   "jur": "GBR",
+   "org": "英国产品安全与标准办公室 OPSS 公告",
+   "url": "https://www.gov.uk/government/organisations/office-for-product-safety-and-standards.atom",
+   "mode": "score",
+   "n": 20,
+   "n_window": 14,
+   "err": ""
+  },
+  {
+   "jur": "GEO",
+   "org": "格鲁吉亚立法公报 Matsne",
+   "url": "https://matsne.gov.ge/ka/document/feed",
+   "mode": "index",
+   "n": 50,
+   "n_window": 49,
+   "err": ""
+  },
+  {
+   "jur": "GHA",
+   "org": "Bank of Ghana 加纳央行",
+   "url": "https://www.bog.gov.gh/news/feed/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 8,
+   "err": ""
+  },
+  {
+   "jur": "GHA",
+   "org": "National Communications Authority (NCA)",
+   "url": "https://nca.gov.gh/feed/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 6,
+   "err": ""
+  },
+  {
+   "jur": "GRC",
+   "org": "Ministry of Development (Υπουργείο Ανάπτυξης)",
+   "url": "https://www.mindev.gov.gr/feed/",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "HKG",
+   "org": "香港特区政府新闻公报（政府新闻网 RSS）",
+   "url": "https://www.info.gov.hk/gia/rss/general_zh.xml",
+   "mode": "index",
+   "n": 80,
+   "n_window": 80,
+   "err": ""
+  },
+  {
+   "jur": "HUN",
+   "org": "Magyar Közlöny 官方公报",
+   "url": "https://magyarkozlony.hu/feed",
+   "mode": "index",
+   "n": 80,
+   "n_window": 23,
+   "err": ""
+  },
+  {
+   "jur": "IDN",
+   "org": "印度尼西亚贸易部 新闻 RSS",
+   "url": "https://www.kemendag.go.id/rss.xml",
+   "mode": "index",
+   "n": 20,
+   "n_window": 20,
+   "err": ""
+  },
+  {
+   "jur": "IND",
+   "org": "BIS 印度标准局 (Bureau of Indian Standards)",
+   "url": "https://www.bis.gov.in/rss.xml",
+   "mode": "score",
+   "n": 49,
+   "n_window": 49,
+   "err": ""
+  },
+  {
    "jur": "IRL",
    "org": "爱尔兰中央银行 新闻",
    "url": "https://www.centralbank.ie/news/article",
    "mode": "score",
    "n": 20,
    "n_window": 4,
+   "err": ""
+  },
+  {
+   "jur": "IRQ",
+   "org": "INA 伊拉克国家通讯社 (Iraqi News Agency)",
+   "url": "https://ina.iq/rssdzen.xml",
+   "mode": "index",
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 403"
+  },
+  {
+   "jur": "ISL",
+   "org": "Stjórnartíðindi B 部（法规公报）",
+   "url": "https://api.stjornartidindi.is/api/v1/rss/b-deild",
+   "mode": "index",
+   "n": 0,
+   "n_window": 0,
+   "err": "HTTP 403"
+  },
+  {
+   "jur": "ISR",
+   "org": "Government of Israel / PolicyApi (מדיניות ונהלים)",
+   "url": "https://www.gov.il/he/api/PolicyApi/rss/c1d2ec1c-7f78-4d96-a739-1ed90f9e2b4b",
+   "mode": "index",
+   "n": 15,
+   "n_window": 4,
+   "err": ""
+  },
+  {
+   "jur": "ITA",
+   "org": "意大利政府 Presidenza del Consiglio",
+   "url": "https://www.governo.it/rss.xml",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
    "err": ""
   },
   {
@@ -255,12 +453,174 @@
    "err": ""
   },
   {
+   "jur": "KEN",
+   "org": "Communications Authority of Kenya",
+   "url": "https://www.ca.go.ke/rss.xml",
+   "mode": "score",
+   "n": 10,
+   "n_window": 6,
+   "err": ""
+  },
+  {
+   "jur": "KHM",
+   "org": "AKP 柬埔寨新闻社 (Agence Kampuchea Presse)",
+   "url": "https://www.akp.gov.kh/rss.xml",
+   "mode": "score",
+   "n": 50,
+   "n_window": 50,
+   "err": ""
+  },
+  {
+   "jur": "KOR",
+   "org": "KCC 新闻页",
+   "url": "https://www.kmcc.go.kr/user.do?DC=kccNews&pageId=Ma020401",
+   "mode": "index",
+   "n": 27,
+   "n_window": 22,
+   "err": ""
+  },
+  {
+   "jur": "KOR",
+   "org": "MOTIE 产业通商部 (산업통상부)",
+   "url": "https://www.motie.go.kr/",
+   "mode": "index",
+   "n": 47,
+   "n_window": 36,
+   "err": ""
+  },
+  {
+   "jur": "LAO",
+   "org": "KPL 老挝国家通讯社 (Lao News Agency) 英文版",
+   "url": "https://kpl.gov.la/En/",
+   "mode": "score",
+   "n": 33,
+   "n_window": 29,
+   "err": ""
+  },
+  {
+   "jur": "LKA",
+   "org": "斯里兰卡海关 通告 RSS",
+   "url": "https://www.customs.gov.lk/feed/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 3,
+   "err": ""
+  },
+  {
+   "jur": "LSO",
+   "org": "莱索托政府 新闻 RSS",
+   "url": "https://www.gov.ls/feed",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "LVA",
+   "org": "拉脱维亚立法数据库 likumi.lv 法规 RSS",
+   "url": "https://likumi.lv/rss/sst.xml",
+   "mode": "index",
+   "n": 1,
+   "n_window": 1,
+   "err": ""
+  },
+  {
+   "jur": "MCO",
+   "org": "摩纳哥政府新闻",
+   "url": "https://www.gouv.mc/rss/feed/portail-gouv-actualites-fr",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "MLT",
+   "org": "马耳他立法数据库 RSS",
+   "url": "https://legislation.mt/RSS/",
+   "mode": "score",
+   "n": 48,
+   "n_window": 15,
+   "err": ""
+  },
+  {
+   "jur": "MMR",
+   "org": "Global New Light of Myanmar (缅甸国有报社 GNLM)",
+   "url": "https://www.gnlm.com.mm/feed",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "MNE",
+   "org": "黑山政府",
+   "url": "https://rss.gov.me",
+   "mode": "index",
+   "n": 37,
+   "n_window": 37,
+   "err": ""
+  },
+  {
+   "jur": "MNG",
+   "org": "蒙古国政府门户 Mongolia.gov.mn",
+   "url": "https://www.mongolia.gov.mn/feed",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "MNG",
+   "org": "政府门户 gov.mn 新闻",
+   "url": "https://www.gov.mn/news",
+   "mode": "index",
+   "n": 1,
+   "n_window": 1,
+   "err": ""
+  },
+  {
+   "jur": "NAM",
+   "org": "纳米比亚议会",
+   "url": "https://www.parliament.na/rss",
+   "mode": "score",
+   "n": 0,
+   "n_window": 0,
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.parliament.na', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parliament.na', port=443) at 0x7fd8cc24a780>, 'Connection to www.parliament.na timed out. (connect timeout=30)'))"
+  },
+  {
+   "jur": "NGA",
+   "org": "FCCPC 联邦竞争与消费者保护委员会",
+   "url": "https://fccpc.gov.ng/feed/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 2,
+   "err": ""
+  },
+  {
+   "jur": "NGA",
+   "org": "联邦财政部",
+   "url": "https://www.finance.gov.ng/",
+   "mode": "score",
+   "n": 4,
+   "n_window": 4,
+   "err": ""
+  },
+  {
    "jur": "NLD",
    "org": "荷兰政府 Rijksoverheid 新闻",
    "url": "https://www.rijksoverheid.nl/nieuws",
    "mode": "score",
    "n": 18,
    "n_window": 18,
+   "err": ""
+  },
+  {
+   "jur": "NOR",
+   "org": "Lovdata 新判决",
+   "url": "https://lovdata.no/feed?data=newJudgements&type=RSS",
+   "mode": "index",
+   "n": 80,
+   "n_window": 80,
    "err": ""
   },
   {
@@ -273,12 +633,66 @@
    "err": ""
   },
   {
-   "jur": "SWE",
-   "org": "瑞典政府 新闻发布",
-   "url": "https://www.regeringen.se/pressmeddelanden/",
+   "jur": "OMN",
+   "org": "Qanoon 阿曼法律门户",
+   "url": "https://qanoon.om/feed",
+   "mode": "index",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "PAK",
+   "org": "巴基斯坦联合通讯社 APP 新闻 RSS",
+   "url": "https://www.app.com.pk/feed/",
    "mode": "score",
-   "n": 20,
-   "n_window": 20,
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "PRT",
+   "org": "Portal do Governo da República Portuguesa",
+   "url": "https://www.portugal.gov.pt/rss.xml",
+   "mode": "index",
+   "n": 80,
+   "n_window": 80,
+   "err": ""
+  },
+  {
+   "jur": "ROU",
+   "org": "罗马尼亚经济部 新闻 RSS",
+   "url": "https://economie.gov.ro/feed/",
+   "mode": "index",
+   "n": 0,
+   "n_window": 0,
+   "err": "ConnectionError: HTTPSConnectionPool(host='economie.gov.ro', port=443): Max retries exceeded with url: /feed/ (Caused by NewConnectionError(\"HTTPSConnection(host='economie.gov.ro', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
+  },
+  {
+   "jur": "RUS",
+   "org": "Kremlin 总统府法律文件新闻",
+   "url": "http://kremlin.ru/acts/news",
+   "mode": "index",
+   "n": 27,
+   "n_window": 27,
+   "err": ""
+  },
+  {
+   "jur": "RUS",
+   "org": "俄罗斯总统办公厅 (kremlin.ru) 总统活动新闻",
+   "url": "http://kremlin.ru/events/president/news",
+   "mode": "index",
+   "n": 22,
+   "n_window": 22,
+   "err": ""
+  },
+  {
+   "jur": "SAU",
+   "org": "Umm Al-Qura 官方公报 (أم القرى)",
+   "url": "https://www.uqn.gov.sa/rssFeed/20",
+   "mode": "index",
+   "n": 50,
+   "n_window": 37,
    "err": ""
   },
   {
@@ -291,6 +705,33 @@
    "err": ""
   },
   {
+   "jur": "SRB",
+   "org": "塞政府矿业与能源部 (Ministarstvo rudarstva i energetike)",
+   "url": "https://www.mre.gov.rs/",
+   "mode": "index",
+   "n": 7,
+   "n_window": 4,
+   "err": ""
+  },
+  {
+   "jur": "SRB",
+   "org": "Carina 海关 Aktuelnosti",
+   "url": "https://carina.rs/aktuelnosti/",
+   "mode": "index",
+   "n": 5,
+   "n_window": 4,
+   "err": ""
+  },
+  {
+   "jur": "SUR",
+   "org": "苏里南政府 新闻 RSS",
+   "url": "https://www.gov.sr/feed/",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
    "jur": "SVN",
    "org": "斯洛文尼亚金融管理局 新闻",
    "url": "https://www.fu.gov.si/novice-stran/",
@@ -300,13 +741,49 @@
    "err": ""
   },
   {
-   "jur": "TUR",
-   "org": "土耳其贸易部 新闻",
-   "url": "https://www.ticaret.gov.tr/haberler",
+   "jur": "SWE",
+   "org": "瑞典政府 新闻发布",
+   "url": "https://www.regeringen.se/pressmeddelanden/",
    "mode": "score",
+   "n": 20,
+   "n_window": 20,
+   "err": ""
+  },
+  {
+   "jur": "TLS",
+   "org": "东帝汶司法部 新闻 RSS",
+   "url": "https://www.mj.gov.tl/rss.xml",
+   "mode": "index",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.mj.gov.tl', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.mj.gov.tl', port=443) at 0x7fd8cc24b980>, 'Connection to www.mj.gov.tl timed out. (connect timeout=30)'))"
+  },
+  {
+   "jur": "TUR",
+   "org": "Anadolu Agency 阿纳多卢通讯社（经济频道）",
+   "url": "https://www.aa.com.tr/tr/rss/default?cat=ekonomi",
+   "mode": "index",
+   "n": 30,
+   "n_window": 30,
+   "err": ""
+  },
+  {
+   "jur": "TZA",
+   "org": "财政部 MOF 新闻",
+   "url": "https://www.mof.go.tz/news",
+   "mode": "index",
+   "n": 9,
+   "n_window": 9,
+   "err": ""
+  },
+  {
+   "jur": "TZA",
+   "org": "TRA 坦桑尼亚税务局 (Tanzania Revenue Authority)",
+   "url": "https://www.tra.go.tz/news/all",
+   "mode": "score",
+   "n": 4,
+   "n_window": 2,
+   "err": ""
   },
   {
    "jur": "URY",
@@ -315,6 +792,33 @@
    "mode": "score",
    "n": 10,
    "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "USA",
+   "org": "U.S. Department of Energy (美国能源部)",
+   "url": "https://www.energy.gov/rss",
+   "mode": "score",
+   "n": 10,
+   "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "USA",
+   "org": "Federal Register（美国联邦公报署）检索接口",
+   "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bpublication_date%5D%5Bgte%5D={TODAY-21D}&conditions%5Bpublication_date%5D%5Blte%5D={TODAY}&per_page=40&order=newest",
+   "mode": "score",
+   "n": 40,
+   "n_window": 40,
+   "err": ""
+  },
+  {
+   "jur": "UZB",
+   "org": "Lex.uz 法规库",
+   "url": "https://lex.uz/rss",
+   "mode": "index",
+   "n": 80,
+   "n_window": 80,
    "err": ""
   },
   {
@@ -336,138 +840,12 @@
    "err": ""
   },
   {
-   "jur": "MLT",
-   "org": "马耳他立法数据库 RSS",
-   "url": "https://legislation.mt/RSS/",
-   "mode": "score",
-   "n": 48,
-   "n_window": 15,
-   "err": ""
-  },
-  {
-   "jur": "SUR",
-   "org": "苏里南政府 新闻 RSS",
-   "url": "https://www.gov.sr/feed/",
+   "jur": "ZAF",
+   "org": "南非政府",
+   "url": "https://www.gov.za/rss.xml",
    "mode": "score",
    "n": 10,
    "n_window": 10,
-   "err": ""
-  },
-  {
-   "jur": "AUT",
-   "org": "奥地利联邦总理府 RIS 开放数据（Bundesrecht 检索）",
-   "url": "https://data.bka.gv.at/ris/api/v2.6/Bundesrecht?Applikation=BrKons&Suchworte=Batterienverordnung",
-   "mode": "index",
-   "n": 20,
-   "n_window": 18,
-   "err": ""
-  },
-  {
-   "jur": "CAN",
-   "org": "加拿大边境服务署 CBSA 新闻（官方 Atom API）",
-   "url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=canadaborderservicesagency&sort=publishedDate&orderBy=desc&publishedDate%3E=2021-07-23&pick=50&format=atom&atomtitle=Canada%20Border%20Services%20Agency",
-   "mode": "score",
-   "n": 50,
-   "n_window": 5,
-   "err": ""
-  },
-  {
-   "jur": "EST",
-   "org": "爱沙尼亚经济与通信部 新闻 RSS",
-   "url": "https://www.mkm.ee/rss-feeds/rss.xml",
-   "mode": "index",
-   "n": 80,
-   "n_window": 6,
-   "err": ""
-  },
-  {
-   "jur": "IDN",
-   "org": "印度尼西亚贸易部 新闻 RSS",
-   "url": "https://www.kemendag.go.id/rss.xml",
-   "mode": "index",
-   "n": 20,
-   "n_window": 20,
-   "err": ""
-  },
-  {
-   "jur": "LKA",
-   "org": "斯里兰卡海关 通告 RSS",
-   "url": "https://www.customs.gov.lk/feed/",
-   "mode": "score",
-   "n": 10,
-   "n_window": 3,
-   "err": ""
-  },
-  {
-   "jur": "PAK",
-   "org": "巴基斯坦联合通讯社 APP 新闻 RSS",
-   "url": "https://www.app.com.pk/feed/",
-   "mode": "score",
-   "n": 10,
-   "n_window": 10,
-   "err": ""
-  },
-  {
-   "jur": "ROU",
-   "org": "罗马尼亚经济部 新闻 RSS",
-   "url": "https://economie.gov.ro/feed/",
-   "mode": "index",
-   "n": 0,
-   "n_window": 0,
-   "err": "ConnectionError: HTTPSConnectionPool(host='economie.gov.ro', port=443): Max retries exceeded with url: /feed/ (Caused by NewConnectionError(\"HTTPSConnection(host='economie.gov.ro', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))"
-  },
-  {
-   "jur": "LVA",
-   "org": "拉脱维亚立法数据库 likumi.lv 法规 RSS",
-   "url": "https://likumi.lv/rss/sst.xml",
-   "mode": "index",
-   "n": 1,
-   "n_window": 1,
-   "err": ""
-  },
-  {
-   "jur": "TLS",
-   "org": "东帝汶司法部 新闻 RSS",
-   "url": "https://www.mj.gov.tl/rss.xml",
-   "mode": "index",
-   "n": 10,
-   "n_window": 1,
-   "err": ""
-  },
-  {
-   "jur": "COG",
-   "org": "刚果共和国政府 新闻 RSS",
-   "url": "https://www.gouvernement.cg/feed",
-   "mode": "score",
-   "n": 10,
-   "n_window": 3,
-   "err": ""
-  },
-  {
-   "jur": "LSO",
-   "org": "莱索托政府 新闻 RSS",
-   "url": "https://www.gov.ls/feed",
-   "mode": "score",
-   "n": 10,
-   "n_window": 10,
-   "err": ""
-  },
-  {
-   "jur": "HKG",
-   "org": "香港特区政府新闻公报（政府新闻网 RSS）",
-   "url": "https://www.info.gov.hk/gia/rss/general_zh.xml",
-   "mode": "index",
-   "n": 80,
-   "n_window": 80,
-   "err": ""
-  },
-  {
-   "jur": "GBR",
-   "org": "英国产品安全与标准办公室 OPSS 公告",
-   "url": "https://www.gov.uk/government/organisations/office-for-product-safety-and-standards.atom",
-   "mode": "score",
-   "n": 20,
-   "n_window": 14,
    "err": ""
   }
  ]
