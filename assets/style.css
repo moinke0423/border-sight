@@ -4295,11 +4295,13 @@ html, body { background-attachment: scroll; }
   background: linear-gradient(180deg, #A8FEEE, #46E0B8); box-shadow: 0 4px 14px -8px rgba(63, 217, 176, .90); }
 
 /* ① 施行日分布带 */
-#v-time .ct-band { padding: 12px 14px 11px; }
-#v-time .ct-band-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+/* 这一块是页首右侧的拉伸格：整列按左栏高度撑满，所以卡内改成上下弹性排布——
+   柱图吃掉全部余量、月份轴与图例钉在底部，卡底不再留一截空带 */
+#v-time .ct-band { padding: 12px 14px 11px; display: flex; flex-direction: column; height: 100%; }
+#v-time .ct-band-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; flex: 0 0 auto; }
 #v-time .ct-band-h b { font-size: 11.5px; color: #E8FBF6; letter-spacing: .5px; }
 #v-time .ct-band-h span { font-family: var(--mono); font-size: 8.5px; color: rgba(150, 180, 175, .62); letter-spacing: 1px; }
-#v-time .ct-band-b { display: flex; align-items: flex-end; gap: 3px; height: 92px; padding-top: 14px;
+#v-time .ct-band-b { display: flex; align-items: flex-end; gap: 3px; flex: 1 1 auto; min-height: 84px; padding-top: 14px;
   border-bottom: 1px solid rgba(255, 255, 255, .10); }
 #v-time .ct-b { position: relative; flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; }
 #v-time .ct-b i { display: block; width: 100%; border-radius: 3px 3px 0 0; min-height: 0;
@@ -4311,10 +4313,16 @@ html, body { background-attachment: scroll; }
 #v-time .ct-b.now b { color: #C9FFF2; }
 #v-time .ct-b.fut i { background: linear-gradient(180deg, rgba(255, 180, 88, .95), rgba(255, 180, 88, .16)); }
 #v-time .ct-b.fut b { color: rgba(255, 201, 122, .85); }
-#v-time .ct-band-x { display: flex; justify-content: space-between; margin-top: 6px;
-  font-family: var(--mono); font-size: 8.5px; color: rgba(150, 180, 175, .62); }
-#v-time .ct-band-x .now { color: #C9FFF2; }
-#v-time .ct-band-l { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 9.5px; color: rgba(183, 214, 208, .78); }
+/* 月份轴：与柱子同宽的 18 格，每格一根竖排的「2月 / 2026年2月」，跟着各自的柱子走 */
+#v-time .ct-band-m { display: flex; gap: 3px; flex: 0 0 auto; height: 46px; margin-top: 6px; }
+#v-time .ct-band-m i { position: relative; flex: 1 1 0; }
+#v-time .ct-band-m i b {
+  position: absolute; left: calc(50% + 4px); top: 0; transform: rotate(90deg); transform-origin: 0 0;
+  white-space: nowrap; font-family: var(--mono); font-size: 9px; font-weight: 400; line-height: 1;
+  color: rgba(176, 203, 197, .78);
+}
+#v-time .ct-band-m i.now b { color: #DFFFF7; }
+#v-time .ct-band-l { display: flex; align-items: center; gap: 6px; margin-top: 9px; flex: 0 0 auto; font-size: 9.5px; color: rgba(183, 214, 208, .78); }
 #v-time .ct-band-l i { width: 7px; height: 7px; border-radius: 2px; }
 #v-time .ct-band-l i.p { background: #3FD9B0; }
 #v-time .ct-band-l i.f { background: #FFB458; margin-left: 10px; }

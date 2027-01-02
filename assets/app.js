@@ -4510,6 +4510,16 @@ function renderTime() {
     return '<div class="ct-b' + (m === curM ? " now" : "") + (isFut ? " fut" : "") +
       '" title="' + esc(m) + " · " + n + ' 条"><i style="height:' + hh + '%"></i>' + tag + "</div>";
   }).join("");
+  /* 横轴逐柱标月份：每根柱子下面都写自己的月，年份只在当年第一次出现的那个月上写全，
+     例如 2026年2月 → 3月 … 12月 → 2027年1月 → 2月 …，免得隔三根才一个刻度看不出来 */
+  let prevY = "";
+  const monthAxis = winM.map((m) => {
+    const y = m.slice(0, 4);
+    const mo = Number(m.slice(5, 7));
+    const head = y !== prevY;
+    prevY = y;
+    return '<i' + (m === curM ? ' class="now"' : "") + "><b>" + (head ? y + "年" + mo + "月" : mo + "月") + "</b></i>";
+  }).join("");
 
   const kpi = (label, en, val, sub, color, bar) => '<div class="ct-k" style="--kc:' + color + '">' +
     '<u><b>' + label + '</b><i>' + en + '</i></u>' +
@@ -4536,9 +4546,7 @@ function renderTime() {
       '<div class="ent-hero-r ct-band">' +
         '<div class="ct-band-h"><b>施行日分布</b><span>PAST 12M → NEXT 6M</span></div>' +
         '<div class="ct-band-b">' + bars + '</div>' +
-        '<div class="ct-band-x"><span>' + esc(winM[0].replace("-", ".")) + '</span>' +
-          '<span class="now">本月 ' + esc(curM.replace("-", ".")) + '</span>' +
-          '<span>' + esc(winM[winM.length - 1].replace("-", ".")) + '</span></div>' +
+        '<div class="ct-band-m">' + monthAxis + '</div>' +
         '<div class="ct-band-l"><i class="p"></i>已生效 <b>' + pastDated.length + '</b>' +
           '<i class="f"></i>待生效 <b>' + future.length + '</b>' +
           '<i class="c"></i>本月 <b>' + (cntM[curM] || 0) + '</b></div>' +
