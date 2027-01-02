@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T10:29:41+0800",
+  "generated_at": "2027-01-02T15:14:22+0800",
   "day": "2027-01-02",
   "sources": [
     {
@@ -7,7 +7,7 @@
       "name": "USTR Section 301 调查",
       "jur": "US",
       "url": "https://ustr.gov/issue-areas/enforcement/section-301-investigations",
-      "last": "2027-01-02T10:25:48+0800",
+      "last": "2027-01-02T15:08:30+0800",
       "daily": true
     },
     {
@@ -15,7 +15,7 @@
       "name": "OFAC 特别指定国民与被封锁人员名单",
       "jur": "US",
       "url": "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV",
-      "last": "2027-01-02T10:25:49+0800",
+      "last": "2027-01-02T15:08:32+0800",
       "daily": true
     },
     {
@@ -47,7 +47,7 @@
       "name": "中国政府网 最新政策",
       "jur": "CN",
       "url": "https://www.gov.cn/zhengce/zuixin/",
-      "last": "2027-01-02T10:25:48+0800",
+      "last": "2027-01-02T15:08:31+0800",
       "daily": true
     },
     {
@@ -55,7 +55,7 @@
       "name": "财政部 政策发布",
       "jur": "CN",
       "url": "https://www.mof.gov.cn/zhengwuxinxi/zhengcefabu/",
-      "last": "2027-01-02T10:25:49+0800",
+      "last": "2027-01-02T15:08:31+0800",
       "daily": true
     },
     {
@@ -63,7 +63,7 @@
       "name": "美国联邦公报 最新文件 API",
       "jur": "US",
       "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest",
-      "last": "2027-01-02T10:25:48+0800",
+      "last": "2027-01-02T15:08:31+0800",
       "daily": true
     },
     {
@@ -71,7 +71,7 @@
       "name": "美国工业与安全局 出口管理条例（经联邦公报 BIS 机构接口，官网 bis.gov 常年 502）",
       "jur": "US",
       "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&order=newest&conditions%5Bagencies%5D%5B%5D=industry-and-security-bureau",
-      "last": "2027-01-02T10:25:48+0800",
+      "last": "2027-01-02T15:08:31+0800",
       "daily": true
     },
     {
@@ -79,7 +79,7 @@
       "name": "澳大利亚联邦立法登记 最新",
       "jur": "AU",
       "url": "https://www.legislation.gov.au/whats-new",
-      "last": "2027-01-02T10:25:49+0800",
+      "last": "2027-01-02T15:08:32+0800",
       "daily": true
     },
     {
@@ -87,7 +87,7 @@
       "name": "印度对外贸易总局 政策通告",
       "jur": "IN",
       "url": "https://www.dgft.gov.in/CP/?opt=notification",
-      "last": "2027-01-02T10:25:55+0800",
+      "last": "2027-01-02T15:08:32+0800",
       "daily": true
     },
     {
@@ -95,7 +95,7 @@
       "name": "德国联邦法律公报",
       "jur": "DE",
       "url": "https://www.bgbl.de/",
-      "last": "2027-01-02T10:25:49+0800",
+      "last": "2027-01-02T15:08:32+0800",
       "daily": true
     },
     {
@@ -103,7 +103,7 @@
       "name": "土耳其官方公报",
       "jur": "TR",
       "url": "https://www.resmigazete.gov.tr/",
-      "last": "2027-01-02T10:25:50+0800",
+      "last": "2027-01-02T15:08:33+0800",
       "daily": true
     },
     {
@@ -111,7 +111,7 @@
       "name": "俄罗斯官方法律信息门户",
       "jur": "RU",
       "url": "http://publication.pravo.gov.ru/",
-      "last": "2027-01-02T10:25:50+0800",
+      "last": "2027-01-02T15:08:32+0800",
       "daily": true
     },
     {
@@ -119,7 +119,7 @@
       "name": "越南政府法律文书门户",
       "jur": "VN",
       "url": "https://vanban.chinhphu.vn/",
-      "last": "2027-01-02T10:25:55+0800",
+      "last": "2027-01-02T15:08:34+0800",
       "daily": true
     },
     {
@@ -127,7 +127,7 @@
       "name": "WTO 新闻与通报",
       "jur": "GLOBAL",
       "url": "https://www.wto.org/english/news_e/news_e.htm",
-      "last": "2027-01-02T10:25:50+0800",
+      "last": "2027-01-02T15:08:32+0800",
       "daily": true
     },
     {
@@ -135,7 +135,7 @@
       "name": "世界海关组织 新闻室",
       "jur": "GLOBAL",
       "url": "https://www.wcoomd.org/en/media/newsroom.aspx",
-      "last": "2027-01-02T10:25:51+0800",
+      "last": "2027-01-02T15:08:34+0800",
       "daily": true
     },
     {
@@ -143,7 +143,7 @@
       "name": "韩国法制研究院 英文法令库（原 law.go.kr 门户只返 JS 壳，改英文法令库；条目级 lawView.do?hseq=&lang=ENG）",
       "jur": "KR",
       "url": "https://elaw.klri.re.kr/eng_service/main.do",
-      "last": "2027-01-02T10:27:15+0800",
+      "last": "2027-01-02T15:11:07+0800",
       "daily": true
     },
     {
@@ -151,7 +151,7 @@
       "name": "新加坡政府网 政府公报与政策发布",
       "jur": "SG",
       "url": "https://www.gov.sg/",
-      "last": "2027-01-02T10:25:50+0800",
+      "last": "2027-01-02T15:08:33+0800",
       "daily": true
     },
     {
@@ -159,7 +159,7 @@
       "name": "沙特官方公报 乌姆库拉",
       "jur": "SA",
       "url": "https://www.uqn.gov.sa/",
-      "last": "2027-01-02T10:25:53+0800",
+      "last": "2027-01-02T15:08:36+0800",
       "daily": true
     },
     {
@@ -167,7 +167,7 @@
       "name": "荷兰现行法规数据库",
       "jur": "NL",
       "url": "https://wetten.overheid.nl/",
-      "last": "2027-01-02T10:25:51+0800",
+      "last": "2027-01-02T15:08:34+0800",
       "daily": true
     },
     {
@@ -175,7 +175,7 @@
       "name": "意大利共和国官方公报",
       "jur": "IT",
       "url": "https://www.gazzettaufficiale.it/",
-      "last": "2027-01-02T10:25:54+0800",
+      "last": "2027-01-02T15:08:34+0800",
       "daily": true
     },
     {
@@ -183,7 +183,7 @@
       "name": "西班牙国家官方公报",
       "jur": "ES",
       "url": "https://www.boe.es/",
-      "last": "2027-01-02T10:25:52+0800",
+      "last": "2027-01-02T15:08:35+0800",
       "daily": true
     },
     {
@@ -191,7 +191,7 @@
       "name": "瑞士联邦法律汇编",
       "jur": "CH",
       "url": "https://www.fedlex.admin.ch/",
-      "last": "2027-01-02T10:25:54+0800",
+      "last": "2027-01-02T15:08:35+0800",
       "daily": true
     },
     {
@@ -199,7 +199,7 @@
       "name": "南非政府网 政府公报",
       "jur": "ZA",
       "url": "https://www.gov.za/",
-      "last": "2027-01-02T10:25:55+0800",
+      "last": "2027-01-02T15:08:36+0800",
       "daily": true
     },
     {
@@ -207,20 +207,20 @@
       "name": "马来西亚财政部 政策与通告",
       "jur": "MY",
       "url": "https://www.mof.gov.my/",
-      "last": "2027-01-02T10:25:56+0800",
+      "last": "2027-01-02T15:08:37+0800",
       "daily": true
     }
   ],
   "totals": {
     "countries": 191,
     "daily_and_pack": 17,
-    "pack_only": 77,
+    "pack_only": 95,
     "daily_only": 0,
-    "none": 97,
+    "none": 79,
     "daily_sources": 21,
     "global_sources": 4,
-    "rules": 760,
-    "jurisdictions_with_rules": 82,
+    "rules": 802,
+    "jurisdictions_with_rules": 100,
     "eping_members": 113,
     "eping_new_today": 0,
     "eping_new_7d": 0,
@@ -228,7 +228,7 @@
     "eping_items_window": 0,
     "eping_latest_distributed": null,
     "eping_gap_days": null,
-    "eping_checked_at": "2027-01-02T10:27:15+0800",
+    "eping_checked_at": "2027-01-02T15:11:07+0800",
     "eping_relevant": 0,
     "eping_scored": 0,
     "eping_pending": 0,
@@ -247,7 +247,7 @@
         "us_fedreg",
         "us_bis_reg"
       ],
-      "daily_last": "2027-01-02T10:25:49+0800",
+      "daily_last": "2027-01-02T15:08:32+0800",
       "rules": 102,
       "mode": "日更+法包",
       "eping_member": "United States of America",
@@ -265,7 +265,7 @@
         "cn_gov_policy",
         "cn_mof_policy"
       ],
-      "daily_last": "2027-01-02T10:25:49+0800",
+      "daily_last": "2027-01-02T15:08:31+0800",
       "rules": 51,
       "mode": "日更+法包",
       "eping_member": "China",
@@ -282,7 +282,7 @@
       "daily": [
         "de_recht"
       ],
-      "daily_last": "2027-01-02T10:25:49+0800",
+      "daily_last": "2027-01-02T15:08:32+0800",
       "rules": 33,
       "mode": "日更+法包",
       "eping_member": "Germany",
@@ -299,7 +299,7 @@
       "daily": [
         "nl_wetten"
       ],
-      "daily_last": "2027-01-02T10:25:51+0800",
+      "daily_last": "2027-01-02T15:08:34+0800",
       "rules": 24,
       "mode": "日更+法包",
       "eping_member": "European Union",
@@ -316,7 +316,7 @@
       "daily": [
         "es_boe"
       ],
-      "daily_last": "2027-01-02T10:25:52+0800",
+      "daily_last": "2027-01-02T15:08:35+0800",
       "rules": 19,
       "mode": "日更+法包",
       "eping_member": "Spain",
@@ -333,7 +333,7 @@
       "daily": [
         "it_gazzetta"
       ],
-      "daily_last": "2027-01-02T10:25:54+0800",
+      "daily_last": "2027-01-02T15:08:34+0800",
       "rules": 18,
       "mode": "日更+法包",
       "eping_member": "Italy",
@@ -350,7 +350,7 @@
       "daily": [
         "vn_legal"
       ],
-      "daily_last": "2027-01-02T10:25:55+0800",
+      "daily_last": "2027-01-02T15:08:34+0800",
       "rules": 17,
       "mode": "日更+法包",
       "eping_member": "Viet Nam",
@@ -367,7 +367,7 @@
       "daily": [
         "sa_uqn"
       ],
-      "daily_last": "2027-01-02T10:25:53+0800",
+      "daily_last": "2027-01-02T15:08:36+0800",
       "rules": 15,
       "mode": "日更+法包",
       "eping_member": "Saudi Arabia, Kingdom of",
@@ -384,7 +384,7 @@
       "daily": [
         "kr_law"
       ],
-      "daily_last": "2027-01-02T10:27:15+0800",
+      "daily_last": "2027-01-02T15:11:07+0800",
       "rules": 14,
       "mode": "日更+法包",
       "eping_member": "Korea, Republic of",
@@ -401,7 +401,7 @@
       "daily": [
         "in_dgft"
       ],
-      "daily_last": "2027-01-02T10:25:55+0800",
+      "daily_last": "2027-01-02T15:08:32+0800",
       "rules": 11,
       "mode": "日更+法包",
       "eping_member": "India",
@@ -418,7 +418,7 @@
       "daily": [
         "za_gov"
       ],
-      "daily_last": "2027-01-02T10:25:55+0800",
+      "daily_last": "2027-01-02T15:08:36+0800",
       "rules": 9,
       "mode": "日更+法包",
       "eping_member": "South Africa",
@@ -435,7 +435,7 @@
       "daily": [
         "ch_fedlex"
       ],
-      "daily_last": "2027-01-02T10:25:54+0800",
+      "daily_last": "2027-01-02T15:08:35+0800",
       "rules": 9,
       "mode": "日更+法包",
       "eping_member": "Switzerland",
@@ -452,7 +452,7 @@
       "daily": [
         "my_mof"
       ],
-      "daily_last": "2027-01-02T10:25:56+0800",
+      "daily_last": "2027-01-02T15:08:37+0800",
       "rules": 8,
       "mode": "日更+法包",
       "eping_member": "Malaysia",
@@ -469,7 +469,7 @@
       "daily": [
         "sg_gov"
       ],
-      "daily_last": "2027-01-02T10:25:50+0800",
+      "daily_last": "2027-01-02T15:08:33+0800",
       "rules": 7,
       "mode": "日更+法包",
       "eping_member": "Singapore",
@@ -486,7 +486,7 @@
       "daily": [
         "au_legis_new"
       ],
-      "daily_last": "2027-01-02T10:25:49+0800",
+      "daily_last": "2027-01-02T15:08:32+0800",
       "rules": 5,
       "mode": "日更+法包",
       "eping_member": "Australia",
@@ -503,7 +503,7 @@
       "daily": [
         "ru_pravo"
       ],
-      "daily_last": "2027-01-02T10:25:50+0800",
+      "daily_last": "2027-01-02T15:08:32+0800",
       "rules": 4,
       "mode": "日更+法包",
       "eping_member": "Russian Federation",
@@ -520,7 +520,7 @@
       "daily": [
         "tr_resmi"
       ],
-      "daily_last": "2027-01-02T10:25:50+0800",
+      "daily_last": "2027-01-02T15:08:33+0800",
       "rules": 4,
       "mode": "日更+法包",
       "eping_member": "Türkiye",
@@ -711,6 +711,21 @@
       "eping_state": "已检查·无新增"
     },
     {
+      "country": "乌克兰",
+      "tier": "B",
+      "jur": "UA",
+      "daily": [],
+      "daily_last": null,
+      "rules": 11,
+      "mode": "仅法包",
+      "eping_member": "Ukraine",
+      "eping_code": "C804",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
       "country": "墨西哥",
       "tier": "A",
       "jur": "MX",
@@ -765,21 +780,6 @@
       "mode": "仅法包",
       "eping_member": "European Union",
       "eping_code": "U918",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
-      "country": "乌克兰",
-      "tier": "B",
-      "jur": "UA",
-      "daily": [],
-      "daily_last": null,
-      "rules": 10,
-      "mode": "仅法包",
-      "eping_member": "Ukraine",
-      "eping_code": "C804",
       "eping_today": 0,
       "eping_recent": 0,
       "eping_last": null,
@@ -1041,6 +1041,21 @@
       "eping_state": "已检查·无新增"
     },
     {
+      "country": "哥斯达黎加",
+      "tier": "B",
+      "jur": "CR",
+      "daily": [],
+      "daily_last": null,
+      "rules": 8,
+      "mode": "仅法包",
+      "eping_member": "Costa Rica",
+      "eping_code": "C188",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
       "country": "埃及",
       "tier": "A",
       "jur": "EG",
@@ -1069,6 +1084,21 @@
       "eping_recent": 0,
       "eping_last": null,
       "eping_state": "ePing 名单外·无此源"
+    },
+    {
+      "country": "多米尼加",
+      "tier": "A",
+      "jur": "DO",
+      "daily": [],
+      "daily_last": null,
+      "rules": 8,
+      "mode": "仅法包",
+      "eping_member": "Dominican Republic",
+      "eping_code": "C214",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
     },
     {
       "country": "巴林",
@@ -1170,6 +1200,21 @@
       "mode": "仅法包",
       "eping_member": "Ghana",
       "eping_code": "C288",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "博茨瓦纳",
+      "tier": "B",
+      "jur": "BW",
+      "daily": [],
+      "daily_last": null,
+      "rules": 7,
+      "mode": "仅法包",
+      "eping_member": "Botswana",
+      "eping_code": "C072",
       "eping_today": 0,
       "eping_recent": 0,
       "eping_last": null,
@@ -1446,30 +1491,15 @@
       "eping_state": "ePing 名单外·无此源"
     },
     {
-      "country": "博茨瓦纳",
+      "country": "格鲁吉亚",
       "tier": "B",
-      "jur": "BW",
+      "jur": "GE",
       "daily": [],
       "daily_last": null,
       "rules": 5,
       "mode": "仅法包",
-      "eping_member": "Botswana",
-      "eping_code": "C072",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
-      "country": "哥斯达黎加",
-      "tier": "B",
-      "jur": "CR",
-      "daily": [],
-      "daily_last": null,
-      "rules": 5,
-      "mode": "仅法包",
-      "eping_member": "Costa Rica",
-      "eping_code": "C188",
+      "eping_member": "Georgia",
+      "eping_code": "C268",
       "eping_today": 0,
       "eping_recent": 0,
       "eping_last": null,
@@ -1536,6 +1566,21 @@
       "eping_state": "ePing 名单外·无此源"
     },
     {
+      "country": "危地马拉",
+      "tier": "A",
+      "jur": "GT",
+      "daily": [],
+      "daily_last": null,
+      "rules": 3,
+      "mode": "仅法包",
+      "eping_member": "Guatemala",
+      "eping_code": "C320",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
       "country": "安哥拉",
       "tier": "A",
       "jur": "AO",
@@ -1551,15 +1596,15 @@
       "eping_state": "ePing 名单外·无此源"
     },
     {
-      "country": "格鲁吉亚",
+      "country": "科威特",
       "tier": "B",
-      "jur": "GE",
+      "jur": "KW",
       "daily": [],
       "daily_last": null,
       "rules": 3,
       "mode": "仅法包",
-      "eping_member": "Georgia",
-      "eping_code": "C268",
+      "eping_member": "Kuwait, the State of",
+      "eping_code": "C414",
       "eping_today": 0,
       "eping_recent": 0,
       "eping_last": null,
@@ -1575,6 +1620,21 @@
       "mode": "仅法包",
       "eping_member": "Jordan",
       "eping_code": "C400",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "赞比亚",
+      "tier": "B",
+      "jur": "ZM",
+      "daily": [],
+      "daily_last": null,
+      "rules": 3,
+      "mode": "仅法包",
+      "eping_member": "Zambia",
+      "eping_code": "C894",
       "eping_today": 0,
       "eping_recent": 0,
       "eping_last": null,
@@ -1611,30 +1671,75 @@
       "eping_state": "ePing 名单外·无此源"
     },
     {
-      "country": "科威特",
+      "country": "伯利兹",
       "tier": "B",
-      "jur": "KW",
+      "jur": "BZ",
       "daily": [],
       "daily_last": null,
       "rules": 2,
       "mode": "仅法包",
-      "eping_member": "Kuwait, the State of",
-      "eping_code": "C414",
+      "eping_member": "Belize",
+      "eping_code": "C084",
       "eping_today": 0,
       "eping_recent": 0,
       "eping_last": null,
       "eping_state": "已检查·无新增"
     },
     {
-      "country": "赞比亚",
+      "country": "卢旺达",
       "tier": "B",
-      "jur": "ZM",
+      "jur": "RW",
       "daily": [],
       "daily_last": null,
       "rules": 2,
       "mode": "仅法包",
-      "eping_member": "Zambia",
-      "eping_code": "C894",
+      "eping_member": "Rwanda",
+      "eping_code": "C646",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "古巴",
+      "tier": "B",
+      "jur": "CU",
+      "daily": [],
+      "daily_last": null,
+      "rules": 2,
+      "mode": "仅法包",
+      "eping_member": "",
+      "eping_code": "",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "ePing 名单外·无此源"
+    },
+    {
+      "country": "洪都拉斯",
+      "tier": "B",
+      "jur": "HN",
+      "daily": [],
+      "daily_last": null,
+      "rules": 2,
+      "mode": "仅法包",
+      "eping_member": "Honduras",
+      "eping_code": "C340",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "玻利维亚",
+      "tier": "B",
+      "jur": "BO",
+      "daily": [],
+      "daily_last": null,
+      "rules": 2,
+      "mode": "仅法包",
+      "eping_member": "Bolivia, Plurinational State of",
+      "eping_code": "C068",
       "eping_today": 0,
       "eping_recent": 0,
       "eping_last": null,
@@ -1656,15 +1761,90 @@
       "eping_state": "已检查·无新增"
     },
     {
-      "country": "卢旺达",
+      "country": "佛得角",
       "tier": "B",
-      "jur": "RW",
+      "jur": "CV",
       "daily": [],
       "daily_last": null,
       "rules": 1,
       "mode": "仅法包",
-      "eping_member": "Rwanda",
-      "eping_code": "C646",
+      "eping_member": "",
+      "eping_code": "",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "ePing 名单外·无此源"
+    },
+    {
+      "country": "圭亚那",
+      "tier": "B",
+      "jur": "GY",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "Guyana",
+      "eping_code": "C328",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "尼加拉瓜",
+      "tier": "B",
+      "jur": "NI",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "Nicaragua",
+      "eping_code": "C558",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "巴巴多斯",
+      "tier": "B",
+      "jur": "BB",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "",
+      "eping_code": "",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "ePing 名单外·无此源"
+    },
+    {
+      "country": "巴拉圭",
+      "tier": "B",
+      "jur": "PY",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "Paraguay",
+      "eping_code": "C600",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "巴拿马",
+      "tier": "B",
+      "jur": "PA",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "Panama",
+      "eping_code": "C591",
       "eping_today": 0,
       "eping_recent": 0,
       "eping_last": null,
@@ -1684,6 +1864,96 @@
       "eping_recent": 0,
       "eping_last": null,
       "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "摩尔多瓦",
+      "tier": "B",
+      "jur": "MD",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "Moldova, Republic of",
+      "eping_code": "C498",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "格林纳达",
+      "tier": "B",
+      "jur": "GD",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "Grenada",
+      "eping_code": "C308",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "津巴布韦",
+      "tier": "B",
+      "jur": "ZW",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "Zimbabwe",
+      "eping_code": "C716",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "已检查·无新增"
+    },
+    {
+      "country": "瓦努阿图",
+      "tier": "B",
+      "jur": "VU",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "",
+      "eping_code": "",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "ePing 名单外·无此源"
+    },
+    {
+      "country": "莫桑比克",
+      "tier": "B",
+      "jur": "MZ",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "",
+      "eping_code": "",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "ePing 名单外·无此源"
+    },
+    {
+      "country": "萨摩亚",
+      "tier": "B",
+      "jur": "WS",
+      "daily": [],
+      "daily_last": null,
+      "rules": 1,
+      "mode": "仅法包",
+      "eping_member": "",
+      "eping_code": "",
+      "eping_today": 0,
+      "eping_recent": 0,
+      "eping_last": null,
+      "eping_state": "ePing 名单外·无此源"
     },
     {
       "country": "不丹",
@@ -1779,36 +2049,6 @@
       "country": "伊朗",
       "tier": "B",
       "jur": "IR",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "",
-      "eping_code": "",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "ePing 名单外·无此源"
-    },
-    {
-      "country": "伯利兹",
-      "tier": "B",
-      "jur": "BZ",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Belize",
-      "eping_code": "C084",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
-      "country": "佛得角",
-      "tier": "B",
-      "jur": "CV",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -1986,21 +2226,6 @@
       "eping_state": "ePing 名单外·无此源"
     },
     {
-      "country": "危地马拉",
-      "tier": "A",
-      "jur": "GT",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Guatemala",
-      "eping_code": "C320",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
       "country": "厄立特里亚",
       "tier": "B",
       "jur": "ER",
@@ -2019,21 +2244,6 @@
       "country": "叙利亚",
       "tier": "B",
       "jur": "SY",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "",
-      "eping_code": "",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "ePing 名单外·无此源"
-    },
-    {
-      "country": "古巴",
-      "tier": "B",
-      "jur": "CU",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -2196,21 +2406,6 @@
       "eping_state": "ePing 名单外·无此源"
     },
     {
-      "country": "圭亚那",
-      "tier": "B",
-      "jur": "GY",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Guyana",
-      "eping_code": "C328",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
       "country": "基里巴斯",
       "tier": "B",
       "jur": "KI",
@@ -2316,21 +2511,6 @@
       "eping_state": "已检查·无新增"
     },
     {
-      "country": "多米尼加",
-      "tier": "A",
-      "jur": "DO",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Dominican Republic",
-      "eping_code": "C214",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
       "country": "委内瑞拉",
       "tier": "B",
       "jur": "VE",
@@ -2374,21 +2554,6 @@
       "eping_recent": 0,
       "eping_last": null,
       "eping_state": "ePing 名单外·无此源"
-    },
-    {
-      "country": "尼加拉瓜",
-      "tier": "B",
-      "jur": "NI",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Nicaragua",
-      "eping_code": "C558",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
     },
     {
       "country": "尼日尔",
@@ -2436,21 +2601,6 @@
       "eping_state": "ePing 名单外·无此源"
     },
     {
-      "country": "巴巴多斯",
-      "tier": "B",
-      "jur": "BB",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "",
-      "eping_code": "",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "ePing 名单外·无此源"
-    },
-    {
       "country": "巴布亚新几内亚",
       "tier": "B",
       "jur": "PG",
@@ -2464,36 +2614,6 @@
       "eping_recent": 0,
       "eping_last": null,
       "eping_state": "ePing 名单外·无此源"
-    },
-    {
-      "country": "巴拉圭",
-      "tier": "B",
-      "jur": "PY",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Paraguay",
-      "eping_code": "C600",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
-      "country": "巴拿马",
-      "tier": "B",
-      "jur": "PA",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Panama",
-      "eping_code": "C591",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
     },
     {
       "country": "布基纳法索",
@@ -2541,21 +2661,6 @@
       "eping_state": "ePing 名单外·无此源"
     },
     {
-      "country": "摩尔多瓦",
-      "tier": "B",
-      "jur": "MD",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Moldova, Republic of",
-      "eping_code": "C498",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
       "country": "摩纳哥",
       "tier": "B",
       "jur": "MC",
@@ -2599,21 +2704,6 @@
       "eping_recent": 0,
       "eping_last": null,
       "eping_state": "ePing 名单外·无此源"
-    },
-    {
-      "country": "格林纳达",
-      "tier": "B",
-      "jur": "GD",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Grenada",
-      "eping_code": "C308",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
     },
     {
       "country": "梵蒂冈",
@@ -2691,36 +2781,6 @@
       "eping_state": "ePing 名单外·无此源"
     },
     {
-      "country": "津巴布韦",
-      "tier": "B",
-      "jur": "ZW",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Zimbabwe",
-      "eping_code": "C716",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
-      "country": "洪都拉斯",
-      "tier": "B",
-      "jur": "HN",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Honduras",
-      "eping_code": "C340",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
       "country": "海地",
       "tier": "B",
       "jur": "HT",
@@ -2766,39 +2826,9 @@
       "eping_state": "已检查·无新增"
     },
     {
-      "country": "玻利维亚",
-      "tier": "B",
-      "jur": "BO",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "Bolivia, Plurinational State of",
-      "eping_code": "C068",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "已检查·无新增"
-    },
-    {
       "country": "瑙鲁",
       "tier": "B",
       "jur": "NR",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "",
-      "eping_code": "",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "ePing 名单外·无此源"
-    },
-    {
-      "country": "瓦努阿图",
-      "tier": "B",
-      "jur": "VU",
       "daily": [],
       "daily_last": null,
       "rules": 0,
@@ -2916,21 +2946,6 @@
       "eping_state": "ePing 名单外·无此源"
     },
     {
-      "country": "莫桑比克",
-      "tier": "B",
-      "jur": "MZ",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "",
-      "eping_code": "",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "ePing 名单外·无此源"
-    },
-    {
       "country": "莱索托",
       "tier": "B",
       "jur": "LS",
@@ -2959,21 +2974,6 @@
       "eping_recent": 0,
       "eping_last": null,
       "eping_state": "已检查·无新增"
-    },
-    {
-      "country": "萨摩亚",
-      "tier": "B",
-      "jur": "WS",
-      "daily": [],
-      "daily_last": null,
-      "rules": 0,
-      "mode": "空缺",
-      "eping_member": "",
-      "eping_code": "",
-      "eping_today": 0,
-      "eping_recent": 0,
-      "eping_last": null,
-      "eping_state": "ePing 名单外·无此源"
     },
     {
       "country": "贝宁",

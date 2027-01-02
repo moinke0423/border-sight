@@ -1,5 +1,5 @@
 {
- "probed_at": "2027-01-02T02:29:40+0000",
+ "probed_at": "2027-01-02T07:14:20+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1710,14 +1710,20 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.gub.uy"
+  },
+  "https://gra.gov.gh/": {
+   "url": "https://cn.bing.com/search?q=%E6%B5%B7%E5%85%B3%E6%B3%95%202015",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "gra.gov.gh"
   }
  },
  "stats": {
-  "total_urls": 623,
-  "bad": 285,
+  "total_urls": 663,
+  "bad": 286,
   "eping": 1,
-  "other": 284,
-  "official": 143
+  "other": 285,
+  "official": 0
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
 }

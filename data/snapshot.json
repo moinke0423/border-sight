@@ -1,18 +1,18 @@
 {
  "meta": {
   "snapshot": "2027.01.02",
-  "generated_at": "2027-01-02T12:10:17+0800",
-  "rule_version": "1.27",
+  "generated_at": "2027-01-02T15:14:22+0800",
+  "rule_version": "1.28",
   "days_of_pipeline": 13,
-  "auto_rule_count": 150,
+  "auto_rule_count": 161,
   "auto_rule_breakdown": {
-   "auto_ingest": 11,
+   "auto_ingest": 22,
    "fedreg_daily": 50,
    "eping_daily": 89
   },
   "rules": {
-   "total": 760,
-   "added_7d": 18,
+   "total": 802,
+   "added_7d": 60,
    "updated": "2027-01-02"
   },
   "news": {
@@ -36,12 +36,12 @@
    "D2": 60.0
   },
   "cond_cap": 70,
-  "hits_total": 1220,
+  "hits_total": 1231,
   "dim_hits": {
    "D5": 285,
    "D3": 71,
    "D2": 130,
-   "D1": 532,
+   "D1": 543,
    "D4": 129,
    "D6": 73
   }
@@ -12399,15 +12399,15 @@
    "country": "玻利维亚",
    "tier": "B",
    "dims": {
-    "D1": 72.0,
+    "D1": 76.8,
     "D2": 72.0,
     "D3": 64.8,
     "D4": 88.3,
     "D5": 80.0,
     "D6": 90.0
    },
-   "score": 74.6,
-   "score_dest": 76.4,
+   "score": 75.3,
+   "score_dest": 77.3,
    "home_index": 64.2,
    "home_mix": 0.15,
    "partial_score": null,
@@ -12416,7 +12416,9 @@
     "color": "#FFA23C"
    },
    "rules_used": {
-    "D1": [],
+    "D1": [
+     "BO-3C-01"
+    ],
     "D2": [],
     "D3": [],
     "D4": [],
@@ -12475,8 +12477,8 @@
      }
     ]
    },
-   "basis_scope": "reference",
-   "local_rules": 0,
+   "basis_scope": "local",
+   "local_rules": 1,
    "coverage": {
     "target": 14,
     "actual": 6,
@@ -12490,7 +12492,7 @@
     ]
    },
    "law_dims": {
-    "D1": 60.0,
+    "D1": 64.8,
     "D2": 60.0,
     "D3": 60.0,
     "D4": 78.0,
@@ -12647,7 +12649,9 @@
      "EPING-G-TBT-N-BWA-223",
      "EPING-G-TBT-N-BWA-222",
      "EPING-G-TBT-N-BWA-213",
-     "EPING-G-TBT-N-BWA-212"
+     "EPING-G-TBT-N-BWA-212",
+     "BW-3C-01",
+     "BW-3C-02"
     ],
     "D2": [],
     "D3": [],
@@ -12708,7 +12712,7 @@
     ]
    },
    "basis_scope": "local",
-   "local_rules": 5,
+   "local_rules": 7,
    "coverage": {
     "target": 14,
     "actual": 6,
@@ -12972,15 +12976,15 @@
    "country": "佛得角",
    "tier": "B",
    "dims": {
-    "D1": 90.0,
+    "D1": 92.6,
     "D2": 32.0,
     "D3": 64.8,
     "D4": 100,
     "D5": 45.4,
     "D6": 40.0
    },
-   "score": 61.2,
-   "score_dest": 60.7,
+   "score": 61.7,
+   "score_dest": 61.2,
    "home_index": 64.2,
    "home_mix": 0.15,
    "partial_score": null,
@@ -12989,7 +12993,9 @@
     "color": "#FFDD24"
    },
    "rules_used": {
-    "D1": [],
+    "D1": [
+     "CV-3C-01"
+    ],
     "D2": [],
     "D3": [],
     "D4": [],
@@ -13048,8 +13054,8 @@
      }
     ]
    },
-   "basis_scope": "reference",
-   "local_rules": 0,
+   "basis_scope": "local",
+   "local_rules": 1,
    "coverage": {
     "target": 16,
     "actual": 6,
@@ -13063,7 +13069,7 @@
     ]
    },
    "law_dims": {
-    "D1": 78.0,
+    "D1": 80.6,
     "D2": 20.0,
     "D3": 60.0,
     "D4": 90.0,
@@ -13690,7 +13696,10 @@
      "EPING-G-TBT-N-CRI-198-Add-9",
      "EPING-G-TBT-N-CRI-149-Add-3",
      "EPING-G-TBT-N-CRI-192-Add-2",
-     "EPING-G-TBT-N-CRI-192-Add-1"
+     "EPING-G-TBT-N-CRI-192-Add-1",
+     "CR-3C-01",
+     "CR-3C-02",
+     "CR-3C-03"
     ],
     "D2": [],
     "D3": [],
@@ -13757,7 +13766,7 @@
     ]
    },
    "basis_scope": "local",
-   "local_rules": 5,
+   "local_rules": 8,
    "coverage": {
     "target": 16,
     "actual": 6,
@@ -16275,7 +16284,8 @@
    "rules_used": {
     "D1": [
      "EPING-G-TBT-N-KWT-783",
-     "EPING-G-TBT-N-KWT-782"
+     "EPING-G-TBT-N-KWT-782",
+     "KW-3C-01"
     ],
     "D2": [],
     "D3": [],
@@ -16342,7 +16352,7 @@
     ]
    },
    "basis_scope": "local",
-   "local_rules": 2,
+   "local_rules": 3,
    "coverage": {
     "target": 16,
     "actual": 6,
@@ -19995,7 +20005,8 @@
    },
    "rules_used": {
     "D1": [
-     "EPING-G-TBT-N-RWA-1518"
+     "EPING-G-TBT-N-RWA-1518",
+     "RW-3C-01"
     ],
     "D2": [],
     "D3": [],
@@ -20056,7 +20067,7 @@
     ]
    },
    "basis_scope": "local",
-   "local_rules": 1,
+   "local_rules": 2,
    "coverage": {
     "target": 16,
     "actual": 6,
@@ -22978,7 +22989,8 @@
      "UA-TR",
      "EPING-G-TBT-N-UKR-405-Rev-1",
      "EPING-G-TBT-N-UKR-377-Add-1",
-     "EPING-G-TBT-N-UKR-405"
+     "EPING-G-TBT-N-UKR-405",
+     "UA-3C-01"
     ],
     "D2": [
      "UA-EXP"
@@ -23054,7 +23066,7 @@
     ]
    },
    "basis_scope": "local",
-   "local_rules": 10,
+   "local_rules": 11,
    "coverage": {
     "target": 16,
     "actual": 6,
@@ -23523,7 +23535,8 @@
    "rules_used": {
     "D1": [
      "EPING-G-TBT-N-ZMB-110",
-     "EPING-G-TBT-N-ZMB-104"
+     "EPING-G-TBT-N-ZMB-104",
+     "ZM-3C-01"
     ],
     "D2": [],
     "D3": [],
@@ -23584,7 +23597,7 @@
     ]
    },
    "basis_scope": "local",
-   "local_rules": 2,
+   "local_rules": 3,
    "coverage": {
     "target": 14,
     "actual": 6,
@@ -23742,14 +23755,14 @@
   "counts": {
    "today": 445,
    "prev": 493,
-   "added": 9,
+   "added": 51,
    "added_parsed": 0,
    "added_ext": 0,
    "removed": 48,
    "changed": 0,
    "stale": 0,
-   "added_store": 9,
-   "added_7d": 19
+   "added_store": 51,
+   "added_7d": 61
   },
   "added": [
    {
@@ -23805,6 +23818,258 @@
     "title": "格鲁吉亚《热水器、热水储罐与太阳能板成套设备能效标识技术法规》",
     "src": "规则库新增",
     "url": "https://www.matsne.gov.ge/ka/document/view/6497245"
+   },
+   {
+    "uid": "reg:GT-3C-01",
+    "title": "危地马拉 · 冰箱冷柜（G/TBT/N/GTM/104）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2022/TBT/GTM/22_4950_00_s.pdf"
+   },
+   {
+    "uid": "reg:GT-3C-02",
+    "title": "危地马拉 · 空调（G/TBT/N/GTM/102）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN21%5CGTM102.DOCX&notificationId=73681"
+   },
+   {
+    "uid": "reg:GT-3C-03",
+    "title": "危地马拉 · 空调（G/TBT/N/GTM/100）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2020/TBT/GTM/20_7238_00_s.pdf"
+   },
+   {
+    "uid": "reg:DO-3C-01",
+    "title": "多米尼加 · 电能计量（G/TBT/N/DOM/231）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN19%5CDOM231.DOCX&notificationId=61516"
+   },
+   {
+    "uid": "reg:DO-3C-02",
+    "title": "多米尼加 · 电气产品技术法规（G/TBT/N/DOM/223）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN16%5CDOM223.DOC&notificationId=6226"
+   },
+   {
+    "uid": "reg:DO-3C-03",
+    "title": "多米尼加 · 电能计量（G/TBT/N/DOM/145）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN12%5CDOM145.DOC&notificationId=6360"
+   },
+   {
+    "uid": "reg:DO-3C-04",
+    "title": "多米尼加 · 电能计量（G/TBT/N/DOM/87）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN10%5CDOM87.DOC&notificationId=6332"
+   },
+   {
+    "uid": "reg:DO-3C-05",
+    "title": "多米尼加 · 电能计量（G/TBT/N/DOM/88）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN10%5CDOM88.DOC&notificationId=6404"
+   },
+   {
+    "uid": "reg:DO-3C-06",
+    "title": "多米尼加 · 电能计量（G/TBT/N/DOM/89）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN10%5CDOM89.DOC&notificationId=6357"
+   },
+   {
+    "uid": "reg:DO-3C-07",
+    "title": "多米尼加 · 电池（G/TBT/N/DOM/9）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTbtn03%5CDOM9.pdf&notificationId=6297"
+   },
+   {
+    "uid": "reg:DO-3C-08",
+    "title": "多米尼加 · 电池（G/TBT/N/DOM/16）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTbtn03%5CDOM16.pdf&notificationId=6294"
+   },
+   {
+    "uid": "reg:BB-3C-01",
+    "title": "巴巴多斯 · 灯具照明（G/TBT/N/BRB/10）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN21%5CBRB10.DOCX&notificationId=73527"
+   },
+   {
+    "uid": "reg:BO-3C-01",
+    "title": "玻利维亚 · 电能计量（G/TBT/N/BOL/28）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2025/TBT/BOL/25_04817_00_s.pdf"
+   },
+   {
+    "uid": "reg:BO-3C-02",
+    "title": "玻利维亚 · 灯具照明（G/TBT/N/BOL/23/Add.1）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN23%5CBOL23A1.DOCX&notificationId=91820"
+   },
+   {
+    "uid": "reg:BW-3C-01",
+    "title": "博茨瓦纳 · 家用电器（G/TBT/N/BWA/212）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN26%5CBWA212.docx&notificationId=121639"
+   },
+   {
+    "uid": "reg:BW-3C-02",
+    "title": "博茨瓦纳 · 家用电器（G/TBT/N/BWA/213）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN26%5CBWA213.docx&notificationId=121638"
+   },
+   {
+    "uid": "reg:BZ-3C-01",
+    "title": "伯利兹 · 空调（G/TBT/N/BLZ/17）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN24%5CBLZ17.DOCX&notificationId=96793"
+   },
+   {
+    "uid": "reg:BZ-3C-02",
+    "title": "伯利兹 · 冰箱冷柜（G/TBT/N/BLZ/18）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN24%5CBLZ18.DOCX&notificationId=96794"
+   },
+   {
+    "uid": "reg:CR-3C-01",
+    "title": "哥斯达黎加 · 空调（G/TBT/N/CRI/189/Add.45）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_06369_00_s.pdf"
+   },
+   {
+    "uid": "reg:CR-3C-02",
+    "title": "哥斯达黎加 · 开关（G/TBT/N/CRI/184/Add.5）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN19%5CCRI184A5.docx&notificationId=121515"
+   },
+   {
+    "uid": "reg:CR-3C-03",
+    "title": "哥斯达黎加 · 能效（G/TBT/N/CRI/193/Add.23）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2026/TBT/CRI/final_measure/26_05848_00_s.pdf"
+   },
+   {
+    "uid": "reg:CU-3C-01",
+    "title": "古巴 · 电信终端与型式认可（G/TBT/N/CUB/20）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2019/TBT/CUB/19_1501_00_s.pdf"
+   },
+   {
+    "uid": "reg:CU-3C-02",
+    "title": "古巴 · 能效（G/TBT/N/CUB/19）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN14%5CCUB19.DOC&notificationId=5594"
+   },
+   {
+    "uid": "reg:CV-3C-01",
+    "title": "佛得角 · 电气产品技术法规（G/TBT/N/CPV/4）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2025/TBT/CPV/25_03160_00_x.pdf"
+   },
+   {
+    "uid": "reg:GD-3C-01",
+    "title": "格林纳达 · 能效标签（G/TBT/N/GRD/29）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN20%5CGRD29.DOCX&notificationId=66926"
+   },
+   {
+    "uid": "reg:GE-3C-01",
+    "title": "格鲁吉亚 · 电气产品（G/TBT/N/GEO/123）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN23%5CGEO123.DOCX&notificationId=86057"
+   },
+   {
+    "uid": "reg:GE-3C-02",
+    "title": "格鲁吉亚 · 无线电设备（G/TBT/N/GEO/124）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN23%5CGEO124.DOCX&notificationId=86056"
+   },
+   {
+    "uid": "reg:GY-3C-01",
+    "title": "圭亚那 · 能效标签（G/TBT/N/GUY/58）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN20%5CGUY58.DOCX&notificationId=67861"
+   },
+   {
+    "uid": "reg:HN-3C-01",
+    "title": "洪都拉斯 · 能效标签（G/TBT/N/HND/104/Corr.1）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN24%5CHND104C1.DOCX&notificationId=95939"
+   },
+   {
+    "uid": "reg:HN-3C-02",
+    "title": "洪都拉斯 · 能效标签（G/TBT/N/HND/103）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN24%5CHND103.DOCX&notificationId=95638"
+   },
+   {
+    "uid": "reg:KW-3C-01",
+    "title": "科威特 · 开关（G/TBT/N/KWT/780）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN26%5CKWT780.docx&notificationId=120520"
+   },
+   {
+    "uid": "reg:MD-3C-01",
+    "title": "摩尔多瓦 · 电气产品（G/TBT/N/MDA/25/Add.1）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN15%5CMDA25A1.DOCX&notificationId=55100"
+   },
+   {
+    "uid": "reg:MZ-3C-01",
+    "title": "莫桑比克 · 电能计量（G/TBT/N/MOZ/18）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2022/TBT/MOZ/22_3771_00_x.pdf"
+   },
+   {
+    "uid": "reg:NI-3C-01",
+    "title": "尼加拉瓜 · 空调（G/TBT/N/NIC/179）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN24%5CNIC179.DOCX&notificationId=94225"
+   },
+   {
+    "uid": "reg:PA-3C-01",
+    "title": "巴拿马 · 冰箱冷柜（G/TBT/N/PAN/121）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2022/TBT/PAN/22_4953_00_s.pdf"
+   },
+   {
+    "uid": "reg:PY-3C-01",
+    "title": "巴拉圭 · 电池（G/TBT/N/PRY/137）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN23%5CPRY137.DOCX&notificationId=86344"
+   },
+   {
+    "uid": "reg:RW-3C-01",
+    "title": "卢旺达 · 电气布线（G/TBT/N/RWA/1518）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN26%5CRWA1518.docx&notificationId=121782"
+   },
+   {
+    "uid": "reg:UA-3C-01",
+    "title": "乌克兰 · 电子废弃物（G/TBT/N/UKR/405/Rev.1）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN26%5CUKR405R1.docx&notificationId=122276"
+   },
+   {
+    "uid": "reg:VU-3C-01",
+    "title": "瓦努阿图 · 灯具照明（G/TBT/N/VUT/1）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN19%5CVUT1.DOCX&notificationId=62977"
+   },
+   {
+    "uid": "reg:WS-3C-01",
+    "title": "萨摩亚 · 能效（G/TBT/N/WSM/1）",
+    "src": "规则库新增",
+    "url": "https://eping.wto.org/en/DOL/GetDocument?dolLink=G%5CTBTN19%5CWSM1.DOCX&notificationId=59460"
+   },
+   {
+    "uid": "reg:ZM-3C-01",
+    "title": "赞比亚 · 电池（G/TBT/N/ZMB/110）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2026/TBT/ZMB/26_05659_00_e.pdf"
+   },
+   {
+    "uid": "reg:ZW-3C-01",
+    "title": "津巴布韦 · 能效（G/TBT/N/ZWE/2）",
+    "src": "规则库新增",
+    "url": "https://members.wto.org/crnattachments/2020/TBT/ZWE/20_2210_00_e.pdf"
    }
   ],
   "removed": [
