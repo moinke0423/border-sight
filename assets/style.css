@@ -617,6 +617,8 @@ body { display: flex; flex-direction: column; }
 .eff-meta .ef-l1 { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .eff-meta .ef-l2 { flex: 0 0 auto; margin-left: auto; white-space: nowrap; }
 .eff-meta .ef-sep { font-style: normal; margin: 0 6px; opacity: .55; }
+/* 单位「条」：跟说明文字同色同字号，不吃数字的蓝/黄发光，只在数字晚到时随数字显隐 */
+.eff-meta .ef-unit { font-style: normal; }
 .eff-meta b { color: #FFDD24; font-weight: 600; font-variant-numeric: tabular-nums; }
 /* 法规数走蓝、新闻数走黄：两个口径各一色，扫一眼就能分清是「规则进了几条」还是「新闻出了几条」 */
 .eff-meta .ef-num { color: #6FC3FF; font-size: 12.5px; text-shadow: 0 0 10px rgba(111, 195, 255, .5); }

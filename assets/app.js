@@ -266,7 +266,7 @@ async function boot() {
       /* 首访不再自动灌示例企业：企业页从零开始，报告页按「未命名企业 + 美/德/日基础预览」
          出完整报告（见 window.BS_RPT_CTX）。点示例卡片才换成那一家的参数。 */
     }).catch(() => {});
-    /* 两份映射都不挡首屏（国名 16KB、关键词 8KB），晚到就重填一次「最近异动」：
+    /* 两份映射都不挡首屏（国名 16KB、关键词 8KB），晚到就重填一次「最新异动」：
        国名让「CUB · 武装冲突」变成「古巴 · 武装冲突」，关键词让标签从英文变中文。 */
     S.ncn = {};
     S.kwzh = {};
@@ -494,7 +494,7 @@ function patchMovesCard() {
   /* 副行固定两行：第一行本周增量、第二行累计存量，中间用 <br> 断，不让「本周新/增」被随机折行劈开 */
   if (sub) sub.innerHTML = "本周新增 " + newsWeekN + " 条<br>自建库起累计 " + newsAllN + " 条";
   if (dlt) dlt.textContent = "+" + newsWeekN;
-  if (tip) tip.setAttribute("title", "本周新增 " + newsWeekN + " 条（截至今日的近 7 日窗口，与右侧「最近异动」同口径）；" +
+  if (tip) tip.setAttribute("title", "本周新增 " + newsWeekN + " 条（截至今日的近 7 日窗口，与右侧「最新异动」同口径）；" +
     "自建库起累计 " + newsAllN + " 条；新闻只作情报线索、不计分");
   /* 法条收录卡的累计与本周新收录：补数到齐后按后端 meta.rules 同口径刷新 */
   const rMeta = (S.snap && S.snap.meta && S.snap.meta.rules) || {};
@@ -508,8 +508,12 @@ function patchMovesCard() {
   if (lsub) lsub.innerHTML = "本周新增 " + lawWeekN + " 条<br>按入库日计";
   const ew = document.getElementById("effWeek");
   if (ew) ew.textContent = lawWeekN > 0 ? lawWeekN : "并入累计";
+  const ewu = document.getElementById("effWeekU");
+  if (ewu) ewu.hidden = !(lawWeekN > 0);
   const enw = document.getElementById("efNews");
   if (enw) enw.textContent = newsWeekN > 0 ? newsWeekN : "并入累计";
+  const enwu = document.getElementById("efNewsU");
+  if (enwu) enwu.hidden = !(newsWeekN > 0);
 }
 
 /* 数据到齐后只补画缺的部分：首页重填时间线与规则条数，其余页标记待重绘 */
@@ -1391,11 +1395,20 @@ function effMeta(cnt, chg, weekN) {
   }).length;
   /* 2027-01-02 定稿：这一行与「法条收录」卡角标必须是同一个数、同一个词。
      两处都读后端 meta.rules.added_7d（近 7 日按入库首见日新增），
-     不再本地按施行日另算一遍——否则卡片写 +18、卡头写 8，同一屏自相矛盾。 */
-  const l2 = '<span class="ef-l2">本周新增 <b class="ef-num" id="effWeek">' +
-    (week > 0 ? week : "并入累计") + "</b> 条" +
-    '<i class="ef-sep">·</i>新闻 <b class="ef-nw" id="efNews">' + (newsN > 0 ? newsN : "并入累计") +
-    "</b> 条</span>";
+     不再本地按施行日另算一遍——否则卡片写 +18、卡头写 8，同一屏自相矛盾。
+     2027-01-02 补词：写「本周新增法规 N 条」，单说「新增」读者分不清是法条还是新闻；
+     新闻一侧保持原样。某项为 0 时写「并入累计」，不跟一个孤零零的「条」。 */
+  /* 单位「条」单独挂一个节点（ef-unit）：「并入累计」时不跟条，
+     数字晚到（首屏先渲染、新闻数后补）时由 id 节点改写数值、单位节点跟着显隐，
+     否则首屏走过「并入累计」分支、补数只改数字，末尾那条「条」就再也回不来。 */
+  const wkTxt = '<b class="ef-num" id="effWeek">' +
+    (week > 0 ? week : "并入累计") + '</b><i class="ef-unit" id="effWeekU"' +
+    (week > 0 ? "" : " hidden") + "> 条</i>";
+  const nwTxt = '<b class="ef-nw" id="efNews">' +
+    (newsN > 0 ? newsN : "并入累计") + '</b><i class="ef-unit" id="efNewsU"' +
+    (newsN > 0 ? "" : " hidden") + "> 条</i>";
+  const l2 = '<span class="ef-l2">本周新增法规 ' + wkTxt +
+    '<i class="ef-sep">·</i>新闻 ' + nwTxt + "</span>";
   /* 一行：左端抓取时点，右端对齐「本周新增法规 X 条 · 新闻 Y 条」，两端各占一半，不再折行。
      结构必须闭合在 .eff-meta 内——漏闭合会把整条时间轴塞进这个 flex 容器，滚动条随之消失。 */
   return '<div class="eff-meta"><span class="ef-dot"></span>' +
@@ -1480,7 +1493,7 @@ function renderOverview() {
   /* 新闻口径（2027-01-01 用户定稿）：主数字 = 自建库起累计条数（meta.news.events_total），
      右上角本周新增 = 近 7 日已核实条数。累计取后端算好的 events_total（不缺口径、不受列表 40 条截断影响），
      本周新增优先取后端 events_7d，没有该字段时退回按 changes.news 的事件日数。
-     两数与右侧「最近异动」卡头同一窗口，避免同一张卡两个数字互相打架。 */
+     两数与右侧「最新异动」卡头同一窗口，避免同一张卡两个数字互相打架。 */
   const nwAll = Math.max(
     Number((S.snap && S.snap.meta && S.snap.meta.news && S.snap.meta.news.events_total) || 0),
     ((chg.news) || []).length
@@ -1561,7 +1574,7 @@ function renderOverview() {
          右上角本周新增 = 近 7 日已核实条数。两数不同义：累计存量 vs 本周增量。 */
       '<div class="card kpi k4"><div class="kpi-lab">新闻采集 <span class="badge b4">累计</span>' +
         '<span class="sp"></span><span class="kpi-delta" title="本周新增 ' + nwWeek +
-          ' 条（截至今日的近 7 日窗口，与右侧「最近异动」的新闻计数同口径）；自建库起累计 ' + nwAll +
+          ' 条（截至今日的近 7 日窗口，与右侧「最新异动」的新闻计数同口径）；自建库起累计 ' + nwAll +
           ' 条；新闻只作情报线索、不计分">' +
           '<u>本周新增</u><b>+' + nwWeek + '</b></span></div>' +
         '<div class="kpi-top"><div>' +
@@ -1621,7 +1634,7 @@ function renderOverview() {
             '<div class="rank-wrap"><div class="rank" id="rankList"></div></div></div>' +
         '</div>' +
       '</div>' +
-      '<div class="card ov-side"><div class="card-h"><b>最近异动</b><span>MOVES</span><span class="sp"></span>' +
+      '<div class="card ov-side"><div class="card-h"><b>最新异动</b><span>MOVES</span><span class="sp"></span>' +
         /* 口径说明放到卡片头的右端、紧挨在「点击跳转原文」之前，不再占元信息那一行 */
         '<span class="eff-note-inline">分数为该法条的合规负担强度</span>' +
         '<span class="eff-hint">点击跳转原文</span></div>' +
@@ -5752,6 +5765,7 @@ const TITLE_TAIL = {
   "该国家的指标观测与来源": "指标观测与来源",
   /* 2027-01-01 全站排查补齐：以下标题此前整条纯白 */
   "最近异动": "异动",
+  "最新异动": "异动",
   "品类": "__ALL__",
   "明细": "__ALL__",
   "出口国家或地区": "国家或地区",
