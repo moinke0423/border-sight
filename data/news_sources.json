@@ -1,15 +1,15 @@
 {
  "meta": {
   "version": "1.1",
-  "verified_at": "2027-01-02",
-  "note": "官方源台账。mode=score 的进新闻计分（正文型、语言可匹配）；mode=index 的只登记备查、不进计分（期号/案号索引，或正文为本地语言，需另走详情页抓取或本地语言词表）。实测口径：每个源拉一次、统计 21 天内条目数，逐条过 G1 产业共现与词库族匹配。｜2027-01-02 并入第10批 11 个源（其中 6 个 mode=index：本地语言或条文索引，只登记不计分）。｜2027-01-02 审计补录：新增 2 条（HKG 政府公报、GBR 产品安全），修正 ZAF 超时地址。｜2027-01-02 并入第12批补源：48 国 A 档经平台抓取器实测通过的 42 条入库，新增 28 个法域；其中滚动检索接口保留 {TODAY-21D} 占位符，由 pipe/news_daily.py 每日展开。｜2027-01-02 BLR/TUR 坏源替换：pravo.by、ticaret.gov.tr 实测超时，改为 BELTA／白俄税务部／阿纳多卢。｜DEU 联邦网络局根地址复测 HTTP 404，撤下，保留 Destatis 一条。",
+  "verified_at": "2027-01-03",
+  "note": "官方源台账。mode=score 的进新闻计分（正文型、语言可匹配）；mode=index 的只登记备查、不进计分（期号/案号索引，或正文为本地语言，需另走详情页抓取或本地语言词表）。实测口径：每个源拉一次、统计 21 天内条目数，逐条过 G1 产业共现与词库族匹配。｜2027-01-02 并入第10批 11 个源（其中 6 个 mode=index：本地语言或条文索引，只登记不计分）。｜2027-01-02 审计补录：新增 2 条（HKG 政府公报、GBR 产品安全），修正 ZAF 超时地址。｜2027-01-02 并入第12批补源：48 国 A 档经平台抓取器实测通过的 42 条入库，新增 28 个法域；其中滚动检索接口保留 {TODAY-21D} 占位符，由 pipe/news_daily.py 每日展开。｜2027-01-02 BLR/TUR 坏源替换：pravo.by、ticaret.gov.tr 实测超时，改为 BELTA／白俄税务部／阿纳多卢。｜DEU 联邦网络局根地址复测 HTTP 404，撤下，保留 Destatis 一条。｜2027-01-03 NOR 换源：撤下 Norges Bank（与本平台无关），改挂 DSB 新闻与电气安全两个 RSS——挪威的财政部/贸工部（regjeringen.no）、环境署、Nkom、Lovdata、消费者管理局全部被 Cloudflare/WAF 拦截，DSB 为实测唯一可达的官方监管机构入口。",
   "measured": "19 个源、21 天窗口合计 492 条条目（ISL/NOR/UZB 按单次上限 80 截断，实际更多），逐条过 G1 产业共现与词库族匹配后 0 条命中当日；17 个源本轮可达，ZAF/NAM 2 个本轮连接超时、标注待复测。",
   "weight_default": 1.2,
   "window_days": 21,
-  "count": 103,
+  "count": 104,
   "html_list": 17,
-  "updated": "2027-01-02",
-  "source_count": 103
+  "updated": "2027-01-03",
+  "source_count": 104
  },
  "sources": [
   {
@@ -1099,23 +1099,6 @@
    "timeout": 30
   },
   {
-   "jur": "NOR",
-   "country": "挪威",
-   "org": "挪威央行 Norges Bank（新闻与通告）",
-   "url": "https://www.norges-bank.no/en/news-events/news/",
-   "type": "html_list",
-   "lang": "en",
-   "mode": "index",
-   "official": true,
-   "weight": 1.2,
-   "category": "regulator",
-   "items_21d": 5,
-   "note": "2027-01-03 接入：混元/GLM 20270103 补源批次交付，2027-01-02 本机复测：GLM 交付；原 lovdata 判决 feed 复测 405 且内容为法院判决而非法规，regjeringen.no 403、toll.no 列表无日期，改挂央行新闻与通告（含 Circulars）。口径为监管机构而非财政部／贸工部，属已知缺陷，待有可达入口再换",
-   "ua": "browser",
-   "timeout": 30,
-   "selector": "a[href*=\"/news-events/news/\"]"
-  },
-  {
    "jur": "NZL",
    "country": "新西兰",
    "org": "新西兰商业委员会 新闻与媒体",
@@ -1667,6 +1650,38 @@
    "items_21d": 5,
    "selector": "a[href*=\"/ro/stiri/\"]",
    "note": "2027-01-03 接入：混元/GLM 20270103 补源批次交付，2027-01-02 本机复测：GLM 交付；罗马尼亚语不在词库八语内，mode 写 index。经济部 economie.gov.ro 本机复测仍 200，故保留原源，本入口作政府口径的第二源",
+   "ua": "browser",
+   "timeout": 30
+  },
+  {
+   "jur": "NOR",
+   "country": "挪威",
+   "org": "DSB 挪威民防与应急管理局（新闻 RSS）",
+   "url": "https://www.dsb.no/rss/rss-dsb---aktuelt/",
+   "type": "rss",
+   "lang": "nb",
+   "mode": "index",
+   "official": true,
+   "weight": 1.2,
+   "category": "regulator",
+   "items_21d": 3,
+   "note": "2027-01-03 替换：Norges Bank（央行，与3C无关）撤下。regjeringen.no / miljodirektoratet.no 均被 Cloudflare 的 JS 挑战挡死（返回 Just a moment...，403）、nkom.no 被 WAF 拦（403、14 字节）、lovdata.no 被 Varnish IPS 拦（405）、forbrukertilsynet.no 406，五个入口全部不可直连。DSB 是本机实测唯一可达的挪威官方监管机构：无线电与 EMC 由 Nkom 管、DSB 管电气安全（LVD 口径）与产品安全／召回。RSS 15 分钟前实测 200，25 条，其中 21 天内 3 条（12-27、12-15、12-14）。挪威语不在站内八语词表，按第 10 批复用口径降为 mode=index（只登记不计分）",
+   "ua": "browser",
+   "timeout": 30
+  },
+  {
+   "jur": "NOR",
+   "country": "挪威",
+   "org": "DSB 挪威民防与应急管理局·电气安全频道（EL-sikkerhet RSS）",
+   "url": "https://www.dsb.no/rss/rss-dsb---el-sikkerhet/",
+   "type": "rss",
+   "lang": "nb",
+   "mode": "index",
+   "official": true,
+   "weight": 1.2,
+   "category": "regulator",
+   "items_21d": 0,
+   "note": "2027-01-03 新增：DSB 的电气安全专门频道，发的是 forskrift 修订、tilsyn 计划、FSE/FEK 解释这类监管口径变动，正好是 3C 需要盯的一类。实测 200、10 条，最新两条是 2026-09-21（充电设施）与 2026-09-18（FEK 新解释），更新频率低、当前 21 天内 0 条，故只登记备查不计分，等它出新规再算",
    "ua": "browser",
    "timeout": 30
   }
