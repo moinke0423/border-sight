@@ -693,8 +693,14 @@ _MONTHS = {
     "july": 7, "august": 8, "september": 9, "october": 10, "november": 11, "december": 12,
     "jan": 1, "feb": 2, "mar": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8,
     "sep": 9, "sept": 9, "oct": 10, "nov": 11, "dec": 12,
+    # 马来语（马来西亚官方站写「31 Disember 2026」）。印尼语同月名基本通用，
+    # 只有 mac/maret 与 des/disember 两处差异，两个都收。
+    "januari": 1, "februari": 2, "mac": 3, "maret": 3, "april": 4, "mei": 5,
+    "julai": 7, "juli": 7, "ogos": 8, "agustus": 8,
+    "oktober": 10, "november": 11, "disember": 12, "desember": 12,
 }
 _MON_ALT = ("january|february|march|april|may|june|july|august|september|october|november|december|"
+            "januari|februari|mac|maret|mei|julai|juli|ogos|agustus|oktober|disember|desember|"
             "jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec")
 _RE_CJK = re.compile(r"(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日")
 _RE_YMD = re.compile(r"(?<!\d)(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?!\d)")

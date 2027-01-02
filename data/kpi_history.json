@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T20:19:35+0800",
+ "updated_at": "2027-01-02T22:29:25+0800",
  "today": "2027-01-02",
  "note": "每条都取自当日快照与法条生效日，没有模拟值",
  "points": [
@@ -68,11 +68,11 @@
    "ver": "1.29",
    "n_total": 191,
    "coverage": 191,
-   "hits": 1279,
+   "hits": 1283,
    "complete": 180,
    "global": 70.5,
    "moves": 8,
-   "rules_total": 822,
+   "rules_total": 826,
    "news_total": 127
   }
  ]

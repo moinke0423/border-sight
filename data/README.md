@@ -10,13 +10,13 @@
 |---|---|---|
 | 日更官方源 | 23 | 逐日抓取原文并留档，构成法条基础，同时计入顶栏法规源健康计数 |
 | 条目化入口 | 24 | 在 22 个国家或地区的官报与法规库列表页逐日抽取条目，把页面流水转成结构化规则候选 |
-| 新闻与公报源 | 104 | 覆盖 82 个法域，用于抓取近 21 日内的监管动态，计入新闻源计数 |
+| 新闻与公报源 | 110 | 覆盖 88 个法域，用于抓取近 21 日内的监管动态，计入新闻源计数 |
 | 外部指标数据集 | 7 | 提供 13 项量化指标，用于没有本国条文通道的国家或地区 |
 | 一次性核对源 | 3 | 官网带人机校验或按次更新的清单与年度数据集，改一次性核对并留档 |
 | 几何底图 | 1 | 世界边界拓扑数据，用于地图与三维地球 |
 | 历史批次留痕 | 3 | 人工审定的规则包入库记录，用于复核条目来源 |
 
-当日采集结果：日更官方源 23 项全部成功，无失败项，最终校验时刻 2027-01-02T20:26:53+0800；规则库 822 条，近 7 日新增收录 80 条；新闻事件累计 127 条，其中近 7 日 40 条。
+当日采集结果：日更官方源 23 项全部成功，无失败项，最终校验时刻 2027-01-02T20:26:53+0800；规则库 826 条，近 7 日新增收录 84 条；新闻事件累计 127 条，其中近 7 日 40 条。
 
 ## 二 法规类日更源台账
 
@@ -116,12 +116,13 @@
 
 ## 六 新闻与公报源台账
 
-104 个源覆盖 82 个法域，均为官方机构站点或其官方订阅接口，无二手媒体与聚合站。抓取方式以订阅源为主，其中 RSS 56 个、Atom 3 个、JSON 接口 2 个，其余 43 个为列表页抽取。语种 33 种，凡站内词表未覆盖的语种，该源只登记备查、不进计分，标记为仅登记。计分源 55 个，仅登记源 49 个。
+110 个源覆盖 88 个法域，均为官方机构站点或其官方订阅接口，无二手媒体与聚合站。抓取方式以订阅源为主，其中 RSS 57 个、Atom 3 个、JSON 接口 2 个，其余 48 个为列表页抽取。语种 37 种，凡站内词表未覆盖的语种，该源只登记备查、不进计分，标记为仅登记。计分源 56 个，仅登记源 54 个。
 
 单次抓取回溯 21 天，单源单次最多取 80 条，日期以条目自带的发布时刻为准。近 7 日窗口内的条目另按事件编号去重累计，形成新闻事件库。
 
 | 法域 | 国家或地区 | 机构 | 入口 | 语种 | 计分口径 |
 |---|---|---|---|---|---|
+| `AGO` | 安哥拉 | 安哥拉内政部 Ministério do Interior（新闻） | `https://minint.gov.ao/web/noticias` | pt | 仅登记 |
 | `ARG` | 阿根廷 | 阿根廷政府新闻门户 argentina.gob.ar（总统府） | `https://www.argentina.gob.ar/noticias` | es | 计分 |
 | `ARG` | 阿根廷 | 阿根廷能源国务秘书处（economia/energia） | `https://www.argentina.gob.ar/economia/energia` | es | 计分 |
 | `ARM` | 亚美尼亚 | 亚美尼亚政府 政府新闻 | `https://gov.am/en/news-feed` | en | 计分 |
@@ -131,6 +132,7 @@
 | `BEL` | 比利时 | BIPT 比利时邮政与电信研究所 (Institut belge des services postaux et des télécoms) | `https://www.bipt.be` | nl | 仅登记 |
 | `BEN` | 贝宁 | 贝宁政府 政府动态 | `https://www.gouv.bj/actualites` | fr | 计分 |
 | `BGR` | 保加利亚 | 保加利亚政府 新闻发布 | `https://www.gov.bg/bg/prestsentar/novini/` | bg | 计分 |
+| `BHR` | 巴林 | 巴林中央银行 Central Bank of Bahrain（媒体中心 RSS） | `https://www.cbb.gov.bh/ar/media-center/feed/` | ar | 计分 |
 | `BLR` | 白俄罗斯 | BELTA 白俄罗斯国家通讯社 | `https://belta.by/rss/` | ru | 仅登记 |
 | `BLR` | 白俄罗斯 | 白俄罗斯税务与征收部新闻 | `https://www.nalog.gov.by/news/` | ru | 仅登记 |
 | `BRA` | 巴西 | 巴西联邦税务局 新闻 | `https://www.gov.br/receitafederal/pt-br/assuntos/noticias` | pt | 计分 |
@@ -146,6 +148,7 @@
 | `COG` | 刚果(布) | 刚果共和国政府 新闻 RSS | `https://www.gouvernement.cg/feed` | fr | 计分 |
 | `CZE` | 捷克 | 捷克财政部 新闻稿 | `https://mf.gov.cz/cs/ministerstvo/media/tiskove-zpravy/2026` | cs | 计分 |
 | `DEU` | 德国 | Destatis 联邦统计局 (Statistisches Bundesamt) | `https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml` | de | 仅登记 |
+| `DNK` | 丹麦 | 丹麦商业署 Erhvervsstyrelsen（新闻） | `https://erhvervsstyrelsen.dk/nyheder` | da | 仅登记 |
 | `DOM` | 多米尼加 | 多米尼加总统府（Presidencia de la República） | `https://www.presidencia.gob.do/noticias` | es | 计分 |
 | `ECU` | 厄瓜多尔 | Registro Oficial 官方公报 | `https://www.registroficial.gob.ec/feed` | es | 仅登记 |
 | `EGY` | 埃及 | 埃及中央银行 新闻与公告 | `https://www.cbe.org.eg/en/news-publications/news/` | en | 计分 |
@@ -165,6 +168,7 @@
 | `GHA` | 加纳 | National Communications Authority (NCA) | `https://nca.gov.gh/feed/` | en | 计分 |
 | `GRC` | 希腊 | Ministry of Development (Υπουργείο Ανάπτυξης) | `https://www.mindev.gov.gr/feed/` | el | 仅登记 |
 | `HKG` | 中国香港 | 香港特区政府新闻公报（政府新闻网 RSS） | `https://www.info.gov.hk/gia/rss/general_zh.xml` | zh | 仅登记 |
+| `HRV` | 克罗地亚 | 克罗地亚网络产业监管局 HAKOM（新闻） | `https://www.hakom.hr/hr/vijesti/24` | hr | 仅登记 |
 | `HUN` | 匈牙利 | Magyar Közlöny 官方公报 | `https://magyarkozlony.hu/feed` | hu | 仅登记 |
 | `IDN` | 印度尼西亚 | 印度尼西亚贸易部 新闻 RSS | `https://www.kemendag.go.id/rss.xml` | id | 仅登记 |
 | `IND` | 印度 | BIS 印度标准局 (Bureau of Indian Standards) | `https://www.bis.gov.in/rss.xml` | en | 计分 |
@@ -192,12 +196,14 @@
 | `MNE` | 黑山 | 黑山政府 | `https://rss.gov.me` | me | 仅登记 |
 | `MNG` | 蒙古 | 政府门户 gov.mn 新闻 | `https://www.gov.mn/news` | mn | 仅登记 |
 | `MNG` | 蒙古 | 蒙古国政府门户 Mongolia.gov.mn | `https://www.mongolia.gov.mn/feed` | mn | 仅登记 |
+| `MYS` | 马来西亚 | 马来西亚财政部 Kementerian Kewangan Malaysia（Berita & Media） | `https://www.mof.gov.my/portal/berita` | ms | 仅登记 |
 | `NAM` | 纳米比亚 | 纳米比亚议会 | `https://www.parliament.na/rss` | en | 计分 |
 | `NGA` | 尼日利亚 | FCCPC 联邦竞争与消费者保护委员会 | `https://fccpc.gov.ng/feed/` | en | 计分 |
 | `NGA` | 尼日利亚 | 联邦财政部 | `https://www.finance.gov.ng/` | en | 计分 |
 | `NLD` | 荷兰 | 荷兰政府 Rijksoverheid 新闻 | `https://www.rijksoverheid.nl/nieuws` | nl | 计分 |
 | `NOR` | 挪威 | DSB 挪威民防与应急管理局·电气安全频道（EL-sikkerhet RSS） | `https://www.dsb.no/rss/rss-dsb---el-sikkerhet/` | nb | 仅登记 |
 | `NOR` | 挪威 | DSB 挪威民防与应急管理局（新闻 RSS） | `https://www.dsb.no/rss/rss-dsb---aktuelt/` | nb | 仅登记 |
+| `NPL` | 尼泊尔 | 尼泊尔国家银行 नेपाल राष्ट्र बैंक（通函归档） | `https://www.nrb.org.np/category/circulars/` | ne | 仅登记 |
 | `NZL` | 新西兰 | 新西兰商业委员会 新闻与媒体 | `https://www.comcom.govt.nz/news-and-media/news-and-events/` | en | 计分 |
 | `OMN` | 阿曼 | Qanoon 阿曼法律门户 | `https://qanoon.om/feed` | ar | 仅登记 |
 | `PAK` | 巴基斯坦 | 巴基斯坦联合通讯社 APP 新闻 RSS | `https://www.app.com.pk/feed/` | en | 计分 |
@@ -329,7 +335,10 @@
 | 韩国法令门户 | 只返回脚本壳页 | 改韩国法制研究院英文法令库，条目级可直达 |
 | 透明国际腐败感知指数、世界正义工程法治指数 | 站点不可达 | 以世界银行治理指标同维度分项代理，并在指标文件标记为代理 |
 | 联合国贸发会议航运连通性指数 | 批量端点文件名校验不通过 | 改用世界发展指标同源汇总口径 |
-| 全球新闻检索接口 | 配额限流，频繁返回 429 | 默认关闭，改以 104 个官方源逐源抓取为主 |
+| 全球新闻检索接口 | 配额限流，频繁返回 429 | 默认关闭，改以 110 个官方源逐源抓取为主 |
+| 墨西哥央行通告页 | 页面可达，但每行只有「Texto completo」链接与无日期的 PDF，正文段无任何日期文本 | 本轮不接入，墨西哥仍无新闻入口 |
+| 波兰电子通信办公室动态页 | 页面可达，但列表正文无发布日期文本 | 本轮不接入，需换带日期的官方列表 |
+| 冰岛宪报正刊目录页 | 页面可达，条目锚文本为「Skoða nánar」（11 字符，不足 12），且仅展示最新一期 | 不接入；平台现役 `api.stjornartidindi.is/api/v1/rss/b-deild` 实测 200、解析 80 条，继续沿用 |
 
 ## 十一 复核与复现
 
