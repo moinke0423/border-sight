@@ -654,9 +654,13 @@ body { display: flex; flex-direction: column; }
 .kpi::before { content: none; }
 .kpi > .dim-bars { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 16px; align-content: space-between; }
 .kpi > .dim-bars .dim-b { grid-template-columns: 26px 1fr 24px; gap: 5px; font-size: 8.5px; }
+/* 卡头文字取本卡主色（绿/蓝/紫/橙），与本卡右上角差值、底部光带同色，不再用统一的灰蓝 */
 .kpi-lab {
   display: flex; align-items: center; gap: 7px;
-  font-size: 10.5px; color: #9FB6C4; letter-spacing: 1.1px;
+  font-size: 10.5px; letter-spacing: 1.1px;
+  color: var(--bar, #9FB6C4);
+  font-weight: 600;
+  text-shadow: 0 0 12px var(--bar-glow, rgba(159, 182, 196, .35));
 }
 .kpi-num { display: flex; align-items: baseline; gap: 6px; margin-top: 3px; }
 .kpi-num b {
