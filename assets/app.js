@@ -3003,7 +3003,7 @@ function renderEnterprise() {
       trig: { listed: "no", router: "no", uas: "no", telecom: "no" } };
   }
   const E = S.ent;
-  /* 折叠卡开合状态存在 E.fold 上（3=出口时点必填默认展开），刷新/重绘后不丢 */
+  /* 折叠卡开合状态存在 E.fold 上（3=出口时间必填默认展开），刷新/重绘后不丢 */
   function foldAttr(n, dflt) {
     E.fold = E.fold || {};
     const v = E.fold[n];
@@ -3129,7 +3129,7 @@ function renderEnterprise() {
 
       /* ③ 出口时点（折叠） */
       '<details class="card ent-card ent-fold" data-step="3"' + foldAttr("3", true) + ">" +
-        '<summary><span class="ent-no">3</span><b>出口时点</b><span class="ent-en">TIME WINDOW</span>' +
+        '<summary><span class="ent-no">3</span><b>出口时间</b><span class="ent-en">TIME WINDOW</span>' +
           '<span class="sp"></span><span class="ent-fl req">必填</span>' +
           '<em id="entFoldTW">' + esc(E.tDate) + (E.tMode === "range" ? " 至 " + esc(E.tEnd) : "") + "</em>" +
           '<i class="fold-ic">▾</i></summary>' +
@@ -3847,7 +3847,7 @@ function renderEnterprise() {
         '<ul class="ee-l">' +
           st(1, "品类", node.name || node.id, "done") +
           st(2, "出口国家或地区", "待选择", "next") +
-          st(3, "出口时点", E.tDate, "") +
+          st(3, "出口时间", E.tDate, "") +
           st(4, "产品属性 / 清单", "选填", "") +
         "</ul>" +
         '<div class="ee-f">规则库 ' + S.rules.rules.length + " 条 · 六维评分 · 规则按施行日计分</div>" +
@@ -5588,10 +5588,8 @@ const TITLE_TAIL = {
   "风险画像": "画像",
   "该国家的指标观测": "指标观测",
   "① 3C 品类与目标市场": "品类与目标市场",
-  "② 出口时间窗口": "时间窗口",
   "③ 风险系数：按维度设权重 · 按国家设系数": "按维度设权重",
   "④ 企业与产品属性": "产品属性",
-  "⑤ 清单与类目触发": "与类目触发",
   "M1.1 5G 旗舰": "旗舰",
   "规则逐条判定": "逐条判定",
   "认证与单证": "与单证",
@@ -5654,13 +5652,14 @@ const TITLE_TAIL = {
   "综合分五档": "五档",
   "税号级措施": "措施"
 };
-/* 数据与方法页 03 段四张计数卡的标签（不是 .card-h 结构），同样拆色 */
+/* 数据与方法页 03 段四张计数卡的标签（不是 .card-h 结构），同样拆色：
+   默认染尾部的实词；「自动源正常」这类是「对象 + 状态」结构，取色落在对象上 */
 var K4_TAIL = {
-  "自动源正常": "正常",
   "成员可查通报": "通报",
   "近 30 日新通报": "新通报",
   "覆盖国家或地区": "国家或地区"
 };
+var K4_HEAD = { "自动源正常": "自动源" };
 /* 国别页这几张卡的卡头是「重点词 + 虚词」，重点词在前：
    分维·构成、全球·分布、指标·观测、风险·画像、命中·规则。
    与上面按尾词配色的标题相反，这里按首词取本卡本色，尾词一律保持标题白。 */
@@ -5669,14 +5668,18 @@ var TITLE_LEAD = {
   "全球分布": "全球",
   "指标观测": "指标",
   "风险画像": "风险",
-  "命中规则": "命中"
+  "命中规则": "命中",
+  "② 出口时间窗口": "出口",
+  "⑤ 清单与类目触发": "清单与类目"
 };
-/* 企业页 ③–⑥ 折叠筛选段的段标题：尾词取该段本色，前面保持白 */
-var ENT_TAIL = {
-  "出口时点": "时点",
-  "产品属性": "属性",
-  "清单与类目触发": "触发",
-  "权重与国家系数": "系数"
+/* 企业页 ③–⑥ 折叠筛选段的段标题：实词取该段本色，后缀的范畴词保持标题白。
+   这几段是「对象 + 范畴」结构（出口·时间、产品·属性、清单与类目·触发、权重与国家·系数），
+   对象才是这张卡在讲什么，范畴只是它归到哪一类，所以取色落在对象上。 */
+var ENT_HEAD = {
+  "出口时间": "出口",
+  "产品属性": "产品",
+  "清单与类目触发": "清单与类目",
+  "权重与国家系数": "权重与国家"
 };
 var _toneRAF = 0;
 /* 数字与版本号会随数据变，用过一次正则兜底，避免标题一改数字就掉色 */
@@ -5753,6 +5756,11 @@ function paintCardTones() {
     if (tail == null) return;
     var idx = tail === "__ALL__" ? 0 : tt.indexOf(tail);
     if (tail !== "__ALL__" && idx <= 0) return;
+    /* 取色段落在实词上：连词是虚词，留白不取色（「口径与免责」只染「免责」） */
+    if (tail !== "__ALL__") {
+      while (idx < tt.length && /[与及和、：，]/.test(tt.charAt(idx))) idx++;
+      if (idx >= tt.length) return;
+    }
     var card = b.closest(".card") || b.parentElement;
     var tint = "";
     try { tint = (getComputedStyle(card).getPropertyValue("--tint") || "").replace(/\s+/g, ""); } catch (e) {}
@@ -5761,23 +5769,29 @@ function paintCardTones() {
     b.dataset.tone = "split";
     wrapToneRange(b, lead + idx, lead + tt.length, st);
   });
-  /* 企业页 ③–⑥ 这几个可折叠筛选段：段标题同样是「前白 + 尾词取色」，
-     只是它们挂在 <summary> 里、不在 .card-h 结构内，之前一直整条纯白。
-     尾词取该段自己的 --acc，与左边的序号圆圈同色。 */
+  /* 企业页 ③–⑥ 这几个可折叠筛选段：段标题「实词取色 + 范畴词留白」，
+     它们挂在 <summary> 里、不在 .card-h 结构内。实词取该段自己的 --acc，与序号圆圈同色。 */
   document.querySelectorAll("#v-enterprise .ent-fold > summary > b:not([data-tone])").forEach(function (b) {
     var t2 = b.textContent.trim();
-    var tp = ENT_TAIL[t2];
+    var hp = ENT_HEAD[t2];
     b.dataset.tone = "none";
-    if (!tp || t2.length <= tp.length) return;
+    if (!hp || t2.length <= hp.length) return;
     b.dataset.tone = "split";
-    wrapToneRange(b, t2.length - tp.length, t2.length,
+    wrapToneRange(b, 0, hp.length,
       "color:var(--acc);text-shadow:0 0 12px var(--accA)");
   });
   /* 数据与方法页 03 段四张计数卡的标签，同样拆成前白后彩（这几张不是 .card-h 结构） */
   document.querySelectorAll(".md2-k4-i > span:not([data-tone])").forEach(function (sp) {
     var t = sp.textContent.trim();
-    var tail = K4_TAIL[t];
+    var head = K4_HEAD[t];
     sp.dataset.tone = "none";
+    if (head && t.length > head.length) {
+      sp.dataset.tone = "split";
+      wrapToneRange(sp, 0, head.length,
+        "color:#5CF2C8;text-shadow:0 0 10px rgba(92,242,200,.26)");
+      return;
+    }
+    var tail = K4_TAIL[t];
     if (!tail || t.length <= tail.length) return;
     sp.dataset.tone = "split";
     wrapToneRange(sp, t.length - tail.length, t.length,
