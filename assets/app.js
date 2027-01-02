@@ -2543,15 +2543,19 @@ function ovFoot(c) {
       "综合分较全球均值 " + num(m) + " " + (gap >= 0 ? "高 " : "低 ") + num(Math.abs(gap)) + " 分") + "</span></div>";
 }
 
-/* 加权贡献占比：权重 × 分值归一到 100%，看的是「这个分主要靠哪几维撑起来」 */
+/* 加权贡献占比：权重 × 分值归一到 100%，看的是「这个分主要靠哪几维撑起来」。
+   2027-01-02：占比数字从独立图例搬进各自色段里——条加高后直接读「D1 20.5%」，
+   不再让读者拿色块去下面对照一遍。 */
 function ctyContrib(c) {
   const parts = DKEYS.map((k) => ({ k: k, pts: DIM[k].w * (c.dims[k] == null ? 0 : c.dims[k]) }));
   const sum = parts.reduce((a, p) => a + p.pts, 0) || 1;
-  return '<div class="ct-bar">' + parts.map((p) =>
-      '<i style="width:' + (p.pts / sum * 100).toFixed(2) + "%;--dh:" + DIM_HUE[p.k] + '" title="' +
-      p.k + " " + esc(DIM[p.k].n) + " · " + (p.pts / sum * 100).toFixed(1) + '%"></i>').join("") + "</div>" +
-    '<div class="ct-leg">' + parts.map((p) =>
-      '<span style="--dh:' + DIM_HUE[p.k] + '"><b>' + p.k + "</b>" + (p.pts / sum * 100).toFixed(1) + "%</span>").join("") + "</div>";
+  return '<div class="ct-bar">' + parts.map((p) => {
+    const pc = p.pts / sum * 100;
+    const cls = pc < 0.05 ? " class='zero'" : (pc >= 13 ? "" : (pc >= 8 ? " class='tight'" : " class='mini'"));
+    return "<i" + cls + ' style="width:' + pc.toFixed(2) + "%;--dh:" + DIM_HUE[p.k] + '" title="' +
+      p.k + " " + esc(DIM[p.k].n) + " · " + pc.toFixed(1) + '%">' +
+      "<b>" + p.k + "</b><em>" + pc.toFixed(1) + "%</em></i>";
+  }).join("") + "</div>";
 }
 
 /* 分维构成的收口：把「谁把分拉高、谁把它压低、合起来是不是这个总分」说清楚，
@@ -2564,11 +2568,14 @@ function ctyMakeNote(c) {
   const wsum = DKEYS.reduce((a, k) => a + DIM[k].w, 0) || 1;
   const dest = c.score_dest == null ? null : c.score_dest;
   const noEv = DKEYS.filter((k) => !((c.rules_used || {})[k] || []).length && !((c.indicators_used || {})[k] || []).length);
+  /* 占比为零的维度在条上没有宽度、也放不进字，改在这排收口里点名，读者不会以为条画漏了一维 */
+  const zero = parts.filter((p) => (p.pts / sum * 100) < 0.05).map((p) => p.k);
   return '<div class="ct-note">' +
     '<div class="ct-nr"><span>贡献最高</span><b style="--dh:' + DIM_HUE[hi.k] + '">' + hi.k + " " + esc(DIM[hi.k].s) + "</b>" +
       "<i>" + (hi.pts / sum * 100).toFixed(1) + "%</i></div>" +
     '<div class="ct-nr"><span>贡献最低</span><b style="--dh:' + DIM_HUE[lo.k] + '">' + lo.k + " " + esc(DIM[lo.k].s) + "</b>" +
       "<i>" + (lo.pts / sum * 100).toFixed(1) + "%</i></div>" +
+    (zero.length ? '<div class="ct-nr"><span>占比为零</span><b>' + zero.join("、") + "</b><i>该维分值为 0</i></div>" : "") +
     '<div class="ct-nr"><span>权重合计</span><b>' + (wsum * 100).toFixed(0) + "%</b><i>六维合计 1.00</i></div>" +
     '<p class="note">六维（权重 × 分值）加权合成目的地口径 ' + num(dest) + " 分；综合 " + num(c.score) +
       " 分 ＝ 目的地 " + num(dest) + " × 85% ＋ 母国出口侧指数 × 15%；" +

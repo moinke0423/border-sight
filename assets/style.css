@@ -5115,27 +5115,41 @@ html, body { background-attachment: scroll; }
 /* 2027-01-02：加权贡献条改成素色分配条。
    用户判定旧版「偏花哨」——段内横向渐变加外发光，同一维从左到右深浅不一，六段拼起来像装饰。
    现在每段只有一个本色的半透明填充，靠 1px 本色亮边勾出轮廓，中间透出卡底自然显淡，
-   不挂渐变、不挂外发光、不盖上缘反光。 */
+   不挂渐变、不挂外发光、不盖上缘反光。
+   同日再改：占比数字从下面那排图例搬进段内——条加高到 26px，段内直接写「D4 10.7%」，
+   读者不再拿色块去图例里对照；段与段改用 flex gap 留缝，条身两侧各留 2px 内嵌，
+   保证首段与末段的圆角不被裁掉。 */
 .ct-bar {
   position: relative;
-  display: flex; height: 10px; border-radius: 5px; overflow: hidden;
-  padding: 0 1px;
+  display: flex; height: 26px; border-radius: 7px; overflow: hidden;
+  padding: 2px; gap: 2px; margin-bottom: 8px;
   background: rgba(255, 255, 255, .05);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 -1px 0 rgba(0, 0, 0, .22),
     0 0 0 1px rgba(255, 255, 255, .04);
 }
 .ct-bar i {
-  display: block; height: 100%; border-radius: 3px;
+  display: flex; align-items: center; justify-content: center; gap: 3px; font-style: normal;
+  height: 100%; border-radius: 5px; min-width: 0; overflow: hidden; padding: 0 2px;
   background: color-mix(in srgb, var(--dh) 46%, transparent);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dh) 62%, #FFFFFF),
     inset 0 0 0 2px color-mix(in srgb, var(--dh) 30%, transparent);
   transition: background .16s ease;
 }
-.ct-bar i + i { margin-left: 2px; }
-.ct-bar i:hover { background: color-mix(in srgb, var(--dh) 68%, transparent); }
-.ct-leg { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 7px;
-  font-family: var(--mono); font-size: 9.5px; color: #8CA1AC; }
-.ct-leg span b { margin-right: 4px; font-size: 9.6px; color: var(--dh); letter-spacing: .3px; }
+/* 段内两行字：维度号取本色的浅调，占比用近白加粗，压住段内本色亮度差，六段读起来一样清楚。
+   字号按最窄的那一段（占比约一成、宽 48px）倒推；占比跌破 13% 收成紧排版，
+   跌破 8% 只留百分比（维度号改由下面明细表的同色 D 号认领），任何一段都不会被裁字。 */
+.ct-bar i b { font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: .3px;
+  color: color-mix(in srgb, var(--dh) 26%, #FFFFFF); }
+.ct-bar i em { font-family: var(--mono); font-style: normal; font-size: 10px; font-weight: 700;
+  letter-spacing: .2px; color: #F2FBF8; text-shadow: 0 1px 2px rgba(0, 0, 0, .5); }
+.ct-bar i.tight { gap: 2px; }
+.ct-bar i.tight b { font-size: 8.5px; }
+.ct-bar i.tight em { font-size: 9.5px; }
+.ct-bar i.mini b { display: none; }
+.ct-bar i.mini em { font-size: 9px; }
+/* 占比为零的维度不画（宽度 0 也会因内边距留下 4px 彩条，像画错了），改由收口那排「占比为零」点名 */
+.ct-bar i.zero { display: none; }
+.ct-bar i:hover { background: color-mix(in srgb, var(--dh) 66%, transparent); }
 
 /* ── 全球分布柱 ── */
 /* 卡片本身是纵向 flex，柱区吃掉剩余高度：和左边的分维构成同一行时两根柱不会一高一矮留白 */
