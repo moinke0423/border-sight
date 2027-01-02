@@ -287,6 +287,18 @@ def main():
                                    delta.get("stats") or {},
                                    day=snap_no)
         print("新闻叠加（发布前）：影响 %s 个关境，index.global=%s" % (moved, snapshot["index"]["global"]))
+        # 「最新异动」的新闻行也属于快照的一部分：这份列表原先只由 news_daily / news_apply 写，
+        # 日更的发布段重建 changes 时把它整段丢掉，页面就变成「卡头写着新闻 N 条、列表只剩法条」。
+        # 这里与 news_daily 同一口径补回来（近 7 日、按事件日倒序、最多 40 条）。
+        try:
+            from news_daily import build_news_today
+            _ev = delta.get("events") or []
+            _nw = build_news_today(_ev) if _ev else []
+            snapshot["changes"]["news"] = _nw
+            snapshot["changes"]["news_as_of"] = day
+            print("新闻列表（发布前）：%d 条" % len(_nw))
+        except Exception as _e:
+            print("新闻列表回写失败，保留 news_delta 原状：%s" % _e)
 
     # 命中明细拆出去：snapshot.json 只留首屏与统计需要的字段
     hits_doc = split_hits(snapshot)
@@ -359,6 +371,8 @@ def main():
 
     # 首屏合并包：把首屏要用的几个小组件并成一个请求（前端取不到时仍可退回逐文件读取）
     boot = {"snap": snapshot}
+    # 首屏「最新异动」的新闻行直接读 boot.nw，不能等 news 那一趟再补
+    boot["nw"] = (snapshot.get("changes") or {}).get("news") or []
 
     # ePing 上游口径：最近分发日与断档天数。上游真没发就在页面说明，不能让人误判平台故障
     epm_p = RAW / day / "eping.meta.json"

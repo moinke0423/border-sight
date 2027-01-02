@@ -1547,6 +1547,41 @@ def news_total(events):
     return total
 
 
+def build_news_today(events, cap=40):
+    """从事件表里挑出「近 7 日发布的已核实事件」，供 changes.news 上屏。
+
+    抽成公共函数的理由：这份列表是快照的一部分，publish 每次重建 snapshot 也要写一遍
+    （否则「最新异动」的新闻行会被日更的发布段整段冲掉，只剩法条），两处必须同一口径。
+    """
+    now = now_cst()
+
+    def _fresh(e, days=NEWS_MAX_AGE_DAYS):
+        d = parse_day(str(e.get("day") or ""))
+        return d is not None and (now - d).days <= days
+
+    pool = [e for e in events if _fresh(e)]
+    if not pool:            # 近 7 日一条都没有：先放宽到 30 天，仍空再取最近的，绝不让首页摆 0
+        pool = [e for e in events if _fresh(e, 30)]
+    if not pool:
+        pool = sorted(events, key=lambda e: str(e.get("day") or ""), reverse=True)[:10]
+    out = [{
+        "title": e["title"], "url": e["url"], "domain": e["domain"],
+        "family": e["family"], "family_name": e["family_name"],
+        "dim": e["dim"], "direction": e["direction"], "points": e["points"],
+        "day": e["day"], "tags": e["tags"], "countries": e["countries"],
+        "kw": e.get("kw") or [],
+        # 算式四要素：强度档、源权重、语调、措辞；前端据此把分值拆开显示
+        "strength": e.get("strength"), "weight": e.get("weight"),
+        "decay": e.get("decay"), "tone_w": e.get("tone_w"), "hedge_w": e.get("hedge_w"),
+        "n_domains": e["n_domains"], "n_countries": e["n_countries"],
+        "gate": e["gate"], "verified": e["verified"],
+    } for e in pool]
+    # 入库即按事件日倒序（同日再按分值降序）：页面左列的时间与数组顺序必须同源，
+    # 否则会出现「12.29 排在 12.28 下面」。前端也会再排一次，但数据本身就要是排好的。
+    out.sort(key=lambda e: (str(e.get("day") or ""), abs(float(e.get("points") or 0))), reverse=True)
+    return out[:cap]
+
+
 def apply_to_snapshot(by_country, today_by_country, events, stats):
     """把新闻增量叠到快照的六维上，法条分单独留痕，可整段回退。"""
     p = DATA / "snapshot.json"
@@ -1599,38 +1634,18 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
     # 结果首页「新闻」里当天一条也没有、旧闻倒挂了一屏（2027-01-01 用户反馈后改）。
     ch = snap.setdefault("changes", {})
     today = day_str(now_cst())
-    _now = now_cst()
-
-    def _fresh(e, days=7):
-        d = parse_day(str(e.get("day") or ""))
-        return d is not None and (_now - d).days <= days
-
-    pool = [e for e in events if _fresh(e, NEWS_MAX_AGE_DAYS)]
-    if not pool:            # 近 7 日一条都没有：先放宽到 30 天，仍空再取最近的，绝不让首页摆 0
-        pool = [e for e in events if _fresh(e, 30)]
-    if not pool:
-        pool = sorted(events, key=lambda e: str(e.get("day") or ""), reverse=True)[:10]
-    news_today = [{
-        "title": e["title"], "url": e["url"], "domain": e["domain"],
-        "family": e["family"], "family_name": e["family_name"],
-        "dim": e["dim"], "direction": e["direction"], "points": e["points"],
-        "day": e["day"], "tags": e["tags"], "countries": e["countries"],
-        "kw": e.get("kw") or [],
-        # 算式四要素：强度档、源权重、语调、措辞；前端据此把分值拆开显示
-        "strength": e.get("strength"), "weight": e.get("weight"),
-        "decay": e.get("decay"), "tone_w": e.get("tone_w"), "hedge_w": e.get("hedge_w"),
-        "n_domains": e["n_domains"], "n_countries": e["n_countries"],
-        "gate": e["gate"], "verified": e["verified"],
-    } for e in pool]
-    # 入库即按事件日倒序（同日再按分值降序）：页面左列的时间与数组顺序必须同源，
-    # 否则会出现「12.29 排在 12.28 下面」。前端也会再排一次，但数据本身就要是排好的。
-    news_today.sort(key=lambda e: (str(e.get("day") or ""), abs(float(e.get("points") or 0))), reverse=True)
-    news_today = news_today[:40]
+    news_today = build_news_today(events)
     ch["news"] = news_today
     ch["news_as_of"] = today
     scored = [r["score"] for r in snap.get("countries", []) if r.get("score") is not None]
     if scored:
         snap.setdefault("index", {})["global"] = round(sum(scored) / len(scored), 1)
+    _now = now_cst()
+
+    def _fresh(e, days=NEWS_MAX_AGE_DAYS):
+        d = parse_day(str(e.get("day") or ""))
+        return d is not None and (_now - d).days <= days
+
     snap.setdefault("meta", {})["news"] = {
         "events_total": news_total(events),
         "events_today": len(news_today),
@@ -1639,6 +1654,9 @@ def apply_to_snapshot(by_country, today_by_country, events, stats):
         "events_7d": len([e for e in events if _fresh(e, NEWS_MAX_AGE_DAYS)]),
         "countries_moved": changed,
         "sources": stats.get("clusters"),
+        # 与 publish 的 news_overlay 同一口径：标上本快照已叠过新闻，
+        # 谁读 meta.news 都能看出「今天是叠过的」，不会再把这一版当成未叠加。
+        "overlay": (snap.get("meta") or {}).get("snapshot") or today,
     }
     # 页面右上角「抓取 MM.DD HH:MM」读的就是这个字段。新闻叠加完必须刷新它，
     # 否则分数已经变了、时间还停在法条那趟，用户会以为没更新。
