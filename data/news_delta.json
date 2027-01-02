@@ -1,7 +1,7 @@
 {
  "meta": {
   "day": "2027.01.02",
-  "generated_at": "2027-01-02T10:45:22+0800",
+  "generated_at": "2027-01-02T12:04:31+0800",
   "mode": "google_rss",
   "rules_version": "1.0",
   "scoring": {
@@ -27,18 +27,18 @@
     "history_recap": 0.3
    }
   },
-  "queries_ok": 103,
-  "queries_fail": 3,
+  "queries_ok": 105,
+  "queries_fail": 1,
   "stale": false,
   "note": "dims = law_dims + news_delta；news_delta 单独存本文件，可整段回退"
  },
  "stats": {
-  "raw": 3394,
-  "kept": 0,
-  "dropped": 3392,
-  "clusters": 0,
+  "raw": 3703,
+  "kept": 4,
+  "dropped": 3695,
+  "clusters": 4,
   "verified": 131,
-  "observe": 0,
+  "observe": 4,
   "countries": 191,
   "new_verified": 0
  },
@@ -41892,7 +41892,197 @@
    "capped": false
   }
  ],
- "observe": [],
+ "observe": [
+  {
+   "day": "2027.01.02",
+   "family": "D4-02",
+   "family_name": "港口罢工与拥堵",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 4,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "domains": [
+    "manila standard"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [],
+   "title": "LTFRB to mete out sanctions against transport strikers",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVmRvMHpEcW1wT1FnTGdqMU91QTNuYTUzTmZRd3NSdzZ2MFlmRFZFamJZekxKQXpnNVcyc3ZsMlNwdlYwdDdpSXJQdjI3dTc1V0xRWUR5bFpPT0lQNERfMXNGQVA3dlUxNnB5RzZBS1VaVmo2dnJaNlpITGZTSXpfSXh1dUFIUEZDOFc1Y1Zjbw?oc=5",
+   "domain": "manila standard",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "LTFRB to mete out sanctions against transport strikers",
+     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQVmRvMHpEcW1wT1FnTGdqMU91QTNuYTUzTmZRd3NSdzZ2MFlmRFZFamJZekxKQXpnNVcyc3ZsMlNwdlYwdDdpSXJQdjI3dTc1V0xRWUR5bFpPT0lQNERfMXNGQVA3dlUxNnB5RzZBS1VaVmo2dnJaNlpITGZTSXpfSXh1dUFIUEZDOFc1Y1Zjbw?oc=5",
+     "domain": "manila standard"
+    }
+   ],
+   "tags": [
+    "港口罢工与拥堵",
+    "D4"
+   ],
+   "kw": [
+    "port strike"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2027.01.02",
+   "family": "D2-01",
+   "family_name": "武装冲突爆发与升级",
+   "dim": "D2",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 1.0,
+   "weight": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 0.5,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "domains": [
+    "khaama press"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "IRN",
+    "KWT",
+    "SAU"
+   ],
+   "title": "Iran Claims Major Missile Attack as Saudi Arabia, Kuwait Report Interceptions",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8zVFNpcDdIVWZHOGpjWWxoRktua3U4QzVoS1BDemo2WTEwclgyY1lwUTZheURrTGdUT3BiS0ZteXpPYnRpaU92WXNQckkzdmVXZGVBQ256d0dVcFlUYjVWTVBZd3Axd1REZ2J5Y2lvSkFoblNlQTdnb3BB?oc=5",
+   "domain": "khaama press",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Iran Claims Major Missile Attack as Saudi Arabia, Kuwait Report Interceptions",
+     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8zVFNpcDdIVWZHOGpjWWxoRktua3U4QzVoS1BDemo2WTEwclgyY1lwUTZheURrTGdUT3BiS0ZteXpPYnRpaU92WXNQckkzdmVXZGVBQ256d0dVcFlUYjVWTVBZd3Axd1REZ2J5Y2lvSkFoblNlQTdnb3BB?oc=5",
+     "domain": "khaama press"
+    }
+   ],
+   "tags": [
+    "武装冲突爆发与升级",
+    "D2"
+   ],
+   "kw": [
+    "missile attack"
+   ],
+   "note": "假设语气:claims"
+  },
+  {
+   "day": "2026.12.30",
+   "family": "D1-03",
+   "family_name": "进口禁令与配额",
+   "dim": "D1",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "regime",
+   "points": 7.0,
+   "decay": 1.0,
+   "weight": 1.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "gate": "同事件冷却（1 天内已计过）",
+   "verified": false,
+   "n_domains": 2,
+   "n_countries": 1,
+   "domains": [
+    "expro consulting",
+    "oenergetice.cz"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "RUS"
+   ],
+   "title": "TotalEnergies to keep selling Russian LNG after EU import ban takes effect",
+   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRUxoVU15SUxnWjZJUFFpWnBYR1FsTjI0OVotaHNvR0lENE15Nm5MVFU1d2x3cXRVbktOdjRxeGNGVXNoamxlVEp2MXRKZ3dialhCby1qWmx6UzdURU5xRnhDbExyeEFlUjlrYTdaTDI3VW5TSDhHSlRJVGg3VjlWRjlYSjBtQzdjT2pESVNBeFQtd2JjbEtyWjBsN3Z1dlFqbllHcnJfSjRXdw?oc=5",
+   "domain": "expro consulting",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "TotalEnergies to keep selling Russian LNG after EU import ban takes effect",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRUxoVU15SUxnWjZJUFFpWnBYR1FsTjI0OVotaHNvR0lENE15Nm5MVFU1d2x3cXRVbktOdjRxeGNGVXNoamxlVEp2MXRKZ3dialhCby1qWmx6UzdURU5xRnhDbExyeEFlUjlrYTdaTDI3VW5TSDhHSlRJVGg3VjlWRjlYSjBtQzdjT2pESVNBeFQtd2JjbEtyWjBsN3Z1dlFqbllHcnJfSjRXdw?oc=5",
+     "domain": "expro consulting"
+    }
+   ],
+   "tags": [
+    "进口禁令与配额",
+    "D1"
+   ],
+   "kw": [
+    "import ban"
+   ],
+   "note": ""
+  },
+  {
+   "day": "2026.12.27",
+   "family": "D4-01",
+   "family_name": "航道受阻与封锁",
+   "dim": "D4",
+   "direction": 1,
+   "strength": 5,
+   "event_type": "shock",
+   "points": 0.0,
+   "decay": 0.82,
+   "weight": 0.0,
+   "tone_w": 1.0,
+   "hedge_w": 1.0,
+   "gate": "单源，仅入观察池",
+   "verified": false,
+   "n_domains": 1,
+   "n_countries": 1,
+   "domains": [
+    "pukmedia"
+   ],
+   "source_countries": [
+    "US"
+   ],
+   "countries": [
+    "IRQ"
+   ],
+   "title": "Iraq Adopts New Oil Marketing Policy to Maintain Exports Amid Strait of Hormuz Closure",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE14aGZUSHZJak1aaVVJckRBZHZ0eE5xaTQ5V0JJR3puSm92R3JFRVN4S1BXdkVwMlhWWVhQZ1JrdXhwLVJUd0RoX1NqMFcwQ1JoY213?oc=5",
+   "domain": "pukmedia",
+   "lang": "en",
+   "n_articles": 1,
+   "links": [
+    {
+     "title": "Iraq Adopts New Oil Marketing Policy to Maintain Exports Amid Strait of Hormuz Closure",
+     "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE14aGZUSHZJak1aaVVJckRBZHZ0eE5xaTQ5V0JJR3puSm92R3JFRVN4S1BXdkVwMlhWWVhQZ1JrdXhwLVJUd0RoX1NqMFcwQ1JoY213?oc=5",
+     "domain": "pukmedia"
+    }
+   ],
+   "tags": [
+    "航道受阻与封锁",
+    "D4"
+   ],
+   "kw": [
+    "strait of hormuz"
+   ],
+   "note": ""
+  }
+ ],
  "dropped_sample": [
   {
    "uid": "ae59a7b953c5adfb",
@@ -41913,11 +42103,6 @@
    "uid": "9aa343c9b592b6be",
    "why": "无事件族命中",
    "title": "Copper prices jump the most since July 2025 after Trump’s 15"
-  },
-  {
-   "uid": "896ce0359363bd96",
-   "why": "无事件族命中",
-   "title": "Statement by Prime Minister Carney on proposed U.S. auto tar"
   },
   {
    "uid": "ff6872ed3859ee8e",
@@ -41950,6 +42135,11 @@
    "title": "Costco says it's lowering prices after a $489 million tariff"
   },
   {
+   "uid": "896ce0359363bd96",
+   "why": "无事件族命中",
+   "title": "Statement by Prime Minister Carney on proposed U.S. auto tar"
+  },
+  {
    "uid": "9d8ddf109baebf88",
    "why": "已收录过",
    "title": "'Wrong direction': Industry, Democrats slam Trump Canada tar"
@@ -41965,14 +42155,19 @@
    "title": "US to install 15% tariff on refined copper starting Jan. 1"
   },
   {
-   "uid": "aa4670b90887c986",
-   "why": "无事件族命中",
-   "title": "Trump's 15% copper tariff sends prices soaring worldwide"
+   "uid": "e9b1345daabbd649",
+   "why": "G4 评论分析稿:opinion",
+   "title": "Opinion | Trump’s tariffs report card is even worse than you"
   },
   {
    "uid": "1169f67628eba781",
    "why": "无事件族命中",
    "title": "China extends tariff suspensions on Canadian farm, seafood g"
+  },
+  {
+   "uid": "1104e4bd56245571",
+   "why": "已收录过",
+   "title": "Trump Auto-Tariff Increase Tees Up More Talks With Canada"
   },
   {
    "uid": "ad3e30726b06ea71",
@@ -41985,24 +42180,19 @@
    "title": "Looking back: The lasting effects of Trump's tariff war with"
   },
   {
-   "uid": "1104e4bd56245571",
-   "why": "已收录过",
-   "title": "Trump Auto-Tariff Increase Tees Up More Talks With Canada"
-  },
-  {
    "uid": "4ea6654763137f81",
    "why": "无事件族命中",
    "title": "US raises tariff on Canadian autos, intensifying trade war"
   },
   {
-   "uid": "10762702e4a3c6a8",
+   "uid": "aa4670b90887c986",
    "why": "无事件族命中",
-   "title": "Sony Sues Trump Government To Get Its Full Tariff Refund Bac"
+   "title": "Trump's 15% copper tariff sends prices soaring worldwide"
   },
   {
-   "uid": "e9b1345daabbd649",
-   "why": "G4 评论分析稿:opinion",
-   "title": "Opinion | Trump’s tariffs report card is even worse than you"
+   "uid": "4119d05553d1f3dd",
+   "why": "无事件族命中",
+   "title": "Trump to hit Canadian cars with 35% tariff in escalation of "
   },
   {
    "uid": "6884ada808013ad5",
@@ -42020,9 +42210,9 @@
    "title": "Trump Jolts Metal Markets With 15% Tariff on Refined Copper"
   },
   {
-   "uid": "4119d05553d1f3dd",
+   "uid": "10762702e4a3c6a8",
    "why": "无事件族命中",
-   "title": "Trump to hit Canadian cars with 35% tariff in escalation of "
+   "title": "Sony Sues Trump Government To Get Its Full Tariff Refund Bac"
   },
   {
    "uid": "588717a76cde8ab8",
