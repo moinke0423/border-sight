@@ -5035,7 +5035,7 @@ html, body { background-attachment: scroll; }
 #v-country .cty-dist { display: flex; flex-direction: column; }
 .dh-plot {
   position: relative; display: flex; align-items: stretch; gap: 4px;
-  flex: 0 0 auto; height: 172px; margin-top: 14px; padding-bottom: 1px;
+  flex: 1 1 auto; min-height: 172px; margin-top: 14px; padding-bottom: 1px;
   border-bottom: 1px solid rgba(255, 255, 255, .09);
 }
 .dh-c { position: relative; flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; min-width: 0; }
@@ -5151,3 +5151,18 @@ html, body { background-attachment: scroll; }
 #v-country .cty-ind th:nth-child(6), #v-country .cty-ind td:nth-child(6) { width: 92px; }
 #v-country .cty-ind td.cut { font-size: 10px; color: #9FB4BF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #v-country .cty-ind .unit { margin-left: 4px; font-size: 9.5px; color: #7E93A0; letter-spacing: 0; }
+/* 分维构成：首列放宽到一行放得下「规则 5 条 · 指标 2 项」，行距收紧到六行能整份放进卡内 */
+#v-country .cty-make table.tb { table-layout: fixed; }
+#v-country .cty-make th:nth-child(1), #v-country .cty-make td:nth-child(1) { width: 118px; }
+#v-country .cty-make th:nth-child(4), #v-country .cty-make td:nth-child(4) { width: 70px; }
+#v-country .cty-make td:nth-child(1) .tiny { white-space: nowrap; }
+#v-country .cty-make table.tb th { padding-top: 7px; padding-bottom: 7px; }
+#v-country .cty-make table.tb td { padding-top: 8px; padding-bottom: 8px; }
+#v-country .cty-make .rl-n { line-height: 1.75; }
+/* 分维构成底部收口：贡献最高/最低、权重合计、合成说明 */
+.ct-note { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(255, 255, 255, .09); }
+.ct-nr { display: flex; align-items: center; gap: 8px; height: 22px; font-size: 10px; color: #8CA1AC; }
+.ct-nr span { width: 56px; flex: 0 0 auto; }
+.ct-nr b { font-weight: 500; font-size: 10.5px; color: var(--dh, #DFF6EF); }
+.ct-nr i { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 10px; color: #B7CBD6; }
+.ct-note .note { margin-top: 6px; }

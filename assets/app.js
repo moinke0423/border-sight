@@ -2186,7 +2186,7 @@ function selectCountry(name) {
           " 条 · 指标 " + iu.length + " 项</span></td>" +
           "<td>" + rt + "</td><td>" + it + "</td>" +
           '<td class="ta-r"><span class="fin" style="--sc:' + bandColor(bandOf(c.dims[k])) + '">' + num(c.dims[k]) + "</span></td></tr>";
-      }).join("") + "</tbody></table></div></div>";
+      }).join("") + "</tbody></table></div>" + ctyMakeNote(c) + "</div>";
 
   /* ── 全球分布：这一国在全球横轴上到底站哪一格，柱状图给的是位置而不是重复分数 ── */
   const distCard =
@@ -2397,6 +2397,28 @@ function ctyContrib(c) {
       p.k + " " + esc(DIM[p.k].n) + " · " + (p.pts / sum * 100).toFixed(1) + '%"></i>').join("") + "</div>" +
     '<div class="ct-leg">' + parts.map((p) =>
       '<span style="--dh:' + DIM_HUE[p.k] + '"><b>' + p.k + "</b>" + (p.pts / sum * 100).toFixed(1) + "%</span>").join("") + "</div>";
+}
+
+/* 分维构成的收口：把「谁把分拉高、谁把它压低、合起来是不是这个总分」说清楚，
+   读者不必自己拿六个数乘权重再加一遍 */
+function ctyMakeNote(c) {
+  const parts = DKEYS.map((k) => ({ k: k, pts: DIM[k].w * (c.dims[k] == null ? 0 : c.dims[k]) }));
+  const sum = parts.reduce((a, p) => a + p.pts, 0) || 1;
+  const sorted = parts.slice().sort((a, b) => b.pts - a.pts);
+  const hi = sorted[0], lo = sorted[sorted.length - 1];
+  const wsum = DKEYS.reduce((a, k) => a + DIM[k].w, 0) || 1;
+  const dest = c.score_dest == null ? null : c.score_dest;
+  const noEv = DKEYS.filter((k) => !((c.rules_used || {})[k] || []).length && !((c.indicators_used || {})[k] || []).length);
+  return '<div class="ct-note">' +
+    '<div class="ct-nr"><span>贡献最高</span><b style="--dh:' + DIM_HUE[hi.k] + '">' + hi.k + " " + esc(DIM[hi.k].s) + "</b>" +
+      "<i>" + (hi.pts / sum * 100).toFixed(1) + "%</i></div>" +
+    '<div class="ct-nr"><span>贡献最低</span><b style="--dh:' + DIM_HUE[lo.k] + '">' + lo.k + " " + esc(DIM[lo.k].s) + "</b>" +
+      "<i>" + (lo.pts / sum * 100).toFixed(1) + "%</i></div>" +
+    '<div class="ct-nr"><span>权重合计</span><b>' + (wsum * 100).toFixed(0) + "%</b><i>六维合计 1.00</i></div>" +
+    '<p class="note">六维（权重 × 分值）加权合成目的地口径 ' + num(dest) + " 分；综合 " + num(c.score) +
+      " 分 ＝ 目的地 " + num(dest) + " × 85% ＋ 母国出口侧指数 × 15%；" +
+      (noEv.length ? noEv.join("、") + " 无本地规则与观测值，按基准口径给分。" : "六维均有本地规则或观测值支撑。") +
+    "</p></div>";
 }
 
 /* 全球分布：十个分数区间的人数柱，当前国所在区间描边、当前分数一条竖标 */
