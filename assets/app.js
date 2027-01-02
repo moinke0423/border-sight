@@ -5110,7 +5110,7 @@ function renderReport() {
     '<div class="rep-wb">' +
       '<aside class="card rep-nav"><div class="card-h"><b>章节</b><span>CONTENTS</span></div>' +
         '<div class="rep-toc" id="repToc"></div>' +
-        '<div class="rep-nav-f"><b id="repPages">—</b><span>共 12 章 · A4 竖排 · 不限页数</span></div></aside>' +
+        '<div class="rep-nav-f"><b id="repPages">—</b><span>共 12 章</span></div></aside>' +
       '<section class="card rep-stage"><div class="rep-stage-h">' +
         '<b>纸面预览</b><em>' + esc(head) + "</em>" +
         '<button class="rep-zoom" id="repZoom" type="button">原尺寸</button></div>' +
