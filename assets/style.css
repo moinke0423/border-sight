@@ -5307,13 +5307,14 @@ html, body { background-attachment: scroll; }
   /* ② 出口国家或地区的筹码：4 列改 3 列，国名不再只剩一个字 */
   #v-enterprise .mk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   /* ① 品类三列：大类列让一点、末级列多拿一点，避免名称全被省略号截断 */
-  #v-enterprise .cat3 { grid-template-columns: minmax(0, .84fr) minmax(0, .96fr) minmax(0, 1.2fr); }
+  #v-enterprise .cat3 { grid-template-columns: minmax(0, 1fr) minmax(0, .94fr) minmax(0, 1.06fr); }
   /* ①-a 每一格的名称与计数改成上下两行：并排时计数那串「M · 2 中类 / 7 末级」把名称挤成 0 宽，
      390px 下大类整列只剩一个字母加省略号，等于看不见品类名 */
   #v-enterprise .cat3 .ci-t { flex-direction: column; align-items: flex-start; gap: 1px; }
   #v-enterprise .cat3 .ci-t u { max-width: 100%; white-space: normal; overflow: visible;
-    text-overflow: clip; line-height: 1.3; }
-  #v-enterprise .cat3 .ci-n b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+    overflow-wrap: anywhere; text-overflow: clip; line-height: 1.3; }
+  #v-enterprise .cat3 .ci-n b { white-space: normal; overflow: visible; text-overflow: clip;
+    overflow-wrap: anywhere; line-height: 1.35; }
 
   /* 二、时间页：按日快照与分维走势不再各占半屏 */
   #v-time .tm-grid-b { grid-template-columns: minmax(0, 1fr); }
@@ -5382,6 +5383,12 @@ html, body { background-attachment: scroll; }
   /* 分维构成只有六维，手机上不再卡在 420px 的卡内滚动区里：整段铺开，交给整页滚动，
      免得手指在卡片里滑、页面却不动 */
   #v-country .cty-make .cty-scroll { max-height: none; overflow: visible; }
+
+  /* 企业页与报告页的清单类容器在手机上改为整段铺开：品类三列、目标国家筹码、八家示例企业，
+     原来各自卡在 232 / 214 / 420px 的卡内滚动区，条目会被截在半行上 */
+  #v-enterprise .cat-list { max-height: none; overflow: visible; }
+  #v-enterprise .mk-grid { max-height: 340px; }
+  #entAll { max-height: none; overflow: visible; }
 
   /* 五、地图页分档统计：档位、国家数、占比一行，代表国家整幅排在下面。
      原先四列并排，代表国家只剩一条窄缝，十个国名挤成一片、末尾的「等」还单独折行。 */
