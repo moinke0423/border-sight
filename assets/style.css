@@ -5328,8 +5328,7 @@ html, body { background-attachment: scroll; }
   #v-methoddata .md2-eq-f { font-size: 12.5px; line-height: 1.9; white-space: normal;
     overflow-x: visible; word-break: break-word; }
 
-  /* 四、国别页三张明细表：窄屏下一行一块，字段名跟在数值前面。
-     桌面是四到六列并排，340px 的卡内塞不下，原先靠卡内左右滑动依然要拖很久才能看全一格；
+  /* 四、国别页三张明细表：窄屏下一行一块，字段名跟在数值前面。     桌面是四到六列并排，340px 的卡内塞不下，原先靠卡内左右滑动依然要拖很久才能看全一格；
      改成上下排后不再需要横滑，命中规则、指标观测、定底分值都能整句读下来。 */
   #v-country .cty-make .cty-scroll > table.tb,
   #v-country .cty-cardhits .cty-hits > table.tb,
@@ -5379,6 +5378,10 @@ html, body { background-attachment: scroll; }
   #v-country .cty-ind td:nth-child(4)::before { content: "原始值"; }
   #v-country .cty-ind td:nth-child(5)::before { content: "折算"; }
   #v-country .cty-ind td:nth-child(6)::before { content: "归属"; }
+
+  /* 分维构成只有六维，手机上不再卡在 420px 的卡内滚动区里：整段铺开，交给整页滚动，
+     免得手指在卡片里滑、页面却不动 */
+  #v-country .cty-make .cty-scroll { max-height: none; overflow: visible; }
 
   /* 五、地图页分档统计：档位、国家数、占比一行，代表国家整幅排在下面。
      原先四列并排，代表国家只剩一条窄缝，十个国名挤成一片、末尾的「等」还单独折行。 */
