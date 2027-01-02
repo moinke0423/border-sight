@@ -4951,14 +4951,18 @@ html, body { background-attachment: scroll; }
    这一节只服务国别页：总览（雷达 / 名次刻度 / 六维读数条）、加权贡献条、全球分布柱。
    配色沿用全站两套色板——六维取 DIM_HUE、数值取 bandOf 五档色，不另造颜色。
    卡片的玻璃结构、描边与泛光仍由 .card 提供，这里只换 --tint/--ea 这组变量。 */
-#v-country .cty-ov { padding: 14px 16px 12px; }
+/* 风险画像卡的描边跟着卡内本色走：底色由综合分档位给（--tint 写在行内），
+   描边与边角光不能固定成站内薄荷绿，否则红卡配绿边。 */
+#v-country .cty-ov { padding: 14px 16px 12px;
+  --ea: rgba(var(--tint), .58); --eb: rgba(var(--tint), .28); --eg: rgba(var(--tint), .16); }
 #v-country .cty-make {
   --tint: 79, 230, 178; --tint2: 53, 208, 224; --ti: .15;
   --ea: rgba(79, 230, 178, .52); --eb: rgba(53, 208, 224, .24); --eg: rgba(79, 230, 178, .15);
 }
 #v-country .cty-dist {
-  --tint: 185, 140, 255; --tint2: 140, 134, 255; --ti: .15;
-  --ea: rgba(185, 140, 255, .50); --eb: rgba(140, 134, 255, .24); --eg: rgba(185, 140, 255, .15);
+  /* v5.224：紫色与同页的绿卡并置显突兀，改用与指标观测同一族的蓝，蓝绿相邻更顺 */
+  --tint: 95, 168, 255; --tint2: 53, 208, 224; --ti: .15;
+  --ea: rgba(95, 168, 255, .50); --eb: rgba(53, 208, 224, .24); --eg: rgba(95, 168, 255, .15);
 }
 #v-country .cty-cardhits {
   --tint: 255, 179, 71; --tint2: 255, 106, 0; --ti: .14;
@@ -5178,7 +5182,7 @@ html, body { background-attachment: scroll; }
   border: 1px solid rgba(255, 255, 255, .075); background: rgba(255, 255, 255, .035);
   cursor: pointer; transition: border-color .16s, background .16s;
 }
-.dh-peer:hover { border-color: rgba(185, 140, 255, .42); background: rgba(185, 140, 255, .07); }
+.dh-peer:hover { border-color: rgba(95, 168, 255, .42); background: rgba(95, 168, 255, .07); }
 .dh-peer .flag { flex: 0 0 auto; width: 16px; height: 11px; border-radius: 2px; object-fit: cover;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
 .dh-peer b { min-width: 0; font-size: 10.5px; font-weight: 400; color: #DFF6EF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

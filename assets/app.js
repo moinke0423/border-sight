@@ -2174,7 +2174,7 @@ function selectCountry(name) {
 
   /* ── 分维构成：先看体积（加权贡献占比），再看明细（每维命中的规则与观测值） ── */
   const makeCard =
-    '<div class="card cty-make" data-mc="make"><div class="card-h"><b class="tone-mint">分维构成</b>' +
+    '<div class="card cty-make" data-mc="make"><div class="card-h"><b>分维构成</b>' +
       '<span>WHAT BUILDS THE SCORE</span><span class="sp"></span>' +
       '<span class="nh">同维最高项定底，其余按溢出抬高</span></div>' +
       '<div class="ct-wnote"><span>加权贡献占比</span><span>权重 × 分值，归一到 100%</span></div>' +
@@ -2201,19 +2201,19 @@ function selectCountry(name) {
 
   /* ── 全球分布：这一国在全球横轴上到底站哪一格，柱状图给的是位置而不是重复分数 ── */
   const distCard =
-    '<div class="card cty-dist" data-mc="dist"><div class="card-h"><b class="tone-violet">全球分布</b>' +
+    '<div class="card cty-dist" data-mc="dist"><div class="card-h"><b>全球分布</b>' +
       '<span>DISTRIBUTION</span><span class="sp"></span><span class="nh">综合分在全部法域中的位置</span></div>' +
       ctyDist(c) + "</div>";
 
   const hitsCard =
-    '<div class="card cty-cardhits cty-span2" data-mc="hits"><div class="card-h"><b class="tone-gold">命中规则</b>' +
+    '<div class="card cty-cardhits cty-span2" data-mc="hits"><div class="card-h"><b>命中规则</b>' +
       '<span id="ctyHitsN">' + hits.length + " 条</span>" +
       '<span class="sp"></span><span class="nh">该法域生效中的法规环境强度信号，不等同于逐条触发判定</span></div>' +
       '<div class="cty-hits cty-scroll' + (hits.length > 8 ? " scroll-y" : "") + '"><table class="tb"><thead><tr><th>规则</th><th>维度</th><th>分值</th>' +
       '<th>法条依据</th><th>原文</th></tr></thead><tbody id="ctyHitsBody"></tbody></table></div></div>';
 
   const indCard =
-    '<div class="card cty-ind cty-span2" data-mc="ind"><div class="card-h"><b class="tone-sky">指标观测</b>' +
+    '<div class="card cty-ind cty-span2" data-mc="ind"><div class="card-h"><b>指标观测</b>' +
       '<span>INDICATORS</span><span class="sp"></span><span class="nh">原始值可直接回查数据页</span></div>' +
       '<div class="cty-scroll">' + indList(c) + "</div></div>";
 
@@ -5600,6 +5600,16 @@ var K4_TAIL = {
   "近 30 日新通报": "新通报",
   "覆盖国家或地区": "国家或地区"
 };
+/* 国别页这几张卡的卡头是「重点词 + 虚词」，重点词在前：
+   分维·构成、全球·分布、指标·观测、风险·画像、命中·规则。
+   与上面按尾词配色的标题相反，这里按首词取本卡本色，尾词一律保持标题白。 */
+var TITLE_LEAD = {
+  "分维构成": "分维",
+  "全球分布": "全球",
+  "指标观测": "指标",
+  "风险画像": "风险",
+  "命中规则": "命中"
+};
 var _toneRAF = 0;
 /* 数字与版本号会随数据变，用过一次正则兜底，避免标题一改数字就掉色 */
 var TAIL_RE = [
@@ -5658,6 +5668,18 @@ function paintCardTones() {
     var t = b.textContent;
     var lead = t.length - t.replace(/^\s+/, "").length;
     var tt = t.slice(lead).trim();
+    /* 首词取色的标题先判：重点词在前，尾词是虚词，不能被上面那套「尾词配色」抢走 */
+    var leadw = TITLE_LEAD[tt];
+    if (leadw) {
+      var card0 = b.closest(".card") || b.parentElement;
+      var tint0 = "";
+      try { tint0 = (getComputedStyle(card0).getPropertyValue("--tint") || "").replace(/\s+/g, ""); } catch (e) {}
+      var st0 = /^\d{1,3},\d{1,3},\d{1,3}$/.test(tint0)
+        ? "color:rgb(" + tint0 + ");text-shadow:0 0 12px rgba(" + tint0 + ",.22)" : "";
+      b.dataset.tone = "split-lead";
+      wrapToneRange(b, lead, lead + leadw.length, st0);
+      return;
+    }
     var tail = tonetail(tt);
     b.dataset.tone = "none";
     if (tail == null) return;
