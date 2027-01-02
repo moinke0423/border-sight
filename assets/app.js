@@ -144,6 +144,8 @@ async function boot() {
     }
     Object.assign(S, { snap, paths, dots, iso, prod, cfg, rules, health, chg, hist, flags: flags || {}, urlfix: urlfix || {} });
     S.rulesTotal = (doc && doc.n_rules) || 0;
+    /* 新闻源存量（已登记的官方新闻与公报入口数）与 23 个日更源分开，供顶栏显示 */
+    S.newsSrc = (doc && doc.news_src) || 0;
     /* 术语库与示例企业库：不挡首屏，晚到后补渲染（企业页/报告页都用得到） */
     Promise.all([
       jget("data/glossary.json?gv=" + GLOSS_V).catch(() => null),
@@ -212,8 +214,13 @@ async function boot() {
     ? (((S.health && S.health.items) || []).filter((x) => x.ok || x.stale_hours != null).length ||
       ((S.health && S.health.ok) || 0))
     : 0;
-  $("#topTime").innerHTML = hT
-    ? '<span class="top-sep">·</span> <i class="top-src' + (hOkN < hT ? " warn" : "") + '">源正常 ' + hOkN + "/" + hT + "</i>"
+  /* v5.235：顶栏把两套源分开写。左边是每日自动稽查的法条法规源（23 个），
+     右边是已登记的官方新闻与公报入口存量（103 个）。两个数不同口径，不能并成一个分数，
+     否则左边的 23 会被读成平台全部数据源。两侧都取薄荷绿，只有法条源真断档才转琥珀色。 */
+  const nNews = S.newsSrc || 0;
+  $("#topTime").innerHTML = (hT || nNews)
+    ? '<span class="top-sep">·</span> <i class="top-src' + (hOkN < hT ? " warn" : "") + '">法规源 ' + hOkN + "/" + hT + "</i>"
+      + (nNews ? '<span class="top-sep">·</span> <i class="top-src">新闻源 ' + nNews + " 个</i>" : "")
     : "";
 
   bindNav();

@@ -382,6 +382,12 @@ def main():
     sup = set(x.get("supersedes") for x in fd_rules if x.get("supersedes"))
     boot["n_rules"] = len(base_rules) + len([x for x in ep_rules if x.get("id") not in sup]) + len(fd_rules)
 
+    # 顶栏「新闻源 N 个」的存量口径：与 health.json 的 23 个日更源分开显示，
+    # 免得 23 被读成平台全部数据源。新闻源只报登记数量，个别站点抖动不改变这个数。
+    ns_file = DATA / "news_sources.json"
+    if ns_file.exists():
+        boot["news_src"] = len(json.loads(ns_file.read_text(encoding="utf-8")).get("sources", []))
+
     def _sk(x):
         eif = (x.get("effective_from") or "")[:10]
         pub = (x.get("distributed") or x.get("published_at") or "")[:10]
