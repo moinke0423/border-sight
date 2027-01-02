@@ -651,6 +651,11 @@ function route() {
   ensureRendered(p);
   if (p === "map" || p === "country" || p === "report") ensurePaths();
   document.querySelector(".views").scrollTop = 0;
+  /* 手机端从企业卡点进报告页时，不留在章节目录，直接把视口落到纸面开头 */
+  if (p === "report" && window.__bsLandReport) {
+    window.__bsLandReport = 0;
+    requestAnimationFrame(landReportPaper);
+  }
   /* 切页后只让当前页的 3D 球排帧：看不见的球不再画 */
   if (window.Globe3D && Globe3D.setView) Globe3D.setView(p);
   /* 刚显示出来的视图里，地图的绘制框到这一帧才有真实尺寸，标签要在这之后再落位 */
@@ -2937,9 +2942,36 @@ function loadCase(id) {
   /* 点案例即进报告页：参数已灌好，报告按新参数重算。
      报告页按需渲染只跑一次，这里把缓存标记清掉，已经在报告页时再手动重绘一次。 */
   RENDERED.report = false;
-  if (location.hash === "#report") renderReport();
-  else location.hash = "#report";
-  window.scrollTo(0, 0);
+  if (location.hash === "#report") {
+    renderReport();
+    if (mQReport()) requestAnimationFrame(landReportPaper);
+  } else {
+    /* 手机端把「落地到纸面」交给 route()：切换 hash 会由它先把滚动条归零，
+       这里先挂标记，等它归零之后再定位，否则会被归零动作冲掉 */
+    window.__bsLandReport = 1;
+    location.hash = "#report";
+  }
+  if (!mQReport()) window.scrollTo(0, 0);
+}
+
+/* 手机端窄屏（与 style.css 的移动端断点同一档） */
+function mQReport() {
+  return !!(window.matchMedia && window.matchMedia("(max-width: 860px)").matches);
+}
+
+/* 手机端：从企业卡进入报告页时，直接把视口落到「纸面预览」开头。
+   窄屏下报告页是单列，顺序是页首信息 → 章节目录 → 纸面；从头进入要先滑过一屏
+   章节清单，看不到报告本身。这里把内部滚动容器 .views 定位到纸面卡片顶部即可，
+   章节目录仍在上方可回看，PC 端不受影响。 */
+function landReportPaper() {
+  if (!mQReport()) return;
+  const view = $("#v-report");
+  const stage = view && view.querySelector(".rep-stage");
+  const sc = document.querySelector(".views");
+  if (!stage || !sc) return;
+  const top = stage.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 6;
+  sc.scrollTop = Math.max(0, top);
+  if (window.scrollY) window.scrollTo(0, 0);
 }
 
 function renderEnterprise() {

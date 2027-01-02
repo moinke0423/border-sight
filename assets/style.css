@@ -5294,3 +5294,163 @@ html, body { background-attachment: scroll; }
    只给手型光标与悬停时的本色下划线，避免和表格里的普通文本混淆。 */
 .tb .cn-i[data-c] { cursor: pointer; transition: color .14s ease, border-color .14s ease; }
 .tb .cn-i[data-c]:hover { color: #9BF3DC; border-bottom: 1px solid rgba(124, 253, 230, .42); }
+
+/* ═══════════════ v5.231 手机端逐页校正（只在 ≤860px 生效，桌面一行不动） ═══════════════
+   起因：v5.153 企业页两栏、v5.171e 时间页两栏与 7 列迷你网格这几条版面规则写在窄屏
+   断点之后，断点里的「改一栏」被它们盖回去了。390px 的手机上于是出现 209px 的配置卡、
+   179px 的分析卡与 44px 的日期格：品类三列、国名筹码、维度名称全被压成一字一行，
+   助手侧读数卡底部还留着大片空白。下面按断点把版面收成单列，并把窄屏表格的列撑到可读。 */
+@media (max-width: 860px) {
+  /* 一、企业页：左栏六张配置卡与右栏读数卡上下排开，卡片回到整幅宽度 */
+  #v-enterprise .ent2 { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #v-enterprise .ent2-r { position: static; }
+  /* ② 出口国家或地区的筹码：4 列改 3 列，国名不再只剩一个字 */
+  #v-enterprise .mk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* ① 品类三列：大类列让一点、末级列多拿一点，避免名称全被省略号截断 */
+  #v-enterprise .cat3 { grid-template-columns: minmax(0, .84fr) minmax(0, .96fr) minmax(0, 1.2fr); }
+  /* ①-a 每一格的名称与计数改成上下两行：并排时计数那串「M · 2 中类 / 7 末级」把名称挤成 0 宽，
+     390px 下大类整列只剩一个字母加省略号，等于看不见品类名 */
+  #v-enterprise .cat3 .ci-t { flex-direction: column; align-items: flex-start; gap: 1px; }
+  #v-enterprise .cat3 .ci-t u { max-width: 100%; white-space: normal; overflow: visible;
+    text-overflow: clip; line-height: 1.3; }
+  #v-enterprise .cat3 .ci-n b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+
+  /* 二、时间页：按日快照与分维走势不再各占半屏 */
+  #v-time .tm-grid-b { grid-template-columns: minmax(0, 1fr); }
+  /* 近 30 天迷你格：7 列改 2 列，标题与「N 天前」不再一字一行 */
+  #v-time .ct-recent { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  #v-time .ct-mini { min-height: 84px; }
+  #v-time .ct-mini .cm-t { font-size: 11px; line-height: 1.35; }
+
+  /* 三、数据与方法页：算式行改成「标题在上、公式在下」，公式在运算符处折行，
+     不再因为一行太长被卡边切掉后半段（第一步那条最长） */
+  #v-methoddata .md2-eq-r { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+  #v-methoddata .md2-eq-f { font-size: 12.5px; line-height: 1.9; white-space: normal;
+    overflow-x: visible; word-break: break-word; }
+
+  /* 四、国别页三张明细表：窄屏下一行一块，字段名跟在数值前面。
+     桌面是四到六列并排，340px 的卡内塞不下，原先靠卡内左右滑动依然要拖很久才能看全一格；
+     改成上下排后不再需要横滑，命中规则、指标观测、定底分值都能整句读下来。 */
+  #v-country .cty-make .cty-scroll > table.tb,
+  #v-country .cty-cardhits .cty-hits > table.tb,
+  #v-country .cty-ind .cty-scroll > table.tb {
+    display: block; width: 100%; min-width: 0; table-layout: auto; }
+  #v-country .cty-make table.tb thead, #v-country .cty-cardhits table.tb thead,
+  #v-country .cty-ind table.tb thead { display: none; }
+  #v-country .cty-make table.tb tbody, #v-country .cty-cardhits table.tb tbody,
+  #v-country .cty-ind table.tb tbody { display: block; }
+  #v-country .cty-make table.tb tr, #v-country .cty-cardhits table.tb tr,
+  #v-country .cty-ind table.tb tr { display: block; margin: 0 0 8px; padding: 9px 10px;
+    border: 1px solid rgba(255, 255, 255, .07); border-radius: 10px;
+    background: rgba(255, 255, 255, .022); }
+  #v-country .cty-make table.tb tr:last-child, #v-country .cty-cardhits table.tb tr:last-child,
+  #v-country .cty-ind table.tb tr:last-child { margin-bottom: 0; }
+  #v-country .cty-make table.tb td, #v-country .cty-cardhits table.tb td,
+  #v-country .cty-ind table.tb td { display: block; width: auto !important; min-width: 0 !important;
+    padding: 0; border: 0; text-align: left !important; white-space: normal; }
+  #v-country .cty-make table.tb td::before, #v-country .cty-cardhits table.tb td::before,
+  #v-country .cty-ind table.tb td::before { margin-right: 4px; font-family: var(--mono);
+    font-size: 9.5px; letter-spacing: .3px; color: rgba(150, 182, 178, .78); }
+  /* 分维构成：维度名打头，规则与指标各占一行，定底分值跟在最后 */
+  #v-country .cty-make td:nth-child(1) { margin-bottom: 4px; font-size: 12.5px; }
+  #v-country .cty-make td:nth-child(2), #v-country .cty-make td:nth-child(3) {
+    font-size: 11.5px; line-height: 1.75; }
+  #v-country .cty-make td:nth-child(2)::before { content: "命中规则"; }
+  #v-country .cty-make td:nth-child(3)::before { content: "指标观测"; }
+  #v-country .cty-make td:nth-child(4) { margin-top: 5px; font-size: 11.5px; }
+  #v-country .cty-make td:nth-child(4)::before { content: "定底"; }
+  /* 命中规则：规则名一行，维度与分值一行，法条依据一行，原文入口一行 */
+  #v-country .cty-cardhits td:nth-child(1) { margin-bottom: 4px; font-size: 12.5px; line-height: 1.6; }
+  #v-country .cty-cardhits td:nth-child(2), #v-country .cty-cardhits td:nth-child(3) {
+    display: inline-block; margin: 0 12px 3px 0; font-size: 11px; }
+  #v-country .cty-cardhits td:nth-child(2)::before { content: "维度"; }
+  #v-country .cty-cardhits td:nth-child(3)::before { content: "分值"; }
+  #v-country .cty-cardhits td:nth-child(4) { font-size: 11px; line-height: 1.7; }
+  #v-country .cty-cardhits td:nth-child(4)::before { content: "法条依据"; }
+  #v-country .cty-cardhits td:nth-child(5) { margin-top: 3px; font-size: 11px; }
+  #v-country .cty-cardhits td:nth-child(5)::before { content: "原文"; }
+  /* 指标观测：编号与指标名打头，折算口径、原始值、折算分、归属依次排下 */
+  #v-country .cty-ind td:nth-child(1) { font-size: 9.5px; color: #8FB0BF; letter-spacing: .4px; }
+  #v-country .cty-ind td:nth-child(2) { margin-bottom: 4px; font-size: 12px; line-height: 1.65; }
+  #v-country .cty-ind td:nth-child(3) { font-size: 11px; line-height: 1.7; }
+  #v-country .cty-ind td:nth-child(3)::before { content: "折算口径"; }
+  #v-country .cty-ind td:nth-child(4), #v-country .cty-ind td:nth-child(5),
+  #v-country .cty-ind td:nth-child(6) { display: inline-block; margin: 3px 12px 0 0; font-size: 11px; }
+  #v-country .cty-ind td:nth-child(4)::before { content: "原始值"; }
+  #v-country .cty-ind td:nth-child(5)::before { content: "折算"; }
+  #v-country .cty-ind td:nth-child(6)::before { content: "归属"; }
+
+  /* 五、地图页分档统计：档位、国家数、占比一行，代表国家整幅排在下面。
+     原先四列并排，代表国家只剩一条窄缝，十个国名挤成一片、末尾的「等」还单独折行。 */
+  #v-map table.tb, #v-map table.tb tbody { display: block; width: 100%; }
+  #v-map table.tb thead { display: none; }
+  #v-map table.tb tr { display: block; margin: 0 0 8px; padding: 9px 10px;
+    border: 1px solid rgba(255, 255, 255, .07); border-radius: 10px;
+    background: rgba(255, 255, 255, .022); }
+  #v-map table.tb tr:last-child { margin-bottom: 0; }
+  #v-map table.tb td { display: inline-block; padding: 0; border: 0; vertical-align: baseline; }
+  #v-map table.tb td:nth-child(1) { font-size: 12.5px; }
+  #v-map table.tb td:nth-child(2) { margin-left: 10px; font-size: 11.5px; }
+  #v-map table.tb td:nth-child(2)::after { content: " 个"; font-size: 10px; color: rgba(150, 182, 178, .78); }
+  #v-map table.tb td:nth-child(3) { margin-left: 8px; font-size: 11.5px; }
+  #v-map table.tb td:nth-child(3)::before { content: "· "; color: rgba(150, 182, 178, .6); }
+  #v-map table.tb td:nth-child(4) { display: block; margin-top: 5px; font-size: 11px; line-height: 1.95; }
+
+  /* 六、数据与方法页的清单类长表（采集覆盖、二级指标、规则库、证据库五张）：
+     原先按百分比列宽固定，340px 下商品名、状态、覆盖态全被压成一字一行。
+     这里改成按内容撑开，表格在卡内左右滑动，一屏看不全可以拖，但不会再挤坏。 */
+  #v-methoddata .cov-wrap .tb, #v-methoddata table.ind1, #v-methoddata table.rule-tb,
+  #v-methoddata table.ev-tb, #v-methoddata table.ev-ad, #v-methoddata table.ev-du,
+  #v-methoddata table.ev-tf { table-layout: auto; width: max-content; min-width: 100%; }
+  #v-methoddata .cov-wrap .tb td, #v-methoddata .cov-wrap .tb th,
+  #v-methoddata table.ind1 td, #v-methoddata table.ind1 th,
+  #v-methoddata table.rule-tb td, #v-methoddata table.rule-tb th,
+  #v-methoddata table.ev-tb td, #v-methoddata table.ev-tb th,
+  #v-methoddata table.ev-ad td, #v-methoddata table.ev-ad th,
+  #v-methoddata table.ev-du td, #v-methoddata table.ev-du th,
+  #v-methoddata table.ev-tf td, #v-methoddata table.ev-tf th { width: auto; white-space: normal; }
+  /* 表头与短字段不折行：否则列一窄，「本地法包」会竖着一字一行 */
+  #v-methoddata .cov-wrap th, #v-methoddata table.ind1 th, #v-methoddata table.rule-tb th,
+  #v-methoddata table.ev-tb th, #v-methoddata table.ev-ad th, #v-methoddata table.ev-du th,
+  #v-methoddata table.ev-tf th { white-space: nowrap; }
+  #v-methoddata .cov-wrap td:nth-child(1) { min-width: 92px; }
+  #v-methoddata .cov-wrap td:nth-child(2) { min-width: 38px; }
+  #v-methoddata .cov-wrap td:nth-child(3) { min-width: 104px; }
+  #v-methoddata .cov-wrap td:nth-child(4) { min-width: 76px; }
+  #v-methoddata .cov-wrap td:nth-child(5) { min-width: 66px; }
+  #v-methoddata .cov-wrap td:nth-child(6) { min-width: 82px; }
+  #v-methoddata table.ind1 td:nth-child(1) { min-width: 56px; white-space: nowrap; }
+  #v-methoddata table.ind1 td:nth-child(2) { min-width: 170px; }
+  #v-methoddata table.ind1 td:nth-child(3) { min-width: 44px; }
+  #v-methoddata table.ind1 td:nth-child(4) { min-width: 86px; }
+  #v-methoddata table.ind1 td:nth-child(5) { min-width: 150px; }
+  #v-methoddata table.rule-tb td:nth-child(1) { min-width: 96px; white-space: nowrap; }
+  #v-methoddata table.rule-tb td:nth-child(2) { min-width: 190px; }
+  #v-methoddata table.rule-tb td:nth-child(3) { min-width: 48px; white-space: nowrap; }
+  #v-methoddata table.rule-tb td:nth-child(4) { min-width: 34px; white-space: nowrap; }
+  #v-methoddata table.rule-tb td:nth-child(5) { min-width: 40px; white-space: nowrap; }
+  #v-methoddata table.ev-tb td:nth-child(1) { min-width: 168px; }
+  #v-methoddata table.ev-ad td:nth-child(1) { min-width: 46px; white-space: nowrap; }
+  #v-methoddata table.ev-ad td:nth-child(2) { min-width: 210px; }
+  #v-methoddata table.ev-ad td:nth-child(3) { min-width: 118px; }
+  #v-methoddata table.ev-ad td:nth-child(4) { min-width: 36px; white-space: nowrap; }
+  #v-methoddata table.ev-ad td:nth-child(5) { min-width: 92px; }
+  #v-methoddata table.ev-du td:nth-child(1) { min-width: 42px; white-space: nowrap; }
+  #v-methoddata table.ev-du td:nth-child(2) { min-width: 200px; }
+  #v-methoddata table.ev-du td:nth-child(3) { min-width: 110px; }
+  #v-methoddata table.ev-du td:nth-child(4) { min-width: 40px; white-space: nowrap; }
+  #v-methoddata table.ev-tf td:nth-child(3) { min-width: 200px; }
+  #v-methoddata table.ev-tf td:nth-child(6) { min-width: 130px; }
+
+  /* 七、地图与总览的五档图例：窄屏上「无数据」不再被折成两行，注释另起一行整幅排开 */
+  .legend > span { white-space: nowrap; }
+  .legend .map-note { flex: 1 0 100%; margin-top: 1px; }
+  /* 总览地图卡的图例浮在海面上、桌面是一条不换行的横排；390px 下六项排不下，
+     这里放成可换行的两行，避免整条顶出卡片右边界 */
+  #v-overview .ov-1 > .card:first-child > .legend { flex-wrap: wrap; gap: 3px 10px; font-size: 9px; }
+
+  /* 八、页面容器锁死横向：总览的作者铭牌、时间页长串符号这类装饰元素会画到卡片外面，
+     浏览器把它们算进 .views 的横向可滚区域，手指一划整页会横移 50 像素、右边露出空白。
+     这里把整页的横向拖动关掉；需要左右看的宽表各自在卡内滚动，不受影响。 */
+  .views { overflow-x: hidden; }
+}
