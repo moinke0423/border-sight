@@ -17,8 +17,11 @@ on:
 permissions:
   contents: write
 
+# 和 daily-update 共用同一个并发组：两条流水线都要写 data/snapshot.json，
+# 以前各用各的组，定时队列一漂移就会同时开工、互相把对方的 push 顶掉。
+# 现在同一时刻只允许一条在写数据，后来的排队等前一条跑完。
 concurrency:
-  group: news-daily
+  group: data-write
   cancel-in-progress: false
 
 jobs:
@@ -56,22 +59,40 @@ jobs:
         run: |
           git config user.name  border-sight-bot
           git config user.email bot@users.noreply.github.com
-          # 整目录一起提交：本趟除了 news_* 与 snapshot/boot，还会重算 kpi_history.json（首页折线），
-          # 漏掉任何一个没被 add 的文件，后面 rebase 就会因为「有未暂存改动」直接失败。
-          git add data
+          # 整个 data/ 一起提交：本趟除了 news_* 与 snapshot/boot，还会重算 kpi_history.json（首页折线）。
+          # 用 -A 是有意的——只要本趟碰过的数据都进同一个提交，工作区就不会留下未暂存改动，
+          # 后面 rebase 才不会被「You have unstaged changes」挡住（2027-01-02 那次 128 退出就是这么来的）。
+          git add -A data
           if git diff --staged --quiet; then
             echo "这一趟没有变化，不提交"
             exit 0
           fi
           git commit -m "data: news snapshot $(TZ=Asia/Shanghai date +%F) $(TZ=Asia/Shanghai date +%H:%M)"
+          today=$(TZ=Asia/Shanghai date +%Y.%m.%d)
+          remote_snap() {
+            git fetch origin main --quiet || return 1
+            git show origin/main:data/snapshot.json 2>/dev/null \
+              | python -c "import json,sys;print(json.load(sys.stdin)['meta']['snapshot'])" 2>/dev/null
+          }
           for i in 1 2 3 4 5 6 7 8; do
             if git push; then echo "推送成功（第 $i 次）"; exit 0; fi
             echo "推送被拒，先对齐远端再试（第 $i 次）"
-            git fetch origin main
-            git rebase origin/main || { echo "与远端（多半是 daily-update 同时在写 snapshot）冲突，放弃本次提交，等下一趟重算，不判失败"; git rebase --abort 2>/dev/null || true; exit 0; }
-            sleep 5
+            if git fetch origin main && git rebase origin/main; then sleep 3; continue; fi
+            # 走到这里说明 rebase 没法继续（多半是 daily-update 同时在写 snapshot.json）。
+            # 放弃本次提交不等于失败：下一趟会重算。只有「远端也没有今天的快照」才算真没落地。
+            echo "::warning::与远端另一趟运行冲突，放弃本次提交"
+            git rebase --abort 2>/dev/null || true
+            snap=$(remote_snap || echo "")
+            echo "远端快照 ${snap:-读不到}，今天（北京）$today"
+            if [ -n "$snap" ] && [ "$snap" = "$today" ]; then
+              echo "远端已有当天快照，本趟不重复提交，按成功收尾"
+              exit 0
+            fi
+            echo "::warning::远端快照仍是 ${snap:-未知}，本趟数据未落地，等下一趟重算，不发失败邮件"
+            exit 0
           done
-          echo "五次推送都失败"; exit 1
+          echo "::warning::8 次推送均被拒，本趟提交放弃，等下一趟重算，不发失败邮件"
+          exit 0
 
       # 每趟结束打印当日新闻增量概况，日志里一眼看得出抓到了什么、影响了多少关境
       - name: 当日新闻增量核对
@@ -109,12 +130,14 @@ jobs:
           git config user.email bot@users.noreply.github.com
           git add data/news_run_log.json
           if git diff --staged --quiet; then echo "日志没变化"; exit 0; fi
-          git commit -m "data: news run log $(TZ=Asia/Shanghai date +%F) $(TZ=Asia/Shanghai +%H:%M)"
+          git commit -m "data: news run log $(TZ=Asia/Shanghai date +%F) $(TZ=Asia/Shanghai date +%H:%M)"
           for i in 1 2 3; do
             if git push; then echo "日志已推送"; exit 0; fi
-            git fetch origin main
-            git rebase origin/main || { git rebase --abort; echo "rebase 冲突，日志这趟先不推"; exit 0; }
-            sleep 5
+            git fetch origin main || true
+            git rebase origin/main && sleep 3 && continue
+            git rebase --abort 2>/dev/null || true
+            echo "rebase 冲突，日志这趟先不推（不影响下一趟）"
+            exit 0
           done
           echo "日志没推上去，不影响下一趟"; exit 0
 

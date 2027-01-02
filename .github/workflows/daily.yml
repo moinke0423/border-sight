@@ -19,9 +19,11 @@ on:
 permissions:
   contents: write
 
-# 不让几趟运行叠在一起抢同一个 ref
+# 和 news-daily 共用同一个并发组：两条流水线都要写 data/snapshot.json，
+# 各用各的组时定时队列一漂移就会同时开工、互相把对方的 push 顶掉。
+# 现在同一时刻只允许一条在写数据，后来的排队等前一条跑完。
 concurrency:
-  group: daily-update
+  group: data-write
   cancel-in-progress: false
 
 jobs:
@@ -83,7 +85,9 @@ jobs:
         run: |
           git config user.name  border-sight-bot
           git config user.email bot@users.noreply.github.com
-          git add data
+          # -A 保证本趟碰过的数据全部进同一个提交，工作区不留未暂存改动，
+          # 否则后面 rebase 会被「You have unstaged changes」挡住（2027-01-02 那次就是这么 128 退出的）。
+          git add -A data
           if git diff --staged --quiet; then
             echo "这一趟没有变化，不提交"
             exit 0
@@ -93,26 +97,23 @@ jobs:
           for i in 1 2 3 4 5; do
             if git push; then echo "推送成功（第 $i 次）"; exit 0; fi
             echo "推送被拒，先对齐远端再试（第 $i 次）"
-            git fetch origin main
             # 同一份 snapshot.json 被并行的一趟先推上去时 rebase 必冲突，本次提交只能放弃。
             # 放弃不等于失败：只要远端已经有今天的快照，就说明当日数据已经落地，本趟按成功收尾，
             # 免得每遇一次推送竞争就发一封 Run failed 邮件。远端仍停在旧日期时才判失败。
-            if ! git rebase origin/main; then
-              echo "rebase 冲突：放弃本次提交"
-              git rebase --abort
-              git fetch origin main --quiet
-              git show origin/main:data/snapshot.json > /tmp/remote_snap.json 2>/dev/null || true
-              snap=$(python -c "import json;print(json.load(open('/tmp/remote_snap.json'))['meta']['snapshot'])" 2>/dev/null || echo "")
-              today=$(TZ=Asia/Shanghai date +%Y.%m.%d)
-              echo "远端快照 ${snap:-读不到}，今天（北京）$today"
-              if [ -n "$snap" ] && [ "$snap" = "$today" ]; then
-                echo "::warning::远端已有当天快照，本次放弃提交，不计失败"
-                exit 0
-              fi
-              echo "::error::远端仍是旧快照，本次数据未能落地"
-              exit 1
+            if git fetch origin main && git rebase origin/main; then sleep 3; continue; fi
+            echo "rebase 冲突：放弃本次提交"
+            git rebase --abort 2>/dev/null || true
+            git fetch origin main --quiet || true
+            git show origin/main:data/snapshot.json > /tmp/remote_snap.json 2>/dev/null || true
+            snap=$(python -c "import json;print(json.load(open('/tmp/remote_snap.json'))['meta']['snapshot'])" 2>/dev/null || echo "")
+            today=$(TZ=Asia/Shanghai date +%Y.%m.%d)
+            echo "远端快照 ${snap:-读不到}，今天（北京）$today"
+            if [ -n "$snap" ] && [ "$snap" = "$today" ]; then
+              echo "::warning::远端已有当天快照，本次放弃提交，不计失败"
+              exit 0
             fi
-            sleep 5
+            echo "::error::远端仍是旧快照，本次数据未能落地"
+            exit 1
           done
           echo "五次推送都失败"; exit 1
 
