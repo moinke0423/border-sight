@@ -1077,7 +1077,10 @@ function mapHTML(opts) {
    绝对五档 80/60/40/20 在当期数据下所有人都挤在 44–86 之间、图上只剩黄红两种色，
    已弃用。 */
 const BAND_NAME = ["极低", "较低", "中等", "较高", "极高"];
-const BAND_COLOR = { 极低: "#2FC49B", 较低: "#40E0B0", 中等: "#EFD04E", 较高: "#F0A030", 极高: "#F26050" };
+/* 五档色与 data/scoring_config.json 的 bands 同值，不再另存一套近似色：
+   以前这里是 #F26050 / #F0A030 / #EFD04E / #40E0B0 / #2FC49B，
+   和配置里的值差一点点，与六维色撞出两套红两套绿，已统一。 */
+const BAND_COLOR = { 极低: "#2DB79C", 较低: "#46E0D8", 中等: "#FFDD24", 较高: "#FFA23C", 极高: "#FF6B5E" };
 const BAND_MUTE = "#3A4E5C";
 /* 纸面（报告 A4）用的白底五档：比屏幕色降饱和但不降明度，
    白纸上要一眼分得开、不糊成灰片。只用于报告与纸面，首页仍走 BAND_COLOR。 */
@@ -4446,8 +4449,9 @@ function renderTime() {
         DKEYS.map((k) => {
           const vs = S.snap.countries.filter((c) => c.dims[k] != null).sort((a, b) => b.dims[k] - a.dims[k]);
           const avg = vs.length ? vs.reduce((a, b) => a + b.dims[k], 0) / vs.length : null;
-          return "<tr><td><b style='color:" + bandColor(bandOf(avg)) + "'>" + k + "</b></td><td>" + DIM[k].n +
-            "</td><td class='mono'>" + S.cfg.weights[k].toFixed(2) + "</td><td class='mono'>" + num(avg) +
+          const hc = bandColor(bandOf(avg));
+          return "<tr><td><b style='color:" + hc + "'>" + k + "</b></td><td><span style='color:" + hc + "'>" + DIM[k].n +
+            "</span></td><td class='mono'>" + S.cfg.weights[k].toFixed(2) + "</td><td class='mono'>" + num(avg) +
             "</td><td>" + (vs[0] ? esc(vs[0].country) + " " + num(vs[0].dims[k]) : "—") +
             "</td><td>" + (vs.length ? esc(vs[vs.length - 1].country) + " " + num(vs[vs.length - 1].dims[k]) : "—") + "</td></tr>";
         }).join("") + "</tbody></table>" +
