@@ -2111,8 +2111,10 @@ function renderCountryPage() {
   });
   drawCtyList("");
   /* 换了数据要重画时沿用当前选中的国家：不然明细一到位就把页签跳回第一名，
-     用户正好在看哪一国也会被抢回第一名 */
-  const first = S.byName[curCty] || S.sorted[0];
+     用户正好在看哪一国也会被抢回第一名。
+     首次进入没人选过时默认落美国：它是数据最全的一国（六维齐全、规则与指标都在），
+     页面内容最完整；用户点了别的国家之后就一直跟着用户的选择走。 */
+  const first = S.byName[curCty] || S.byName["美国"] || S.sorted[0];
   if (first) selectCountry(first.country);
   $("#ctySearch").addEventListener("input", (e) => drawCtyList(e.target.value.trim()));
 }
