@@ -1,5 +1,5 @@
 {
- "probed_at": "2027-01-02T10:03:35+0000",
+ "probed_at": "2027-01-02T17:47:50+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1776,13 +1776,19 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "www.customs.gov.kh"
+  },
+  "https://artp.sn/la-regulation/reseaux-et-services/agrements": {
+   "url": "https://cn.bing.com/search?q=%E5%A1%9E%E5%86%85%E5%8A%A0%E5%B0%94%E3%83%BB%E6%97%A0%E7%BA%BF%E7%94%B5%E8%AE%BE%E5%A4%87%E4%B8%8E%E7%94%B5%E4%BF%A1%E7%BB%88%E7%AB%AF%E6%A0%B8%E5%87%86",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "artp.sn"
   }
  },
  "stats": {
-  "total_urls": 663,
-  "bad": 296,
+  "total_urls": 687,
+  "bad": 297,
   "eping": 1,
-  "other": 295,
+  "other": 296,
   "official": 0
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
