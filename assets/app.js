@@ -5202,6 +5202,28 @@ function rptSig() {
   ].join("|");
 }
 
+/* 章节目录点击跳页：桌面端纸面撑满 .rep-box（固定 76vh），底稿在 iframe 里自己滚；
+   手机端纸面整幅等比缩放贴在页面上，跟着 .views 一起滚。两种模式的滚动容器不同，
+   所以分别定位，不能再统一用 window.scrollTo（那会滚主窗口，纸面纹丝不动）。 */
+function jumpRepSection(sec, it) {
+  const f = $("#repFrame"), box = $("#repBox");
+  if (!f || !box || !sec) return;
+  let win = null;
+  try { win = f.contentWindow; } catch (err) { win = null; }
+  const yInDoc = sec.getBoundingClientRect().top + ((win && win.scrollY) || 0);
+  if (!mQReport() && win) {
+    win.scrollTo({ top: Math.max(0, yInDoc - 14), behavior: "smooth" });
+  } else {
+    const sc = document.querySelector(".views");
+    if (!sc) return;
+    const s = Number(S.repScale || 1) || 1;
+    const top = box.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop + yInDoc * s - 12;
+    sc.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+  const toc = $("#repToc");
+  if (toc && it) toc.querySelectorAll(".rep-toc-i").forEach((x) => x.classList.toggle("on", x === it));
+}
+
 /* ── 报告页：章节导航 + A4 纸面 + 洞察栏的工作台；导出与打印用同一份底稿 ── */
 function renderReport() {
   ensureRendered("enterprise");
@@ -5295,7 +5317,9 @@ function renderReport() {
         if (!title) return;
         /* 封面与摘要、报告声明是前置页、不占章号，目录里只列「一、二、三…」这些正章 */
         if (lv === 0) return;
-        const no = String(sec.dataset.no || "");
+        const noRaw = String(sec.dataset.no || "");
+        /* 正章序号后补一个顿号（一、二、三…）；子条目本来就是「（一）」这种括注，附录不是序号，都不动 */
+        const no = (lv === 1 && /^[一二三四五六七八九十百]+$/.test(noRaw)) ? noRaw + "、" : noRaw;
         toc.push('<div class="rep-toc-i lv' + lv + '" data-i="' + i + '"><u>' + esc(no) + "</u><b>" + esc(title) + "</b></div>");
       });
       $("#repToc").innerHTML = toc.join("");
@@ -5304,11 +5328,7 @@ function renderReport() {
         if (!it) return;
         const sec = secs[Number(it.dataset.i)];
         if (!sec) return;
-        const box = $("#repBox");
-        const scale = Number(S.repScale || 1);
-        const y = (sec.getBoundingClientRect().top + f.contentWindow.scrollY) * scale;
-        window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY + y - 70, behavior: "smooth" });
-        $("#repToc").querySelectorAll(".rep-toc-i").forEach((x) => x.classList.toggle("on", x === it));
+        jumpRepSection(sec, it);
       });
       const first = doc.querySelector(".pg[data-lv='1']");
       if (first) first.classList.add("first-ch");
