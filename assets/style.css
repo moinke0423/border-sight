@@ -1175,8 +1175,30 @@ body { display: flex; flex-direction: column; }
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 1px 4px rgba(0, 0, 0, .55);
   background: rgba(255, 255, 255, .06);
 }
-.rank-i .bar { height: 7px; border-radius: 4px; position: relative; overflow: hidden; background: rgba(255, 255, 255, .045); }
-.rank-i .bar div { position: absolute; inset: 0 auto 0 0; border-radius: 4px; box-shadow: 0 0 14px currentColor, 0 0 4px currentColor; }
+.rank-i .bar { height: 7px; border-radius: 4px; position: relative; overflow: visible; background: rgba(255, 255, 255, .045); }
+/* 条身：渐变只在本行档位色 --bc 的同一色相里做深浅，左端略压深、右端提亮，
+   绝不掺白到发灰；再叠一层极薄的上缘高光与外侧同色微光做玻璃质感 */
+.rank-i .bar div {
+  position: absolute; inset: 0 auto 0 0; border-radius: 4px;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, .13) 0%, rgba(255, 255, 255, .02) 38%, rgba(255, 255, 255, 0) 54%),
+    linear-gradient(90deg,
+      color-mix(in oklab, var(--bc, #2BB88F) 92%, #000) 0%,
+      var(--bc, #2BB88F) 58%,
+      color-mix(in oklab, var(--bc, #2BB88F) 90%, #fff) 100%);
+  filter: saturate(1.12) brightness(1.04);
+  box-shadow:
+    0 0 10px color-mix(in oklab, var(--bc, #2BB88F) 46%, transparent),
+    0 0 3px color-mix(in oklab, var(--bc, #2BB88F) 62%, #fff),
+    inset 0 .5px 0 rgba(255, 255, 255, .52),
+    inset 0 -.5px 0 rgba(0, 0, 0, .22);
+}
+.rank-i:hover .bar div {
+  box-shadow:
+    0 0 16px color-mix(in oklab, var(--bc, #2BB88F) 74%, transparent),
+    0 0 4px color-mix(in oklab, var(--bc, #2BB88F) 100%, transparent),
+    inset 0 0 0 .5px rgba(255, 255, 255, .32);
+}
 .rank-i span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* ── 采集健康 ── */

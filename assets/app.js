@@ -1541,8 +1541,9 @@ function mountRank(box, list) {
     n.dataset.c = c.country;
     n.innerHTML = "<u>" + (i + 1 < 10 ? "0" + (i + 1) : i + 1) + "</u>" + flagImg(c.country, i < eagerN) +
       "<span>" + esc(c.country) + "</span>" +
-      '<span class="bar"><div style="width:' + num(c.score) + "%;background:linear-gradient(90deg," +
-      bandColor(c.band) + ",rgba(255,255,255,.32));color:" + bandColor(c.band) + '"></div></span>' +
+      /* 条身渐变与发光全部由 CSS 按本行档位色 --bc 派生：左深、中满、右亮，色相不变、不掺灰 */
+      '<span class="bar"><div style="width:' + num(c.score) + "%;--bc:" +
+      bandColor(c.band) + ";color:" + bandColor(c.band) + '"></div></span>' +
       '<u style="color:' + bandColor(c.band) + '">' + num(c.score) + "</u>";
   };
 
