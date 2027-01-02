@@ -1466,8 +1466,8 @@ function renderOverview() {
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + nwAll + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d" id="newsSub">本周新增 ' + nwWeek + ' 条<br>自建库起累计 ' + nwAll + ' 条</div></div>' +
-          '<div class="kpi-side">' + sparkline(hasSeries("news_total") ? ser("news_total") : [nwAll, nwAll], "#F0A030") + '</div></div>' +
-        bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
+          '<div class="kpi-side">' + sparkline(hasSeries("news_total") ? ser("news_total") : [nwAll, nwAll], "#FFA23C") + '</div></div>' +
+        bar("#E08A20", "#FFDD24", "#FFA23C") + '</div>' +
 
       '<div class="kpi-trend">' +
         '<div class="kt-h"><span>综合风险指数 · 按日快照</span></div>' +
