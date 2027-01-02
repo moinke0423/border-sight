@@ -225,7 +225,7 @@ body { display: flex; flex-direction: column; }
 }
 
 /* ── 侧栏作者铭牌（.ap）：84px 窄栏里做一张能立住的小卡。
-   母版顺序：AUTHOR 小标 → LXY 单字章 → 姓名 → 细分隔线 → 学校/学位缩写 → 两行方向。
+   母版顺序：AUTHOR 小标 → 姓名 → LXY 单字章 → 细分隔线 → 学校/学位缩写 → 两行方向。
    颜色只用薄荷青一处做章与姓名，其余走灰阶，保证窄栏里也不糊。 ── */
 .nav-sign {
   margin-top: auto;          /* 导航压缩后，铭牌压到整栏最底，中间留白自然落在它上面 */
@@ -253,9 +253,10 @@ body { display: flex; flex-direction: column; }
   letter-spacing: 2.6px; text-indent: 2.6px;   /* 末尾多出的字距用缩进抵掉，视觉才真居中 */
   color: #6F8C88; line-height: 1;
 }
-/* 单字圆章：外圈细环 + 内圈微光，里面放姓名缩写，读起来像印章不像头像框 */
+/* 单字圆章：外圈细环 + 内圈微光，里面放姓名缩写，读起来像印章不像头像框。
+   v5.229：姓名与圆章对调后，章移到姓名下方，间隔改由章的上边距给。 */
 .nav-sign .ap-seal {
-  width: 32px; height: 32px; margin: 8px 0 7px;
+  width: 32px; height: 32px; margin: 7px 0 0;
   display: grid; place-items: center; border-radius: 50%;
   border: 1px solid rgba(124, 253, 230, .48);
   box-shadow: 0 0 0 3px rgba(124, 253, 230, .07), inset 0 0 12px rgba(124, 253, 230, .13);
@@ -267,6 +268,7 @@ body { display: flex; flex-direction: column; }
   text-shadow: 0 0 10px rgba(124, 247, 219, .45);
 }
 .nav-sign .ap-name {
+  margin-top: 8px;
   font-size: 12.5px; font-weight: 700; letter-spacing: 1.5px; text-indent: 1.5px;
   line-height: 1.25; color: #7CF7DB;
   text-shadow: 0 0 12px rgba(124, 247, 219, .30);
