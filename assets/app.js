@@ -140,7 +140,7 @@ function catIcon(id) {
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
 }
 const PAGE = {
-  overview: ["总览", "OVERVIEW"], map: ["地图", "WORLD MAP"], country: ["国别", "COUNTRY"],
+  overview: ["总览", "OVERVIEW"], map: ["地图", "WORLD MAP"], country: ["国家详情", "COUNTRY"],
   enterprise: ["企业", "ENTERPRISE"], time: ["法条日历", "RULE CALENDAR"], search: ["检索", "SEARCH"],
   methoddata: ["数据与方法", "DATA & METHOD"], report: ["报告", "REPORT"],
 };
