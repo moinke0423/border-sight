@@ -56,8 +56,9 @@ jobs:
         run: |
           git config user.name  border-sight-bot
           git config user.email bot@users.noreply.github.com
-          git add data/news_delta.json data/news_seen.json data/news_sources_status.json \
-                  data/news_total.json data/snapshot.json data/boot.json data/news_run_log.json
+          # 整目录一起提交：本趟除了 news_* 与 snapshot/boot，还会重算 kpi_history.json（首页折线），
+          # 漏掉任何一个没被 add 的文件，后面 rebase 就会因为「有未暂存改动」直接失败。
+          git add data
           if git diff --staged --quiet; then
             echo "这一趟没有变化，不提交"
             exit 0
@@ -67,7 +68,7 @@ jobs:
             if git push; then echo "推送成功（第 $i 次）"; exit 0; fi
             echo "推送被拒，先对齐远端再试（第 $i 次）"
             git fetch origin main
-            git rebase origin/main || { echo "与远端（多半是 daily-update 同时在写 snapshot）冲突，放弃本次提交，等下一趟重算，不判失败"; git rebase --abort; exit 0; }
+            git rebase origin/main || { echo "与远端（多半是 daily-update 同时在写 snapshot）冲突，放弃本次提交，等下一趟重算，不判失败"; git rebase --abort 2>/dev/null || true; exit 0; }
             sleep 5
           done
           echo "五次推送都失败"; exit 1
