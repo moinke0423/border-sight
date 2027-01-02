@@ -4311,14 +4311,13 @@ function renderTime() {
   /* 即将施行：窗口内全部列出，按施行日升序、同日并成一组，剩余天数按紧迫程度标色。
      窗口可在 30 / 60 / 90 天与全部之间切换，切完只重画这一块。 */
   const SOON_W = [30, 60, 90, 0];
-  const SOON_LB = { 30: "30 天", 60: "60 天", 90: "90 天", 0: "全部" };
+  const SOON_LB = { 30: "30 天内", 60: "60 天内", 90: "90 天内", 0: "全部" };
   const urgC = (d) => (d <= 14 ? "#FF7A6B" : d <= 30 ? "#FFB458" : d <= 60 ? "#FFD37A" : "#5CF2C8");
   const soonInner = (w) => {
     const list = w ? future.filter((r) => dayDiff(day, r.ef) <= w) : future;
     const head = '<div class="ct-soon-h">' +
       '<span class="ct-soon-k"><i></i>即将施行</span>' +
-      '<span class="ct-soon-n">' + (w ? "未来 " + w + " 天" : "全部待施行") + ' · ' + list.length + " 条" +
-        (list.length < future.length ? "（另有 " + (future.length - list.length) + " 条在此窗口外）" : "") + '</span>' +
+      '<span class="ct-soon-n">' + (w ? "未来 " + w + " 天" : "全部待施行") + ' · ' + list.length + " 条" + '</span>' +
       '<span class="sp"></span>' +
       '<span class="t-seg ct-soon-seg">' + SOON_W.map((x) =>
         '<span class="pill' + (T.soon === x ? " on" : "") + '" data-sw="' + x + '">' + SOON_LB[x] + "</span>").join("") +
