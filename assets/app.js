@@ -10,8 +10,12 @@ const DIM = {
   D6: { n: "资本与结算", s: "资本结算", e: "CAPITAL", w: .18 },
 };
 const DKEYS = ["D1", "D2", "D3", "D4", "D5", "D6"];
-/* 六维固有色：与地图页那六颗胶囊同源，全站凡标注某个维度都取这里，别处不要再各写一份 */
-const DIM_HUE = { D1: "#F26050", D2: "#F0A030", D3: "#EFD04E", D4: "#40E0B0", D5: "#7CB8FF", D6: "#C9A6FF" };
+/* 六维固有色：与地图页那六颗胶囊同源，全站凡标注某个维度都取这里，别处不要再各写一份。
+   2027-01-02：前四维改用综合分五档的同一批色值，红、橙、黄、青各只保留一个色，
+   避免同一个「红」在页面上出现两种饱和度。五六维仍是蓝与紫，档位色里没有对应项。 */
+const DIM_HUE = { D1: "#FF6B5E", D2: "#FFA23C", D3: "#FFDD24", D4: "#46E0D8", D5: "#7CB8FF", D6: "#C9A6FF" };
+/* 国别页三张分析卡（分维构成、全球分布、指标观测）用同一个绿，页面不再有绿卡与蓝卡并置 */
+const CARD_GREEN = "#4FE6B2";
 /* 数据与方法页顶部六张读数卡的配色：同样取 DIM_HUE，按行从左到右铺开，不另造一套色 */
 const READOUT_HUE = [DIM_HUE.D4, DIM_HUE.D5, DIM_HUE.D6, DIM_HUE.D3, DIM_HUE.D2, DIM_HUE.D1];
 /* 公式符号卡八枚：八色同样全部取自站内既有色（六维色板 + 综合分薄荷 + 标题金），不另造色 */
@@ -2223,7 +2227,7 @@ function selectCountry(name) {
   /* ── 全球分布：这一国在全球横轴上到底站哪一格，柱状图给的是位置而不是重复分数 ── */
   const distCard =
     '<div class="card cty-dist" data-mc="dist"><div class="card-h"><b>全球分布</b>' +
-      '<span>DISTRIBUTION</span><span class="sp"></span><span class="nh">综合分在全部法域中的位置</span></div>' +
+      '<span>DISTRIBUTION</span><span class="sp"></span><span class="nh">综合分在全部国家或地区中的位置</span></div>' +
       ctyDist(c) + "</div>";
 
   const hitsCard =
@@ -2379,7 +2383,7 @@ function ovMid(c, bc, rank, N) {
       (rank ? "第 " + rank + " / " + N : "—") + "</b></div>" +
       '<div class="ov-rk-t"><u style="left:' + pos.toFixed(1) + '%"></u></div>' +
       '<div class="ov-rk-f"><span>风险最低</span><span>' +
-      (better == null ? "—" : "高于 " + better.toFixed(1) + "% 的法域") + "</span><span>风险最高</span></div></div>" +
+      (better == null ? "—" : "高于 " + better.toFixed(1) + "% 的国家或地区") + "</span><span>风险最高</span></div></div>" +
     '<div class="ov-kvs">' +
       kv("命中规则", (c.__hitsN != null ? c.__hitsN : (c.hits || []).length) + " 条") + kv("观测指标", obsN + " 项") +
       kv("覆盖维度", cov) + kv("本地法包", c.basis_scope === "reference" ? "无" : (c.local_rules || 0) + " 条") +
@@ -2453,7 +2457,8 @@ function ctyMakeNote(c) {
     "</p></div>";
 }
 
-/* 全球分布：十个分数区间的人数柱，当前国所在区间描边、当前分数一条竖标 */
+/* 全球分布：把全部国家或地区按综合分切成十档，柱高是该档的国家数，竖标是本市场落点。
+   整张卡只用卡自身的绿一种颜色，档位不再逐档着色，避免与左边六维彩虹条抢色。 */
 function ctyDist(c) {
   const vals = S.sorted.map((x) => x.score).filter((v) => v != null).sort((a, b) => a - b);
   const n = vals.length;
@@ -2461,27 +2466,28 @@ function ctyDist(c) {
   const bins = new Array(B).fill(0);
   vals.forEach((v) => { bins[Math.min(B - 1, Math.max(0, Math.floor(v / B)))] += 1; });
   const mx = Math.max.apply(null, bins) || 1;
-  const mine = c.score == null ? -1 : Math.min(B - 1, Math.max(0, Math.floor(c.score / B)));
-  const med = n ? vals[Math.floor((n - 1) / 2)] : null;
-  const cols = bins.map((cnt, i) => {
-    const col = bandColor(bandOf(i * B + B / 2));
-    return '<div class="dh-c' + (i === mine ? " on" : "") + '" style="--dc:' + col + '">' +
-      '<i style="height:' + Math.max(2, (cnt / mx) * 100).toFixed(1) + '%" title="' +
-      i * B + "–" + (i * B + B) + " 分：" + cnt + ' 个法域"></i></div>';
-  }).join("");
-  const axis = [0, 25, 50, 75, 100].map((v) => "<span>" + v + "</span>").join("");
   const score = c.score == null ? null : Math.max(0, Math.min(100, c.score));
-  return '<div class="dh-plot">' + cols +
+  const mine = score == null ? -1 : Math.min(B - 1, Math.max(0, Math.floor(score / B)));
+  const med = n ? vals[Math.floor((n - 1) / 2)] : null;
+  const cols = bins.map((cnt, i) =>
+    '<div class="dh-c' + (i === mine ? " on" : "") + '">' +
+      '<i style="height:' + Math.max(2, (cnt / mx) * 100).toFixed(1) + '%" title="' +
+      i * B + "–" + (i * B + B) + " 分：" + cnt + ' 个国家或地区"></i></div>').join("");
+  const axis = [0, 20, 40, 60, 80, 100].map((v) => "<span>" + v + "</span>").join("");
+  const below = score == null ? null : vals.filter((v) => v < score).length;
+  const pct = score == null || !n ? null : ((below / n) * 100).toFixed(1);
+  const rank = score == null ? null : n - below;
+  return '<p class="dh-lead">把有综合分的国家或地区按 0 至 100 分切成十档，柱越高说明落在这一档的越多；' +
+      "竖标标出本市场的位置，虚线是全球中位数。</p>" +
+    '<div class="dh-plot">' + cols +
       (med == null ? "" : '<u class="dh-med" style="left:' + med + '%"></u>') +
-      (score == null ? "" : '<b class="dh-mk" style="left:' + score + "%;--dc:" + bandColor(bandOf(score)) + '">' + num(score) + "</b>") +
+      (score == null ? "" : '<b class="dh-mk" style="left:' + score + '%">' + num(score) + "</b>") +
     "</div>" +
     '<div class="dh-axis">' + axis + "</div>" +
-    '<div class="dh-lg"><span class="dh-lgm"><i></i>全球中位数 ' + num(med) + "</span>" +
-      "<span><i></i>竖标 = 本市场综合分</span><span>柱 = 每 10 分区间内的法域数</span></div>" +
-    '<p class="note dh-tx">' + (score == null
-      ? "该市场暂无综合分，只给分布作参照。"
-      : "共 " + n + " 个法域有综合分；本市场 " + num(c.score) + " 分落在 " + (mine * B) + "–" + (mine * B + B) +
-        " 区间，该区间 " + bins[mine] + " 个法域，中位数 " + num(med) + " 分。") + "</p>" +
+    '<p class="dh-read">' + (score == null
+      ? "该市场暂无综合分，柱高只作全球分布的参照。"
+      : "共 " + n + " 个国家或地区有综合分。本市场 " + num(c.score) + " 分，高于其中 " + pct +
+        "%；全球中位数 " + num(med) + " 分。") + "</p>" +
     dhPeers(c, mine * B, mine * B + B) + dhPct(c);
 }
 
@@ -2497,13 +2503,13 @@ function dhPct(c) {
     if (!tot) return "";
     /* 分位只数严格低于本市场这一维的法域，最高的那个不会出现「超过 100%」的说法 */
     const pct = Math.round((lose / tot) * 100);
-    return '<div class="dp-r"><span class="dp-d" style="--dc:' + DIM_HUE[k] + '"></span>' +
+    return '<div class="dp-r"><span class="dp-d"></span>' +
       '<span class="dp-n">' + DIM[k].s + "</span>" +
-      '<span class="dp-t"><i style="--w:' + pct + "%;--dc:" + DIM_HUE[k] + '"></i></span>' +
+      '<span class="dp-t"><i style="--w:' + pct + '%"></i></span>' +
       '<span class="dp-v">' + num(v) + "</span>" +
       '<span class="dp-p">超过 ' + pct + "%</span></div>";
   }).join("");
-  return '<div class="dh-pct"><div class="dp-h"><span>各维全球分位</span><span>该维分值在全球法域中的分位</span></div>' + rows + "</div>";
+  return '<div class="dh-pct"><div class="dp-h"><span>各维全球分位</span><span>单一维度在全球国家或地区中的排位</span></div>' + rows + "</div>";
 }
 
 /* 同一分数区间里的其他法域：一眼看到「跟我一档的是谁」，比自己一个孤分数好用 */
@@ -2511,11 +2517,11 @@ function dhPeers(c, lo, hi) {
   const same = S.sorted.filter((x) => x.score != null && x.score >= lo && x.score < hi && x.country !== c.country);
   if (!same.length) return "";
   const pick = same.slice(0, 6);
-  return '<div class="dh-peers"><div class="dh-ph"><span>同区间法域</span>' +
+  return '<div class="dh-peers"><div class="dh-ph"><span>同分段的国家或地区</span>' +
     "<span>" + lo + "–" + hi + " 分 · 除本市场外 " + same.length + " 个" + (same.length > 6 ? "，列前 6" : "") + "</span></div>" +
     '<div class="dh-pl">' + pick.map((x) =>
       '<span class="dh-peer" data-c="' + esc(x.country) + '">' + flagImg(x.country) +
-      "<b>" + esc(x.country) + "</b><i style='color:" + bandColor(x.band) + "'>" + num(x.score) + "</i></span>").join("") +
+      "<b>" + esc(x.country) + "</b><i>" + num(x.score) + "</i></span>").join("") +
     "</div></div>";
 }
 

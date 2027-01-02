@@ -4985,17 +4985,20 @@ html, body { background-attachment: scroll; }
   --ea: rgba(79, 230, 178, .52); --eb: rgba(53, 208, 224, .24); --eg: rgba(79, 230, 178, .15);
 }
 #v-country .cty-dist {
-  /* v5.224：紫色与同页的绿卡并置显突兀，改用与指标观测同一族的蓝，蓝绿相邻更顺 */
-  --tint: 95, 168, 255; --tint2: 53, 208, 224; --ti: .15;
-  --ea: rgba(95, 168, 255, .50); --eb: rgba(53, 208, 224, .24); --eg: rgba(95, 168, 255, .15);
+  /* 2027-01-02：按用户要求与同页分析卡统一成绿，页面不再绿卡蓝卡并置；
+     卡内柱、分位条、标记全部只取这一个绿，档位不再逐档着色 */
+  --tint: 79, 230, 178; --tint2: 53, 208, 224; --ti: .15;
+  --ea: rgba(79, 230, 178, .52); --eb: rgba(53, 208, 224, .24); --eg: rgba(79, 230, 178, .15);
+  --dc: #4FE6B2;
 }
 #v-country .cty-cardhits {
   --tint: 255, 179, 71; --tint2: 255, 106, 0; --ti: .14;
   --ea: rgba(255, 179, 71, .48); --eb: rgba(255, 106, 0, .22); --eg: rgba(255, 179, 71, .14);
 }
 #v-country .cty-ind {
-  --tint: 95, 168, 255; --tint2: 79, 230, 178; --ti: .14;
-  --ea: rgba(95, 168, 255, .48); --eb: rgba(79, 230, 178, .22); --eg: rgba(95, 168, 255, .14);
+  /* 与分维构成、全球分布同属分析类卡，统一用绿，页面只留绿、琥珀、档位色三族 */
+  --tint: 79, 230, 178; --tint2: 53, 208, 224; --ti: .14;
+  --ea: rgba(79, 230, 178, .48); --eb: rgba(53, 208, 224, .22); --eg: rgba(79, 230, 178, .14);
 }
 
 /* ── 总览三列：雷达 ｜ 综合分与名次 ｜ 六维读数 ── */
@@ -5098,37 +5101,27 @@ html, body { background-attachment: scroll; }
 .ct-wnote { display: flex; justify-content: space-between; gap: 8px; margin: 10px 0 5px;
   font-size: 9.5px; color: #8CA1AC; letter-spacing: .3px; }
 .ct-wnote span:last-child { color: #64798A; }
-/* v5.225：加权贡献占比改成玻璃感的分配条。
-   旧版每一段是不透明实色 + 上下明暗，六段拼起来像一块厚塑料贴在卡上：
-   既不透光，也看不出方向。现在每段留一成透光、在本色内从左暗走到右亮，
-   顶缘压一道细高光、外面只留一圈很淡的本色光，整条再盖一层薄反光。 */
+/* 2027-01-02：加权贡献条改成素色分配条。
+   用户判定旧版「偏花哨」——段内横向渐变加外发光，同一维从左到右深浅不一，六段拼起来像装饰。
+   现在每段只有一个本色的半透明填充，靠 1px 本色亮边勾出轮廓，中间透出卡底自然显淡，
+   不挂渐变、不挂外发光、不盖上缘反光。 */
 .ct-bar {
   position: relative;
   display: flex; height: 10px; border-radius: 5px; overflow: hidden;
   padding: 0 1px;
   background: rgba(255, 255, 255, .05);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), inset 0 -1px 0 rgba(0, 0, 0, .26),
-    0 0 0 1px rgba(255, 255, 255, .045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), inset 0 -1px 0 rgba(0, 0, 0, .22),
+    0 0 0 1px rgba(255, 255, 255, .04);
 }
 .ct-bar i {
   display: block; height: 100%; border-radius: 3px;
-  opacity: .9;
-  background: linear-gradient(90deg,
-    color-mix(in srgb, var(--dh) 36%, #060E12) 0%,
-    color-mix(in srgb, var(--dh) 88%, #060E12) 36%,
-    var(--dh) 74%,
-    color-mix(in srgb, var(--dh) 76%, #FFFFFF) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .26),
-    0 0 8px color-mix(in srgb, var(--dh) 26%, transparent);
-  transition: opacity .16s ease;
+  background: color-mix(in srgb, var(--dh) 46%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dh) 62%, #FFFFFF),
+    inset 0 0 0 2px color-mix(in srgb, var(--dh) 30%, transparent);
+  transition: background .16s ease;
 }
 .ct-bar i + i { margin-left: 2px; }
-.ct-bar i:hover { opacity: 1; }
-.ct-bar::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .15) 0%,
-    rgba(255, 255, 255, .025) 44%, rgba(255, 255, 255, 0) 64%);
-}
+.ct-bar i:hover { background: color-mix(in srgb, var(--dh) 68%, transparent); }
 .ct-leg { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-top: 7px;
   font-family: var(--mono); font-size: 9.5px; color: #8CA1AC; }
 .ct-leg span b { margin-right: 4px; font-size: 9.6px; color: var(--dh); letter-spacing: .3px; }
@@ -5142,30 +5135,31 @@ html, body { background-attachment: scroll; }
   border-bottom: 1px solid rgba(255, 255, 255, .09);
 }
 .dh-c { position: relative; flex: 1 1 0; height: 100%; display: flex; align-items: flex-end; min-width: 0; }
+/* 柱身跟着卡走一种绿：半透明填充透出卡底，顶缘 1px 亮边收口，不挂竖向渐变与外发光 */
 .dh-c i {
   display: block; width: 100%; border-radius: 3px 3px 0 0;
-  background: linear-gradient(180deg,
-    color-mix(in srgb, var(--dc) 90%, #FFFFFF) 0%, var(--dc) 56%,
-    color-mix(in srgb, var(--dc) 46%, #06101A) 100%);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--dc) 32%, transparent);
-  transition: box-shadow .2s;
+  background: color-mix(in srgb, var(--dc) 34%, transparent);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--dc) 58%, #FFFFFF);
+  transition: background .2s;
 }
 .dh-c.on i {
-  outline: 1px solid rgba(255, 255, 255, .46); outline-offset: 1px;
-  box-shadow: 0 0 16px color-mix(in srgb, var(--dc) 66%, transparent);
+  background: color-mix(in srgb, var(--dc) 52%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dc) 70%, #FFFFFF),
+    inset 0 1px 0 color-mix(in srgb, var(--dc) 80%, #FFFFFF);
 }
-.dh-med { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed rgba(255, 255, 255, .38); }
+.dh-med { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed rgba(255, 255, 255, .32); }
 .dh-mk {
   position: absolute; top: -4px; transform: translateX(-50%);
   padding: 1px 5px; border-radius: 4px; white-space: nowrap;
   font-family: var(--mono); font-size: 9.4px; font-weight: 600;
-  color: color-mix(in srgb, var(--dc) 62%, #FFFFFF);
-  background: color-mix(in srgb, var(--dc) 18%, rgba(8, 18, 24, .8));
-  border: 1px solid color-mix(in srgb, var(--dc) 52%, transparent);
-  box-shadow: 0 0 12px -2px color-mix(in srgb, var(--dc) 55%, transparent);
+  color: color-mix(in srgb, var(--dc) 52%, #FFFFFF);
+  background: rgba(8, 22, 20, .78);
+  border: 1px solid color-mix(in srgb, var(--dc) 46%, transparent);
 }
 .dh-axis { display: flex; justify-content: space-between; margin-top: 4px;
   font-family: var(--mono); font-size: 9px; color: #64798A; }
+.dh-lead { margin: 0 0 2px; font-size: 10.2px; line-height: 1.62; color: #9DB2BD; }
+.dh-read { margin: 9px 0 2px; font-size: 10.6px; line-height: 1.62; color: #CFE3DC; }
 .dh-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 9px; font-size: 9.5px; color: #8CA1AC; }
 .dh-lg i { display: inline-block; width: 10px; height: 2px; margin-right: 5px; vertical-align: 3px;
   background: rgba(255, 255, 255, .38); }
@@ -5225,7 +5219,7 @@ html, body { background-attachment: scroll; }
   border: 1px solid rgba(255, 255, 255, .075); background: rgba(255, 255, 255, .035);
   cursor: pointer; transition: border-color .16s, background .16s;
 }
-.dh-peer:hover { border-color: rgba(95, 168, 255, .42); background: rgba(95, 168, 255, .07); }
+.dh-peer:hover { border-color: rgba(79, 230, 178, .42); background: rgba(79, 230, 178, .07); }
 .dh-peer .flag { flex: 0 0 auto; width: 16px; height: 11px; border-radius: 2px; object-fit: cover;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
 .dh-peer b { min-width: 0; font-size: 10.5px; font-weight: 400; color: #DFF6EF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -5236,12 +5230,12 @@ html, body { background-attachment: scroll; }
 .dp-h { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 6px; font-size: 9.5px; color: #8CA1AC; letter-spacing: .3px; }
 .dp-h span:first-child { color: #C6DBE4; }
 .dp-r { display: grid; grid-template-columns: 8px 56px minmax(0, 1fr) 34px 62px; align-items: center; gap: 6px; height: 21px; }
-.dp-d { width: 7px; height: 7px; border-radius: 50%; background: var(--dc); box-shadow: 0 0 6px color-mix(in srgb, var(--dc) 70%, transparent); }
+.dp-d { width: 7px; height: 7px; border-radius: 50%; background: color-mix(in srgb, var(--dc) 62%, transparent); }
 .dp-n { font-size: 10px; color: #B7CBD6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dp-t { position: relative; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .07); overflow: hidden; }
 .dp-t > i { display: block; height: 100%; width: var(--w); border-radius: 3px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, .1), color-mix(in srgb, var(--dc) 82%, transparent));
-  box-shadow: 0 0 8px color-mix(in srgb, var(--dc) 45%, transparent); }
+  background: color-mix(in srgb, var(--dc) 38%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dc) 52%, #FFFFFF); }
 .dp-v { text-align: right; font-family: var(--mono); font-size: 10px; color: #DFF6EF; }
 .dp-p { text-align: right; font-size: 9.5px; color: #8CA1AC; white-space: nowrap; }
 /* 指标观测：列宽按内容配比（原来编号与指标挤在左、原始值甩到最右，中间一大片空白） */
