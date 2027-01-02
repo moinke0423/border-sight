@@ -31,8 +31,110 @@ const CAT_ICON = {
   I: '<rect x="2.9" y="6.9" width="14.2" height="9.8" rx="2"/><path d="M7.4 6.9 8.3 4.9h3.4l.9 2"/><circle cx="10" cy="11.7" r="2.6"/>',
   S: '<rect x="6.3" y="7.4" width="7.4" height="6.4" rx="2"/><path d="M8.4 7.4V3.9M11.6 7.4V3.9"/><path d="M10 13.8v2.3"/>'
 };
+/* 中类 22 枚：同一套 20×20 网格与 1.3 描边，母题就是这一类里的代表物件（手机/笔电/耳机/电池/路由/无人机…） */
+const CAT_ICON_L2 = {
+  M1: '<rect x="6.6" y="2.9" width="6.8" height="14.2" rx="1.8"/><path d="M9 4.6h2"/><path d="M9.1 15.4h1.8"/>',
+  M2: '<rect x="5.6" y="7.4" width="6.4" height="8.8" rx="1.8"/><path d="M10.4 7.4 12.6 3.6"/><path d="M7.6 10h2.6"/><path d="M7.6 12.2h2.6"/><circle cx="9.6" cy="14.4" r=".8"/>',
+  C1: '<rect x="4.4" y="4.8" width="11.2" height="7" rx="1.2"/><path d="M3.2 14.6h13.6"/><path d="M6.6 14.6 5.4 12h9.2l-1.2 2.6"/>',
+  C2: '<rect x="5" y="3.4" width="10" height="13.2" rx="1.8"/><path d="M9.2 15.2h1.6"/>',
+  C3: '<rect x="3.2" y="4.4" width="13.6" height="8.6" rx="1.4"/><path d="M10 13v2.6"/><path d="M7.4 16.2h5.2"/>',
+  C4: '<rect x="4.6" y="6" width="10.8" height="6.4" rx="1.4"/><circle cx="7.4" cy="9.2" r=".8"/><path d="M10.4 9.2h3"/>',
+  A1: '<circle cx="7.2" cy="7.6" r="2"/><path d="M7.2 9.6v4.6"/><circle cx="13.4" cy="9.4" r="2"/><path d="M13.4 11.4v3.2"/>',
+  A2: '<path d="M4.5 11.9v-1.9a5.5 5.5 0 0 1 11 0v1.9"/><rect x="2.9" y="11.4" width="3" height="5.2" rx="1.5"/><rect x="14.1" y="11.4" width="3" height="5.2" rx="1.5"/><path d="M17.1 16.6c0 1.6-1.4 2.2-3 2"/>',
+  A3: '<rect x="5" y="5.6" width="10" height="9" rx="2.6"/><circle cx="10" cy="10.1" r="2.6"/><circle cx="10" cy="10.1" r=".7" fill="currentColor" stroke="none"/>',
+  A4: '<rect x="6.4" y="5.6" width="7.2" height="8.8" rx="2.2"/><path d="M8.4 5.6 8.8 2.8M11.6 5.6 11.2 2.8"/><path d="M8.4 14.4 8.8 17.2M11.6 14.4 11.2 17.2"/>',
+  P1: '<rect x="4.2" y="5.6" width="11.6" height="8.8" rx="2.2"/><path d="M6.6 8h2.2M6.6 10.3h2.2M6.6 12.6h2.2"/><path d="M11.4 9.2h2.6"/>',
+  P2: '<rect x="4.6" y="6.4" width="10.8" height="7.2" rx="2"/><path d="M8 6.4V3.8M12 6.4V3.8"/><path d="M10 13.6v2.4"/>',
+  P3: '<rect x="3.4" y="6.6" width="13.2" height="8" rx="2"/><path d="M8 6.6V4.4h4v2.2"/><circle cx="6.8" cy="10.6" r=".9"/><path d="M10.2 9.6h4M10.2 11.8h2.6"/>',
+  P4: '<rect x="4.8" y="6.2" width="9.6" height="7.6" rx="1.6"/><path d="M14.4 8.6v2.8"/><path d="M7.4 8.4v3.2M10 8.4v3.2M12.6 8.4v3.2"/>',
+  P5: '<rect x="5.4" y="7" width="9.2" height="8" rx="2.4"/><circle cx="10" cy="11" r="2.6"/><path d="M8.8 9.8v1.6M11.2 9.8v1.6"/>',
+  I1: '<rect x="3.8" y="7.2" width="9" height="5.6" rx="2.4"/><path d="M12.8 10l3.4-2v4l-3.4-2z"/><path d="M6.4 7.2V4.6"/>',
+  I2: '<rect x="4.4" y="9.6" width="11.2" height="5.2" rx="1.6"/><path d="M7 9.6V5.4M13 9.6V5.4"/><circle cx="6.6" cy="12.2" r=".8"/><path d="M9.4 12.2h4.2"/>',
+  I3: '<circle cx="10" cy="10" r="1.9"/><path d="M8.6 8.6 5 6.6M11.4 8.6 15 6.6M8.6 11.4 5 13.4M11.4 11.4 15 13.4"/><ellipse cx="4" cy="6.2" rx="2" ry=".8"/><ellipse cx="16" cy="6.2" rx="2" ry=".8"/><ellipse cx="4" cy="13.8" rx="2" ry=".8"/><ellipse cx="16" cy="13.8" rx="2" ry=".8"/>',
+  I4: '<path d="M3.6 9.6 10 4.4l6.4 5.2"/><path d="M5.4 9.2v6h9.2v-6"/><circle cx="10" cy="12" r="1.5"/>',
+  S1: '<path d="M4.6 6.2v3.2a3 3 0 0 0 3 3h4.8a3 3 0 0 1 3 3.2"/><rect x="3.6" y="3.4" width="2" height="2.8" rx=".6"/><rect x="14.4" y="15.4" width="2" height="2.8" rx=".6"/>',
+  S2: '<rect x="7" y="3.8" width="6" height="11.6" rx="3"/><path d="M10 3.8v4.2"/>',
+  S3: '<rect x="4.6" y="6.8" width="10.8" height="7" rx="1.8"/><path d="M6.6 11h6.8"/><path d="M7.4 6.8V4.6h5.2v2.2"/>'
+};
+/* 末级 71 枚：形态层。母题沿用所属中类，只加一处一眼能分出来的差别——
+   尺寸（小/中/大）、无线与否（弧线/加斜杠）、形态（入耳/半入耳/开放式、轻薄/游戏/二合一） */
+const CAT_ICON_L3 = {
+  "M1.1": '<rect x="5.6" y="2.9" width="6.6" height="14.2" rx="1.8"/><path d="M14.2 15.4v-2M16.2 15.4v-3.4M18.2 15.4v-4.8"/>',
+  "M1.2": '<rect x="5.6" y="2.9" width="6.6" height="14.2" rx="1.8"/><path d="M14.4 15.4v-2M16.6 15.4v-3.6"/>',
+  "M1.3": '<rect x="5.6" y="2.9" width="6.6" height="14.2" rx="1.8"/><path d="M14.8 15.4v-2.6"/>',
+  "M1.4": '<rect x="5.8" y="3.4" width="6.6" height="13.2" rx="1.8"/><path d="M3.6 7.4v5.2M15.4 7.4v5.2"/>',
+  "M2.1": '<path d="M3.4 12.4A8.8 8.8 0 0 1 12.2 3.6"/><path d="M5.9 12.4A6.2 6.2 0 0 1 12.2 6.1"/><path d="M5.9 12.4 10.4 7.9"/><circle cx="11.3" cy="7" r="1.05"/><path d="M11.3 11.2v4.6M8 15.8h6.6"/>',
+  "M2.2": '<rect x="4.8" y="7.6" width="6" height="8.6" rx="1.7"/><path d="M9.8 7.6 11.6 3.8"/><path d="M13 6.8a3 3 0 0 1 0 3.6"/><path d="M15 5.4a5 5 0 0 1 0 6.4"/>',
+  "M2.3": '<rect x="5.4" y="7.6" width="6" height="8.6" rx="1.7"/><path d="M10.4 7.6 12.2 3.8"/><path d="M7.4 10.4h2M7.4 12.6h2"/>',
+  "C1.1": '<rect x="4.8" y="5.2" width="10.4" height="5.4" rx="1.1"/><path d="M3 13.6h14"/>',
+  "C1.2": '<rect x="4.8" y="4.4" width="10.4" height="6" rx="1.1"/><path d="M2.8 12.8h14.4"/><path d="M6.4 15.2h2M11.6 15.2h2"/>',
+  "C1.3": '<rect x="4.8" y="3.6" width="10.4" height="6.4" rx="1.2"/><path d="M3 13.8h14" stroke-dasharray="2.6 2"/>',
+  "C2.1": '<rect x="6.4" y="4.6" width="7.2" height="10.8" rx="1.5"/><path d="M9 13.9h2"/>',
+  "C2.2": '<rect x="5" y="4" width="10" height="12" rx="1.7"/><path d="M8.8 14.4h2.4"/>',
+  "C2.3": '<rect x="3.8" y="3.4" width="12.4" height="13.2" rx="1.9"/><path d="M8.6 14.9h2.8"/>',
+  "C3.1": '<rect x="3.4" y="3.8" width="13.2" height="8.4" rx="1.3"/><path d="M6.4 16.4 10 15l3.6 1.4"/>',
+  "C3.2": '<rect x="3.4" y="3.8" width="13.2" height="8.4" rx="1.3"/><path d="M10 12.2v2.6M6.8 15.6h6.4"/>',
+  "C3.3": '<rect x="4" y="4.2" width="12" height="8.4" rx="1.3"/><path d="M6.4 12.6 5.2 16M13.6 12.6 14.8 16"/>',
+  "C4.1": '<rect x="5.4" y="6.8" width="9.2" height="6" rx="1.6"/><circle cx="7.6" cy="9.8" r=".75"/><path d="M10.4 9.8h2.6"/>',
+  "C4.2": '<rect x="3.6" y="3.6" width="12.8" height="8.4" rx="1.3"/><path d="M7.8 15.4h4.4l.9 1.6H6.9z"/>',
+  "C4.3": '<rect x="4.2" y="6" width="11.6" height="8" rx="1.2"/><path d="M4.2 8.6H2.6M4.2 12H2.6M15.8 8.6h1.6M15.8 12h1.6"/><path d="M7.2 9.6h3.4"/>',
+  "A1.1": '<ellipse cx="8.5" cy="6.6" rx="2.7" ry="2.3" transform="rotate(-16 8.5 6.6)"/><path d="M9.6 8.7c.6 1.9.4 4-.4 5.9"/><circle cx="5.9" cy="8.1" r=".95"/>',
+  "A1.2": '<ellipse cx="8.5" cy="6.6" rx="2.7" ry="2.3" transform="rotate(-16 8.5 6.6)"/><path d="M9.6 8.7c.6 1.9.4 4-.4 5.9"/>',
+  "A1.3": '<ellipse cx="8.2" cy="6.6" rx="2.7" ry="2.3" transform="rotate(-16 8.2 6.6)"/><path d="M9.3 8.7c.6 1.9.4 4-.4 5.9"/><path d="M9.7 9.4c1.7 1.6 1.5 4.6-.5 6.1"/>',
+  "A1.4": '<ellipse cx="7.6" cy="6.6" rx="2.7" ry="2.3" transform="rotate(-16 7.6 6.6)"/><path d="M8.7 8.7c.6 1.9.4 4-.4 5.9"/><path d="M11.3 8a4.6 4.6 0 0 1 0 4.6M13.8 6.2a8.2 8.2 0 0 1 0 8.4"/>',
+  "A2.1": '<path d="M4.4 11.8v-2a5.6 5.6 0 0 1 11.2 0v2"/><rect x="2.6" y="10.8" width="3.4" height="6" rx="1.7"/><rect x="14" y="10.8" width="3.4" height="6" rx="1.7"/>',
+  "A2.2": '<path d="M4.4 11.8v-2a5.6 5.6 0 0 1 11.2 0v2"/><rect x="2.6" y="10.8" width="3.4" height="6" rx="1.7"/><rect x="14" y="10.8" width="3.4" height="6" rx="1.7"/><path d="M17.4 17.2c0 1.4-1.2 2-2.8 1.8"/>',
+  "A2.3": '<path d="M4.4 11.8v-2a5.6 5.6 0 0 1 11.2 0v2"/><rect x="2.6" y="10.8" width="3.4" height="6" rx="1.7"/><rect x="14" y="10.8" width="3.4" height="6" rx="1.7"/><path d="M5.8 16.8c0 1.8 1.4 2.6 3.2 2.4"/>',
+  "A3.1": '<rect x="6.2" y="5.8" width="7.6" height="8.4" rx="2.1"/><circle cx="10" cy="9.6" r="2"/>',
+  "A3.2": '<rect x="5.2" y="3.8" width="9.6" height="9" rx="2.3"/><circle cx="10" cy="8.2" r="1.8"/><path d="M4.2 15.6h11.6"/>',
+  "A3.3": '<rect x="5.6" y="5.8" width="8.8" height="8.8" rx="2.2"/><circle cx="10" cy="10.2" r="1.9"/><path d="M3.6 7.6v4.6M16.4 7.6v4.6"/>',
+  "A4.1": '<rect x="6" y="5.6" width="8" height="8.8" rx="2.6"/><path d="M14 8.6v2.6"/><path d="M8 5.6 8.4 3M12 5.6 11.6 3M8 14.4 8.4 17M12 14.4 11.6 17"/>',
+  "A4.2": '<rect x="3.8" y="7.6" width="12.4" height="4.8" rx="2.4"/><path d="M7.4 10h5.2"/>',
+  "A4.3": '<rect x="3.4" y="6.8" width="13.2" height="6.4" rx="3"/><circle cx="7.6" cy="10" r="1.4"/><circle cx="12.4" cy="10" r="1.4"/>',
+  "P1.1": '<rect x="3.6" y="6.4" width="7.2" height="6.4" rx="1.6"/><path d="M11.2 8.2v2.8"/><path d="M13.8 8.4a2.8 2.6 0 0 1 0 2.4"/><path d="M16 6.8a5.6 5 0 0 1 0 5.2"/><path d="M13.4 6 17 12.6"/>',
+  "P1.2": '<rect x="3.6" y="6.2" width="7.4" height="6.6" rx="1.6"/><path d="M11.8 8.2v2.6"/><path d="M14.4 7.4a4 4 0 0 1 0 4.2M16.6 6a6.6 6.6 0 0 1 0 7"/>',
+  "P1.3": '<rect x="3.4" y="4.6" width="9.4" height="10.8" rx="2"/><path d="M12.8 7.8v4.4"/><path d="M6 8h4.2M6 10.4h4.2M6 12.8h2.6"/>',
+  "P1.4": '<rect x="4.6" y="4.2" width="10.8" height="6.4" rx="1.8"/><path d="M7 7.4h6"/><path d="M7.4 12.8a4.8 4.8 0 0 1 5.2 0"/><path d="M5.6 15.2a8 8 0 0 1 8.8 0"/>',
+  "P2.1": '<rect x="4.4" y="6.6" width="11.2" height="7" rx="2"/><path d="M8.4 6.6V3.8M11.6 6.6V3.8"/><circle cx="7.4" cy="10.1" r=".8"/><circle cx="12.6" cy="10.1" r=".8"/>',
+  "P2.2": '<rect x="3.6" y="10.4" width="12.8" height="5.2" rx="1.8"/><path d="M10 8.8v1.6"/><path d="M7.6 6.6a3.6 3.6 0 0 1 4.8 0M5.8 4.8a6.4 6.4 0 0 1 8.4 0"/>',
+  "P2.3": '<rect x="3.6" y="11.4" width="12.8" height="4.6" rx="2"/><path d="M10 9v2.4"/><path d="M7.4 6.8c1.4-1.4 3.8-1.4 5.2 0"/><path d="M5.4 5c2.4-2.2 6.8-2.2 9.2 0"/>',
+  "P2.4": '<circle cx="9.2" cy="9.6" r="4.6"/><circle cx="9.2" cy="9.6" r="1.6"/><path d="M9.2 14.2v3.2"/><path d="M13.8 9.6h2.6"/>',
+  "P3.1": '<rect x="4.6" y="7.2" width="10.8" height="7.4" rx="2"/><path d="M8.2 7.2V4.8h3.6v2.4"/><circle cx="7.4" cy="10.9" r=".8"/><path d="M11.4 10.9h2.6"/>',
+  "P3.2": '<rect x="3.4" y="5.4" width="13.2" height="9.6" rx="2.2"/><path d="M7.6 5.4V3h4.8v2.4"/><circle cx="6.6" cy="9.6" r=".9"/><path d="M10.6 9.6h4M10.6 12.4h2.6"/>',
+  "P3.3": '<path d="M3.8 9.4 10 4.2l6.2 5.2"/><path d="M5.6 9v6h8.8V9"/><path d="M9 15V9.8h2V15"/>',
+  "P4.1": '<rect x="5.4" y="6.6" width="9.2" height="7" rx="1.8"/><path d="M14.6 8.8v2.6"/>',
+  "P4.2": '<rect x="3.6" y="6.6" width="12.8" height="7" rx="1.8"/><path d="M8 6.6v7M12 6.6v7"/>',
+  "P4.3": '<rect x="4.6" y="7" width="8.6" height="7.2" rx="1.8"/><path d="M6.2 7V5h2.4v2M9.2 7V5h2.4v2"/>',
+  "P5.1": '<rect x="6.4" y="4" width="7.2" height="6.4" rx="1.8"/><path d="M8.6 10.4v2.4M11.4 10.4v2.4"/><path d="M6.4 15.2h7.2"/>',
+  "P5.2": '<rect x="3.6" y="6.4" width="12.8" height="7.2" rx="1.8"/><path d="M6 10c1-2 2-2 3 0s2 2 3 0"/>',
+  "P5.3": '<rect x="7.4" y="3.2" width="5.6" height="8.6" rx="1.4"/><path d="M10.2 11.8v3.4"/><path d="M6.6 15.4h7.2"/>',
+  "I1.1": '<rect x="4.4" y="7.4" width="8" height="5" rx="2.2"/><path d="M12.4 9.9l3.2-1.8v3.6l-3.2-1.8z"/><path d="M6.8 7.4V5"/>',
+  "I1.2": '<path d="M3.6 9.4h12.8"/><path d="M5 9.4a5 5 0 0 1 10 0"/><circle cx="10" cy="12" r="2.2"/><path d="M10 3.4v3"/>',
+  "I1.3": '<rect x="6" y="3.6" width="8" height="13" rx="2.2"/><circle cx="10" cy="7.8" r="1.9"/><circle cx="10" cy="12.8" r=".9"/>',
+  "I2.1": '<rect x="4.4" y="9.6" width="11.2" height="5" rx="1.6"/><path d="M7 9.6V5.2M13 9.6V5.2"/><circle cx="6.6" cy="12.1" r=".8"/>',
+  "I2.2": '<rect x="3.4" y="8.6" width="6" height="6" rx="1.4"/><rect x="10.6" y="8.6" width="6" height="6" rx="1.4"/><path d="M6.4 8.6V5.4M13.6 8.6V5.4"/>',
+  "I2.3": '<rect x="4.6" y="10.4" width="10.8" height="5" rx="1.6"/><path d="M8.6 10.4V7.2"/><path d="M12 8.6a4.4 4.4 0 0 1 2.6 4.2"/>',
+  "I3.1": '<circle cx="10" cy="10" r="1.6"/><path d="M8.8 8.8 5.6 6.8M11.2 8.8 14.4 6.8M8.8 11.2 5.6 13.2M11.2 11.2 14.4 13.2"/><circle cx="4.8" cy="6.2" r="1.8"/><circle cx="15.2" cy="6.2" r="1.8"/><circle cx="4.8" cy="13.8" r="1.8"/><circle cx="15.2" cy="13.8" r="1.8"/>',
+  "I3.2": '<rect x="8.6" y="8.6" width="3.4" height="3.4" rx=".9"/><path d="M8.6 8.6 5.4 6.6M11.4 8.6 14.6 6.6M8.6 11.4 5.4 13.4M11.4 11.4 14.6 13.4"/><ellipse cx="4.4" cy="6" rx="2.2" ry=".9"/><ellipse cx="15.6" cy="6" rx="2.2" ry=".9"/><ellipse cx="4.4" cy="14" rx="2.2" ry=".9"/><ellipse cx="15.6" cy="14" rx="2.2" ry=".9"/>',
+  "I3.3": '<circle cx="10" cy="10" r="1.4"/><path d="M9 9 6.2 6.2M11 9 13.8 6.2M9 11 6.2 13.8M11 11 13.8 13.8"/><path d="M3.4 5.8a3.4 3.4 0 0 1 4.2 0M16.6 5.8a3.4 3.4 0 0 0-4.2 0M3.4 14.2a3.4 3.4 0 0 0 4.2 0M16.6 14.2a3.4 3.4 0 0 1-4.2 0"/>',
+  "I4.1": '<circle cx="10" cy="11.2" r="5.4"/><circle cx="10" cy="11.2" r="1.6"/><path d="M10 5.8v2"/>',
+  "I4.2": '<path d="M10 3.4a4.6 4.6 0 0 0-2.8 8.4v1.6h5.6v-1.6A4.6 4.6 0 0 0 10 3.4z"/><path d="M8.4 15.8h3.2"/>',
+  "I4.3": '<rect x="4.4" y="5.6" width="11.2" height="9.6" rx="2.2"/><circle cx="8.2" cy="9.4" r=".85"/><circle cx="11.8" cy="9.4" r=".85"/><path d="M8.4 12.8h3.2"/>',
+  "I4.4": '<rect x="5" y="8.6" width="10" height="7.4" rx="2"/><path d="M7.6 8.6V6.8a2.4 2.4 0 0 1 4.8 0v1.8"/><path d="M10 11.6v1.8"/>',
+  "S1.1": '<path d="M4.2 6.4v3a3 3 0 0 0 3 3h3.6a3 3 0 0 1 3 3v1.2"/><rect x="3.2" y="3.4" width="2" height="3" rx=".6"/><rect x="13.4" y="16.2" width="2" height="3" rx=".6"/>',
+  "S1.2": '<rect x="5" y="7.4" width="10" height="4.4" rx="1.4"/><path d="M7 11.8v2.6M10 11.8v2.2M13 11.8v2.6"/><path d="M8.6 7.4V4.6"/>',
+  "S1.3": '<rect x="3.8" y="8.6" width="5.2" height="5.2" rx="1.3"/><rect x="11" y="6" width="5.2" height="5.2" rx="1.3"/><path d="M9 11.2h2"/>',
+  "S2.1": '<rect x="3" y="7.4" width="14" height="7" rx="1.6"/><path d="M5.6 9.8h1.6M9 9.8h1.6M12.4 9.8h1.6M6.4 12.4h7.2"/>',
+  "S2.2": '<rect x="7" y="3.8" width="6" height="11.8" rx="3"/><path d="M10 3.8v4"/>',
+  "S2.3": '<rect x="5.6" y="3.6" width="8.8" height="12.4" rx="2"/><path d="M9 14.2 13.4 17.6"/><path d="M5.6 12.6h8.8"/>',
+  "S3.1": '<rect x="4.6" y="7.4" width="10.8" height="6.4" rx="1.6"/><path d="M7 7.4V5h6v2.4"/><path d="M6.4 11.6h6.8"/>',
+  "S3.2": '<rect x="4" y="6.6" width="12" height="6.6" rx="1.6"/><circle cx="7.4" cy="9.9" r="2"/><path d="M11 8.6h3.2"/>',
+  "S3.3": '<circle cx="8.4" cy="10.6" r="4.4"/><circle cx="8.4" cy="10.6" r="1.4"/><path d="M12.6 8.6h4.2v4h-4.2"/>'
+};
 function catIcon(id) {
-  var p = CAT_ICON[id];
+  var p = CAT_ICON[id] || CAT_ICON_L2[id] || CAT_ICON_L3[id];
+  /* 万一哪条末级还没画，退回所属中类的母题，宁可图标重一点也不要留一个空方片 */
+  if (!p && String(id).indexOf(".") > 0) p = CAT_ICON_L2[String(id).split(".")[0]];
   if (!p) return "";
   return '<svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.3" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + "</svg>";
@@ -3282,10 +3384,16 @@ function renderEnterprise() {
         '<div class="ci-d">' + esc(noteL1[n.id] || "") + "</div></div>";
     }).join("");
     $("#catN2").textContent = cur2.length + " 个";
+    /* 中类行的 HS 编码只留第一码 + 余下条数：这一列只有 220px，整串「8525.60 / 8517.62」
+       会把中类名挤成省略号；完整编码在末级行与下方已选行里都有 */
+    const htsShort = (v) => {
+      const cs = String(v || "待核").split("/").map((s) => s.trim()).filter(Boolean);
+      return cs[0] + (cs.length > 1 ? " +" + (cs.length - 1) : "");
+    };
     $("#catL2").innerHTML = cur2.length ? cur2.map((n) => {
       const n3 = l3under(n.id).length;
-      return '<div class="cat-i' + (n.id === E.l2 ? " on" : "") + '" data-l2="' + n.id + '">' +
-        '<div class="ci-t"><b>' + esc(nmOf(n)) + "</b><u>" + n.id + " · " + gl("HS 编码", "HTS " + (n.hts_us || "待核")) + "</u></div>" +
+      return '<div class="cat-i l2i' + (n.id === E.l2 ? " on" : "") + '" data-l2="' + n.id + '">' +
+        '<div class="ci-t"><div class="ci-n"><span class="ci-ic">' + catIcon(n.id) + '</span><b>' + esc(nmOf(n)) + "</b></div><u>" + n.id + " · " + gl("HS 编码", "HTS " + htsShort(n.hts_us)) + "</u></div>" +
         '<div class="ci-d">' + n3 + " 个末级形态 · 常见认证 " + certHTML(n.certs) +
         " · 绑定 " + ((n.rules || []).length) + ' 条规则</div></div>';
     }).join("") : '<div class="empty">该大类暂无中类</div>';
@@ -3294,7 +3402,7 @@ function renderEnterprise() {
       const nr = (n.rules || []).length;
       const hitN = (S.byName[E.markets[0]] || {}).hits ? (S.byName[E.markets[0]].hits.filter((h) => (n.rules || []).indexOf(h.rule) >= 0)).length : 0;
       return '<div class="cat-i cat-l3i' + (n.id === E.pick ? " on" : "") + '" data-l3="' + n.id + '">' +
-        '<div class="ci-t"><b>' + esc(nmOf(n)) + "</b><u>" + (hitN ? "关联 " + hitN + " / " + nr + " 条" : nr + " 条规则") + "</u></div>" +
+        '<div class="ci-t"><div class="ci-n"><span class="ci-ic">' + catIcon(n.id) + '</span><b>' + esc(nmOf(n)) + "</b></div><u>" + (hitN ? "关联 " + hitN + " / " + nr + " 条" : nr + " 条规则") + "</u></div>" +
         '<div class="ci-d">' + gl("HS 编码", "HTS " + (n.hts_us || "待核")) + " · 常见认证 " + certHTML(n.certs) +
         "</div></div>";
     }).join("") : '<div class="empty">该中类暂无末级形态</div>';

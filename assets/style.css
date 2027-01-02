@@ -3584,6 +3584,10 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .10), 0 6px 12px -12px rgba(0, 0, 0, .9);
   transition: color .18s ease, border-color .18s ease, background-image .18s ease, box-shadow .18s ease; }
 #v-enterprise .cat3 .ci-ic svg { display: block; }
+/* 中类 / 末级也挂图标：方片随层递进收一档（21 / 20 / 19），一眼看出三级关系 */
+#v-enterprise .cat3 .cat-i.l2i .ci-ic { width: 20px; height: 20px; border-radius: 6.5px; }
+#v-enterprise .cat3 .cat-i.cat-l3i .ci-ic { width: 19px; height: 19px; border-radius: 6px; }
+#v-enterprise .cat3 .cat-i.cat-l3i .ci-n { gap: 5px; }
 #v-enterprise .cat3 .cat-i:hover .ci-ic { color: #D7F7EE; border-color: rgba(255, 255, 255, .16); }
 #v-enterprise .cat3 .cat-i.on .ci-ic { color: #7CFDE6; border-color: rgba(124, 253, 230, .40);
   background-image: linear-gradient(158deg, rgba(124, 253, 230, .20), rgba(124, 253, 230, .04));
@@ -5313,6 +5317,11 @@ html, body { background-attachment: scroll; }
     overflow-wrap: anywhere; text-overflow: clip; line-height: 1.3; }
   #v-enterprise .cat3 .ci-n b { white-space: normal; overflow: visible; text-overflow: clip;
     overflow-wrap: anywhere; line-height: 1.35; }
+  /* ①-b 中类、末级也挂上图标之后，窄屏这一格只有 100px 出头：方片收到 17px、图标 12px，
+     名称能用的宽度基本回到加图标之前的水平，不再被挤成一字一行 */
+  #v-enterprise .cat3 .ci-ic { width: 17px; height: 17px; border-radius: 5.5px; }
+  #v-enterprise .cat3 .ci-ic svg { width: 12px; height: 12px; }
+  #v-enterprise .cat3 .ci-n { gap: 4px; }
 
   /* 二、时间页：按日快照与分维走势不再各占半屏 */
   #v-time .tm-grid-b { grid-template-columns: minmax(0, 1fr); }
