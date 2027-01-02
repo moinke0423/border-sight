@@ -29,8 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
+      # 队列里的 run 会按「派发时的 SHA」检出，前面那趟的提交就丢了；
+      # 显式检 ref: main，保证本趟读到的是当下远端最新数据（2027-01-02 修复）。
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -78,9 +81,17 @@ jobs:
             if git push; then echo "推送成功（第 $i 次）"; exit 0; fi
             echo "推送被拒，先对齐远端再试（第 $i 次）"
             if git fetch origin main && git rebase origin/main; then sleep 3; continue; fi
-            # 走到这里说明 rebase 没法继续（多半是 daily-update 同时在写 snapshot.json）。
-            # 放弃本次提交不等于失败：下一趟会重算。只有「远端也没有今天的快照」才算真没落地。
-            echo "::warning::与远端另一趟运行冲突，放弃本次提交"
+            # 冲突只可能落在 data/*.json（两边都在写同一批管道产物）。本趟是更晚跑的一趟，
+            # 数据以本趟为准：rebase 里 --theirs 就是本趟提交，逐个取出、继续 rebase 再推一次。
+            if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+              echo "冲突文件：$(git diff --name-only --diff-filter=U | tr '\n' ' ')"
+              for f in $(git diff --name-only --diff-filter=U); do
+                git checkout --theirs -- "$f" 2>/dev/null || true
+                git add -- "$f"
+              done
+              if git -c core.editor=true rebase --continue; then sleep 2; continue; fi
+            fi
+            echo "::warning::与远端另一趟运行冲突且无法自动合并，放弃本次提交"
             git rebase --abort 2>/dev/null || true
             snap=$(remote_snap || echo "")
             echo "远端快照 ${snap:-读不到}，今天（北京）$today"
