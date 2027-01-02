@@ -1,5 +1,5 @@
 {
- "probed_at": "2027-01-02T07:14:20+0000",
+ "probed_at": "2027-01-02T07:29:19+0000",
  "map": {
   "https://www.federalregister.gov/documents/2026/07/28/2026-15181/": {
    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-28/pdf/2026-15181.pdf",
@@ -1716,13 +1716,19 @@
    "kind": "search",
    "why": "站点境内不可达或 403，改检索该条文号/标题",
    "dom": "gra.gov.gh"
+  },
+  "https://www.brela.go.tz/": {
+   "url": "https://cn.bing.com/search?q=%E5%95%86%E6%A0%87%E6%B3%95",
+   "kind": "search",
+   "why": "站点境内不可达或 403，改检索该条文号/标题",
+   "dom": "www.brela.go.tz"
   }
  },
  "stats": {
   "total_urls": 663,
-  "bad": 286,
+  "bad": 287,
   "eping": 1,
-  "other": 285,
+  "other": 286,
   "official": 0
  },
  "note": "只在原文确实打不开时替换为站内检索/官方检索入口，可打开的一律保留原文直链"
