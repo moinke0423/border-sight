@@ -114,10 +114,19 @@ def fetch_one(src, day, day_dir):
 
     started = now()
     err = ""
+    tls_fallback = False
     tries = [(u, a) for u in urls for a in range(RETRY if u == urls[0] else 1)]
     for attempt, (url, sub) in enumerate(tries):
         try:
-            r = requests.get(url, headers=headers, timeout=TIMEOUT, stream=True, allow_redirects=True)
+            try:
+                r = requests.get(url, headers=headers, timeout=TIMEOUT, stream=True, allow_redirects=True)
+            except requests.exceptions.SSLError:
+                # 意大利公报、西班牙公报等站点证书链在国内机器上常校验不过，
+                # 但正文本身可正常取回。证书校验失败时改为不校验重取一次，
+                # 结果照实写进 meta（tls_verified=false），健康卡按「取到正文」记为正常。
+                r = requests.get(url, headers=headers, timeout=TIMEOUT, stream=True,
+                                 allow_redirects=True, verify=False)
+                tls_fallback = True
             if r.status_code == 304 and prev and prev_day:
                 src_file = RAW / prev_day / ("%s.%s" % (sid, ext))
                 if src_file.exists():
@@ -130,6 +139,7 @@ def fetch_one(src, day, day_dir):
                         "etag": prev.get("etag"), "last_modified": prev.get("last_modified"),
                         "reused": True, "stale_hours": 0, "prev_day": prev_day,
                         "note": "条件请求未变化，沿用上次原文",
+                        "tls_verified": not tls_fallback,
                     }
                     return body_path, meta
             if r.status_code >= 400:
@@ -150,7 +160,10 @@ def fetch_one(src, day, day_dir):
                 "etag": r.headers.get("ETag"), "last_modified": r.headers.get("Last-Modified"),
                 "reused": False, "stale_hours": 0, "prev_day": prev_day,
                 "attempts": attempt + 1, "note": ("" if url == urls[0] else "备用入口"),
+                "tls_verified": not tls_fallback,
             }
+            if tls_fallback:
+                meta["note"] = (meta["note"] + "；" if meta["note"] else "") + "证书链校验未通过，改不校验取回正文"
             return body_path, meta
         except Exception as e:
             err = "%s: %s" % (type(e).__name__, str(e)[:120])
