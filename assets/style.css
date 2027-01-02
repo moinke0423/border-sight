@@ -5464,3 +5464,26 @@ html, body { background-attachment: scroll; }
      这里把整页的横向拖动关掉；需要左右看的宽表各自在卡内滚动，不受影响。 */
   .views { overflow-x: hidden; }
 }
+
+/* ═══════════ v5.237 首页首卡：191 回中 + A/B 层写清含义 + KPI 条再收薄 ═══════════ */
+/* 1) 只把「191 国」这一行居中；卡头与下面两层说明仍与后三张卡同一条左基线。
+      v5.221 曾把整张卡改成左对齐，数字被挤在最左边，与右边三张卡的大数字不在一个视觉重心上。 */
+.kpis > .kpi.k1 .kpi-num { justify-content: center; }
+.kpis > .kpi.k1 .kpi-d { text-align: left; margin-top: 4px; }
+/* 两个层级各占一行：A 层是本国官方公报＋法规库口径，B 层是国际指标口径，分开写清，
+   不再用「A 层 81 · B 层 110」这种只有内部人看得懂的缩写。 */
+.k1-d span { display: block; font-size: 9.2px; line-height: 1.5; letter-spacing: .15px; color: #8FA9B4; }
+.k1-d span + span { margin-top: 1px; }
+.k1-d span i { font-style: normal; font-weight: 700; letter-spacing: .3px; margin-right: 4px; }
+.k1-d span:nth-child(1) i { color: #6FF3D2; }
+.k1-d span:nth-child(2) i { color: #8FC6FF; }
+
+/* 2) KPI 条收薄：内容与底部光带之间原本摊着 15px 空带（行高被右侧曲线卡撑起来），
+      把上下内距与曲线高度各收几个像素，收出来的高度全部让给下面地图卡（它是 flex:1 1 auto）。 */
+@media (min-width: 1181px) {
+  .kpis { grid-template-columns: 1.02fr 1fr 1fr 1fr 1.5fr; }
+  .kpis > .kpi { padding-top: 6px; padding-bottom: 8px; }
+  .kpi-bar { bottom: 6px; }
+  .kt-curve { flex: 0 0 34px; height: 34px; }
+  .kt-foot { margin-top: 2px; }
+}

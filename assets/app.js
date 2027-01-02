@@ -1421,7 +1421,10 @@ function renderOverview() {
       '<div class="card kpi k1"><div class="kpi-lab">覆盖国家 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + idx.n_total + '</b><i class="u">国</i></div>' +
-          '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div></div></div>' +
+          '<div class="kpi-d k1-d" title="覆盖分层：A 层＝本国已建成官方公报抓取通道与本地法规库的法域，六维风险由法条与通报直接计算；B 层＝尚未建本国通道的法域，六维由 TRAINS 关税、LPI 物流绩效、WGI 治理等国际公开指标与最小法规包推算">' +
+            '<span><i>A 层 ' + nA + ' 国</i>本国公报＋法规库，六维直算</span>' +
+            '<span><i>B 层 ' + nB + ' 国</i>无本国通道，靠国际指标推算</span>' +
+          '</div></div></div>' +
         bar("#1F8F6E", "#8CF3DC", "#3FD9B0") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + rulesCount() + ' 条</span>' +
@@ -5218,6 +5221,8 @@ function renderMethodData() {
   const hItems = (S.health && S.health.items) || [];
   const okN = hItems.filter((x) => x.ok || x.stale_hours != null).length;
   const nCty = (S.snap.countries || []).length;
+  /* 分层数按当日快照现算，不写死 81 / 110：口径变了这里会跟着变 */
+  const nTyA = (S.snap.countries || []).filter((c) => c.tier === "A").length;
   const cov = S.cov || {};
   const ct = cov.totals || {};
   const evN = Object.keys(S.measures || {}).reduce((a, k) => a + (S.measures[k].n || 0), 0);
@@ -5365,7 +5370,7 @@ function renderMethodData() {
         [okN + "/" + hItems.length, gl("源健康", "自动源正常"), "逐条核对 HTTP"],
         [(ct.eping_members || 0), "成员可查通报", gl("TBT / SPS 通报", "TBT / SPS 逐日")],
         [(ct.eping_new_30d != null ? ct.eping_new_30d : (ct.eping_new_7d || 0)), "近 30 日新通报", "已入证据或计分"],
-        [nCty, "覆盖国家或地区", "A 层 81 · B 层 110"]
+        [nCty, "覆盖国家或地区", "A 层 " + nTyA + " 国 本国公报直算 · B 层 " + (nCty - nTyA) + " 国 指标推算"]
       ].map((x) => '<div class="md2-k4-i"><b>' + x[0] + '</b><span>' + x[1] + '</span><u>' + x[2] + '</u></div>').join("") +
       '</div>' +
       '<div class="card" style="margin-top:11px"><div class="card-h"><b>自动管道源</b><span>PIPELINE SOURCES</span><span class="sp"></span>' +
