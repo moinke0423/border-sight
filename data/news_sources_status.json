@@ -1,5 +1,5 @@
 {
- "checked_at": "2027-01-02T05:29:38+0800",
+ "checked_at": "2027-01-02T09:42:08+0800",
  "window_days": 21,
  "sources": [
   {
@@ -153,16 +153,16 @@
    "mode": "index",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7faee9f566f0>, 'Connection to pravo.by timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='pravo.by', port=443): Max retries exceeded with url: /feed (Caused by ConnectTimeoutError(<HTTPSConnection(host='pravo.by', port=443) at 0x7f1955333b00>, 'Connection to pravo.by timed out. (connect timeout=30)'))"
   },
   {
    "jur": "ZAF",
    "org": "南非政府",
-   "url": "https://gov.za/rss.xml",
+   "url": "https://www.gov.za/rss.xml",
    "mode": "score",
-   "n": 0,
-   "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='gov.za', port=443): Max retries exceeded with url: /rss.xml (Caused by ConnectTimeoutError(<HTTPSConnection(host='gov.za', port=443) at 0x7faee9f55ee0>, 'Connection to gov.za timed out. (connect timeout=30)'))"
+   "n": 10,
+   "n_window": 10,
+   "err": ""
   },
   {
    "jur": "NAM",
@@ -171,7 +171,7 @@
    "mode": "score",
    "n": 0,
    "n_window": 0,
-   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.parliament.na', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parliament.na', port=443) at 0x7faee9f56ff0>, 'Connection to www.parliament.na timed out. (connect timeout=30)'))"
+   "err": "ConnectTimeout: HTTPSConnectionPool(host='www.parliament.na', port=443): Max retries exceeded with url: /rss (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.parliament.na', port=443) at 0x7f195564a330>, 'Connection to www.parliament.na timed out. (connect timeout=30)'))"
   },
   {
    "jur": "ARM",
@@ -233,7 +233,7 @@
    "url": "https://www.centralbank.ie/news/article",
    "mode": "score",
    "n": 20,
-   "n_window": 7,
+   "n_window": 4,
    "err": ""
   },
   {
@@ -242,7 +242,7 @@
    "url": "https://www.meti.go.jp/english/press/index.html",
    "mode": "score",
    "n": 80,
-   "n_window": 17,
+   "n_window": 15,
    "err": ""
   },
   {
@@ -287,7 +287,7 @@
    "url": "https://www.meti.gov.sg/newsroom/",
    "mode": "score",
    "n": 10,
-   "n_window": 6,
+   "n_window": 5,
    "err": ""
   },
   {
@@ -341,7 +341,7 @@
    "url": "https://legislation.mt/RSS/",
    "mode": "score",
    "n": 48,
-   "n_window": 22,
+   "n_window": 15,
    "err": ""
   },
   {
@@ -421,8 +421,8 @@
    "org": "拉脱维亚立法数据库 likumi.lv 法规 RSS",
    "url": "https://likumi.lv/rss/sst.xml",
    "mode": "index",
-   "n": 80,
-   "n_window": 40,
+   "n": 1,
+   "n_window": 1,
    "err": ""
   },
   {
@@ -450,6 +450,24 @@
    "mode": "score",
    "n": 10,
    "n_window": 10,
+   "err": ""
+  },
+  {
+   "jur": "HKG",
+   "org": "香港特区政府新闻公报（政府新闻网 RSS）",
+   "url": "https://www.info.gov.hk/gia/rss/general_zh.xml",
+   "mode": "index",
+   "n": 80,
+   "n_window": 80,
+   "err": ""
+  },
+  {
+   "jur": "GBR",
+   "org": "英国产品安全与标准办公室 OPSS 公告",
+   "url": "https://www.gov.uk/government/organisations/office-for-product-safety-and-standards.atom",
+   "mode": "score",
+   "n": 20,
+   "n_window": 14,
    "err": ""
   }
  ]
