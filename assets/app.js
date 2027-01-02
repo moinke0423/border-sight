@@ -793,9 +793,13 @@ function sparkline(values, color) {
 function curveSVG(vals, color) {
   const w = 520, h = 120, pad = 10;
   const min = Math.min(...vals), max = Math.max(...vals);
-  const span = max - min || 1;
+  /* 值域上下留 18% 余量：某几天指数没变化时，水平段不会紧贴底边被误当成「这一天空缺」，
+     末端的抬升也留得出高度，一眼看得出曲线是平的还是涨的。 */
+  const margin = (max - min) * 0.18 || 0.5;
+  const lo = min - margin, hi = max + margin;
+  const span = hi - lo || 1;
   const X = (i) => pad + (i * (w - pad * 2)) / (vals.length - 1);
-  const Y = (v) => h - pad - ((v - min) / span) * (h - pad * 2);
+  const Y = (v) => h - pad - ((v - lo) / span) * (h - pad * 2);
   const d = vals.map((v, i) => (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1)).join("");
   const area = d + "L" + X(vals.length - 1).toFixed(1) + " " + h + "L" + pad + " " + h + "Z";
   const id = "cv" + Math.random().toString(36).slice(2, 7);
@@ -806,6 +810,11 @@ function curveSVG(vals, color) {
       '" y2="' + y.toFixed(1) + '" stroke="#7CFDE6" stroke-opacity=".07" stroke-width=".6"/>';
   }
   const last = vals[vals.length - 1];
+  /* 每个快照点都点一个小圆：几天数值没变化时，横线上看得见「点还在，只是没涨」，
+     不会被读成一整段缺失或一条画错的直线。 */
+  const dots = vals.map((v, i) => (i === vals.length - 1 ? "" :
+    '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="1.5" fill="' + color +
+    '" fill-opacity=".75"/>')).join("");
   return '<svg class="curve-svg" viewBox="0 0 ' + w + " " + h + '" preserveAspectRatio="none">' +
     '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
     '<stop offset="0" stop-color="' + color + '" stop-opacity=".26"/>' +
@@ -813,6 +822,7 @@ function curveSVG(vals, color) {
     grid +
     '<path d="' + area + '" fill="url(#' + id + ')"/>' +
     '<path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+    dots +
     '<circle cx="' + X(vals.length - 1).toFixed(1) + '" cy="' + Y(last).toFixed(1) + '" r="2.6" fill="' + color + '"/>' +
     "</svg>";
 }
@@ -1370,12 +1380,10 @@ function renderOverview() {
 
   const html =
     '<div class="kpis">' +
-      '<div class="card kpi"><div class="kpi-lab">覆盖国家 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span>' +
-        '<span class="sp"></span>' + dlPlus("coverage") + '</div>' +
+      '<div class="card kpi k1"><div class="kpi-lab">覆盖国家 <span class="badge">' + (S.snap.meta.rule_version ? "v" + esc(S.snap.meta.rule_version) : "") + '</span></div>' +
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + idx.n_total + '</b><i class="u">国</i></div>' +
-          '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div></div>' +
-          '<div class="kpi-side">' + sparkline(hasSeries("coverage") ? ser("coverage") : [idx.n_total, idx.n_total], "#3FD9B0") + '</div></div>' +
+          '<div class="kpi-d">A 层 ' + nA + ' · B 层 ' + nB + '</div></div></div>' +
         bar("#1F8F6E", "#8CF3DC", "#3FD9B0") + '</div>' +
 
       '<div class="card kpi"><div class="kpi-lab">规则命中 <span class="badge b2">' + rulesCount() + ' 条</span>' +
@@ -1420,9 +1428,15 @@ function renderOverview() {
           "较 " + baseP.date.slice(5).replace("-", ".") : "") + '</span></div>' +
         '<div class="kt-curve">' + curveSVG(hasSeries("global") ? ser("global") : [idx.global, idx.global],
           "#3FD9B0") + '</div>' +
-        '<div class="kt-foot"><span>' + (H.length ? H[0].date.slice(5).replace("-", ".") : "") + '</span><span>' +
-          (H.length > 2 ? H[1].date.slice(5).replace("-", ".") : "") + '</span><span>' +
-          (H.length ? nowP.date.slice(5).replace("-", ".") : "") + '</span></div>' +
+        /* 横轴逐点标日：每个数据点都有一条日期标签，按与曲线同一个横坐标换算摆放，
+           中间几天不会再「消失」造成「从 29 号直接跳到 2 号」的错觉。 */
+        '<div class="kt-foot">' + H.map(function (p, i) {
+          const n = H.length;
+          const pc = n > 1 ? (10 + (i * 500) / (n - 1)) / 520 * 100 : 50;
+          const tf = i === 0 ? "translateX(0)" : (i === n - 1 ? "translateX(-100%)" : "translateX(-50%)");
+          return '<span style="left:' + pc.toFixed(2) + '%;transform:' + tf + '">' +
+            p.date.slice(5).replace("-", ".") + '</span>';
+        }).join("") + '</div>' +
       "</div>" +
     "</div>" +
 

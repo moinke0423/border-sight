@@ -553,7 +553,8 @@ body { display: flex; flex-direction: column; }
 
 
 /* ── 数字卡 ── */
-.kpis { display: grid; grid-template-columns: repeat(4, 1fr) 1.22fr; gap: 11px; margin-bottom: 11px; grid-auto-rows: minmax(90px, auto); }
+/* 第 1 卡（覆盖国家）每周不变、没有趋势，做窄；省出的宽度全部给最右侧的综合风险曲线 */
+.kpis { display: grid; grid-template-columns: .74fr 1fr 1fr 1fr 1.78fr; gap: 11px; margin-bottom: 11px; grid-auto-rows: minmax(90px, auto); }
 
 .kpis > .kpi:nth-child(1) { --tint: 0, 255, 163; --tint2: 0, 143, 122; --ti: .30;
   --ea: rgba(0, 255, 163, .50); --eb: rgba(0, 143, 122, .30); --eg: rgba(0, 255, 163, .14); }
@@ -566,7 +567,7 @@ body { display: flex; flex-direction: column; }
 
 /* KPI 行右侧的 30 日曲线：不套卡片，直接浮在背景上 */
 .kpi-trend {
-  display: flex; flex-direction: column;
+  display: flex; flex-direction: column; justify-content: center;
   padding: 4px 2px 1px 10px;
   min-width: 0;
 }
@@ -578,9 +579,12 @@ body { display: flex; flex-direction: column; }
 }
 .kt-v i { font-style: normal; font-size: 11px; color: var(--cy); letter-spacing: .3px; }
 .kt-v span { font-size: 11px; color: #587874; margin-left: 2px; }
-.kt-curve { flex: 0 0 30px; height: 30px; margin-top: 2px; display: flex; }
-.kt-curve svg { display: block; width: 100%; height: 30px; overflow: visible; }
-.kt-foot { display: flex; justify-content: space-between; font-size: 8.5px; color: #4F6E6A; margin-top: 2px; }
+/* 曲线卡拿到更多宽度后，曲线也跟着抬高：原来只有 30px，起伏被压成一条细线 */
+.kt-curve { flex: 0 0 58px; height: 58px; margin-top: 2px; display: flex; }
+.kt-curve svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* 横轴逐点标日：标签按曲线横坐标绝对定位，中间几天不再被挤掉 */
+.kt-foot { position: relative; height: 11px; font-size: 8.5px; color: #4F6E6A; margin-top: 3px; }
+.kt-foot span { position: absolute; top: 0; white-space: nowrap; letter-spacing: .2px; }
 
 /* 右侧卡：最近生效时间线铺满整列 */
 .ov-side { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
@@ -696,6 +700,17 @@ body { display: flex; flex-direction: column; }
   transform: translateY(-2px);
 }
 .kpi-d { font-size: 10.5px; color: var(--mute); letter-spacing: .35px; margin-top: 3px; }
+
+/* 第 1 卡被压窄后改成居中竖向构图：卡头、191 与「国」、A/B 层说明逐行居中对齐，
+   右侧不再挂迷你折线（覆盖国家每周恒定，趋势无信息量） */
+.kpis > .kpi.k1 { align-items: center; text-align: center; padding-left: 12px; padding-right: 12px; }
+.kpis > .kpi.k1 .kpi-lab { justify-content: center; width: 100%; }
+/* 卡头留在原位与其他三张对齐，191 与「国」在其余高度里垂直居中，说明行紧随其下 */
+.kpis > .kpi.k1 .kpi-top { flex: 1 1 auto; align-items: center; justify-content: center; }
+.kpis > .kpi.k1 .kpi-top > div { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.kpis > .kpi.k1 .kpi-num { justify-content: center; margin-top: 0; }
+.kpis > .kpi.k1 .kpi-d { text-align: center; letter-spacing: .2px; }
+.kpis > .kpi.k1 .kpi-d br { display: none; }
 
 .kpi-bar {
   position: absolute;
@@ -1584,8 +1599,8 @@ body { display: flex; flex-direction: column; }
 @keyframes sk { 0% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
 
 @media (max-width: 1180px) {
-  .kpis { grid-template-columns: repeat(4, 1fr); }
-  .kpi:last-child { grid-column: 1 / -1; }
+  .kpis { grid-template-columns: .86fr 1fr 1fr 1fr; }
+  .kpis > .kpi-trend { grid-column: 1 / -1; }
 }
 
 @media (max-width: 900px) {
@@ -1616,7 +1631,7 @@ body { display: flex; flex-direction: column; }
   .kpi-num b { font-size: 25px; }
   .kpi-d { font-size: 9px; letter-spacing: .2px; }
   .kpi-delta { font-size: 9.5px; }
-  .kpis { grid-template-columns: repeat(4, 1fr) 1.08fr; gap: 9px; }
+  .kpis { grid-template-columns: .8fr 1fr 1fr 1fr 1.6fr; gap: 9px; }
   .kpi-bar { left: 12px; right: 12px; }
   .legend { font-size: 10px; gap: 8px 11px; }
   .ov-grid { grid-template-columns: 1fr 358px; gap: 9px; }
