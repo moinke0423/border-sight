@@ -29,7 +29,17 @@ sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 
 DIMS = ["D1", "D2", "D3", "D4", "D5", "D6"]
 GLOBAL_DIMS = {"D1", "D2", "D3", "D4"}
+# 单条体系性事件向「其余全部关境」外溢的比例：一条 7 分的禁令新闻，别国沾 2.1 分。
 GLOBAL_SPILL = 0.3
+# 外溢总额单独封顶（关键）。原先只有「单国单维 30 天累计 ±14」一道封顶，
+# 按事件逐条累加、没有第二道闸：131 条事件在 45 天窗口里把 D1 累计到 58 分、
+# D4 56 分、D2 46 分，于是 180 个关境在 D1/D2/D4 全部顶到 +14.0、D3 统一 +4.8，
+# 其中 137 个国家一条涉己新闻都没有，却和新闻主角拿一样的新闻分——新闻层
+# 因此退化成「全球统一加 5.8 分综合分」，既高估又完全失去区分度（2027-01-03 排查）。
+# 现在把「涉己事件」与「他国事件外溢」分账累计：涉己仍按 ±14 封顶，
+# 外溢合计另按 ±2.0 封顶，约等于一条最重新闻外溢量的上限，
+# 间接波及照旧体现，但不会盖过本国自有事件。
+GLOBAL_SPILL_CAP = 2.0
 DEFAULT_W = {"D1": 0.18, "D2": 0.14, "D3": 0.24, "D4": 0.1, "D5": 0.16, "D6": 0.18}
 
 
@@ -87,13 +97,18 @@ def deltas_replay(events, day, opts=None, names=None):
 
     不用 first_seen（入库首见日）：回填的旧稿会把几十条历史事件全压到入库当天，
     那一天凭空跳一格、其余天全平。风险指数讲的是"那一天的风险"，按事件发生日算。
+
+    涉己分与他国外溢分账累计后再合并：涉己按 clamp_dim_country_30d 封顶，
+    外溢按 GLOBAL_SPILL_CAP 单独封顶（见文件头常量注释）。
     """
     if opts is None or names is None:
         o, _w, n = _cfg()
         opts = opts or o
         names = names or n
     cap = float(opts.get("clamp_dim_country_30d") or 12.0)
-    acc = {}
+    sp_ratio = float(opts.get("spill_ratio") or GLOBAL_SPILL)
+    sp_cap = float(opts.get("clamp_spill_30d") or GLOBAL_SPILL_CAP)
+    own, spill = {}, {}
     for e in events:
         if not e.get("verified"):
             continue
@@ -106,27 +121,25 @@ def deltas_replay(events, day, opts=None, names=None):
         base = float(e.get("points") or 0.0) * dec
         dim = e.get("dim")
         codes = e.get("countries") or []
-        per = {}
         for code in codes:
             cn = names.get(code)
             if not cn:
                 continue
-            per.setdefault(cn, {}).setdefault(dim, 0.0)
-            per[cn][dim] += base
+            own.setdefault(cn, {}).setdefault(dim, 0.0)
+            own[cn][dim] += base
         if dim in GLOBAL_DIMS:
-            sp = base * GLOBAL_SPILL
+            sp = base * sp_ratio
             for code, cn in names.items():
                 if code in codes:
                     continue
-                per.setdefault(cn, {}).setdefault(dim, 0.0)
-                per[cn][dim] += sp
-        for cn, dd in per.items():
-            for k, v in dd.items():
-                acc.setdefault(cn, {}).setdefault(k, 0.0)
-                acc[cn][k] += v
-    for cn in acc:
-        for k in acc[cn]:
-            acc[cn][k] = _clamp(acc[cn][k], -cap, cap)
+                spill.setdefault(cn, {}).setdefault(dim, 0.0)
+                spill[cn][dim] += sp
+    acc = {}
+    for cn in set(own) | set(spill):
+        for k in set(own.get(cn, {})) | set(spill.get(cn, {})):
+            o = _clamp(own.get(cn, {}).get(k, 0.0), -cap, cap)
+            sp = _clamp(spill.get(cn, {}).get(k, 0.0), -sp_cap, sp_cap)
+            acc.setdefault(cn, {})[k] = _clamp(o + sp, -cap, cap)
     return acc
 
 

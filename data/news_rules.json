@@ -26,6 +26,8 @@
    },
    "clamp_dim_country_day": 5.0,
    "clamp_dim_country_30d": 14.0,
+   "spill_ratio": 0.3,
+   "clamp_spill_30d": 2.0,
    "decay_shock_halflife_days": 21,
    "cooldown_same_event_days": 7,
    "weights": {
