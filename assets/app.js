@@ -2482,10 +2482,11 @@ function dhPct(c) {
   const rows = DKEYS.map((k) => {
     const v = c.dims[k];
     if (v == null) return "";
-    let win = 0, tot = 0;
-    S.sorted.forEach((x) => { const q = x.dims && x.dims[k]; if (q != null) { tot++; if (q > v) win++; } });
+    let lose = 0, tot = 0;
+    S.sorted.forEach((x) => { const q = x.dims && x.dims[k]; if (q != null) { tot++; if (q < v) lose++; } });
     if (!tot) return "";
-    const pct = Math.round(100 - (win / tot) * 100);
+    /* 分位只数严格低于本市场这一维的法域，最高的那个不会出现「超过 100%」的说法 */
+    const pct = Math.round((lose / tot) * 100);
     return '<div class="dp-r"><span class="dp-d" style="--dc:' + DIM_HUE[k] + '"></span>' +
       '<span class="dp-n">' + DIM[k].s + "</span>" +
       '<span class="dp-t"><i style="--w:' + pct + "%;--dc:" + DIM_HUE[k] + '"></i></span>' +
