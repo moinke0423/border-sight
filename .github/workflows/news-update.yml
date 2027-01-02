@@ -1,0 +1,161 @@
+name: news-daily
+
+# 新闻异动：独立工作流，不和法条主链路挤在同一次运行里。
+#   抓 GDELT 是全链路最不可控的一段（Actions 出口实测会间歇 429），
+#   所以「抓取 + 过闸 + 打分 + 叠加快照」整体独立跑，失败也不影响法条日更。
+#   主日更 daily.yml 里只保留「叠加」（pipeline/news_apply.py），把已存的新闻增量贴回新快照。
+# 四趟时间都避开 daily.yml 的四趟（各错开 20 分钟），减少两边同时改 snapshot 的冲突。
+# 手动补跑：仓库 Actions 页 → news-daily → Run workflow。
+on:
+  schedule:
+    - cron: "20 22 * * *"   # 北京 06:20
+    - cron: "20 1 * * *"    # 北京 09:20
+    - cron: "20 12 * * *"   # 北京 20:20
+    - cron: "50 14 * * *"   # 北京 22:50
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 和 daily-update 共用同一个并发组：两条流水线都要写 data/snapshot.json，
+# 以前各用各的组，定时队列一漂移就会同时开工、互相把对方的 push 顶掉。
+# 现在同一时刻只允许一条在写数据，后来的排队等前一条跑完。
+concurrency:
+  group: data-write
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      # 队列里的 run 会按「派发时的 SHA」检出，前面那趟的提交就丢了；
+      # 显式检 ref: main，保证本趟读到的是当下远端最新数据（2027-01-02 修复）。
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --retries 5 --timeout 60 requests
+
+      - name: 词库与国名表自检
+        run: |
+          python - <<'PY'
+          import json
+          r = json.load(open("data/news_rules.json", encoding="utf-8"))
+          n = json.load(open("data/news_country_names.json", encoding="utf-8"))
+          fams = r.get("families") or []
+          trig = sum(len(f.get("trigger_any") or []) for f in fams)
+          print("词库版本 %s：%d 族、触发词 %d、国家表 %d" % (
+              (r.get("meta") or {}).get("version"), len(fams), trig, len(n)))
+          PY
+
+      # 抓不到不算失败：news_daily 会沿用上次增量并记 stale，仍 return 0
+      - name: 抓新闻、过闸、打分、叠加快照
+        run: python pipeline/news_daily.py
+
+      - name: 提交新闻增量与新快照
+        run: |
+          git config user.name  border-sight-bot
+          git config user.email bot@users.noreply.github.com
+          # 整个 data/ 一起提交：本趟除了 news_* 与 snapshot/boot，还会重算 kpi_history.json（首页折线）。
+          # 用 -A 是有意的——只要本趟碰过的数据都进同一个提交，工作区就不会留下未暂存改动，
+          # 后面 rebase 才不会被「You have unstaged changes」挡住（2027-01-02 那次 128 退出就是这么来的）。
+          git add -A data
+          if git diff --staged --quiet; then
+            echo "这一趟没有变化，不提交"
+            exit 0
+          fi
+          git commit -m "data: news snapshot $(TZ=Asia/Shanghai date +%F) $(TZ=Asia/Shanghai date +%H:%M)"
+          today=$(TZ=Asia/Shanghai date +%Y.%m.%d)
+          remote_snap() {
+            git fetch origin main --quiet || return 1
+            git show origin/main:data/snapshot.json 2>/dev/null \
+              | python -c "import json,sys;print(json.load(sys.stdin)['meta']['snapshot'])" 2>/dev/null
+          }
+          for i in 1 2 3 4 5 6 7 8; do
+            if git push; then echo "推送成功（第 $i 次）"; exit 0; fi
+            echo "推送被拒，先对齐远端再试（第 $i 次）"
+            if git fetch origin main && git rebase origin/main; then sleep 3; continue; fi
+            # 冲突只可能落在 data/*.json（两边都在写同一批管道产物）。本趟是更晚跑的一趟，
+            # 数据以本趟为准：rebase 里 --theirs 就是本趟提交，逐个取出、继续 rebase 再推一次。
+            if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+              echo "冲突文件：$(git diff --name-only --diff-filter=U | tr '\n' ' ')"
+              for f in $(git diff --name-only --diff-filter=U); do
+                git checkout --theirs -- "$f" 2>/dev/null || true
+                git add -- "$f"
+              done
+              if git -c core.editor=true rebase --continue; then sleep 2; continue; fi
+            fi
+            echo "::warning::与远端另一趟运行冲突且无法自动合并，放弃本次提交"
+            git rebase --abort 2>/dev/null || true
+            snap=$(remote_snap || echo "")
+            echo "远端快照 ${snap:-读不到}，今天（北京）$today"
+            if [ -n "$snap" ] && [ "$snap" = "$today" ]; then
+              echo "远端已有当天快照，本趟不重复提交，按成功收尾"
+              exit 0
+            fi
+            echo "::warning::远端快照仍是 ${snap:-未知}，本趟数据未落地，等下一趟重算，不发失败邮件"
+            exit 0
+          done
+          echo "::warning::8 次推送均被拒，本趟提交放弃，等下一趟重算，不发失败邮件"
+          exit 0
+
+      # 每趟结束打印当日新闻增量概况，日志里一眼看得出抓到了什么、影响了多少关境
+      - name: 当日新闻增量核对
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os, sys
+          if not os.path.exists("data/news_delta.json"):
+              print("没有 data/news_delta.json（这一趟没写增量）"); sys.exit(0)
+          d = json.load(open("data/news_delta.json", encoding="utf-8"))
+          m, s = d.get("meta") or {}, d.get("stats") or {}
+          print("news_delta day=%s stale=%s 查询成功 %s/失败 %s 事件簇 %s 过闸 %s 观察 %s 影响关境 %s" % (
+              m.get("day"), m.get("stale"), m.get("queries_ok"), m.get("queries_fail"),
+              s.get("clusters"), s.get("verified"), s.get("observe"), len(d.get("by_country") or {})))
+          for e in (d.get("events") or [])[:8]:
+              print("   [%s|%s] %s (+%s) %s" % (
+                  e.get("family"), e.get("dim"), (e.get("title") or "")[:60],
+                  e.get("points"), ",".join(e.get("countries") or [])))
+          # 官方源本轮状态：在册几个、几个有条目、几个报错，日志里直接可查
+          if os.path.exists("data/news_sources_status.json"):
+              st = json.load(open("data/news_sources_status.json", encoding="utf-8"))
+              srcs = st.get("sources") or []
+              ok = [s for s in srcs if s.get("n_window")]
+              bad = [s for s in srcs if s.get("err")]
+              print("官方源 %d 个在册，%d 个 21 天内有条目，%d 个报错" % (len(srcs), len(ok), len(bad)))
+              for s in bad:
+                  print("   报错 %s %s" % (s.get("jur"), s.get("err")))
+          PY
+
+      - name: 兜底提交运行日志（失败也交）
+        if: always()
+        run: |
+          if [ ! -f data/news_run_log.json ]; then echo "没有运行日志"; exit 0; fi
+          git config user.name  border-sight-bot
+          git config user.email bot@users.noreply.github.com
+          git add data/news_run_log.json
+          if git diff --staged --quiet; then echo "日志没变化"; exit 0; fi
+          git commit -m "data: news run log $(TZ=Asia/Shanghai date +%F) $(TZ=Asia/Shanghai date +%H:%M)"
+          for i in 1 2 3; do
+            if git push; then echo "日志已推送"; exit 0; fi
+            git fetch origin main || true
+            git rebase origin/main && sleep 3 && continue
+            git rebase --abort 2>/dev/null || true
+            echo "rebase 冲突，日志这趟先不推（不影响下一趟）"
+            exit 0
+          done
+          echo "日志没推上去，不影响下一趟"; exit 0
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        continue-on-error: true
+        with:
+          name: news-${{ github.run_id }}
+          path: data/news_delta.json
+          retention-days: 7

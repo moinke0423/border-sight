@@ -5744,7 +5744,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
 /* ── 原文链接修复（2026-12-28）────────────────────────────
    有些原文在国内网络根本打不开：ePing 详情路由已下线（全 404）、Légifrance 与 FCC 附件
-   403、若干小国部门站连接失败。管道 pipe/url_fix.py 逐条实测后给出替换地址：
+   403、若干小国部门站连接失败。管道 pipeline/url_fix.py 逐条实测后给出替换地址：
    能打开的一律保留原文直链，只把确实打不开的换成官方站内检索入口，链接文字标「检索原文」，
    不让读者以为点开就是原文原文。 */
 function ufix(u) {
