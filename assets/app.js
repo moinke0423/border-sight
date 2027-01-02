@@ -855,9 +855,14 @@ const QBASE = {
 };
 
 /* 单国填充色：档位判定只走 bandOf 一套五档（地图、图例、排序条、雷达同源），
-   质感按各档定制的深底做同色相混合，叠 0.42 透明面层 + 三层描边，保持沉厚玻璃 + 霓虹边。 */
-function mapFillOf(c, metric) {
+   质感按各档定制的深底做同色相混合，叠 0.42 透明面层 + 三层描边，保持沉厚玻璃 + 霓虹边。
+   无独立数据的大板块（格陵兰、南极、西撒哈拉）用同一套质感，色相换成中性灰。 */
+function mapFillOf(c, metric, iso) {
   const mt = metric || "score";
+  const grey = iso && NODATA_BIG[iso] && !(c && c.score != null);
+  if (grey) {
+    return { f: tintDark("#C6D3DA", .17, [15, 19, 21]), s: "#A9BCC6", so: .58, sw: 1.1, on: true, nd: true };
+  }
   if (!c) return { f: "#0D191D", s: "#3B525C", so: .22, sw: .45, on: false };
   const dims = c.dims || {};
   const v = mt === "score" ? c.score : dims[mt];
@@ -888,7 +893,7 @@ function repaintMap(svg, metric) {
     const el = paths[i];
     if (el.dataset.gl === "1") continue;
     const iso = el.dataset.iso;
-    const k = mapFillOf(S.byIso[iso], metric);
+    const k = mapFillOf(S.byIso[iso], metric, iso);
     el.setAttribute("fill", k.f);
     el.setAttribute("fill-opacity", ".42");
     el.setAttribute("stroke", k.s);
@@ -899,7 +904,7 @@ function repaintMap(svg, metric) {
   }
   const dots = svg.querySelectorAll("circle[data-iso]");
   for (let i = 0; i < dots.length; i += 1) {
-    const k = mapFillOf(S.byIso[dots[i].dataset.iso], metric);
+    const k = mapFillOf(S.byIso[dots[i].dataset.iso], metric, dots[i].dataset.iso);
     dots[i].setAttribute("fill", k.s);
     dots[i].setAttribute("fill-opacity", ".62");
     dots[i].setAttribute("stroke", k.s);
@@ -931,6 +936,9 @@ function fillPaths() {
     const ns = w.querySelector("svg.map-svg");
     if (ns) ns.dataset.geo = "1";
     MAPST.delete(old);
+    /* 几何到位时整块 innerHTML 被换掉，旧 svg 连同它身上的悬停/点击绑定一起没了；
+       重新绑一遍，否则地图加载完就再也弹不出国别卡（首页最明显）。 */
+    bindMap(w);
   });
   refreshMapLabels();
   /* 几何到位会把 .map-wrap 的 innerHTML 整个换掉，球面舞台要按当前视图原地重建一层 */
@@ -978,12 +986,12 @@ function mapHTML(opts) {
 
   // 陆地：暗填充保色相，亮描边加三层光晕，让轮廓在深底上散出淡淡的光
   const SW_CODE = { 0.45: 1, 1.1: 2, 1.2: 3, 1.3: 4 };
-  const fillOf = (c) => mapFillOf(c, metric);
+  const fillOf = (c, iso) => mapFillOf(c, metric, iso);
 
   /* 两侧重复副本已按批注删除：整幅只画一份世界，拖动到边界外就是空海与经纬线。 */
   Object.keys(S.paths || {}).forEach((iso3) => {
     const c = S.byIso[iso3];
-    const k = fillOf(c);
+    const k = fillOf(c, iso3);
     const d = S.paths[iso3];
     if (k.on) {
       // 三层描边模拟霓虹光晕：最外极淡、中间半透、面层清晰
@@ -999,7 +1007,7 @@ function mapHTML(opts) {
     const c = S.byIso[iso3];
     if (!c) return;
     const [x, y] = S.dots[iso3];
-    const k = fillOf(c);
+    const k = fillOf(c, iso3);
     if (k.on) {
       g += '<circle cx="' + x + '" cy="' + y + '" r="5.4" fill="none" stroke="' + k.s + '" stroke-opacity=".16" stroke-width="1.6" pointer-events="none"/>';
     }
@@ -1105,6 +1113,17 @@ const ISO_CN = {
   PSE: "巴勒斯坦", XKX: "科索沃", SOL: "索马里兰", CYN: "北塞浦路斯",
 };
 
+/* 面积大、但平台不单列关境的板块：照样按同一套「暗填充 + 霓虹三层描边」画出来，
+   只是色相取中性灰，不再是几乎看不见的例外块，地图才不缺一块。
+   悬停时逐个说明为什么不单列，而不是一句笼统的「属地或争议区」。 */
+const NODATA_BIG = { GRL: 1, ATA: 1, ESH: 1 };
+const NODATA_WHY = {
+  GRL: "格陵兰岛是丹麦王国的自治领地，海关与出口管制随丹麦法域一并执行，不单设关境；本平台按 191 个关境统计，格陵兰的往来风险并入丹麦口径看。",
+  ATA: "南极洲无常住居民，也没有关税与出口管制主体，各国都不在此设关境，因此不单列。",
+  ESH: "西撒哈拉主权归属存在争议，海关与管制实际由摩洛哥与当地行政当局分割执行，平台不单列关境。",
+};
+window.BS_NODATA_WHY = NODATA_WHY;
+
 /* 事件委托到 svg 根，一次绑定覆盖全部国家与圆点；
    tooltip 用 transform 移动，避免逐帧触发重排。 */
 function bindMap(root) {
@@ -1142,7 +1161,8 @@ function bindMap(root) {
          不再把 ISO 三字码和「未匹配 191 个国家或地区」这种内部口径扔给用户看。 */
       if (cur !== "!" + iso) {
         const nm = ISO_CN[iso] || iso || "该区域";
-        tp.innerHTML = "<b>" + esc(nm) + "</b><br><span class='tipw'>多为属地、争议区、极小块飞地，或只有轮廓没有独立评估数据。</span>";
+        tp.innerHTML = "<b>" + esc(nm) + "</b><br><span class='tipw'>" +
+          esc(NODATA_WHY[iso] || "多为属地、争议区、极小块飞地，或只有轮廓没有独立评估数据。") + "</span>";
         cur = "!" + iso;
       }
     } else if (cur !== c.country) {
@@ -1188,7 +1208,7 @@ function legendHTML() {
     ["中等 " + f(q.c2) + "–" + f(q.c3), BAND_COLOR["中等"]],
     ["较低 " + f(q.c1) + "–" + f(q.c2), BAND_COLOR["较低"]],
     ["极低 <" + f(q.c1), BAND_COLOR["极低"]],
-    ["无数据", BAND_MUTE],
+    ["无数据", "#8FA3B2"],
   ];
   const note = window.innerWidth <= 1520
     ? '<span class="map-note">全站统一五档 · ' + q.n + ' 个有分国家或地区切分位</span>'

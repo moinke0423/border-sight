@@ -1176,11 +1176,13 @@
 
   function voidBody(iso) {
     const cod = iso || "—";
+    const why = (window.BS_NODATA_WHY || {})[iso];
     return '<div class="g3c-hd"><span class="g3c-fw mono"><i>' + esc(cod) + "</i></span>" +
       '<span class="g3c-id"><b>' + esc(iso ? nameOf(iso) : "该区域") + "</b><i>" + esc(cod) + " · 未单列</i></span>" +
-      '<span class="g3c-bd wait">未收录</span></div>' +
-      '<div class="g3c-void">属地、飞地或争议区，不占平台 191 个关境的名额，也不单列算分；' +
-      "它的往来风险并入所属关境的口径看，平台不拿区域均值或估计值凑数。</div>";
+      '<span class="g3c-bd wait">无数据</span></div>' +
+      '<div class="g3c-void">' + esc(why ||
+        "属地、飞地或争议区，不占平台 191 个关境的名额，也不单列算分；" +
+        "它的往来风险并入所属关境的口径看，平台不拿区域均值或估计值凑数。") + "</div>";
   }
 
   Globe.prototype.showTip = function (iso, clientX, clientY) {
