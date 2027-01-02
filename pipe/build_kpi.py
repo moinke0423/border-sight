@@ -37,6 +37,53 @@ def auto_rows():
     return rows
 
 
+def _norm_day(v):
+    """首见日/事件日可能是 2027-01-02、2027.01.02、2027/01/02，统一成 YYYY-MM-DD。"""
+    s = str(v or "").strip()[:10].replace(".", "-").replace("/", "-")
+    if len(s) != 10:
+        return ""
+    return s
+
+
+def _load_index():
+    """规则与新闻各自的「首见日台账」，用于按日回推累计存量。"""
+    rules_uids, news_uids, news_total = {}, {}, 0
+    p = os.path.join(DATA, "rules_index.json")
+    if os.path.exists(p):
+        j = json.load(io.open(p, encoding="utf-8")) or {}
+        rules_uids = j.get("uids") or {}
+    p = os.path.join(DATA, "news_total.json")
+    if os.path.exists(p):
+        j = json.load(io.open(p, encoding="utf-8")) or {}
+        news_uids = j.get("uids") or {}
+        try:
+            news_total = int(j.get("total") or 0)
+        except (TypeError, ValueError):
+            news_total = 0
+    return rules_uids, news_uids, news_total
+
+
+RULES_UIDS, NEWS_UIDS, NEWS_TOTAL = _load_index()
+
+
+def cum_rules(day):
+    return sum(1 for v in RULES_UIDS.values() if _norm_day(v) and _norm_day(v) <= day)
+
+
+def cum_news(day):
+    """累计新闻事件数：按事件首见日回推 + 单调计数器与去重表的差额补在最前面。
+
+    news_total.json 的 total 是单调计数器，uids 只留近 300 条，两者的差额只会来自
+    早期已滚出列表的事件，因此把差额整体加在前面，保证最后一天与首页大数字一致。
+    """
+    n = sum(1 for v in NEWS_UIDS.values() if _norm_day(v) and _norm_day(v) <= day)
+    if not n:
+        return 0
+    today = max((_norm_day(v) for v in NEWS_UIDS.values() if _norm_day(v)), default="")
+    gap = max(0, NEWS_TOTAL - sum(1 for v in NEWS_UIDS.values() if _norm_day(v)))
+    return n + (gap if today and day >= today else 0)
+
+
 def point(snap, rules, autos, is_today):
     """一条日快照 -> 四个 KPI 的真实值。"""
     idx = snap.get("index") or {}
@@ -68,6 +115,20 @@ def point(snap, rules, autos, is_today):
             auto_fresh += 1
     moves = fresh + auto_fresh
 
+    # 累计存量两条线（v5.207 起供紫色卡「法条收录」与黄色卡「新闻采集」的迷你折线）：
+    # 优先用当日快照 meta 里已经算好的同一个数（与首页大数字同源），
+    # 老快照没有这两个字段时，按 rules_index / news_total 的首见日台账回推。
+    r_meta = (snap.get("meta") or {}).get("rules") or {}
+    n_meta = (snap.get("meta") or {}).get("news") or {}
+    try:
+        rules_total = int(r_meta.get("total"))
+    except (TypeError, ValueError):
+        rules_total = cum_rules(day)
+    try:
+        news_total = int(n_meta.get("events_total"))
+    except (TypeError, ValueError):
+        news_total = cum_news(day)
+
     return {
         "date": day,
         "ver": snap["meta"].get("rule_version"),
@@ -77,6 +138,8 @@ def point(snap, rules, autos, is_today):
         "complete": complete,
         "global": idx.get("global"),
         "moves": moves,
+        "rules_total": rules_total,
+        "news_total": news_total,
     }
 
 

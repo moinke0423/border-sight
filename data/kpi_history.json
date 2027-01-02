@@ -1,5 +1,5 @@
 {
- "updated_at": "2027-01-02T09:28:26+0800",
+ "updated_at": "2027-01-02T09:48:01+0800",
  "today": "2027-01-02",
  "note": "每条都取自当日快照与法条生效日，没有模拟值",
  "points": [
@@ -11,7 +11,9 @@
    "hits": 1209,
    "complete": 180,
    "global": 64.5,
-   "moves": 13
+   "moves": 13,
+   "rules_total": 747,
+   "news_total": 0
   },
   {
    "date": "2026-12-29",
@@ -21,7 +23,9 @@
    "hits": 1209,
    "complete": 180,
    "global": 64.5,
-   "moves": 8
+   "moves": 8,
+   "rules_total": 751,
+   "news_total": 0
   },
   {
    "date": "2026-12-30",
@@ -31,7 +35,9 @@
    "hits": 1219,
    "complete": 180,
    "global": 64.5,
-   "moves": 8
+   "moves": 8,
+   "rules_total": 751,
+   "news_total": 33
   },
   {
    "date": "2026-12-31",
@@ -41,7 +47,9 @@
    "hits": 1220,
    "complete": 180,
    "global": 64.5,
-   "moves": 8
+   "moves": 8,
+   "rules_total": 751,
+   "news_total": 101
   },
   {
    "date": "2027-01-01",
@@ -51,7 +59,9 @@
    "hits": 1220,
    "complete": 180,
    "global": 64.5,
-   "moves": 8
+   "moves": 8,
+   "rules_total": 751,
+   "news_total": 120
   },
   {
    "date": "2027-01-02",
@@ -61,7 +71,9 @@
    "hits": 1220,
    "complete": 180,
    "global": 69.5,
-   "moves": 8
+   "moves": 8,
+   "rules_total": 760,
+   "news_total": 126
   }
  ]
 }

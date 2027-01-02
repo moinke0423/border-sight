@@ -1618,6 +1618,39 @@ def sync_boot(snap):
     return True
 
 
+def refresh_kpi_history():
+    """新闻这趟改的是累计新闻数与分数，KPI 历史必须同时重算，
+    否则首页紫色/黄色卡片的迷你折线要等到下一次法条日更才动。"""
+    try:
+        import build_kpi
+    except Exception:
+        try:
+            from . import build_kpi  # 以包方式被导入时
+        except Exception:
+            return False
+    try:
+        build_kpi.main()
+        return True
+    except Exception:
+        return False
+
+
+def sync_hist():
+    """首页首屏读 boot.json 里的 hist（不是 data/kpi_history.json），
+    重算完必须同步进去，否则折线要等下一次 publish 才更新。"""
+    try:
+        fp = DATA / "boot.json"
+        boot = load_json(fp, {}) or {}
+        hist = load_json(DATA / "kpi_history.json", {}) or {}
+        if not boot or not hist.get("points"):
+            return False
+        boot["hist"] = hist
+        write_json(fp, boot)
+        return True
+    except Exception:
+        return False
+
+
 def _run(argv=None):
     argv = argv or sys.argv[1:]
     today = now_cst()
@@ -1699,6 +1732,9 @@ def _run(argv=None):
     else:
         write_json(DATA / "news_delta.json", out)
         got = apply_to_snapshot(res["by_country"], res["today_by_country"], res["events"], res["stats"])
+        if got.get("applied") is not None:
+            refresh_kpi_history()
+            sync_hist()
     print("事件簇 %d 个，过闸 %d 个、观察池 %d 个；影响 %d 个关境，今日新事件 %d 条；用时 %.1fs%s" % (
         res["stats"]["clusters"], res["stats"]["verified"], res["stats"]["observe"],
         got.get("applied", 0), got.get("news_today", 0), time.time() - t0,

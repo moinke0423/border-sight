@@ -1397,7 +1397,7 @@ function renderOverview() {
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b id="lawNum">' + lawTotal + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d" id="lawSub">本周新增 ' + lawWeek + ' 条<br>按入库日计</div></div>' +
-          '<div class="kpi-side">' + sparkline([lawTotal, lawTotal], "#C9A6FF") + '</div></div>' +
+          '<div class="kpi-side">' + sparkline(hasSeries("rules_total") ? ser("rules_total") : [lawTotal, lawTotal], "#C9A6FF") + '</div></div>' +
         bar("#7A4FE0", "#C9A6FF", "#C9A6FF") + '</div>' +
 
       /* 第 4 卡：新闻采集 = 新闻库累计条数（主数字 = 自建库起累计），
@@ -1410,7 +1410,7 @@ function renderOverview() {
         '<div class="kpi-top"><div>' +
           '<div class="kpi-num"><b>' + nwAll + '</b><i class="u">条</i></div>' +
           '<div class="kpi-d" id="newsSub">本周新增 ' + nwWeek + ' 条<br>自建库起累计 ' + nwAll + ' 条</div></div>' +
-          '<div class="kpi-side">' + sparkline([nwAll, nwAll], "#F0A030") + '</div></div>' +
+          '<div class="kpi-side">' + sparkline(hasSeries("news_total") ? ser("news_total") : [nwAll, nwAll], "#F0A030") + '</div></div>' +
         bar("#E08A20", "#EFD04E", "#F0A030") + '</div>' +
 
       '<div class="kpi-trend">' +
