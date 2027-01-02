@@ -2108,6 +2108,9 @@ function selectCountry(name) {
   const seenH = {};
   const hits = c.hits.filter((h) => (!h.home || c.country === "中国") && (seenH[h.rule] ? false : (seenH[h.rule] = 1)))
     .sort((a, b) => b.severity - a.severity);
+  /* 总览卡里的「命中规则 N 条」必须和下面命中表同口径：都用这张筛完的清单，
+     不能一处算 c.hits 全量、一处算去重去母国后的清单。 */
+  c.__hitsN = hits.length;
 
   const bc = bandColor(c.band);
   /* v5.168：这里必须给绝对地址。--fh 的 url() 是被 assets/style.css 里的 .cty-hero::before
@@ -2346,7 +2349,7 @@ function ovMid(c, bc, rank, N) {
       '<div class="ov-rk-f"><span>风险最低</span><span>' +
       (better == null ? "—" : "高于 " + better.toFixed(1) + "% 的法域") + "</span><span>风险最高</span></div></div>" +
     '<div class="ov-kvs">' +
-      kv("命中规则", (c.hits || []).length + " 条") + kv("观测指标", obsN + " 项") +
+      kv("命中规则", (c.__hitsN != null ? c.__hitsN : (c.hits || []).length) + " 条") + kv("观测指标", obsN + " 项") +
       kv("覆盖维度", cov) + kv("本地法包", c.basis_scope === "reference" ? "无" : (c.local_rules || 0) + " 条") +
     "</div></div>";
 }
