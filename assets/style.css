@@ -1179,17 +1179,18 @@ body { display: flex; flex-direction: column; }
 }
 .rank-i .bar { height: 7px; border-radius: 4px; position: relative; overflow: visible; background: rgba(255, 255, 255, .045); }
 /* 条身：与国别页六维读数条（.ovb-t）同一套画法——本行档位色 --bc 的同一色相，
-   左端压暗压薄、右端逐级提亮，全条走透明度而不是实色，透出卡片底，
-   再叠上缘极薄高光与外层同色微光收口，避免整条发白发烫 */
+   只在最左端留一小截压深作起笔，四分之一处即到本色，其后一路走到右端提亮，
+   全条走透明度而不是实色，透出卡片底，再叠上缘极薄高光与外层同色微光收口 */
 .rank-i .bar div {
   position: absolute; inset: 0 auto 0 0; border-radius: 4px;
   background-image:
     linear-gradient(180deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .02) 40%, rgba(255, 255, 255, 0) 58%),
     linear-gradient(90deg,
-      color-mix(in srgb, var(--bc, #2BB88F) 40%, #08131A) 0%,
-      color-mix(in srgb, var(--bc, #2BB88F) 68%, #08131A) 34%,
-      color-mix(in srgb, var(--bc, #2BB88F) 86%, #08131A) 58%,
-      var(--bc, #2BB88F) 82%,
+      color-mix(in srgb, var(--bc, #2BB88F) 44%, #05090E) 0%,
+      color-mix(in srgb, var(--bc, #2BB88F) 88%, #081218) 4%,
+      var(--bc, #2BB88F) 14%,
+      var(--bc, #2BB88F) 58%,
+      color-mix(in srgb, var(--bc, #2BB88F) 88%, #FFFFFF) 84%,
       color-mix(in srgb, var(--bc, #2BB88F) 76%, #FFFFFF) 100%);
   opacity: .9;
   box-shadow:
