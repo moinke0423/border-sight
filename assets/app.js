@@ -2324,7 +2324,7 @@ function selectCountry(name) {
       '<div class="ct-wnote"><span>加权贡献占比</span><span>权重 × 分值，归一到 100%</span></div>' +
       ctyContrib(c) +
       '<div class="cty-scroll"><table class="tb"><thead><tr><th>维</th><th>命中规则</th>' +
-      '<th>指标观测（原始值 → 折算分）</th><th class="ta-r">定底</th></tr></thead><tbody>' +
+      '<th>指标观测<br><span class="tiny">原始值 → 折算分</span></th><th class="ta-r">定底</th></tr></thead><tbody>' +
       DKEYS.map((k) => {
         const rs = (c.rules_used || {})[k] || [];
         const iu = (c.indicators_used || {})[k] || [];
@@ -2343,10 +2343,12 @@ function selectCountry(name) {
           '<td class="ta-r"><span class="fin" style="--sc:' + bandColor(bandOf(c.dims[k])) + '">' + num(c.dims[k]) + "</span></td></tr>";
       }).join("") + "</tbody></table></div>" + ctyMakeNote(c) + "</div>";
 
-  /* ── 全球分布：这一国在全球横轴上到底站哪一格，柱状图给的是位置而不是重复分数 ── */
+  /* ── 全球分布：这一国在全球横轴上到底站哪一格，柱状图给的是位置而不是重复分数 ──
+     2027-01-02：卡片收窄到 352px，卡头那句「综合分在全部国家或地区中的位置」与下面的导语重说了一遍，
+     在窄卡里还会顶到边缘，这里一并去掉，位置含义交给导语讲。 */
   const distCard =
     '<div class="card cty-dist" data-mc="dist"><div class="card-h"><b>全球分布</b>' +
-      '<span>DISTRIBUTION</span><span class="sp"></span><span class="nh">综合分在全部国家或地区中的位置</span></div>' +
+      '<span>DISTRIBUTION</span><span class="sp"></span></div>' +
       ctyDist(c) + "</div>";
 
   const hitsCard =
@@ -2584,30 +2586,41 @@ function ctyMakeNote(c) {
 }
 
 /* 全球分布：把全部国家或地区按综合分切成十档，柱高是该档的国家数，竖标是本市场落点。
-   整张卡只用卡自身的绿一种颜色，档位不再逐档着色，避免与左边六维彩虹条抢色。 */
+   整张卡只用卡自身的绿一种颜色，档位不再逐档着色，避免与左边六维彩虹条抢色。
+   2027-01-02：这份分布对每个国家都一样，而 0–50 分档常年没有国家落点，
+   空档不再占宽度——横轴只画真正有落点的那几档，柱子画宽，卡片也能收窄让位给左边的明细表。 */
 function ctyDist(c) {
   const vals = S.sorted.map((x) => x.score).filter((v) => v != null).sort((a, b) => a - b);
   const n = vals.length;
   const B = 10;
   const bins = new Array(B).fill(0);
   vals.forEach((v) => { bins[Math.min(B - 1, Math.max(0, Math.floor(v / B)))] += 1; });
-  const mx = Math.max.apply(null, bins) || 1;
+  let lo = 0, hi = B - 1;
+  while (lo < hi && !bins[lo]) lo += 1;
+  while (hi > lo && !bins[hi]) hi -= 1;
+  const span = (hi - lo + 1) * B;
+  const show = bins.slice(lo, hi + 1);
+  const mx = Math.max.apply(null, show) || 1;
   const score = c.score == null ? null : Math.max(0, Math.min(100, c.score));
   const mine = score == null ? -1 : Math.min(B - 1, Math.max(0, Math.floor(score / B)));
   const med = n ? vals[Math.floor((n - 1) / 2)] : null;
-  const cols = bins.map((cnt, i) =>
-    '<div class="dh-c' + (i === mine ? " on" : "") + '">' +
+  /* 竖标与中位数虚线按「收窄后的横轴」换算位置，不再沿用整条 0–100 的百分比 */
+  const at = (v) => Math.max(0, Math.min(100, ((v - lo * B) / span) * 100));
+  const cols = show.map((cnt, i) => {
+    const idx = lo + i;
+    return '<div class="dh-c' + (idx === mine ? " on" : "") + '">' +
       '<i style="height:' + Math.max(2, (cnt / mx) * 100).toFixed(1) + '%" title="' +
-      i * B + "–" + (i * B + B) + " 分：" + cnt + ' 个国家或地区"></i></div>').join("");
-  const axis = [0, 20, 40, 60, 80, 100].map((v) => "<span>" + v + "</span>").join("");
+      idx * B + "–" + (idx * B + B) + " 分：" + cnt + ' 个国家或地区"></i></div>';
+  }).join("");
+  const axis = [lo * B, lo * B + span / 2, hi * B + B].map((v) => "<span>" + v + "</span>").join("");
   const below = score == null ? null : vals.filter((v) => v < score).length;
   const pct = score == null || !n ? null : ((below / n) * 100).toFixed(1);
   const rank = score == null ? null : n - below;
-  return '<p class="dh-lead">把有综合分的国家或地区按 0 至 100 分切成十档，柱越高说明落在这一档的越多；' +
-      "竖标标出本市场的位置，虚线是全球中位数。</p>" +
+  return '<p class="dh-lead">把有综合分的国家或地区按 10 分一档排开，柱越高说明落在这一档的越多；' +
+      "没有国家落点的空档不画，横轴只覆盖左端到右端有落点的分数段。竖标标出本市场的位置，虚线是全球中位数。</p>" +
     '<div class="dh-plot">' + cols +
-      (med == null ? "" : '<u class="dh-med" style="left:' + med + '%"></u>') +
-      (score == null ? "" : '<b class="dh-mk" style="left:' + score + '%">' + num(score) + "</b>") +
+      (med == null ? "" : '<u class="dh-med" style="left:' + at(med) + '%"></u>') +
+      (score == null ? "" : '<b class="dh-mk" style="left:' + at(score) + '%">' + num(score) + "</b>") +
     "</div>" +
     '<div class="dh-axis">' + axis + "</div>" +
     '<p class="dh-read">' + (score == null

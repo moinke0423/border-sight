@@ -1339,7 +1339,7 @@ body { display: flex; flex-direction: column; }
 .cty-score b { font-size: 31px; font-weight: 600; letter-spacing: .5px; font-family: var(--mono); text-shadow: 0 0 22px rgba(124, 253, 230, .26); }
 .cty-score span { font-size: 11px; color: var(--mute); }
 
-.cty-grid { display: grid; grid-template-columns: 1fr 412px; gap: 11px; }
+.cty-grid { display: grid; grid-template-columns: 1fr clamp(300px, 26vw, 352px); gap: 11px; }
 .dim-list { display: flex; flex-direction: column; gap: 8px; }
 .dim-row { display: grid; grid-template-columns: 172px 1fr 46px; gap: 10px; align-items: center; font-size: 10.5px; }
 .dim-row .lab { color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -4010,7 +4010,9 @@ details.ent-fold > .at-wrap, details.ent-fold > .tg-wrap, details.ent-fold > .cf
   grid-template-columns: minmax(0, 1fr);
   gap: 11px;
 }
-#v-country .cty-grid.cty-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+/* 2027-01-02：右栏不再与左栏平分——全球分布只有六根有落点的柱、图例与名次行都短，
+   按整栏三成宽收着（下限 280px），多出来的宽度全给左边的分维构成明细表（那边每条规则都是一整句法规名）。 */
+#v-country .cty-grid.cty-two { grid-template-columns: minmax(0, 1fr) minmax(280px, 30%); }
 #v-country .cty-grid > .cty-span2 { grid-column: 1 / -1; }
 #v-country .cty-grid > .card { min-width: 0; }
 #v-country .cty-grid > .card + .card { margin-top: 0; }
@@ -5238,7 +5240,7 @@ html, body { background-attachment: scroll; }
 .dh-peers { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(255, 255, 255, .09); }
 .dh-ph { display: flex; justify-content: space-between; gap: 8px; font-size: 9.5px; color: #8CA1AC; letter-spacing: .3px; }
 .dh-ph span:first-child { color: #C6DBE4; }
-.dh-pl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
+.dh-pl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 7px; }
 .dh-peer {
   display: flex; align-items: center; gap: 5px; min-width: 0; padding: 4px 7px; border-radius: 7px;
   border: 1px solid rgba(255, 255, 255, .075); background: rgba(255, 255, 255, .035);
@@ -5273,11 +5275,15 @@ html, body { background-attachment: scroll; }
 #v-country .cty-ind th:nth-child(6), #v-country .cty-ind td:nth-child(6) { width: 92px; }
 #v-country .cty-ind td.cut { font-size: 10px; color: #9FB4BF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #v-country .cty-ind .unit { margin-left: 4px; font-size: 9.5px; color: #7E93A0; letter-spacing: 0; }
-/* 分维构成：首列放宽到一行放得下「规则 5 条 · 指标 2 项」，行距收紧到六行能整份放进卡内 */
+/* 分维构成：首列放宽到一行放得下「规则 5 条 · 指标 2 项」，行距收紧到六行能整份放进卡内。
+   2027-01-02：列宽改按内容分配——命中规则那条每条都有一整句法规名，原先和指标观测平分行宽，
+   名字被挤成一字一行；现在指标观测与定底定宽，剩下的宽度全给命中规则。 */
 #v-country .cty-make table.tb { table-layout: fixed; }
-#v-country .cty-make th:nth-child(1), #v-country .cty-make td:nth-child(1) { width: 118px; }
-#v-country .cty-make th:nth-child(4), #v-country .cty-make td:nth-child(4) { width: 70px; }
+#v-country .cty-make th:nth-child(1), #v-country .cty-make td:nth-child(1) { width: 108px; }
+#v-country .cty-make th:nth-child(3), #v-country .cty-make td:nth-child(3) { width: 22%; }
+#v-country .cty-make th:nth-child(4), #v-country .cty-make td:nth-child(4) { width: 66px; }
 #v-country .cty-make td:nth-child(1) .tiny { white-space: nowrap; }
+#v-country .cty-make th .tiny { display: block; margin-top: 1px; font-weight: 400; color: #6E8590; }
 #v-country .cty-make table.tb th { padding-top: 7px; padding-bottom: 7px; }
 #v-country .cty-make table.tb td { padding-top: 8px; padding-bottom: 8px; }
 #v-country .cty-make .rl-n { line-height: 1.75; }
