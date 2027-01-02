@@ -1991,6 +1991,15 @@ function renderMapPage() {
     if (!$("#bigMap")) return;
     host.insertAdjacentHTML("beforeend", cardStat);
   });
+  /* 分档统计里的国名可点：点一下就跳到该国的国别页。
+     表格会随维度胶囊换而重画，所以事件挂在 #v-map 上做委托，只绑一次。 */
+  if (!host.dataset.bandJump) {
+    host.dataset.bandJump = "1";
+    host.addEventListener("click", (e) => {
+      const el = e.target.closest("#mapStats .cn-i[data-c]");
+      if (el) location.hash = "#country/" + encodeURIComponent(el.dataset.c);
+    });
+  }
   $("#mapPills").addEventListener("click", (e) => {
     const p = e.target.closest(".pill");
     if (!p) return;
@@ -2046,8 +2055,9 @@ function bandStats(metric) {
   const total = S.snap.countries.length;
   /* 代表国家前挂一面 13×9 的小旗：极小尺寸 + 懒加载，旗源统一走 flagMini() */
   const miniFlag = flagMini;
+  /* 每个国名挂 data-c 并可点：与排名榜、地图同一条跳转路径，点一下直接进那一国的国别页 */
   const nameCells = (arr) => arr.map((n) =>
-    '<span class="cn-i">' + miniFlag(n) + esc(n) + "</span>").join("、");
+    '<span class="cn-i" data-c="' + esc(n) + '">' + miniFlag(n) + esc(n) + "</span>").join("、");
   return '<table class="tb"><thead><tr><th>档位</th><th>国家数</th><th>占比</th><th>代表国家</th></tr></thead><tbody>' +
     order.filter((k) => cnt[k]).map((k) =>
       '<tr><td><b style="color:' + CN[k] + '">' + k + "</b></td><td class='mono'>" + cnt[k] +

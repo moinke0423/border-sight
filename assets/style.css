@@ -5242,3 +5242,9 @@ html, body { background-attachment: scroll; }
 .kt-curve { flex: 0 0 42px; height: 42px; margin-top: 1px; }
 /* 3) 收下来的高度全部交给下方地图卡：#v-overview 是纵向 flex，
       .ov-grid 为 flex:1 1 auto，KPI 条一矮，地图卡自动长高。 */
+
+/* ═══════════ v5.223 分档统计里的代表国家可点进国别页 ═══════════ */
+/* 国名后面那串本就该能跳转：地图、排名榜点得进，这里不做成"看着像链接"的样子，
+   只给手型光标与悬停时的本色下划线，避免和表格里的普通文本混淆。 */
+.tb .cn-i[data-c] { cursor: pointer; transition: color .14s ease, border-color .14s ease; }
+.tb .cn-i[data-c]:hover { color: #9BF3DC; border-bottom: 1px solid rgba(124, 253, 230, .42); }
