@@ -1177,34 +1177,37 @@ body { display: flex; flex-direction: column; }
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 1px 4px rgba(0, 0, 0, .55);
   background: rgba(255, 255, 255, .06);
 }
-.rank-i .bar { height: 7px; border-radius: 4px; position: relative; overflow: visible; background: rgba(255, 255, 255, .045); }
-/* 条身：与国别页六维读数条（.ovb-t）同一套画法——本行档位色 --bc 的同一色相，
-   只在最左端留一小截压深作起笔，四分之一处即到本色，其后一路走到右端提亮，
-   全条走透明度而不是实色，透出卡片底，再叠上缘极薄高光与外层同色微光收口 */
+.rank-i .bar { height: 10px; border-radius: 5px; position: relative; overflow: visible;
+  background: rgba(255, 255, 255, .1);
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .05), inset 0 1px 2px rgba(0, 0, 0, .2); }
+/* 条身：照设计预览稿的画法——条身是圆头胶囊、未填段是一条比卡面亮一档的灰轨道，
+   填充条走本行档位色 --bc 的同一色相：左端起笔压深、中段回本色、右端提亮出条头，
+   条身上下再漫出一圈同色雾光，看起来像一根通着电的灯管而不是一块实色贴片。
+   只用透明度和提亮，不掺灰、不挂 filter，避免比同页其它条更亮 */
 .rank-i .bar div {
-  position: absolute; inset: 0 auto 0 0; border-radius: 4px;
+  position: absolute; inset: 0 auto 0 0; border-radius: 5px;
   background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, .09) 0%, rgba(255, 255, 255, .02) 40%, rgba(255, 255, 255, 0) 58%),
+    linear-gradient(180deg, rgba(255, 255, 255, .10) 0%, rgba(255, 255, 255, .025) 44%, rgba(255, 255, 255, 0) 66%),
     linear-gradient(90deg,
-      color-mix(in srgb, var(--bc, #2BB88F) 44%, #05090E) 0%,
-      color-mix(in srgb, var(--bc, #2BB88F) 88%, #081218) 4%,
-      var(--bc, #2BB88F) 14%,
-      var(--bc, #2BB88F) 58%,
-      color-mix(in srgb, var(--bc, #2BB88F) 88%, #FFFFFF) 84%,
-      color-mix(in srgb, var(--bc, #2BB88F) 76%, #FFFFFF) 100%);
-  opacity: .9;
-  /* 只在条身下方留一层同色淡光，像落在卡面上的倒影：
-     不往左右与上方扩散，避免整块榜单发亮发糊 */
+      color-mix(in srgb, var(--bc, #2BB88F) 50%, #05080C) 0%,
+      color-mix(in srgb, var(--bc, #2BB88F) 74%, #070C12) 14%,
+      color-mix(in srgb, var(--bc, #2BB88F) 90%, #080E15) 38%,
+      var(--bc, #2BB88F) 66%,
+      color-mix(in srgb, var(--bc, #2BB88F) 92%, #FFFFFF) 86%,
+      color-mix(in srgb, var(--bc, #2BB88F) 82%, #FFFFFF) 100%);
+  opacity: .95;
+  /* 一层小半径柔光贴条身漫出，一层略向下沉做倒影：整条亮起但不把榜单糊成一片 */
   box-shadow:
-    inset 0 .5px 0 rgba(255, 255, 255, .22),
-    0 3px 7px -1px color-mix(in srgb, var(--bc, #2BB88F) 24%, transparent),
-    0 7px 16px -4px color-mix(in srgb, var(--bc, #2BB88F) 13%, transparent);
+    inset 0 .5px 0 rgba(255, 255, 255, .2),
+    0 0 11px color-mix(in srgb, var(--bc, #2BB88F) 34%, transparent),
+    0 4px 12px -3px color-mix(in srgb, var(--bc, #2BB88F) 28%, transparent);
 }
 .rank-i:hover .bar div {
+  opacity: 1;
   box-shadow:
-    inset 0 0 0 .5px rgba(255, 255, 255, .22),
-    0 2px 6px -1px color-mix(in srgb, var(--bc, #2BB88F) 28%, transparent),
-    0 6px 14px -3px color-mix(in srgb, var(--bc, #2BB88F) 16%, transparent);
+    inset 0 .5px 0 rgba(255, 255, 255, .26),
+    0 0 14px color-mix(in srgb, var(--bc, #2BB88F) 40%, transparent),
+    0 5px 14px -3px color-mix(in srgb, var(--bc, #2BB88F) 32%, transparent);
 }
 .rank-i span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
