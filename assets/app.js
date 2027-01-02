@@ -4202,7 +4202,7 @@ function renderTime() {
   const dated = rs.filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.ef)).sort((a, b) => (a.ef < b.ef ? 1 : -1));
   const future = dated.filter((r) => r.ef > day).sort((a, b) => (a.ef < b.ef ? -1 : 1));
   const noDate = rs.length - dated.length;
-  if (!S.tim) S.tim = { dim: "ALL", span: 12, q: "" };
+  if (!S.tim) S.tim = { dim: "ALL", span: 12, q: "", soon: 60 };
   const T = S.tim;
   const histP = ((S.hist && S.hist.points) || []).slice();
   const gSer = histP.length ? histP.map((p) => p.global) : [(S.snap.index || {}).global, (S.snap.index || {}).global];
@@ -4241,8 +4241,46 @@ function renderTime() {
   const jurN = new Set(recent30.map((r) => r.jur)).size;
   const nx = future[0];
   const nxD = nx ? dayDiff(day, nx.ef) : null;
-  const nxC = nxD == null ? "#5CF2C8" : nxD <= 14 ? "#FF7A6B" : nxD <= 45 ? "#FFB458" : "#5CF2C8";
   const n90 = future.filter((r) => dayDiff(day, r.ef) <= 90).length;
+
+  /* 即将施行：窗口内全部列出，按施行日升序、同日并成一组，剩余天数按紧迫程度标色。
+     窗口可在 30 / 60 / 90 天与全部之间切换，切完只重画这一块。 */
+  const SOON_W = [30, 60, 90, 0];
+  const SOON_LB = { 30: "30 天", 60: "60 天", 90: "90 天", 0: "全部" };
+  const urgC = (d) => (d <= 14 ? "#FF7A6B" : d <= 30 ? "#FFB458" : d <= 60 ? "#FFD37A" : "#5CF2C8");
+  const soonInner = (w) => {
+    const list = w ? future.filter((r) => dayDiff(day, r.ef) <= w) : future;
+    const head = '<div class="ct-soon-h">' +
+      '<span class="ct-soon-k"><i></i>即将施行</span>' +
+      '<span class="ct-soon-n">' + (w ? "未来 " + w + " 天" : "全部待施行") + ' · ' + list.length + " 条" +
+        (list.length < future.length ? "（另有 " + (future.length - list.length) + " 条在此窗口外）" : "") + '</span>' +
+      '<span class="sp"></span>' +
+      '<span class="t-seg ct-soon-seg">' + SOON_W.map((x) =>
+        '<span class="pill' + (T.soon === x ? " on" : "") + '" data-sw="' + x + '">' + SOON_LB[x] + "</span>").join("") +
+      "</span></div>";
+    if (!list.length) {
+      return head + '<div class="ct-soon-b"><div class="empty">这个窗口内没有待施行的规则，把窗口放宽或看全部待施行。</div></div>';
+    }
+    const groups = [];
+    list.forEach((r) => {
+      const g = groups[groups.length - 1];
+      if (g && g.d === r.ef) g.rs.push(r); else groups.push({ d: r.ef, rs: [r] });
+    });
+    return head + '<div class="ct-soon-b">' + groups.map((g, gi) => {
+      const dd = dayDiff(day, g.d);
+      const yOk = g.d.slice(0, 4) === day.slice(0, 4);
+      return '<div class="ct-sg" style="--nc:' + urgC(dd) + '">' +
+        '<div class="ct-sg-l"><b>' + esc(g.d.slice(5).replace("-", ".")) +
+          (yOk ? "" : '<em class="ct-sg-y">' + esc(g.d.slice(0, 4)) + '</em>') + '</b>' +
+          '<u>剩 <i>' + dd + '</i> 天</u>' +
+          (gi === 0 ? '<em class="ct-sg-tag">最近</em>' : "") + '</div>' +
+        '<div class="ct-sg-r">' + g.rs.map((r) =>
+          '<div class="ct-sr">' + flagOf(r.jur) + '<em>' + esc(jurName(r.jur)) + '</em>' +
+          '<span class="ct-sr-t">' + esc(r.dim) + " " + esc(DIM_SHORT[r.dim] || "") + '</span>' +
+          '<span class="ct-sr-n">' + esc(r.name) + '</span></div>').join("") +
+        "</div></div>";
+    }).join("") + "</div>";
+  };
 
   /* 18 个月窗口：过去 12 + 未来 6，用来画页首那条「施行日分布」带 */
   const winM = [];
@@ -4272,7 +4310,7 @@ function renderTime() {
         '<h2 class="eh-t">规则自施行日起纳入评分</h2>' +
         '<p class="eh-p">施行日指规则在所属法域正式生效、自该日起对企业产生义务的日期，也是本平台开始计分的日期。' +
           '右上方的色带按月份排列全部规则的施行日分布：青色为已施行，亮青为本月施行，琥珀色为尚未施行。' +
-          '色带下方依次为最近一次施行的倒计时、四项统计口径、逐月时间线与逐日快照。' +
+          '色带下方为即将施行的倒计时清单（30、60、90 天窗口可切换，同一施行日的规则并作一组）、四项统计口径、逐月时间线与逐日快照。' +
           '无施行日的规则按长期有效计分，自数据日起计入；数据管道每日运行一次，规则到达施行日即由“待施行”转为“已施行”，六个维度（D1–D6）的得分随之重算。</p>' +
         '<div class="ct-chips">' +
           '<i class="ct-c">规则库 v' + esc((S.snap.meta || {}).rule_version || "—") + ' · ' + rs.length + ' 条</i>' +
@@ -4293,13 +4331,7 @@ function renderTime() {
       '</div>' +
     '</div>' +
 
-    (nx ? '<div class="ct-next" style="--nc:' + nxC + '">' +
-      '<span class="ct-next-k">下一条施行</span>' +
-      '<span class="ct-next-d">' + esc(nx.ef.slice(5).replace("-", ".")) + '</span>' +
-      '<span class="ct-next-j">' + flagOf(nx.jur) + esc(jurName(nx.jur)) + '</span>' +
-      '<span class="ct-next-t">' + esc(nx.dim) + " " + esc(DIM_SHORT[nx.dim] || "") + '</span>' +
-      '<span class="ct-next-n">' + esc(nx.name) + '</span>' +
-      '<span class="ct-next-c">剩 <b>' + nxD + '</b> 天</span></div>' : "") +
+    '<div class="ct-soon" id="ctSoon">' + soonInner(T.soon == null ? 60 : T.soon) + '</div>' +
 
     '<div class="ct-kpis">' +
       kpi("待生效", "NOT YET", future.length, "未来 90 天到期 " + n90 + " 条", "#FFB458", pct(future.length, Math.max(1, dated.length))) +
@@ -4462,6 +4494,14 @@ function renderTime() {
     paintTime();
   });
   $("#timQ").addEventListener("input", (e) => { T.q = e.target.value; paintTime(); });
+
+  /* 即将施行的窗口切换：只重画这一块，不动下面的时间线与待生效列表 */
+  $("#ctSoon").addEventListener("click", (e) => {
+    const p = e.target.closest(".pill");
+    if (!p || p.dataset.sw == null) return;
+    T.soon = Number(p.dataset.sw);
+    $("#ctSoon").innerHTML = soonInner(T.soon);
+  });
   paintTime();
 }
 

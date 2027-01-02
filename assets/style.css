@@ -4289,21 +4289,48 @@ html, body { background-attachment: scroll; }
 #v-time .ct-band-l i.c { background: #C9FFF2; margin-left: 10px; }
 #v-time .ct-band-l b { font-family: var(--mono); color: #EAFBF6; }
 
-/* ② 最近到期：整页唯一的高饱和提醒条 */
-#v-time .ct-next { display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 9px 16px 9px 14px;
-  border-radius: 12px; border: 1px solid rgba(255, 255, 255, .10); border-left: 3px solid var(--nc);
-  background: linear-gradient(90deg, rgba(255, 180, 88, .10), rgba(255, 180, 88, .02) 52%, rgba(255, 255, 255, .012)); }
-#v-time .ct-next-k { font-size: 10px; letter-spacing: 1.4px; color: var(--nc); white-space: nowrap; }
-#v-time .ct-next-d { font-family: var(--mono); font-size: 20px; font-weight: 700; color: #FFE0B0;
-  text-shadow: 0 0 16px rgba(255, 180, 88, .45); }
-#v-time .ct-next-j { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: #E8FBF6; white-space: nowrap; }
-#v-time .ct-next-j img { width: 16px; height: 11px; border-radius: 2px; }
-#v-time .ct-next-t { font-family: var(--mono); font-size: 9.5px; color: #04231C; font-weight: 700;
-  padding: 1px 7px; border-radius: 4px; background: rgba(255, 180, 88, .90); white-space: nowrap; }
-#v-time .ct-next-n { flex: 1 1 auto; min-width: 0; font-size: 12.5px; color: #F0FFFB;
+/* ② 即将施行：整页唯一的高饱和提醒块，窗口内全部列出，按施行日分组、天数标色 */
+#v-time .ct-soon { margin-top: 12px; border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .11); border-left: 3px solid #FFB458;
+  background: linear-gradient(90deg, rgba(255, 180, 88, .11), rgba(255, 180, 88, .022) 48%, rgba(255, 255, 255, .012)); }
+#v-time .ct-soon-h { display: flex; align-items: center; gap: 10px; padding: 10px 14px 9px 13px;
+  border-bottom: 1px solid rgba(255, 255, 255, .06); }
+#v-time .ct-soon-h .sp { flex: 1 1 auto; }
+#v-time .ct-soon-k { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700;
+  letter-spacing: 1.2px; color: #FFD9A3; white-space: nowrap;
+  text-shadow: 0 0 16px rgba(255, 180, 88, .38); }
+#v-time .ct-soon-k i { width: 6px; height: 6px; border-radius: 50%; background: #FFB458;
+  box-shadow: 0 0 10px #FFB458; }
+#v-time .ct-soon-n { font-size: 11px; color: rgba(206, 230, 224, .80); letter-spacing: .2px; }
+#v-time .ct-soon-seg { gap: 4px; }
+#v-time .ct-soon-seg .pill { font-size: 10.5px; padding: 3px 9px; }
+#v-time .ct-soon-b { padding: 3px 8px 7px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 20px; }
+#v-time .ct-sg { position: relative; display: grid; grid-template-columns: 90px 1fr; gap: 2px; align-items: start;
+  align-self: start; padding: 6px 6px 6px 13px; min-width: 0; }
+/* 每组一道竖起的紧迫度标线，颜色即剩余天数档位，代替表格横线 */
+#v-time .ct-sg::before { content: ""; position: absolute; left: 2px; top: 7px; bottom: 7px; width: 2px;
+  border-radius: 2px; background: var(--nc); opacity: .72;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--nc) 70%, transparent); }
+#v-time .ct-sg-l { display: flex; flex-direction: column; gap: 1px; }
+#v-time .ct-sg-l b { font-family: var(--mono); font-size: 20px; line-height: 1.12; font-weight: 700;
+  color: #FFE7C4; letter-spacing: -.2px; text-shadow: 0 0 14px rgba(255, 180, 88, .30); }
+#v-time .ct-sg-l u { text-decoration: none; font-size: 10px; color: rgba(210, 232, 226, .74); white-space: nowrap; }
+/* 非本年度的施行日，年份以小字挂在日期右上，避免 07.01 出现两次分不清 */
+#v-time .ct-sg-y { font-style: normal; font-family: var(--mono); font-size: 9.5px; font-weight: 600;
+  letter-spacing: .2px; color: rgba(255, 231, 196, .62); margin-left: 3px; vertical-align: baseline; }
+#v-time .ct-sg-l u i { font-style: normal; font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--nc); }
+#v-time .ct-sg-tag { align-self: flex-start; margin-top: 2px; font-style: normal; font-size: 9px; letter-spacing: .6px;
+  padding: 1px 7px; border-radius: 999px; color: #04231C; font-weight: 700;
+  background: linear-gradient(180deg, #FFD99B, #FFB458); }
+#v-time .ct-sg-r { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+#v-time .ct-sr { display: flex; align-items: center; gap: 8px; height: 26px; min-width: 0; }
+#v-time .ct-sr img { width: 17px; height: 12px; border-radius: 2px; flex: 0 0 auto;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+#v-time .ct-sr em { font-style: normal; font-size: 12px; color: #E8FBF6; white-space: nowrap; flex: 0 0 auto; }
+#v-time .ct-sr-t { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: #04231C;
+  padding: 1px 7px; border-radius: 4px; background: rgba(255, 180, 88, .90); white-space: nowrap; flex: 0 0 auto; }
+#v-time .ct-sr-n { flex: 1 1 auto; min-width: 0; font-size: 13px; color: #F0FFFB;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#v-time .ct-next-c { font-family: var(--mono); font-size: 11px; color: rgba(200, 230, 224, .85); white-space: nowrap; }
-#v-time .ct-next-c b { font-size: 17px; color: var(--nc); }
 
 /* ③ 四张口径牌 */
 #v-time .ct-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
@@ -4367,12 +4394,14 @@ html, body { background-attachment: scroll; }
   #v-time .ct-hero { grid-template-columns: minmax(0, 1fr); }
   #v-time .ct-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #v-time .ct-band { width: auto; }
+  #v-time .ct-soon-b { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   #v-time .ct-kpis { grid-template-columns: minmax(0, 1fr); }
   #v-time .ct-row, #v-time .ct-row.fut { grid-template-columns: 34px 16px 54px 30px minmax(0, 1fr) 36px; }
   #v-time .ct-row .ct-cd { display: none; }
-  #v-time .ct-next-n { white-space: normal; }
+  #v-time .ct-soon-h { flex-wrap: wrap; }
+  #v-time .ct-sr-n { white-space: normal; }
 }
 
 /* ============ v5.171b 时间页下半区：清单定高内滚 + 右栏叠放，右侧不再留空 ============ */
