@@ -1193,16 +1193,18 @@ body { display: flex; flex-direction: column; }
       color-mix(in srgb, var(--bc, #2BB88F) 88%, #FFFFFF) 84%,
       color-mix(in srgb, var(--bc, #2BB88F) 76%, #FFFFFF) 100%);
   opacity: .9;
+  /* 只在条身下方留一层同色淡光，像落在卡面上的倒影：
+     不往左右与上方扩散，避免整块榜单发亮发糊 */
   box-shadow:
-    0 0 8px color-mix(in srgb, var(--bc, #2BB88F) 28%, transparent),
-    0 0 16px color-mix(in srgb, var(--bc, #2BB88F) 13%, transparent),
-    inset 0 .5px 0 rgba(255, 255, 255, .22);
+    inset 0 .5px 0 rgba(255, 255, 255, .22),
+    0 3px 7px -1px color-mix(in srgb, var(--bc, #2BB88F) 24%, transparent),
+    0 7px 16px -4px color-mix(in srgb, var(--bc, #2BB88F) 13%, transparent);
 }
 .rank-i:hover .bar div {
   box-shadow:
-    0 0 9px color-mix(in srgb, var(--bc, #2BB88F) 40%, transparent),
-    0 0 18px color-mix(in srgb, var(--bc, #2BB88F) 20%, transparent),
-    inset 0 0 0 .5px rgba(255, 255, 255, .22);
+    inset 0 0 0 .5px rgba(255, 255, 255, .22),
+    0 2px 6px -1px color-mix(in srgb, var(--bc, #2BB88F) 28%, transparent),
+    0 6px 14px -3px color-mix(in srgb, var(--bc, #2BB88F) 16%, transparent);
 }
 .rank-i span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
